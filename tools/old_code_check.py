@@ -1,6 +1,6 @@
 """Cause of the differences a full check found: the code of recipe-global-database (committed state, only folder paths changed)
 and the code here run on the same recipes; equal results mean the difference is the age of the stored row, not this code.
-    venv/bin/python tools/old_code_check.py OLD_CODE_DIR DIFFERENCES.csv WORK_DIR [--parts 4]
+    venv/bin/python tools/old_code_check.py OLD_CODE_DIR DIFFERENCES.csv WORK_DIR [--parts 4] [--all]
 The raw flag is not run here (it was compared on its own). Nothing is merged."""
 import argparse, collections, csv, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -13,9 +13,11 @@ from pipeline import records as rec
 
 AGE = {"line only in A, no food", "lines_total", "lines_approved", "lines_heading"}   # lines the October loader left out
 a = argparse.ArgumentParser(); a.add_argument("old", type=Path); a.add_argument("csv"); a.add_argument("work", type=Path)
-a.add_argument("--parts", type=int, default=4); a = a.parse_args()
+a.add_argument("--parts", type=int, default=4)
+a.add_argument("--all", action="store_true", help="every recipe in the file, also the lines the October loader left out and other languages")
+a = a.parse_args()
 csv.field_size_limit(sys.maxsize)
-urls = sorted({r[0] for r in csv.reader(open(a.csv, newline="")) if r[1] == "en" and r[2] not in AGE})
+urls = sorted({r[0] for r in csv.reader(open(a.csv, newline="")) if a.all or (r[1] == "en" and r[2] not in AGE)})
 groups, work = rec.groups(set(urls)), a.work.resolve()
 print(len(urls), "recipes with a changed line or column,", sum(map(len, groups)), "pages", flush=True)
 real = rec.step

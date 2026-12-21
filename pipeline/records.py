@@ -25,6 +25,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "state/phase5.db"
@@ -96,9 +97,26 @@ def reviewed_languages(db):
     return n
 
 
+def record_dropped(db, asked):
+    """Every address asked for must come back as a recipe or a skip row. The loader leaves out an address it does not find in
+    the load list without a word (one address ends with a space); such an address gets a skip row here and is printed."""
+    from phase5.loader_v2 import variants
+    keep, con = variants(), sqlite3.connect(db)
+    back = {u for (u,) in con.execute("SELECT url FROM recipes UNION SELECT url FROM load_skip")}
+    lost = [u for u in asked if u not in back and keep.get(u, ("", u))[1] not in back]
+    for u in lost:
+        print(f"left out by the loader, recorded as skipped: {u!r}", flush=True)
+        con.execute("INSERT INTO load_skip VALUES (?,?,?,?)",
+                    (urlsplit(u).netloc, u, "address not read by the loader", "ends or starts with a space" if u != u.strip() else None))
+    con.commit()
+    con.close()
+    return lost
+
+
 def one_part(part, unclear):
     db, sec = part / "load/recipes.db", {}
     sec["load"] = step("load", ["-m", "phase5.loader_v2", "--out", part / "load", "--urls", part / "urls.txt"], part)
+    record_dropped(db, [u for u in (part / "urls.txt").read_text().split("\n") if u.strip()])
     reviewed_languages(db)
     tests = [x for t in CAPTURE_TESTS for x in ("--test", t)]
     english = ro(db).execute("SELECT count(*) FROM recipes WHERE language = 'en'").fetchone()[0]
