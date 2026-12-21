@@ -1,0 +1,95 @@
+{
+ "domain": "gapeanuts.com",
+ "version": 1,
+ "notes": "gapeanuts.com (Georgia Peanut Commission): WordPress post with a WP Recipe Maker card on 79 of 79 pages. Rows li.wprm-recipe-ingredient; group headings .wprm-recipe-group-name on some pages (beef-kabobs, peanut-butter-bacon-breakfast-burrito). Author: post byline a.posted-by__author in the main article header (related posts repeat the class, so the selector is anchored to main#main > article); WPRM author span ('Recipe by: Gloria Piantek') on 1 page, captured as a second author. Image: .wprm-recipe-image img, else the post featured image. Recipe source: 'Recipe by / Recipe courtesy of / Created by / Submitted by' sentences in .wprm-recipe-summary or .wprm-recipe-notes. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "main#main > article h3.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "main#main > article header.entry-header a.posted-by__author, .wprm-recipe-author"
+   ],
+   "strip": "^Recipe by:?\\s*",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "main#main > article figure.post-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "main#main > article figure.post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ":is(.wprm-recipe-summary, .wprm-recipe-notes):is(:-soup-contains('Recipe by'), :-soup-contains('ecipe courtesy of'), :-soup-contains('Created by'), :-soup-contains('Submitted by'))"
+   ],
+   "many": true,
+   "strip": "^[\\s\\S]*?(?:Recipe by|[Rr]ecipe courtesy of|Created by|Submitted by)\\s*:?\\s*(?:the\\s+)?\"?|\\s+(?:for the|from)\\s+[\\s\\S]*$|,\\s*RD\\b[\\s\\S]*$|\\.\\s+[A-Z][\\s\\S]*$|,\\s+[A-Z][\\w ]+,\\s*G[Aa]\\b[\\s\\S]*$|[\".]+\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "domain": "whitewings.com.au",
+ "version": 1,
+ "notes": "Drupal site, no JSON-LD on 184 pages. Ingredients and method sit in div.border-nav blocks headed by h2 'Ingredients' / 'Method'; rows are ul li inside div.recipe-copy, group headings are p elements ending in ':'. Prep, Cook and Servings are printed in the header strip div.space-x-5, '-' when empty. Main photo is div.field-recipe-image img. No author or photo credit shown on recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.border-nav:has(> h2:-soup-contains('Ingredients')) div.recipe-copy"
+  ],
+  "rows": "li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.border-nav:has(> h2:-soup-contains('Method')) div.recipe-copy"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.space-x-5 > *:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings:\\s*",
+   "drop": "^\\s*-?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.space-x-5 > *:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep:\\s*",
+   "drop": "^\\s*-?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.space-x-5 > *:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook:\\s*",
+   "drop": "^\\s*-?\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "article h1:-soup-contains(' by ')",
+    "article h1:-soup-contains('Alisha Henderson')",
+    "article h1:-soup-contains('Donna Hay')"
+   ],
+   "strip": "^.*\\s+by\\s+|(?<=Alisha Henderson)\\s.*$|(?<=Donna Hay)\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

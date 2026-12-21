@@ -1,0 +1,103 @@
+{
+ "domain": "globalfoodbook.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe theme. Recipe card in div#recipe-tabs-1: ingredients as li[itemprop=ingredients] in ul.ingre inside div.content-left-first.boxinc.ingredient, method as li[itemprop=recipeInstructions] in div.boxinc.method. Hero photo img[itemprop=image] in div.single-img-box. Author in span.author a. Times in ul.recipe-info-single-big (li.prep-time, li.cook-time, total time li). Servings in li.servings; Course and Recipe Type in the print-only box. 295 of 300 saved pages carry ul.ingre with itemprop ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.content-left-first.boxinc.ingredient ul.ingre"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.content-left-first.boxinc.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title[itemprop=name]",
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author span.fn a",
+    "span.author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.servings"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.single-img-box img[itemprop=image]",
+    "div.single-img-box img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-img-box img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li.prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "drop": "^\\s*0?\\s*(Minutes)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "li.cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "drop": "^\\s*(Total Time\\s*)?0?\\s*(Minutes)?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-info-single-big li:has(> time[itemprop=totalTime])"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "drop": "^\\s*0?\\s*(Minutes)?\\s*$"
+  },
+  "meal_type": {
+   "css": [
+    "div.boxinc.ingredient.print-only li:-soup-contains('Recipe Type')"
+   ],
+   "strip": "^\\s*Recipe Type\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.boxinc.ingredient.print-only li:-soup-contains('Course')"
+   ],
+   "strip": "^\\s*Course\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

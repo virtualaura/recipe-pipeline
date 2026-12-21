@@ -1,0 +1,53 @@
+{
+ "domain": "misantoremedio.com",
+ "version": 1,
+ "notes": "Shopify blog articles; no JSON-LD on 398 of 398 pages. Ingredients are li rows in div.article-content after an 'Ingredients' paragraph; method is paragraphs after 'Directions'/'Preparation'. Recipe photo is the /shop/articles/ image inside article; byline 'By NAME' in the meta row.",
+ "ingredients": {
+  "scope": [
+   "div.article-content:-soup-contains('Ingredient', 'ingredient'):not(:has(> p:-soup-contains('Ingredients') + p:-soup-contains('- ')))"
+  ],
+  "rows": "ul li",
+  "headings": ":is(li, p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Preparación', 'Instrucciones', 'Instructions')",
+  "skip_groups": "(?i)prepara|direction|instruc"
+ },
+ "method": {
+  "css": [
+   "div.article-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.flex.flex-col.gap-2.text-sm.text-dark-grey > *:-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "article img[src*='/shop/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img[src*='/shop/articles/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

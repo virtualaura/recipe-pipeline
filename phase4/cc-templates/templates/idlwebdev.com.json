@@ -1,0 +1,62 @@
+{
+ "domain": "idlwebdev.com",
+ "version": 1,
+ "notes": "Restaurant Association of Nova Scotia recipe posts on a WordPress theme; 93 English pages, no JSON-LD. Ingredients are free text in div.post_content: paragraphs split at br, sometimes one p per line, sometimes ul li, once section#recipeIngredients (1 of 93), sometimes in the same paragraph as Directions. No Ingredients label on some pages (recipe/2251). Chef custom field holds only the label on 74 of 93 pages. No photo on 26 of 93 pages. Photo credit marker on 8 of 93 pages.",
+ "ingredients": {
+  "scope": [
+   "div.w-post-elm.post_content"
+  ],
+  "rows": "p:not(:is(p:-soup-contains('Directions'), p:-soup-contains('Instructions:'), p:-soup-contains('Method:'), p:has(strong:-soup-contains('Instructions')), p:has(strong:-soup-contains('Method')), p:has(strong:-soup-contains('Preparation'))) ~ p):not(section#recipeIngredients p), ul:not(:is(p:-soup-contains('Directions'), p:-soup-contains('Instructions:'), p:-soup-contains('Method:')) ~ ul) > li, section#recipeIngredients > div",
+  "split_br": true,
+  "headings": "p:has(> u:only-child)",
+  "skip": "(?i)^(?:ingredients?\\s*:?|directions?\\s*:?|instructions?\\s*:?|method\\s*:?|preparation\\s*:?|yield\\s*:.*|serves\\s*:?\\s*\\d.*|makes\\s+\\d.*|source\\s*:.*|note\\s*:.*|photo\\s*:.*|photograph by\\b.*|courtesy of\\b.*|make-ahead tip\\s*:?.*|for more information\\b.*|www\\..*)$|^\\d{1,2}\\.\\s+[A-Za-z].*$|^(?=.{90,}).*[a-z]{2,}[.!?]\\s*$|^(?=.{50,})[A-Z].*[a-z]{3}\\.\\s+[A-Z].*$|^[A-Z]\\S*(?:\\s+\\S+){15,}$|^(?=.{50,})(?:These|This|An?|The)\\s.*[a-z]{3}[.!]\\s*$|^(?:Make|Marinate|Prepare)\\b[^.]*:\\s*$|^(?=.{40,})(?:Preheat|Combine|Mix|Beat|Bake|Stir|Place|Add|Heat|Cook|Melt|Whisk|Bring|Remove|Pour|Transfer|Sift|Toss|Spread|Let|Roll|Cut|Carve|Brush|Sprinkle|Cover|Refrigerate|Simmer|Blend|Fold|Drain|Arrange|Layer|Serve|In a)\\b.*$",
+  "heading_regex": "^(?!Ingredients?\\b|Directions?\\b|Instructions?\\b|Method\\b|Preparation\\b|Make\\b|Make-Ahead\\b|Marinate\\b|Prepare\\b|Note\\b|Source\\b|Serves\\b|Yield\\b|Photo\\b)(?:For (?:the )?(?=[A-Za-z])|(?=[^:]{2,41}:\\s*$))([A-Za-z][A-Za-z ,'&-]{1,40}?):?\\s*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.w-post-elm.post_title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.w-post-elm.post_content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.post_custom_field:-soup-contains('Chef')"
+   ],
+   "strip": "^Chef\\s*",
+   "drop": "^\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.w-post-elm.post_content p:-soup-contains('Serves')",
+    "div.w-post-elm.post_content p:-soup-contains('Yield:')",
+    "div.w-post-elm.post_content p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?\\b(?:Serves:?|Yield:|Makes)\\s*(?=\\d)|(?<=\\w)[.;,(].*$",
+   "drop": "^(?!\\d).*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.w-post-elm.post_content p:-soup-contains('Photo:')",
+    "div.w-post-elm.post_content p:-soup-contains('photo:')",
+    "div.w-post-elm.post_content p:-soup-contains('Photograph by:')"
+   ],
+   "strip": "^.*?[Pp]hoto(?:graph)?(?: by)?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.w-post-elm.post_content p:-soup-contains('Source:')",
+    "div.w-post-elm.post_content p:-soup-contains('Courtesy of')"
+   ],
+   "strip": "^.*?(?:Source:|Courtesy of)\\s*|\\s*[Pp]hoto(?:graph)?(?: by)?:.*$",
+   "many": true
+  }
+ }
+}

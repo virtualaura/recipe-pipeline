@@ -1,0 +1,68 @@
+{
+ "domain": "roesselmehl.at",
+ "version": 1,
+ "notes": "TYPO3 news-extension recipe pages, no JSON-LD on 140 of 140 pages. 115 of 140 pages are recipes (h3.headerzutaten and span.recipeYield present); 25 are category/occasion listings with no ingredient tables and give no rows. Ingredients sit in div.newsspalten2 as one table per group, each preceded by h3.headerzutaten ('Zutaten für den Teig:'); each tr starts with a hidden base amount cell that row_strip removes. Servings come from the visible 'Zutaten für ...' line, not span.recipeYield (a different number: 10 vs '1 Häuschen' on lebkuchenhaus). Photo is img under /uploads/pics/. No 'Autor', 'Foto:', '©' or 'Rezept von' on 140 of 140 pages: author, image credit, source declared absent.",
+ "ingredients": {
+  "scope": [
+   "div.newsspalten2"
+  ],
+  "rows": "table tr",
+  "headings": "h3.headerzutaten",
+  "row_strip": "^[\\d.,/]+\\s+"
+ },
+ "method": {
+  "css": [
+   "div.news-single-item div:has(> h3:-soup-contains('Zubereitung'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.news-single-item h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.news-single-item p:-soup-contains('Zutaten für')"
+   ],
+   "strip": "^.*?Zutaten für\\s*|\\s*\\|?\\s*Zubereitungszeit.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.news-single-item img[src*='/uploads/pics/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.news-single-item img[src*='/uploads/pics/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.news-single-item p:-soup-contains('Zubereitungszeit')"
+   ],
+   "strip": "^.*?Zubereitungszeit\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

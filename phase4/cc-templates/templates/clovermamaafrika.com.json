@@ -1,0 +1,66 @@
+{
+ "domain": "clovermamaafrika.com",
+ "version": 1,
+ "notes": "Avada/Fusion builder pages, no JSON-LD. Ingredients in div#ingredients-block: h3 'Ingredients' then one or two half columns of div.fusion-text p with <br>-separated lines; group headings are caps lines in p>strong ending ':' (SYRUP:, FOR THE DOUGH:). Servings in div#recipe-hour when present. Hero photo is span.imageframe-1 img; method sits in the row holding #method-block-img.",
+ "ingredients": {
+  "scope": [
+   "#ingredients-block"
+  ],
+  "rows": "div.fusion-text p, div.fusion-text li",
+  "split_br": true,
+  "heading_regex": "^(?:(?:FOR THE|For the|For)\\s+)?([A-Z][A-Za-z ,&'/()\\-]{0,30}?)\\s*:$"
+ },
+ "method": {
+  "css": [
+   "div.fusion-builder-row:has(#method-block-img)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "span.imageframe-1 img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "span.imageframe-1 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#recipe-hour span[class*='serv']",
+    "#recipe-hour p:not(:has(span.cooking-time, span.prep-time))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#recipe-hour span.prep-time"
+   ],
+   "strip": "\\s*preparation time\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "#recipe-hour span.cooking-time"
+   ],
+   "strip": "\\s*cooking time\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

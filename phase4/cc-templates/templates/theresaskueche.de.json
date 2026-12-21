@@ -1,0 +1,58 @@
+{
+ "domain": "theresaskueche.de",
+ "version": 1,
+ "notes": "Joomla site, no JSON-LD on 54 of 54 pages. Ingredients are p elements in div#zutaten; group headings are p lines ending in a colon ('Für den Salat:'); the first p is often a servings line 'Für 4 Personen:'. Method in div#fulltext > div.span8. Recipe photo only as og:image; 35 of 54 pages carry the placeholder /images/opengraph.jpg. Body images are a site-wide slideshow and logos. No visible author.",
+ "ingredients": {
+  "scope": [
+   "div#zutaten"
+  ],
+  "rows": "p",
+  "skip": "^\\s*$|^(?:Für|For)\\s+(?:ca\\.\\s*)?\\d+(?:\\s*[-–]\\s*\\d+)?\\s+(?:Personen|Person|Stück|people|persons|servings)\\b.*:?\\s*$",
+  "heading_regex": "^\\s*(?!Für\\s+(?:ca\\.\\s*)?\\d+(?:\\s*[-–]\\s*\\d+)?\\s+(?:Personen|Person|Stück)\\b)(.{2,60}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#fulltext > div.span8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop='name']",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "^Theresas Küche\\s*-\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='opengraph.jpg'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#zutaten p:is(:-soup-contains('Personen'), :-soup-contains('Stück:'))"
+   ],
+   "strip": "^Für\\s+|:\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#articleheader .breadcrumb li:last-child"
+   ]
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

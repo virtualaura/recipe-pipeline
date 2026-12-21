@@ -1,0 +1,89 @@
+{
+ "domain": "chefsavvassavva.com",
+ "version": 1,
+ "notes": "WP Delicious Recipes plugin (dr- classes), Elementor and Divi markup in the description. 323 saved pages: 110 with div.dr-summary-holder (recipes), 213 recipe-key, recipe-badge and listing pages without it (no rows). On 109 of 110 recipes the ingredients are free text inside div.dr-summary (p, li, or p split by br) under a Greek heading (Υλικά, Υλικα, Yλικά, υλικά, or 'Y λικά' split by inline tags), followed by a heading Μέθοδος; 1 page uses .dr-ingredients-list; 1 page has no ingredient heading. Rows after Μέθοδος are excluded by CSS because the method has its own 'Για ...:' subheadings. Author not printed on the page: 'savvasche@hotmail.com' is a footer contact, JSON-LD author only (3 of 3 sampled pages, no span.dr-byline). Servings: no value on 3 of 3 sampled pages. No image credit: markers Πηγή, Φωτογραφία, Photo on 0 of 323 pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div.dr-summary"
+  ],
+  "rows": "p:not(:is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος'):not(:-soup-contains('Υλικ','Yλικ')), :is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος') ~ *, :is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος') ~ * *, :has(:is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος')) ~ *, :has(:is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος')) ~ * *), li:not(:is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος') ~ *, :is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος') ~ * *, :has(:is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος')) ~ *, :has(:is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος')) ~ * *)",
+  "headings": "div.dr-summary:has(p:-soup-contains('Υλικ','Yλικ')) h2.dr-title,p:-soup-contains('Υλικ','Yλικ','υλικ','λικά','λικα') ~ p:has(> :is(strong,b)):not(:has(br)):not(:is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος'), :is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος') ~ *, :has(:is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος')) ~ *, :has(:is(p,h2,h3,h4,h5):-soup-contains('Μέθοδος')) ~ * *)",
+  "heading_regex": "^((?:[ΥYυ]\\s*λικ[άα]|Μέθοδος)\\b.*?|Για\\s[^\\d]{2,70}?:)\\s*$",
+  "skip_groups": "^(?:Description|Μέθοδος)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.dr-summary"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.dr-title-wrap h2.dr-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:-soup-contains('Courses')"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.dr-recipe-summary-inner div.dr-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.dr-recipe-summary-inner div.dr-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

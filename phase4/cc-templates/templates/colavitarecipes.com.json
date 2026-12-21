@@ -1,0 +1,86 @@
+{
+ "domain": "colavitarecipes.com",
+ "version": 5,
+ "notes": "Cooked plugin (WordPress, BeTheme). Ingredient list div.cooked-recipe-ingredients appears twice per page (first is used); rows div.cooked-ingredient span.cooked-ing-name, group headings div.cooked-heading. Main photo in div.image_wrapper img. Author not shown visibly (JSON-LD only) on the 4 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.content-column.one_half > div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-single-ingredient:not(:-soup-contains(\"Equipment\")):not(div.cooked-heading:-soup-contains(\"Equipment\") ~ *):not(div.cooked-heading:-soup-contains(\"Tools:\")):not(div.cooked-heading:-soup-contains(\"Tools:\") ~ *), div.cooked-heading:-soup-contains(\"Equipment\") ~ div.cooked-heading:not(:-soup-contains(\"Equipment\")):not(div.cooked-heading:-soup-contains(\"Equipment\") ~ div.cooked-heading:not(:-soup-contains(\"Equipment\")) ~ div.cooked-heading:-soup-contains(\"Equipment\") ~ *):not(div.cooked-heading:-soup-contains(\"Tools:\")):not(div.cooked-heading:-soup-contains(\"Tools:\") ~ *), div.cooked-heading:-soup-contains(\"Equipment\") ~ div.cooked-heading:not(:-soup-contains(\"Equipment\")) ~ div.cooked-single-ingredient:not(:-soup-contains(\"Equipment\")):not(div.cooked-heading:-soup-contains(\"Equipment\") ~ div.cooked-heading:not(:-soup-contains(\"Equipment\")) ~ div.cooked-heading:-soup-contains(\"Equipment\") ~ *):not(div.cooked-heading:-soup-contains(\"Tools:\") ~ *)",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings > a",
+    "span.cooked-servings"
+   ],
+   "strip": "\\s*Quarter.*$",
+   "drop": "^Yields\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook Time\\s*",
+   "absent_if_unmatched": true,
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category"
+   ],
+   "strip": "^Category\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.image_wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image_wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

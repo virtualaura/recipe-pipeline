@@ -1,0 +1,106 @@
+{
+ "domain": "smithbites.com",
+ "version": 1,
+ "notes": "WordPress blog without JSON-LD on 101 of 101 pages. Recipe card is div.print-this-content on 100 of 101 pages; the other page has no body text. Newer posts use ul>li rows under bold p headings; older posts use one p with br lines after a bold heading p. A second ingredient section can follow the first METHOD (cedar-salmon). recipe_name is the bold card title because the h1 is a post title (happy-birthday-alice). image_url is the last post image, absent on 5 of 100 recipe pages. No times, cuisine or image credit markers: 'Prep Time' and 'Cook Time' on 0 of 101 pages, 'Photo by' on 0 of 101 pages.",
+ "ingredients": {
+  "scope": [
+   "div.print-this-content"
+  ],
+  "rows": "ul > li, p:has(> :is(strong,b):-soup-contains('INGREDIENTS')) + p:not(:has(strong,b)), p:has(> :is(strong,b):-soup-contains('INGREDIENTS')) ~ p:has(> :is(strong,b)):not(:-soup-contains('METHOD')):not(:-soup-contains('NOTE')):not(:-soup-contains('TO MAKE')) + p:not(:has(strong,b))",
+  "headings": "p:has(> :is(strong,b):-soup-contains('INGREDIENTS')) ~ p:has(> :is(strong,b)):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('METHOD')):not(:-soup-contains('NOTE')), p:has(> :is(strong,b):is(:-soup-contains(' INGREDIENTS'), :-soup-contains('INGREDIENTS ')))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.print-this-content ol",
+   "div.print-this-content p:has(> :is(strong,b):-soup-contains('METHOD')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.print-this-content p:has(~ p:-soup-contains('INGREDIENTS')) > :is(strong,b):not(:-soup-contains('NOTE')):not(:-soup-contains('INGREDIENTS')):not(:empty)",
+    "div.print-this-content > :is(strong,b):not(:-soup-contains('NOTE')):not(:-soup-contains('INGREDIENTS')):not(:empty)",
+    "h1.entry-title"
+   ],
+   "strip": "^(?:AVERY[’']S\\s+)?(?:BLOOMINGTON|MOVIE)\\s+BITES\\s*[:–-]\\s*|\\s+O Magazine.*$"
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author"
+   ],
+   "strip": "^Written by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.print-this-content p:has(~ p:-soup-contains('INGREDIENTS')):is(:-soup-contains('Serves'), :-soup-contains('serves'), :-soup-contains('SERVES'), :-soup-contains('Makes'), :-soup-contains('makes'), :-soup-contains('MAKES'), :-soup-contains('Yield'), :-soup-contains('yield'), :-soup-contains('YIELD'))"
+   ],
+   "strip": "^.*?(?=(?i:\\b(?:serves|makes|yields?)\\b))"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content > p:has(img:not([src*='wp-includes'])):not(:has(~ p img:not([src*='wp-includes']))) img:not([src*='wp-includes'])",
+    "div.entry-content img[class*='wp-image']",
+    "div.entry-content p img:not([src*='wp-includes'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content > p:has(img:not([src*='wp-includes'])):not(:has(~ p img:not([src*='wp-includes']))) img:not([src*='wp-includes'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-category a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.print-this-content p:has(~ p:-soup-contains('INGREDIENTS')) > em:not(:-soup-contains('NOTE')):not(:-soup-contains('Reprinted'))",
+    "div.print-this-content > em:not(:-soup-contains('NOTE')):not(:-soup-contains('Reprinted'))"
+   ],
+   "strip": "(?i)^(?:(?:slightly\\s+)?(?:recipes?\\s+)?(?:adapted|inspired)\\s+(?:from|by)\\s+|(?:recipes?\\s+)?(?:from|by|courtesy of)\\s+)|\\s*\\b(?:serves|makes|yields?)\\b.*$",
+   "drop": "^.{120,}$|[.!?]\\s*$|^[^a-z]+$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.print-this-content p:has(~ p:-soup-contains('INGREDIENTS')):-soup-contains('Reprinted')"
+   ],
+   "strip": "^.*?Reprinted(?: with permission)? from\\s+|\\s*(?:\\bby\\b|,?\\s*[Cc]opyright|©).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

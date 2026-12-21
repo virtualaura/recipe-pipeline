@@ -1,0 +1,59 @@
+{
+ "domain": "grillstore-krefeld.de",
+ "version": 1,
+ "notes": "Elementor WordPress pages, no JSON-LD on 53 of 53 pages. Recipe body is div.elementor-widget-theme-post-content: h1 with name and servings ('für 4 Portionen' on 7 of 8 probed pages), then <p><strong> section labels (Zutaten / Zutaten für ... / Für die Füllung / Vorbereitung / Zubereitung / Hilfsmittel); ingredients are either <ul><li> rows or one <p> split at <br>. Zubereitung sometimes precedes Zutaten (apple-tarte-tatin). Recipe photo is the image widget elementor-element-1455edc on 34 of 53 pages, none on 19; og:image is present on the same 34. No visible author on 53 of 53 pages (meta author only).",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content > div.elementor-widget-container"
+  ],
+  "rows": "p:has(> strong:-soup-contains('Zutaten')) ~ p:not(:has(> strong)):not(:-soup-contains-own('Zubereitung:')), p:has(> strong:-soup-contains('Zutaten')) ~ ul > li",
+  "headings": "p:has(> strong), p:-soup-contains-own('Zubereitung:')",
+  "split_br": true,
+  "skip_groups": "^\\s*(?:Zubereitung|Vorbereitung|Grillmethode|Grillzeit|Grilldauer|Grilltemperatur|Gesamtzeit|Schwierigkeit|Garzeit|Hilfsmittel|Zubehör|Tipp|Dazu|Serviervorschlag|Ruhezeit|Kochzeit|Backzeit)",
+  "heading_regex": "^(Für (?:die|den|das) [^:]{2,40}):?$",
+  "row_strip": "^\\s*[•·\\-–]\\s*",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content > div.elementor-widget-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.elementor-widget-theme-post-content h1"
+   ],
+   "strip": "\\s*\\(?\\s*[Ff]ür\\s+(?:bis zu\\s+)?\\d.*$"
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-theme-post-content h1"
+   ],
+   "strip": "^.*?\\(?\\s*(?=[Ff]ür\\s+(?:bis zu\\s+)?\\d)|\\)\\s*$",
+   "drop": "^(?![Ff]ür\\s)"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-1455edc img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-1455edc img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

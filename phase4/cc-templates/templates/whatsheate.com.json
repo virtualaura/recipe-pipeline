@@ -1,0 +1,68 @@
+{
+ "domain": "whatsheate.com",
+ "version": 1,
+ "notes": "Custom site. 1787 of 1793 pages carry one ul.ing-list in div.r-ing (no group headings on any page; rows are li > label > span). 6 pages are listing pages (/recipes/type/...) with no ing-list. Photo in div.r-media img; 167 pages show 'Photo coming soon' in place of an img. No visible byline; 'What She Ate' only in meta author and footer. Servings and total time in div.r-stat; category is the first span.subtitle in div.r-info-body. p.r-source prints 'Adapted from X' on 1620 pages.",
+ "ingredients": {
+  "scope": [
+   "div.r-ing"
+  ],
+  "rows": "ul.ing-list > li label.cb > span"
+ },
+ "method": {
+  "css": [
+   "div.r-method ol.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.r-info-body h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.r-stat:has(> span:-soup-contains('Serves')) > span:last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.r-stat:has(> span:-soup-contains('Total Time')) > span:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.r-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.r-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.r-info-body > span.subtitle"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "p.r-source"
+   ],
+   "strip": "^\\s*Adapted from\\s+|,\\s*CC BY[^,]*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

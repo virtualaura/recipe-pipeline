@@ -1,0 +1,64 @@
+{
+ "domain": "leaf.nutrisystem.com",
+ "version": 1,
+ "notes": "Custom WordPress theme. Recipe pages under /recipes/ carry div#recipe-ingredients with ul > li > span.black rows; group headings are li.hide-dot (sweet-potato-noodle-bowl: 'Noodle Bowl', 'Almond Butter Sauce'). Method in div.directions. Servings in p:has(img[data-src*=serve-icon]) 'Servings: | 6'. Author in p.author-name ('Nutrisystem'). Category in small.category 'Recipe posted in: ...'. Photo img.wp-post-image in div.post-media; turkey-avocado-blt has an empty div.post-media. No visible times on sampled pages. Article pages (avocados-benefits, 10-fresh-ways...) have no div#recipe-ingredients and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients"
+  ],
+  "rows": "li:not(.hide-dot)",
+  "headings": "li.hide-dot"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe h1.entry-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-author p.author-name",
+    "p.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p:has(img[data-src*='serve-icon'])"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post-media img.wp-post-image",
+    "div.post-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-media img.wp-post-image",
+    "div.post-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#recipe small.category",
+    "small.category"
+   ],
+   "strip": "^\\s*Recipe posted in\\s*:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

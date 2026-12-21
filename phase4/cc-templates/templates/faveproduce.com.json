@@ -1,0 +1,49 @@
+{
+ "domain": "faveproduce.com",
+ "version": 1,
+ "notes": "Hand-coded PHP blog articles, no JSON-LD and no recipe plugin on 69 of 69 pages. Title in main h4 span.grey; author in a 'Posted by NAME on DATE' paragraph. The ingredient list follows the first heading naming ingredients (h5, p>strong, or an intro paragraph ending 'ingredients:'), either as one or more ul lists (group headings in p>strong or h5 'For the ...', sometimes inside a nested div.container after a photo) or as one p per ingredient; rows are taken from that section up to the next other h5.",
+ "ingredients": {
+  "scope": [
+   "main"
+  ],
+  "rows": ":is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ ul:not(:is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ h5:not(:-soup-contains('For the')) ~ ul) > li, :is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ div.container:not(:is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ h5:not(:-soup-contains('For the')) ~ div) > ul:not(h5 ~ ul) > li, :is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ p:not(:has(> strong)):not(:is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ :is(h5, ul, div) ~ p), p:-soup-contains('ll need:', 'shopping list:', 'ngredients:') + ul > li",
+  "headings": ":is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ :is(p:has(> strong), h5:-soup-contains('For the')):not(:-soup-contains('ngredient')):not(:is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ h5:not(:-soup-contains('For the')) ~ *), :is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ div.container:not(:is(h5:-soup-contains('ngredient'):not(:-soup-contains('Pairing'), :-soup-contains('Prepar')), p:has(> strong:-soup-contains('ngredient')), p:-soup-contains('ngredients:'), p:-soup-contains('ll need:', 'shopping list:', 'Ingredients for')) ~ h5:not(:-soup-contains('For the')) ~ div) > p:has(> strong):not(h5 ~ p), h5:has(> span.grey:-soup-contains('Recipe 1:', 'Recipe 2:', 'Recipe 3:', 'Recipe 4:', 'Recipe 5:', 'Recipe 6:')):has(~ ul)",
+  "skip": "(?s)^\\s*$|^.*:\\s*$|^(?![\\d½¼¾⅓⅔⅛])(?=.{50,})(?=.*\\b(?:you|your|we|our|this|these|it|is|are|will)\\b).*[.!]\\s*$|^(?![\\d½¼¾⅓⅔⅛]).{40,}[a-z]\\.\\s+[A-Z].*[.!]\\s*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h4 span.grey",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "main p:-soup-contains('Posted by')"
+   ],
+   "strip": "^.*?Posted by\\s+|\\s+on\\s+\\w+ \\d{1,2},? \\d{4}.*$"
+  },
+  "image_url": {
+   "css": [
+    "main div.col-12 > img.img-fluid[src*='/recipes/images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main div.col-12 > img.img-fluid[src*='/recipes/images/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

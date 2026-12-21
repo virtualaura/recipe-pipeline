@@ -1,0 +1,39 @@
+{
+ "domain": "greatperformances.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD on 170 of 170 pages. Two body layouts: article.post-content-elementor (Elementor widgets) and article.post-content-vanilla section.vanilla-body. Ingredients are ul > li after an 'Ingredients' p/h3/h4; method is an ol after 'Procedure' (method in ul is excluded when it follows a Procedure/Directions heading or heading widget). Cafe-festival pages list venue dishes in ul with /event-spaces/ links (6 pages); those rows are excluded. Group headings are p/h tags directly before a ul ('For the cider'). Byline 'By Great Performances' on 7 of 163 pages. 'Serves' text on about 40 of 170 pages (count) in free-form p; servings not templated. og:image on 163 of 163 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "article.post-content-elementor",
+   "article.post-content-vanilla section.vanilla-body"
+  ],
+  "rows": "ul:not(:is(p,h2,h3,h4,h5,h6):-soup-contains('Procedure','PROCEDURE','Directions','DIRECTIONS','Method','Instructions') + ul) > li:not(:has(ul)):not(:has(a[href*='event-spaces'])):not(li:has(> p a[href*='event-spaces']) li):not(div.elementor-widget-heading:-soup-contains('Procedure','PROCEDURE','Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Serving Suggestions','How to Use') + div.elementor-widget li)",
+  "headings": ":is(h2,h3,h4,h5,h6,p):not(:-soup-contains('Ingredients','INGREDIENTS')):not(:has(a[href*='event-spaces'])):not(:-soup-contains('©')):has(+ ul), :is(h2,h3,h4,h5,h6):has(+ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') + ul)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "article.post-content-elementor ol",
+   "article.post-content-vanilla section.vanilla-body ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "article p:-soup-contains('By Great Performances')"
+   ],
+   "strip": "^\\s*By\\s+"
+  }
+ }
+}

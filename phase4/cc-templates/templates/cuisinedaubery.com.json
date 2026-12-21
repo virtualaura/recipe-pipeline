@@ -1,0 +1,93 @@
+{
+ "domain": "cuisinedaubery.com",
+ "version": 1,
+ "notes": "Penci recipe card, no JSON-LD on 156 of 156 pages. div.penci-recipe-ingredients holds one div.penci-recipe-metades per pan size (3-4 on sampled pages); the default size is the one with a style attribute (background #fff4f4), the others are scaled copies and are not taken. First li is the pan-size line ('For one swan of dimensions ...', 'Pour 600 g'), skipped. Group headings are li with a single span child. Masterclass pages (4 in 156) list only 'NOTHING', skipped, so they give no rows. Servings, prep, cook and total times are labelled spans in div.penci-recipe-meta; no 'Servings:' or 'Yield:' label on 95 of 156 pages. Image is og:image; listing pages (2) give the default.svg placeholder, dropped. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.penci-recipe-ingredients > div.penci-recipe-metades[style]",
+   "div.penci-recipe-ingredients > div.penci-recipe-metades"
+  ],
+  "rows": "li",
+  "headings": "li:has(> span:only-child)",
+  "skip": "^(?:For|Pour)\\b.*(?:\\d|dimensions)|^NOTHING$"
+ },
+ "method": {
+  "css": [
+   "div.penci-recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.penci-recipe-meta > span:-soup-contains('Servings:')",
+    "div.penci-recipe-meta > span:-soup-contains('Yield:')"
+   ],
+   "strip": "^(?:Servings|Yield)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.penci-recipe-meta > span:-soup-contains('Preparation Time:')"
+   ],
+   "strip": "^Preparation Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.penci-recipe-meta > span:-soup-contains('Cooking Time:')"
+   ],
+   "strip": "^Cooking Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.penci-recipe-meta > span:-soup-contains('Ready in:')"
+   ],
+   "strip": "^Ready in\\s*:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.penci-recipe-meta > span:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.penci-recipe-meta > span:-soup-contains('Courses')",
+    "div.penci-recipe-meta > span:-soup-contains('Plats')"
+   ],
+   "strip": "^(?:Courses|Plats)\\s*:\\s*|\\s+(?=,)"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('A recipe by'):-soup-contains('found in')"
+   ],
+   "strip": "^.*?A recipe by\\s+(?:an?\\s[^,]+,\\s*)?|\\s*,?\\s*found in.*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "p:-soup-contains('A recipe by'):-soup-contains('found in'):-soup-contains('book')"
+   ],
+   "strip": "^.*?found in (?:the|his|her) book\\s*[\"“]?\\s*|\\s*[\"”]\\s*\\.?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "/wp-includes/images/media/default\\.svg$"
+  }
+ }
+}

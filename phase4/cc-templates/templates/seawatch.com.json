@@ -1,0 +1,51 @@
+{
+ "domain": "seawatch.com",
+ "version": 1,
+ "notes": "Enfold (Avia) WordPress theme, no JSON-LD on 137 of 137 pages. Ingredients sit in an av toggle section titled 'Ingredients' inside div.togglecontainer on 136 of 137 pages; a second toggle 'Product Codes' lists SKUs and is excluded. Rows are li elements or p elements split at <br> (p layout on about 48 of 137 pages). No recipe photo on 19 of 135 recipe pages (no og:image, no content image). Servings is a 'Yield:' paragraph on about 100 of 137 pages. No visible author on sampled toggle pages (meta author only); one blog-layout page (super-clam-strip-tacos) shows 'by Travis Fisher'. No photo credit on 137 of 137 pages.",
+ "ingredients": {
+  "scope": [
+   "div.togglecontainer section:has(.toggler:-soup-contains('Ingredients')) .toggle_content"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "continuation": "^(?:[Pp]repared [Aa]ccording|[Pp]repared to)\\b"
+ },
+ "method": {
+  "css": [
+   "div.entry-content-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.main-title.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.blog-author a",
+    "a[rel='author']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content-wrapper p:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*Yield\\s*:\\s*(?:Serves\\s*:\\s*)?",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

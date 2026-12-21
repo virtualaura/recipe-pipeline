@@ -1,0 +1,49 @@
+{
+ "domain": "wildriceonline.com",
+ "version": 1,
+ "notes": "WordPress Genesis (outreach-pro) + WooCommerce, no JSON-LD on 65 of 65 pages. 59 article.type-post pages, 4 product pages, 2 product-category listings. Recipes: ingredients are the first div.entry-content > p with <br> lines (51 of 59 posts); the method follows in later p, sometimes also with <br> (wild-rice-bread), so only the first <br> paragraph is taken, plus later <br> paragraphs that open with a <strong> heading (chinese-chicken-rice-salad 'Dressing:'). Group headings are plain lines ending in ':' inside the paragraph. Recipe photo inside entry-content on 1 of 51 recipe posts; sidebar product thumbnails are not recipe photos. Author shown as span.entry-author-name on every post. Servings printed as 'Yield: N servings' / 'Makes N servings' on 26 of 51. No times, cuisine or credits printed.",
+ "ingredients": {
+  "scope": [
+   "article.type-post div.entry-content"
+  ],
+  "rows": "div.entry-content > p:has(br):not(p:has(br) ~ p), div.entry-content > p:has(br):has(> strong:first-child)",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Za-z ]{2,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.type-post div.entry-content > p:not(:has(br))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.type-post h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.type-post span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article.type-post div.entry-content > p:-soup-contains('servings')"
+   ],
+   "strip": "^[\\s\\S]*(?:Yield|Makes|Serves)\\s*:?\\s*|\\s*servings[\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "article.type-post div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article.type-post span.entry-categories a"
+   ],
+   "many": true
+  }
+ }
+}

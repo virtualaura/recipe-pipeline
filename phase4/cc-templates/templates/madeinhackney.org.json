@@ -1,0 +1,86 @@
+{
+ "domain": "madeinhackney.org",
+ "version": 1,
+ "notes": "madeinhackney.org: WP Delicious Recipes (dr- classes), adapted from foodblogrecipe.com. 430 pages, 428 recipes, 2 recipe-key listings (no card, no rows). No recipeIngredient in JSON-LD. The card list is imported markup: li.recipe-ingredient labels hold <p> and <br> lines (235 of 430 pages have <span class=\"ingredient_unit\"><p>); rows split at <br> (split_br), lone prep tails ('peeled', 'sliced') joined back by continuation, but lines split only by <p> stay merged in one row because apply.py does not split at <p>. Stray rows after the list (div.recipe-ingredients > p, nested ul li) are taken; a sub-recipe title in a p stays a row. Name h2.dr-title, author span.dr-byline ('admin' on 148 of 148 tried pages), category span.dr-category without dr-recipe-keys. No servings value shown (scaler input only), no times on the 3 inspected pages, no image credit. Card photo div.dr-image img; div.dr-image is empty on some pages (3-ingredient-chocolate-mousse: no photo anywhere), 139 of 148 tried pages have one.",
+ "ingredients": {
+  "scope": [
+   "div.dr-ingredients-list"
+  ],
+  "rows": "li.recipe-ingredient, div.recipe-ingredients > p, div.recipe-ingredients > ul > li:not(.recipe-ingredient), div.recipe-ingredients > ul > li > ul > li",
+  "split_br": true,
+  "row_strip": "^[\\s🥕•\\-–]+",
+  "skip": "^\\s*$",
+  "continuation": "^(peeled|sliced|chopped|crushed|diced|grated|minced|halved|drained|remove stalks|finely chopped|roughly chopped)[^\\d]*$"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction, div.dr-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.dr-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline a.fn",
+    "span.dr-byline"
+   ],
+   "strip": "^Author:\\s*"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.dr-recipe-summary-header div.dr-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.dr-recipe-summary-header div.dr-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

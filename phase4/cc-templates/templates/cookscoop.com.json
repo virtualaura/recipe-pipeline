@@ -1,0 +1,86 @@
+{
+ "domain": "cookscoop.com",
+ "version": 2,
+ "notes": "Custom CMS. Recipe card section#recipe; ingredients div#recipe-ingredients with h4 group headings ('→ Cake') and numbered span.recipe__interact-list-content rows. Author shown in div.meta strong. Hero photo is the first figure.pin-wrapper img in article.article.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients"
+  ],
+  "rows": "span.recipe__interact-list-content",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div#recipe-instructions",
+   "section#recipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.landing__title",
+    "h2.recipe__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.meta__content strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section#recipe div:-soup-contains('Yield:'):not(:has(div:-soup-contains('Yield:')))"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe div:-soup-contains('Category:'):not(:has(div:-soup-contains('Category:')))"
+   ],
+   "strip": "^\\s*Category:\\s*",
+   "drop": "^~?$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe div:-soup-contains('Cuisine:'):not(:has(div:-soup-contains('Cuisine:')))"
+   ],
+   "strip": "^\\s*Cuisine:\\s*",
+   "drop": "^~?$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Prep Time') span.recipe__highlight"
+   ],
+   "drop": "^~$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Cook Time') span.recipe__highlight"
+   ],
+   "drop": "^~$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Total Time') span.recipe__highlight"
+   ],
+   "drop": "^~$"
+  },
+  "image_url": {
+   "css": [
+    "article.article figure.pin-wrapper img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.article figure.pin-wrapper img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

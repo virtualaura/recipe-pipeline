@@ -1,0 +1,76 @@
+{
+ "domain": "oakdell.com",
+ "version": 1,
+ "notes": "JoomRecipe (Joomla) layout, no WP recipe plugin. Ingredients are span.ingredient[itemprop=recipeIngredient] rows in table(s) inside div.JBIngList; group headings are h4 inside div.JBIngList (red-velvet-sheet-cake: Cake, Frosting); single-group pages carry an h4 'Ingredients'. Method in the div.card whose h3 contains 'Directions'. Photo img[src*='/images/com_joomrecipe/']. Times in div.jrTimeBlock blocks labelled Prep/Cook/Wait. No author shown on 3 of 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.JBIngList"
+  ],
+  "rows": "span.ingredient[itemprop=recipeIngredient]",
+  "headings": "h4:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.card:has(h3:-soup-contains('Directions')) .card-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#RecipeListing div.page-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#RecipeListing a:has(img) > img",
+    "div#RecipeListing img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#RecipeListing a:has(img) > img",
+    "div#RecipeListing img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.jrTimeBlock > *:-soup-contains('Prep') span.time-inline-block"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.jrTimeBlock > *:-soup-contains('Cook') span.time-inline-block"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.jrTimeBlock > *:-soup-contains('Wait') span.time-inline-block"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "tr.rowCategory td:not(:-soup-contains('Category:'))",
+    "tr.rowCategory"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "domain": "sportsresearch.com",
+ "version": 1,
+ "notes": "Next.js blog, 92 saved pages, no JSON-LD. Two layouts: div.blog-post-article__content (flat p/li/div) and BlogArticle_middleColumn with div#sectionN. Rows are taken only after a sibling naming Ingredients or 'For the X:'; rows under Directions/Instructions/Method headings are dropped. Some pages hold several recipes, all rows are kept in page order. image_url is empty on 17 of 91 pages with rows; 4 of those were probed, showing no article image (3 with a video iframe, 1 without). Servings and times print as plain paragraphs on some pages; servings filled on 6 of 91.",
+ "ingredients": {
+  "scope": [
+   "div.blog-post-article__content",
+   "[class*=BlogArticle_middleColumn]"
+  ],
+  "rows": ":is(:is(h2,h3,h4,h5,h6,p,div:not([class]):not([id])):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT'),:-soup-contains('ll Need')), p:-soup-contains('For the '):-soup-contains(':')) ~ :is(p:not(li p), div:not(:has(div,p,ul,ol))), :is(:is(h2,h3,h4,h5,h6,p,div:not([class]):not([id])):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT'),:-soup-contains('ll Need')), p:-soup-contains('For the '):-soup-contains(':')) ~ :is(ul,div) :is(li:not(ol li), div:not(:has(div,p,ul,ol)), p:not(li p))",
+  "headings": ":is(h2,h3,h4,h5,h6), p:has(> strong:only-child), p:has(> b:only-child), p:-soup-contains('METHOD'), p:-soup-contains('DIRECTIONS'), p:-soup-contains('INSTRUCTIONS'), p:-soup-contains('Directions:'), p:-soup-contains('Instructions:'), div:-soup-contains-own('Directions:'), div:-soup-contains-own('Instructions:')",
+  "skip_groups": "(?i)^\\s*(directions?|instructions?|method|steps?|preparation|how to|notes?)\\b",
+  "heading_regex": "^(?!Ingredients?\\b|Directions?\\b|Instructions?\\b|Method\\b)(?:\\[Optional\\]\\s*)?([A-Z][^:.]{0,40}):\\s*$",
+  "skip": "(?i)^\\s*(?:(?:ingredients?|directions?|instructions?|method)\\s*:?\\s*|(?:yields?|servings?)\\s*:.{0,30}|makes \\d+ \\w+)$",
+  "row_strip": "^\\s*[-–•]\\s*"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blog-post-article__title",
+    "h1[class*=BlogArticle_blogTitle]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "[class*=blogAuthorTitle]",
+    "[class*=post-article] :-soup-contains-own('Posted by')"
+   ],
+   "strip": "^.*Posted by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.blog-post-article__content img",
+    "[id^=section] img"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Yields:')",
+    "p:-soup-contains('Servings:')",
+    "p:-soup-contains('Makes ')"
+   ],
+   "strip": "^(?:Yields?|Servings?)\\s*:\\s*",
+   "drop": "^.{31,}$"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Prep Time')",
+    "p:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep [Tt]ime\\s*:?\\s*",
+   "drop": "^.{31,}$"
+  },
+  "cook_time": {
+   "css": [
+    "p:-soup-contains('Cook Time')",
+    "p:-soup-contains('Cook time')"
+   ],
+   "strip": "^Cook [Tt]ime\\s*:?\\s*",
+   "drop": "^.{31,}$"
+  },
+  "additional_time": {
+   "css": [
+    "p:-soup-contains('Passive Time')",
+    "p:-soup-contains('Inactive time')"
+   ],
+   "strip": "^(?:Passive Time|Inactive time)\\s*:?\\s*",
+   "drop": "^.{31,}$"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('recipe was created by')"
+   ],
+   "strip": "^.*recipe was created by\\s+|,.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

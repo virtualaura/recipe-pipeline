@@ -1,0 +1,70 @@
+{
+ "domain": "moresmileswitheverybite.com",
+ "version": 1,
+ "notes": "Drupal brand site (PepsiCo snacks), 127 pages, no JSON-LD. Ingredient rows are li.ingredient[itemprop=recipeIngredient] on 127 of 127 pages; group headings are li.ingredient holding b.ingredient-subtitle (on 18 of 127 pages). div.recipe-optional 'Stir-Ins (optional)' holds tips and substitutions, not list rows (4 of 4 checked). Recipe photo is a CSS background-image in div.recipe-image.animated; og:image carries the same photo as an absolute URL on 127 of 127 pages. Author shows as 'Created by: NAME' on 25 of 127 pages. Times and servings sit in div.recipe-info title/content pairs.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.recipe-content > ul"
+  ],
+  "rows": "li.ingredient:not(:has(b.ingredient-subtitle))",
+  "headings": "li.ingredient:has(b.ingredient-subtitle)"
+ },
+ "method": {
+  "css": [
+   "[itemprop='recipeInstructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title.animated"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-rate div.recipe-info-title:-soup-contains('Created by')"
+   ],
+   "strip": "^\\s*Created by:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info div:has(> div.recipe-info-title:-soup-contains('Servings')) > div.recipe-info-content"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info div:has(> div.recipe-info-title:-soup-contains('Prep Time')) > div.recipe-info-content"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info div:has(> div.recipe-info-title:-soup-contains('Cook Time')) > div.recipe-info-content"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info div:has(> div.recipe-info-title:-soup-contains('Total Time')) > div.recipe-info-content"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-categories.animated a"
+   ],
+   "many": true
+  }
+ }
+}

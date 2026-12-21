@@ -1,0 +1,72 @@
+{
+ "domain": "irishheart.ie",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 101 of 101 pages. div.ingredients on 100 of 101 pages; the other page is the listing. Rows are p, some with br lines. Group headings are p > strong on some pages and plain lines ending in a colon on others. Photo is a background-image style in div.head on 100 of 100 recipe pages. Markers 'author', 'Photo', 'photograph', 'Recipe from', 'dapted from', 'ecipe by', 'ecipe courtesy', 'Reprinted' are on 0 of 101 pages.",
+ "ingredients": {
+  "scope": [
+   "div.content-recipe div.ingredients"
+  ],
+  "rows": "p",
+  "headings": "p:has(> strong)",
+  "heading_regex": "^([^\\d].{2,50}?)\\s*:\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.content-recipe div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.head div.info h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.head [style*='wp-content/uploads']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*url\\(['\"]?|['\"]?\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.infos > *:-soup-contains('serves')"
+   ],
+   "strip": "^\\s*serves\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.infos > *:-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.infos > *:-soup-contains('cook time')"
+   ],
+   "strip": "^\\s*cook time\\s*"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

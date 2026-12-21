@@ -1,0 +1,68 @@
+{
+ "domain": "onlyorganic.co.nz",
+ "version": 1,
+ "notes": "Breakdance WordPress build, no JSON-LD. Ingredients sit in a bde-rich-text block inside the column that holds an 'Ingredients' heading; lines are split by <br> inside one or more <p>. The block appears twice (desktop and mobile); the first is taken. Group headings are a div holding a strong. 'Serves:' on 69 of 69 pages, 'Prep time:' 59, 'Cook time:' 59, no total time. Hero photo img.bde-image2-263-106 on 69 of 69, same URL as og:image on 4 checked. 'Recipe by:' on 2 of 69; no photo credit text on 69 of 69.",
+ "ingredients": {
+  "scope": [
+   "div.bde-column:has(> :is(h2,h3,h4,h5):-soup-contains('Ingredients')) div.bde-rich-text"
+  ],
+  "rows": "p, div:has(> strong), h3, h4, h5, h6",
+  "headings": "div:has(> strong), h3, h4, h5, h6, p:has(> strong:only-child)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.bde-column:has(> :is(h2,h3,h4,h5):-soup-contains('Method')) div.bde-rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.bde-image2-263-106",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    ":-soup-contains-own('Recipe by:')"
+   ],
+   "strip": "^Recipe by:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.bde-image2-263-106"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ":-soup-contains-own('Serves:')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ":-soup-contains-own('Prep time:')"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ":-soup-contains-own('Cook time:')"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

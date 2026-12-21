@@ -1,0 +1,102 @@
+{
+ "domain": "bonappetit.com",
+ "version": 8,
+ "notes": "Same Conde Nast platform as epicurious.com; copied from that template. Amount sits in its own element before each row.",
+ "ingredients": {
+  "scope": [
+   "[data-testid=IngredientList]:not(:has([class*=Hed-]:-soup-contains('Nutrition')))"
+  ],
+  "rows": "[class*=Description-]",
+  "headings": "[class*=SubHed-]",
+  "skip": "^(Calories\\b|#+ |Nutritional analysis)|Calories \\(kcal\\)|^\\d+ servings?$",
+  "prefix": "[class*=Amount-]",
+  "skip_groups": "equipment"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[data-testid=ContentHeaderHed]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[data-testid=ContentHeaderLeadAsset] img",
+    "[data-testid=RecipePageLedBackground] picture img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "[data-testid=ContentHeaderLeadAsset] img",
+    "[data-testid=RecipePageLedBackground] picture img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "[data-testid=ContentHeaderLeadAsset] [class*=CaptionCredit-]",
+    "[class*=CaptionCredit-]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    ".accreditation-info [data-testid=BylineName]",
+    "header [data-testid=BylineName]",
+    "ld:author.name"
+   ],
+   "strip": "^By\\s+|,?\\s+(?:(?:CEO|[Cc]hef|[Oo]wner|[Cc]o-owner|[Ff]ounder|[Pp]resident|[Pp]astry [Cc]hef|[Ee]xecutive [Cc]hef)\\s+)?of\\s+.*$",
+   "drop": "^(Photo|Food Styl|Prop Styl)",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "[data-testid=InfoSliceList] li:-soup-contains('Yield') [class*=InfoSliceValue-]"
+   ],
+   "drop": "^\\s*Servings\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "[data-testid=InfoSliceList] li:-soup-contains('Active Time') [class*=InfoSliceValue-]",
+    "[data-testid=InfoSliceList] li:-soup-contains('Prep Time') [class*=InfoSliceValue-]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "[data-testid=InfoSliceList] li:-soup-contains('Cook Time') [class*=InfoSliceValue-]",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "[data-testid=InfoSliceList] li:-soup-contains('Total Time') [class*=InfoSliceValue-]"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    "[class*=CookbookCardContent-] em",
+    "[class*=CookbookCardContent-]",
+    ".container--body-inner p:-soup-contains('Reprinted With Permission From') a"
+   ],
+   "strip": "^.*?\\b(?i:from)\\s+|[.,]?\\s+(?:[Bb]y|[Cc]opyright|©|@)(?:\\s.*)?$|\\.\\s+\\S.*$|[.,]\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".container--body-inner p:-soup-contains('adapted from'), .container--body-inner p:-soup-contains('recipe from')"
+   ],
+   "strip": "^.*?\\b(?:adapted|recipe) from\\s+(?:(?:chef|cookbook|author|writer|and)\\s+)*|(?:’s|'s)\\s.*$|\\s+is\\s.*$|\\s*[,.;:—(].*$",
+   "drop": "→",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "[class*=RecipePageTagCloud-] a.tag"
+   ],
+   "many": true
+  }
+ }
+}

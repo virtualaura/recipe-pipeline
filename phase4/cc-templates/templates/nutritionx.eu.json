@@ -1,0 +1,50 @@
+{
+ "domain": "nutritionx.eu",
+ "version": 1,
+ "notes": "Magento shop with WordPress-fed Nutrition Hub. Recipe body is free-form div.post-content: intro p, a heading (p or h4 'Ingredients'), ul list(s), method as ol or p. No JSON-LD. Hero image in div.banner-section figure; author in a 'Written by' box.",
+ "ingredients": {
+  "scope": [
+   "div.post-view div.post-content"
+  ],
+  "rows": "ul > li",
+  "headings": "p:has(+ ul), h2:has(+ ul), h3:has(+ ul), h4:has(+ ul), h5:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.post-view div.post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.banner-section h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-view [class*='author'] p + p"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.post-content > :is(p, h2, h3, h4, h5):is(:-soup-contains('erves'), :-soup-contains('akes'), :-soup-contains('ortions')):has(+ ul)"
+   ],
+   "strip": "^.*?(?:[Ss]erves|[Mm]akes|\\()\\s*:?\\s*(?:[Ss]erves|[Mm]akes)?\\s*:?\\s*|\\s*\\)?\\s*:?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.banner-section figure img:not(div.post-view img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

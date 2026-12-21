@@ -1,0 +1,48 @@
+{
+ "domain": "littlemissalmondmeal.com",
+ "version": 1,
+ "notes": "Wix blog, no JSON-LD. Recipe body in [data-hook=post-description]. 33 of 55 pages hold ingredients in tables (one table per group, header row INGREDIENTS QUANTITY, group headings as h2-h6 before each table or as a row inside it). 22 pages have no table: ingredients are plain p lines, method steps are li; on those pages rows are p outside li, with long prose and numbered lines skipped. Author from [data-hook=user-name] (Christean N.) on 6 of 6 probed pages. Servings from a Yield/Serves line on 6 of 8 probed pages.",
+ "ingredients": {
+  "scope": [
+   "[data-hook=post-description]"
+  ],
+  "rows": "tr, :scope:not(:has(table)) p:not(li p)",
+  "headings": "h2, h3, h4, h5, h6",
+  "skip_groups": "^(?:.{70,}|Note\\b.*|Time Flow|Video Summary|VIDEO SUMMARY|Alternatives|.*\\b(?:minutes|hours?|later)\\b.*)$",
+  "skip": "^[\\s\\u200b]*$|^\\s*\\d{1,2}(?::\\d{2})?\\s*[ap]m\\b|^\\s*(?:Mix|Cover|Do|Rest|Leave|Bake|Remove|Place|Store|Pre|Add|Ladle|Carefully|Perform|Lightly|Serve|Line|Fill|Make|Glaze|Weight|Flatten|Season|Rub|Cut|Slice|Strain|Transfer|Heat|I|My|The|At|This|In|If|You|When|Dough|Meanwhile|Alternatively|Common|What|Why|How|Well|An)\\b.*[.!?:]\\s*$|^\\s*INGR?R?EDIENTS?\\b.*\\b(?:QUANTITY|RECIPE|PERCENTAGE)|^\\s*TOTAL WEIGHT\\b|^\\s*\\d+\\s*\\.\\s|^\\s*(?:Method|METHOD|Assembly|ASSEMBLY|RECIPE|Recipe)\\s*:?\\s*$|^.{140,}$|^\\s*(?:Yield|Serves|SERVES|Note|note|Makes|Enough for|Duration|Baking Pan|Loaf Tin|Preparation time|Baking Time)\\b"
+ },
+ "method": {
+  "css": [
+   "[data-hook=post-description] li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[data-hook=post-title]",
+    "h1.H3vOVf"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "[data-hook=user-name]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "[data-hook=post-description] :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Serves'), :-soup-contains('SERVES'), :-soup-contains('Yield:'), :-soup-contains('YIELD'))"
+   ],
+   "strip": "^\\s*(?:Serves|SERVES|Yield|YIELD)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

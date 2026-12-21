@@ -1,0 +1,57 @@
+{
+ "domain": "tastesafari.co.ke",
+ "version": 1,
+ "notes": "WordPress posts, no JSON-LD. Recipe in div.tabs_container: div.tab_content#tab1 ingredients (mixed p, ul li and bare text with br; group headings as plain p lines), #tab2 method.",
+ "ingredients": {
+  "scope": [
+   "div.tabs_container"
+  ],
+  "rows": "div.tab_content#tab1",
+  "split_br": true,
+  "skip": "^\\s*(?:Serves|Makes)\\b[^,]{0,30}$|^\\s*$",
+  "heading_regex": "^\\s*((?:For|To serve)\\b[^\\d:,]{1,40}?(?=\\s*:?\\s*$)|[A-Z][^\\d:,]{1,35}?(?=\\s*:\\s*$))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.tab_content#tab2"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.highlight2:-soup-contains('Serves')",
+    "div.post-content *:is(:-soup-contains('Serves'), :-soup-contains('Makes')):not(:has(*:is(:-soup-contains('Serves'), :-soup-contains('Makes'))))"
+   ],
+   "drop": "^(?!\\s*(?:Serves|Makes)\\b).*$|^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.post > img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.post > img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.post-content p:-soup-contains('Pic Credit')"
+   ],
+   "strip": "^\\s*Pic Credit\\s*:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

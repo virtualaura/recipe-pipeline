@@ -1,0 +1,50 @@
+{
+ "domain": "shop.modernwomenshealth.com",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD on 63 of 63 pages. Ingredients are one div.entry-content > p starting 'Ingredients:' or 'INGREDIENTS:' with <br> lines; on some pages the list continues in further <p> before the 'Directions' <p>; on herb-crusted-beef-tenderloin the heading is its own <p> and the list is the next <p>. Sub-groups are inline lines such as 'For the salsa:'. 6 of 63 pages are prose-only with no ingredient list (colorful-cauliflower layout). No recipe photo, featured image or og:image on 63 of 63 pages (only logos). No servings or times shown. Author is the post-author block 'modernwomenshealth' on every page.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":scope > p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')), :scope > p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ p:has(~ p:is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'))), :scope > p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')):not(:has(br)) + p:not(:-soup-contains('Directions'))",
+  "heading_regex": "^\\s*(?!(?i:ingredients|directions)\\b)(?:For )?(?:the )?([^:]{2,40}):\\s*$",
+  "split_br": true,
+  "skip": "^\\s*(?i:Ingredients)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p:-soup-contains('Directions')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.wp-block-post-author__name"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-category a"
+   ],
+   "many": true,
+   "drop": "^All Recipes$"
+  }
+ }
+}

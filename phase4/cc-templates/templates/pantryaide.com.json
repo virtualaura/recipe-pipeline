@@ -1,0 +1,83 @@
+{
+ "domain": "pantryaide.com",
+ "version": 1,
+ "notes": "Rails app, one layout on all sampled pages. Ingredient card div.bg-white.rounded-xl.shadow-sm with h2 'Ingredients (for N servings)' and ul.divide-y > li rows; no group headings seen. Instructions card has the method. Recipe photo is an active_storage img on 15 of 121 pages (count '<img'); og:image is the site logo. Byline 'By USER' in div.flex.items-center.text-sm. Prep/Cook/Total shown as 'Prep: N mins' spans.",
+ "ingredients": {
+  "scope": [
+   "div.bg-white.rounded-xl.shadow-sm:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul.divide-y > li"
+ },
+ "method": {
+  "css": [
+   "div.bg-white.rounded-xl.shadow-sm:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.flex.items-center.text-sm > span.flex.items-center:-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "h2:-soup-contains('Ingredients') span:-soup-contains('servings')",
+    "h2:-soup-contains('Ingredients')"
+   ],
+   "strip": "^.*\\(for\\s+|\\s*servings?\\)?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "span:-soup-contains('Prep:'):not(:has(span:-soup-contains('Prep:')))"
+   ],
+   "strip": "^\\s*Prep:\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "cook_time": {
+   "css": [
+    "span:-soup-contains('Cook:'):not(:has(span:-soup-contains('Cook:')))"
+   ],
+   "strip": "^\\s*Cook:\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "total_time": {
+   "css": [
+    "*:-soup-contains('Total:'):not(:has(*:-soup-contains('Total:')))"
+   ],
+   "strip": "^\\s*Total:\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "image_url": {
+   "css": [
+    "main img[src*='active_storage']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main img[src*='active_storage']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

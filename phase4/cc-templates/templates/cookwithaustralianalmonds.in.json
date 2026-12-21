@@ -1,0 +1,77 @@
+{
+ "domain": "cookwithaustralianalmonds.in",
+ "version": 1,
+ "notes": "WordPress theme with gt-* classes, no recipe plugin; 50 saved pages: 47 recipes, 3 archive listings (recipe-serving, recipe-cooking-time, category) with no ingredient card. The card list div.gt-recipe-ingredients ul > li (amount div.gt-title + food div.gt-desc) has no group headings on any sampled page. On 4 of 47 recipes the post body (div.gt-item-content) carries a full 'INGREDIENTS' list in <p>/<br> lines with '(For X)' / 'For X' section headings; on 2 of them (badam-royale, almond-halwa-pie) the card holds only the first section or nothing, so a body with an 'INGREDIENTS' paragraph takes precedence and the Method group is dropped. Servings li.gt-serving on 34 of 47 recipes; the 'N Person(s)' quantity widget is a scaler default on every page, not the servings. Author is the gt-author box name ('Garry' on 47 of 47). No photo credit on any page. Hero photo div.gt-recipe-overview-box div.gt-image img on 47 of 47.",
+ "ingredients": {
+  "scope": [
+   "div.gt-item.gt-item-content:has(p:-soup-contains('INGREDIENTS'))",
+   "div.gt-recipe-ingredients"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^\\(?((?:INGREDIENTS|Ingredients|For\\s.{2,40}?|Method|METHOD|Instructions|INSTRUCTIONS|Directions|Preparation|Method of Preparation))\\)?\\s*:?$",
+  "skip_groups": "^(?:Method|METHOD|Instructions|INSTRUCTIONS|Directions|Preparation|Method of Preparation)",
+  "skip": "^(?:INGREDIENTS|Ingredients)\\s*:?$|^(?!.*\\d)(?:\\S+\\s+){11,}\\S+$|^[a-z]+\\.$"
+ },
+ "method": {
+  "css": [
+   "div.gt-item.gt-item-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.gt-recipe-overview-box h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.gt-recipe-overview-box div.gt-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.gt-recipe-overview-box div.gt-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.gt-author-desc > :first-child"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.gt-serving"
+   ],
+   "strip": "\\s*Serving$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "li.gt-cooking-time"
+   ],
+   "strip": "\\s*Cooking Time$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li.gt-cuisine"
+   ],
+   "strip": "\\s*Cuisine$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.gt-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

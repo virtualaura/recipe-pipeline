@@ -1,0 +1,73 @@
+{
+ "domain": "fast-ed.com.au",
+ "version": 1,
+ "notes": "Soledad WordPress theme, no JSON-LD on 96 of 96 pages. Ingredients sit in one or more ul.ingredients under h4.ingredients-heading; group headings are li with only a strong child. Times and servings sit in one paragraph under h4.instructions-heading on 57 of 96 pages (49 Serves, 8 Makes); the other 39 pages print none.",
+ "ingredients": {
+  "scope": [
+   "div.inner-post-entry div:has(> h4.ingredients-heading)"
+  ],
+  "rows": "ul.ingredients li",
+  "headings": "ul.ingredients li:has(> strong:only-child)"
+ },
+ "method": {
+  "css": [
+   "div.inner-post-entry div:has(> h4.instructions-heading)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.header-standard span.author-italic.author"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div:has(> h4.instructions-heading) p:-soup-contains('Serves:')",
+    "div:has(> h4.instructions-heading) p:-soup-contains('Makes:')"
+   ],
+   "strip": "^[\\s\\S]*?(?:Serves|Makes):\\s*|\\s+(?:\\w+ time|Serves|Makes)\\s*:[\\s\\S]*$|\\s+\\d+\\s+(?-i:[A-Z][a-z]+)\\s[\\s\\S]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> h4.instructions-heading) p:-soup-contains('Preparation time:')"
+   ],
+   "strip": "^[\\s\\S]*?Preparation time:\\s*|\\s+(?:\\w+ time|Serves|Makes)\\s*:[\\s\\S]*$|\\s+\\d+\\s+(?-i:[A-Z][a-z]+)\\s[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> h4.instructions-heading) p:-soup-contains('Cooking time:')"
+   ],
+   "strip": "^[\\s\\S]*?Cooking time:\\s*|\\s+(?:\\w+ time|Serves|Makes)\\s*:[\\s\\S]*$|\\s+\\d+\\s+(?-i:[A-Z][a-z]+)\\s[\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

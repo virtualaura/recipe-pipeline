@@ -1,0 +1,61 @@
+{
+ "domain": "surekhasadana.com",
+ "version": 1,
+ "notes": "Elementor pages, no JSON-LD, no recipe plugin (wprm on 1 of 77). Ingredients are li items in widgets following an 'Ingredients' heading widget, inside one div.e-con-inner; sub-groups are further heading widgets (Garnishing, Spices & herbs). Single-recipe pages end the list at an 'Instructions' heading (method sub-headings follow it); multi-recipe pages (sauce-and-dips, calcium-shots) repeat title/Ingredients/Method heading triples, so 'Method' groups are dropped via skip_groups. No visible author or 'By' line on 77 of 77 pages; no image credit. Servings/prep/cook as label+value widgets on 10 of 72 recipe pages. 5 pages give no rows (recipes listing and pages without an Ingredients heading).",
+ "ingredients": {
+  "scope": [
+   "div.e-con-inner:has(> div.elementor-widget-heading:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.elementor-widget-heading:-soup-contains('Ingredients') ~ div:not(.elementor-widget-heading):not(div.elementor-widget-heading:-soup-contains('Instructions') ~ div) li",
+  "headings": "div.elementor-widget-heading:-soup-contains('Ingredients'), div.elementor-widget-heading:-soup-contains('Ingredients') ~ div.elementor-widget-heading:not(div.elementor-widget-heading:-soup-contains('Instructions') ~ div)",
+  "skip_groups": "^\\W*(Method|Instructions?|Notes?|Directions?|Preparation|Calories|Nutrition|Benefits|Health benefits|Tips?|My Kitchen)\\b"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-heading:is(:-soup-contains('Instructions'), :-soup-contains('Method')) ~ div.elementor-widget-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-heading:not(:has(div.elementor-widget)):-soup-contains('Serving') + div",
+    "div.elementor-widget:not(:has(div.elementor-widget)):-soup-contains('Serving') + div"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-widget:not(:has(div.elementor-widget)):-soup-contains('Prep Time') + div"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget:not(:has(div.elementor-widget)):-soup-contains('Cooking Time') + div"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-image img[class*='wp-image']:not([src*='Logo']):not([src$='.svg'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-image img[class*='wp-image']:not([src*='Logo']):not([src$='.svg'])"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

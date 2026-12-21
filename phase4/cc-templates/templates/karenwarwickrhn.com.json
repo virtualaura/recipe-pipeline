@@ -1,0 +1,42 @@
+{
+ "domain": "karenwarwickrhn.com",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD on 176 of 176 pages. Single posts carry div.blog-comment-area (122 of 176); archives, previous/N, category and recipes.html listings do not and give no rows. Ingredients are ul > li inside div.blog-content, method is ol; group headings are strong text ('Ingredients for the Dressing'). No byline (blog-author on 0 of 176) and no photo credit (0 of 176). Servings appear only in intro prose or headings.",
+ "ingredients": {
+  "scope": [
+   "html:has(div.blog-comment-area) div.blog-post div.blog-content"
+  ],
+  "rows": "ul > li",
+  "headings": "strong:not(li strong)",
+  "skip_groups": "^\\s*(?:Method|Directions|Instructions|Notes?)\\b",
+  "skip": "^\\W*Note\\s*:"
+ },
+ "method": {
+  "css": [
+   "html:has(div.blog-comment-area) div.blog-post div.blog-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "html:has(div.blog-comment-area) h2.blog-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(div.blog-comment-area) div.blog-content div.wsite-image img",
+    "html:has(div.blog-comment-area) div.blog-content img.galleryImage"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "domain": "simplysissom.com",
+ "version": 1,
+ "notes": "WordPress Feast theme + Tasty Recipes card (ingredients body on 63 of 64 pages; batch-prep-grab-n-go-smoothies has no card). Group headings are h4 inside the ingredients body (h4 on 4 of 4 pages counted). Card image on 60 of 64 pages; og:image used for the photo. Author 'Bailey Sissom' in the card author line.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li:not(:has(li)), p:has(br)",
+  "split_br": true,
+  "headings": "h4, li > p",
+  "skip_groups": "^\\s*(Equipment|Tools)\\b",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions-body",
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ],
+   "drop": "^0+( hours?| minutes?)?$"
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

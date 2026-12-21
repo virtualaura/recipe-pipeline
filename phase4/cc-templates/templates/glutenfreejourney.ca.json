@@ -1,0 +1,95 @@
+{
+ "domain": "glutenfreejourney.ca",
+ "version": 1,
+ "notes": "glutenfreejourney.ca: WP Recipe Maker (WPRM) card on 56 of 56 pages, adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient, group headings h4.wprm-recipe-group-name (strawberry-ice-cream, sandwich-bread). Times sit in div.wprm-recipe-block-container with prep_time/cook_time/total_time/custom_time spans; the time text doubles the unit ('20 minutes minutes'), stripped. custom_time is a labelled extra time (Rise Time, Chilling Time) mapped to additional_time. No .wprm-recipe-author on sampled pages; meta author 'Gluten Free Journey' is not printed on the page, so author is absent. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:minutes?|hours?|mins?|days?)(?=\\s+(?:minutes?|hours?|mins?|days?)\\b)",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:minutes?|hours?|mins?|days?)(?=\\s+(?:minutes?|hours?|mins?|days?)\\b)",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-custom_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:minutes?|hours?|mins?|days?)(?=\\s+(?:minutes?|hours?|mins?|days?)\\b)",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:minutes?|hours?|mins?|days?)(?=\\s+(?:minutes?|hours?|mins?|days?)\\b)",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

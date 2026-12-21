@@ -1,0 +1,58 @@
+{
+ "domain": "breville.co.uk",
+ "version": 1,
+ "notes": "Salesforce Commerce content assets, no JSON-LD on 67 of 67 pages. Recipe card is div.recipes: h1 name, h2 'Serves N'/'Makes N', h2 Ingredients then one ul of li>p rows, h2 Method then p. One recipe photo (img inside div.recipes, Sites-breville-uk-Library) on 64 of 64 recipe pages; no author or photo credit on any sampled page; no group headings (no second ul on 64 pages). 3 of 67 pages are listings (recipes/, collection index, sorted dessert listing) and give no rows. Category comes from og:title 'Name | Dessert Recipe'.",
+ "ingredients": {
+  "scope": [
+   "div.recipes"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul > li"
+ },
+ "method": {
+  "css": [
+   "div.recipes h2:-soup-contains('Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipes h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipes h2:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipes img[src*='Sites-breville-uk-Library']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipes img[src*='Sites-breville-uk-Library']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "^.*\\|\\s*|\\s+Recipe\\s*$",
+   "drop": "^Recipes?$|^$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "domain": "efinditnow.com",
+ "version": 1,
+ "notes": "Static blog with itemprop markup and no JSON-LD on 95 of 95 pages. recipes.html is the only listing page (no itemprop=recipeIngredient, gives no rows). Group headings are plain rows inside the list, in uppercase (lemon-bars CRUST, FILLING) or mixed case (nothing-bundt-cake-copycat For the Frosting, garlic-knots Garlic Topping). Servings and source are free text in the description block; recipeYield markup is absent on 95 of 95 pages. Image credit is a camera icon link with no printed name, so the link target is captured.",
+ "ingredients": {
+  "scope": [
+   "ul[itemprop=ingredients]"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "heading_regex": "^(For\\s+(?:the\\s+)?[A-Za-z ]{2,30}|[A-Z][A-Z &'/-]{2,}|(?:[A-Z][a-z]+\\s+)?(?:Cake|Topping|Frosting|Filling|Icing|Glaze|Crust|Sauce|Dough)):?$"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "[itemprop=description] p:is(:-soup-contains('Makes '), :-soup-contains('Serves '), :-soup-contains('Yield:'), :-soup-contains(' servings'), :-soup-contains('For one '))"
+   ],
+   "strip": "^.*?(?=\\b(?:Makes|Serves|Yield:|\\d+\\s+servings|For one)\\b)|\\.?\\s+(?:Recipe courtesy|from)\\b.*$|\\.\\s*$",
+   "drop": "^.{60,}$"
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span[itemprop=recipeCuisine]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "[itemprop=description] p:is(:-soup-contains('courtesy'), :-soup-contains('dapted'), :-soup-contains('Serves 4 from'), :-soup-contains('©')):not(:-soup-contains('Cookbook'))"
+   ],
+   "strip": "^.*?(?:courtesy(?:\\s+(?:from|of))?|dapted[^.]*?\\bfrom|Serves\\s+\\d+\\s+from|©)\\s+|\\s+(?:Makes|Serves|NOTES|For one|\\d+\\s+servings)\\b.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "[itemprop=description] p:-soup-contains('Cookbook')"
+   ],
+   "strip": "^.*?\\bfrom\\s+[“\"]?|[”\"]?\\s*\\(.*$|[”\"]?\\.?\\s*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.xs-p2 > a.right"
+   ],
+   "take": "attr:href"
+  }
+ }
+}

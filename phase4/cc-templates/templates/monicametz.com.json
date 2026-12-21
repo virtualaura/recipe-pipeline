@@ -1,0 +1,78 @@
+{
+ "domain": "monicametz.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe post type, no JSON-LD on 203 of 203 pages. 97 /recipes/ pages carry section.recipe-ingredients with one ul of li.recipe-ingredients--item rows; no group headings or non-item children found in the section on sampled pages. 106 /recipe_tag/ archive listings have no ingredient section. Hero photo is picture.post-image--maximus (srcset); servings in h3.recipe-yield--title on 91 of 97 recipe pages. No visible author byline, no times, no image credit. Sources appear only in intro prose on about 9 pages.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-ingredients"
+  ],
+  "rows": "li.recipe-ingredients--item"
+ },
+ "method": {
+  "css": [
+   "section.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "picture.post-image--maximus img",
+    "picture.post-image--maximus source",
+    "ul.recipe-images img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "picture.post-image--maximus img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h3.recipe-yield--title"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article header.entry-header p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'))",
+    "article div.entry-body p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^.*\\bfrom\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

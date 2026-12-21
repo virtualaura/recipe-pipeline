@@ -1,0 +1,51 @@
+{
+ "domain": "alisoneroman.com",
+ "version": 1,
+ "notes": "Ghost site. Recipe body in section.gh-content: yield p, intro, h2#ingredients, group-heading p and ul lists, h2#preparation, ol method. Paywalled pages show only a subscribers-only notice and no h2#ingredients.",
+ "ingredients": {
+  "scope": [
+   "section.gh-content:has(> h2#ingredients)"
+  ],
+  "rows": "h2#ingredients ~ ul:not(h2#preparation ~ ul) > li, h2#ingredients ~ p:not(h2#preparation ~ p)",
+  "headings": "h2#ingredients ~ p:not(h2#preparation ~ p)"
+ },
+ "method": {
+  "css": [
+   "h2#preparation ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.gh-article-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a.gh-head-logo"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.gh-content > p:is(:-soup-contains('YIELD'), :-soup-contains('SERVES'), :-soup-contains('MAKES'))",
+    "section.gh-content > :not(ul):not(ol):not(h2#ingredients ~ *):is(:-soup-contains('Makes '), :-soup-contains('Serves '))"
+   ],
+   "strip": "^\\s*(?:YIELD|SERVES|MAKES)\\s*[—–:-]*\\s*",
+   "drop": "^.{80,}$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

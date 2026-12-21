@@ -1,0 +1,104 @@
+{
+ "domain": "canadianfoodfocus.org",
+ "version": 1,
+ "notes": "canadianfoodfocus.org: WP Recipe Maker card (adapted from the mydailymoment.com WPRM starter). 291 pages; WPRM ingredient container on 287, none on 4 (articles and roundups). Groups .wprm-recipe-group-name on some pages. Author .wprm-recipe-author on most pages. The span.wprm-recipe-cuisine is labelled 'Preparation:' (cooking method) on 287 of 287; no 'Cuisine:' label on any page, so recipe_cuisine is declared absent. Recipe photo: section#page-header img (same file as og:image). Source: content paragraph 'Recipe (and image) courtesy of X'. Book reprints: figcaption on a book-cover figure ('Courtesy of BOOK by ...', '... from BOOK, copyright ...', 'Excerpted from BOOK by ...'), which also carries 'Image credit:' / 'Photography by' / 'Photo credit'.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.page-header-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "section#page-header img",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section#page-header img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('ecipe courtesy of'), :-soup-contains('ecipe and image courtesy of'), :-soup-contains('ecipe and photo courtesy of'))"
+   ],
+   "strip": "^.*?[Cc]ourtesy of\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "figcaption:-soup-contains('eprinted')",
+    "figcaption:-soup-contains('xcerpted from')"
+   ],
+   "strip": "^(?:Recipe\\s+)?(?:[Cc]ourtesy of\\s+|.*?\\b(?:from|From)\\s+)|(?:\\s+by\\s+|,\\s*copyright|\\s*©|\\s*\\|).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('mage courtesy of'), :-soup-contains('hoto courtesy of'))",
+    "figcaption:is(:-soup-contains('mage credit'), :-soup-contains('hoto credit'), :-soup-contains('Photography by'), :-soup-contains('photographs by'))"
+   ],
+   "strip": "^.*(?:[Cc]ourtesy of\\s+(?:the\\s+)?|[Ii]mage credit:?\\s*|[Pp]hoto credit:?\\s*|Photography by\\s+|[Pp]hotographs by\\s+)|\\.\\s*$|(?:\\s*©|\\s*\\||\\s+Recipe creator|\\s+from\\s).*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

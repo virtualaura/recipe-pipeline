@@ -1,0 +1,79 @@
+{
+ "domain": "recipetop.com",
+ "version": 1,
+ "notes": "Custom theme. 434 of 436 pages carry section#recipe-card with div.ingredients-section > ul.ingredients-list > li.ingredient-item (no group markup on any page); 2 pages are listing pages (/recipes/page-N/) with no recipe card. The narrative above the card repeats ingredients in prose lists and tables, so scope is the card only. Times and servings sit in div.recipe-timing div.time-item (label + span.time-value); no total time shown on 2 of 2 inspected pages. Category and cuisine in span.rc-tag. Author in div.meta-info a. Main photo figure.main-image img; no photo credit markup on any page.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card div.ingredients-section"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card div.instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Total')) span.time-value"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Category')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-intro figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-intro figure.main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

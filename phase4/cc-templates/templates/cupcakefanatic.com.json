@@ -1,0 +1,41 @@
+{
+ "domain": "cupcakefanatic.com",
+ "version": 1,
+ "notes": "Old WordPress blog, mixed recipe markup. Count over 244 pages: 69 pages have no ingredient markup (plain p with br, ul li or leaf div lines in div.entry-content); 62 use the word ingredient with no plugin markup; about 34 use zlrecipe, 29 use ERS, 4 use WPRM. The fallback scope is div.entry-content. Rows are every li, p and leaf div there, split at br. Method steps and intro prose are dropped by skip: numbered steps, lines starting with an imperative verb, and lines of 80+ chars with two sentences that do not start with an amount. Group headings come from h3/h4, div.ingredient-label, WPRM group names, and heading_regex (lines ending in ':', in parentheses, or starting 'For '). Headings without a colon, such as 'Cupcakes' and 'Icing', stay untagged rows. In the 150-page try, a content photo was shown on 71 of 149 pages; image_url is absent on the others. Author 'Pam' (span.author-name) was on 149 of 149. No servings or credit element was found.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li:not(.wp-show-posts-single *, .jp-relatedposts *, .sharedaddy *, #zlrecipe-instructions-list *, .ERSInstructions *), p:not(.wp-show-posts-single *, .jp-relatedposts *, .sharedaddy *, li *), div:not(:has(div, p, li, ul, ol)):not(.wp-show-posts-single *, .jp-relatedposts *, .sharedaddy *, li *)",
+  "headings": "div.wprm-recipe-group-name, h3:not(.wp-show-posts-single *):not(:-soup-contains('You might like')), h4:not(.wp-show-posts-single *), div.ingredient-label",
+  "split_br": true,
+  "heading_regex": "^(?!You might like)(?=\\(.*\\)$|.*:$|For\\s)\\(?([^:()\\d][^:()]{1,48}?)\\)?:?\\s*$",
+  "skip": "^(?:\\[/?fusion_|You might like these|\\(?\\d{1,2}[.)]\\s+[A-Z][a-z]|(?:Prepare|Top|Lower|Preheat|In an?|Add|Beat|Combine|Mix|Stir|Pour|Bake|Divide|Allow|Let|Repeat|While|When|Place|Spoon|Fill|Remove|Whisk|Sift|Fold|Line|Using|Use|Frost|Cool|Transfer|Melt|Heat|Bring|Pipe|Gently|Slowly|Then|Once|Blend|Chill|Set|Turn|Scoop|Drizzle|Sprinkle|Garnish|Refrigerate|Store|Makes|Yield|Recipe|Source|Adapted|Enjoy|I |This |These |It |If |My |We |You )\\b.*[a-z]{2,}.*\\s\\w+\\s\\w+|\\*\\*)|^(?![\\d½¼¾⅓⅔⅛–-])(?=.{80,})(?=.*[a-z][.!?]\\s+[A-Z])"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']:not(.wp-show-posts-single img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

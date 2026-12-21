@@ -1,0 +1,73 @@
+{
+ "domain": "justgotochef.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD. 117 of 127 saved pages are /ingredients/ or /products/ pages (h1 in div.product-detail-div, no div.ingDiv) and give no rows; 10 are /recipes/ pages. Recipe ingredients: div.ingDiv li.tooltips, each with a span holding name and amount; the tooltip description is excluded. Prep time, cook time and servings are the three children of div.recipe-time. Author is the h4 in the div.recipe-user-badge inside div.product-detail-div. It is empty on curd-rice-1. The other 8 badges per page belong to related-recipe cards. Recipe photo in div.Recipe-detail-img. Method follows the 'Methods' heading.",
+ "ingredients": {
+  "scope": [
+   "div.ingDiv"
+  ],
+  "rows": "li.tooltips > div.tooltip-inr > span"
+ },
+ "method": {
+  "css": [
+   "div:has(> *:-soup-contains-own('Methods')) + *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail div.product-detail-div h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.product-detail-div div.recipe-user-badge h4"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-time > *:nth-of-type(3)"
+   ],
+   "strip": "^\\s*serves\\s*:\\s*",
+   "drop": "^\\s*0?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-time > *:nth-of-type(1)"
+   ],
+   "strip": "^\\s*Prep time\\s*:\\s*",
+   "drop": "^\\s*(0+|0:00|0+\\s*mins?)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-time > *:nth-of-type(2)"
+   ],
+   "strip": "^\\s*cook time\\s*:\\s*",
+   "drop": "^\\s*(0+|0:00|0+\\s*mins?)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.Recipe-detail-img img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.Recipe-detail-img img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

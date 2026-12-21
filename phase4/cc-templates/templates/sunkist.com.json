@@ -1,0 +1,71 @@
+{
+ "domain": "sunkist.com",
+ "version": 1,
+ "notes": "Craft CMS site, no recipe plugin. 187 pages: 185 recipes, 2 citrus product pages (our-citrus/*) with no ingredient list. Ingredients are li rows in div.body-text.md:w-1/3 of the two-column section; group headings are h3 in that column (h2 'Ingredients' is the column title). Method is the sibling column. Author is the element after the header h1 ('By ...' or 'Recipe by ...') on 162 of 185 pages, absent on the rest. Prep/Cook/Total/Serves are labelled items in div.pb-5.border-b.border-navy-700; Serves on 185 of 185. Hero photo is the header img (185 of 185). No photo credit found ('Photo' marker on 6 pages not checked as a credit).",
+ "ingredients": {
+  "scope": [
+   "div.space-y-5.md\\:space-y-0.md\\:flex > div.body-text.md\\:w-1\\/3"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.space-y-5.md\\:space-y-0.md\\:flex > div:not(.md\\:w-1\\/3)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.w-full.mt-10 h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.w-full.mt-10 h1 + *"
+   ],
+   "strip": "^(?:Recipe\\s+)?[Bb]y\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.pb-5.border-b.border-navy-700 :-soup-contains-own('Serves:')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.pb-5.border-b.border-navy-700 :-soup-contains-own('Prep:')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.pb-5.border-b.border-navy-700 :-soup-contains-own('Cook:')"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.pb-5.border-b.border-navy-700 :-soup-contains-own('Total:')"
+   ],
+   "strip": "^Total:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "header.w-full.mt-10 img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "header.w-full.mt-10 img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

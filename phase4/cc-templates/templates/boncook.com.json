@@ -1,0 +1,67 @@
+{
+ "domain": "boncook.com",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 321 of 321 pages; wprm markup on 5 only. Ingredient list is the text-editor widget data-id 5770773 (321 of 321); a separate div.productlink widget lists shop products and equipment and is not used. Rows are leaf li; some pages nest a ul inside an li (thai-citrus-chicken-veggie-bowl, lemon-cranberry-tart), so outer li are skipped; some pages use p with br instead of li (broccoli-salad; split_br), which cut no-row pages from 13 to 4 of 321. Group headings are p inside the widget; intro prose p (contains '. ') is not a heading. Recipe photo is the post-featured-image widget (315 of 321); one page shows only the vegetarian category icon there. No author byline; author only in titles like 'Almond Roca by Leslie Burnett'. Servings and times are plain p lines ('Serves 6', 'Yield: 10-12 servings', 'Prep Time: 10 Minutes'), servings on 181 of 317 recipe pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-5770773"
+  ],
+  "rows": "li:not(:has(li)), div.elementor-widget-container:not(:has(li)) p",
+  "headings": "div.elementor-widget-container:has(li) p:not(:-soup-contains('. ')), h3, h4, h5",
+  "split_br": true,
+  "heading_regex": "^((?:[A-Z][\\w’'&\\- ]{0,40})?Ingredients?\\s*:?|[^\\d½¼¾⅓⅔⅛]{2,40}:)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-text-editor:has(ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image img:not([src*='/2023/03/vegetarian-'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "h1.elementor-heading-title:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:is(:-soup-contains('Serves'), :-soup-contains('Yield'), :-soup-contains('Servings'))"
+   ],
+   "strip": "^[\\s\\S]*?(?=Serves)|^[\\s\\S]*?(?:Yield|Servings)\\s*:?\\s*|\\s*(?:Prep|Cook|Total|Bake|Chill)\\s*Time[\\s\\S]*$"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^[\\s\\S]*?Prep Time\\s*:?\\s*|\\s*(?:Cook Time|Total Time|Bake Time|Serves|Yield|Servings)[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^[\\s\\S]*?Cook Time\\s*:?\\s*|\\s*(?:Prep Time|Total Time|Bake Time|Serves|Yield|Servings)[\\s\\S]*$"
+  },
+  "total_time": {
+   "css": [
+    "p:-soup-contains('Total Time')"
+   ],
+   "strip": "^[\\s\\S]*?Total Time\\s*:?\\s*|\\s*(?:Prep Time|Cook Time|Bake Time|Serves|Yield|Servings)[\\s\\S]*$"
+  }
+ }
+}

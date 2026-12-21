@@ -1,0 +1,55 @@
+{
+ "domain": "therecipefinder.com",
+ "version": 1,
+ "notes": "WordPress Beaver Builder theme, no recipe plugin, no JSON-LD (0 of 169 pages). Recipe text sits as plain children of div.fl-post-content in three layouts: one p split by br starting 'Ingredients:' then a p 'Method:'/'Instructions:' (most pages); untitled p blocks (leek-and-potato-fritters, keylime-cheesecake); h4 'What You Need' + ul/ol then h4 'Make It' + ol (guilt-free-brownies, effortless-slow-cooker-roast-beef). Rows stop at the first Method/Instructions/Directions/Make It element; lists after an 'Options' heading are kept. Group headings are plain lines ending in ':' (Dressing:, Crust Ingredients:). No author byline on any sampled page (0 of 169 fl-post-meta outside attachment pages). Servings only as a 'Serves N' line in the content (29 of 169). Content photos on 43 of 165 pages with rows; the rest show no recipe photo. 4 attachment pages carry no recipe.",
+ "ingredients": {
+  "scope": [
+   "div.fl-post-content"
+  ],
+  "rows": "div.fl-post-content > :is(ul,ol) > li:not(:is(p,h2,h3,h4,h5):is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Make It')) ~ * li), div.fl-post-content > p:not(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Make It'), :-soup-contains('Copyright ©')):not(:is(p,h2,h3,h4,h5):is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Make It')) ~ *), div.fl-post-content > :is(p,h2,h3,h4,h5):-soup-contains('Options') ~ :is(ul,ol) > li, div.fl-post-content > p:-soup-contains('Options:'), div.fl-post-content > :is(p,h2,h3,h4,h5):-soup-contains('Options') ~ p:not(:-soup-contains('Copyright ©'))",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients|What You Need)\\s*:?\\s*$|^\\(?Serves\\b[^,]*$|^Recipe makes\\b|^(?:Preheat|Grease|Bake|Combine|Mix|Serve|Enjoy|Place|Stir|Heat|Toss|Pour|Then|In a |When |Beat |Spread|Remove|Cover|Refrigerate|Chill|Garnish|Cook|Drain|Shape|Slice)\\s.{0,}[.!…]\\s*$|^(?![\\d½¼¾⅓⅔⅛]).{110,}$",
+  "heading_regex": "^(?!Ingredients\\s*:?\\s*$)([A-Z][^:\\d]{1,45}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.fl-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fl-post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fl-post-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fl-post-content > p:-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?(?=Serves)|(?<=\\d)\\)?\\s[\\s\\S]*$|\\)$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

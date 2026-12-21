@@ -1,0 +1,66 @@
+{
+ "domain": "freddsters.com",
+ "version": 1,
+ "notes": "Next.js site with inline styles only, no classes. Each recipe page renders the ingredient list twice: once in the card and once inside the Directions column (div style flex:1.8), which also repeats per-step ingredient lists; rows are taken outside flex:1.8. No h1; name is the 40px p. No visible author byline (JSON-LD only, footer copyright). Times are prep/cook label-value pairs.",
+ "ingredients": {
+  "scope": [
+   "div#__next"
+  ],
+  "rows": "div[style*='cursor:pointer'] div[style*='z-index:2'] > p:not(div[style*='flex:1.8'] p)"
+ },
+ "method": {
+  "css": [
+   "p[style*='font-size:18px']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "p[style*='font-size:40px']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "img[alt^='Picture for']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[alt^='Picture for']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('servings'):not(:-soup-contains('.'))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> div > p:-soup-contains('prep')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> div > p:-soup-contains('cook')) > p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div:has(> div > p:-soup-contains('total')) > p"
+   ]
+  }
+ }
+}

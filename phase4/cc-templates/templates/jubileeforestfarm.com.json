@@ -1,0 +1,72 @@
+{
+ "domain": "jubileeforestfarm.com",
+ "version": 1,
+ "notes": "GrazeCart farm site. Two layouts: ul.recipe__ingredientsList in section.recipe__ingredients (14 of 50 pages), or ingredients typed as <br> lines in the first <p> elements of section.recipe__instructions div.tw-prose after an INGREDIENTS line (36 of 50). Cover photo img.recipe__coverPhotoImg on 48 of 50; author span[itemprop=author] on 50 of 50; no JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "section.recipe__ingredients",
+   "section.recipe__instructions div.tw-prose"
+  ],
+  "rows": "ul.recipe__ingredientsList > li, div.tw-prose > p",
+  "split_br": true,
+  "continuation": "^(?:[a-z][^.]*\\)\\s*$|or\\s+\\()",
+  "heading_regex": "^(?:Variation:\\s*|#\\d+\\s+)(.+)$",
+  "skip": "(?i)^\\s*(ingredients?|directions|instructions|method)\\s*:?\\s*$|^.{160,}$|^(?:Preheat|Soak|Let|Combine|Mix|Bake|In an?|Stir|Pour|Place|Whisk|Beat|Cream|Remove|Cool|Serve|Spread|Fold|Heat|Melt|Grease|Line|Transfer|Sift|Cover|Divide|Roll|Spoon|Drop|Cut|Store|Allow|Enjoy)\\b.{30,}$|^Enjoy!?$"
+ },
+ "method": {
+  "css": [
+   "section.recipe__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe__author span[itemprop=author]",
+    "span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe__coverPhotoImg"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe__coverPhotoImg"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

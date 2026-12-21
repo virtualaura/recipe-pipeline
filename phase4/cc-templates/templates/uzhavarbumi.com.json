@@ -1,0 +1,75 @@
+{
+ "domain": "uzhavarbumi.com",
+ "version": 1,
+ "notes": "Bootstrap layout, no recipe plugin. Ingredient rows are p elements in the card-body under h3 'Ingredients'; some rows are wrapped in a product link. Method steps sit in a second card-body under h5 'Method'. Times, category and cuisine are printed as 'Label: value' paragraphs. Counts on 96 of 96 pages: no ingredient group headings (no paragraph ending in a colon), no 'Photo' credit marker. Servings are not printed on the page; 'Serves' and 'Servings' occur on 0 of 96 pages, so servings come from JSON-LD recipeYield (filled 96 of 96).",
+ "ingredients": {
+  "scope": [
+   "div.card-body:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p"
+ },
+ "method": {
+  "css": [
+   "div.card-body:has(> h5:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mt-2.text-center"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h6.mt-3.text-center b"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.details p:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^Preparation Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.details p:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^Cooking Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "p.text-secondary:-soup-contains('Category:')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "p.text-secondary:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.py-3 img.shadow"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.py-3 img.shadow"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "domain": "norseland.ca",
+ "version": 1,
+ "notes": "WordPress portfolio post, no JSON-LD. Recipe in div.portfolio-sidebar: h2 name, h3 'Output:'/'Rendement:' servings, h3 Ingredients then ul li rows, h3 Preparation then p method. Photo img.post-image.",
+ "ingredients": {
+  "scope": [
+   "div.portfolio-sidebar"
+  ],
+  "rows": "ul:not(h3:is(:-soup-contains('Prep'), :-soup-contains('Prép'), :-soup-contains('PREP'), :-soup-contains('PRÉP')) ~ ul):not(h3:is(:-soup-contains('Prep'), :-soup-contains('Prép'), :-soup-contains('PREP'), :-soup-contains('PRÉP')) ~ * ul) > li",
+  "headings": "h3:not(:-soup-contains('ngr')):not(:-soup-contains('NGR')):not(:-soup-contains('Output')):not(:-soup-contains('Rendement')):not(:-soup-contains('Yield')):not(:-soup-contains('ortion'))"
+ },
+ "method": {
+  "css": [
+   "div.portfolio-sidebar h3:is(:-soup-contains('Prep'), :-soup-contains('Prép'), :-soup-contains('PREP'), :-soup-contains('PRÉP')) ~ *",
+   "div.portfolio-sidebar > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-title",
+    "div.portfolio-sidebar h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author"
+   ],
+   "strip": "^(?:By|Par)\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.portfolio-sidebar h3:is(:-soup-contains('Output'), :-soup-contains('Rendement'), :-soup-contains('Yield'), :-soup-contains('Serv'), :-soup-contains('Portion'))"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article img.post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img.post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "domain": "snofrisk.com",
+ "version": 1,
+ "notes": "Custom CMS (Enonic), no JSON-LD on 191 of 191 pages. Ingredients in ul.ingredient-list with unclosed nested li (amount span, unit span, span.ingredient); group headings are h3/h4 inside the list ('Waffles:', 'Topping'). Method in div.ws-8 p. span.yields on 191 of 191 pages; span.preptime ('Time: N min', labelled total time) on 172 of 191. No author, photo credit or recipe source marker on 191 of 191 pages. Recipe photo only in og:image. /us/, /se/ and root paths carry the same recipes in different languages.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredient-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.ws-8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.mod-topimage h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "span.yields"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ":has(> span.preptime)"
+   ],
+   "strip": "^[^:]*:\\s*",
+   "drop": "^0+\\s*min$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  }
+ }
+}

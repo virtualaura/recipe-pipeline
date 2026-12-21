@@ -1,0 +1,75 @@
+{
+ "domain": "ericlyons.co.uk",
+ "version": 1,
+ "notes": "97 saved pages: 60 /recipes/ pages on the Cooked plugin, 37 WooCommerce product pages with no recipe. 'Shopping list' marker on 60 of 60 recipe pages. First scope is the list block div.large-6:has(> ul), used on 55 of 60 recipe pages: div.cooked-single-ingredient is absent on leftover-turkey-tinga-tacos (0 vs 11 rows) and shorter on greek-lamb-kleftico (11 vs 12) and lamb-mince-kebabs-with-flatbread (9 vs 11). Second scope is the plugin list outside the full-screen copy, for the-full-english and american-pancakes, whose plugin list is printed twice. Third scope is the plugin list inside div.cooked-fsm-ingredients, for rosemary-roast-chicken-thighs and slow-roast-beef-and-home-made-gravy, where only that copy exists. Fourth scope is br-separated paragraphs, for cassoulet-style-smoky-bacon-meatballs only. cooked-total-time on 0 of 97 pages.",
+ "ingredients": {
+  "scope": [
+   "body.single-cp_recipe div.large-6.col.pb-0:has(> ul)",
+   "body.single-cp_recipe div.cooked-recipe-ingredients:not(.cooked-fsm-ingredients *):has(div.cooked-single-ingredient)",
+   "body.single-cp_recipe div.cooked-fsm-ingredients div.cooked-recipe-ingredients:has(div.cooked-single-ingredient)",
+   "body.single-cp_recipe div.large-6.col.pb-0:has(> p > strong + br)"
+  ],
+  "rows": "ul > li, div.cooked-single-ingredient.cooked-ingredient, p:has(> strong + br ~ br)",
+  "headings": "div.large-6.col.pb-0 :is(div,h1,h2,h3,h4,h5,h6):not(:has(ul)):not(ul *):not(:-soup-contains('Shopping list')), div.large-6.col.pb-0 p:not(:has(> strong + br ~ br)):not(ul *):not(:-soup-contains('Shopping list'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.cp_recipe h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.cooked-author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings a"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "body.single-cp_recipe img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "body.single-cp_recipe img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

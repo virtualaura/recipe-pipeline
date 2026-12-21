@@ -1,0 +1,82 @@
+{
+ "domain": "letsbrightenup.com",
+ "version": 1,
+ "notes": "Elementor WordPress blog. 6 of 137 pages carry a WPRM card (div.wprm-recipe-ingredients-container); the other recipe pages list ingredients in the post body: a 'What You'll Need' h2 (or bold p), an optional 'Makes N' p, then ul lists, with p group labels ('For the filling') before each ul, then an 'Instructions' h2 with numbered p steps. A few pages put the 'What You'll Need' h2 in its own Elementor heading widget, followed by text-editor widgets with the lists. Author shown in the Elementor post-info bar (Elinor) on every page. Times, course and cuisine only in the WPRM card.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div:has(> :is(h2,h3,h4,p:has(> strong)):-soup-contains('ll Need','ll need','LL NEED') ~ ul)",
+   "div.elementor-widget-wrap:has(> div.elementor-widget-heading:-soup-contains('ll Need','ll need','LL NEED'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h2,h3,h4,p:has(> strong)):-soup-contains('ll Need','ll need','LL NEED') ~ ul:not(:is(h2,h3,h4,p:has(> strong)):-soup-contains('ll Need','ll need','LL NEED') ~ :is(h2,h3):not(:-soup-contains('ll Need','ll need','LL NEED')) ~ ul) > li, div.elementor-widget-heading:-soup-contains('ll Need','ll need','LL NEED') ~ div.elementor-widget-text-editor:not(div.elementor-widget-heading:-soup-contains('Instruction','Method','Direction') ~ div) ul > li",
+  "headings": "div.wprm-recipe-ingredient-group > .wprm-recipe-group-name, :is(h2,h3,h4,p:has(> strong)):-soup-contains('ll Need','ll need','LL NEED') ~ p:has(+ ul):not(:is(h2,h3,h4,p:has(> strong)):-soup-contains('ll Need','ll need','LL NEED') ~ :is(h2,h3):not(:-soup-contains('ll Need','ll need','LL NEED')) ~ p), div.elementor-widget-heading:-soup-contains('ll Need','ll need','LL NEED') ~ div.elementor-widget-text-editor:not(div.elementor-widget-heading:-soup-contains('Instruction','Method','Direction') ~ div) p:has(+ ul), div.elementor-widget-heading:-soup-contains('ll Need','ll need','LL NEED') ~ div.elementor-widget-heading:not(:-soup-contains('ll Need','ll need','LL NEED','Instruction','Method','Direction')):not(div.elementor-widget-heading:-soup-contains('Instruction','Method','Direction') ~ div) :is(h2,h3,h4)",
+  "skip": "(?i)^(?:An?|One)\\b.*\\b(?:tin|pan|tray|mou?ld|dish)s?\\b(?!\\s+of)"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div > :is(h2,h3,p:has(> strong)):-soup-contains('Instruction','Method','Direction') ~ :is(p,ol)",
+   "div.elementor-widget-heading:-soup-contains('Instruction','Method','Direction') + div.elementor-widget-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.elementor-post-info__item--type-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.elementor-widget-container > :is(h2,h3,h4,p:has(> strong)):-soup-contains('ll Need','ll need','LL NEED') + p:-soup-contains('Makes','Serves','makes','serves')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container span.wprm-recipe-details"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container span.wprm-recipe-details"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container span.wprm-recipe-details"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  }
+ }
+}

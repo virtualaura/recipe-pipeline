@@ -1,0 +1,45 @@
+{
+ "domain": "nomsmagazine.com",
+ "version": 1,
+ "notes": "WordPress magazine posts without a recipe plugin or JSON-LD (0 of 54 pages). Ingredients are a plain ul.wp-block-list after an 'Ingredients' heading (h2, h3 or h4) inside div.entry-content, followed by an ol of steps; later tip lists come after the ol and are excluded. No 'For the' group headings on 54 of 54 pages. Author is the byline team name on 52 of 52 recipe pages. Hero photo div.hero img.wp-post-image on 52 of 52. Servings in a 'Servings:' list item on 49 of 53 recipe pages. No photo credit on 54 of 54 pages. advertise-with-us is not a recipe page (no rows).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2, h3, h4):-soup-contains('Ingredients') ~ ul:has(~ ol) > li"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.byline-part.author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content li:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*\\|?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

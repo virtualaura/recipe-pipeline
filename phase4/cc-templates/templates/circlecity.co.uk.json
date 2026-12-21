@@ -1,0 +1,61 @@
+{
+ "domain": "circlecity.co.uk",
+ "version": 1,
+ "notes": "Hand-written PHP pages. div.recipe holds h1, then p blocks with <b>Ingredients</b> and <br>-separated lines, then <b>Method</b>. No JSON-LD on 93 of 93 pages (digest screen). Recipe photo on 2 of 93 pages (.jpg marker count), author line p.author on 6 of 93, servings on 6 of 93. No image credit, times, cuisine or category markers on 93 of 93.",
+ "ingredients": {
+  "scope": [
+   "div.recipe"
+  ],
+  "rows": "p:has(~ p b:-soup-contains('Method'))",
+  "split_br": true,
+  "heading_regex": "^(?:Ingredients\\s+for\\s+(?:the\\s+)?|For\\s+(?:the\\s+)?|(?=.+\\sIngredients\\s*:?$))(.+?)(?:\\s+Ingredients)?\\s*:?$",
+  "skip": "^Ingredients\\s*(?:\\([^)]*\\))?\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe > p:has(b:-soup-contains('Method'))",
+   "div.recipe > p:has(b:-soup-contains('Method')) ~ p:not(.author)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe p.author"
+   ],
+   "strip": "^\\(?\\s*(?:[Rr]ecipe\\s+)?(?:[Ss]ent\\s+in\\s+)?(?:[Bb]y\\s+)?|\\)\\s*\\.?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe p > b:-soup-contains('Ingredients'):is(:-soup-contains('Serves'), :-soup-contains('Makes'))",
+    "div.recipe p:-soup-contains('Serves')",
+    "div.recipe p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?=(?:Serves|Makes)\\s)|\\)\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

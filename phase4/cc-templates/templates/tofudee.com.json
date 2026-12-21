@@ -1,0 +1,65 @@
+{
+ "domain": "tofudee.com",
+ "version": 1,
+ "notes": "Wix blog posts (63 pages, no JSON-LD, no recipe plugin). Body in div[data-id=content-viewer]; each block (h2/h3/p/ul) sits in its own wrapper div, empty spacer divs between. Ingredient lists are ul > li before the Instructions/INSTRUCTIONS heading (h2, h3 or p); steps are also ul > li after it. Group headings are p ('For the marinade:') one or two wrapper divs before a list. Prep/Cook Time and Serving(s) are plain p lines. Author shown only as site name TOFUDEE (meta article:author).",
+ "ingredients": {
+  "scope": [
+   "div[data-id=content-viewer]"
+  ],
+  "rows": "div:has(> ul):not(div:has(> :is(h2,h3,h4,p):is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'))) ~ div) > ul > li",
+  "headings": "div:is(:has(+ div > ul), :has(+ div:not(:has(> *:not(:empty))) + div > ul)):not(div:has(> :is(h2,h3,h4,p):is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'))) ~ div):not(:-soup-contains('ngredient')):not(:-soup-contains('NGREDIENT')) > :is(p,h3,h4)"
+ },
+ "method": {
+  "css": [
+   "div[data-id=content-viewer]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='article:author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div[data-id=content-viewer] p:is(:-soup-contains('Serving:'), :-soup-contains('Servings:'), :-soup-contains('Serves:'))"
+   ],
+   "strip": "^\\s*(?:Servings?|Serves)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div[data-id=content-viewer] p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div[data-id=content-viewer] p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div[data-id=content-viewer] p:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div[data-id=content-viewer] wow-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

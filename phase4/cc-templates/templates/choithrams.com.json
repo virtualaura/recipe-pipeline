@@ -1,0 +1,61 @@
+{
+ "domain": "choithrams.com",
+ "version": 1,
+ "notes": "Grocery-shop recipe pages, no JSON-LD, no author or photo credit shown. Ingredients are a shop list ul.ingredients with prices inside section.recipe-details; 17 of 164 pages carry a second ul.ingredients under an 'Equipments' heading (utensils), excluded by scope. Prep, cook and serves in div.recipe-info2; cuisine in p.category. Servings filled on 147 of 150 tried pages. Image from og:image, filled 150 of 150.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-details ul.ingredients:not(:-soup-contains-own('Equipments') + ul)"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "section.recipe-details ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info2"
+   ],
+   "strip": "^.*Serves\\s*|\\s*Ingredients.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info2"
+   ],
+   "strip": "^.*Prep Time\\s*|\\s*Cook Time.*$|\\s*Serves.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info2"
+   ],
+   "strip": "^.*Cook Time\\s*|\\s*Serves.*$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "p.category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "domain": "biltongstmarcus.co.uk",
+ "version": 1,
+ "notes": "63 recipe pages, no JSON-LD; 58 free-form WordPress content in div#single div.pagewidth.padding-vertical, 2 WPRM, 1 Tasty. Free-form rows are the p/li/div elements after a heading containing 'Ingredient'/'INGREDIENT'/'ingredients:'/'WHAT YOU NEED' and before a heading containing Method/Instructions/Directions/'WHAT TO DO'; 'Preparation' is not a stop word because 'Preparation Time' precedes ingredients on the-gatsby. Paragraphs split at <br>. Variants: list in a sibling div (cape-malay-pickled-fish, chocolate-mallow-easter-egg-fridge-bars), list in a div after a strong heading (pap-chips), div.field-name-field-ingredients (amarula-fridge-tart), ul.ingredient-list without heading (peppadew-dip), li.ingredients-list__item (chutney-chicken-south-african-style, last item runs into the method). Group headings are 'X:' lines. No author shown on 63 of 63 pages (Tasty card has none); servings only in the ingredient heading '(Serves N)'/'(feeds N)' on 2 of 63; no photo credit seen. Times from div.featured-recipe. image_url is og:image (63 of 63).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.tasty-recipes-ingredients",
+   "div#single div.pagewidth.padding-vertical"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.tasty-recipes-ingredients li, li.ingredients-list__item, ul.ingredient-list > li, div#single div:not(.featured-recipe):has(> :is(strong, b):-soup-contains('Ingredient', 'INGREDIENT')), :is(:is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredient', 'INGREDIENT', 'ingredients:', 'WHAT YOU NEED'), :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredient', 'INGREDIENT', 'ingredients:', 'WHAT YOU NEED') ~ :is(p, div.field-name-field-ingredients), :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredient', 'INGREDIENT', 'ingredients:', 'WHAT YOU NEED') ~ div:not(.featured-recipe, .clear) :is(p, ul > li, div:not(:has(div, p, ul, ol, li, h2, h3, h4, img))), :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredient', 'INGREDIENT', 'ingredients:', 'WHAT YOU NEED') ~ :is(ul,ol) > li):not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Method', 'METHOD', 'Instructions', 'INSTRUCTIONS', 'Directions', 'DIRECTIONS', 'WHAT TO DO') ~ *, :is(h2,h3,h4,h5,h6,p):-soup-contains('Method', 'METHOD', 'Instructions', 'INSTRUCTIONS', 'Directions', 'DIRECTIONS', 'WHAT TO DO') ~ * *, :-soup-contains('Method', 'METHOD', 'Instructions', 'INSTRUCTIONS', 'Directions', 'DIRECTIONS', 'WHAT TO DO'))",
+  "split_br": true,
+  "skip": "^\\s*(?:(?:Basic\\s+|BASIC\\s+)?(?:Ingredients?|INGREDIENTS?)\\b[^0-9•]*|WHAT YOU NEED\\s*(?:\\([^)]*\\))?)\\s*:?\\s*$",
+  "heading_regex": "^\\s*(?!(?:Basic |BASIC )?(?:Ingredients?|INGREDIENTS?)\\b)([A-Z][^0-9:•]{1,40}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.tasty-recipes-instructions",
+   "div#single div.pagewidth.padding-vertical"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#single h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.tasty-recipes span.tasty-recipes-yield",
+    "div.wprm-recipe-container span.wprm-recipe-servings",
+    "div#single :is(h2,h3,h4,h5,p,strong,b):-soup-contains('Ingredient', 'WHAT YOU NEED'):-soup-contains('Serves', 'serves', 'feeds')"
+   ],
+   "strip": "^.*?\\(\\s*(?:Serves|serves|feeds)\\s*|\\s*\\).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.featured-recipe div.details > div:-soup-contains('Cook time')"
+   ],
+   "strip": "^\\s*Cook time:\\s*",
+   "drop": "^(?:0+|No Cooking|N/?A|-+)?$"
+  },
+  "prep_time": {
+   "css": [
+    "div.featured-recipe div.details > div:-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time:\\s*",
+   "drop": "^(?:0+|N/?A|-+)?$"
+  },
+  "recipe_source": {
+   "css": [
+    "div#single p:-soup-contains('Recipe adapted from', 'recipe adapted from', 'Adapted from', 'recipe is from')"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe adapted from|Adapted from|recipe is from)\\s*|\\.\\s.*$|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [
+    "div.tasty-recipes span.tasty-recipes-author-name",
+    "div.wprm-recipe-container span.wprm-recipe-author"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

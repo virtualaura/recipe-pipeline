@@ -1,0 +1,77 @@
+{
+ "domain": "georgeforemangrills.com",
+ "version": 1,
+ "notes": "Custom CMS (eu.georgeforemangrills.com), no recipe plugin; JSON-LD on 13 of 74 pages. Ingredients in div.recipe__single-ingredients as ul/li; group headings are <p><strong>Name</strong></p> or plain <p>For the X –</p>; a plain <p> such as 'To serve: rice and peas' is an ingredient line. Title h1.hero__static-main; photo img in div.hero; servings is a <p>Serves N</p> in div.recipe__single; times and category in div.recipe__single-meta-data-inner as 'Label <span>value</span>'. No visible byline on 74 of 74 pages ('>By ' 0); author only in meta article:author, so not captured. 'Serves' printed on 34 of 74 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__single-ingredients"
+  ],
+  "rows": "li, div.recipe__single-ingredients > p:not(:has(> strong)):not(:-soup-contains('For the'))",
+  "headings": "div.recipe__single-ingredients > p:has(> strong), div.recipe__single-ingredients > p:-soup-contains('For the')"
+ },
+ "method": {
+  "css": [
+   "div.recipe__single ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hero__static-main"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe__single p:-soup-contains('Serves')",
+    "div.recipe__single strong:-soup-contains('serves')"
+   ],
+   "strip": "^.*?[Ss]erves\\s*:?\\s*|\\)?\\s*:?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__single-meta-data-inner p:-soup-contains('Cooking Time') > span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__single-meta-data-inner p:-soup-contains('Prep Time') > span"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe__single-meta-data-inner p:-soup-contains('Recipe Category') > span"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

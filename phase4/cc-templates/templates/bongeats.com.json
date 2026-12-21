@@ -1,0 +1,63 @@
+{
+ "domain": "bongeats.com",
+ "version": 2,
+ "notes": "Webflow site. Ingredients in div.rich-text-block.recipe-ingredients: ul/li rows, h3 group headings (mughlai-paratha). Hero photo is a CSS background on div.recipe-img with the same URL as og:image. Byline shows a visible author link plus a hidden (w-condition-invisible) 'Bong Eats' link. Servings in div.recipe-yield, 'Cooking time' in div.recipe-info.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-ingredients div.recipe-ingredients",
+   "div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4",
+  "row_strip": "^[\\u200d\\s]+"
+ },
+ "method": {
+  "css": [
+   "section.recipe-instruction > *:has(h2:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.recipe-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.recipe-byline-wrapper a.recipe-byline:not(.w-condition-invisible)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-yield div.text-combi:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info:not(.w-condition-invisible):-soup-contains('Cooking time') div.text-combi:last-child"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-cards-heading-wrapper > *:nth-child(2)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "html:has(figure.recipe-img-wrapper div.recipe-img[style*='background-image']) meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "domain": "borges.es",
+ "version": 1,
+ "notes": "WordPress theme borges-international, no JSON-LD. Ingredients in div.pt-5 under h2 'Ingredientes', one ul per group, group headings h3 ('Para el crumble:'). Time and servings in div.data-element blocks labelled 'Tiempo' and 'Raciones'. Hero photo is the img.object-cover inside section.bg-secondary-100 (og:image missing on 1 of 113 pages, bacalao-navidad). No author byline and no photo credit on 113 of 113 pages ('Autor', 'Foto' absent). 2 of 113 pages are not recipes (cuidando-lo-que-importa).",
+ "ingredients": {
+  "scope": [
+   "div.pt-5:has(> h2:-soup-contains('Ingredientes'))"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "li.recipe-step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.bg-secondary-100 img.object-cover",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.bg-secondary-100 img.object-cover"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.data-element div:has(> p:-soup-contains('Raciones')) > p.font-medium"
+   ],
+   "strip": "(?<=personas)\\s+personas\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.data-element div:has(> p:-soup-contains('Tiempo')) > p.font-medium"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.bg-secondary-100 a[href*='/recetas/tipos-de-plato/'] p"
+   ],
+   "many": true
+  },
+  "meal_type": {
+   "css": [
+    "section.bg-secondary-100 a[href*='/recetas/momento-del-dia/'] p"
+   ],
+   "many": true
+  }
+ }
+}

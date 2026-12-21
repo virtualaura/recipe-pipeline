@@ -1,0 +1,77 @@
+{
+ "domain": "liversupport.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe post type, microdata only (no JSON-LD). Card in article.recipe div.info-2: div.ingredients with li[itemprop=recipeIngredient], div.directions, table in div.recipe-stats with td[itemprop=prepTime|cookTime|totalTime|recipeYield|author]. The author cell often holds a source line ('Adapted from allrecipes.com.', 'From MinimalistBaker.com').",
+ "ingredients": {
+  "scope": [
+   "article.recipe div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "p, h4, .wprm-recipe-group-name, h3:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "article.recipe div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.recipe td[itemprop=author]"
+   ],
+   "drop": "(?i)^(?:adapted|from|recipe|inspired|based|courtesy|source)\\b"
+  },
+  "servings": {
+   "css": [
+    "article.recipe td[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe td[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe td[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "article.recipe td[itemprop=totalTime]",
+    "article.recipe div.recipe-stats td:-soup-contains('Total time') + td"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.recipe div.recipe-img img:not([src*='pinterest']):not([src*='featured-image-recipe'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.recipe div.recipe-img img:not([src*='pinterest']):not([src*='featured-image-recipe'])"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article.recipe td[itemprop=author]:is(:-soup-contains('dapted'), :-soup-contains('From'), :-soup-contains('from'), :-soup-contains('nspired'), :-soup-contains('ased on'), :-soup-contains('ourtesy'))"
+   ],
+   "strip": "(?i)^(?:recipe\\s+)?(?:adapted\\s+from|inspired\\s+by|based\\s+on|courtesy\\s+of|from|source:?)\\s*(?:the\\s+)?|\\s*\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

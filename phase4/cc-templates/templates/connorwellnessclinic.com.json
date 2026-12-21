@@ -1,0 +1,92 @@
+{
+ "domain": "connorwellnessclinic.com",
+ "version": 1,
+ "notes": "Divi blog, no JSON-LD on 181 of 181 pages. The recipe is free text in article div.et_pb_text_inner (159 pages) or div.entry-content (22 pages): an Ingredients heading (h3 on 99 pages, else strong, b, h2 or p), ul li rows or p lines split at br (one page ends in a bare div line), then an Instruction(s) or Directions heading and ol li method. 10 pages carry WPRM and 3 Mediavine Create markup. Lists after the Instructions heading (variations, notes) are not taken. Sub-groups are 'NAME:' lines, tagged by heading_regex. Category listings (/recipes/...) and the coffee-enema guide give no rows. No image credit on any sampled page. Author is the meta author 'Pamela Connor' on 146 of 146 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.mv-create-ingredients",
+   "article:has(h1.entry-title):not(:has(h1.entry-title:-soup-contains('Enema'))) :is(div.et_pb_text_inner, div.entry-content)"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.mv-create-ingredients li li, article:has(h1.entry-title) :is(div.et_pb_text_inner, div.entry-content) ul li:not(:has(li)):not(ol li):not(:is(h2,h3,h4,p):is(:-soup-contains('Instruction'), :-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('DIRECTIONS')) ~ * li), article:has(h1.entry-title) :is(div.et_pb_text_inner, div.entry-content) :is(h2,h3,h4,p:has(> :is(strong,b):-soup-contains('Ingredient'))):is(:-soup-contains('Ingredient'), :-soup-contains('INGREDIENT')) ~ :is(p, div:not(:has(p, div, ul, ol, img, h2, h3, h4))):not(:is(h2,h3,h4,p):is(:-soup-contains('Instruction'), :-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('DIRECTIONS')) ~ *)",
+  "headings": "div.wprm-recipe-ingredient-group > h4, div.mv-create-ingredients h3",
+  "split_br": true,
+  "heading_regex": "^([A-Za-z][^:0-9]{2,40}):$",
+  "skip": "^(?:Ingredients?|INGREDIENTS?|Instructions?|INSTRUCTIONS?|Directions?|DIRECTIONS?)\\s*:?$|^Click here|^Recipe (?:adapted from|from|by)\\b"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.mv-create-instructions",
+   "article:has(h1.entry-title) :is(div.et_pb_text_inner, div.entry-content) ol",
+   "article:has(h1.entry-title) :is(div.et_pb_text_inner, div.entry-content)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.mv-create-yield",
+    "article:has(h1.entry-title) :is(div.et_pb_text_inner, div.entry-content) p:is(:-soup-contains('Servings'), :-soup-contains('Serves'), :-soup-contains('Yield'))"
+   ],
+   "strip": "^.*?(?:Servings?|Serves|Yield)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.et_post_meta_wrapper > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper > img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container",
+    "article:has(h1.entry-title) :is(div.et_pb_text_inner, div.entry-content) p:is(:-soup-contains('Prep Time'), :-soup-contains('Prep time'))"
+   ],
+   "strip": "^.*?Prep [Tt]ime:?\\s*|\\s*(?:Cook|Total) [Tt]ime.*$|\\s*(?:Yield|Servings?|Serves).*$"
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container",
+    "article:has(h1.entry-title) :is(div.et_pb_text_inner, div.entry-content) p:is(:-soup-contains('Cook Time'), :-soup-contains('Cook time'))"
+   ],
+   "strip": "^.*?Cook [Tt]ime:?\\s*|\\s*Total [Tt]ime.*$|\\s*(?:Yield|Servings?|Serves).*$",
+   "drop": "^[—–-]*$"
+  },
+  "recipe_source": {
+   "css": [
+    "article:has(h1.entry-title) :is(div.et_pb_text_inner, div.entry-content) p:not(:has(p)):is(:-soup-contains('ecipe adapted from'), :-soup-contains('Recipe by'))"
+   ],
+   "strip": "^.*?(?:adapted from|Recipe by)\\s*|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "article:has(h1.entry-title) :is(div.et_pb_text_inner, div.entry-content) p:not(:has(p)):-soup-contains('Recipe from')"
+   ],
+   "strip": "^.*?Recipe from\\s+|\\s+by\\s.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

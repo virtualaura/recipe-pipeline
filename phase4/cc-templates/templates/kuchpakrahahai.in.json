@@ -1,0 +1,69 @@
+{
+ "domain": "kuchpakrahahai.in",
+ "version": 1,
+ "notes": "Genesis WordPress posts, no JSON-LD (0 of 159), no recipe plugin. The recipe card is inline in div.entry-content: a heading starting 'Ingredients' (optionally '(Serves N)' / '(Makes N pieces)') followed by a ul; li[itemprop=recipeIngredient] or ul.sing marks it on most pages, but 52 of 159 pages have neither. Intro sections use '<Name> Ingredients:' headings and are excluded. Group headings are li > b/strong with a nested ul (apple crisp, hummus). Servings only in the Ingredients heading parenthesis (46 of 148 on try). Author span.entry-author-name 148 of 148. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > :is(h2,h3,h4,p):-soup-contains('Ingredients'):not(:-soup-contains(' Ingredients')) + :is(ul,ol)",
+   "ul.sing:not(li ul)",
+   "ul:has(li[itemprop=recipeIngredient]):not(li ul)"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "li:has(> ul) > :is(b,strong)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(h2,h3,h4):-soup-contains('Directions') ~ :is(ol, p:-soup-contains('Step'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > :is(h2,h3,h4,p):-soup-contains('Ingredients'):not(:-soup-contains(' Ingredients')):-soup-contains('(')"
+   ],
+   "strip": "^.*?\\(\\s*|\\s*\\).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image']",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "li[itemprop=prepTime]"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li[itemprop=cookTime]"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header span.entry-categories[itemprop=recipeCategory]",
+    "span.entry-categories[itemprop=recipeCategory]"
+   ]
+  }
+ }
+}

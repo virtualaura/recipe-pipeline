@@ -1,0 +1,107 @@
+{
+ "domain": "steamykitchen.com",
+ "version": 1,
+ "notes": "steamykitchen.com: Divi theme, 204 saved pages. WPRM card on 193 (li.wprm-recipe-ingredient, groups .wprm-recipe-group-name on 60); 9 old pages have only div.recipe with ingredients as <br>-separated <p> blocks (rows div.recipe > p:has(br), split_br; a prose <p> with <br> may add tail rows); 2 listing pages (recipes-by-cuisine, recipes-by-ingredient) give no rows. Author: .wprm-recipe-author on 56 of 204; no byline on the other 146 (meta author 'Jaden' only), so absent there. Image: .wprm-recipe-image img, else first post-content upload image (old pages). No image credit found. Source/book: 'Adapted from / Recipe from / Recipe courtesy of' in WPRM summary or notes or post paragraphs; 'X by Y' gives book X and source Y.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.recipe"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.recipe > p:has(br)",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:]{0,40}):$",
+  "skip": "^(?:[Ss]erves|[Mm]akes)\\s+\\d.{0,40}$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.recipe > p ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.recipe > p:not(:has(br)):is(:-soup-contains('erves '), :-soup-contains('akes '))"
+   ],
+   "drop": "^.{40,}$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.et_pb_post_content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.et_pb_post_content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-summary:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy of')), .wprm-recipe-notes:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy of')), div.recipe > p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy of')), div.et_pb_post_content > p:is(:-soup-contains('Adapted from'), :-soup-contains('Recipe courtesy of'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Rr]ecipe courtesy of)\\s+(?:(?:the|an?)\\s+)?(?:[^.]*?\\s+by\\s+)?|\\s*[.,;(/].*$|\\s+(?:Make|Use|You|If|This|The|For|It|I)\\b.*$",
+   "drop": "^[^A-Z]|^.{50,}$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    ".wprm-recipe-summary:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy of')), .wprm-recipe-notes:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy of')), div.recipe > p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy of')), div.et_pb_post_content > p:is(:-soup-contains('Adapted from'), :-soup-contains('Recipe courtesy of'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Rr]ecipe courtesy of)\\s+|\\s+by\\s+.*$",
+   "drop": "^[^A-Z]|[.;]|^.{70,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

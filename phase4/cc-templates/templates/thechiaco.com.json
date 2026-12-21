@@ -1,0 +1,106 @@
+{
+ "domain": "thechiaco.com",
+ "version": 1,
+ "notes": "WordPress sohotheme, no JSON-LD on 90 of 90 pages. 89 recipe pages and 1 author profile (madeleine-shaw, no rows). div.ingredients mixes bare text lines split by br, p.textbox and ul/li, so the whole block is split into lines; headings in strong, b or u are nested in that block and cannot be selected separately, so heading_regex tags them by wording. No photo on 1 of 89 (high-fibre-pizza: empty div.feature-img, og:image is a share card). span.author prints only 'By' on some pages (white-chia-pudding-matcha-walnut-cream, coffee-cherry-chia-trifle, vegan-red-velvet-cupcakes). No Cook Time row on 90 of 90. Image credit printed on 2 of 89 (em in the method). Recipe source printed on 6 of 89: 4 'Recipe by' in the method, 2 in the ingredient block. No book notice on 90 of 90.",
+ "ingredients": {
+  "scope": [
+   "div.recepie-details"
+  ],
+  "rows": "div.ingredients",
+  "split_br": true,
+  "skip": "^Ingredients:?$|^Recipe\\s+(?:adapted\\s+from|courtesy\\s+of|by)\\s",
+  "heading_regex": "^(?!Ingredients)([^\\d½¼¾⅓⅔⅛⁄:]*[^\\W\\d_](?=:$)|[A-Z][A-Z '&-]+|(?i:for|to) [^\\d,:]+|(?i:base|filling|salad|dressing|sauce|toppings?(?: \\(optional\\))?|frosting|icing|garnish|swirl|patties|fries|cupcakes|crust)|[A-Z][^\\d:]*(?i: ingredients| filling| base| base mixture| sauce| dressing| mash| jam| paste)|Vegan [A-Z][^\\d,:]*):?$"
+ },
+ "method": {
+  "css": [
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.feature-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.feature-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span.author"
+   ],
+   "strip": "^By(?:\\s+|$)"
+  },
+  "servings": {
+   "css": [
+    "div.required-time tr:has(td:-soup-contains('Serves')) td:nth-of-type(2)"
+   ]
+  },
+  "image_credit": {
+   "css": [
+    "div.instructions em:-soup-contains('Image courtesy')"
+   ],
+   "strip": "^Image\\s+courtesy\\s+of\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.required-time tr:has(td:-soup-contains('Prep Time')) td:nth-of-type(2)"
+   ]
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.required-time tr:has(td:-soup-contains('Total Time')) td:nth-of-type(2)"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "ul.tags a[href*='?meal=']"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.tags a[href*='?type=']"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.instructions :is(p, span):-soup-contains('ecipe by')",
+    "div.ingredients:-soup-contains('dapted from')",
+    "div.ingredients:-soup-contains('ourtesy')"
+   ],
+   "strip": "^.*?Recipe\\s+(?:adapted\\s+from|courtesy\\s+of|by)\\s+|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

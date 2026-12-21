@@ -1,0 +1,84 @@
+{
+ "domain": "thecookncoach.com",
+ "version": 1,
+ "notes": "158 pages, no JSON-LD. 157 use the Kale Pro card div.lt-recipe (37 with div.recipe-image photo, else div.entry-thumb photo); 1 (gluten-free-soughdough-starter) has a stripped mv-create card: titles only, ingredient and method li are siblings in one div. Group headings are plain li rows ('Muffins:', 'Wet Ingredients'), tagged by heading_regex. No 'Photo by'/'Photo credit'/'Adapted from'/'Recipe from'/'Inspired by' on 158 of 158 pages, so no image_credit or recipe_source.",
+ "ingredients": {
+  "scope": [
+   "div.lt-recipe div.recipe-ingredients",
+   "div:has(> h3.mv-create-ingredients-title)"
+  ],
+  "rows": "li:not([class*=mv-create-instructions-title] ~ * li):not([class*=mv-create-instructions-title] ~ li)",
+  "heading_regex": "^([A-Z][^:\\d]{1,40}?(?=\\s*:\\s*$)|[A-Z][A-Za-z ]{0,30}Ingredients(?=\\s*$))"
+ },
+ "method": {
+  "css": [
+   "div.lt-recipe div.recipe-directions",
+   "div:has(> [class*=mv-create-instructions-title])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.lt-recipe h4",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.lt-recipe span[itemprop=author]",
+    "p.recipe-author"
+   ],
+   "strip": "^By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.lt-recipe div.servings"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.lt-recipe div.prep-time"
+   ],
+   "strip": "^Prep\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.lt-recipe div.cook-time"
+   ],
+   "strip": "^Cook\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.lt-recipe div.total-time"
+   ],
+   "strip": "^Total\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.lt-recipe div.recipe-image img",
+    "div.entry-thumb img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.lt-recipe div.recipe-image img[alt]:not([alt=''])",
+    "div.entry-thumb img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-category a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

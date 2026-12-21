@@ -1,0 +1,94 @@
+{
+ "domain": "sugarsalted.com",
+ "version": 1,
+ "notes": "sugarsalted.com: WP Recipe Maker (WPRM) card on 104 of 104 pages. Rows li.wprm-recipe-ingredient, groups .wprm-recipe-ingredient-group-name on 48 of 104; a group with no li holds an ingredient line, not a heading (whipped-mascarpone-peach-tart). Photo in div.single-post-header__thumbnail; .wprm-recipe-image absent on 104 of 104. Author: no byline; the page shows the persona in a bio block ('More about Alice') on 104 of 104. No image credit marker (Photo by, Photography) on 104 of 104.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.wprm-recipe-ingredient-group:not(:has(li)) > .wprm-recipe-ingredient-group-name",
+  "headings": "div.wprm-recipe-ingredient-group:has(li) > .wprm-recipe-ingredient-group-name",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a[href='/about/']:-soup-contains('More about')"
+   ],
+   "strip": "^More about\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-time:has(.wprm-recipe-prep_time)"
+   ],
+   "strip": "\\s+(?:mins?|hrs?)\\b"
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-time:has(.wprm-recipe-cook_time)"
+   ],
+   "strip": "\\s+(?:mins?|hrs?)\\b"
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-time:has(.wprm-recipe-total_time)"
+   ],
+   "strip": "\\s+(?:mins?|hrs?)\\b"
+  },
+  "recipe_category": {
+   "css": [
+    "div.single-recipe-categories a"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.single-post-header__thumbnail img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.single-post-header__thumbnail img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-notes :-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s*\\|?\\s*|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "spicetribe.com",
+ "version": 2,
+ "notes": "Shopify blog article (744 pages, no JSON-LD, 6 with wprm markup). The recipe is in div.article__content: ingredients as ul li, method as ol li, group headings as h4 or p > strong (crudite-platter-with-dips: Platter / Pepitas Dip / Baba Ganoush). 'Serving Size: N' is an h4 on 362 of 744 pages and is excluded from headings; 'Servings: N' on 6 pages; 'Prep Time' on 20 and 'Cook Time' on 18. Recipe photo is an img from recipekit-bucket inside the article on 588 of 744 pages, else og:image (the Shopify article image). Author shown in span.article__author on 150 of 150 sampled pages. No photo credit on the page.",
+ "ingredients": {
+  "scope": [
+   "div.article__content"
+  ],
+  "rows": "ul:not(ol ~ ul):not(p:-soup-contains('Instructions:') ~ ul) li, ol ~ :is(h3,h4):not(:-soup-contains('For ')):not(:-soup-contains('Instructions')):not(:-soup-contains('Directions')):not(:-soup-contains('Method')):not(:-soup-contains('Note')):not(:-soup-contains('Tip')) + ul li, ol ~ p:has(> strong):not(:-soup-contains('For ')):not(:-soup-contains('Instructions')):not(:-soup-contains('Directions')):not(:-soup-contains('Method')):not(:-soup-contains('Note')):not(:-soup-contains('Tip')):not(:-soup-contains('Serv')) + ul li",
+  "headings": "h3:not(:has(img)), h4:not(:-soup-contains('Serving Size')):not(:-soup-contains('Servings')):not(:-soup-contains('Time')), p > strong, ul + p:-soup-contains('Ingredients:')",
+  "skip_groups": "(?i)^\\W*(directions|instructions|method|preparation|steps|serving suggestions?|tips|notes|health benefits)\\b"
+ },
+ "method": {
+  "css": [
+   "div.article__content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.article__author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.article__content h4:-soup-contains('Serving Size')",
+    "div.article__content :is(h3,h4,h5,p,li):-soup-contains('Servings:')",
+    "div.article__content :is(h3,h4,h5,p,li):-soup-contains('Serves:')"
+   ],
+   "strip": "^.*?Serv(?:ings|ing Size|es)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.article__info-block > *:-soup-contains('Prep time')",
+    "div.article__content :is(h3,h4,h5,p):-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep [Tt]ime\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.article__info-block > *:-soup-contains('Cook time')",
+    "div.article__content :is(h3,h4,h5,p):-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook [Tt]ime\\s*:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.article__info-block > *:-soup-contains('Category:')"
+   ],
+   "strip": "^.*?Category\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.article__content img[src*='recipekit-bucket']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article__content img[src*='recipekit-bucket']",
+    "div.article__content img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

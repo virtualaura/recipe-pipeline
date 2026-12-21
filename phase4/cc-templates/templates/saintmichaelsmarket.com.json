@@ -1,0 +1,69 @@
+{
+ "domain": "saintmichaelsmarket.com",
+ "version": 1,
+ "notes": "Divi WordPress posts, no JSON-LD on 140 of 140 pages. Recipe is plain div.entry-content: a bold 'Ingredients:' paragraph, ul > li rows, then 'Directions:' paragraphs or ol. Multi-section pages put a bold p before each ul (avocado-toast-two-ways). No img inside the article on 4 of 4 probed pages; only site logo and footer badge. Visible author 'by admin' in p.post-meta on 4 of 4. Servings only inside the italic nutrition paragraph on some pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > ul > li",
+  "headings": "div.entry-content > p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.post-meta span.author, div.entry-content > p:-soup-contains('Baker’s Mann')"
+   ],
+   "strip": "^.*\\bby\\s+|\\.\\s*Find other.*$",
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > p:is(:-soup-contains('dapted from'), :-soup-contains('courtesy of'), :-soup-contains('ecipe from'))"
+   ],
+   "strip": "^.*?(?:dapted from|courtesy of|ecipe from)\\s+(?:the\\s+)?|,?\\s*(?:posted\\s+)?by The Baker.*$|\\s+For a variation.*$|\\.\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Servings:')",
+    "div.entry-content p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?(?:Servings:|Serves)\\s*|[;.].*$"
+  },
+  "image_url": {
+   "css": [
+    "article div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.post-meta a[rel~='category']"
+   ],
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "domain": "exploroz.com",
+ "version": 1,
+ "notes": "Microdata recipe pages, no JSON-LD. Ingredients are li[itemprop=recipeIngredient] in the first ul of #PageContentBody_AFB_rqc_pane_description; method is span.stepitem. Author line p[itemprop=author] reads 'Created: DATE - NAME [Updated: DATE]'. Photo in div.gallery_item[itemprop=image]; pages without it have only the logo and og:image placeholder recipes__TN1200.png. Prep Time labels belong to the hidden edit form, so no times are shown. Servings appear only inside the description text on a few pages. Category listings (All.aspx, *.aspx) have no ingredient rows.",
+ "ingredients": {
+  "scope": [
+   "#PageContentBody_AFB_rqc_pane_description"
+  ],
+  "rows": "li[itemprop=recipeIngredient]"
+ },
+ "method": {
+  "css": [
+   "span.stepitem[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p[itemprop=author]"
+   ],
+   "strip": "^\\s*Created:\\s*\\d{1,2}\\s+\\w+\\s+\\d{4}\\s*-\\s*(?:Member\\s*-\\s*)?|\\s*Updated:.*$"
+  },
+  "servings": {
+   "css": [
+    "div[itemprop=description]:-soup-contains('Serves')"
+   ],
+   "drop": "^.{30,}$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.gallery_item[itemprop=image] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.gallery_item[itemprop=image] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "domain": "arg.rip",
+ "version": 1,
+ "notes": "Chowdown Jekyll theme at alloces.arg.rip/chowdown. Ingredients in ul[itemprop=ingredients] > li; method in ul[itemprop=instructions] or ul[itemprop=recipeInstructions]. Multi-component pages carry h4.blue.center component headings.",
+ "ingredients": {
+  "scope": [
+   "article.post-content"
+  ],
+  "rows": "ul[itemprop=ingredients] > li",
+  "headings": "h4.blue.center"
+ },
+ "method": {
+  "css": [
+   "ul[itemprop=instructions]",
+   "ul[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "article.post-content p:-soup-contains('author:')"
+   ],
+   "strip": "^.*?\\bauthor:\\s*|\\s+source:.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article.post-content p:-soup-contains('source:')"
+   ],
+   "strip": "^.*?\\bsource:\\s*|\\s+author:.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

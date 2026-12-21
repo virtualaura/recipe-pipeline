@@ -1,0 +1,78 @@
+{
+ "domain": "quorn.co.nz",
+ "version": 1,
+ "notes": "Svelte site on Contentful images. Recipe card is div.ingredients with one or more ul; group headings are either p between lists or li > strong inside a list. Meta strip div.flex.flex-wrap.gap-8 prints servings and minutes. No byline on sampled pages; Quorn appears only in the logo link.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "p, li:has(> strong:only-child)"
+ },
+ "method": {
+  "css": [
+   "div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.svelte-1pdyryl picture img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.svelte-1pdyryl picture img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex.flex-wrap.gap-8 > *:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*",
+   "drop": "^0+$"
+  },
+  "total_time": {
+   "css": [
+    "div.flex.flex-wrap.gap-8 > *:-soup-contains('min')"
+   ],
+   "drop": "^0+\\s*mins?$"
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  }
+ }
+}

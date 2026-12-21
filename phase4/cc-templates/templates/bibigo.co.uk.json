@@ -1,0 +1,53 @@
+{
+ "domain": "bibigo.co.uk",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 74 of 74 pages. 37 /product/ pages carry no recipe and give no rows. 37 /recipe/ pages: ingredients in text-editor widget elementor-element-3d39755, as ul/li (e.g. kimchi-burger), p with br (gochujang-jjigae) or div.ewa-rteLine lines (snow-skirt-mandu); group headings are a p before a ul, or a 'For the ...' / all-caps line. Method in jet-listing-dynamic-repeater. Servings and preparation time in container elementor-element-dfa6b2f ('Serve 2', 'Preperation 10 min.'). No author byline and no photo credit seen on sampled recipe pages; image from og:image.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-3d39755.elementor-widget-text-editor div.elementor-widget-container"
+  ],
+  "rows": "li, p:not(:has(li, p)), div.ewa-rteLine:not(:has(div.ewa-rteLine, p, li)), h2, h3, h4, h5",
+  "headings": "h2, h3, h4, h5, p:has(+ ul), p:has(+ ol)",
+  "split_br": true,
+  "heading_regex": "^((?:For|To) (?:the )?[A-Za-z][^\\d]*|[A-Z][A-Z &'-]{3,}):?$"
+ },
+ "method": {
+  "css": [
+   "div.jet-listing-dynamic-repeater__items"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+-\\s+Bibigo$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-dfa6b2f > div:-soup-contains('Serve')"
+   ],
+   "strip": "^Serves?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-element-dfa6b2f > div:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\w*\\.?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

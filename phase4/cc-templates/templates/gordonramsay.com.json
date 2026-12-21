@@ -1,0 +1,86 @@
+{
+ "domain": "gordonramsay.com",
+ "version": 1,
+ "notes": "Custom CMS (SilverStripe-style). Title in div.hero-title-recipe h2; hero photo in div.hero-image-recipe div.imagebg (desktop) and div.imagebg.mobile; og:image is the site logo. Ingredients in aside.recipe-ingredients: ul.recipe-division lists, group headings as p.recipe-division (5 headings on gr10million). Method in div.recipe-container > article. Servings as a 'Serves N' / 'Makes N' paragraph on about 50 of 168 pages. Book recipes (about 45 of 168) carry a notice 'Gordon Ramsay | <Book> | By <Publisher> | Text (c) Gordon Ramsay | Photography (c) <photographer>'. No byline, no times.",
+ "ingredients": {
+  "scope": [
+   "aside.recipe-ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "p:is(:has(strong, b), :-soup-contains-own(':'), :has(> span:-soup-contains-own(':'))):not(:-soup-contains('Serves ')):not(:-soup-contains('Makes ')), :is(h3,h4,h5):not(:-soup-contains('Ingredients'))",
+  "skip": "^\\s*(?:Serves|Makes)\\s+\\d[\\d\\s\\-–]*(?:people|portions|servings)?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-container > article"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hero-title-recipe h2",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero-image-recipe div.imagebg:not(.mobile) img",
+    "div.hero-image-recipe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero-image-recipe div.imagebg:not(.mobile) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-container > article p:is(:-soup-contains('Text ©'), :-soup-contains('by Gordon Ramsay'))"
+   ],
+   "strip": "^.*Text\\s*©\\s*|^.*?\\sby\\s+(?=Gordon Ramsay)|\\s*\\d{4}\\b.*$|\\s*,\\s*published.*$|\\s*\\|?\\s*by\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-container > article p:-soup-contains('Photograph')"
+   ],
+   "strip": "^.*Photograph(?:y|er to credit)[\\s|:©]*|\\s*\\d{4}\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe-container > article p:is(:-soup-contains('Text ©'), :-soup-contains('by Gordon Ramsay'))"
+   ],
+   "strip": "^\\s*Gordon Ramsay\\s*\\|?\\s*|^\\s*Recipes? extracted from\\s+|\\s+by\\s+Gordon Ramsay.*$|\\s*\\|?\\s*By\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-container > article p:is(:-soup-contains('Serves'), :-soup-contains('Makes'))",
+    "aside.recipe-ingredients p:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ],
+   "drop": "^.{60,}$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

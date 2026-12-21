@@ -1,0 +1,94 @@
+{
+ "domain": "thelittlekitchen.net",
+ "version": 1,
+ "notes": "thelittlekitchen.net: WP Recipe Maker (WPRM) card, adapted from the mydailymoment.com WPRM starter. 170 saved pages: 143 with a WPRM card, 13 'One moment, please...' bot checks, 14 old posts with no card and no ingredient list (e.g. curried-beef-hand-pies, beef-stroganoff: tips list only). Rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name (36 card pages carry group names). Card photo .wprm-recipe-image img on 143 of 143 card pages. Author: page byline span.entry-author-name 'Julie Deily' (no .wprm-recipe-author on any page). No wprm-recipe-course/cuisine except 1 page. recipe_source from WPRM note spans ('Adapted from', 'Recipe from', 'From McCormick'); recipe_book from 'Reprinted from X ©' notes. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-notes span:is(:-soup-contains('dapted from'), :-soup-contains('From'), :-soup-contains('ecipe from'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|^From)\\s+(?:(?:an?|the)\\s+recipe\\s+(?:from|by)\\s+)?|\\s*\\(.*$|,\\s*also published.*$|\\.\\s*$",
+   "drop": "^(?:The Little Kitchen|this recipe)$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.wprm-recipe-notes span:-soup-contains('Reprinted from')"
+   ],
+   "strip": "^.*?Reprinted from\\s+|\\s*(?:©|,?\\s*[Cc]opyright|\\s+by\\s).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

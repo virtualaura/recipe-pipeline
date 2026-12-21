@@ -1,0 +1,72 @@
+{
+ "domain": "irenesgourmet.co.za",
+ "version": 1,
+ "notes": "Custom WordPress recipe post type, no JSON-LD. Title h2.recipe-title in div.recipe-header; photo img.wp-post-image in div.recipe-featured; author printed as 'Recipe by: NAME' in div.recipe-content. Ingredients in div.recipe-ingredients-inner: h3.recipe-heading groups ('You'll need:', 'For the ... add these...') each followed by div.recipe-ingredients-content ul li; empty li placeholders occur. Method in div.recipe-instructions ('Directions:'). Header shows meal tags (div.recipe-meal) and allergies; no servings or times in the header on 3 of 3 inspected pages (ul.recipe-meta values belong to the related-recipe carousel). Archive pages (recipe-ingredient/, recipe-time/) carry no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-header ~ * div.recipe-ingredients-inner",
+   "div.recipe-ingredients-inner"
+  ],
+  "rows": "div.recipe-ingredients-content li",
+  "headings": "h3.recipe-heading",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h2.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-header div.recipe-content p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s*:?\\s*"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-featured img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-featured img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "div.recipe-header div.recipe-meal a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

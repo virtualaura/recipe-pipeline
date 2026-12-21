@@ -1,0 +1,88 @@
+{
+ "domain": "annclark.com",
+ "version": 1,
+ "notes": "Shopify blog with the Recipe Kit card (div.rk_card). Ingredients are li in ul#recipe-ingredients with h4.rk_group_heading group headings; an 'Equipment Needed' group closes many lists (true on 120+ of 288 pages by count). Meta is h2.rk_meta label + p value in div.rk_column (Servings, Prep Time, Cook Time, Category). No visible author byline on any counted page ('Ann Digital' is JSON-LD only; '>By ' hits are nav links). 'Photo by NAME' in the card credits the recipe photo. Tutorial tag listings carry no card.",
+ "ingredients": {
+  "scope": [
+   "div.rk_card ul#recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4.rk_group_heading",
+  "skip_groups": "(?i)^\\s*equipment",
+  "row_strip": "\\s*Add To Cart\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.rk_card ol#recipe-preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.rk_card h2.rk_heading",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Servings')) > p",
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Yield')) > p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Prep')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Cook')) > p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Total')) > p"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Category')) > p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_card div.rk_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_card div.rk_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.rk_card p:-soup-contains('Photo by') a",
+    "div.rk_card p:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*?Photo by\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

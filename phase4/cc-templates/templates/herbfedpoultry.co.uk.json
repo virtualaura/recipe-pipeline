@@ -1,0 +1,58 @@
+{
+ "domain": "herbfedpoultry.co.uk",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 82 of 82 pages. Two div.grid-number blocks each hold a div.metafield-rich_text_field: the first headed 'Ingredients' (ul/li rows, h3 group headings, some p rows such as 'Herb Fed Wings - use as many packs...' on bbq-chicken-wings), the second headed 'Method' (ol on 72 of 82 pages, p only on 10). ul.recipeSummary has four unlabelled li in a fixed order on 6 of 6 sampled pages: cut, servings, time, difficulty. 'Thanks to: @handle' credit p inside the ingredient block on 10 of 82 pages. No byline, author or photo credit found (count of 'Written by', 'Posted by', 'Photo' = 0 of 82).",
+ "ingredients": {
+  "scope": [
+   "div.grid-number:has(> :first-child:-soup-contains('Ingredients')) div.metafield-rich_text_field"
+  ],
+  "rows": "li, p:not(li p)",
+  "headings": "h3, h4",
+  "skip": "^\\s*Thanks to\\b"
+ },
+ "method": {
+  "css": [
+   "div.grid-number:has(> :first-child:-soup-contains('Method')) div.metafield-rich_text_field"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.blog-post-featured-image__image"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipeSummary li:nth-of-type(2)"
+   ],
+   "drop": "^\\s*(?:dependa?e?nt on.*|N/?A|-+)?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipeSummary li:nth-of-type(3)"
+   ],
+   "drop": "^\\s*(?:dependa?e?nt on.*|N/?A|-+)?\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.metafield-rich_text_field p:-soup-contains('Thanks to')"
+   ],
+   "strip": "^\\s*Thanks to\\s*:?\\s*",
+   "many": true
+  }
+ }
+}

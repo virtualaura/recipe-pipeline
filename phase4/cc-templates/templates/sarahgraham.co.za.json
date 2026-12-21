@@ -1,0 +1,75 @@
+{
+ "domain": "sarahgraham.co.za",
+ "version": 1,
+ "notes": "Custom WordPress theme with microdata, no JSON-LD (0 of 462 pages). Ingredients: ul.ingredients li span[itemprop=recipeIngredient] inside div.large-6 of div.row.t-2.b-3, group headings span.ingredients-subtitle in the same column (ingredients-subtitle on 436 of 462). Method span[itemprop=recipeInstructions]. Main photo img[itemprop=image]; 19 pages show placeholder.gif instead (no photo). No author byline: itemprop=author and 'By Sarah' on 0 of 462. Photo credit is a 'Photo Credit @Name' paragraph in the method on some pages. 9 pages have no ingredient list (books listings, events, restaurant posts).",
+ "ingredients": {
+  "scope": [
+   "div.row.t-2.b-3 div.large-6:has(ul.ingredients)"
+  ],
+  "rows": "ul.ingredients > li, span.ingredients-subtitle:has(+ ul.ingredients:not(:has(li)))",
+  "headings": "span.ingredients-subtitle:not(:has(+ ul.ingredients:not(:has(li))))"
+ },
+ "method": {
+  "css": [
+   "span[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]:not([src*='placeholder'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]:not([src*='placeholder'])[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.row.t-2.b-3 :-soup-contains('Photo Credit', 'Photo from', 'Photo by'):not(:has(:-soup-contains('Photo Credit', 'Photo from', 'Photo by')))"
+   ],
+   "strip": "^.*?Photo (?:Credit\\s*[:\\-]?\\s*@?|from .*? by|by)\\s*|[.\\s]+$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

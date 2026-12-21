@@ -1,0 +1,65 @@
+{
+ "domain": "maggi.lk",
+ "version": 1,
+ "notes": "Nestle Drupal recipe pages. Ingredients are div rows (quantity em, unit em, name div.recipe-ingredient-name) directly under div.mg-ingredients__table. Recipe photo is the img with home_stage in src, alt = recipe name. Yield in span.js-mg-ingredients-proportion; total time in div.mg-recipe-instructions__header-totalTime. No author printed on 3 of 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.mg-ingredients__table"
+  ],
+  "rows": "div.mg-ingredients__table > div:has(div.recipe-ingredient-name)",
+  "skip": "^ingredient_quantity\\b"
+ },
+ "method": {
+  "css": [
+   "ol.mg-recipe-instructions__steps-list, div.mg-recipe-instructions__steps-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.mg-recipe-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.js-mg-ingredients-proportion"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mg-recipe-instructions__header-totalTime"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='home_stage']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='home_stage']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

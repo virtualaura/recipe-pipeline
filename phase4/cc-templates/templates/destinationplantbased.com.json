@@ -1,0 +1,72 @@
+{
+ "domain": "destinationplantbased.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD. article.recipe_area holds h2.recipe_title, div.recipe_header (div.author with 'author:' span, a.category, div.time 'N Mins', div.people 'N people'), div.recipe_img_desc img (recipe photo), div.ing ul/ol li ingredients and div.col-lg-8 div.desc ol li directions. Related recipes in div.rec_item are outside the card.",
+ "ingredients": {
+  "scope": [
+   "article.recipe_area div.ing"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "article.recipe_area div.recipe_ing_dir div.col-lg-8 div.desc"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe_area h2.recipe_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe_header div.author"
+   ],
+   "strip": "^\\s*author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe_header div.people"
+   ],
+   "drop": "^\\s*0?\\s*people\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_header div.time"
+   ],
+   "drop": "^\\s*0?\\s*Mins\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe_img_desc div.img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe_img_desc div.img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe_header a.category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

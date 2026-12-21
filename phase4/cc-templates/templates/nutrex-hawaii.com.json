@@ -1,0 +1,84 @@
+{
+ "domain": "nutrex-hawaii.com",
+ "version": 1,
+ "notes": "Shopify blog article; no recipe plugin, no JSON-LD (89 of 89 pages). Ingredients are free text in div.article-template__content: p elements, br lines, list items, or bare text directly after the h2, so the whole body is split into lines. The publication date span is declared as a heading, so intro lines fall under a dropped date group until the first section line; Directions or Instructions lines close the list, and a later Ingredients line reopens it. No author or photo credit on any page by marker count ('By ', 'Recipe by', 'Author', 'Photo', 'courtesy' on 0 of 89 pages).",
+ "ingredients": {
+  "scope": [
+   "article.article-template"
+  ],
+  "rows": "div.article-template__content",
+  "headings": "span[itemprop~='datePublished']",
+  "split_br": true,
+  "heading_regex": "^([^.:]{0,60}\\b(?:Ingredients?|Directions?|Instructions?)\\b[^.:]{0,30}|[^.:]{2,50}(?=:\\s*$)):?\\s*$",
+  "skip": "^(?:Directions?|Instructions?)\\s*:\\s*\\S",
+  "skip_groups": "^(?:January|February|March|April|May|June|July|August|September|October|November|December) \\d|\\b(?:Directions?|Instructions?|Variations?|Notes?|Tips?|Health|Benefits?|Nutrition|Storage|Sources?|References?)\\b",
+  "row_strip": "^\\s*[-•–]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.article-template__content :-soup-contains('Directions') ~ *",
+   "div.article-template__content :-soup-contains('Instructions') ~ *",
+   "div.article-template__content p:-soup-contains('Directions')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article-template__content p:is(:-soup-contains('Servings'), :-soup-contains('Serving Size'), :-soup-contains('Serves'))",
+    "div.article-template__content p:-soup-contains('Makes')",
+    "div.article-template__content p:-soup-contains('Yield')"
+   ],
+   "strip": "^.*?\\b(?:Servings?\\b(?: Size)?|Serves\\b|Yields?\\b)\\s*[:–-]?\\s*(?=\\S)|\\s*\\b(?:Prep|Cook|Total|Chill|Bake|Ingredients)\\b.*$",
+   "drop": "^.{50,}$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.article-template__content p:is(:-soup-contains('Prep Time'), :-soup-contains('Prep time'))"
+   ],
+   "strip": "^.*?\\bPrep Time\\s*[:–-]?\\s*|\\s*\\b(?:Servings?|Serves|Makes|Cook|Total|Chill|Bake|Ingredients)\\b.*$",
+   "drop": "^.{40,}$"
+  },
+  "cook_time": {
+   "css": [
+    "div.article-template__content p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?\\bCook Time\\s*[:–-]?\\s*|\\s*\\b(?:Servings?|Serves|Makes|Prep|Total|Chill|Bake|Ingredients)\\b.*$",
+   "drop": "^.{40,}$"
+  },
+  "total_time": {
+   "css": [
+    "div.article-template__content p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?\\bTotal Time(?: to Prepare)?\\s*[:–-]?\\s*|\\s*\\b(?:Servings?|Serves|Makes|Prep|Cook|Chill|Bake|Ingredients)\\b.*$",
+   "drop": "^.{40,}$"
+  }
+ }
+}

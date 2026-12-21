@@ -1,0 +1,106 @@
+{
+ "domain": "montereymushrooms.com",
+ "version": 1,
+ "notes": "HubSpot site with a Tasty Recipes card. The card is printed twice per page; the second copy sits in div#recipePrint and is excluded with :not(#recipePrint *). Recipe name is the hero h1. Author is div.author-name in the About Author box. Group headings are loose p in the ingredient block ('For the Peanut Dipping Sauce:'); a trailing p can be a '*' note. Some cards have no details block, so no servings or times (2 of 6 probed pages). Blog articles without a card give no rows (27 of 150 tried pages).",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body:not(#recipePrint *)",
+   ".tasty-recipes-ingredients:not(#recipePrint *)"
+  ],
+  "rows": "li",
+  "headings": "h4, p",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions:not(#recipePrint *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.interior-hero h1",
+    ".tasty-recipes-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image:not(#recipePrint *) img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image:not(#recipePrint *) img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.blog-post-about-author div.author-name",
+    ".tasty-recipes-details:not(#recipePrint *) li.author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details:not(#recipePrint *) .tasty-recipes-yield"
+   ],
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time:not(#recipePrint *)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time:not(#recipePrint *)"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time:not(#recipePrint *)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time:not(#recipePrint *)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category:not(#recipePrint *)"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine:not(#recipePrint *)"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method:not(#recipePrint *)"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details:not(#recipePrint *) .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".tasty-recipes-details:not(#recipePrint *) .tasty-recipes-author-name"
+   ],
+   "strip": "^(?!.*\\breprinted\\s+from\\s).*$|^.*?\\breprinted\\s+from\\s+(the\\s+)?|\\s+cookbook\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

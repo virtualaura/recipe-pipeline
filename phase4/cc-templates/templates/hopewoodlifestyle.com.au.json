@@ -1,0 +1,64 @@
+{
+ "domain": "hopewoodlifestyle.com.au",
+ "version": 1,
+ "notes": "Avada/Fusion WordPress posts, no JSON-LD and no recipe plugin on 50 of 50 pages. 44 of 50 pages use Fusion tabs: div.tab-content holds a mobile tab label before each div.tab-pane; ingredient tabs (Ingredients, Dressing, ...) hold ul lists, the Method/Instructions tab holds an ol. Tab labels, p>strong and plain p before a ul are group headings. 6 of 50 pages are plain posts in div.fusion-content-tb: p>b 'Ingredients', ul lists and p>b group headings, then p>b 'Method' and ol. No servings, image credit, recipe source or book seen on sampled pages; author is meta author 'Hopewood Lifestyle' on 49 of 49.",
+ "ingredients": {
+  "scope": [
+   "div.tab-content:has(div.tab-pane ul > li)",
+   "div.fusion-content-tb"
+  ],
+  "rows": "div.tab-pane ul > li,div.fusion-content-tb > p:has(> b, > strong):-soup-contains('ngredient') ~ ul:not(p:has(> b, > strong):-soup-contains('Method') ~ ul) > li",
+  "headings": "div.tab-content > :not(div.tab-pane), div.tab-pane p:has(> b, > strong), div.tab-pane p:has(+ ul),div.tab-pane h3, div.tab-pane h4,div.fusion-content-tb > p:has(> b, > strong):-soup-contains('ngredient') ~ p:has(> b, > strong):not(p:has(> b, > strong):-soup-contains('Method') ~ p)"
+ },
+ "method": {
+  "css": [
+   "div.tab-pane:has(ol)",
+   "div.fusion-content-tb ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fusion-title-heading",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "span.fusion-imageframe img[src*='/wp-content/uploads/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "span.fusion-imageframe img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

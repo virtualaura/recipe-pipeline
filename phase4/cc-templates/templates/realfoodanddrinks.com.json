@@ -1,0 +1,50 @@
+{
+ "domain": "realfoodanddrinks.com",
+ "version": 1,
+ "notes": "WordPress blog (65 pages, many imported from Blogger) with free-form post content in div.entry-content; recipe cards only on 6 pages (Zip Recipes div.zrdn-ingredients) and 1 page (mv-create). Every page prints an 'Ingredients'/'INGREDIENTS' label (65 of 65); most print 'Directions' or 'Instructions' after the list. Rows are the ul > li, ul inside a following div, or p/div/h1 lines (split at br) that follow the Ingredients label and precede the Directions label; a ul after Directions under a bold label that is not Notes/Tips/Alternatives is a sub-recipe list (Seasoning Mix, dipping sauce). Servings only in the Zip Recipes card (div.zrdn-yield, 'Persons'). Author shown as span.author.vcard byline on every page. Image: div.np-article-thumb featured image, else first image in the post.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.mv-create-ingredients li, div.zrdn-ingredients li,:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS') ~ :is(p,h2,h3,h4,div):has(:is(strong,b)):not(:-soup-contains('Note','NOTE','Tip','TIP','Alternative','Variation','Add-in','Serving','Option','Suggestion')) + ul > li,:is(h1,h2,h3,h4,h5,h6,p,div):-soup-contains('Ingredients','INGREDIENTS') ~ ul:not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS') ~ *) > li, :is(h1,h2,h3,h4,h5,h6,p,div):-soup-contains('Ingredients','INGREDIENTS') ~ div:not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS') ~ *) ul > li,:is(h1,h2,h3,h4,h5,h6,p,div):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p,div,h1):not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS') ~ *):not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS')):not(:has(p,div,li)), p:-soup-contains('Ingredients:','INGREDIENTS:'):has(br):not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS') ~ *)",
+  "split_br": true,
+  "skip": "^\\s*(?:\\*|INGREDIENTS\\s*:?\\s*$|Ingredients\\s*:?\\s*$|www\\.realfoodanddrinks\\.com|Published with Blogger)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(h2,h3,h4,p,div):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS') ~ *",
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.zrdn-yield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.np-article-thumb img.wp-post-image",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.category-button"
+   ],
+   "many": true
+  }
+ }
+}

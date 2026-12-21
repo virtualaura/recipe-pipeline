@@ -1,0 +1,54 @@
+{
+ "domain": "barbaracooks.com",
+ "version": 1,
+ "notes": "Old WordPress theme barbara_cooks2, no JSON-LD and no recipe plugin on 302 of 302 pages. Ingredients are plain ul/li lists inside the first div.PostContent (the second div.PostContent holds comments); group headings are the paragraph right before each ul. Method is free paragraphs. Servings sit in a nutrition paragraph 'Servings: N' (260 of 262 recipe pages). Author 'Barbara' in the post header on 262 of 262. No photo credit on any page (count 'Photo' 0 of 302). 40 of 302 pages are category listings with no rows; their og:image is the theme header, dropped.",
+ "ingredients": {
+  "scope": [
+   "div.post > div.PostContent"
+  ],
+  "rows": "ul li",
+  "headings": "p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.post > div.PostContent ul ~ p, div.post > div.PostContent ul ~ ol",
+   "div.post > div.PostContent"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.PostHeaderIcon-wrapper"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.PostMetadataHeader a[rel~='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.post > div.PostContent p:-soup-contains('Servings')"
+   ],
+   "strip": "^.*?Servings\\s*:\\s*|\\s*(?:•|Serving Size|Size\\s*:|Weight Watcher).*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "/wp-content/themes/"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.post > div.PostContent p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:(?:a|the)\\s+)?(?:recipe\\s+for\\s+)?|(?:’s|'s)\\s.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

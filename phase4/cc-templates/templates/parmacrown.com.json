@@ -1,0 +1,54 @@
+{
+ "domain": "parmacrown.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients are li[itemprop=recipeIngredient] in the div.recipe-section that holds them; group headings are strong elements between the lists. Author in em[itemprop=author]; servings in span[itemprop=recipeYield] after a 'Number of servings' label (the same span holds 'Recipe Level' on some pages).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-section:has(li[itemprop=recipeIngredient])"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "headings": "strong:not(li strong)"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#recipe-heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "em[itemprop=author]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-inner span.recipe-meta-label:-soup-contains('servings') + span[itemprop=recipeYield]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-image img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-image img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

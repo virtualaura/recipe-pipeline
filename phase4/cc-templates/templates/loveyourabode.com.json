@@ -1,0 +1,94 @@
+{
+ "domain": "loveyourabode.com",
+ "version": 1,
+ "notes": "89 pages, Genesis theme, no JSON-LD. Two layouts: blog-yumprint recipe card (24 of 88 pages with rows carry a card author) and plain lists in div.entry-content under an Ingredients heading, with Directions or Instructions below. Plain lists after Directions or Instructions are method lists and are excluded. homemade-salted-caramel holds its ingredients in one p split at br. Card subheaders are group headings; 'Ingredients' is printed as the subheader on single-section cards. Author, servings and times print only in the card; plain pages show none of them (meta author is not visible). No photo credit marker (photo credit, photo by, photos by, photography by, image credit) on 89 of 89 pages.",
+ "ingredients": {
+  "scope": [
+   "div.blog-yumprint-recipe",
+   "div.entry-content"
+  ],
+  "rows": "li.blog-yumprint-ingredient-item, ul:not(:is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ ul) > li:not(.blog-yumprint-method-item), :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') + p:has(br)",
+  "headings": ".blog-yumprint-ingredient-section .blog-yumprint-subheader, div.entry-content > :is(h2,h3,h4,h5,h6,p):has(+ ul):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions')), div.entry-content > :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients'):has(+ p br)",
+  "split_br": true,
+  "row_strip": "^\\*\\s*"
+ },
+ "method": {
+  "css": [
+   ".blog-yumprint-methods",
+   "div.entry-content > :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-yumprint-author"
+   ],
+   "strip": "^By\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".blog-yumprint-serves"
+   ],
+   "strip": "^Serves\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.blog-yumprint-photo-top-large",
+    "div.entry-content img[class*='wp-image']:not([src*='Signature'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']:not([src*='Signature'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=prepTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=cookTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=totalTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-categories"
+   ],
+   "strip": "^Filed Under:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('(adapted from'),:-soup-contains('(Adapted from'))"
+   ],
+   "strip": "^.*\\([Aa]dapted from\\s*|\\)\\s*$",
+   "drop": "^here$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

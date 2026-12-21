@@ -1,0 +1,75 @@
+{
+ "domain": "masala.tv",
+ "version": 1,
+ "notes": "Two recipe layouts. Older pages (47 of 157): div.ingredients-method with ul li ingredient rows and an ol method. Newer pages (56 of 157): one or more div.box-a1 recipe boxes, each with an English tab div#english holding div.ingredients_div (ul li rows, or br-separated lines) and a Method block; the first box is the page recipe, later boxes are other recipes from the same TV episode. Group headings are plain li 'For X' lines (old layout) or strong 'Ingredients for X' (new layout). 50 of 157 pages have no ingredient list (articles, video-only); try: 49 of 150 no rows. Chef shown as a /category/chef/ link in the intro paragraph (empty link on some pages), else '| Chef X' in the h1; author filled 71 of 101 recipe pages. Serves shown on 47 of 157 pages as a strong label. No visible times on 157 of 157 pages ('Prep Time', 'Cooking Time' count 0).",
+ "ingredients": {
+  "scope": [
+   "div.box-a1:not(div.box-a1 ~ div.box-a1) div#english",
+   "div.ingredients-method"
+  ],
+  "rows": "div.ingredients_div li, div.ingredients_div:not(:has(li)), div.ingredients-method ul li",
+  "headings": "div.ingredients_div strong:not(:-soup-contains('Ingredients:'))",
+  "split_br": true,
+  "row_strip": "^Ingredients?\\s*:\\s*",
+  "skip": "^(?:Ingredients?\\s*:?|Method\\s*:?|Serves\\s*:.*)$",
+  "heading_regex": "^((?:For|Ingredients? for)\\b[^0-9½¼¾]*?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.box-a1:not(div.box-a1 ~ div.box-a1) div#english",
+   "div.ingredients-method ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-title h1"
+   ],
+   "strip": "\\s*(?:\\bRecipe\\b)?\\s*(?:\\|.*)?$"
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('recipes by chef') a[href*='/category/chef/']",
+    "div.page-title h1:-soup-contains('| Chef ')"
+   ],
+   "strip": "^.*?\\|\\s*Chef\\s+|\\s*\\|.*$",
+   "drop": "\\d"
+  },
+  "servings": {
+   "css": [
+    "p:has(> strong:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-thumbnail-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-thumbnail-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

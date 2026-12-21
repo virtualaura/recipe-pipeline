@@ -1,0 +1,58 @@
+{
+ "domain": "panadis.com.mx",
+ "version": 1,
+ "notes": "Spanish yeast-brand recipe site; 91 saved pages under /recetas/N, no JSON-LD. Name in div.section-title h3. Ingredients in the div.col-md-6 holding h6 Ingredientes, as li rows; group headings are li.title-receta (51 of 89 pages) or p inside the ul (8 of 89 pages; on page 105 that p is a baking note after the last row). Method in the div holding h6 Preparacion; on page 101 that block holds only a YouTube iframe, and on 3 pages it does not exist. Photo at /assets/img/recetas/ on 76 of 89 pages; the other 13 show only a video. Pages 99 and 100 give no rows: they link out to another recipe. Author is printed only in the intro of 2 of 91 pages (Chef Irving Quiroz). Servings printed on 2 of 91 pages (intro on 31, inside the ul on 81). No image credit marker on 91 of 91 pages.",
+ "ingredients": {
+  "scope": [
+   "div.col-md-6:has(> h6:-soup-contains('Ingredientes'))"
+  ],
+  "rows": "li",
+  "headings": "li.title-receta, li:has(> b), li:has(> strong), ul > p:not(:empty)"
+ },
+ "method": {
+  "css": [
+   "div:has(> h6:-soup-contains('Prepar'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.section-title h3",
+    "h3"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.row.m-5 img[src*='/assets/img/recetas/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.row.m-5 img[src*='/assets/img/recetas/'][alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.section-title p.text-muted:-soup-contains('Chef ')"
+   ],
+   "strip": "^.*?(?=Chef )|[.!].*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.section-title p.text-muted:-soup-contains('Rinde ')",
+    "div.col-md-6:has(> h6:-soup-contains('Ingredientes')) > ul:-soup-contains('Rinde ')"
+   ],
+   "strip": "^.*?Rinde\\s+|(?<=\\bkg)\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

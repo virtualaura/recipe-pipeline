@@ -1,0 +1,76 @@
+{
+ "domain": "taylorshellfishfarms.com",
+ "version": 1,
+ "notes": "Custom CMS, no recipe plugin, no Recipe JSON-LD fields. 53 of 54 saved pages carry h2 'Ingredients' followed by div.wysiwyg with the list (ul li on 43, p lines on 10, some p lines start with a bullet character); h2 'Instructions' + div.wysiwyg holds the method. One page (spinach-and-chevre-rockefeller-oysters) has a single wysiwyg with an 'Ingredients:' p line. Group headings are p lines 'For the ...'. Byline is a p 'Recipe by our friend X' in the intro block on some pages. /recipes is a listing page.",
+ "ingredients": {
+  "scope": [
+   "h2:-soup-contains('Ingredients') + div.wysiwyg, h2:-soup-contains('Instructions') + div.wysiwyg:has(> p:-soup-contains('assembly:'))",
+   "div.wysiwyg:has(> p:-soup-contains('Ingredients:'))"
+  ],
+  "rows": "li, h2:-soup-contains('Ingredients') + div.wysiwyg > p, p:-soup-contains('assembly:'), p:-soup-contains('assembly:') ~ p:not(:-soup-contains('. ')), p:-soup-contains('Ingredients:') ~ p:not(:-soup-contains('. '))",
+  "heading_regex": "^((?:For|To|Ingredients for) (?:the )?[^0-9½¼¾⅓]{2,60}?):?$",
+  "row_strip": "^[●•·\\-–]\\s*",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Instructions') + div.wysiwyg",
+   "div.wysiwyg:has(> p:-soup-contains('Ingredients:'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-banner-blog-post__contents h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[class*='page-banner-blog-post'] img.image-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[class*='page-banner-blog-post'] img.image-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.wysiwyg p:-soup-contains('ecipe by'), div.wysiwyg p:-soup-contains('repared by')",
+    "div.page-banner-blog-post__contents h1:-soup-contains(' By ')"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe by (?:our )?(?:friends? )?|prepared by | By )|\\s*\\(.*$|\\s*@\\S+$|[!.]\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wysiwyg p:-soup-contains('Serves'), div.wysiwyg p:-soup-contains('servings'), div.wysiwyg p:-soup-contains('Makes'), div.wysiwyg p:-soup-contains('makes enough')"
+   ],
+   "drop": "^.{70,}$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wysiwyg p:-soup-contains('ecipe From'), div.wysiwyg p:-soup-contains('ecipe from'), div.wysiwyg p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe [Ff]rom|[Aa]dapted from)\\s*:?\\s*|\\s*\\(.*$|[!.]\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.page-banner-blog-post__contents nav.nav-categories li.nav-categories__item"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

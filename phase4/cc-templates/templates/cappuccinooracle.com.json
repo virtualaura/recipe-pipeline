@@ -1,0 +1,69 @@
+{
+ "domain": "cappuccinooracle.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD on 206 of 206 pages. Recipe card is plain post content: a p/h3 'Ingredients' label followed by a ul, then 'Instructions' or 'Step N.' h3 headings. No servings or times markup ('Prep Time', 'Cook Time', 'Yield' on 0 of 206 pages; 'Serves'/'Servings' on 9 pages, in prose). Many pages are articles or product round-ups with no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(p,h2,h3,h4):-soup-contains('Ingredients') + ul > li"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(p,h2,h3,h4):-soup-contains('Instructions') + :is(ol,ul,p), div.entry-content > :is(p,h2,h3,h4):-soup-contains('Instructions') + p + p",
+   "div.entry-content > h3:-soup-contains('Step ') + p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.post-sidebar-author h5.title-author"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure img.wp-post-image.pk-lazyload-disabled"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure img.wp-post-image.pk-lazyload-disabled"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.entry-single-header ul.post-categories li"
+   ],
+   "many": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

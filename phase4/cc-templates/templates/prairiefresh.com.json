@@ -1,0 +1,70 @@
+{
+ "domain": "prairiefresh.com",
+ "version": 1,
+ "notes": "Divi theme, 317 pages, 316 recipe pages plus /recipe-list/ (no rows). Ingredients in div.et_pb_text_7_tb_body under 'What You'll Need', as ul>li or as p/div blocks split by br. Group headings are plain lines ('For Pork Belly', 'For the Cookies'), tagged by heading_regex; 'For ' occurs on 47 of 317 pages. Author is the visible 'Source:' line (p#source span), on 115 of 149 tried pages. Servings, prep and cook time in Divi modules 5, 3, 4. Photo from div.new_recipe_image img on 149 of 149. No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_text_7_tb_body div.et_pb_text_inner"
+  ],
+  "rows": ":scope > ul > li, :scope > ol > li, :scope > p, :scope > div",
+  "split_br": true,
+  "heading_regex": "^((?:For|To make|To serve|Optional)\\b[^\\d,:]{2,40}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_text_9_tb_body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body.recipe-template-default div.et_pb_text_1_tb_body p"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p#source span"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_text_5_tb_body"
+   ],
+   "strip": "^\\s*SERVING SIZE\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.et_pb_text_3_tb_body"
+   ],
+   "strip": "^\\s*PREP TIME\\s*",
+   "drop": "^\\s*(?:0+\\s*)?mins?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.et_pb_text_4_tb_body"
+   ],
+   "strip": "^\\s*COOK TIME\\s*",
+   "drop": "^\\s*(?:0+\\s*)?mins?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.new_recipe_image img",
+    "ld:image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "body.recipe-template-default div.new_recipe_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

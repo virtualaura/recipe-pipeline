@@ -1,0 +1,64 @@
+{
+ "domain": "dishesoftheday.com",
+ "version": 1,
+ "notes": "Custom CMS. Ingredients in div.clsrecipeingb as one or more ol.clsrecipeing lists, with h4 group headings on some pages (new-york-cheesecake 3, stollen 2, angel-wings 3; pasta-with-pumpkin none). Author printed as 'Author: DishesOfTheDay' in a list item. Yield in div.clsrecipetime.clsyield, prep/cook in div.clsrecipetime.clsprep/.clscook (cook missing on pasta-with-pumpkin, angel-wings). Main photo in div.clsartimg img. Listing pages (/recipes/...) have no div.clsrecipeingb.",
+ "ingredients": {
+  "scope": [
+   "div.clsrecipeingb"
+  ],
+  "rows": "ol.clsrecipeing > li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.clsrecipeingb + div.col-md-7"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.clsmph h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li:-soup-contains('Author:')"
+   ],
+   "strip": "^\\s*Author\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.clsrecipetime.clsyield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.clsrecipetime.clsprep"
+   ],
+   "strip": "^[^\\d]*"
+  },
+  "cook_time": {
+   "css": [
+    "div.clsrecipetime.clscook"
+   ],
+   "strip": "^[^\\d]*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='logo'])",
+    "div.clsartimg img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.clsartimg img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "domain": "theocooks.com",
+ "version": 1,
+ "notes": "142 pages, no JSON-LD. Three layouts: Lyra recipe card div#lt-recipe / div.recipe-ingredients (~45 pages, li rows, group headings as li ending ':', By: Theo, servings and times); WPRM fallback div.wprm-fallback-recipe-ingredients (~20 pages, li rows, no author/servings/times); plain WordPress posts (~75 pages) with an 'Ingredients' h3/h4 or bold p heading, p rows split at <br>, ended by a 'Method'/'Directions' heading, sometimes a second Ingredients section after the first Method. Author shown only on the Lyra card (plain posts have no byline; meta article:author is not shown). No image credits seen. 11 of 142 pages give no rows (prose-only recipes without an Ingredients heading).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients",
+   "div.wprm-fallback-recipe-ingredients",
+   "div.single-content"
+  ],
+  "rows": "div.recipe-ingredients li, div.wprm-fallback-recipe-ingredients li, div.single-content > :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):-soup-contains('Ingredients'))):-soup-contains('Ingredients'),div.single-content > :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ :is(p,h3,h4,h5,h6):not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')), :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ *), div.single-content > :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ *) > li, div.single-content > :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ :is(p,h3,h4,h5,h6):not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')), :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ *), div.single-content > :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ *) > li",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "heading_regex": "^(.{2,60}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions",
+   "div.wprm-fallback-recipe-instructions",
+   "div.single-content > :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')))):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ :is(p,ol,ul)",
+   "div.single-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.recipe-author span[itemprop='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info div.servings"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info div.prep-time"
+   ],
+   "strip": "^Prep\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info div.cook-time"
+   ],
+   "strip": "^Cook\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info div.total-time"
+   ],
+   "strip": "^Total\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-post > div.entry-thumb img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-post > div.entry-thumb img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-post div.entry-category a"
+   ],
+   "many": true
+  }
+ }
+}

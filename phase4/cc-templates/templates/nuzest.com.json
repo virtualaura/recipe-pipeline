@@ -1,0 +1,67 @@
+{
+ "domain": "nuzest.com",
+ "version": 1,
+ "notes": "Shopify blog, 69 pages: 52 /blogs/recipes/ pages, 17 /blogs/ingredients/ articles (no recipe). Layout A: div.mb-12 holds an 'Ingredients:' label and div.rte with li or p rows; a p beside a ul is a group heading. Layout B: one div.rte in div.mb-25 holds 'Ingredients:', rows, headings ending in ':' and 'Method:' as p (ggv-shake); vitality-yoghurt-bark has 'Ingredients' p + ul in that div. Bare text-node group headings (strawberry-mousse 'Mousse Base') cannot be selected and are lost. 'Serves:'/'Prep time' span on 50 of 52 recipe pages; 'Cook time' on 1 of 52. No author byline or image credit on any of 52 recipe pages (no 'Written by'/'Photo' marker).",
+ "ingredients": {
+  "scope": [
+   "div.mb-12:has(> div.rte):-soup-contains('Ingredients:') div.rte",
+   "div.mb-25 div.rte:has(> p:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p:has(~ p:-soup-contains('Method:')), :scope:not(:has(> p:-soup-contains('Method:'))) > p",
+  "headings": ":scope:has(> ul, > ol) > p:not(:-soup-contains('Ingredients'))",
+  "heading_regex": "^(?!\\s*Ingredients\\s*:)([^:]{2,50}):\\s*$",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.mb-25:-soup-contains('Method:')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.relative.aspect-square img.absolute"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "main span:-soup-contains-own('Serves:')"
+   ],
+   "strip": "^\\s*Serves:\\s*|\\s*/\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "main span:-soup-contains-own('Prep time')"
+   ],
+   "strip": "^\\s*Prep time:?\\s*|\\s*/.*$"
+  },
+  "cook_time": {
+   "css": [
+    "main span:-soup-contains-own('Cook time')"
+   ],
+   "strip": "^.*Cook time:?\\s*|\\s*/.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

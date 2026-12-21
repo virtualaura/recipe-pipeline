@@ -1,0 +1,63 @@
+{
+ "domain": "gfzing.com",
+ "version": 1,
+ "notes": "Genesis WordPress blog, freeform posts; no recipe card and no JSON-LD on 71 of 71 pages (wprm only in CSS). Ingredients are plain p elements in div.entry-content, either one p per line or one p with br lines, under bold headings like 'Filling:'. 7 of 71 sampled pages are category listings (body without single-post class) and give no rows. No servings, times or byline element on the sampled posts.",
+ "ingredients": {
+  "scope": [
+   "body.single-post div.entry-content"
+  ],
+  "rows": "p:not(div.yarpp p),li:not(div.yarpp li):not(:has(p, ul, ol, li)), tr:not(:has(p))",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d][^:]{0,60}):\\s*$",
+  "skip": "^\\s*$|^By [A-Z]\\w+ [A-Z]\\w+$|^\\s*\\d+\\.\\s|^[^\\d½¼¾⅓⅔⅛].*[.!?][\"”’)]*\\s*$|^[^\\d½¼¾⅓⅔⅛].{199,}$"
+ },
+ "method": {
+  "css": [
+   "body.single-post div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body.single-post h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "body.single-post div.entry-content > p:-soup-contains('By '):has(> a)",
+    "body.single-post div.entry-content > p:-soup-contains('recipe was developed by') > a"
+   ],
+   "strip": "^By\\s+",
+   "drop": "^.{60,}$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "body.single-post div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "body.single-post div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "body.single-post span.entry-categories a"
+   ],
+   "many": true
+  }
+ }
+}

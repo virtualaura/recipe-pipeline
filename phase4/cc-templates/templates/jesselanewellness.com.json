@@ -1,0 +1,83 @@
+{
+ "domain": "jesselanewellness.com",
+ "version": 1,
+ "notes": "Two layouts. EasyRecipe card (div.ERIngredients li.ingredient, span.author, span.yield, span.type, span.cuisine) on about 125 of 303 pages. Plain WordPress post (div.fl-post-content) on the rest: h4 'Ingredients' heading followed by ul lists, h4 sub-group headings (e.g. 'Apple Cider Vinaigrette Ingredients', 'Layers:'), then an h4 'Directions'/'Instructions'. No JSON-LD. Plain posts print no author.",
+ "ingredients": {
+  "scope": [
+   "div.ERIngredients",
+   "div.fl-post-content"
+  ],
+  "rows": "li.ingredient, :is(h2,h3,h4,h5,h6):-soup-contains('ngredient') ~ ul:not(:is(h2,h3,h4,h5,h6):is(:-soup-contains('irections'), :-soup-contains('nstructions'), :-soup-contains('Method')) ~ ul) > li, :is(h2,h3,h4,h5,h6):-soup-contains('ngredient') + ul > li",
+  "headings": "li.ERSeparator, h4:not(:is(:-soup-contains('irections'), :-soup-contains('nstructions'), :-soup-contains('Method'))), h3:not(:is(:-soup-contains('irections'), :-soup-contains('nstructions'), :-soup-contains('Method'))), h5"
+ },
+ "method": {
+  "css": [
+   "div.ERInstructions",
+   "div.fl-post-content :is(h2,h3,h4,h5,h6):is(:-soup-contains('irections'), :-soup-contains('nstructions'), :-soup-contains('Method')) + ol",
+   "div.fl-post-content :is(h2,h3,h4,h5,h6):is(:-soup-contains('irections'), :-soup-contains('nstructions'), :-soup-contains('Method')) ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.easyrecipe .ERName",
+    "h1.fl-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe span.author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe span.yield",
+    "div.fl-post-content p:is(:-soup-contains('Serves'), :-soup-contains('Serving size'), :-soup-contains('Makes'), :-soup-contains('Yield'))"
+   ],
+   "strip": "^.*?(?:Serves|Serving size|Makes|Yields?)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.fl-post-content img[class*='wp-image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.fl-post-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe span.type"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe span.cuisine"
+   ]
+  }
+ }
+}

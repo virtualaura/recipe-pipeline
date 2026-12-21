@@ -1,0 +1,53 @@
+{
+ "domain": "quietjourney.com",
+ "version": 1,
+ "notes": "Static HTML, no JSON-LD on 118 of 118 pages. Recipe sits in td.main: h2 with name and 'thanks to X' contributor, 'Recipe Ingredients:' blockquote, ul of li rows, then 'Cooking instructions:' blockquote.",
+ "ingredients": {
+  "scope": [
+   "td.main"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "td.main > blockquote:not(:-soup-contains('Recipe Ingredients'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "td.main h2"
+   ],
+   "strip": "\\s*(?:thanks|thank you|courtesy|from|by)\\b.*$"
+  },
+  "author_name": {
+   "css": [
+    "td.main h2 strong",
+    "td.main h2 font"
+   ],
+   "strip": "^\\s*(?:thanks to|thank you|courtesy of|from|by)\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": []
+  },
+  "image_url": {
+   "css": [
+    "td.main img:not([src*='space.gif']):not([src*='/nav/']):not([src*='back.gif'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "td.main img:not([src*='space.gif']):not([src*='/nav/']):not([src*='back.gif'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

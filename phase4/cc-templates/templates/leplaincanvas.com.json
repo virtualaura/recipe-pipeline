@@ -1,0 +1,89 @@
+{
+ "domain": "leplaincanvas.com",
+ "version": 1,
+ "notes": "WordPress (Sitka theme). Two layouts: WP Recipe Card Blocks (#wpzoom-recipe-card, 80 of 149 pages; group headings li.ingredient-item-group) and plain posts (div.post-entry, ~60 pages) where a p 'Ingredients'/'INGREDIENTS' is followed by optional p group headings and ul lists, ended by a p 'Method'; some plain posts repeat Ingredients/Method twice (happy-beef-taco-day, beetroot-mussel-pasta-pesto). wprm on 2 pages, zlrecipe on 1. No visible author byline on sampled pages (author only in Instagram widget/JSON-LD). Servings only in card detail items (14 of 145). No photo credits seen.",
+ "ingredients": {
+  "scope": [
+   "#wpzoom-recipe-card",
+   "div.wprm-recipe-container",
+   "#zlrecipe-container",
+   "div.post-entry"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group), li.wprm-recipe-ingredient, #zlrecipe-ingredients-list li:not(.ingredient-label), p:-soup-contains('Ingredient', 'INGREDIENT') ~ ul:not(p:-soup-contains('Method', 'METHOD', 'Direction', 'Instruction') ~ ul) > li, p:-soup-contains('Method', 'METHOD') ~ p:-soup-contains('Ingredient', 'INGREDIENT') ~ ul:not(p:-soup-contains('Method', 'METHOD') ~ p:-soup-contains('Ingredient', 'INGREDIENT') ~ p:-soup-contains('Method', 'METHOD') ~ ul) > li",
+  "headings": "li.ingredient-item-group, .wprm-recipe-group-name, #zlrecipe-ingredients-list li.ingredient-label, p:-soup-contains('Ingredient', 'INGREDIENT') ~ p:not(p:-soup-contains('Method', 'METHOD') ~ p, :-soup-contains('Method', 'METHOD', 'Ingredient', 'INGREDIENT')), p:-soup-contains('Method', 'METHOD') ~ p:-soup-contains('Ingredient', 'INGREDIENT') ~ p:not(p:-soup-contains('Method', 'METHOD') ~ p:-soup-contains('Ingredient', 'INGREDIENT') ~ p:-soup-contains('Method', 'METHOD') ~ p, :-soup-contains('Method', 'METHOD', 'Ingredient', 'INGREDIENT'))"
+ },
+ "method": {
+  "css": [
+   "#wpzoom-recipe-card .recipe-card-directions",
+   "div.wprm-recipe-instructions-container",
+   "#zlrecipe-instructions-list",
+   "div.post-entry > p:-soup-contains('Method', 'METHOD') ~ *",
+   "div.post-entry > p:-soup-contains('Direction') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#wpzoom-recipe-card div.detail-item:has(> span.detail-item-label:-soup-contains('Servings'))",
+    ".wprm-recipe-servings"
+   ],
+   "strip": "^Servings\\s*",
+   "drop": "^$"
+  },
+  "prep_time": {
+   "css": [
+    "#wpzoom-recipe-card div.detail-item:has(> span.detail-item-label:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "#wpzoom-recipe-card div.detail-item:has(> span.detail-item-label:-soup-contains('Cook'))"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "#wpzoom-recipe-card div.detail-item:has(> span.detail-item-label:-soup-contains('Total'))"
+   ],
+   "strip": "^Total time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post-entry img[class*='wp-image-']",
+    "div.recipe-card-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-entry img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

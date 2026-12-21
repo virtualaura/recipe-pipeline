@@ -1,0 +1,83 @@
+{
+ "domain": "mindd.org",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD, no author byline. Recipe body is one text-editor widget with headings 'Ingredients:', 'Method:', 'Tips:' (h4; h2 on newer pages). Ingredient rows sit between the Ingredients and Method headings in three layouts: ul > li, one div per line (Pete Evans pages), or p per line / p split at br. Group names are p > strong between the headings. Title is the second h1 (first h1 is 'Recipes'); photo is the first image widget of the article.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-text-editor:has(:is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ *) > div.elementor-widget-container",
+   "div.elementor-widget-text-editor:has(:is(h2,h3,h4,h5):-soup-contains('Ingredient')) + div.elementor-widget-text-editor"
+  ],
+  "rows": "div.elementor-widget-container > ul > li,:is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ ul:not(:is(h2,h3,h4,h5):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Health')) ~ ul) > li, :is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ div:not(:is(h2,h3,h4,h5):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Health')) ~ div):not(:has(div)), :is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ div:not(:is(h2,h3,h4,h5):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Health')) ~ div) div:not(:has(div)), :is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ p:not(:has(> strong:only-child)):not(:is(h2,h3,h4,h5):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Health')) ~ p)",
+  "headings": ":is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ p:has(> strong:only-child):not(:is(h2,h3,h4,h5):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Health')) ~ p)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-text-editor:has(:is(h2,h3,h4,h5):-soup-contains('Ingredient')) > div.elementor-widget-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.elementor-element-4591818 h1",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Mindd Foundation$"
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-widget-heading h6:-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-text-editor p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*|\\s*(?:Preparation|Prep|Cooking|Cook)\\s+Time.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-widget-text-editor p:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^.*?Preparation Time\\s*:?\\s*|\\s*(?:Cooking Time|Serves|Ingredients).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget-text-editor p:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^.*?Cooking Time\\s*:?\\s*|\\s*(?:Serves|Preparation Time|Ingredients).*$",
+   "drop": "^(?:NA|N/A|-+)?$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-a16739c img",
+    "div.elementor-element-d6253f4 img",
+    "div.e-con-inner:has(> div.elementor-widget-text-editor :is(h2,h4):-soup-contains('Ingredient')) > div.elementor-widget-image img:not([src*='Header'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-a16739c img",
+    "div.elementor-element-d6253f4 img",
+    "div.e-con-inner:has(> div.elementor-widget-text-editor :is(h2,h4):-soup-contains('Ingredient')) > div.elementor-widget-image img:not([src*='Header'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-widget-text-editor p:-soup-contains('courtesy of')"
+   ],
+   "strip": "^\\W*Recipe courtesy of\\s+|\\s*\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

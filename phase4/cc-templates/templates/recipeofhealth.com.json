@@ -1,0 +1,59 @@
+{
+ "domain": "recipeofhealth.com",
+ "version": 1,
+ "notes": "Recipe pages under /recipe/<slug>-<id>rb: h1.ttl-recipe, ingredients as li[itemprop=ingredients] in ul.ul-ingredients, method after h2 Directions. 116 of 181 saved pages carry the recipe-no-photo2.jpg placeholder and no real photo; /images/meal/ photos appear only on 13 nutrition-calories pages. div.posted_by prints only 'Posted by' with an empty itemprop=author on sampled pages. Servings only as meta itemprop=recipeYield content. No JSON-LD. Nutrition-calories, tool and category listing pages have no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "ul.ul-ingredients"
+  ],
+  "rows": "li[itemprop=ingredients]"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Directions') + *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ttl-recipe"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "div.posted_by [itemprop=author]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "div.swiper-slide.canhide img:not([src*='no-photo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

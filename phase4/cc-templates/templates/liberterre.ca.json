@@ -1,0 +1,75 @@
+{
+ "domain": "liberterre.ca",
+ "version": 1,
+ "notes": "55 saved pages, no JSON-LD. Two layouts: /recipes/ pages use WPBakery columns (div.wpb_text_column with an h-tag 'Ingredients', ingredient lines in p with br, group headings as p holding only a strong); /recipe-* blog posts put h5 'Ingredients' and h5 'Directions' straight under div.entry-content with ingredient p siblings between them. Headings written inline with the first ingredient line (strong + br) stay as rows. /recipes/ pages print an empty 'By' byline, so author fills only on blog posts (3 of 54 in try: J.S. Ferraro header byline plus h5 'By: Julie Miguel, Food Blogger'). Times and servings sit in one p or h5 ('Preparation Time: .. Total Time: .. Servings: ..'). No image credit on sampled pages. 1 of 55 pages gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_text_column:has(:is(h2,h3,h4,h5):-soup-contains('Ingredients'))",
+   "div.entry-content:has(> h5:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.wpb_text_column p, div.wpb_text_column li, div.entry-content > h5:-soup-contains('Ingredients') ~ :is(p, ul > li):not(h5:is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method')) ~ *)",
+  "headings": "div.wpb_text_column p:has(> :is(strong, b):only-child), div.entry-content > h5:-soup-contains('Ingredients') ~ :is(h5, p:has(> :is(strong, b):only-child))",
+  "heading_regex": "^([A-Z][^\\d:]{1,40}):$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.wpb_text_column:has(:is(h2,h3,h4,h5):-soup-contains('Directions'))",
+   "div.entry-content > h5:is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method')) ~ :is(p, ol, ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.vc_figure img.vc_single_image-img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name, div.entry-content > h5:-soup-contains('By:')"
+   ],
+   "strip": "^By:?\\s*|\\s*,.*$",
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content :is(p,h5):is(:-soup-contains('Preparation Time'), :-soup-contains('Prep time'), :-soup-contains('Prep Time'))"
+   ],
+   "strip": "(?i)^.*?Prep(?:aration)? Time\\s*:\\s*|\\s*(?:Cook|Total) Time.*$|\\s*Serv(?:ings?|es)\\s*:.*$",
+   "drop": "(?i)time|serv"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content :is(p,h5):is(:-soup-contains('Cook time'), :-soup-contains('Cook Time'))"
+   ],
+   "strip": "(?i)^.*?Cook Time\\s*:\\s*|\\s*Total Time.*$|\\s*Serv(?:ings?|es)\\s*:.*$",
+   "drop": "(?i)time|serv"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content :is(p,h5):is(:-soup-contains('Total Time'), :-soup-contains('Total time'))"
+   ],
+   "strip": "(?i)^.*?Total Time\\s*:\\s*|\\s*Serv(?:ings?|es)\\s*:.*$",
+   "drop": "(?i)time|serv"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(p,h5):is(:-soup-contains('Serving'), :-soup-contains('Serves'))"
+   ],
+   "strip": "(?i)^.*?Serv(?:ings?|es)\\s*:\\s*",
+   "drop": "(?i)time"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

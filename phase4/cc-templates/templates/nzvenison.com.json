@@ -1,0 +1,67 @@
+{
+ "domain": "nzvenison.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 59 of 59 pages. The ingredient aside is printed twice (desktop and div.tabs-item-aside); only the first is read. Inside it, the first div.aside-text-block holds ul.ingredients li rows, with group headings as li rows ending in a dash rule ('CHILI -----'); the second div.aside-text-block holds an optional 'Toppings' / 'Recommended sides' heading and p rows (present on chili, lasagne, kiwi-burger, bolognese of 5 probed). Author is 'Chef: NAME' in div.subdata.desktop, filled on 52 of 59. Servings in div.counter, prep and cook time in hero-banner__video-content, filled on all probed pages. Hero image is a recipe photo except a generic chef header (/assets/Page-headers/Cervena_chefs) and a theme default-banner.jpg (6 of 59 pages carry the default banner); both are excluded. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-page-block__aside:not(.tabs-item-aside)"
+  ],
+  "rows": "ul.ingredients > li, div.aside-text-block p",
+  "headings": "div.aside-text-block :is(h2,h3,h4,h5,h6,strong,b)",
+  "heading_regex": "^(.+?)\\s*-{3,}\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.hero-banner h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero-banner__background img:not([src*='/Page-headers/']):not([src*='default-banner'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero-banner__background img:not([src*='/Page-headers/']):not([src*='default-banner'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.subdata.desktop:-soup-contains('Chef')"
+   ],
+   "strip": "^\\s*Chef\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.hero-banner__video-content > :-soup-contains('Prep time')"
+   ],
+   "strip": "\\s*Prep time\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.hero-banner__video-content > :-soup-contains('Cook time')"
+   ],
+   "strip": "\\s*Cook time\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-page-block__aside:not(.tabs-item-aside) div.counter"
+   ],
+   "strip": "^Servings\\s*"
+  }
+ }
+}

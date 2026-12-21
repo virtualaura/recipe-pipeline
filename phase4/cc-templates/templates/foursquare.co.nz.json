@@ -1,0 +1,67 @@
+{
+ "domain": "foursquare.co.nz",
+ "version": 1,
+ "notes": "Tailwind (fsq: prefixed classes) Contentstack site, no JSON-LD on 215 pages. Ingredients are li rows under the div holding h3 'Ingredients'; method under h3 'Method'. Group headings are printed as plain li rows ending in a colon (lemon-cheesecake: Base:, Filling:, Topping:). Meta list ul.fsq:flex-wrap holds 'Serves N' and one text 'Prep time: X | Cooking time: Y'. Author is a 'Recipe by: NAME' paragraph on some pages (Sam Mannering, Inghams); no image credit, no category or cuisine found.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "split_br": true,
+  "heading_regex": "^\\s*([^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div:has(> h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('Recipe by'):not(:has(p))"
+   ],
+   "strip": "^\\s*Recipe by\\s*:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "ul.fsq\\:flex-wrap > li:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.fsq\\:flex-wrap > li:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep time\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "ul.fsq\\:flex-wrap > li:-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*Cooking time\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "domain": "thekneadingspace.com",
+ "version": 1,
+ "notes": "WordPress Kadence theme with the WPZOOM recipe card block on 102 of 102 pages; ul.ingredients-list appears once per page on 40 of 40 probed pages. div.recipe-card-details is missing on 5 of 102 pages, so servings and times are absent there. The card repeats details on blood-orange-cake (first block used). The card's Cuisine line prints course names on 4 of 4 read pages, so those values go to recipe_category. No image credit, no book notice (markers 'Photo by' and 'Reprinted' on 0 of 102 pages). recipe_source comes from prose in post paragraphs; only a capitalised name after 'adapted from' is kept. 'inspired by' is not used: read pages name a dish, a sale or a conversation there.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredients-list"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group)",
+  "headings": "li.ingredient-item-group"
+ },
+ "method": {
+  "css": [
+   "ul.directions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-card-author",
+    "span.author.vcard"
+   ],
+   "strip": "^Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:is(:-soup-contains('Yield'), :-soup-contains('Serving')))"
+   ],
+   "strip": "^(?:Yields?|Servings?)\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep\\s+[Tt]ime(?:\\s*\\([^)]*\\))?\\s*",
+   "drop": "^(?:minutes?|hours?)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:is(:-soup-contains('Cook'), :-soup-contains('Bak')))"
+   ],
+   "strip": "^(?:Cook(?:ing)?|Bak(?:e|ing))\\s+[Tt]ime(?:\\s+time)?\\s*",
+   "drop": "^(?:minutes?|hours?)?$"
+  },
+  "additional_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:is(:-soup-contains('Chill'), :-soup-contains('Rest'), :-soup-contains('Freez')))"
+   ],
+   "strip": "^(?:Chill(?:ing)?|Rest(?:ing)?|Freez(?:e|ing))\\s+[Tt]ime\\s*",
+   "drop": "^(?:minutes?|hours?)?$"
+  },
+  "total_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Total'))"
+   ],
+   "strip": "^Total\\s+[Tt]ime\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.post-top-featured",
+    "div.recipe-card-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-card-image img",
+    "img.post-top-featured"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-card-course",
+    "span.recipe-card-cuisine",
+    "span.category-links"
+   ],
+   "strip": "^(?:Course|Cuisine):\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.recipe-card-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*",
+   "drop": "(?i)tart|cake|cookie|\\bbars?\\b|bake|bread|custard|pie|scone|\\bbuns?\\b|ice cream|dessert|muffin|frozen"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?\\badapted from\\s+(?:the\\s+)?(?=(?-i:[A-Z]))|\\s*(?:’|')s?\\s.*$|[.,;:].*$|\\s+\\|.*$",
+   "drop": "^(?:This|These|The|A|An|As|In|It|I|My)$|^(?!(?-i:[A-Z]\\S*(?:\\s+(?:[A-Z&]\\S*|and|of|the|de))*)$)",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

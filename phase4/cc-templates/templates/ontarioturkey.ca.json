@@ -1,0 +1,72 @@
+{
+ "domain": "ontarioturkey.ca",
+ "version": 1,
+ "notes": "WordPress Themify Post Type Builder recipe pages, no JSON-LD (283 pages). Ingredients in div.recipe-ingredients as h3 group headings followed by ul/li (h3 groups on 4 of 283 pages); method in div.recipe-directions p; times and 'Makes:' yield in div.preparation; recipe photo in figure.ptb_post_image. 2 pages under /all-about-ontario-turkey/ have no recipe-ingredients block. 'Recipe courtesy of ...' printed in the method on 37 pages. No author byline on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ptb_last_row:has(div.recipe-ingredients)",
+   "div.recipe-ingredients"
+  ],
+  "rows": "div.recipe-ingredients li, div.recipe-directions ul > li",
+  "headings": "div.recipe-ingredients h3, div.recipe-directions p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ptb_post_title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.ptb_post_image img"
+   ],
+   "take": "img",
+   "drop": "TURK_Logo",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-times:is(:-soup-contains('Makes:'), :-soup-contains('Serves:'), :-soup-contains('Servings:'), :-soup-contains('Yield:'))"
+   ],
+   "strip": "^.*(?:Makes|Serves|Servings|Yield)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-times:-soup-contains('Prep time:')"
+   ],
+   "strip": "^.*?Prep time\\s*:\\s*|\\s*(?:Cook time|Total time|Makes|Serves|Servings|Yield)\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-times:-soup-contains('Cook time:')"
+   ],
+   "strip": "^.*?Cook time\\s*:\\s*|\\s*(?:Total time|Makes|Serves|Servings|Yield)\\s*:.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-times:-soup-contains('Total time:')"
+   ],
+   "strip": "^.*?Total time\\s*:\\s*|\\s*(?:Makes|Serves|Servings|Yield)\\s*:.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-directions p:-soup-contains('ourtesy of')"
+   ],
+   "strip": "^.*?ourtesy of\\s*:?\\s*|\\.\\s*$",
+   "many": true
+  }
+ }
+}

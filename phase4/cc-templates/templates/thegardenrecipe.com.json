@@ -1,0 +1,71 @@
+{
+ "domain": "thegardenrecipe.com",
+ "version": 1,
+ "notes": "Weebly blog with free-form posts. Ingredients are numbered lines split by <br> inside div.blog-content div.paragraph, under section labels such as Ingredients and Spices and Oils. Author is the banner credit Somyata; 99 of 99 pages contain that name. Prep Time, Cook Time, Adapted from, Recipe from and Photo by appear on 0 of 99 pages. Servings is printed only on some pages, as (Servings - 2) next to the Ingredients label.",
+ "ingredients": {
+  "scope": [
+   "div.blog-content"
+  ],
+  "rows": "div.paragraph",
+  "split_br": true,
+  "heading_regex": "(?i)^[\\s\\u200b]*((?:What\\b|Why\\b|Benefits\\b).*|Ingredients\\b.{0,70}?|(?:Spices?\\b|Top(?:ped)?\\b|Garnish|For the\\b|Simple steps|NOTES?\\b|Servings|For those with|Composting|Directions|Instructions|Method)[^.!?]{0,50}?)[\\s\\u200b:-]*$",
+  "skip": "^(?![\\s\\u200b]*\\d+\\s*[.)])",
+  "skip_groups": "(?i)^(What\\b|Why\\b|Benefits\\b|Simple steps|NOTES?\\b|Servings|For those with|Composting|Directions|Instructions|Method)",
+  "row_strip": "^[\\s\\u200b]*\\d+\\s*[.)]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.blog-content .galleryCaptionInnerText"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blog-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.banner div.paragraph"
+   ],
+   "strip": "^[\\s\\S]*\"\\s*-\\s*|[\\s\\u200b]+$"
+  },
+  "servings": {
+   "css": [
+    "div.blog-content u:-soup-contains('Servings')",
+    "div.blog-content font:-soup-contains('Servings')"
+   ],
+   "strip": "^[\\s\\S]*?Servings\\s*-?\\s*|\\s*\\)\\s*$",
+   "drop": "^\\D*$|^.{13,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.blog-content div.wsite-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-content div.wsite-image img"
+   ],
+   "take": "attr:alt",
+   "drop": "^Picture$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

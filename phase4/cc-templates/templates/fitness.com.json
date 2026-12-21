@@ -1,0 +1,62 @@
+{
+ "domain": "fitness.com",
+ "version": 1,
+ "notes": "Two layouts. Layout A (entry-image): h1 inside div.entry-image with a photo, span.entry-category and an 'Estimated Time' line, no visible author. Layout B (entry-box): h1 in div.entry-box, author in h5.my-0 ('Fitness'), no recipe photo. Both: div.recipe-holder with h3 'Ingredients', one ul of li rows, h3 'Instruction', ol.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-holder"
+  ],
+  "rows": "div.recipe-holder > ul > li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-holder > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-entry h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single-entry div.entry-box div.media-body h5.my-0"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.single-entry div.entry-image :-soup-contains('Estimated Time'):not(:has(*:-soup-contains('Estimated Time')))"
+   ],
+   "strip": "^.*?Estimated Time:\\s*",
+   "drop": "^\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.single-entry span.entry-category"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-entry div.entry-image > a > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-entry div.entry-image > a > img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

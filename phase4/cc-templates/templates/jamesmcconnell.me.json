@@ -1,0 +1,98 @@
+{
+ "domain": "jamesmcconnell.me",
+ "version": 1,
+ "notes": "WordPress recipe theme without JSON-LD on 82 of 82 pages. Ingredients are li.ingredient[itemprop=ingredients] in div[itemprop=description]; no group headings seen. Photos in div.single-img-box img[itemprop=image]. Author in div.cookname h5. Recipe meta in ul.recipe-info (yield, servings, prep, cook, ready in) and ul.recipe-cat-info (cuisine, course, skill). A blog-post page (homemade-bread-crumbs) has no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=description]"
+  ],
+  "rows": "li.ingredient"
+ },
+ "method": {
+  "css": [
+   "p.instructions[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.cookname h5"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.servings",
+    "li.yield span.value"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.prep-time"
+   ],
+   "strip": "^Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.cook-time"
+   ],
+   "strip": "^Cook Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.ready-in"
+   ],
+   "strip": "^Ready In\\s*:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.recipe-cat-info > li:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine\\s*:\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "ul.recipe-cat-info > li:-soup-contains('Course')"
+   ],
+   "strip": "^Course\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-tags > span:-soup-contains('Recipe Type')"
+   ],
+   "strip": "^Recipe Type\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-img-box img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-img-box img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

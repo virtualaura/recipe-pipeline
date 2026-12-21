@@ -1,0 +1,77 @@
+{
+ "domain": "myhealth-partner.com.ph",
+ "version": 1,
+ "notes": "Next.js site, 53 recipe pages. Ingredient list in div.recipe-content in several markups: li.col after a div.title 'Ingredients:' h2, bullet div.col split at <br>, a <br>-split p in div.title, a plain ul after an 'Ingredients:' h2/p, or one p per row after a bold 'Ingredients:' p; rows stop at the 'Instructions:'/'Procedure:' heading. No author, image credit or source on the pages inspected (JSON-LD has no author on 3 of 3 digest pages). HTML img tags are lazy-load gif placeholders; image_url comes from JSON-LD (53 of 53).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content"
+  ],
+  "rows": "div.wrap_recipe_ingredients li, div.wrap_recipe_ingredients div.col, div.wrap_recipe_ingredients div.title > p, div.title:has(> div.title h2:-soup-contains('Ingredient')) > div.col, div.title:has(h2:-soup-contains('Ingredient')) ~ ul > li.col,:is(h2, h3, p):-soup-contains('Ingredient') ~ :is(ul, ol):not(:is(h2, h3, p):is(:-soup-contains('Instruction'), :-soup-contains('Procedure'), :-soup-contains('Direction'), :-soup-contains('Method'), :-soup-contains('Preparation')) ~ *) > li, p:has(strong):-soup-contains('Ingredient') ~ p:not(:is(h2, h3, p):is(:-soup-contains('Instruction'), :-soup-contains('Procedure'), :-soup-contains('Direction'), :-soup-contains('Method'), :-soup-contains('Preparation')) ~ *)",
+  "split_br": true,
+  "heading_regex": "^\\s*(?!(?:Procedure|Instructions?|Directions?|Method|Preparation|Nutrition)\\b)((?:For|To make) [^0-9:]{2,60}?|(?=[A-Z][A-Za-z ]{2,30}:\\s*$)[A-Z][A-Za-z ]{2,30}?)\\s*:?\\s*$",
+  "row_strip": "^\\s*•\\s*",
+  "skip": "^\\s*•?\\s*(?:(?:Procedure|Instructions?|Directions?|Method|Preparation)\\s*:?)?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wrap_recipe_instructions",
+   "div.instructions",
+   "div.recipe-content :is(h2, h3, p):is(:-soup-contains('Instruction'), :-soup-contains('Procedure'), :-soup-contains('Direction'), :-soup-contains('Method'), :-soup-contains('Preparation')) ~ :is(ul, ol)",
+   "div.recipe-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "ld:image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('Preparation time')) span.recipe-details__value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('Cooking time')) span.recipe-details__value"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('Portions')) span.recipe-details__value"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('From')) span.recipe-details__value"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

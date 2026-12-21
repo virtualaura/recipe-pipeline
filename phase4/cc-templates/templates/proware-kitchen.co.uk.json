@@ -1,0 +1,64 @@
+{
+ "domain": "proware-kitchen.co.uk",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD and no recipe plugin on 79 of 80 pages. Recipe text sits in div.blog-column-left: headings (h2/h3/h4, a few bold p) Equipment, Ingredients, Cooking Method; ingredients mostly in ul > li, on a few pages one p per line or one p with br (pork loin, fondue, ratatouille); method in ol > li or p. 'To serve' holds ingredients on some pages (venison cobbler, blini), so it is not skipped. Serves/times in a blockquote on 51 of 80; 'Recipe Courtesy of' in h5; author only as the h1 suffix 'by X' (48 of 80). No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.blog-column-left"
+  ],
+  "rows": "ul > li, :is(h2, h3, h4, h5, p:has(> strong)):-soup-contains('Ingredients') ~ p:not(:is(h2, h3, h4, p:has(> strong)):is(:-soup-contains('Method'), :-soup-contains('Step by step')) ~ p)",
+  "headings": "h2, h3, h4, p:has(> strong):is(:-soup-contains('Ingredients'), :-soup-contains('Equipment'), :-soup-contains('Method'), :-soup-contains('Step by step'), :-soup-contains('To serve'), :-soup-contains('To Serve'), :-soup-contains('Nutrition'))",
+  "split_br": true,
+  "skip_groups": "(?i)equipment|you will need|tools|method|step by step|instructions|directions|nutrition"
+ },
+ "method": {
+  "css": [
+   "div.blog-column-left ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-column-left h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-column-left h1:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.blog-column-left img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-column-left img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.blog-column-left blockquote:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*|\\s*(?:Prep|Cook|Total|Makes|Time)[\\s\\S]*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.blog-column-left h5:-soup-contains('Courtesy of')"
+   ],
+   "strip": "^.*?Courtesy of\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

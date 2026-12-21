@@ -1,0 +1,60 @@
+{
+ "domain": "alfafarmers.org",
+ "version": 1,
+ "notes": "WordPress theme 'alfa', no JSON-LD on 113 of 113 pages. Recipe card is div.recipes__col-2: a times paragraph (Prep Time / Cook Time / Servings or Makes in <strong> labels), a paragraph containing 'Ingredients' (or 'X Ingredients' group headings, or 'Ingredients<br>For the cake:'), ingredient paragraphs with <br> lines, then an 'Instructions' or 'Directions' paragraph and the method. Some pages carry a second sub-recipe after the method (Ingredients ... Instructions again); rows take section 1 and section 2. 8 pages give no rows: the /recipes/ archive and month-column pages (e.g. december-2020-farmhouse-kitchen) without a recipe card. og:image is the full-size post photo; fb-share-graphic.jpg (share card) and FH-Kitchen-Square.jpg (one file shared by 4 different recipes) are dropped. No author, byline or photo credit string on 113 of 113 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipes__col-2"
+  ],
+  "rows": "p:-soup-contains('Ingredients'):not(p:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p), p:-soup-contains('Ingredients') ~ p:not(:-soup-contains('Instructions'), :-soup-contains('Directions')):not(p:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p), p:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p:-soup-contains('Ingredients'):not(p:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p), p:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p:-soup-contains('Ingredients') ~ p:not(:-soup-contains('Instructions'), :-soup-contains('Directions')):not(p:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p)",
+  "split_br": true,
+  "skip": "^Ingredients:?$",
+  "heading_regex": "^(For\\s.+?(?=:$)|.+?(?=\\s+Ingredients:?$))(?:\\s+Ingredients)?:?$"
+ },
+ "method": {
+  "css": [
+   "div.recipes__col-2 p:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p:not(:-soup-contains('Ingredients'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.post__header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "fb-share-graphic|FH-Kitchen-Square",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipes__col-2 > p:is(:-soup-contains('Servings:'), :-soup-contains('Makes:')):not(p:-soup-contains('Ingredients') ~ p)"
+   ],
+   "strip": "^.*?(?:Servings|Makes)\\s*:\\s*|\\s*(?:\\bl\\s+)?[A-Z][a-z]+ Time\\s*:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipes__col-2 > p:-soup-contains('Prep Time'):not(p:-soup-contains('Ingredients') ~ p)"
+   ],
+   "strip": "^.*?Prep Time\\s*:\\s*|\\s*(?:\\bl\\s+)?(?:[A-Z][a-z]+ Time|Servings|Makes)\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipes__col-2 > p:-soup-contains('Cook Time'):not(p:-soup-contains('Ingredients') ~ p)"
+   ],
+   "strip": "^.*?Cook Time\\s*:\\s*|\\s*(?:\\bl\\s+)?(?:[A-Z][a-z]+ Time|Servings|Makes)\\s*:.*$"
+  }
+ }
+}

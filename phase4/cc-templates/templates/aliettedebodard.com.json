@@ -1,0 +1,91 @@
+{
+ "domain": "aliettedebodard.com",
+ "version": 1,
+ "notes": "87 pages, all recipes. 86 use the EasyRecipe card (div.ERSIngredients, li.ingredient); group headings .ERSSectionHead on 12 pages. goi-cuon-spring-rolls has no card: ingredients are one paragraph split at br, each line prefixed with a hyphen. Name in h1.pagetitle, because the first h1 is the site logo. The card's Author value carries the origin on many pages: 'Adapted from X', 'Inspired by X', 'Translated from X' give author X and recipe_source X; 'Aliette de Bodard (adapted from X)' gives author Aliette de Bodard and recipe_source X. 3 of 87 pages have no image in div.layout-2.",
+ "ingredients": {
+  "scope": [
+   "div.ERSIngredients",
+   "div.block-m.generic-page"
+  ],
+  "rows": "li.ingredient, p:has(> strong:-soup-contains('Ingredients'))",
+  "headings": ".ERSSectionHead",
+  "split_br": true,
+  "skip": "^Ingredients$",
+  "row_strip": "^-\\s*"
+ },
+ "method": {
+  "css": [
+   "div.ERSInstructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pagetitle"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]"
+   ],
+   "strip": "^(?:Adapted from|Inspired by|Translated from)\\s+|\\s*\\(.*\\)\\s*$"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]",
+    "p:has(em:-soup-contains('Serves:'))"
+   ],
+   "strip": "^.*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span[itemprop=recipeCuisine]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "span[itemprop=author]:is(:-soup-contains('dapted from'), :-soup-contains('nspired by'), :-soup-contains('ranslated from'), :-soup-contains('(recipe '))"
+   ],
+   "strip": "^.*?(?:dapted from|nspired by|ranslated from|\\(recipe)\\s+|\\)\\s*$",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.layout-2 figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.layout-2 figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

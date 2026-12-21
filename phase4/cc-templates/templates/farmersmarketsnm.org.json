@@ -1,0 +1,96 @@
+{
+ "domain": "farmersmarketsnm.org",
+ "version": 1,
+ "notes": "Two layouts. 32 of 183 pages carry a WPRM card (div.wprm-recipe-ingredients-container); the other 151 are free-form WordPress posts in div#sidebar-inner, with ingredients either in ul > li or in one p split by <br> that also holds intro, yield and method lines. Featured photo is img.wp-post-image in div#sidebar; 24 pages use the placeholder recipe-no-photo.jpg. No author element on any page; 12 WPRM notes say 'Recipe and photo by ...'.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div#sidebar-inner"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul > li, p:not(.wp-caption-text)",
+  "headings": "div.wprm-recipe-group-name, .wprm-recipe-ingredient-group > h4",
+  "split_br": true,
+  "skip": "^(?:Ingredients\\s*:?|:|(?:Makes|Serves|Yield|Servings|Active Time|Prep Time|Cook Time|Total Time)\\s*:.*|.{100,}[.!]\\s*|.{0,100}[a-z]\\.\\s+[A-Z].{40,})$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div#sidebar-inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#sidebar img.wp-post-image:not([src*='recipe-no-photo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div#sidebar-inner :is(p,em,i,span,div,strong):is(:-soup-contains('Recipe by'),:-soup-contains('Recipe and photo'),:-soup-contains('Recipe and Photo')):not(:has(:is(p,em,i,span,div,strong):is(:-soup-contains('Recipe by'),:-soup-contains('Recipe and photo'),:-soup-contains('Recipe and Photo'))))"
+   ],
+   "strip": "^.*?Recipe (?:and [Pp]hotos? )?by\\s+|\\s*(?:[;,.]\\s*(?:chef\\b|Photos? by|Adapted).*|\\.\\s*)$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div#sidebar-inner :is(p,em,i,span,div,strong):is(:-soup-contains('hoto by'),:-soup-contains('hotos by')):not(:has(:is(p,em,i,span,div,strong):is(:-soup-contains('hoto by'),:-soup-contains('hotos by'))))"
+   ],
+   "strip": "^.*?[Pp]hotos? by\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-container"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div#sidebar-inner p:-soup-contains('dapted from')",
+    "div.wprm-recipe-notes :-soup-contains('dapted from'):not(:has(:-soup-contains('dapted from')))"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|[.,]?\\s*(?:Photo by.*)?$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

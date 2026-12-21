@@ -1,0 +1,54 @@
+{
+ "domain": "thecarefillery.co.nz",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients are p rows inside div.recipe-ingredients div.recipe-section, group headings h5 (some empty). Method in div.recipe-instructions. Specs list ul.recipe-specs: li.prep-time time, a Serves/Makes li, a difficulty li. Author in div.recipe-bt 'Created by X' on some pages. Hero photo in div.featured.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.recipe-section"
+  ],
+  "rows": "p",
+  "headings": "h5"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-intro h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-bt:-soup-contains('reated by')"
+   ],
+   "strip": "^.*?[Cc]reated by\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-specs li:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ],
+   "strip": "^\\s*Serves\\s*(?=Makes)"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-specs li.prep-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-intro div.featured img",
+    "div.featured img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

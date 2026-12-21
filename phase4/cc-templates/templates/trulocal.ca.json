@@ -1,0 +1,51 @@
+{
+ "domain": "trulocal.ca",
+ "version": 1,
+ "notes": "Custom truLOCAL site, no JSON-LD (277 pages, 0 with JSON-LD). Recipe card is article.recipe-single div.recipe-content: h1, div.author 'Written by ...', ul.recipe-meta (li with clock icon = time, other li = servings), h3 Ingredients + ul.list-unordered (271 pages) or a plain ul inside a div (6 pages), h3 Instructions + div. Related-recipe cards below reuse div.recipe-image and div.recipe-content, so all selectors are scoped to article.recipe-single. 11 pages show the shared blog image 01KJ8T7TZW0H6WXJBTWNJA7R8N ('Canada's Best Bacon') as recipe image: treated as placeholder, no image_url. Ingredient lists have no heading elements; 1 page has a 'For the sauce:' li. No image credit on 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-single div.recipe-content"
+  ],
+  "rows": "ul:not(.recipe-meta):not(.recipe-share) li",
+  "heading_regex": "^(For the [^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.recipe-single div.recipe-content > h3:-soup-contains('Instructions') ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-single div.recipe-content > h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.recipe-single div.author"
+   ],
+   "strip": "^\\s*Written by\\s*"
+  },
+  "servings": {
+   "css": [
+    "article.recipe-single ul.recipe-meta li:not(:has(i[class*=clock]))"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "article.recipe-single ul.recipe-meta li:has(i[class*=clock])"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.recipe-single div.recipe-image img:not([src*='01KJ8T7TZW0H6WXJBTWNJA7R8N']):not([data-src*='01KJ8T7TZW0H6WXJBTWNJA7R8N']):not([srcset*='01KJ8T7TZW0H6WXJBTWNJA7R8N'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

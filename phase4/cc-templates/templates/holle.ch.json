@@ -1,0 +1,55 @@
+{
+ "domain": "holle.ch",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD. Recipe card: div.row.pt-4 holds the photo (div.image-frame, lazy-loaded via data-wpfc-original-src) and div.col-lg-6.pr-4 with h1, age h4, 'Ingredients:' p and ul rows, then 'Preparation time:' strong plus a text node. Method in the following div.row.pt-5. No author, servings or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.row.pt-4 div.col-lg-6.pr-4"
+  ],
+  "rows": "ul > li",
+  "headings": "div:has(> ul ~ ul) > p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.row.pt-5 div.px-4"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.col-lg-6.pr-4 h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.row.pt-4 div.image-frame[data-wpfc-original-src]"
+   ],
+   "take": "attr:data-wpfc-original-src",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.col-lg-6.pr-4 > div > p:is(:-soup-contains('servings'), :-soup-contains('Portion'))"
+   ],
+   "strip": "^.*?\\(\\s*(?:for|für)?\\s*|\\s*(?:servings?|Portion(?:en)?)\\s*\\)\\s*:?\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.col-lg-6.pr-4 > div:has(> strong:is(:-soup-contains('Preparation time'), :-soup-contains('Zubereitungszeit')))"
+   ],
+   "strip": "^[\\s\\S]*?(?:Preparation time|Zubereitungszeit):\\s*"
+  },
+  "meal_type": {
+   "css": []
+  }
+ }
+}

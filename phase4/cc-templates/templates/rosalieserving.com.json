@@ -1,0 +1,80 @@
+{
+ "domain": "rosalieserving.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 101 of 101 pages. Rows are li inside div.ingredients; on four-layer-pumpkin-torte div.ingredients is empty and the list sits in a ul in span[itemprop=description], so that is the second scope (method steps there stay out of rows). Group headings are strong elements between the lists; headings inside an li stay rows and are tagged by heading_regex. Inline strong in a row (a sub-recipe reference) is not a heading. Main photo is img.wp-post-image on 100 of 101 pages. Author is printed in div.post-date as 'Published on DATE by NAME'. Marker counts on 101 of 101 pages: no 'Adapted from', 'Recipe from', 'courtesy', 'Reprinted', 'Prep Time', 'Cook Time', 'Total Time', 'Photo by' or 'Photo credit'.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients:has(li)",
+   "span[itemprop=description] ul:has(li)"
+  ],
+  "rows": "li",
+  "headings": "strong:not(li strong)",
+  "heading_regex": "^([A-Z][A-Za-z’' -]*(?:Topping|Glaze|Filling|Frosting|Pudding|Icing|Crust|Pastry|Dressing|Streusel))[`:]*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-date"
+   ],
+   "strip": "^.*\\bby\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span[itemprop=recipeCuisine]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

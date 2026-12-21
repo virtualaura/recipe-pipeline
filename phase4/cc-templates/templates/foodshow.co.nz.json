@@ -1,0 +1,73 @@
+{
+ "domain": "foodshow.co.nz",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 391 pages. Ingredients in div.ingredients-section widget elementor-element-50e29cb as li or p rows (some p rows hold several lines split at br); group headings are p>strong, p>b or h3/h4. Widget 50e29cb missing on 2 of 391 pages (empty ingredients section, no rows). 'Recipe by' author badge missing on 45 of 391 pages (page shows no author). Prep/Cooking/Portions in div.recipe-post-info list items; categories as links in recipe-categories-section. Main photo is the first post-featured-image widget outside the related-recipes loop; no photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-section div.elementor-element-50e29cb div.elementor-widget-container"
+  ],
+  "rows": "li:not(:has(ul)), p, div:not(:has(li, p, div, ul, ol))",
+  "split_br": true,
+  "headings": "p:has(> strong:only-child), p:has(> b:only-child), h2, h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.method-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.elementor-heading-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-author-value"
+   ],
+   "strip": "^Recipe by:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image:not(.e-loop-item *) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image:not(.e-loop-item *) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-post-info li:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-post-info li:-soup-contains('Cooking')"
+   ],
+   "strip": "^Cooking\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-post-info li:-soup-contains('Portion')"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-categories-section a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

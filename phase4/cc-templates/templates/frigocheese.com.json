@@ -1,0 +1,71 @@
+{
+ "domain": "frigocheese.com",
+ "version": 1,
+ "notes": "Frigo brand site, 91 of 92 saved pages are recipes under /en/recipes/ with div.recipe-overview and div.ingredients; /en/kitchen-corner is a listing with neither. No JSON-LD on 92 of 92 pages. Ingredients are p or ul>li children of div.ingredients; group headings are p lines ending in a colon. Related-recipe cards repeat ul.recipe-summary, so times and servings are scoped to div.recipe-overview.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li:not(:has(li)), p:not(li p)",
+  "heading_regex": "^([^:]{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-description h2.headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-overview > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-overview > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-summary li:has(dt:-soup-contains('Serving')) dd"
+   ],
+   "drop": "^[-–—\\s]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary li:has(dt:-soup-contains('Prep')) dd"
+   ],
+   "drop": "^[-–—\\s]*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-summary li:has(dt:-soup-contains('Total')) dd"
+   ],
+   "drop": "^[-–—\\s]*$"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('ecipe courtesy of')"
+   ],
+   "strip": "^\\s*Recipe courtesy of\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  }
+ }
+}

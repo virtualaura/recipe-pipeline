@@ -1,0 +1,46 @@
+{
+ "domain": "almondbreeze.co.za",
+ "version": 1,
+ "notes": "71 saved pages, no JSON-LD, custom WordPress theme. Recipe body is free HTML in div.recipe-content div.border-primary-xs: h1 name, an optional 'Serves/Makes/Yields' p, then p.text-uppercase 'Ingredients' and 'Instructions' headers. Ingredient rows are ul > li, plain p, p with <br> lines (3541, chocolate-peppermint-crinkles) or a nested div (milktart 'Filling:'); group headings are 'Name:' lines. Hero photo is a CSS background-image (70 of 70). No author or image credit printed on any page (count 'By ', 'Photo': 0 of 71). Servings printed on 31 of 70.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content div.border-primary-xs"
+  ],
+  "rows": ":is(p.text-uppercase:-soup-contains('Ingredients') ~ p:not(.text-uppercase), p.text-uppercase:-soup-contains('Ingredients') ~ :is(ul, ol) > li, p.text-uppercase:-soup-contains('Ingredients') ~ div :is(p, li)):not(p.text-uppercase:-soup-contains('Instructions') ~ *, p.text-uppercase:-soup-contains('Instructions') ~ * *)",
+  "split_br": true,
+  "row_strip": "^[•·\\-]\\s*",
+  "heading_regex": "^([A-Z][^:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "p.text-uppercase:-soup-contains('Instructions') ~ :is(p, ol, ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main [style*='wp-content/uploads']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content div.border-primary-xs > p:is(:-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('Yield')):not(p.text-uppercase ~ p)"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

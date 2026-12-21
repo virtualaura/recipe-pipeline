@@ -1,0 +1,109 @@
+{
+ "domain": "gardenbetty.com",
+ "version": 1,
+ "notes": "Kadence theme with a Mediavine Create card (section.mv-create-card) on 100 of 104 pages; the other 4 (frost-dates, a topic listing, nukadoko, no-waste-vegetable-cookbook) have no card and give no rows. 3 pages print a second card with the same rows (five-alarm chili, balsamic strawberry jam, bacon chicken soup), so the scope takes the first div.mv-create-jtr-hint-wrapper. The card has no author; the byline is p.gb-author-link. Photo by, Photo credit and Photography by appear on 0 of 104 pages. No probed page names an outside recipe source in a post paragraph; the 'Recipe from' marker hit on 4 pages, and the one read (grapefruit-guacamole) was a comment.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-jtr-hint-wrapper:not(div.mv-create-jtr-hint-wrapper ~ div.mv-create-jtr-hint-wrapper) section.mv-create-card .mv-create-ingredients",
+   "section.mv-create-card .mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list li",
+  "headings": ".mv-create-ingredient-group-header h4"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-jtr-hint-wrapper:not(div.mv-create-jtr-hint-wrapper ~ div.mv-create-jtr-hint-wrapper) section.mv-create-card .mv-create-instructions",
+   "section.mv-create-card .mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card .mv-create-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.gb-author-link a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card .mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card .mv-create-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card .mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-prep .mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-active .mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-additional .mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-total .mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card .mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card .mv-create-category"
+   ],
+   "strip": "^Category:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('Recipe excerpted from') a",
+    "div.entry-content p:-soup-contains('reprinted with permission from')",
+    "div.entry-content p:-soup-contains('This recipe is from my') :is(a, em, i)",
+    "div.entry-content p:-soup-contains('This recipe is a favorite from') :is(a, em, i)",
+    "div.entry-content p:-soup-contains('comes from my book') :is(a, em, i)"
+   ],
+   "strip": "^Recipe reprinted with permission from\\s+|\\s*\\(.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

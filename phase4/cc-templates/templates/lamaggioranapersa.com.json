@@ -1,0 +1,63 @@
+{
+ "domain": "lamaggioranapersa.com",
+ "version": 1,
+ "notes": "JNews WordPress theme. Two layouts: JNews food recipe card (div.jeg_food_recipe_ingredient with one ul, on 18 of 61 pages) and older posts with ingredient lists in the post body (h4/p heading 'Ingredienti ...' followed by ul, sometimes inside a blockquote). Some pages carry an empty card wrap (Serves only) with the list in the body. No visible photo credit; recipe photo from og:image.",
+ "ingredients": {
+  "scope": [
+   "div.jeg_food_recipe_ingredient",
+   "div.content-inner"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p):-soup-contains('Ingredient') ~ ul li",
+  "headings": ":is(h2,h3,h4,h5,p):has(+ ul):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.jeg_food_recipe_instruction",
+   "div.content-inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.jeg_post_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.jeg_meta_author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.jeg_food_recipe_meta .meta_serve"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.jeg_food_recipe_meta .meta_time"
+   ],
+   "strip": "^Cooking time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.jeg_meta_category a"
+   ],
+   "many": true
+  }
+ }
+}

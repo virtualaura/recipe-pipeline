@@ -1,0 +1,68 @@
+{
+ "domain": "maplefromcanada.au",
+ "version": 1,
+ "notes": "Custom theme (erable). 264 of 278 pages carry section.c-recipe_container; 14 are articles, product pages and listings (no rows). Ingredients: two-column card, left column h3 'Ingredients', one section.c-recipe_block per group with optional h4.o-label heading, li rows with a span.js-unit amount. Author shown only on ambassador recipes (a.c-ambassador-avatar_description 'Created by NAME', 10 of 264 pages); JSON-LD author is a site account email, not shown. Servings in div.o-dual-info-box_item > data on 140 of 140 tried pages. No image credit marker on any page.",
+ "ingredients": {
+  "scope": [
+   "section.c-recipe_container section.o-layout_item:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "section.c-recipe_container section.o-layout_item:has(> h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a.c-ambassador-avatar_description span.c-ambassador-avatar_name:not(:-soup-contains('Created by'))"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.c-recipe-overview_content div.o-dual-info-box_item > data"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.c-recipe-overview_image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.c-recipe-overview_image img"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "div.o-dual-info-box_item:has(> span.u-screen-reader-text:-soup-contains('Preparation')) time"
+   ],
+   "take": "attr:datetime"
+  },
+  "cook_time": {
+   "css": [
+    "div.o-dual-info-box_item:has(> span.u-screen-reader-text:-soup-contains('Cooking')) time"
+   ],
+   "take": "attr:datetime"
+  },
+  "recipe_category": {
+   "css": [
+    "p.c-recipe-overview_label"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

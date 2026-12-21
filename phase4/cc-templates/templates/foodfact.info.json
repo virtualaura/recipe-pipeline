@@ -1,0 +1,32 @@
+{
+ "domain": "foodfact.info",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.col-lg-12:has(> h2:-soup-contains('Recipe for'))"
+  ],
+  "rows": "h2:-soup-contains('Recipe for') ~ p:not(p:is(:-soup-contains-own('Directions'), :-soup-contains-own('Instructions'), :has(> :is(b,strong):is(:-soup-contains('Directions'), :-soup-contains('Instructions')))) ~ p):not(:is(:-soup-contains-own('Directions'), :-soup-contains-own('Instructions'), :has(> :is(b,strong):is(:-soup-contains('Directions'), :-soup-contains('Instructions')))))",
+  "skip": "^\\s*(?:Ingredients|What You Need)\\s*:?\\s*$",
+  "row_strip": "^\\s*[-\\u2022*]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.col-lg-12:has(> h2:-soup-contains('Recipe for')) > p:is(:-soup-contains-own('Directions'), :-soup-contains-own('Instructions'), :has(> :is(b,strong):is(:-soup-contains('Directions'), :-soup-contains('Instructions')))) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ],
+   "strip": "\\s*Recipe:\\s*Great Taste\\. Simple Directions\\.\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "a.popup-gallery img[src*='/ius/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

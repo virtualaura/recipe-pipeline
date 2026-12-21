@@ -1,0 +1,89 @@
+{
+ "domain": "venusiandream.com",
+ "version": 1,
+ "notes": "Astra WordPress posts, 90 pages, no JSON-LD. Ingredients are p.wp-block-paragraph with br lines between the wp-block-group holding h2 Ingredients and the one holding h2 Procedure; 13 of 90 pages contain 'For the ' h3 sub-sections. Recipe photo is the poster of the top video.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.wp-block-group:has(h2:-soup-contains('Ingredients')) ~ p:has(~ div.wp-block-group h2:-soup-contains('Procedure'))",
+  "headings": "div.wp-block-group:has(h2:-soup-contains('Ingredients')) ~ h3:has(~ div.wp-block-group h2:-soup-contains('Procedure'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content > div.wp-block-group:has(h2:-soup-contains('Procedure')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content h3:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings?\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content h3:-soup-contains('Preparation'):not(:-soup-contains('cooking'))"
+   ],
+   "strip": "^Preparation(\\s+time)?\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content h3:-soup-contains('Cooking time'):not(:-soup-contains('Preparation'))"
+   ],
+   "strip": "^Cooking time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content h3:-soup-contains('Preparation / cooking')"
+   ],
+   "strip": "^Preparation / cooking time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-video video[poster]"
+   ],
+   "take": "attr:poster"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

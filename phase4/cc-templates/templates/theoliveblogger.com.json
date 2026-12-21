@@ -1,0 +1,104 @@
+{
+ "domain": "theoliveblogger.com",
+ "version": 1,
+ "notes": "Three layouts in 89 pages: Create card 35, WPRM card 23, no card 31. The no-card pages are 16 recipes as plain lists in div.entry-content and 15 pages with no rows (category, round-up and image attachment pages). No author on the 16 no-card recipes; no servings on 11 of 74 recipe pages; no photo credit wording on 89 of 89 pages (count of 'Photo by', 'Photo credit', 'Photography').",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content:not(:has(.mv-create-card, .wprm-recipe))"
+  ],
+  "rows": "ul.mv-create-ingredient-list li, li.wprm-recipe-ingredient, p:-soup-contains('Ingredients') ~ ul li",
+  "headings": "h4",
+  "heading_regex": "^([A-Z][^:]{2,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title-primary",
+    "h2.wprm-recipe-name",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.mv-create-copy, span.wprm-recipe-author, span.author.vcard"
+   ],
+   "strip": "^©\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.mv-create-yield",
+    "span.wprm-recipe-servings-with-unit",
+    "div.entry-content > p:-soup-contains('Makes:')"
+   ],
+   "strip": "^(?:Yield|Makes)\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".mv-create-image",
+    "meta[property='og:image']",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".mv-create-image",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format",
+    "div.wprm-recipe-prep-time-container span.wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format",
+    "div.wprm-recipe-cook-time-container span.wprm-recipe-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format",
+    "div.wprm-recipe-total-time-container span.wprm-recipe-time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.mv-create-cuisine",
+    "span.wprm-recipe-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.mv-create-category",
+    "span.wprm-recipe-course"
+   ],
+   "strip": "^Category:\\s*"
+  }
+ }
+}

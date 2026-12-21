@@ -1,0 +1,80 @@
+{
+ "domain": "volpifoods.com",
+ "version": 1,
+ "notes": "WordPress theme, JSON-LD on 0 of 241 pages. Ingredients in div.ingredient-list (sidebar): ul.ingr on 196 pages, bare ul on 41, p rows on 3, one bullet text blob split at br on 1. Group headings p.ingredient_section_title or p with strong; 'Special Equipment' group dropped. Method div.directions. Servings div.recipe-tidbit.quantity; active prep and total time in div.recipe-tidbit. Photo img.wp-post-image in div.content (image slider absent on 18 pages). No printed author, photo credit, source or book on 241 of 241 pages (marker counts). try: rows on 241 of 241; end check flags footer address '5263 Northrup Ave' on 233.",
+ "ingredients": {
+  "scope": [
+   "div.ingredient-list:has(li, p)",
+   "div.sidebar:has(> div.ingredient-list)"
+  ],
+  "rows": "li, p:not(.ingredient_section_title):not(:has(strong)), div.ingredient-list:not(:has(li, p))",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*",
+  "headings": "p.ingredient_section_title, p:has(strong)",
+  "skip_groups": "(?i)equipment"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.image-slider img.wp-post-image",
+    "div.content img.wp-post-image",
+    "div.image-slider img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-tidbit.quantity"
+   ],
+   "strip": "^\\s*Quantity\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-tidbit.active-prep"
+   ],
+   "strip": "^\\s*Active Prep\\s*",
+   "drop": "^(?:N/?A|none|0+|-+)?$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-tidbit.total-time"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "drop": "^(?:N/?A|none|0+|-+)?$"
+  }
+ }
+}

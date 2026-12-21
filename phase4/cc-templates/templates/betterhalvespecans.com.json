@@ -1,0 +1,67 @@
+{
+ "domain": "betterhalvespecans.com",
+ "version": 1,
+ "notes": "Elementor recipe pages, no JSON-LD. Ingredients in widget div.elementor-element-37403676 as ul>li with group headings as p; method in div.elementor-element-61cc59e2. Recipe photos are in-content images in the post-content widget; product-shop figures (captions 'Order'/'Shop') and images linked to /product or /shop are excluded; 15 of 52 pages show no recipe photo (pecan-tarts: photo only in og:image). Author only in meta[name=author] (not printed on 52 of 52 pages). No servings or times printed (count: 'Serves' 1 of 52, 'Servings' 2 of 52 pages, in prose). Photo credit printed on 2 of 52 pages; book credit on angel-hair page.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-37403676"
+  ],
+  "rows": "li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-61cc59e2"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-content img:not(figure:has(figcaption:is(:-soup-contains('Order'), :-soup-contains('Shop'))) img):not(a[href*='/product'] img):not(a[href*='/shop'] img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-theme-post-content img:not(figure:has(figcaption:is(:-soup-contains('Order'), :-soup-contains('Shop'))) img):not(a[href*='/product'] img):not(a[href*='/shop'] img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.elementor-widget-theme-post-content:has(img:not(figure:has(figcaption:is(:-soup-contains('Order'), :-soup-contains('Shop'))) img):not(a[href*='/product'] img):not(a[href*='/shop'] img)) :is(p,em):-soup-contains('hoto by')"
+   ],
+   "strip": "^.*?[Pp]hoto by\\s*|,\\s*adapted from.*$|\\s*\\(adapted from.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.elementor-widget-theme-post-content em:-soup-contains('Credit: From')"
+   ],
+   "strip": "^Credit:\\s*From\\s+|\\s*©.*$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:is(:-soup-contains('ecipe from'), :-soup-contains('dapted from'), :-soup-contains('ecipe courtesy'), :-soup-contains('Recipe and photo by'), :-soup-contains('Recipe by'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe and photo by|[Rr]ecipe from|[Aa]dapted from|[Rr]ecipe courtesy of|[Rr]ecipe by)\\s*(?:(?:an?|the)\\s+)?|(?:['’]s)?\\s+recipe\\s*\\.?\\s*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

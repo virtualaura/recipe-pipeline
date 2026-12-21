@@ -1,0 +1,73 @@
+{
+ "domain": "capecodselect.com",
+ "version": 1,
+ "notes": "Custom CMS (seo_lite), no JSON-LD. Name in div.recipes-single div.heading h4, category in the p below it. Ingredients in div.recipe-Preparation div.ingredients as p with <br> lines or ul li. Method in div.preparation. Times and portions in div.cook-time li boxes (h3 label + p value).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-Preparation div.ingredients"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(> b:only-child), p:has(> strong:only-child)",
+  "skip_groups": "^\\s*(?:Equipment|Tools)\\b",
+  "heading_regex": "^\\s*(?=For\\s+the\\s|[^:]*:\\s*$)(?:For\\s+the\\s+)?([A-Za-z][A-Za-z &'-]{1,40}?):?\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-Preparation div.preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipes-single > div.container > div.heading h4"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.cook-time li:has(h3:-soup-contains('Portions')) p"
+   ],
+   "drop": "^(?:N/?A|-+|0)$"
+  },
+  "prep_time": {
+   "css": [
+    "div.cook-time li:has(h3:-soup-contains('Preparation')) p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.cook-time li:has(h3:-soup-contains('Cooks In')) p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.banner-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.banner-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.history-sec p:is(:-soup-contains('reated by'), :-soup-contains('reated and photographed'), :-soup-contains('ecipe by'), :-soup-contains('artnered with'), :-soup-contains('ecipe from')) a[href]:not([href*='capecodselect']):not([href*='CapeCodSelect']):not([href*='capecod'])"
+   ],
+   "drop": "^(?:blog|here|website|Instagram)$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

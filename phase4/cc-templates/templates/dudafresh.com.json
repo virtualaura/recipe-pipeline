@@ -1,0 +1,76 @@
+{
+ "domain": "dudafresh.com",
+ "version": 1,
+ "notes": "HubSpot recipe pages, no JSON-LD. Ingredients are li[itemprop=ingredients] in ul under div.recipe-cs-1-inner; group headings are p siblings ('Pulled Pork:'). Quick-info boxes div.recipe-qi-box hold PREP/COOK/TOTAL TIME and YIELD. Hero photo img[itemprop=image] in div.r-hero-section-pic.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-cs-1-inner"
+  ],
+  "rows": "li, div.recipe-cs-1-inner:not(:has(li)) > p",
+  "headings": "div.recipe-cs-1-inner:has(li) p:not(li p), h3, h4",
+  "skip": "^\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-cs-2-inner",
+   "div.recipe-cs-2"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-qi-box-inner:has(> [itemprop=recipeYield])"
+   ],
+   "strip": "^\\s*YIELD\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-qi-box-inner:has(> div.r-qib-title:-soup-contains('PREP TIME'))"
+   ],
+   "strip": "^\\s*PREP TIME\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-qi-box-inner:has(> div.r-qib-title:-soup-contains('COOK TIME'))"
+   ],
+   "strip": "^\\s*COOK TIME\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-qi-box-inner:has(> div.r-qib-title:-soup-contains('TOTAL TIME'))"
+   ],
+   "strip": "^\\s*TOTAL TIME\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.r-hero-section-pic img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.r-hero-section-pic img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

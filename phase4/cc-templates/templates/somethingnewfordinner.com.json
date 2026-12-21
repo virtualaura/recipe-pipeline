@@ -1,0 +1,106 @@
+{
+ "domain": "somethingnewfordinner.com",
+ "version": 1,
+ "notes": "WordPress + Tasty Recipes card on 498 of 503 pages; 2 recipe pages use the Cookbook plugin card instead; 3 are recipe_category_type listings. Recipe name is the card title (h2.tasty-recipes-title), post h1 as fallback. Author shown as 'Author: Something New For Dinner' in li.author on 400 pages; 100 of 500 recipe pages show no author. Ingredients are li rows on most cards; some Tasty cards hold only p rows (no li), where p are taken as rows; on li cards a loose p is a group heading ('Note:' paragraphs dropped). No og:image meta; photo from the card image, else the first post-body upload image. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients",
+   ".cookbook-container-ingredients"
+  ],
+  "rows": "li, .tasty-recipes-ingredients-body:not(:has(li)) p",
+  "headings": "h4, .tasty-recipes-ingredients-body:has(li) p:not(:-soup-contains('Note:')), .cookbook-container-ingredients p",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions",
+   ".cookbook-container-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "div.post h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    "div.blog-post img.size-full",
+    "div.blog-post img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img",
+    "div.blog-post img.size-full"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details li.author a",
+    "li.author .tasty-recipes-author-name",
+    "li.author"
+   ],
+   "take": "tight",
+   "strip": "^Author:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield",
+    ".cookbook-element-content-servings-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time",
+    ".cookbook-element-content-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time",
+    ".cookbook-element-content-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time",
+    ".cookbook-element-content-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category",
+    ".cookbook-courses"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine",
+    ".cookbook-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

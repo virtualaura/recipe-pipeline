@@ -1,0 +1,47 @@
+{
+ "domain": "askmsrecipe.com",
+ "version": 1,
+ "notes": "WordPress Neve theme, no recipe plugin, JSON-LD on 3 of 128 pages. Three layouts: (1) plain post, ingredient ul under an h2 'Recipe'/'Ingredients'/'What you'll need' (37 of 39 pages with rows on try over 128); a later h2 (Conclusion, untitled h2) can hold a second variant list (greek-potatoes, sausage-cream-cheese-casserole), excluded by stopping at the first non-recipe h2; (2) section#rm-ingredients card with li.rm-ing-group-label groups and US/metric quantities (1 page, aloo-gobi); (3) div.rm-recipe section#ingredients with h3 groups (1 page, clootie-dumpling). 89 of 128 pages give no rows: recipes written in prose paragraphs only (pistachio-lemon-loaf, chicken-tikka-masala) and substitute/roundup articles. Servings only on the two card layouts. Author from li.meta.author.vcard on 39 of 39. image_url from og:image (body images are AI step/ingredient illustrations).",
+ "ingredients": {
+  "scope": [
+   "section#rm-ingredients",
+   "div.rm-recipe section#ingredients",
+   "div.nv-content-wrap.entry-content"
+  ],
+  "prefix": "li.rm-ing-item span.rm-qty-us",
+  "rows": "li.rm-ing-item span.rm-ing-name,li.ing-item span.ing-text, h2:is(:-soup-contains('ngredient'), :-soup-contains('Recipe'), :-soup-contains('need')) ~ ul:not(.ez-toc-list):not(h2:is(:-soup-contains('ngredient'), :-soup-contains('Recipe'), :-soup-contains('need')) ~ h2:not(:-soup-contains('ngredient'), :-soup-contains('Recipe'), :-soup-contains('need')) ~ ul) > li, h2:is(:-soup-contains('ngredient'), :-soup-contains('need')) + ol > li, h2:is(:-soup-contains('ngredient'), :-soup-contains('need')) + p + ol > li",
+  "headings": "li.rm-ing-group-label, div.rm-recipe section#ingredients :is(h3, h4)"
+ },
+ "method": {
+  "css": [
+   "div.rm-recipe section#method",
+   "section#rm-method",
+   "div.nv-content-wrap > h2:is(:-soup-contains('ngredient'), :-soup-contains('Recipe'), :-soup-contains('need')) ~ ol:not(h2:is(:-soup-contains('ngredient'), :-soup-contains('Recipe'), :-soup-contains('need')) ~ h2:not(:-soup-contains('ngredient'), :-soup-contains('Recipe'), :-soup-contains('need')) ~ ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s+[–-]\\s+askmsrecipe\\.com$"
+  },
+  "author_name": {
+   "css": [
+    "li.meta.author.vcard span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span#rm-serve-count",
+    "span#sa-display"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

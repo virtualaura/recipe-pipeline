@@ -1,0 +1,82 @@
+{
+ "domain": "lakanto.com.au",
+ "version": 1,
+ "notes": "HubSpot blog; 89 pages, JSON-LD on 0. Post body is a flat run of p, table, ul, ol inside span#hs_cos_wrapper_post_body, with an Ingredients marker then a Method marker as p or bare span. Most pages list ingredients in ul; tomato-sauce, vegan-sweetened-condensed-milk, sugar-free-dark-chocolate and low-carb-choc-pudding use p with br, choc-mint-martini-mocktail and virgin-jalapeno-margarita-mocktail wrap the ul in a div, banana-bread-donuts has no direct-child marker. how-do-i-use-lakanto-soft-serve-at-home has 6 Ingredients p and 5 Recipe/Method headings, so the Method marker comes before the lists and a ul directly after an Ingredients p is always taken. 8-showstopper-cakes-for-your-next-party is a roundup with no rows.",
+ "ingredients": {
+  "scope": [
+   "span#hs_cos_wrapper_post_body"
+  ],
+  "rows": ":is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ ul:not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ ul) > li, span#hs_cos_wrapper_post_body:not(:has(> :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ ul)) > :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ ol:not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ ol) > li, span#hs_cos_wrapper_post_body:not(:has(> :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ :is(ul,ol):not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ *), > :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ div:not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ div):not(:-soup-contains('METHOD')):not(:-soup-contains('Method')) ul)) >:is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ p:not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ p):not(:-soup-contains('METHOD')):not(:-soup-contains('Method')), span#hs_cos_wrapper_post_body:not(:has(> :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ :is(ul,ol):not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ *), > :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ div:not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ div):not(:-soup-contains('METHOD')):not(:-soup-contains('Method')) ul)) >p:is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')):has(br), span#hs_cos_wrapper_post_body:not(:has(> :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')))) > ul:not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ ul) > li, :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ div:not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ div):not(:-soup-contains('METHOD')):not(:-soup-contains('Method')) ul > li, p:is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) + ul > li",
+  "split_br": true,
+  "skip": "^(?:ingredients|INGREDIENTS)\\s*:?\\s*$|^Approx\\.? Nutrition|^Energy\\s*:?\\s*\\d|^RS[A-Z]{2}\\d+\\*?$",
+  "heading_regex": "^((?:For|To make) (?:the )?[^,.:]{2,40}):?$",
+  "headings": ":is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ ul ~ p:not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ p):not(:-soup-contains('METHOD')):not(:-soup-contains('Method')), :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ :is(span,strong,b,u,em):not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ *):not(:-soup-contains('METHOD')):not(:-soup-contains('Method')):not(:has(span[style*='underline'])), :is(p,span):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ span:not(:is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ span) span[style*='underline']:not(:-soup-contains('METHOD')):not(:-soup-contains('Method')), p:is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) span[style*='underline']:not(:-soup-contains('NGREDIENTS')):not(:-soup-contains('ngredients'))"
+ },
+ "method": {
+  "css": [
+   "span#hs_cos_wrapper_post_body > :is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ ol",
+   "span#hs_cos_wrapper_post_body > ol",
+   "span#hs_cos_wrapper_post_body > :is(p,span,div):is(:-soup-contains('METHOD'),:-soup-contains('Method')) ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title span#hs_cos_wrapper_name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.section-header-author"
+   ],
+   "strip": "^by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "span#hs_cos_wrapper_post_body img"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "span#hs_cos_wrapper_post_body td:-soup-contains('Serves') + td",
+    "span#hs_cos_wrapper_post_body p > span:-soup-contains('Serves')",
+    "span#hs_cos_wrapper_post_body > p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*",
+   "drop": "^.{31,}$"
+  },
+  "image_credit": {
+   "css": [
+    "span#hs_cos_wrapper_post_body > p:-soup-contains('Photography')"
+   ],
+   "strip": "^.*Photography\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "span#hs_cos_wrapper_post_body > p:-soup-contains('Recipe by')",
+    "span#hs_cos_wrapper_post_body > p:-soup-contains('Recipe + Styling')"
+   ],
+   "strip": "^.*?Recipe by\\s*:?\\s*|^.*?Recipe \\+ Styling\\s*|\\s*(?:Time:|Serves:|and\\s+Photography).*$",
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "span#hs_cos_wrapper_post_body td:-soup-contains('Prep Time') + td",
+    "span#hs_cos_wrapper_post_body > p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*:?\\s*|\\s*:?\\s*Cook Time.*$",
+   "drop": "^.{31,}$"
+  },
+  "cook_time": {
+   "css": [
+    "span#hs_cos_wrapper_post_body td:-soup-contains('Cook Time') + td",
+    "span#hs_cos_wrapper_post_body > p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time\\s*:?\\s*",
+   "drop": "^.{31,}$|^N/?A$"
+  }
+ }
+}

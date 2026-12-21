@@ -1,0 +1,65 @@
+{
+ "domain": "reesespecialtyfoods.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe layout: div.recipeHeader with div.left (photo) and div.right (h1, div.recipeTimes, div.ingredients, div.directions). Ingredient rows are li in ul inside div.ingredients; group headings are p or strong children of div.ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.recipeHeader div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "div.ingredients > p, div.ingredients > strong, div.ingredients > h2, div.ingredients > h3, div.ingredients > h4"
+ },
+ "method": {
+  "css": [
+   "div.recipeHeader div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeHeader h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeHeader div.left div.image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeHeader div.left div.image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeTimes div.servings"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipeTimes div.prepTime"
+   ],
+   "strip": "^\\s*Preparation Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipeTimes div.cookTime"
+   ],
+   "strip": "^\\s*Cooking Time:\\s*"
+  }
+ }
+}

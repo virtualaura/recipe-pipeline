@@ -1,0 +1,60 @@
+{
+ "domain": "chaldal.com",
+ "version": 1,
+ "notes": "Grocery shop recipe pages under /recipes/ (84 of 85 saved pages; 1 is a product page). Name in div.text-title h2. Serves, Prep Time and Cook Time in span under div.summary-item on all 84. Ingredients are shop product cards: div.product.recipeProductVariants, with the recipe amount in div.subText after the product name; price and basket text follow in the same card and are stripped. 10 of 84 recipe pages have an empty ingredient section. Marker counts: 'Author', 'Recipe by', 'Courtesy' on 0 of 85 pages, so no author or source is shown.",
+ "ingredients": {
+  "scope": [
+   "section.ingredients-section"
+  ],
+  "rows": "div.product.recipeProductVariants div.contentWrapper",
+  "row_strip": "Details\\s*>|\\s*৳.*$|\\s*(?:Add to bag|Request Stock)\\s*$"
+ },
+ "method": {
+  "css": [
+   "ol.content-box li.content-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.text-title h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section:has(div.text-title) img[src*='_mpimage']:not(div.product img)"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.summary-item span:has(em:-soup-contains('Serves'))"
+   ],
+   "strip": "^Serves\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.summary-item span:has(em:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.summary-item span:has(em:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^Cook Time\\s*:\\s*"
+  }
+ }
+}

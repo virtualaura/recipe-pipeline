@@ -1,0 +1,47 @@
+{
+ "domain": "tammydalton.com",
+ "version": 1,
+ "notes": "Shopify blog articles (TD WELLNESS), 168 saved pages, all with div[itemprop=articleBody] and h1.article-template__title, no JSON-LD, no recipe plugin. The recipe is free text inside articleBody: one p or div per line, or spans split by br inside one p. Rows are taken from the first articleBody child holding an 'Ingredients' / 'ingredients:' / 'INGREDIENTS' marker to the end of the body; method sentences are dropped by the skip regex (leading cooking verb), because several pages put further ingredient groups ('Salad:', 'Dressing:') after the first 'Instructions:' line. 6 of 168 pages print no ingredients marker (e.g. plum crumble) and give no rows. No author, servings, times or photo credit printed on sampled pages; image_url from og:image (inline photos are 480px copies).",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=articleBody]"
+  ],
+  "rows": ":scope > :is(p, div, h2, h3, h4, h5, h6):not(:has(li)):is(:is(:-soup-contains('Ingredients'), :-soup-contains('ingredients:'), :-soup-contains('INGREDIENTS')), :is(:-soup-contains('Ingredients'), :-soup-contains('ingredients:'), :-soup-contains('INGREDIENTS')) ~ *), :scope > ul:is(:is(:-soup-contains('Ingredients'), :-soup-contains('ingredients:'), :-soup-contains('INGREDIENTS')) ~ *) li",
+  "split_br": true,
+  "heading_regex": "^((?!(?i:ingredients|instructions|directions|method|process|preparation|notes?)\\b)[A-Za-z][A-Za-z &'-]{1,40}):$",
+  "skip": "^(?:ingredients|instructions|directions|method|process|preparation|notes?)\\s*:?\\s*$|^(?!\\d).{0,30}enjoy\\W*$|^voila\\W*$|^makes about .*servings|^\\(if you\\b|^(?:with|brush|preheat|pre-heat|combine|blend|mix|whisk|whip|stir|place|pour|bake|cook|cut|chop|slice|dice|serve|enjoy|dump|add|heat|bring|remove|let|transfer|top|sprinkle|drizzle|spread|fold|cover|refrigerate|chill|store|in a|in the|on a|using|once|when|while|after|then|repeat|grill|roast|season|toss|line|grease|spoon|scoop|form|roll|press|freeze|garnish|warm|melt|simmer|boil|saute|sauté|fill|layer|assemble|divide|set|allow|make|put|lightly|gently|carefully|meanwhile|finally|next|first|marinate|slowly|slowing|break|breaj|xoxo|love|recipe|this|these|i |you|if)\\b.{12,}"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=articleBody]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    ".circle-divider"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[itemprop=articleBody] :is(p, span, div):not(:has(p, span, div)):-soup-contains('servings')"
+   ],
+   "drop": "^.{60,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

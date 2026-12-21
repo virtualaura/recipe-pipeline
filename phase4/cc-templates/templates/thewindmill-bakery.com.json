@@ -1,0 +1,47 @@
+{
+ "domain": "thewindmill-bakery.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (windmillbakery), no JSON-LD on 162 of 162 pages, no <ol> on any page. Recipe text sits in article.single div.entry-content: intro p, 'Ingredients:' p, one ul per ingredient group with a preceding p holding an em/u/strong 'For the ...:' heading, then method as plain p (method sub-headings in u, 'Make the stew:'). Servings is a 'Makes ...'/'Serves ...' p on about 123 of 162 pages. No author byline or photo credit in the page markup (no author class, rel=author or 'Posted by' on 162 pages). Hero photo is img.wp-post-image in div.image; og:image is the fallback.",
+ "ingredients": {
+  "scope": [
+   "article.single div.entry-content"
+  ],
+  "rows": "ul li",
+  "headings": "p:has(> em):-soup-contains('For '), p:has(> u):-soup-contains('For '), p:has(> strong):-soup-contains('For ')"
+ },
+ "method": {
+  "css": [
+   "article.single div.entry-content ul ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.single div.details h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.single div.image img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.single div.entry-content p:-soup-contains('Serves ')",
+    "article.single div.entry-content p:-soup-contains('Makes ')"
+   ],
+   "drop": "^.{90,}$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "tomatoeswithlemon.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 231 of 231 pages. Ingredients are li in div.text-rich-text-recipe inside div.recipe-header_ingredient_column; group headings are p elements ('For the Sushi Rice:', 'Layer 1: Refried Beans') on 7-layer-dip-vegan and veggie-sushi-roll. Equipment sits in a separate div.equipment-features_column and is not captured. Recipe photo is the first img in div.recipe-slider-area and matches og:image on 3 of 3 checked pages; images under div.recipes_item are related recipes. Method is div.text-rich-text-instructions without .notes-section. No author marker on 230 of 231 pages (count 'author'); no photo credit. Servings filled 149 of 150 on try.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-header_ingredient_column div.text-rich-text-recipe"
+  ],
+  "rows": "li",
+  "headings": "p, h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.text-rich-text-instructions:not(.notes-section)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-header_name"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header_meta_value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header_meta_card:-soup-contains('Total')"
+   ],
+   "strip": "^Total\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-header_meta_card:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-slider-area img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-slider-area img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "h2.recipe-header_type:not(.small)"
+   ]
+  }
+ }
+}

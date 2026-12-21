@@ -1,0 +1,72 @@
+{
+ "domain": "climate-friendly-cooking.com",
+ "version": 1,
+ "notes": "Custom Tailwind site. Each recipe page prints the ingredient box twice (div.block.xl:hidden mobile copy and a desktop copy); the mobile copy is used. Ingredients are one flat ul of li.items-start > span.text-sm, no group headings on sampled pages. Servings and times are p elements in the box ('Servings: 2'). No visible author or photo credit (Author only in JSON-LD). Hero photo is header img under /images/recipes/.",
+ "ingredients": {
+  "scope": [
+   "div.xl\\:hidden div.md\\:col-span-2",
+   "div.md\\:col-span-2:has(li.items-start)"
+  ],
+  "rows": "li.items-start span.text-sm"
+ },
+ "method": {
+  "css": [
+   "div.xl\\:hidden ol",
+   "ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.xl\\:hidden div.bg-neutral-50 p:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.xl\\:hidden div.bg-neutral-50 p:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.xl\\:hidden div.bg-neutral-50 p:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article header div.rounded-lg img[src*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article header div.rounded-lg img[src*='/images/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header div.mb-4:-soup-contains('Recipe Categories') a"
+   ],
+   "many": true
+  }
+ }
+}

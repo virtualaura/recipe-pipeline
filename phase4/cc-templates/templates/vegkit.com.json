@@ -1,0 +1,69 @@
+{
+ "domain": "vegkit.com",
+ "version": 5,
+ "notes": "Custom Tailwind WordPress theme. Ingredients in div#ingredients as ul.list-disc > li; group headings as p.h5 between lists. Servings in a sibling of div#ingredients (150 of 150 tried pages). Author from the 'Recipe:' credit line (147 of 150); image credit from the 'Photography:' line (118 of 817 pages). Method is the ol of 'Step N' items; a tips paragraph after it is excluded.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "ul li",
+  "headings": "p.h5"
+ },
+ "method": {
+  "css": [
+   "ol:has(li:-soup-contains('Step 1'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "*:has(> *:-soup-contains('Recipe:'):not(:has(*:-soup-contains('Recipe:')))):not(:has(*:-soup-contains('Photography:')))"
+   ],
+   "strip": "^\\s*Recipe:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div:has(> div#ingredients) *:-soup-contains('Serves'):not(:has(*:-soup-contains('Serves')))",
+    "div:has(> div#ingredients) *:-soup-contains('Makes'):not(:has(*:-soup-contains('Makes')))"
+   ],
+   "strip": "^\\s*(?:Serves|Makes)\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.flex.flex-wrap.pb-2 > *:-soup-contains('to prep')"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.flex.flex-wrap.pb-2 > *:-soup-contains('to cook')",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.aspect-\\[4\\/3\\] img.object-cover"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "*:has(> *:-soup-contains('Photography:'):not(:has(*:-soup-contains('Photography:')))):not(:has(*:-soup-contains('Stylist:')))"
+   ],
+   "strip": "^\\s*Photography:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

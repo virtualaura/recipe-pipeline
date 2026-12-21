@@ -1,0 +1,53 @@
+{
+ "domain": "nedbell.com",
+ "version": 1,
+ "notes": "Wix dynamic recipe pages, no JSON-LD. Ingredients are the rich-text block div#comp-lsm1w4k31 (label 'Ingredients' in div#comp-lsm1w4k2); method is div#comp-lsm1w4k81. Group headings are paragraphs ending in ':'. Category in div#comp-lsm1w4ji3. Photo is wow-image#img_comp-lsm1w4jx1. 'Serves N' is an ingredient-block line on 5 of 72 pages; 'Yield'/'Makes' lines (3 pages) are component yields and stay rows. No byline on 72 of 72 pages ('Ned Bell' only in footer); no photo credit.",
+ "ingredients": {
+  "scope": [
+   "div#comp-lsm1w4k31"
+  ],
+  "rows": "p, h1, h2, h3, h4, h5, h6",
+  "heading_regex": "^\\s*([^:]{1,60}?)\\s*:\\s*$",
+  "skip": "^\\s*Serves\\s+\\d[\\d\\s\\-–to]*\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#comp-lsm1w4k81"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#comp-lsm1w4j61 h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "wow-image#img_comp-lsm1w4jx1 img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#comp-lsm1w4ji3"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#comp-lsm1w4k31 p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s+"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

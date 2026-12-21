@@ -1,0 +1,71 @@
+{
+ "domain": "goldminerbakery.com",
+ "version": 1,
+ "notes": "Drupal site, no JSON-LD on 191 of 191 pages. Ingredients are li in div.field--name-field-ingredients; sub-recipe headings are li ending in ':' (eggplant-parmesan-toast 'Tomato Sauce:'). Time is printed with label 'Cook Time' in div.field--name-field-total-time. Servings in div.field--name-field-servings, course terms in div.field--name-field-recipe-type. Recipe photo is img.image-style-recipe-image-1560-x-1560; the second img.img-fluid is product packaging. No author printed.",
+ "ingredients": {
+  "scope": [
+   "div.field--name-field-ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^([^\\d½¼¾⅓⅔].{0,50}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail-hero h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-detail-hero img.image-style-recipe-image-1560-x-1560",
+    "img.image-style-recipe-image-1560-x-1560"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.image-style-recipe-image-1560-x-1560"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field--name-field-servings .field__item"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field--name-field-total-time .field__item"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.directions li:-soup-contains('ourtesy of')"
+   ],
+   "strip": "^.*?courtesy of\\s+|\\.\\s*$",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.field--name-field-recipe-type .field__item"
+   ],
+   "many": true
+  }
+ }
+}

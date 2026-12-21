@@ -1,0 +1,46 @@
+{
+ "domain": "seamorefood.com",
+ "version": 1,
+ "notes": "Oxygen-built WordPress pages, no JSON-LD and no WPRM card markup (wprm only in assets). Recipe body in div#inner_content-4-8: h2 'Ingredients' then ul lists, optional p group headings ('For the chicken:'), then an h2 'Preparation' or 'Instructions' (chicken-satay) that ends the list; a Dutch copy under h3 'Ingrediënten' follows on i-sea-seaweed-chips-toasts and is excluded by that boundary. Creator credit 'By NAME from @handle' in a p (55 of 62 recipe pages). Images: p > a > img is the creator avatar (alt = creator name), p > em > img is a product pack shot; a recipe photo exists only as figure img on 4 of 62 pages. No servings, times or photo credit elements found ('ervings' only in prose on 4 of 65 pages). 3 of 65 pages are product pages without an Ingredients h2 and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div#inner_content-4-8"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:not(:-soup-contains('Ingredients')) ~ ul) > li, h2:-soup-contains('Ingredients') ~ :is(h3, h4, p):not(h2:not(:-soup-contains('Ingredients')) ~ *):not(:has(img, a)):not(:-soup-contains('By '))",
+  "headings": "h2:-soup-contains('Ingredients') ~ :is(h3, h4, p)"
+ },
+ "method": {
+  "css": [
+   "div#inner_content-4-8 h2:not(:-soup-contains('Ingredients')) ~ :is(ul, ol, p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#inner_content-4-8 p:-soup-contains('By ')"
+   ],
+   "strip": "^.*?\\bBy\\s+|\\s+from\\s.*$|\\s*Recipe video.*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div#inner_content-4-8 figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

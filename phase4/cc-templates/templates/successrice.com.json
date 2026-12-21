@@ -1,0 +1,73 @@
+{
+ "domain": "successrice.com",
+ "version": 1,
+ "notes": "Custom Divi theme. Ingredients in div.recipe-ingredients.desktop-ingredientes- ul.ingredients-list > li; method in div.step-content blocks with bold 'Step N' labels (other step-content blocks hold intro and SEO prose). Times and servings in div.recipe-info-item blocks. Main photo img#imagen_visor. No visible author.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients.desktop-ingredientes-",
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul.ingredients-list > li"
+ },
+ "method": {
+  "css": [
+   "div.step-content:has(b:-soup-contains('Step'))",
+   "div.recipe-row-3 > div:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-row-1 h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info-item.info-comensales"
+   ],
+   "strip": "^\\s*SERVES\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info-item.info-tiempo-cocina:-soup-contains('PREP')"
+   ],
+   "strip": "^\\s*PREP TIME\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info-item:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^\\s*COOK TIME\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info-item:-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "^\\s*TOTAL TIME\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img#imagen_visor.recipe-img-content:not(.visible-print)",
+    "img#imagen_visor"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img#imagen_visor"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

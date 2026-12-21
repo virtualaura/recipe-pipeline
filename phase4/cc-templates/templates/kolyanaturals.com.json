@@ -1,0 +1,78 @@
+{
+ "domain": "kolyanaturals.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe card, usually rendered twice (div.wpurp-responsive-desktop and div.wpurp-responsive-mobile); the template reads the desktop copy first, else the single ul.wpurp-recipe-ingredients (winter-cordial has the mobile copy only). No ingredient group markup on 139 of 139 pages. Servings number is the value of the servings-changer input. Author from the post author box (div.author-box-wrapper h5) when present; the card's h1.wpurp-title 'KolyaNaturals.com' is card branding, not an author line. No photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-responsive-desktop ul.wpurp-recipe-ingredients",
+   "ul.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "li.group"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-responsive-desktop ol.wpurp-recipe-instructions",
+   "ol.wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h3.wpurp-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-box-wrapper h5"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-servings-changer input",
+    "span.wpurp-recipe-servings-changer input"
+   ],
+   "take": "attr:value",
+   "drop": "^0*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.wpurp-responsive-desktop :has(> span.wpurp-recipe-prep-time)",
+    ":has(> span.wpurp-recipe-prep-time)"
+   ],
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.wpurp-responsive-desktop :has(> span.wpurp-recipe-cook-time)",
+    ":has(> span.wpurp-recipe-cook-time)"
+   ],
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img.wpurp-recipe-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wpurp-recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpurp-recipe-notes :is(p,li,span,div):-soup-contains-own('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s*:?\\s*(?:(?:an?|the)\\s+)?(?:recipe\\s+(?:from|by)\\s+)?|\\.\\s*$"
+  }
+ }
+}

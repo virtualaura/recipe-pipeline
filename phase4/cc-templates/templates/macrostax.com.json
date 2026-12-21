@@ -1,0 +1,76 @@
+{
+ "domain": "macrostax.com",
+ "version": 1,
+ "notes": "Elementor pages; recipe body in div.elementor-element-361e7a0 with h4 headings Ingredients / Instructions / Notes and ul.wp-block-list rows. Sub-groups as h4, p > strong ('Frosting:') or li 'For the ...:' rows ('For the ' on 15 of 480 pages). In-content recipe photo on 6 of 6 probed pages; no image credit on sampled pages. try 150: 147 pass, servings 149/150.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-361e7a0"
+  ],
+  "rows": "ul li",
+  "headings": "h4, p:has(> strong:only-child)",
+  "heading_regex": "^\\s*(For the [^:]{1,40}):\\s*$",
+  "skip": "(?i)^\\s*(ingredients|instructions|directions|method|notes?|tips?)\\s*:?\\s*$",
+  "skip_groups": "(?i)^\\s*(instructions|directions|method|notes?|tips?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-361e7a0 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.ae-element-post-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "author_name": {
+   "css": [
+    "span.ae-element-post-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-361e7a0 p:-soup-contains('Servings')",
+    "div.elementor-element-361e7a0 p:-soup-contains('Makes:')"
+   ],
+   "strip": "^\\s*(Servings|Makes)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-element-361e7a0 p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-element-361e7a0 p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.elementor-element-361e7a0 p:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-361e7a0 img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-361e7a0 img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

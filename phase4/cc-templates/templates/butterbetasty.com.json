@@ -1,0 +1,57 @@
+{
+ "domain": "butterbetasty.com",
+ "version": 2,
+ "notes": "Avada/Fusion builder curated cookbook, no JSON-LD. Recipe card is fusion columns: a title block, CREATOR / CUISINE / SERVINGS info columns (fusion-title label + fusion-text value), INGREDIENTS title followed by one ul.fusion-checklist (no second checklist on any of 773 pages), INSTRUCTIONS text that on 707 of 773 pages is only a 'Click here for full directions' link to the source site. Photo is the third fusion-imageframe (frames 1-2 are the site logo wp-image-2552).",
+ "ingredients": {
+  "scope": [
+   "div.fusion-column-wrapper:has(> div.fusion-title:-soup-contains('INGREDIENTS'))",
+   "div.fusion-column-wrapper:has(ul.fusion-checklist)"
+  ],
+  "rows": "ul.fusion-checklist li.fusion-li-item div.fusion-li-item-content"
+ },
+ "method": {
+  "css": [
+   "div.fusion-column-wrapper:has(> div.fusion-title:-soup-contains('INSTRUCTIONS')) div.fusion-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.fusion-layout-column:has(> div > div.fusion-title:-soup-contains('CREATOR')) div.fusion-text"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.fusion-layout-column:has(> div > div.fusion-title:-soup-contains('SERVINGS')) div.fusion-text"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.fusion-layout-column:has(> div > div.fusion-title:-soup-contains('CUISINE')) div.fusion-text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "span.fusion-imageframe img[data-orig-src]:not(.wp-image-2552)"
+   ],
+   "take": "attr:data-orig-src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "span.fusion-imageframe img[data-orig-src]:not(.wp-image-2552)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

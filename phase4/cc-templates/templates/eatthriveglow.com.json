@@ -1,0 +1,73 @@
+{
+ "domain": "eatthriveglow.com",
+ "version": 1,
+ "notes": "Elementor blog, no JSON-LD, no recipe plugin, 94 pages. Recipe pages hold the ingredient list in a one-cell table (td with an h2 or h3 ingredient heading), a table with Ingredient and Amount or Quantity column headers, or a list after a p strong Ingredients line on multi-recipe pages. Article pages (substitutes, brand lists, storage, nutrition) have no list. Servings, times, course and cuisine sit in a two-column details table. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "td:has(> :is(h2,h3,h4):is(:-soup-contains('Ingredient'),:-soup-contains('Need'))):is(:has(li),:has(p > br)), table:has(th:-soup-contains('Ingredient')):has(th:is(:-soup-contains('Amount'),:-soup-contains('Quantity'))), div.elementor-widget-theme-post-content p:has(> strong:only-child):-soup-contains('Ingredient') + ul:not(td ul), div.elementor-widget-theme-post-content :is(h2,h3,h4):-soup-contains('Ingredient') + ul:not(td ul), div.elementor-widget-theme-post-content h3:-soup-contains('Ingredient') + ul + h3 + ul:not(td ul)"
+  ],
+  "rows": "li, tbody tr, p:has(> br)",
+  "headings": "h3, h4, h2:not(:-soup-contains('Ingredient')):not(:-soup-contains('Need')), p:has(> strong:only-child)",
+  "skip_groups": "(?i)instruction|direction|^method|^steps?\\b|how to",
+  "split_br": true,
+  "continuation": "(?i)^(?:about\\s+|to\\s+taste|as\\s+needed|optional\\b|pinch\\b)?[\\d½¼¾⅓⅔⅛⅜⅝⅞/.,\\-–\\s]*(?:cups?|tbsp|tablespoons?|tsp|teaspoons?|oz|ounces?|lbs?|pounds?|g|kg|ml|l|large|medium|small|scoops?|cloves?|cans?|slices?|pieces?|sprigs?|handful)?\\.?\\s*(?:\\(.*\\))?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.elementor-post-info__item--type-author"
+   ],
+   "strip": "^\\s*Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "tr:has(> td + td):has(> td:first-child:is(:-soup-contains('Serving'),:-soup-contains('Serves'),:-soup-contains('Yield'))) > td:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "tr:has(> td + td):has(> td:first-child:-soup-contains('Prep')) > td:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "tr:has(> td + td):has(> td:first-child:is(:-soup-contains('Cook Time'),:-soup-contains('Cooking Time'))) > td:last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "tr:has(> td + td):has(> td:first-child:-soup-contains('Total')) > td:last-child"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "tr:has(> td + td):has(> td:first-child:-soup-contains('Course')) > td:last-child"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "tr:has(> td + td):has(> td:first-child:is(:-soup-contains('Cuisine'),:-soup-contains('Origin'))) > td:last-child"
+   ]
+  }
+ }
+}

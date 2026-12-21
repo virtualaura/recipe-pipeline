@@ -1,0 +1,81 @@
+{
+ "domain": "fromapot.com",
+ "version": 1,
+ "notes": "Custom React site, no JSON-LD; microdata only. Ingredient groups are div > p (heading) + ul.ingreedients > li.ingreedient; details.shopList repeats the rows and is excluded. Pages exist in /en/ and /si/ (Slovenian). Author name only in microdata [itemprop=author] meta, no visible element (0 matches on snickerscupcakes); not captured. try: 150/150 pass, image and servings 150/150.",
+ "ingredients": {
+  "scope": [
+   "div.recipesDesc"
+  ],
+  "rows": "ul.ingreedients > li.ingreedient",
+  "headings": "div:has(> ul.ingreedients) > p"
+ },
+ "method": {
+  "css": [
+   "ol.steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeArea h1"
+   ],
+   "strip": "^From a Pot:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.times div.time:-soup-contains('Prep Time:')",
+    "div.time:-soup-contains('Prep Time:')",
+    "div.time:-soup-contains('Čas priprave')"
+   ],
+   "strip": "^.*?:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.time:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.time:-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

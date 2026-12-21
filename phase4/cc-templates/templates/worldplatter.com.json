@@ -1,0 +1,75 @@
+{
+ "domain": "worldplatter.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in div#container (h2 INGREDIENTS) > div#content as ul li; group headings are bare text lines between the lists ('Ingredients for Salad:'). Method in the second div#container > div#content. Times and servings in ul.cookingInfo li ('PREP: 1M', 'SERVINGS: n/a'). Author in p.author 'Recipe by: ...'. Hero photo is a carousel background; og:image carries it. Some pages also hold a hidden Yummly plugin card, not used.",
+ "ingredients": {
+  "scope": [
+   "div#container:has(> h2:-soup-contains('INGREDIENTS'))"
+  ],
+  "rows": "div#content",
+  "split_br": true,
+  "heading_regex": "^((?:Ingredients? for |For )?[A-Za-z][^:\\d]{1,59}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#container:not(:has(> h2:-soup-contains('INGREDIENTS'))) > div#content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.desp h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author"
+   ],
+   "strip": "^Recipe by:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.cookingInfo li:-soup-contains('SERVINGS')"
+   ],
+   "strip": "^SERVINGS:\\s*",
+   "drop": "^(?:n/?a|0|-+)?$"
+  },
+  "prep_time": {
+   "css": [
+    "ul.cookingInfo li:-soup-contains('PREP')"
+   ],
+   "strip": "^PREP:\\s*",
+   "drop": "^(?:n/?a|0+M?|-+)?$"
+  },
+  "cook_time": {
+   "css": [
+    "ul.cookingInfo li:-soup-contains('COOK')"
+   ],
+   "strip": "^COOK:\\s*",
+   "drop": "^(?:n/?a|0+M?|-+)?$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.desp p a"
+   ],
+   "many": true
+  }
+ }
+}

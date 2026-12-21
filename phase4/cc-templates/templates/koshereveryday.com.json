@@ -1,0 +1,82 @@
+{
+ "domain": "koshereveryday.com",
+ "version": 1,
+ "notes": "Whisk recipes plugin. Ingredients are li in section.whisk-section_ingredients; group headings are h3.whisk-h3 (Lucy's Sushi 'For the sushi'). Taxonomy items (Cousines, Cooking Technique, Tags, Servings) are div.whisk-taxonomies__item; times are span.whisk-times__item. Pages without a photo show the plugin placeholder image (recipe-placeholder), which is excluded (20 of 332 pages carry the placeholder). Some pages have a 'Tools' h3 group in the ingredient list (coca-cola-roast); it is skipped. Some Cook/Total times are corrupt 8-digit minute values (lucys-sushi) and are dropped. Ingredient list empty on the site for acorn-squash-...-zero-carb-noodles.",
+ "ingredients": {
+  "scope": [
+   "section.whisk-section_ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3",
+  "skip_groups": "^\\s*(Tools|Equipment|Utensils)\\b"
+ },
+ "method": {
+  "css": [
+   "section.whisk-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.whisk-h2",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.whisk-author__name"
+   ],
+   "strip": "^By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.whisk-taxonomies__item:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.whisk-times__item:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.whisk-times__item:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*",
+   "drop": "^\\d{5,}m$"
+  },
+  "total_time": {
+   "css": [
+    "span.whisk-times__item:-soup-contains('Total:')"
+   ],
+   "strip": "^\\s*Total:\\s*",
+   "drop": "^\\d{5,}m$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.whisk-taxonomies__item:-soup-contains('Cousines')"
+   ],
+   "strip": "^\\s*Cousines:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.whisk-cover img.wp-post-image:not([src*='recipe-placeholder'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.whisk-cover img.wp-post-image:not([src*='recipe-placeholder'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

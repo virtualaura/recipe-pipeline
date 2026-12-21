@@ -1,0 +1,64 @@
+{
+ "domain": "bakingheritage.com",
+ "version": 1,
+ "notes": "Next.js site, no recipe plugin. Ingredients are li.ingredient-item inside div[class*=ingredient] under an 'Ingredients' h3; group headings are li rows ending in ':' or upper-case 'FOR THE ...'. Method under the 'Instructions' h3. div.recipe-meta carries 'Prep:', 'Cook:', 'Serves:' and difficulty. Author shown in span.font-semibold.text-gray-900 in the hero overlay. Hero photo is img.object-cover in div.h-[35vh].",
+ "ingredients": {
+  "scope": [
+   "div[class*=ingredient]:has(li.ingredient-item)"
+  ],
+  "rows": "li.ingredient-item",
+  "heading_regex": "^((?:FOR |For )?[^a-z0-9]*?[A-Za-z][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div:has(> h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.font-semibold.text-gray-900"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta > *:-soup-contains('Serves:')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta > *:-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta > *:-soup-contains('Cook:')"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.h-\\[35vh\\] > img.object-cover",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.h-\\[35vh\\] > img.object-cover"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

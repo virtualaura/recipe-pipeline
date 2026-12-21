@@ -1,0 +1,61 @@
+{
+ "domain": "anthonymarano.com",
+ "version": 1,
+ "notes": "Divi WordPress site, no JSON-LD on 64 of 64 pages. h1 in div.et_pb_text_0 holds the name. Ingredients are <p> lines in the div.et_pb_text_inner that starts with h3#ingredients (64 of 64); method in the block with h3#instructions. Group headings are <p><strong> lines ('Crust', 'Filling Ingredients:', 'Dressing'), sometimes joined to the first row by <br>. An italic intro or 'Recipe courtesy of ...' paragraph sometimes opens the ingredient block. No recipe photo in the saved HTML: the only img elements are the logo, invert-logo and related-post thumbnails (div.dipi-blog-post). No author, times or credit shown on sampled pages; 'Serves N' on 1 of 64.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_module:has(> div.et_pb_text_inner > h3#ingredients)",
+   "div.et_pb_module:has(> div.et_pb_text_inner h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.et_pb_text_inner p, div.et_pb_text_inner li, div.et_pb_text_inner:not(:has(p, li))",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-]\\s*",
+  "skip": "^\\s*(?:Ingredients\\s*:?|Serves\\s+\\d+.*|Recipe courtesy of .*)\\s*$",
+  "heading_regex": "^\\s*(?!Ingredients\\s*:?\\s*$)((?:[A-Z][A-Za-z’']*\\s?){1,5}?)\\s*(?:Ingredients)?\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_text_inner:has(> h3#instructions)",
+   "div.et_pb_text_inner:has(h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.et_pb_text_0 h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_text_inner p:-soup-contains('Serves')"
+   ],
+   "drop": "^(?!\\s*Serves\\s+\\d)",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.et_pb_text_inner p:-soup-contains('Recipe courtesy of')"
+   ],
+   "strip": "^.*?Recipe courtesy of\\s+(?:our friends at\\s+)?(?:the\\s+)?|\\.+\\s.*$|\\.+\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

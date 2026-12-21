@@ -1,0 +1,43 @@
+{
+ "domain": "liquorpei.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 150 of 150 pages. Recipe body is div.content: hero img in a p, servings line in p em strong, h4 Ingredients + ul, h4 Directions + ul.",
+ "ingredients": {
+  "scope": [
+   "div.content"
+  ],
+  "rows": "div.content > ul:not(:is(h4, p):is(:-soup-contains('Direction'), :-soup-contains('Method')) + ul) > li",
+  "headings": "div.content > ul > :not(li), div.content > h4:not(:-soup-contains('Direction')):not(:-soup-contains('Method')), div.content > p:has(> strong:only-child):not(:-soup-contains('Serves')):not(:-soup-contains('Makes')):not(:-soup-contains('Yield')):not(:-soup-contains('Direction')):not(:-soup-contains('Method'))"
+ },
+ "method": {
+  "css": [
+   "div.content > :is(h4, p):is(:-soup-contains('Direction'), :-soup-contains('Method')) + ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "li.post-recipes.current-item",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.content > p:-soup-contains('Serves')",
+    "div.content > p:-soup-contains('Makes')"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "li.taxonomy.recipe_category"
+   ]
+  }
+ }
+}

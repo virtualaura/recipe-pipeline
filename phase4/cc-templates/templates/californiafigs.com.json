@@ -1,0 +1,61 @@
+{
+ "domain": "californiafigs.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card: h1.p-name in section.section--recipe-meta; ingredients li.p-ingredient in section.section--recipe-ingredients, group headings as h2 inside it (first h2 is the 'Ingredients' title). Times are label/value pairs in div.block--recipe-meta. No author byline, photo credit or source markers on 181 of 181 pages ('Recipe by', 'Courtesy of', 'Adapted from', 'Photo', itemprop=author all 0). 157 of 181 pages show servings.",
+ "ingredients": {
+  "scope": [
+   "section.section--recipe-ingredients"
+  ],
+  "rows": "li.p-ingredient",
+  "headings": "h2:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "section.section--recipe-directions",
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.p-name"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.p-yield[itemprop=recipeYield]"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.block--recipe-meta div.flex > *:-soup-contains('Prep Time') > :last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.block--recipe-meta div.flex > *:-soup-contains('Cook Time') > :last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]",
+    "div.block--recipe-meta div.flex > *:-soup-contains('Total Time') > :last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

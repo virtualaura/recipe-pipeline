@@ -1,0 +1,57 @@
+{
+ "domain": "saputo.ca",
+ "version": 1,
+ "notes": "Custom CMS. 217 of 220 pages carry div.ingredients and div.directions inside div.ingredients-directions-container; the other 3 are a product page and 2 cookie-policy pages (no rows). Ingredient rows are li; group headings are h4 inside div.ingredients (Meat Sauce / Filling / Pasta and Cheeses on lasagna-rolls; Dressing on roasted-garlic-pasta-salad). Prep, Total and Serving are li items in div.recipe-overview. og:image is the hero photo (same canto id as the first div.recipe-intro img). No visible author, recipe source or photo credit on 220 of 220 pages ('Recipe by', 'Recipe courtesy', 'Photo', 'adapted from' 0 hits); the 'Saputo' hit in the digest is a product link inside an ingredient row.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-directions-container div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-directions-container div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-intro h1.headline",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-intro div.recipe-overview li:-soup-contains('Serving')"
+   ],
+   "strip": "^\\s*Servings?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-intro div.recipe-overview li:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-intro div.recipe-overview li:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

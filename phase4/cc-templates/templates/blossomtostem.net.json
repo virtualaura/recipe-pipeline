@@ -1,0 +1,103 @@
+{
+ "domain": "blossomtostem.net",
+ "version": 1,
+ "notes": "Mediavine Create card (section.mv-create-card) on 167 of 167 pages. Group headings are h3 in div.mv-create-ingredient-group-header. The card footer div.mv-create-copy prints '© Mary Kasprzak' or the origin ('© Adapted from ...', '© Reprinted with permission from ...', '© Cook's Country One-Pan Wonders').",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients:not(:has(h2:-soup-contains('Tools')))"
+  ],
+  "rows": "ul > li",
+  "headings": "div.mv-create-ingredient-group-header h3"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mv-create-title",
+    "h2.mv-create-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author.vcard a",
+    "header.entry-header span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time:has(> strong:-soup-contains('Prep Time')) span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time:has(> strong:-soup-contains('Cook Time')) span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.mv-create-cuisine:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.mv-create-copy"
+   ],
+   "strip": "^©\\s*Reprinted with permission from .*? by\\s+|^©\\s*(?:Mary Kasprzak\\s*)?(?:(?:liberally\\s+)?[Aa]dapted from|Recipe from)?\\s*",
+   "drop": "^\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.mv-create-copy:-soup-contains('Reprinted with permission from')",
+    "div.mv-create-copy:is(:-soup-contains('’s '), :-soup-contains(\"'s \")):not(:-soup-contains(\"Cook's\")):not(:-soup-contains(' in ')):not(:-soup-contains(', '))"
+   ],
+   "strip": "^.*?Reprinted with permission from\\s+|\\s+by\\s+.*$|^.*?[’']s\\s+|\\s*\\(.*$"
+  }
+ }
+}

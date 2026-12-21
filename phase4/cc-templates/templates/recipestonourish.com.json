@@ -1,0 +1,94 @@
+{
+ "domain": "recipestonourish.com",
+ "version": 1,
+ "notes": "Mediavine Create card (section.mv-create-card). Ingredient rows are li in ul.mv-create-ingredient-list; some cards have h3 group headings in div.mv-create-ingredient-group-header, others put headings as li ('For the Filling:'). Card photo img.mv-create-image. Author from post byline span.entry-author-name.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li",
+  "headings": "div.mv-create-ingredient-group-header h3",
+  "heading_regex": "^((?:For )?(?:the )?[A-Z][^:]{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h1.mv-create-title",
+    "section.mv-create-card h2.mv-create-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "section.mv-create-card div.mv-create-notes-content :is(p,li):is(:-soup-contains('Adapted from'), :-soup-contains('adapted from'))"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s*(?:-\\s*)?(?:my\\s+)?|'s\\s.*$|\\s*[.|]\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

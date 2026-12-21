@@ -1,0 +1,87 @@
+{
+  "domain": "nytimes.com",
+  "version": 7,
+  "notes": "NYT Cooking (Next.js, hashed CSS-module classes: selectors use [class*=prefix_]). Rows ul > li under [class*=ingredients_ingredients__]; group headings h3. Pages without a photo carry og:image defaultOg.png (no image). Photo credit in figcaption [class*=headermediacarousel_credit__]. Stats show Total Time, Prep Time, Cook Time or Ready In. Tags mix ingredients, methods, courses and cuisines; the JSON-LD recipeCategory / recipeCuisine is one of the tags, so category and cuisine take only tag links (/tag/<name>) whose name is a course or a cuisine, else the JSON-LD value (also a visible tag). Byline 'Recipe from <source> Adapted by <author>': author takes the 'Adapted by' part, else the first byline link, else JSON-LD author. v7 (G-v2-8, 21-OCT): c-nyt pages saved cut off before the ingredient block take rows from JSON-LD recipeIngredient (ld_fallback); name and servings fall back to JSON-LD.",
+  "ingredients": {
+    "scope": [
+      "[class*=ingredients_ingredients__]"
+    ],
+    "rows": "ul > li",
+    "headings": "h3",
+    "ld_fallback": true
+  },
+  "fields": {
+    "recipe_name": {
+      "css": [
+        "h1",
+        "ld:name"
+      ]
+    },
+    "image_url": {
+      "css": [
+        "figure [class*=headermediacarousel_hero__]",
+        "meta[property='og:image']"
+      ],
+      "take": "img",
+      "drop": "defaultOg"
+    },
+    "image_alt": {
+      "css": [
+        "figure [class*=headermediacarousel_hero__]"
+      ],
+      "take": "attr:alt"
+    },
+    "image_credit": {
+      "css": [
+        "figure [class*=headermediacarousel_credit__]"
+      ]
+    },
+    "author_name": {
+      "css": [
+        "[class*=byline_bylinePart__]:-soup-contains('Adapted by') a",
+        "[class*=byline_bylinePart__] a",
+        "ld:author.name"
+      ],
+      "many": true
+    },
+    "servings": {
+      "css": [
+        "[class*=ingredients_recipeYield__]",
+        "ld:recipeYield"
+      ],
+      "strip": "^Yield:\\s*"
+    },
+    "total_time": {
+      "css": [
+        "[class*=stats_cookingTimeTable__] dt:-soup-contains('Total Time') + dd",
+        "[class*=stats_cookingTimeTable__] dt:-soup-contains('Ready In') + dd"
+      ]
+    },
+    "prep_time": {
+      "css": [
+        "[class*=stats_cookingTimeTable__] dt:-soup-contains('Prep Time') + dd"
+      ]
+    },
+    "cook_time": {
+      "css": [
+        "[class*=stats_cookingTimeTable__] dt:-soup-contains('Cook Time') + dd",
+        "ld:cookTime"
+      ],
+      "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+    },
+    "recipe_category": {
+      "css": [
+        "[class*=tags_tagListItem__] a[href$='/tag/dinner'], [class*=tags_tagListItem__] a[href$='/tag/main%20course'], [class*=tags_tagListItem__] a[href$='/tag/appetizer'], [class*=tags_tagListItem__] a[href$='/tag/appetizers'], [class*=tags_tagListItem__] a[href$='/tag/side%20dish'], [class*=tags_tagListItem__] a[href$='/tag/dessert'], [class*=tags_tagListItem__] a[href$='/tag/desserts'], [class*=tags_tagListItem__] a[href$='/tag/salad'], [class*=tags_tagListItem__] a[href$='/tag/soup'], [class*=tags_tagListItem__] a[href$='/tag/breakfast'], [class*=tags_tagListItem__] a[href$='/tag/brunch'], [class*=tags_tagListItem__] a[href$='/tag/lunch'], [class*=tags_tagListItem__] a[href$='/tag/condiments'], [class*=tags_tagListItem__] a[href$='/tag/condiment'], [class*=tags_tagListItem__] a[href$='/tag/cocktails'], [class*=tags_tagListItem__] a[href$='/tag/bread'], [class*=tags_tagListItem__] a[href$='/tag/sauce'], [class*=tags_tagListItem__] a[href$='/tag/pasta']",
+        "ld:recipeCategory"
+      ],
+      "many": true
+    },
+    "recipe_cuisine": {
+      "css": [
+        "[class*=tags_tagListItem__] a[href$='/tag/american'], [class*=tags_tagListItem__] a[href$='/tag/italian'], [class*=tags_tagListItem__] a[href$='/tag/french'], [class*=tags_tagListItem__] a[href$='/tag/asian'], [class*=tags_tagListItem__] a[href$='/tag/mexican'], [class*=tags_tagListItem__] a[href$='/tag/jewish'], [class*=tags_tagListItem__] a[href$='/tag/mediterranean'], [class*=tags_tagListItem__] a[href$='/tag/chinese'], [class*=tags_tagListItem__] a[href$='/tag/indian'], [class*=tags_tagListItem__] a[href$='/tag/southwestern'], [class*=tags_tagListItem__] a[href$='/tag/japanese'], [class*=tags_tagListItem__] a[href$='/tag/thai'], [class*=tags_tagListItem__] a[href$='/tag/greek'], [class*=tags_tagListItem__] a[href$='/tag/spanish'], [class*=tags_tagListItem__] a[href$='/tag/middle%20eastern'], [class*=tags_tagListItem__] a[href$='/tag/korean'], [class*=tags_tagListItem__] a[href$='/tag/vietnamese'], [class*=tags_tagListItem__] a[href$='/tag/southern'], [class*=tags_tagListItem__] a[href$='/tag/cajun'], [class*=tags_tagListItem__] a[href$='/tag/moroccan'], [class*=tags_tagListItem__] a[href$='/tag/british'], [class*=tags_tagListItem__] a[href$='/tag/german']",
+        "ld:recipeCuisine"
+      ],
+      "many": true
+    }
+  }
+}

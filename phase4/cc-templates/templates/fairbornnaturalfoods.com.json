@@ -1,0 +1,71 @@
+{
+ "domain": "fairbornnaturalfoods.com",
+ "version": 1,
+ "notes": "Drupal panels layout, no JSON-LD on 110 of 110 pages. Ingredients in div.field-ingredients as li rows, some with a nested ul of options. Yield, prep time and recipe source are separate pane-node-field panes.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "li:has(li) > h3"
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img[src*='/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img[src*='/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('($'):is(:-soup-contains(' by'), :-soup-contains('by '))"
+   ],
+   "strip": "^.*?\\sby\\s+|\\s*,?\\s*\\(\\$.*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^From\\s+|\\s+by\\s.*$|\\s*\\(\\$.*$|\\.?\\s*Photo\\b.*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo')"
+   ],
+   "strip": "^.*Photo(?:\\s+credit)?\\s*(?:by|:)\\s*|\\.\\s*$"
+  }
+ }
+}

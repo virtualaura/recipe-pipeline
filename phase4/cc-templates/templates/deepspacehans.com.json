@@ -1,0 +1,58 @@
+{
+ "domain": "deepspacehans.com",
+ "version": 1,
+ "notes": "Google Sites pages, no JSON-LD, no meta author. Recipe text sits in div.tyJCtd text boxes: ingredient rows are p, or leaf li of nested ol/ul lists, after an Ingredients heading (p, h1 or h2) and before the next Instructions/Preparation/Directions/Method heading; tostadas has no Ingredients heading (fallback: text box with an Instructions heading); potato-salad holds the whole recipe as li items of one list (fallback: li after an Ingredients li). Group headings 'For the ...' are tagged; bare headings (ramen 'Soup', 'Tofu') stay as untagged rows. Recipe img on 2 of 60 pages; servings filled on 16 of 60; 'Source: URL' lines give recipe_source; no author or credit shown on 60 of 60 pages.",
+ "ingredients": {
+  "scope": [
+   "div.tyJCtd:has(> :is(p,h1,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS'))",
+   "div.tyJCtd:has(> :is(p,h1,h2,h3,h4):-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS'))",
+   "div.tyJCtd:has(li:not(:has(li)):-soup-contains('Ingredients','INGREDIENTS'))"
+  ],
+  "rows": ":is(p,h1,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ p:not(:is(p,h1,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p,h1,h2,h3,h4):-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS','Method','METHOD') ~ p):not(:-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS','Method','METHOD')), :is(p,h1,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(ul,ol):not(:is(p,h1,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p,h1,h2,h3,h4):-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS','Method','METHOD') ~ :is(ul,ol)) li:not(:has(li)),div.tyJCtd:not(:has(> :-soup-contains('Ingredients','INGREDIENTS'))) > p:not(:is(p,h1,h2,h3,h4):-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS','Method','METHOD') ~ p):not(:-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS','Method','METHOD')), div.tyJCtd:not(:has(> :-soup-contains('Ingredients','INGREDIENTS'))) > :is(ul,ol):not(:is(p,h1,h2,h3,h4):-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS','Method','METHOD') ~ :is(ul,ol)) li:not(:has(li)), li:not(:has(li)):-soup-contains('Ingredients','INGREDIENTS') ~ li:not(li:-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS','Method','METHOD') ~ li):not(:-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS','Method','METHOD'))",
+  "split_br": true,
+  "heading_regex": "(?i)^((?:For|To) (?:the )?[^,\\d]{2,40}?):?$",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.tyJCtd:has(> :is(p,h1,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS'))",
+   "div.tyJCtd:has(> :is(p,h1,h2,h3,h4):-soup-contains('Instructions','INSTRUCTIONS','Preparation','PREPARATION','Directions','DIRECTIONS'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.tyJCtd img",
+    "img[src*='googleusercontent.com/sitesv-images']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.tyJCtd p:is(:-soup-contains('Servings'), :-soup-contains('servings:'), :-soup-contains('Serves'), :-soup-contains('Yield:'), :-soup-contains('yield:'))"
+   ],
+   "strip": "^.*?(?:Servings|servings|Serves|Yield|yield)\\s*:?\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.tyJCtd p:-soup-contains('Source:')"
+   ],
+   "strip": "^.*?Source:\\s*",
+   "many": true
+  }
+ }
+}

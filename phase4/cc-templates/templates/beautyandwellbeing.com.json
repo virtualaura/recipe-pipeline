@@ -1,0 +1,58 @@
+{
+ "domain": "beautyandwellbeing.com",
+ "version": 1,
+ "notes": "WordPress magazine archive, no JSON-LD, no recipe plugin. Free-form body in div.article-body-content: ingredient heading (h6 or p), then ul or p lines, then method heading and ol or p. Gutenberg pages use ul.wp-block-list or lists inside div.wp-block-group. Rows on 54 of 56 pages; 2 interviews (askinosie-chocolate, juice-press) have no recipe. Lead photo in div.article-lead-image on 49 of 54; outro graphics are not photos. No visible image credit found on sampled pages. Servings line on 26 of 54.",
+ "ingredients": {
+  "scope": [
+   "div.article-body-content:has(> ul)",
+   "div.article-body-content"
+  ],
+  "rows": ":is(h6, h5, h4, h3, p):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')):not(:-soup-contains('.', '?')) ~ ul > li, p:is(:-soup-contains('akes '), :-soup-contains('erves '), :-soup-contains('ervings')) + ul > li, ul.wp-block-list > li,div.wp-block-group__inner-container > ul > li, div.wp-block-group__inner-container > :is(p, h3, h4, h5, h6):has(+ ul), :is(h6, p):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')):not(:-soup-contains('.', '?')) + p, :is(h6, p):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')):not(:-soup-contains('.', '?')) ~ p:not(:is(h6, p):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('HOW TO'), :-soup-contains('How to'), :-soup-contains('To Make'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS')) ~ p)",
+  "split_br": true,
+  "heading_regex": "^(?=.*:\\s*$|For )(?:For (?:the )?)?([A-Za-z][^\\d,.:]{2,40}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article-body-content ol",
+   "div.article-body-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-title"
+   ],
+   "strip": "\\s*\\(\\d+\\s+servings?\\)\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.article-body-content > p:is(:-soup-contains('ervings'), :-soup-contains('akes '), :-soup-contains('erves '), :-soup-contains('SERVES'), :-soup-contains('Yield')):not(:-soup-contains('. '))"
+   ],
+   "strip": "^\\s*Ingredients for\\s+|\\s*(?:\\||Prep(?:aration)?\\b|Cook).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.article-byline"
+   ],
+   "strip": "^\\s*[Bb]y\\s+|\\s*\\n.*$|\\s+[Ii]llustrations? by .*$"
+  },
+  "image_url": {
+   "css": [
+    "div.article-lead-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-lead-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

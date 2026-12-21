@@ -1,0 +1,86 @@
+{
+ "domain": "margauxfood.ca",
+ "version": 1,
+ "notes": "Custom theme (no recipe plugin). Ingredients in div.single-recipe__ingredients--wrapper that holds div#ingredients; group headings h3.single-recipe__ingredients--title; rows li in div.single-recipe__ingredients--group.wysiwyg. Method in a second wrapper, div.single-recipe__ingredients--group.numbered. Meta in li.single-recipe__infos--single as 'Label : value'; no Servings line on 32 of 303 pages, no info list on 1 of 303. No image credit, source or book notice on 303 pages (count: 'Photo', 'Adapted from', 'Recipe from' 0; 'cookbook' 1, an intro anecdote). Author shown only as site name in the footer.",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe__ingredients--wrapper:has(#ingredients)"
+  ],
+  "rows": "div.single-recipe__ingredients--group.wysiwyg li, div.single-recipe__ingredients--group.wysiwyg p",
+  "split_br": true,
+  "headings": "h3.single-recipe__ingredients--title"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe__ingredients--group.numbered"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-recipe__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe__image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe__image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.footer__copyright span"
+   ],
+   "strip": "^\\s*©\\s*|\\s*All rights reserved.*$"
+  },
+  "servings": {
+   "css": [
+    "li.single-recipe__infos--single:has(strong:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.single-recipe__infos--single:has(strong:-soup-contains('Preparation'))"
+   ],
+   "strip": "^\\s*Preparation time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.single-recipe__infos--single:has(strong:-soup-contains('Cooking'))"
+   ],
+   "strip": "^\\s*Cooking time\\s*:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "li.single-recipe__infos--single:has(strong:-soup-contains('Refrigeration'))",
+    "li.single-recipe__infos--single:has(strong:-soup-contains('Rest'))"
+   ],
+   "strip": "^\\s*[^:]+:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.single-recipe__categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

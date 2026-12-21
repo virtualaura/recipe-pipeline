@@ -1,0 +1,86 @@
+{
+ "domain": "kitchenaid.ca",
+ "version": 1,
+ "notes": "91 saved pages: 61 recipe cards (div.ingredients-container or the older div.ingredient-container), 23 guide articles with a rich-text or section list, 7 pages with no rows (2 product pages, 5 guides). Card containers also hold Special Equipment and Nutrients lists, dropped by skip_groups. 'Written by' and 'Recipe by' on 0 of 91 pages; 'Photo by' and 'Photography' on 0 of 91 pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-container",
+   "div.ingredient-container",
+   "div.platform-components-rich-text:has(ul):has(:is(b, strong, h2, h3, h4, h5, h6):is(:-soup-contains('INGREDIENTS'), :-soup-contains('Ingredients'), :-soup-contains('IngredientS'), :-soup-contains('INGREDIENTs')):not(:-soup-contains('STEP'), :-soup-contains('Step'), :-soup-contains('ADD ')))",
+   "section.needPaad:has(> ul):has(> :is(p, h2, h3, h4):-soup-contains('INGREDIENTS'):not(:-soup-contains('STEP')))",
+   "section.content:has(ul):has(:is(h2, h3, h4, h5, p, b):-soup-contains('INGREDIENTS'):not(:-soup-contains('STEP')))",
+   "div.platform-components-rich-text:has(ul):has(> h2:-soup-contains('RECIPE'))"
+  ],
+  "rows": "li",
+  "headings": "h2, h3, h4, h5, h6, b, strong",
+  "skip_groups": "(?i)equipment|nutrient|tools|yield|prep time|cook time|bake time|total time|method|instructions|directions|^how to|^tips"
+ },
+ "method": {
+  "css": [
+   "div.instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.platform-components-masthead img",
+    "img[src*='/content/kitchenaid/en_ca/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.platform-components-masthead img",
+    "img[src*='/content/kitchenaid/en_ca/']"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-top:has(> h2:-soup-contains('Servings')) div.recipe-info",
+    "div.ingredients-container > div:has(> b:is(:-soup-contains('Servings'), :-soup-contains('Makes'), :-soup-contains('Yield')))",
+    "div.ingredients-container p:is(:-soup-contains('Servings'), :-soup-contains('Makes'), :-soup-contains('Yield'))",
+    "p:has(> b:-soup-contains('YIELDS'))"
+   ],
+   "strip": "^.*?(?:Servings|Makes|Yield)\\s*:\\s*|^YIELDS\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-top:has(> h2:-soup-contains('Prep')) div.recipe-info",
+    "div.ingredients-container > div:has(> b:-soup-contains('Prep Time'))",
+    "div.ingredients-container p:-soup-contains('Prep Time')",
+    "p:has(> b:-soup-contains('PREP TIME'))"
+   ],
+   "strip": "^.*?Prep Time\\s*:\\s*|\\s*(?:Cook Time|Servings|Makes|Yield).*$|^PREP TIME\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-top:has(> h2:-soup-contains('Cook')) div.recipe-info",
+    "div.ingredients-container > div:has(> b:-soup-contains('Cook Time'))",
+    "div.ingredients-container p:-soup-contains('Cook Time')",
+    "p:has(> b:-soup-contains('COOK TIME'))"
+   ],
+   "strip": "^.*?Cook Time\\s*:\\s*|\\s*(?:Prep Time|Servings|Makes|Yield).*$|^COOK TIME\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-top:has(> h2:-soup-contains('Total')) div.recipe-info",
+    "p:has(> b:-soup-contains('TOTAL TIME'))"
+   ],
+   "strip": "^TOTAL TIME\\s*"
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "domain": "buyausmag.com.au",
+ "version": 1,
+ "notes": "Two layouts. 13 of 57 pages carry a WPRM card (li.wprm-recipe-ingredient, h4 group names). 44 pages are plain Elementor post text: an INGREDIENTS (or Ingredients) paragraph, one paragraph per ingredient, then METHOD; some pages put all ingredients in one paragraph split by <br>. One page uses div.page-content.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.elementor-widget-theme-post-content",
+   "div.page-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p:is(:-soup-contains-own('INGREDIENTS', 'Ingredients'), :has(> strong:-soup-contains-own('INGREDIENTS', 'Ingredients')), :has(> b:-soup-contains-own('INGREDIENTS', 'Ingredients'))) ~ p:not(:-soup-contains('METHOD', 'Method') ~ p):not(:-soup-contains('METHOD', 'Method')),p:-soup-contains-own('INGREDIENTS', 'Ingredients'):has(br)",
+  "headings": "h4.wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^\\s*(METHOD|Method|TIPS|INGREDIENTS|Ingredients)\\s*:?\\s*$",
+  "skip_groups": "^(?:METHOD|Method|TIPS)$",
+  "skip": "^\\s*(?:INGREDIENTS|Ingredients|METHOD|Method)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.elementor-widget-theme-post-content",
+   "div.page-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*Buy Australian Magazine\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "div.elementor-widget-theme-post-content p:-soup-contains-own('Recipe created by')"
+   ],
+   "strip": "^.*?Recipe created by\\s+|\\s+for\\s+.*$|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains-own('RECIPE COURTESY', 'Recipe courtesy', 'Recipe created by')",
+    "div.wprm-recipe-notes:-soup-contains('Sourced from')"
+   ],
+   "strip": "^.*?(?:RECIPE COURTESY|Recipe courtesy)\\s*(?:of\\s+)?(?:the\\s+)?|^.*?Recipe created by .*? for\\s+(?:the\\s+)?|^.*?Sourced from:?\\s*|\\s+www\\.\\S+\\s*$|\\.\\s*$",
+   "drop": "Recipe created by",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.elementor-widget-theme-post-content p:-soup-contains('Serves')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-container"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

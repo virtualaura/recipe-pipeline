@@ -1,0 +1,116 @@
+{
+ "domain": "hostthetoast.com",
+ "version": 1,
+ "notes": "WordPress (Kadence) + Tasty Recipes card (82 of 85 pages; 3 WPRM). Name in h1.htt-hero-title. Group headings are h4 in the ingredient block (<h4> appears on 9 of 85 pages); the card's h3 'Ingredients' title is not a group. One older card (croissant-sausage-stuffing) holds the lines in one div split at <br>. 2 of 85 pages are not recipes (press, privacy-policy). Image credit not seen on the inspected pages.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients",
+   ".wprm-recipe-ingredients-container"
+  ],
+  "rows": "li, .tasty-recipes-ingredients div:not(:has(li, div)):has(> span[data-amount], > span.nutrifox-name)",
+  "split_br": true,
+  "headings": "h4, p, .wprm-recipe-group-name",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions",
+   ".wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.htt-hero-title",
+    ".tasty-recipes-title",
+    ".wprm-recipe-name",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img",
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name",
+    ".wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield",
+    ".wprm-recipe-servings"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time",
+    ".wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time",
+    ".wprm-recipe-cook_time-container"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time",
+    ".wprm-recipe-total_time-container"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category",
+    ".wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine",
+    ".wprm-recipe-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

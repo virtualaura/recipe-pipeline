@@ -1,0 +1,47 @@
+{
+ "domain": "myprotein.co.in",
+ "version": 1,
+ "notes": "THG blog layout, no recipe plugin. Ingredients are ul > li inside div.container.mx-auto.article; the scope requires the article text to contain 'ngredients' so bullet lists in non-recipe articles give no rows (sportiest-countries page). Sub-group headings ('Base:', 'Filling:', 'Serve with:') are custom <error> tags directly before a ul. Servings is an <error> line 'Serves N'/'Makes N' on 46 of 107 pages with rows. Author is the 'By NAME' link in div.author-details on 107 of 107. Hero image is the article's first img.object-cover on 107 of 107. No image credit seen. try: 118 pages, 107 with rows, 104 pass; 2 category listing pages have no article.",
+ "ingredients": {
+  "scope": [
+   "div.container.mx-auto.article:-soup-contains('ngredients')"
+  ],
+  "rows": "ul > li",
+  "headings": "error:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.container.mx-auto.article ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-details a"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.article error:-soup-contains('Serves'):not(:-soup-contains('.'))",
+    "div.article error:-soup-contains('Makes'):not(:-soup-contains('.'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article > img.object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

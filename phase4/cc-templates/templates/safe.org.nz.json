@@ -1,0 +1,68 @@
+{
+ "domain": "safe.org.nz",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD (145 pages, 3 with leftover wprm markup). Recipe body in article.single-article-content div.row.content: method in div.col-md-8, ingredients in div.col-md-4 as p or li rows after an h4 'Ingredients:'; some pages put all rows in one p split by br. Group headings are p with strong text or lines ending ':'. No author byline on the page (no author class on 145 of 145 pages). Servings printed as a 'Serves N' line in the ingredient column on about 16 pages. Source printed in the method column as 'Recipe courtesy of ...' or 'Adapted from ...' on about 13 pages.",
+ "ingredients": {
+  "scope": [
+   "article.single-article-content div.row.content > div.col-md-4"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(> strong):not(:has(br)):not(:-soup-contains('erves'))",
+  "split_br": true,
+  "heading_regex": "^(?!\\d)(?!Ingredients\\s*:)([^:]{1,40}):\\s*$",
+  "skip": "^\\s*(?:Ingredients\\s*:?|\\(?\\s*(?:Serves|serves|Makes|makes)\\b[^)]*\\)?\\s*)$"
+ },
+ "method": {
+  "css": [
+   "article.single-article-content div.row.content > div.col-md-8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.single-article-content h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.single-article-content div.row.content > div.col-md-4 :is(p,li,h4,strong):-soup-contains('erves'):not(:has(:-soup-contains('erves')))"
+   ],
+   "strip": "^.*?\\b[Ss]erves\\s*|\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "article.single-article-content img.single-featured"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.single-article-content img.single-featured"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article.single-article-content div.row.content > div.col-md-8 :is(p,em,span):is(:-soup-contains('courtesy'), :-soup-contains('dapted from')):not(:-soup-contains('Reprinted')):not(:has(:is(p,em,span):is(:-soup-contains('courtesy'), :-soup-contains('dapted from'))))"
+   ],
+   "strip": "^\\s*(?:Recipe\\s+)?(?:courtesy\\s+of|[Aa]dapted\\s+from)\\s*[:]?\\s*(?:an?\\s+recipe\\s+by\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "article.single-article-content div.row.content > div.col-md-8 :is(p,em,span):-soup-contains('Reprinted'):not(:has(:is(p,em,span):-soup-contains('Reprinted')))"
+   ],
+   "strip": "^\\s*[Aa]dapted\\s+from\\s+|\\s+by\\s+.*$"
+  }
+ }
+}

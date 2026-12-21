@@ -1,0 +1,61 @@
+{
+ "domain": "capitolmarket.net",
+ "version": 1,
+ "notes": "Hand-authored WordPress pages, 96 saved, no JSON-LD. Ingredients sit in div.recipeIngredients (br lines, p rows or ul) or, when that block is empty or an intro, in div.recipeDirections mixed with the method. 'Recipe by:' is printed on 62 of 96 pages; a servings line on 12 of 96. Photo is a background-image on the page header, repeated in og:image.",
+ "ingredients": {
+  "scope": [
+   "div.recipeIngredients:has(li)",
+   "div.recipeIngredients:has(br)",
+   "div.recipeIngredients:has(p:nth-of-type(3))",
+   "div.recipeDirections div.entry-content"
+  ],
+  "rows": "ul li, p:not(:-soup-contains('nstructions')):not(:-soup-contains('irections')):not(:-soup-contains('ethod')) + ol li, p",
+  "split_br": true,
+  "skip": "(?i)^\\s*ingredients?\\b[^:]{0,40}:?\\s*$|^\\s*\\(?makes\\b.{0,30}(servings?|dozen\\b.{0,20})\\)?\\s*:?\\s*$|^\\s*if\\s+the\\b|^(?![\\d½¼¾⅓⅔⅛⅜⅝⅞]).{110,}$|^\\s*(preheat|bake|serve|add|stir|combine|whisk|simmer|garnish|refrigerate|enjoy)\\b",
+  "heading_regex": "^\\s*((?:[^\\d:]{2,50}(?=:))|(?i:instructions?|directions?|method|description|preparation)(?=\\s*$))\\s*:?\\s*$",
+  "skip_groups": "(?i)^\\s*(instructions?|directions?|method|description|preparation|notes?|steps?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipeDirections div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.paperTitle h3"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h3:-soup-contains('Recipe by') + h4"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('akes'):-soup-contains('serving')"
+   ],
+   "strip": "(?i)^\\s*(ingredients\\s*)?:?\\s*\\(?\\s*(makes\\s+)?|\\s*\\)?\\s*:?\\s*$",
+   "drop": "^.{60,}$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('for sharing this recipe') a:first-of-type"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "frozenfish.direct",
+ "version": 1,
+ "notes": "WooCommerce fish shop; recipes are blog posts under /recipe/ with article.post-item.category-recipe > div.post-content. Ingredients are a ul (most pages) or p lines between an 'Ingredients' and a 'Method' h2 (grilled-king-fish-steak). Some pages wrap the card in div.overview with a WPRM block holding only a Source link. No JSON-LD on 60 of 60 pages. Shop category and info pages have no div.post-content in a recipe article and give no rows.",
+ "ingredients": {
+  "scope": [
+   "article.post-item.category-recipe div.post-content"
+  ],
+  "rows": "ul > li, :is(h2, h3):-soup-contains('Ingredients') ~ p:has(~ :is(h2, h3):-soup-contains('Method'))"
+ },
+ "method": {
+  "css": [
+   "article.post-item.category-recipe div.post-content ol",
+   "article.post-item.category-recipe div.wprm-recipe-instructions-container",
+   "article.post-item.category-recipe div.post-content :is(h2, h3):-soup-contains('Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.post-item.category-recipe h2.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.post-item.category-recipe div.meta-item.meta-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article.post-item.category-recipe div.post-content :is(h2, h3, p, strong, span):-soup-contains('Serves')"
+   ],
+   "strip": "^.*?(?=Serves)"
+  },
+  "image_url": {
+   "css": [
+    "article.post-item.category-recipe div.post-thumb img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.post-item.category-recipe div.post-thumb img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article.post-item.category-recipe ul.post-categories a"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "article.post-item.category-recipe div.wprm-recipe-instructions-container :is(p, div, span):-soup-contains('Source:')"
+   ],
+   "strip": "^.*?Source:\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "domain": "insidekellyskitchen.com",
+ "version": 4,
+ "notes": "Elementor theme. 771 of 795 pages have a plain post body: 'Ingredients:' paragraph, one paragraph of rows split at <br> (a few pages use a ul), then 'Directions:' and an ol; group headings are lines ending in ':' ('Bars:', 'Topping:'). 24 pages use a WPRM card. Author shown on 1 page (WPRM card). Times only on WPRM pages. og:image is the featured photo; the WPRM image is lazy-loaded as an svg placeholder. No image credit on any page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container",
+   "div.elementor-widget-theme-post-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p:-soup-contains('Ingredients:') ~ p:has(~ p:-soup-contains('Directions:')), p:-soup-contains('Ingredients:') ~ ul:has(~ p:-soup-contains('Directions:')) > li",
+  "headings": "div.wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^([A-Za-z][A-Za-z '&/-]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.elementor-widget-theme-post-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ],
+   "strip": "\\s*»\\s*Inside Kellys Kitchen$"
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-minutes"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-minutes",
+    "ld:cookTime"
+   ],
+   "absent_if_unmatched": true,
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.elementor-widget-theme-post-content p:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-minutes"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.elementor-widget-theme-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

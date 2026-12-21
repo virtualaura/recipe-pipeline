@@ -1,0 +1,64 @@
+{
+ "domain": "hoppersfamilymarket.com",
+ "version": 1,
+ "notes": "YOOtheme/UIkit store recipe pages, no JSON-LD. Ingredients: ul after h2 'Ingredients for N Servings' in the 1/3 column; each li.el-item holds an optional amount div plus the food text. Method in the sibling column under h2 'Method'. Servings in the h2 span; prep and cook time in the ul after h2 'Total Time'. Hero photo in the h1 grid. No author, image credit, cuisine or category printed.",
+ "ingredients": {
+  "scope": [
+   "h2.uk-h4:-soup-contains('Ingredients for') + ul"
+  ],
+  "rows": "li.el-item"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h2.uk-h4:-soup-contains('Ingredients for') span.uk-text-primary"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "h2:-soup-contains('Total Time') + ul li:-soup-contains('Preparation Time') div.el-content",
+    "h2:-soup-contains('Total Time') + ul li:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^Preparation Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "h2:-soup-contains('Total Time') + ul li:-soup-contains('Cooking Time') div.el-content",
+    "h2:-soup-contains('Total Time') + ul li:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^Cooking Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.uk-grid-large:has(h1) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.uk-grid-large:has(h1) img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

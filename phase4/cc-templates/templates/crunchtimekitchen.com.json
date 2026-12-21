@@ -1,0 +1,91 @@
+{
+ "domain": "crunchtimekitchen.com",
+ "version": 1,
+ "notes": "crunchtimekitchen.com: WP Recipe Maker (WPRM) card, adapted from the mydailymoment.com starter. Rows li.wprm-recipe-ingredient inside div.wprm-recipe-ingredients-container; group headings .wprm-recipe-group-name (e.g. 'Cupcakes:', 'Toum Sauce:'). Times in WPRM custom-table block containers (label 'Prep Time:' etc. stripped). Author .wprm-recipe-author ('Nick Evans'). Image: featured img.wp-post-image in div.postintro, fallback the card image. Course and cuisine spans present on card pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.posttitle"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "li.byline"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-prep_time)"
+   ],
+   "strip": "^[^:]*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-cook_time)"
+   ],
+   "strip": "^[^:]*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-total_time)"
+   ],
+   "strip": "^[^:]*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.postintro img.wp-post-image",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.postintro img.wp-post-image",
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

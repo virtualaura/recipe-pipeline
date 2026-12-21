@@ -1,0 +1,64 @@
+{
+ "domain": "nestleprofessional.in",
+ "version": 1,
+ "notes": "Drupal recipe builder pages under /recipes/. Ingredients in div.ingredient.graybox, one li per ingredient (div.ingredient-title name + amount). Method in ul of 'Step N' li. Photo is the img in div.beverages-slide. Product pages (/beverages/, vending) have no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.ingredient.graybox"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "ul:has(> li:-soup-contains('Step 1'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.detailbox h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.beverages-slide img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.beverages-slide img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.item:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.item:-soup-contains('Cuisine')"
+   ],
+   "strip": "^\\s*Cuisine\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "div.item:-soup-contains('Meal Course')"
+   ],
+   "strip": "^\\s*Meal Course\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

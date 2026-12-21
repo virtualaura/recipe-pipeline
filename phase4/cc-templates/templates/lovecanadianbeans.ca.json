@@ -1,0 +1,82 @@
+{
+ "domain": "lovecanadianbeans.ca",
+ "version": 1,
+ "notes": "No JSON-LD on 96 of 96 pages. 95 of 96 pages carry div.ingredients-container; types-of-beans has none and gives no rows. Ingredients are p or li, often split at br. Group headings are a bold-only p or an h tag; bold food words also occur inside rows, so a bold p with a digit or fraction stays a row. Author is the h4 in div.author-wrapper with a label (Author, Partner, Blogger Partner, Blogger Profile); Brand Partner is excluded. 25 of 95 pages give no author. div.category-tag occurs only on related-recipe cards (3 of 3 probed pages), so recipe_category is declared absent. Markers for recipe from, adapted from, courtesy of, recipe by, inspired by, reprinted, cookbook and photo: 0 of 96 pages. Hero img alt empty on 20 of 20 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-container div.rich-text-block"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "headings": "h1, h2, h3, h4, h5, h6, p:is(:has(> strong:only-child), :has(> br:first-child + strong:last-child)):not(:-soup-contains('0')):not(:-soup-contains('1')):not(:-soup-contains('2')):not(:-soup-contains('3')):not(:-soup-contains('4')):not(:-soup-contains('5')):not(:-soup-contains('6')):not(:-soup-contains('7')):not(:-soup-contains('8')):not(:-soup-contains('9')):not(:-soup-contains('½')):not(:-soup-contains('¼')):not(:-soup-contains('¾'))",
+  "heading_regex": "^([^\\d½¼¾⅓⅔]+):\\s*$",
+  "skip": "^[\\s\\u200d]*$"
+ },
+ "method": {
+  "css": [
+   "div.instructions-container div.rich-text-block"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-container h1.heading1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-wrapper h4:not(:-soup-contains('Brand Partner'))"
+   ],
+   "strip": "(?i)^\\s*(?:Blogger\\s+)?(?:Partner|Author|Profile)\\s*:\\s*",
+   "drop": "^\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.last-block:has(> div.title-bold:-soup-contains('Yield')) > div.stats"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.div-block-10:has(> div.title-bold:-soup-contains('Prep')) > div.stats"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.div-block-10:has(> div.title-bold:-soup-contains('Cook')) > div.stats"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.div-block-10:has(> div.title-bold:-soup-contains('Total')) > div.stats"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero-wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

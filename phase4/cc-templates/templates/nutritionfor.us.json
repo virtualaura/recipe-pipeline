@@ -1,0 +1,84 @@
+{
+ "domain": "nutritionfor.us",
+ "version": 1,
+ "notes": "Two layouts. 235 of 240 pages are bare /recipe/ print pages: one div holding h1, an info p (servings, source, times), h4 Ingredients:, optional p group label before each ul, ul > li rows, h4 Directions: and ol; no img on 234 of 235 (one smiley gif), no visible author (footer copyright only). 5 pages are WordPress blog posts under /20xx/ with the same h4/ul/ol pattern directly inside div#content, photos from wp-content/uploads; the only visible 'Claire' is a sidebar widget. No JSON-LD on any page.",
+ "ingredients": {
+  "scope": [
+   "div#content",
+   "div:has(> h1)"
+  ],
+  "rows": ":scope > ul > li, :scope > :is(h3, h4, p):-soup-contains('Ingredients') ~ div:not(:is(h3, h4, p):-soup-contains('Directions') ~ *)",
+  "skip": "^\\*\\s*NOTE\\b",
+  "headings": ":scope > p:has(+ ul)",
+  "split_br": true,
+  "heading_regex": "^((?:For )?[A-Z][^:.,]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "div#content > ol",
+   "div:has(> h1) > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div:has(> h1) > :is(p, h4):-soup-contains('Serves')",
+    "div:has(> h1) > :is(p, h4):-soup-contains('Yields')",
+    "div:has(> h1) > :is(p, h4):-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?=\\b(?:Serves|Yields|Makes)\\b)|(?<=\\w)\\.\\s.*$|\\s*(?:Prep|Cook|Total) time:.*$|\\.$"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> h1) > p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep time:\\s*|\\s*(?:Cook|Total|Chill|Freeze|Inactive)[^:]*time:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> h1) > p:-soup-contains('Cook time')"
+   ],
+   "strip": "^.*?Cook time:\\s*|\\s*(?:Prep|Total|Chill|Freeze|Inactive)[^:]*time:.*$"
+  },
+  "total_time": {
+   "css": [
+    "div:has(> h1) > p:-soup-contains('Total time')"
+   ],
+   "strip": "^.*?Total time:\\s*|\\s*(?:Prep|Cook|Chill|Freeze|Inactive)[^:]*time:.*$"
+  },
+  "image_url": {
+   "css": [
+    "div#content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div:has(> h1) > p:is(:-soup-contains('dapted from'), :-soup-contains('nspired by'), :-soup-contains('ecipe from'), :-soup-contains('ecipe by'), :-soup-contains('ourtesy of'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Ii]nspired by|[Rr]ecipe from|[Rr]ecipe by|[Cc]ourtesy of)\\s*(?:the\\s+)?|\\s*\\.?\\s*(?:Prep|Cook|Total) time:.*$|\\s*\\.\\s*$",
+   "many": true
+  }
+ }
+}

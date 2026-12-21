@@ -1,0 +1,64 @@
+{
+ "domain": "essentialsmagazine.com.au",
+ "version": 1,
+ "notes": "Two WordPress themes in 64 saved pages. New theme (34 pages): recipe card div.rcp with parts article.rcp-part, part name span.rcp-part__name, rows label.rcp-ing__item > span, meta li.rcp-meta__cell (Serves, Makes, Oven), hero figure.entry__figure, author p.entry__meta a. Some parts list stockist details (address, phone, website) instead of foods; parts with 0 steps can still hold foods, so rows are skipped by pattern, not by part. Old theme (23 pages): free text in div.post-content, ingredient lists are p elements split by br, group names are the p before them, method lines numbered '1.'; photo only as og:image. No image credit on any sampled page ('Photograph' hits are the writer bio box).",
+ "ingredients": {
+  "scope": [
+   "div.rcp section.rcp-recipe",
+   "div.rcp",
+   "div.post-content"
+  ],
+  "rows": "label.rcp-ing__item > span, div.post-content > p:has(br)",
+  "headings": "span.rcp-part__name, div.post-content > p:not(:has(br)):not(:-soup-contains('Serves ')):has(+ p:has(br))",
+  "split_br": true,
+  "skip": "^\\s*(?:\\d+\\.\\s|(?:www\\.)?[\\w-]+(?:\\.[\\w-]+)*\\.(?:com|net|org)(?:\\.au)?\\S*\\s*$|(?:Bookings|Phone|Ph|Tel|Call)\\b|\\d+\\s+[A-Z][a-z]+\\s+(?:St|Street|Rd|Road|Ave|Avenue)\\b)"
+ },
+ "method": {
+  "css": [
+   "div.rcp-part__body ol",
+   "div.post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry__title",
+    "h1.post-title-alt",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.entry__meta a",
+    "span.post-author a",
+    "span.post-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "li.rcp-meta__cell:has(span.rcp-meta__k:is(:-soup-contains('Serves'), :-soup-contains('Makes'))) span.rcp-meta__v",
+    "div.post-content > p:not(:has(br)):is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ],
+   "drop": "^.{60,}$"
+  },
+  "image_url": {
+   "css": [
+    "figure.entry__figure img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.entry__figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

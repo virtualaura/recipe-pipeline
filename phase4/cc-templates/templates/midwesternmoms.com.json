@@ -1,0 +1,88 @@
+{
+ "domain": "midwesternmoms.com",
+ "version": 1,
+ "notes": "midwesternmoms.com: WP Recipe Maker (WPRM) card on Kadence theme, adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient, groups h4.wprm-recipe-group-name (Cupcakes / Icing / Mickey Shape on easy-mickey-mouse-cupcakes). WPRM card on 49 of 54 pages; card author .wprm-recipe-author 'Midwestern Moms' and card image on all 49. 4 older posts (buffalo-chicken-dip, cookies-in-a-jar, easy-recipes-for-dinner-lasagna, how-to-make-your-own-fruit-snacks) have no card: an 'Ingredients' paragraph followed (directly or after one element) by a ul; name from h1.entry-title, image from the post figure, no byline on these pages so author is absent. recipes-4 is a listing page (no rows). Times by .wprm-recipe-time inside the block container holding the prep/cook/total span. No course/cuisine spans on 8 of 8 probed pages. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredients') + ul",
+   "div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredients') + * + ul"
+  ],
+  "rows": "li",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content:not(:has(.wprm-recipe-instruction-text)) > :is(p,h2,h3,h4):-soup-contains('Ingredients') + ul ~ :is(ul,ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content:has(> :is(p,h2,h3,h4):-soup-contains('Ingredients')) figure img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content:has(> :is(p,h2,h3,h4):-soup-contains('Ingredients')) figure img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "domain": "greenheartgarden.com",
+ "version": 1,
+ "notes": "Webflow site, one recipe layout. Ingredients in div#ingredients-list as ul/li; group headings are p > strong between lists (maple-pumpkin-butter). Main photo img.recipe-card-image, one per page. Meta grid gives prep/cook/total time and servings; category in div.recipe-meta-categories. Byline area div.uui-blogpost04_author-wrapper-2 shows only the date on 3 of 3 sampled pages; site name appears only as the nav logo.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients-list"
+  ],
+  "rows": "li, p:not(:has(strong))",
+  "headings": "p:has(strong), h1, h2, h3, h4, h5, h6",
+  "skip": "^[\\s\\u200d\\u200b]*$"
+ },
+ "method": {
+  "css": [
+   "div#instructions-list",
+   "div#method-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hero-heading",
+    "h2.recipe-card-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.servings-container div.recipe-meta-text:not(:-soup-contains('Servings'))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta-container-left div.recipe-meta-text:not(:-soup-contains('Time:'))"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-container-center div.recipe-meta-text:not(:-soup-contains('Time:'))"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta-container-right div.recipe-meta-text:not(:-soup-contains('Time:'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-card-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-card-image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta-categories"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

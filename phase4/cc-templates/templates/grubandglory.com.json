@@ -1,0 +1,90 @@
+{
+ "domain": "grubandglory.com",
+ "version": 1,
+ "notes": "grubandglory.com: WP Delicious Recipes plugin (dr- classes), adapted from foodblogrecipe.com. 49 of 50 saved pages are recipes; /recipes/ is a listing with no .dr-ingredients-list (no rows). Card list .dr-ingredients-list li; group headings are h3 inside .recipe-ingredients (stuffed-avocado: Chicken-Avocado Patties / Breading / Sauce); the h3 in .dr-ingrd-title-wrap sits before the list and tags no rows. h4 on the page are method step titles, outside the scope. Author 'Gloria' appears only in JSON-LD, no visible byline (span.dr-byline 0 of 49), so author not captured. Servings span.dr-yields missing on 6 of 49 recipe pages (e.g. caldo-de-pollo). Image: figure.dr-feature-image img on 49 of 49; its alt is empty. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

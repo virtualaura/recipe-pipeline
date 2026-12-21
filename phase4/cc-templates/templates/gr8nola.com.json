@@ -1,0 +1,57 @@
+{
+ "domain": "gr8nola.com",
+ "version": 1,
+ "notes": "Shopify blog (blogs/recipes). No JSON-LD on 59 of 59 pages. Ingredients are ul > li in div.rte.content[itemprop=articleBody] after a bold 'Ingredients' line; Directions are usually an ol, but a ul on gr8nola-stuffed-sweet-potato, so lists after a Directions/Instructions heading are excluded. Recipe photo in figure.header-image. Author in div.author-meta ('Written By:') on 50 of 53 recipe pages. Servings only as a 'Makes:' line, 8 of 53 pages. No times except one 'Prep time:' page; no image credit on 59 of 59 pages. 6 pages give no rows (products, roundups).",
+ "ingredients": {
+  "scope": [
+   "div.rte.content[itemprop=articleBody]"
+  ],
+  "rows": "ul > li:not(:is(h2,h3,h4,h5,p):is(:-soup-contains-own('Directions'),:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:has(> :-soup-contains-own('Directions')),:has(> :-soup-contains-own('Instructions'))) ~ ul li)"
+ },
+ "method": {
+  "css": [
+   "div.rte.content[itemprop=articleBody] ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.main-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-meta b"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.rte.content :is(span,p,b,strong):-soup-contains-own('Makes:')"
+   ],
+   "strip": "^\\s*Makes:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article.single-article figure.header-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.header-image img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.cats-tags a"
+   ],
+   "many": true
+  }
+ }
+}

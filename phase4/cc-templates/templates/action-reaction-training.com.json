@@ -1,0 +1,54 @@
+{
+ "domain": "action-reaction-training.com",
+ "version": 1,
+ "notes": "Elementor pages; post body in div.elementor-widget-theme-post-content: intro p, h3 Ingredients, optional p group headings each followed by ul, h3 Method, ol (86 of 87 pages). One older page has p > strong Ingredients and one p of rows split at br. Servings sit in the side widget after h3 Serves; the older page prints them in the body. No JSON-LD on 87 of 87 pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') ~ ul:not(h3:-soup-contains('Method') ~ ul) > li, p:has(> strong:-soup-contains('Ingredients')) ~ p:not(h3:-soup-contains('Method') ~ p)",
+  "headings": "h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Method') ~ p)",
+  "split_br": true,
+  "heading_regex": "^(For the .{1,40}|To finish.{0,30}|To serve.{0,30})$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content > ol",
+   "h3:-soup-contains('Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-41b6ca9 img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-41b6ca9 img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-theme-post-content > p > strong:-soup-contains('Serves')",
+    "div.elementor-widget-heading:has(h3:-soup-contains('Serves')) + div"
+   ],
+   "strip": "^Serves\\s*"
+  }
+ }
+}

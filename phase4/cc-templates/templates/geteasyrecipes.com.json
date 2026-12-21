@@ -1,0 +1,63 @@
+{
+ "domain": "geteasyrecipes.com",
+ "version": 1,
+ "notes": "Hugo-style site, 192 pages, all /recipes/<slug>/. One ul.ingredients-list per page; its first li.text-uppercase is the yield line ('Makes 4 servings'), not an ingredient. Method in ol li. Prep/cook time and servings in div.prep-row. Author 'Amit Gandhi' only in JSON-LD on 191 of 192 pages, never visible. Main photo img.recipe-image[itemprop=image] in a carousel; related-recipe thumbnails are img.img-thumbnail.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredients-list"
+  ],
+  "rows": "li:not(.text-uppercase)"
+ },
+ "method": {
+  "css": [
+   "ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop='name']",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image[itemprop='image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image[itemprop='image']"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.ingredients-list > li.text-uppercase"
+   ],
+   "strip": "^Makes\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-row div.d-flex.flex-column.align-items-center:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^PREP TIME\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-row div.d-flex.flex-column.align-items-center:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^COOK TIME\\s*"
+  }
+ }
+}

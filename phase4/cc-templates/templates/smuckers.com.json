@@ -1,0 +1,71 @@
+{
+ "domain": "smuckers.com",
+ "version": 1,
+ "notes": "99 saved pages: 27 recipe pages (main.rdp with div.recipe-ingredients), 70 product pages (div.product-name) and 2 category listings. Product and listing pages have no div.recipe-ingredients and give no rows. The ingredient list is the one ul under div.recipe-ingredients on 27 of 27 recipe pages. Lines of -OR- between product alternatives are dropped and both alternatives stay as rows. Group headings are uppercase li lines (CARAMEL ICING INGREDIENTS). No byline or photo credit markers: Author, Written by, Recipe by, Credit and Photo 0 of 99 pages. No total time: Total Time 0 of 99 pages.",
+ "ingredients": {
+  "scope": [
+   "main.rdp div.recipe-ingredients > ul"
+  ],
+  "rows": "li",
+  "skip": "(?i)^\\s*-*\\s*or\\s*-*\\s*$",
+  "heading_regex": "^\\s*([A-Z][A-Z &'/-]{2,}?)(?:\\s+INGREDIENTS)?\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.recipe-guide div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-name h1"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.breadcrumb-items a.breadcrumb:last-of-type"
+   ],
+   "strip": "\\s+Recipes$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-overview img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-overview img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.breakdown-block.serving-size"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.breakdown-block.prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "drop": "^(?:N/?A)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.breakdown-block.cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "drop": "^(?:N/?A)?$"
+  }
+ }
+}

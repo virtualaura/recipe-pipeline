@@ -1,0 +1,84 @@
+{
+ "domain": "glutenfreehelp.info",
+ "version": 1,
+ "notes": "WordPress posts. 7 of 74 pages carry a Tasty Recipes card (div.tasty-recipes-ingredients-body li). The rest are free-form paragraphs in div.entry-content: a p with INGREDIENTS / Ingredients, rows as p (or one p split at br), then a DIRECTIONS / Directions / Instructions p. Some pages repeat INGREDIENTS/DIRECTIONS pairs for sub-recipes (3 pairs on the tandoori lamb chops page, 4 on raw-vegan-apple-pie-3); rows are taken for the first 2 pairs only, because a deeper sibling-chain selector timed out. Sign-off p 'From our home to yours, Tina Turbin' on 69 of 74 pages. No JSON-LD recipe; meta author is a site account not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients-body",
+   "div.entry-content"
+  ],
+  "rows": "div.tasty-recipes-ingredients-body li, div.entry-content > :is(p,h2,h3,h4):is(:is(p,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS'), :is(p,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ *):not(:is(p,h2,h3,h4):-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions'), :is(p,h2,h3,h4):-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions') ~ *), div.entry-content > :is(p,h2,h3,h4):is(:is(p,h2,h3,h4):-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions') ~ :is(p,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS')):not(:-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions')), div.entry-content > :is(p,h2,h3,h4):is(:is(p,h2,h3,h4):-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions') ~ :is(p,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ *):not(:is(p,h2,h3,h4):-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions') ~ :is(p,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p,h2,h3,h4):-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions'), :is(p,h2,h3,h4):-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions') ~ :is(p,h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p,h2,h3,h4):-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions') ~ *)",
+  "split_br": true,
+  "heading_regex": "^((?:[A-Za-z ,&-]*[A-Za-z]\\s+)(?:Ingredients|INGREDIENTS)(?:\\s+for\\s+[^:]+)?|(?:Ingredients|INGREDIENTS)\\s+for\\s+[^:]+)\\s*:?\\s*$",
+  "skip": "^\\s*(?:(?:Ingredients|INGREDIENTS)\\s*:?)?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div.entry-content > :is(p,ol,ul,h2,h3,h4):is(:-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions'), :is(p,h2,h3,h4):-soup-contains('DIRECTIONS','Directions','INSTRUCTIONS','Instructions') ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.tasty-recipes-author-name",
+    "div.entry-content > p:-soup-contains('From our home to yours')"
+   ],
+   "strip": "^.*?From our home to yours,?\\s*|\\s*(?:\\||If you have|\\n).*$"
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield",
+    "div.entry-content > p:-soup-contains('erves','ERVES','Makes','Yield','YIELD')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.tasty-recipes-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.tasty-recipes-cuisine"
+   ]
+  }
+ }
+}

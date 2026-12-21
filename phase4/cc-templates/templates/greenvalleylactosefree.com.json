@@ -1,0 +1,60 @@
+{
+ "domain": "greenvalleylactosefree.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 77 of 77 pages. Ingredients are p (some li) inside div.ingredients.recipe-article; group headings are p with strong or b, or a plain 'Cake:' line. Some pages join rows with br inside one p. Prep time and servings in div.recipes-details-prep-time on 67 of 67 recipe pages. Author in div.recipe-submitted-by on 32 of 67. Hero photo alt is the recipe name. No image credit on any sampled page. 10 product/listing pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients.recipe-article"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(> strong), p:has(> b)",
+  "heading_regex": "^([^\\d½¼¾⅓⅔]{2,60}):\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipes-details-info article:not(.ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipes-details-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-submitted-by"
+   ],
+   "strip": "^(?:Submitted by\\s+)+(?:Shared by\\s+)?|\\s+[-–—]\\s+\\S+\\.\\w+\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipes-details-prep-time"
+   ],
+   "strip": "^.*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipes-details-prep-time"
+   ],
+   "strip": "^Prep time:\\s*|\\s*\\|.*$"
+  },
+  "image_url": {
+   "css": [
+    "section.hero-recipe-details-page img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.hero-recipe-details-page img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

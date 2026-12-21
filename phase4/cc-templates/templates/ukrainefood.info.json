@@ -1,0 +1,78 @@
+{
+ "domain": "ukrainefood.info",
+ "version": 1,
+ "notes": "Custom site, no platform. 124 saved pages, all recipes with JSON-LD (123 English, 1 Spanish /es/). Ingredients are div.il rows (name + span.pull-right amount) in div.ingridlistb; no group headings on 3 of 3 probed pages and no ingredient group heading found on try (124/124 pass the end check). Method is div.reciperow div.col-sm-7. The h1 is malformed (wraps the whole card), so the name comes from JSON-LD name with the breadcrumb p.kroshki as fallback. Main photo is the active carousel image (124/124). No visible author byline: 'Discover Ukraine' appears only in JSON-LD and the site footer copyright, so author_name is absent. No photo credit on any page. Servings, times, category and cuisine come from JSON-LD (124/124 servings).",
+ "ingredients": {
+  "scope": [
+   "div.ingridlistb"
+  ],
+  "rows": "div.il"
+ },
+ "method": {
+  "css": [
+   "div.row.reciperow div.col-sm-7"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "ld:name",
+    "p.kroshki"
+   ],
+   "strip": "^.*/\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.carousel-inner div.item.active img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.carousel-inner div.item.active img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  }
+ }
+}

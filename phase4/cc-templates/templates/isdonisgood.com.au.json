@@ -1,0 +1,77 @@
+{
+ "domain": "isdonisgood.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme (DON Smallgoods), no JSON-LD. Ingredients are li[itemprop=ingredients] inside div#ingredients; group headings are li rows wrapped in <u>. Two layouts: older pages carry the title as h1 in div#method; newer pages carry it as h2 in div.intro_row with span.author 'By <chef>'. Recipe photo is the masthead poster image.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "li[itemprop=ingredients]",
+  "headings": "li[itemprop=ingredients]:has(> u, > strong, > b):not(:has(> u + *))",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "ol[itemprop=recipeInstructions]",
+   "div#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.intro_row h2",
+    "div#method h1",
+    "title"
+   ],
+   "strip": "\\s+[–-]\\s+Don$"
+  },
+  "author_name": {
+   "css": [
+    "span.author"
+   ],
+   "strip": "^By\\s+",
+   "drop": "^\\s*(?:By)?\\s*$"
+  },
+  "servings": {
+   "css": [
+    "dd[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#masthead img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#masthead img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

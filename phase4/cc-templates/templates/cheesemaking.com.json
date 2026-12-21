@@ -1,0 +1,59 @@
+{
+ "domain": "cheesemaking.com",
+ "version": 1,
+ "notes": "Shopify shop: most saved pages are products and articles with no recipe. Recipe pages carry div.product--recipe with two ingredient layouts: product-ingredients (p.product-ingredients__home-ingredient and span.product-ingredients__product-title) and product-ingredients-legacy (hidden ul[data-legacy-product-ingredients] li). Each has an Equipment fieldset, dropped by skip_groups. 13 of 166 saved pages are recipes (12 legacy, 1 current); 153 give no rows. Author is printed in recipe-info on 13 of 13. No Yield label on 1 of 13 (mozzarella-cheese-making-recipe-cultured). No source, book or photo credit wording: 0 of 166 for 'dapted from', 'ecipe from', 'eprinted from'.",
+ "ingredients": {
+  "scope": [
+   "div.product-recipe__ingredients .product-ingredients"
+  ],
+  "rows": "p.product-ingredients__home-ingredient, span.product-ingredients__product-title, ul[data-legacy-product-ingredients] > li",
+  "headings": "legend.heading",
+  "skip_groups": "^Equipment"
+ },
+ "method": {
+  "css": [
+   "div.product-recipe__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.product--recipe h1.product-info__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-info li.recipe-info__item:has(p.recipe-info__title:-soup-contains('Author')) p.recipe-info__value"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info li.recipe-info__item:has(p.recipe-info__title:-soup-contains('Yield')) p.recipe-info__value"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-info li.recipe-info__item:has(p.recipe-info__title:-soup-contains('Aging Time')) p.recipe-info__value"
+   ],
+   "drop": "^None$"
+  },
+  "image_url": {
+   "css": [
+    "div.product--recipe product-gallery img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.product--recipe product-gallery img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "domain": "fieryfoodscentral.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe on all 1579 pages, no JSON-LD. Two layouts: structured WPURP card (ul.wpurp-recipe-ingredient-container, 118 of 1579 pages; quantity/unit box and name box sit on separate source lines, joined via prefix) and legacy imported content inside span.wpurp-recipe-description[itemprop=description] (1461 pages) as ul/li, p blocks with <br> lines, or bare <br> text nodes. Bare text-node lists (26 of 150 sampled pages give no rows) cannot be selected by CSS. Featured photo on 28 of 124 sampled recipe pages; no photo credit seen. Author is the p.p-meta pencil byline on 124 of 124.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-rows:has(> div.wpurp-rows-row > ul.wpurp-recipe-ingredient-container)",
+   "span.wpurp-recipe-description[itemprop=description]"
+  ],
+  "prefix": "li.wpurp-recipe-ingredient > span.wpurp-box:has(.wpurp-recipe-ingredient-quantity, .wpurp-recipe-ingredient-unit)",
+  "rows": "li.wpurp-recipe-ingredient > span.wpurp-box:has(.wpurp-recipe-ingredient-name), span.wpurp-recipe-ingredient-group, li:not(:has(li)):not(.wpurp-recipe-ingredient), :is(p,h1,h2,h3,h4,h5,div):-soup-contains('Ingredients'):not(:has(br, p, li, div)) ~ p:not(:has(li)):not(:has(> strong:only-child)):has(~ :-soup-contains('Instructions'))",
+  "headings": "span.wpurp-recipe-ingredient-group, span.wpurp-recipe-description > p:has(> strong:only-child)",
+  "split_br": true,
+  "heading_regex": "^([^\\d½¼¾⅓]{3,40}):$"
+ },
+ "method": {
+  "css": [
+   "ol.wpurp-recipe-instruction-container",
+   "span.wpurp-recipe-description[itemprop=description] :is(p,h1,h2,h3,h4,h5,div):-soup-contains('Instructions'):not(:has(br, p, li, div)) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "span.wpurp-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header p.p-meta span:has(> i.x-icon-pencil)",
+    "p.p-meta span:has(> i.x-icon-pencil)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-featured img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "li.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-featured img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

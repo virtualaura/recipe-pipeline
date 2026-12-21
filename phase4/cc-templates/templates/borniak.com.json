@@ -1,0 +1,67 @@
+{
+ "domain": "borniak.com",
+ "version": 1,
+ "notes": "Custom site, no recipe plugin. Ingredients in div.recipe-ingredients-content as ul li; group headings are p elements between the lists (homemade-smoked-and-poached-ham: 'Meat:'). A sibling Tools block is not ingredients. Method is the last child of section.recipe-detail-content. No visible author or servings.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients-content"
+  ],
+  "rows": "li",
+  "headings": "div.recipe-ingredients-content > p, div.recipe-ingredients-content > h3, div.recipe-ingredients-content > h4"
+ },
+ "method": {
+  "css": [
+   "section.recipe-detail-content > :last-child"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section img[src*='/media/recipes/recipe/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section img[src*='/media/recipes/recipe/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.mt-3.flex.flex-wrap > :-soup-contains('Preparation time')"
+   ],
+   "strip": "^Preparation time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.mt-3.flex.flex-wrap > :-soup-contains('Smoking time')"
+   ],
+   "strip": "^Smoking time:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "nav.breadcrumbs li:nth-last-child(2)"
+   ]
+  }
+ }
+}

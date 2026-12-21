@@ -1,0 +1,79 @@
+{
+ "domain": "additivefreelifestyle.com",
+ "version": 1,
+ "notes": "Simmer recipe plugin, no JSON-LD (0 of 327 pages). Recipe card sits in div.tabcontent; 1 of 327 pages has a second tab (Thermomix) repeating the same ingredients, so only the first tab is read. Group headings are h4 inside div.simmer-recipe-ingredients (e.g. 'Orange Icing'). Author is printed as 'By ...' in span[itemprop=author]. Servings in li.simmer-total-servings; times in ul.simmer-recipe-details-list. Hero photo is img.wp-post-image (lazy placeholder src, real URL in lazy attributes). 6 of 327 pages (/app etc.) have no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.tabcontent:not(div.tabcontent ~ div.tabcontent) div.simmer-recipe-ingredients",
+   "div.simmer-recipe-ingredients"
+  ],
+  "rows": "li.simmer-ingredient",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.tabcontent:not(div.tabcontent ~ div.tabcontent) div.simmer-recipe-instructions",
+   "div.simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.simmer-recipe-author span[itemprop=author]"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "li.simmer-total-servings"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.simmer-recipe-details-list > li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.simmer-recipe-details-list > li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.simmer-recipe-details-list > li:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.recipe img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory] a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "h1.entry-title:-soup-contains('Guest Recipe by')"
+   ],
+   "strip": "^Guest Recipe by\\s+|\\s*\\(.*$|\\s+[–-]\\s+.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

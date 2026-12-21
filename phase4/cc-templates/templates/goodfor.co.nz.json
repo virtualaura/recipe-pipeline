@@ -1,0 +1,75 @@
+{
+ "domain": "goodfor.co.nz",
+ "version": 1,
+ "notes": "Shopify blog, two layouts. Recipe-card layout (73 of 181 pages): div.ingredients-fixed holds li rows or p blocks split at <br>, group headings are h4, bold lines ending in ':', or bold-only p; method in div.recipe-method; author in p.recipe-author; servings in span.serves; times in span.cooktime. Article layout (107 of 181): div.rte[itemprop=articleBody] with h3 '... Ingredients:' headings, p blocks split at <br>, then h3 'Method:'; multi-recipe pages repeat the Ingredients/Method pair up to 4 times, rows take only sections whose last heading is an Ingredients heading. Article author is the 'contributed by' line (about 33 pages), servings a short 'Makes/Serves' p. No image credit on any page; 1 product page (no rows).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-fixed",
+   "div.rte[itemprop=articleBody]"
+  ],
+  "headings": "div.ingredients-fixed :is(h3, h4, h5, h6), div.ingredients-fixed p:has(> :is(strong, b)):not(:has(br)):not(:-soup-contains(':'))",
+  "rows": "div.ingredients-fixed li, div.ingredients-fixed p:not(:has(> :is(strong, b)):not(:has(br)):not(:-soup-contains(':'))),div.rte > :is(h2, h3, h4):-soup-contains('ngredient'), div.rte > :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(p, h4, h5):not(:is(h2, h3, h4):-soup-contains('ethod') ~ *):not(:-soup-contains('ethod')), div.rte > :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(ul, ol):not(:is(h2, h3, h4):-soup-contains('ethod') ~ *) > li, div.rte > :is(h2, h3, h4):-soup-contains('ngredient') ~ div:not(:is(h2, h3, h4):-soup-contains('ethod') ~ *) p,div.rte > :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(p, h4, h5):not(:is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ *):not(:-soup-contains('ethod')), div.rte > :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(ul, ol):not(:is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ *) > li, div.rte > :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(p, h4, h5):not(:is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ *):not(:-soup-contains('ethod')), div.rte > :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(ul, ol):not(:is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ *) > li, div.rte > :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(p, h4, h5):not(:is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ *):not(:-soup-contains('ethod')),div.rte > :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(h2, h3, h4):-soup-contains('ethod') ~ :is(h2, h3, h4):-soup-contains('ngredient') ~ :is(ul, ol) > li",
+  "split_br": true,
+  "heading_regex": "^(?!.*\\d)(.{2,60}?)\\s*:\\s*$",
+  "skip": "^(?i:ingredients?:?)$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method",
+   "div.rte[itemprop=articleBody]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-intro h1",
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.recipe-author a",
+    "p.recipe-author",
+    "div.rte p:-soup-contains('contributed by')"
+   ],
+   "strip": "^by\\s+|^.*?contributed by\\s+(?:the\\s+)?|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "span.serves",
+    "div.rte > p:is(:-soup-contains('Makes'), :-soup-contains('Serves')):not(:-soup-contains('.'))"
+   ],
+   "strip": "^(?:Makes|Serves)\\s*:?\\s*",
+   "drop": "^.{60,}$"
+  },
+  "prep_time": {
+   "css": [
+    "span.recipe-tag:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.recipe-tag:-soup-contains('Cook time')"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.featured-recipe-img img",
+    "meta[property='og:image'][content*='/articles/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-recipe-img img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

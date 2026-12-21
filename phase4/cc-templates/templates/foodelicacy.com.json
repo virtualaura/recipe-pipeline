@@ -1,0 +1,90 @@
+{
+ "domain": "foodelicacy.com",
+ "version": 1,
+ "notes": "foodelicacy.com: WP Recipe Maker card on all 125 pages (plugin screen). Adapted from the mydailymoment.com WPRM starter. Group headings .wprm-recipe-group-name on 5 of 5 probed pages. Author 'Celia Lim' in .wprm-recipe-author on 5 of 5. Card photo .wprm-recipe-image img on 8 of 8 probed. The post body also has an intro ingredient explainer list (ul.wp-block-list), which is not used. 18 of 125 pages have no WPRM card: old posts with a bold 'Ingredients' paragraph, <br>-separated lines, letter or colon group headings (A, B, 'To be sifted together:') and a bold 'Method:' with numbered steps; the second scope reads those paragraphs up to the Method paragraph, skips numbered step lines, and takes author from div.post-meta and photo from the post body. wok-fried-char-siew-pork has bare text in div.post-content with no paragraphs and gives no rows. No servings or times on cardless pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.post-content:has(> p b:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.post-content > p:has(b:-soup-contains('Ingredients')), div.post-content > p:has(b:-soup-contains('Ingredients')) ~ p:not(p:has(b:-soup-contains('Method')) ~ p)",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "skip": "^(?:Ingredients\\s*:?|\\d+\\.\\s.*|Method\\s*:?.*)$",
+  "heading_regex": "^(?!Ingredients\\b|Method\\b)([A-Z](?:\\s*\\(.*\\))?|.{2,60}:)$",
+  "row_strip": "^▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-author",
+    ".wprm-recipe-author",
+    "div.post-meta a[href='https://www.foodelicacy.com/']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.post-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

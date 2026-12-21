@@ -1,0 +1,71 @@
+{
+ "domain": "hastybake.com",
+ "version": 1,
+ "notes": "Elementor recipe pages on recipes.hastybake.com, no JSON-LD. Ingredients are li rows in div.recipe-ingredients; times and yield are heading-widget label/value pairs in div.recipe-info; author in li[itemprop=author] 'By: X'.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h2, h3, h4, h5, p"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content",
+   "div.dc-has-condition:has(div.recipe-instructions)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li[itemprop=author]"
+   ],
+   "strip": "^\\s*By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info div.elementor-widget-heading:has(:-soup-contains('Yield')) + div",
+    "div.recipe-info div.elementor-widget-heading:has(:-soup-contains('Servings')) + div"
+   ],
+   "strip": "^\\s*(?:Yield|Servings):\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info div.elementor-widget-heading:has(:-soup-contains('Prep time')) + div"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info div.elementor-widget-heading:has(:-soup-contains('Cook time')) + div"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info div.elementor-widget-heading:has(:-soup-contains('Total time')) + div"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-6600213 img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-6600213 img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

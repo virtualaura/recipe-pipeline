@@ -1,0 +1,50 @@
+{
+ "domain": "doctorsweightloss.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 129 of 129 pages. 88 pages carry a recipe card div.ingredients with li rows; the rest put the list in div.rte after an Ingredients heading (p, h2-h5 or div), as ul li, p with br, layoutArea div.column blocks, or div.nutrients-section. Rows after Directions/Instructions/Nutrition headings are dropped through heading_regex and skip_groups. The body rule only applies when a.backtoblogLink points at /blogs/recipes, so the 8 /blogs/articles/ pages (multi-recipe or prose articles) give no rows. Servings only from span[itemprop=recipeYield] (70 of 120). Hero image in div.article-template__hero-container.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients",
+   "article:has(a.backtoblogLink[href*='/blogs/recipes']) div.rte"
+  ],
+  "rows": "div.ingredients li, div.rte > :is(p, h2, h3, h4, h5):-soup-contains('ngredients', 'NGREDIENTS') ~ ul > li, div.rte > :is(p, h2, h3, h4, h5):-soup-contains('ngredients', 'NGREDIENTS') ~ p, div.rte div.column > p, div.rte div.column:not(:has(p, div)), div.rte > div.nutrients-section:-soup-contains('ngredients') li, div.rte > div:not(.nutrients-section):-soup-contains('ngredients') ~ div > ul",
+  "headings": "div.rte > :is(h2, h3):not(:-soup-contains('ngredients', 'NGREDIENTS'))",
+  "split_br": true,
+  "heading_regex": "^\\W*(Directions|Instructions|Preparation|Method|Nutrition(?: Facts)?|Ingredients|INGREDIENTS|DIRECTIONS)\\W*$",
+  "skip_groups": "(?i)direction|instruction|preparation|method|nutrition|why|benefit|tip|note|faq|serv|storage|variation|how|when|best time",
+  "skip": "^(?i:serves\\s+\\d+|makes\\s+\\d.*servings?|calories\\s+\\d.*)$",
+  "row_strip": "^[-●•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.directions",
+   "div.article-template__content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop='recipeYield']"
+   ]
+  }
+ }
+}

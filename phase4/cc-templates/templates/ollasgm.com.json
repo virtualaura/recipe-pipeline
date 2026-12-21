@@ -1,0 +1,68 @@
+{
+ "domain": "ollasgm.com",
+ "version": 1,
+ "notes": "Enfold theme, no JSON-LD on 143 of 143 pages. Title is og:title (no h1 on 3 of 3 checked). Ingredients sit in a div.avia_textblock opening with p>strong 'Ingredientes', rows are ul li, group headings are p>strong between lists. Method is a separate avia_textblock opening with 'Preparación'. Info block prints 'Personas:' or 'Raciones:' and 'Tiempo:' as p lines. Recipe photo is img.avia_image; og:image is a theme placeholder. No visible author byline.",
+ "ingredients": {
+  "scope": [
+   "div.avia_textblock:has(> p strong:-soup-contains('ngrediente'))",
+   "div.avia_textblock:has(> p:first-child:-soup-contains('Ingrediente'))"
+  ],
+  "rows": "li, p:not(:has(strong))",
+  "headings": "p:has(strong)",
+  "skip": "^\\s*(?:Ingredientes\\s*[.:]?)?\\s*$",
+  "row_strip": "^\\s*[–-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.avia_textblock:has(> p strong:-soup-contains('reparaci'))",
+   "div.avia_textblock:has(> p strong:-soup-contains('laboraci'))",
+   "div.avia_textblock:has(> p:-soup-contains('reparaci'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']",
+    "title"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*Ollas GM$"
+  },
+  "image_url": {
+   "css": [
+    "img.avia_image[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.avia_image[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.avia_textblock > p:is(:-soup-contains('Personas:'), :-soup-contains('Raciones:'))",
+    "div.avia_textblock > p:has(> strong:is(:-soup-contains('Personas'), :-soup-contains('Raciones')))"
+   ],
+   "strip": "^\\s*(?:Personas|Raciones)\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.avia_textblock > p:-soup-contains('Tiempo:')",
+    "div.avia_textblock > p:has(> strong:-soup-contains('Tiempo'))"
+   ],
+   "strip": "^\\s*Tiempo\\s*:\\s*"
+  }
+ }
+}

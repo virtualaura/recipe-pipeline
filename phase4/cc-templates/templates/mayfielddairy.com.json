@@ -1,0 +1,80 @@
+{
+ "domain": "mayfielddairy.com",
+ "version": 1,
+ "notes": "WordPress theme dfadairybrands-mayfield, no JSON-LD on 131 pages. Two div.recipe-info-block per page: h4 'Ingredients' then h4 'How to'. Rows are ul > li, or one p split at <br>. Group headings are p ending in ':' or p > strong. Times and servings in div.prep-info (span.prep-name / span.prep-value). Photo in div.recipe-image. No author, credit or category printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child))",
+  "headings": "p:has(> strong:only-child)",
+  "split_br": true,
+  "heading_regex": "^(?:For\\s+the\\s+(?=[^:]{2,60}$)|(?:For\\s+(?:the\\s+)?)?(?=[^:]{2,60}:\\s*$))([^:]{2,60}?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block div.title h2",
+    "div.recipe-title-block div.title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) span.prep-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep')) span.prep-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook')) span.prep-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Total')) span.prep-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('image provided by')"
+   ],
+   "strip": "^.*?image provided by\\s+|\\s*\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('Recipe and image provided by'), div.recipe-info-block p:-soup-contains('Recipe provided by')"
+   ],
+   "strip": "^.*?provided by\\s+|\\s*\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

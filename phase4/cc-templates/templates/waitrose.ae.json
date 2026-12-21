@@ -1,0 +1,69 @@
+{
+ "domain": "waitrose.ae",
+ "version": 1,
+ "notes": "Waitrose UAE recipe pages, no JSON-LD on 149 of 149 pages. Ingredients are shop cards div.c-ingredient, each div.ingredient-about holds name then amount; no group headings seen. Method steps in div.Extar-margin-b. Prep/cook time and serves in div.c-InfoTable; total time in ul.c-Hero__category-date. Hero photo in div.c-ArticleHeader__image or div.c-Hero (two layouts). No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-video-steps"
+  ],
+  "rows": "div.c-ingredient div.ingredient-about"
+ },
+ "method": {
+  "css": [
+   "div.Extar-margin-b"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.c-ArticleHeader__image img",
+    "div.c-Hero div.intrinsic-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.c-ArticleHeader__image img",
+    "div.c-Hero div.intrinsic-image img"
+   ],
+   "take": "attr:alt",
+   "drop": "^#?$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.c-InfoTable *:-soup-contains-own('Serves') + *",
+    "ul.c-Hero__category-date li:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.c-InfoTable *:-soup-contains-own('Prep Time') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.c-InfoTable *:-soup-contains-own('Cook Time') + *"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul.c-Hero__category-date li:not(:-soup-contains('Serves'))"
+   ]
+  }
+ }
+}

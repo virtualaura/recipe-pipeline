@@ -1,0 +1,74 @@
+{
+ "domain": "seriouscrust.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD, no recipe plugin. Hand-written div.recipe block: h3 name, an untyped info div ('Makes 16 scones | Adapted from ...'), div.ingredients with h4 and one or more p elements split by br, div.sub-recipe group headings inside div.ingredients and div.instructions. Some pages have broken markup where the info div swallows the ingredients div (revisiting-pie-dough). No visible author byline; meta author 'Annie' only.",
+ "ingredients": {
+  "scope": [
+   "div.recipe:has(> div.ingredients)",
+   "div.recipe > div:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.ingredients p, div.recipe > div.ingredients ~ p:not(div.instructions ~ p), div:has(> h4:-soup-contains('Ingredients')) > p",
+  "headings": "div.ingredients div.sub-recipe, div.recipe > div.ingredients ~ div.sub-recipe:not(div.instructions ~ div.sub-recipe), div:has(> h4:-soup-contains('Ingredients')) > div.sub-recipe",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe > h3",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe > div:not(.ingredients):not(.instructions):not(.sub-recipe):not(:has(h4))"
+   ],
+   "strip": "\\s*\\|.*$",
+   "drop": "^(?:Adapted|.*[Rr]ecipe from|Inspired)"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.post-categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe > div:not(.ingredients):not(.instructions):not(:has(h4)):is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by')):not(:-soup-contains('from '):-soup-contains(' by '))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by)\\s+|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe > div:not(.ingredients):not(.instructions):not(.sub-recipe):not(:has(h4)):is(:-soup-contains('dapted from'), :-soup-contains('ecipe from')):-soup-contains(' by ')"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from)\\s+|\\s+by\\s+.*$"
+  }
+ }
+}

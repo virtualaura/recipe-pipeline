@@ -1,0 +1,48 @@
+{
+ "domain": "gluterra.com",
+ "version": 1,
+ "notes": "Drupal site, no JSON-LD, no recipe plugin. Recipe name in div.p3 h3 ('Recipe: X'); ingredients as ul.bullet li in div.recipe div.ingredients; method in div.recipe ol; photo in div.recipe img under /sites/default/files/recipes/. og:image is the site logo. No author, servings, times or image credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "b, strong, h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.p3 h3",
+    "meta[property='og:title']"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "bartonspringsmill.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD, no recipe plugin. The recipe is free text in div.rte: one p per line, an 'Ingredients:' p, ingredient p rows, group headings as 'Crust:' style p, then 'Method:' or the first step sentence.",
+ "ingredients": {
+  "scope": [
+   "div.article_content div.rte"
+  ],
+  "rows": "p:-soup-contains('Ingredients', 'INGREDIENTS'):is(:has(br), :not(:-soup-contains('. '))), p:-soup-contains('Ingredients', 'INGREDIENTS') ~ p:not(p:-soup-contains('Ingredients', 'INGREDIENTS') ~ p:not(:has(br)):is(:-soup-contains('Method', 'Directions', 'Instructions', 'Procedure', 'Preheat'), :-soup-contains('. A', '. B', '. C', '. D', '. E', '. F', '. G', '. H', '. I', '. J', '. K', '. L', '. M', '. N', '. O', '. P', '. R', '. S', '. T', '. U', '. W', '. Y'):not(:-soup-contains(':'))) ~ p):not(:not(:has(br)):is(:-soup-contains('Method', 'Directions', 'Instructions', 'Procedure', 'Preheat'), :-soup-contains('. A', '. B', '. C', '. D', '. E', '. F', '. G', '. H', '. I', '. J', '. K', '. L', '. M', '. N', '. O', '. P', '. R', '. S', '. T', '. U', '. W', '. Y'):not(:-soup-contains(':'))))",
+  "skip": "[a-z)][.!]\\s+[A-Z]|^(?=.{45,})[A-Z].*[.!]\\s*$|^Preheat\\b|^[a-z][^\\d]{0,40}\\.\\s*$",
+  "split_br": true,
+  "row_strip": "^\\s*(?:Ingredients|INGREDIENTS)\\s*:?\\s*",
+  "heading_regex": "^([A-Za-z][^:\\d]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article_content div.rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.headline",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "header.page-banner img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.rte p:-soup-contains('Recipe by')",
+    "div.rte p:-soup-contains('©'):-soup-contains('Test Kitchen')"
+   ],
+   "strip": "^.*?Recipe by:?\\s*|^\\s*©\\s*|\\s*-\\s*Recipe Developer\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.rte p:-soup-contains('Yield:')"
+   ],
+   "strip": "^.*?Yield:\\s*|\\s*Tools:.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

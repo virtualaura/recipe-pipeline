@@ -1,0 +1,55 @@
+{
+ "domain": "askandeat.com",
+ "version": 1,
+ "notes": "Static site, no JSON-LD, no recipe plugin (116 of 116 pages). Ingredients are one ul in section.article-section under h2 'Ingredients' (116 of 116 pages have the heading); no h3 group headings inside it on 5 of 5 probed pages. The section's first p is a prose yield sentence ('Serves 4 for ...', 'The batch makes about 8 cups', 'The recipe fills 4 boxes'). Method is the section under h2 'How to ...'. Hero image is a generic comic-book illustration (figure.comic-hero-image, reused files such as after-practice-5.png) and og:image is the site-wide ask-and-eat-hero-kitchen.jpg: no recipe photo. No author, byline or photo credit marker on 116 of 116 pages.",
+ "ingredients": {
+  "scope": [
+   "section.article-section:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "section.article-section:has(> h2:-soup-contains('How'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.content-hero h1",
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.article-section:has(> h2:-soup-contains('Ingredients')) > p"
+   ],
+   "strip": "^.*?(?=(?:[Ss]erves|[Mm]akes|fills|yields)\\s+(?:about\\s+|one\\s|\\d))|(?<=\\S)(?:,|\\.(?:\\s|$)| is | and | without | for | with | to | \\().*$",
+   "drop": "^(?!(?:[Ss]erves|[Mm]akes|fills|yields)\\s+(?:about\\s+|one\\s|\\d))"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

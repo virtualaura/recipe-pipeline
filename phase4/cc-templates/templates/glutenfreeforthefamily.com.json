@@ -1,0 +1,65 @@
+{
+ "domain": "glutenfreeforthefamily.com",
+ "version": 1,
+ "notes": "Divi WordPress blog, free-text recipes in div.entry-content or div.et_pb_text_inner. Ingredients sit in a block (p/h4/h3) headed 'Ingredients' (strong/b or plain 'Ingredients:'), lines split by <br>, sometimes followed by sibling blocks with strong group headings ('Sauce', 'Filling:') up to a 'Directions' block. WPRM card on 2 of 61 pages (fruit-pizza, shrimp scampi) carries author and its own photo. Empty p.post-meta, no visible author on 59 of 61 pages; no photo credit seen on any page. 'Serves N' on 1 of 61.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content",
+   "div.et_pb_text_inner:has(:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient span.wprm-recipe-ingredient-name, :is(p,h2,h3,h4):is(:has(> strong:-soup-contains('Ingredients')), :has(> b:-soup-contains('Ingredients')), :-soup-contains-own('Ingredients')), :is(p,h2,h3,h4):is(:has(> strong:-soup-contains('Ingredients')), :has(> b:-soup-contains('Ingredients')), :-soup-contains-own('Ingredients')):not(:has(br)) + :is(p,ul), :is(p,h2,h3,h4):is(:has(> strong:-soup-contains('Ingredients')), :has(> b:-soup-contains('Ingredients')), :-soup-contains-own('Ingredients')) ~ :is(p,h4,ul):has(~ :is(p,h2,h3,h4):is(:has(> strong:-soup-contains('Directions')), :has(> b:-soup-contains('Directions')), :has(> strong:-soup-contains('Instructions')), :-soup-contains-own('Directions')))",
+  "split_br": true,
+  "prefix": "li.wprm-recipe-ingredient span.wprm-recipe-ingredient-amount",
+  "headings": ".wprm-recipe-group-name",
+  "heading_regex": "^((?:For the\\s+)?(?:Sauce|Filling|Topping|Crust|Frosting|Icing|Glaze|Marinade)(?:\\s+[A-Za-z]+){0,2}(?=:?\\s*$)|[A-Z][^\\d:]{0,30}(?=:\\s*$)):?\\s*$",
+  "skip": "^(?i)ingredients\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content",
+   "div.et_pb_text_inner:has(:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.et_pb_image_0 img",
+    "div.entry-content img[src*='/wp-content/uploads/']",
+    "div.et_pb_text_inner img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.entry-content p:-soup-contains-own('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('ecipe courtesy of'):not(:-soup-contains('Click here'))",
+    "div.et_pb_text_inner p:-soup-contains('ecipe courtesy of'):not(:-soup-contains('Click here'))"
+   ],
+   "strip": "^.*?[Rr]ecipe courtesy of\\s*(?:the\\s+)?|\\s*[:.]\\s*$",
+   "many": true
+  }
+ }
+}

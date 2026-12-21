@@ -1,0 +1,82 @@
+{
+ "domain": "spoonuniversity.com",
+ "version": 2,
+ "notes": "Two layouts. 429 of 843 pages carry the Delicious Recipes card (div.dr-ingredients-list, span.dr-ingredient-name; some pages hold 2-3 cards). The other 414 are older prose posts: an 'Ingredients:' bold line in div.entry-content, rows split by <br> in the same <p>, or in the following <p>/<ul> up to a Directions/Instructions marker or <ol>. 44 pages have neither marker (listicles, roundups).",
+ "ingredients": {
+  "scope": [
+   "div.dr-ingredients-list",
+   "div.entry-content"
+  ],
+  "rows": "span.dr-ingredient-name, p:has(:is(strong,b):-soup-contains('Ingredients')):has(br), p:has(:is(strong,b):-soup-contains('Ingredients')) ~ p:has(> :is(strong,b):first-child:-soup-contains(':')):has(br):not(:-soup-contains('Time:')):not(:has(:is(strong,b):-soup-contains('Direction','Instruction','Method','Preparation','Serving','Tip','Note'))):not(p:has(> :is(strong,b):-soup-contains('Direction','Instruction','Method','Preparation')) ~ p), p:has(:is(strong,b):-soup-contains('Ingredients')):has(br) ~ p:has(> :is(em,i):first-child):has(br):not(:-soup-contains('Time:')):not(:has(:is(strong,b,em,i):-soup-contains('Direction','Instruction','Method','Preparation','Serving','Tip','Note'))):not(p:has(> :is(strong,b,em,i):-soup-contains('Direction','Instruction','Method','Preparation')) ~ p),:is(p:has(:is(strong,b):-soup-contains('Ingredients')):not(:has(br)), h2:-soup-contains('Ingredients'), h3:-soup-contains('Ingredients'), h4:-soup-contains('Ingredients')) ~ p:not(:is(p:has(:is(strong,b):-soup-contains('Ingredients')):not(:has(br)), h2:-soup-contains('Ingredients'), h3:-soup-contains('Ingredients'), h4:-soup-contains('Ingredients')) ~ :is(p:has(:is(strong,b):-soup-contains('Direction','Instruction','Method','Preparation')), h2, h3, h4, ol) ~ p):not(p:has(:is(strong,b):-soup-contains('Direction','Instruction','Method','Preparation'))):not(:has(figure,img)), :is(p:has(:is(strong,b):-soup-contains('Ingredients')):not(:has(br)), h2:-soup-contains('Ingredients'), h3:-soup-contains('Ingredients'), h4:-soup-contains('Ingredients')) ~ ul:not(:is(p:has(:is(strong,b):-soup-contains('Ingredients')):not(:has(br)), h2:-soup-contains('Ingredients'), h3:-soup-contains('Ingredients'), h4:-soup-contains('Ingredients')) ~ :is(p:has(:is(strong,b):-soup-contains('Direction','Instruction','Method','Preparation')), h2, h3, h4, ol) ~ ul) > li",
+  "split_br": true,
+  "skip": "^\\s*(main\\s+)?ingredients?\\s*:?\\s*$",
+  "heading_regex": "(?i)^(?!ingredients?\\b)((?:for )?[^:]{2,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.dr-instructions",
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.authors a.user-avatar__display-name",
+    "a.user-avatar__display-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa:has(span.dr-meta-title:-soup-contains('Servings')) > b",
+    "div.entry-content p:has(> :is(strong,b):-soup-contains('Serving'))"
+   ],
+   "strip": "^\\s*Servings?\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-sim-metaa:has(span.dr-meta-title:-soup-contains('Prep time')) > b"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-sim-metaa:has(span.dr-meta-title:-soup-contains('Cook time')) > b"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.dr-sim-metaa:has(span.dr-meta-title:-soup-contains('Total time')) > b"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.delicious-recipes-card-image",
+    "div.large-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.delicious-recipes-card-image",
+    "div.large-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.tags li"
+   ],
+   "many": true
+  }
+ }
+}

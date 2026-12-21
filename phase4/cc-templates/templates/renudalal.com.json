@@ -1,0 +1,91 @@
+{
+ "domain": "renudalal.com",
+ "version": 2,
+ "notes": "Custom site, no recipe plugin. Ingredients in ul.ingredients-list: rows are li inside ul.dark-circle, group headings are h2.sub-text children of the list. Method in div.col-sm-6.other. Times and yield in div.icons div.col-6 cells (label + p value): Preparation, Soaking, Cooking, Makes. Recipe photo img#recipe-image under /storage/recipies/. h1 lists alternate names joined by ' | '; first name kept.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredients-list"
+  ],
+  "rows": "ul.dark-circle > li, h2.sub-text:has(+ ul.dark-circle:empty)",
+  "headings": "h2.sub-text:not(:has(+ ul.dark-circle:empty))"
+ },
+ "method": {
+  "css": [
+   "div.col-sm-6.other"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#recipe-title"
+   ],
+   "strip": "\\s*\\|.*$"
+  },
+  "author_name": {
+   "css": [
+    "h2.note-sub-heading:-soup-contains('Note from')",
+    "meta[name='author']"
+   ],
+   "take": "content",
+   "strip": "^.*Note from\\s+|:\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.icons div.col-6:-soup-contains('Makes') p"
+   ],
+   "strip": "^\\s*Makes\\s*",
+   "drop": "(?i)^(Makes\\s*)?(nil|-)?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.icons div.col-6:-soup-contains('Preparation Time') p"
+   ],
+   "strip": "^\\s*Preparation Time\\s*",
+   "drop": "(?i)^(Preparation Time\\s*)?(nil|-|0 minutes)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.icons div.col-6:-soup-contains('Cooking Time') p"
+   ],
+   "strip": "^\\s*Cooking Time\\s*",
+   "drop": "(?i)^(Cooking Time\\s*)?(nil|-|0 minutes)?\\s*$"
+  },
+  "additional_time": {
+   "css": [
+    "div.icons div.col-6:-soup-contains('Soaking Time') p"
+   ],
+   "strip": "^\\s*Soaking Time\\s*",
+   "drop": "(?i)^(Soaking Time\\s*)?(nil|-|0 minutes)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img#recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img#recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

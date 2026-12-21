@@ -1,0 +1,73 @@
+{
+ "domain": "mydeliciousmeals.com",
+ "version": 1,
+ "notes": "No JSON-LD; recipe pages use microdata in div.recipe-page. Ingredients are li[itemprop=recipeIngredient] in ul.rec-ingrs, group headings are h4 children of ul.rec-ingrs. Servings is the value of an input inside div[itemprop=recipeYield]. Author shown in the 'About Alena' box; the itemprop=author span has class hidden. Listing pages (/recipes/...) have no ul.rec-ingrs.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-page ul.rec-ingrs"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-page [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-page h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-page [class*=author] h4",
+    "div.recipe-page [class*=author] h3"
+   ],
+   "strip": "^About\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-page [itemprop=recipeYield] input[value]"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-page img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-page img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-page [itemprop=prepTime]"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-page [itemprop=cookTime]"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-page [itemprop=totalTime]"
+   ],
+   "strip": "^Total time:\\s*"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "domain": "dattelmann.com",
+ "version": 1,
+ "notes": "Theme recipe post type in German, English and French. 46 of 86 pages have an ingredient widget (div.recipe-widget, ul.list-dot, li.is-heading); 40 of 86 list ingredients only in div.recipe-inner-content, as ul lists, with p labels as group headings. Some sections there are plain p rows after a label (vanilla slices Frosting); chia-porridge-mit-datteln has one p per ingredient. Servings and preparation time appear only in div.recipe-details; servings filled on 43 of 85 pages with rows. Logo.jpg is the featured image on vanilla-slices-with-sweet-potato-cream-and-chocolate and is not a recipe photo; that marker with a class attribute counts 2 of 86 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-widget",
+   "div.recipe-inner-content"
+  ],
+  "rows": "ul:not(.recipe-share) > li:not(.is-heading), div.recipe-inner-content:not(:has(ul:not(.recipe-share) > li)):has(> p > strong:-soup-contains('Zutaten')) > p:not(:has(strong)), div.recipe-inner-content > ul:not(.recipe-share) ~ p:has(> strong) ~ p:not(:has(strong)):not(:has(img)):not(:-soup-contains(':'))",
+  "headings": "li.is-heading, p:has(> strong), div.recipe-inner-content > p:-soup-contains(':'):not(:has(br)):not(:has(img))",
+  "skip_groups": "^\\s*(Preparation|Method|Directions|Instructions|Steps|Zubereitung|Anleitung|Pr[ée]paration|[ÉE]tapes|Recette)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-inner-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details div.col-8:has(> div:-soup-contains('Portion')) strong"
+   ],
+   "strip": "\\s+(Anteil|Portions?|Portionen)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details div.col-8:has(> div:is(:-soup-contains('Preparation'), :-soup-contains('Zubereitung'), :-soup-contains('Préparation'))) strong"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.meta-data a[href*='/recipes/category/']"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "figure.post-thumbnail img:not([data-src*='/Logo'])",
+    "div.recipe-inner-content img[data-src*='/uploads/']:not([data-src*='Palmyra']):not([data-src*='/Logo'])",
+    "meta[property='og:image']:not([content*='/Logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.post-thumbnail img:not([data-src*='/Logo'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-inner-content p:is(:-soup-contains('Foto:'), :-soup-contains('Photo & Recipe by'))"
+   ],
+   "strip": "^.*?(Foto:|Recipe by)\\s*|\\s*https?://.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-inner-content p:is(:-soup-contains('Rezept & Foto:'), :-soup-contains('Rezept und Foto:'), :-soup-contains('Photo & Recipe by'))"
+   ],
+   "strip": "^.*?(Foto:|Recipe by)\\s*|\\s*https?://.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

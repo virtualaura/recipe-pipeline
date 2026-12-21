@@ -1,0 +1,56 @@
+{
+ "domain": "caribbeandelights.ca",
+ "version": 1,
+ "notes": "WordPress/Elementor import of a Wix blog, no JSON-LD on 564 pages; recipe text is free paragraphs in div.rs-single-content (Wix pages wrap each p in its own div; older pages use bare p or ul>li). Rows are the blocks after the first 'Ingredient(s)' paragraph up to the first Instructions/Method/Directions/Preparation paragraph after it. Author is the in-text 'Prepared by'/'Presented by'/'Author' line, else div.recipe-author ('admin'). No image credit shown. 7 of 300 tried pages have no Ingredients heading and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.rs-single-content div:has(> div > p:-soup-contains('Ingredient', 'INGREDIENT'))",
+   "div.rs-single-content"
+  ],
+  "rows": ":scope > :is(div, p):is(:-soup-contains('Ingredient', 'INGREDIENT', 'INgredient') ~ *):not(:is(:-soup-contains('Ingredient', 'INGREDIENT', 'INgredient') ~ *):-soup-contains('Instructions', 'INSTRUCTIONS', 'Method', 'METHOD', 'Directions', 'DIRECTIONS', 'Preparation', 'PREPARATION') ~ *):not(:-soup-contains('Instructions', 'INSTRUCTIONS', 'Method', 'METHOD', 'Directions', 'DIRECTIONS', 'Preparation', 'PREPARATION')), :scope > ul:is(:-soup-contains('Ingredient', 'INGREDIENT', 'INgredient') ~ *):not(:is(:-soup-contains('Ingredient', 'INGREDIENT', 'INgredient') ~ *):-soup-contains('Instructions', 'INSTRUCTIONS', 'Method', 'METHOD', 'Directions', 'DIRECTIONS', 'Preparation', 'PREPARATION') ~ *) > li",
+  "skip": "^\\s*((Prepared|Presented|Submitted|Recipe) by|by|Author|Serves?\\s*:|Servings?\\s*:|https?://)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.rs-single-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-heading h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rs-single-content p:-soup-contains('Prepared by', 'Presented By', 'Presented by', 'Author', 'Submitted by')",
+    "div.recipe-author"
+   ],
+   "strip": "^.*?(Prepared by|Presented [Bb]y|Submitted by|Author:?)[\\s:]*|^[\\s:]+|[\\s\\u200e]+$|\\s*(Prep Time|Servings|Recipe type).*$"
+  },
+  "servings": {
+   "css": [
+    "div.rs-single-content p:-soup-contains('Servings', 'Serves', 'Yield')"
+   ],
+   "strip": "^.*?(Servings|Serves|Yield)\\s*:?\\s*|\\s*[|]?\\s*(Prep|Cook|Total|Author|Recipe type).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.rs-single-thumb img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.rs-single-content p:-soup-contains('Recipe type')"
+   ],
+   "strip": "^.*?Recipe type\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

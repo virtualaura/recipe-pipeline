@@ -1,0 +1,57 @@
+{
+ "domain": "wildblueberryassociation.ca",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card div#content.recipe-page with microdata: h1[itemprop=name], span[itemprop=ingredients] holding either ul > li rows or p elements with <br> lines, [itemprop=recipeInstructions], img[itemprop=image]. Theme images (/themes/ splats, promo) are not recipe photos. try on 164 pages: 158 with rows, 6 without (attachment pages with no recipe markup), recipe photo on 151 of 158. Group headings are strong or h5 elements, mostly ending in ':'; heading_regex tags those lines. 'Recipe by NAME' author on 16 of 158; Serves/Yield/Makes on 25 of 158, in varying places. No photo credit on 163 of 164 pages ('Photo' string count). Times are free text in method paragraphs, not captured.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-page [itemprop=ingredients]"
+  ],
+  "rows": "li, p, div.mb2 > div",
+  "headings": "h5, strong",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d\\s¼½¾⅓⅔⅛].{0,70}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-page [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-page h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-page img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-page *:-soup-contains('Recipe by'):not(:has(*:-soup-contains('Recipe by')))"
+   ],
+   "strip": "^[\\s\\S]*?Recipe by\\s+|\\s*,[\\s\\S]*$|\\s*\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-page *:-soup-contains('Serves', 'Yield:', 'Makes:'):not(:has(*:-soup-contains('Serves', 'Yield:', 'Makes:')))"
+   ],
+   "strip": "^[\\s\\S]*?(?:Yield|Serves|Makes)\\s*:?\\s*(?:Serves\\s*)?|\\s*(?:\\||\\n)[\\s\\S]*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-page img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

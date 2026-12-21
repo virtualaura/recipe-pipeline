@@ -1,0 +1,94 @@
+{
+ "domain": "tidymom.net",
+ "version": 1,
+ "notes": "Mediavine Create card (mv-create) on 153 of 155 pages; 2 posts have no card and no JSON-LD. Ingredient groups are div.mv-create-ingredient-group with an h4 inside the group-header div; the h4 is empty on single-group cards. Author is the first link in the top post-meta byline (TidyMom on 149 pages, guest authors on 4). Recipe photo is img.mv-create-image in the card. Yield, times, cuisine and category are in mv-create-time and mv-create-categories blocks.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li",
+  "headings": "div.mv-create-ingredient-group h4"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title",
+    ".mv-create-title-primary",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.single-post-content > div.post-meta:not(.meta-bottom) > a:first-of-type",
+    ".mv-create-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    ".mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "section.mv-create-card :is(p, li, div.mv-create-notes-content):-soup-contains-own('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s*(?:(?:an?|the)\\s+)?(?:recipe\\s+(?:from|by)\\s+)?|\\s*\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

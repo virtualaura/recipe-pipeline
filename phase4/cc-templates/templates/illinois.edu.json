@@ -1,0 +1,66 @@
+{
+ "domain": "illinois.edu",
+ "version": 1,
+ "notes": "Drupal site eat-move-save.extension.illinois.edu, two themes (bootstrap and ilw web components), same field classes. Ingredients one div.field__item per row in div.field--name-field-recipe-ingredients; method in div.field--name-field-recipe-steps.",
+ "ingredients": {
+  "scope": [
+   "div.field--name-field-recipe-ingredients"
+  ],
+  "rows": "div.field__items > div.field__item"
+ },
+ "method": {
+  "css": [
+   "div.field--name-field-recipe-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field--name-field-media-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field--name-field-media-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field--name-field-servings-per-recipe div.field__item"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.field--name-field-menu-category div.taxonomy-term"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field--name-field-recipe-note :is(p, li):is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ourtesy of'))"
+   ],
+   "strip": "^.*(?:\\bfrom|[Cc]ourtesy of)\\s+(?:the\\s+)?|\\s+and shared with.*$|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field--name-field-recipe-note :is(p, li):-soup-contains('hoto courtesy of')"
+   ],
+   "strip": "^.*[Cc]ourtesy of\\s+(?:the\\s+)?|\\s+and shared with.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

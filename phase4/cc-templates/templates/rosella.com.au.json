@@ -1,0 +1,65 @@
+{
+ "domain": "rosella.com.au",
+ "version": 1,
+ "notes": "WordPress theme 'rosella', no JSON-LD. Recipe card is section.columns: first div.col holds h3 Ingredients and ul.ingredients with li > span[itemprop=recipeIngredient]; second div.col holds METHOD with span[itemprop=recipeInstructions]. Group headings ('Buttermilk Marinade', 'Coleslaw') are plain li rows with no markup, kept as rows. Hero photo is figure.img-sixteen-nine outside article.recipe (related list); some pages show no hero photo (og:image only). First h1 is the recipe name; second h1 is 'Our Favourite Recipes'. Servings/prep/cook are one p after h1, pipe-separated ('Serves: 4 | Prep: 20 minutes | Cook: 1 hour'). No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "section.columns ul.ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^(?!.*Rosella)((?:For the )?(?:[A-Z][A-Za-z]*\\s+){0,3}(?:Marinade|Coating|Coleslaw|Dressing|Salsa|Topping|Filling|Glaze|Pastry|Batter|Crumble|Icing|Frosting|Slaw|Dough))\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "section.columns div.col:has(span[itemprop=recipeInstructions])",
+   "section.columns div.col:-soup-contains('METHOD')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1:not(section.section__recipe-list h1)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.img-sixteen-nine:not(article figure):not(.recipe-list figure) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.img-sixteen-nine:not(article figure):not(.recipe-list figure) img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main h1 ~ p:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ],
+   "strip": "^(?:Serves:\\s*(?=Prep))?.*?(?:Serves|Makes):?\\s*|\\s*\\|.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "main h1 ~ p:-soup-contains('Prep')"
+   ],
+   "strip": "^.*?Prep(?: time)?:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "main h1 ~ p:-soup-contains('Cook')"
+   ],
+   "strip": "^.*?Cook(?: time)?:\\s*|\\s*\\|.*$"
+  }
+ }
+}

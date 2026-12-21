@@ -1,0 +1,73 @@
+{
+ "domain": "food4lifecounseling.com",
+ "version": 1,
+ "notes": "Custom CMS. Recipe pages under /recipe-details/ hold div.recipeDetailsBox: div.section1 has ul.ingredients li.ingredient (span.amount + span.name) and the directions; div.section2 has div.countBox (Ingredients / Servings / Calories); div.section3 has img.photo and Tags/Categories. Group headings are plain li.ingredient rows ending in a colon ('Ketchup:'). No author, image credit or times shown. Category listing pages (/recipes/drinks) have no recipeDetailsBox.",
+ "ingredients": {
+  "scope": [
+   "div.recipeDetailsBox div.section1 ul.ingredients"
+  ],
+  "rows": "li.ingredient",
+  "heading_regex": "^\\s*([^\\d][^:]{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipeDetailsBox div.section1 > :not(ul):not(h3)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.leftTxt",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.countBox li:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*",
+   "drop": "^\\s*0?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipeDetailsBox img.photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeDetailsBox img.photo[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.section3 h3:-soup-contains('Categories') ~ * a",
+    "div.section3 h3:-soup-contains('Categories') + *"
+   ],
+   "many": true
+  }
+ }
+}

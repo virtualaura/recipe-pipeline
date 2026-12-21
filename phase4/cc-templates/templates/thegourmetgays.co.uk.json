@@ -1,0 +1,92 @@
+{
+ "domain": "thegourmetgays.co.uk",
+ "version": 1,
+ "notes": "WordPress Cooked plugin on the Basil theme; 87 of 87 pages give ingredient rows. The ingredient and direction lists repeat in a .cooked-fsm copy (4 of 4 probed pages), so scope is the direct child of div.entry-content. No rel=author on 87 of 87 pages; .vcard holds comment authors on 3 of 3 probed pages; the digest finds the JSON-LD author Thegourmetgays nowhere on the page in 3 of 3 pages. No 'hoto by' or 'Credit' marker on 87 of 87 pages. A cooked-heading containing Serves is a servings line, not a group; it sits in the ingredient list or the direction list. Book titles appear in the prose excerpt on 6 of 87 pages, named sources on 5 of them.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient",
+  "headings": "div.cooked-single-ingredient.cooked-heading:not(:-soup-contains('Serves')):not(:-soup-contains('Makes'))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > div.cooked-recipe-ingredients .cooked-heading:is(:-soup-contains('Serves'), :-soup-contains('Makes'))",
+    "div.entry-content > div.cooked-recipe-directions .cooked-heading:is(:-soup-contains('Serves'), :-soup-contains('Makes'))",
+    "dt.cooked-serving-size",
+    "div.cooked-recipe-excerpt *:-soup-contains('Makes '):not(:has(*))"
+   ],
+   "strip": "^Serving size\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-taxonomy.cooked-category"
+   ],
+   "strip": "^Category\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.cooked-recipe-excerpt p:is(:-soup-contains(\"' by \"), :-soup-contains('recipe by '), :-soup-contains('inspired by a '))"
+   ],
+   "strip": "^.*?(?:' by |[Rr]ecipe by |inspired by a )|(?: recipe,| from her|,| and |\\.).*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.cooked-recipe-excerpt p:is(:-soup-contains('book called'), :-soup-contains('her book'), :-soup-contains('vegetarian book'))"
+   ],
+   "strip": "^.*?\\b(?:book called|her book,?|vegetarian book)\\s+'?|['.,].*$"
+  }
+ }
+}

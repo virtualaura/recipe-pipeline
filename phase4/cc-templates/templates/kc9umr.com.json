@@ -1,0 +1,83 @@
+{
+ "domain": "kc9umr.com",
+ "version": 1,
+ "notes": "WordPress with the Cooked plugin on 65 pages. Ingredient rows are div.cooked-ingredient inside div.cooked-recipe-ingredients; group headings are div.cooked-heading (on 2 of 4 probed pages). Recipe photo is img.wp-post-image on 18 of 65 pages (count); others show none. No servings or time elements on 4 of 4 probed pages; the yield in JSON-LD is not shown. Author shown in the author block as Ken Cechura. Category in span.cooked-category.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-ingredients:not(div.cooked-fsm div)"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions:not(div.cooked-fsm div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title.single"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.mg-info-author-block h4.media-heading a"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img",
+    "img.single-featured-image.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img",
+    "img.single-featured-image.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-taxonomy.cooked-category"
+   ],
+   "strip": "^Category\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.cooked-recipe-excerpt:is(:-soup-contains('Based on'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'))"
+   ],
+   "strip": "^.*?(?:Based on|[Aa]dapted from|[Rr]ecipe from)\\s+(?:the\\s+)?|,.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

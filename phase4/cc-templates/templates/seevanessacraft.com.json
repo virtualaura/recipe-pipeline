@@ -1,0 +1,84 @@
+{
+ "domain": "seevanessacraft.com",
+ "version": 1,
+ "notes": "Elementor blog with free-form post bodies; no JSON-LD on 96 of 96 pages; the wprm marker is stylesheet text only (no .wprm-recipe element on 4 of 4 probed pages). Rows follow an INGREDIENTS paragraph or heading and stop at DIRECTIONS, INSTRUCTIONS or Step 1. Row layouts seen: one paragraph split at br, one paragraph per row, ul list, div rows, zlrecipe list (1 page), li.ingredient list (1 page), recipePartIngredient dl (1 page). No photo credit wording on 96 of 96 pages. First content image can be the 30-Crafty-Days series banner (10 of 96 pages), excluded.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content > div.elementor-widget-container"
+  ],
+  "rows": "p:-soup-contains('NGREDIENT') + p:has(br):has(> strong:-soup-contains('DIRECTIONS')), li.ingredient, li.ingredient-label,dl.recipePartIngredient > dt, div.recipePartIngredientGroup > p:not(:has(strong)):not(:has(span)):not(p:has(strong) ~ p),p:-soup-contains('NGREDIENT'):has(br),p:is(:has(> :is(strong,b):-soup-contains('ngredients')),:is(h2,h3,h4,h5,h6):-soup-contains('ngredient')):has(br), :is(p,h3,h4,h5,h6,div):is(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('NGREDIENT'),:is(:has(> :is(strong,b):-soup-contains('ngredients')),:is(h2,h3,h4,h5,h6):-soup-contains('ngredient'))) ~ *):not(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1'),:is(:has(> :is(strong,b):-soup-contains('irections')),:is(h2,h3,h4,h5,h6):-soup-contains('irections')),:has(> :is(strong,b):-soup-contains('nstructions'))) ~ *,ol ~ *):not(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1'),:is(:has(> :is(strong,b):-soup-contains('irections')),:is(h2,h3,h4,h5,h6):-soup-contains('irections')),:has(> :is(strong,b):-soup-contains('nstructions'))):not(:-soup-contains('NGREDIENT'),:is(:has(> :is(strong,b):-soup-contains('ngredients')),:is(h2,h3,h4,h5,h6):-soup-contains('ngredient'))), ul:is(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('NGREDIENT'),:is(:has(> :is(strong,b):-soup-contains('ngredients')),:is(h2,h3,h4,h5,h6):-soup-contains('ngredient'))) ~ *):not(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1'),:is(:has(> :is(strong,b):-soup-contains('irections')),:is(h2,h3,h4,h5,h6):-soup-contains('irections')),:has(> :is(strong,b):-soup-contains('nstructions'))) ~ *,ol ~ *) > li, :is(p,h3,h4,h5,h6,div):is(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1')) ~ :is(p,h2,h3,h4,h5,h6):-soup-contains('NGREDIENT') ~ *):not(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1')) ~ :is(p,h2,h3,h4,h5,h6):-soup-contains('NGREDIENT') ~ :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1')) ~ *):not(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1')):not(:-soup-contains('NGREDIENT')), ul:is(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1')) ~ :is(p,h2,h3,h4,h5,h6):-soup-contains('NGREDIENT') ~ *):not(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1')) ~ :is(p,h2,h3,h4,h5,h6):-soup-contains('NGREDIENT') ~ :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Step 1'),:-soup-contains('STEP 1')) ~ *) > li",
+  "headings": "div.ingredient-label, :is(p,h2,h3,h4,h5,h6):is(:has(> :is(strong,b,span,em):-soup-contains(' INGREDIENT')),:has(> :is(strong,b):-soup-contains(' Ingredients'))):not(:has(br))",
+  "heading_regex": "^(.+\\S)\\s+(?:INGREDIENTS?|Ingredients?)\\s*:?$",
+  "split_br": true,
+  "skip": "^(?:directions\\s*:?|ingredients?\\s*:?(?:\\s*\\([^)]*\\))?|\\(?makes\\b[^)]*\\)?|you.ll also need\\s*:?)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content > div.elementor-widget-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "span.elementor-post-info__item--type-author, div.elementor-widget-theme-post-content p:-soup-contains('for See Vanessa Craft') > a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:-soup-contains('NGREDIENT'):is(:-soup-contains('(makes'),:-soup-contains('(serves'),:-soup-contains('(yields'),:-soup-contains(' serving)'),:-soup-contains(' servings)'))",
+    "div.elementor-widget-theme-post-content p:-soup-contains('NGREDIENT') + p:-soup-contains('(makes')",
+    "div.elementor-widget-theme-post-content em:-soup-contains('Recipe Yield:')"
+   ],
+   "strip": "^.*?(?:\\((?:makes\\s+|serves\\s+|yields\\s+)?|Yield:\\s*)|\\).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-widget-theme-post-content em:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget-theme-post-content em:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.elementor-widget-theme-post-content em:-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-content img[class*='wp-image']:not([src*='Crafty-Days'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-theme-post-content img[class*='wp-image']:not([src*='Crafty-Days'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-widget-theme-post-content em:-soup-contains('adapted from') > a"
+   ],
+   "many": true
+  }
+ }
+}

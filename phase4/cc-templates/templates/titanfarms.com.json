@@ -1,0 +1,65 @@
+{
+ "domain": "titanfarms.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe card: h1 in div.text; photo in div.leftInfo div.topWrap img; Serves/Prep/Cook in div.infoList p.info; ingredients in div.content.ingredients as ul > li, sometimes with a loose p row; method in the other div.content. No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.content.ingredients"
+  ],
+  "rows": "p, li",
+  "heading_regex": "^\\s*([^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipeContent div.content:not(.ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipePage div.text h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.leftInfo div.topWrap img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.leftInfo div.topWrap img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.infoList p.info:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.infoList p.info:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.infoList p.info:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook Time:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "domain": "blackface.co.uk",
+ "version": 1,
+ "notes": "WordPress theme bdsdigital-base2016, no JSON-LD on 109 of 109 pages. Recipe text sits in section.entry-content: 'Serves N.' p, 'Ingredients:' p, ul lists with p group headings ('For the marinade:') between them, then 'Method:' p and ol; 11 pages have no ul and list ingredients as p elements between 'Ingredients:' and 'Method:'. Photo in entry-content on 9 of 109 pages (img.wp-post-image). No visible author byline; meta author 'The Blackface Team' only. 1 product-category listing page.",
+ "ingredients": {
+  "scope": [
+   "section.entry-content"
+  ],
+  "rows": "ul > li, p:-soup-contains('Ingredients') ~ p:not(:has(~ ul)):has(~ p:-soup-contains('Method'))",
+  "headings": "p:is(:has(+ ul), :has(+ br + ul)):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "section.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s*\\.\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.entry-content p:-soup-contains('Serves')",
+    "section.entry-content p:-soup-contains('Makes')"
+   ],
+   "strip": "\\s*\\.\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "section.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "section.entry-content p:-soup-contains('Courtesy of')"
+   ],
+   "strip": "^.*?Courtesy of\\s*[\"“]?|[\"”]?\\.?\\s*$",
+   "many": true
+  }
+ }
+}

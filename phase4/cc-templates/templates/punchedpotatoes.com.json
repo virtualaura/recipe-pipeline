@@ -1,0 +1,58 @@
+{
+ "domain": "punchedpotatoes.com",
+ "version": 1,
+ "notes": "Static blog, no JSON-LD; 58 of 58 saved pages have div.singlepagecontent, span.yield and a.postTitle. Ingredients are ul li after h3 'Ingredients (...)'; group headings are a p directly before each ul ('For the Steaks'). The h3 'Ingredients' span.yield holds servings or, on some pages, a time ('2.5 hours'); the h3 'Instructions' span holds the time. Photos are the img in div.singlepagecontent; no author or credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.singlepagecontent"
+  ],
+  "rows": "ul > li",
+  "headings": "p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.singlepagecontent h3:-soup-contains('Instructions') ~ *",
+   "div.singlepagecontent"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.postheader a.postTitle"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.singlepagecontent img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.singlepagecontent img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h3:-soup-contains('Ingredients') span.yield"
+   ],
+   "drop": "(?i)^[\\d.,\\s/-]*(?:hours?|hrs?|minutes?|mins?)\\b.*$"
+  },
+  "total_time": {
+   "css": [
+    "h3:-soup-contains('Instructions') span"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

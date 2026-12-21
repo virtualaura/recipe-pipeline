@@ -1,0 +1,75 @@
+{
+ "domain": "countrygrocer.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in ul.ingredient-wrap: label.fl-ing rows, span.ingredient-heading group headings. Author in div.recipe-by ('Recipe by Chef X'). Photo img[itemprop=image] in div.recipe-image. Times and yield in itemprop spans; yield on 124 of 252 pages. No photo credit marker on 252 of 252 pages. 'Recipe courtesy of' on 1 of 252 pages.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredient-wrap"
+  ],
+  "rows": "label.fl-ing",
+  "headings": "span.ingredient-heading"
+ },
+ "method": {
+  "css": [
+   "li[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-by"
+   ],
+   "strip": "^\\s*Recipe by\\s+(?:Chef\\s+)?"
+  },
+  "servings": {
+   "css": [
+    "span#yieldSpan[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span#prepMinsSpan[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span#cookMinsSpan[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span#totalMinsSpan[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "span:-soup-contains('Recipe courtesy of')"
+   ],
+   "strip": "^.*?Recipe courtesy of\\s+(?:Chef\\s+)?|,.*$",
+   "many": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "domain": "shepaused4thought.com",
+ "version": 1,
+ "notes": "WP Recipe Maker card on 86 of 91 pages: rows li.wprm-recipe-ingredient, headings .wprm-recipe-group-name. 5 pages have no card: animal-cracker-soup, wild-about-watermelon, methods-madness class 11 and nectarine-salsa print ingredients in post-body ul lists, taken only from a ul holding a measure word so fact and tip lists are left out; colossal-chicken-veggie-tower prints them in paragraphs and gives no rows. nectarine-salsa holds several ingredients per li at br; split_br is off because it splits card rows at span lines, so that page gives 3 multi-ingredient rows. Author: post byline span.entry-author-name plus card span.wprm-recipe-author; byline absent on some pages (stuffed-figs). The card author slot also holds origins: 'Adapted from X' and 'Courtesy of X' go to recipe_source, 'Name - Book Cookbook' splits to author and recipe_book. Servings on 27 of 86 card pages. image_credit declared absent: 'Photo by' appears on 5 of 91 pages by count and 'Image by' on 4, but no element in div.entry-content holds either phrase as its own text on the 4 pages probed.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul:has(> li:is(:-soup-contains(' cup'), :-soup-contains('tablespoon'), :-soup-contains('teaspoon'), :-soup-contains(' oz'), :-soup-contains('ounce'), :-soup-contains('olive oil'))) > li",
+  "headings": ".wprm-recipe-group-name",
+  "skip": "^Ingredients:?$",
+  "row_strip": "^[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name, span.wprm-recipe-author"
+   ],
+   "many": true,
+   "strip": "^Recipe by\\s+|,\\s*first printed.*$|\\s+-\\s+[^-]*Cookbook$",
+   "drop": "(?i)^(?:loosely\\s+)?adapted from|^courtesy of"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "span.wprm-recipe-author:-soup-contains('dapted from'), span.wprm-recipe-author:-soup-contains('ourtesy of')"
+   ],
+   "many": true,
+   "strip": "(?i)^(?:loosely\\s+)?adapted from\\s+|^courtesy of\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "span.wprm-recipe-author:-soup-contains('Cookbook')"
+   ],
+   "strip": "^.*\\s-\\s+",
+   "absent_if_unmatched": true
+  }
+ }
+}

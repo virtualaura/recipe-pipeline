@@ -1,0 +1,53 @@
+{
+ "domain": "familylife.org",
+ "version": 1,
+ "notes": "WordPress WPBakery, no JSON-LD on 607 pages. Recipe body is a div.wpb_text_column.white: p group headings ('Salad-'), ul lists, p 'Method-' then method paragraphs. Recipe photo is div#main img.vc_single_image-img; 30 of 607 pages show the generic nicks_picks_image.jpg placeholder.",
+ "ingredients": {
+  "scope": [
+   "div#main div.wpb_text_column.white"
+  ],
+  "rows": "ul li",
+  "headings": "p:has(+ ul):not(:-soup-contains('. '))"
+ },
+ "method": {
+  "css": [
+   "div#main div.wpb_text_column.white"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "^(Nick[’']s Picks|Audrey[’']s Desserts First):\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div#main img.vc_single_image-img:not([src*='nicks_picks_image'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#main img.vc_single_image-img:not([src*='nicks_picks_image'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#main div.wpb_text_column.white p:-soup-contains('Serves'):not(:-soup-contains('. '))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

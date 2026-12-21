@@ -1,0 +1,53 @@
+{
+ "domain": "masterbuilt.com",
+ "version": 1,
+ "notes": "Shopify recipe blog (en, en-ca, es paths). Recipe card: header#recipe masthead (author, h1, Serves, Cook Time) then section.m-ingredients with one li.mt-8 per group (first child = group name, e.g. 'Main'), rows in ul > li. Instructions in [class*=m-instructions]. 58 of 234 pages add a story masthead (header.c-masthead-recipe-story) with a second h1. section.m-ingredients is empty on 9 of 234 pages (site omission).",
+ "ingredients": {
+  "scope": [
+   "section.m-ingredients"
+  ],
+  "rows": "li.mt-8 > ul > li",
+  "headings": "li.mt-8 > :first-child"
+ },
+ "method": {
+  "css": [
+   "[class*=m-instructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header#recipe h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header#recipe div.flex.items-center.gap-4 span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "header#recipe span:-soup-contains('people')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header#recipe img:not(div.flex.items-center.gap-4 img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header#recipe img:not(div.flex.items-center.gap-4 img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

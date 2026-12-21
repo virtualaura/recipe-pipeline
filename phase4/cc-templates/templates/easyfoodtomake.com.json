@@ -1,0 +1,49 @@
+{
+ "domain": "easyfoodtomake.com",
+ "version": 1,
+ "notes": "No recipe card and no JSON-LD on 60 of 60 pages (tasty string present but no tasty-recipes element). Ingredients are free post content in div.dynamic-entry-content. Layout A (about 28 of 60): h2 'Ingredients You'll Need' then ul li rows, h3 group headings, ol method. Layout B (about 22 of 60): p>strong heading containing 'Ingredient' then one ul per ingredient, rows 'Name (qty): description'; section ends at the next p>strong heading. Byline div.gb-element-e5bbe252 'Author: Natalie Published: ...' on 55 of 55. Featured image img.wp-post-image on 55 of 55. No servings and no image credit on sampled pages. Pages whose ingredient heading lacks the word 'Ingredient' (cornbread 'Your Pantry Staples') or that list ingredients as '*' lines in p (soup, fritters, crispy-chicken-asparagus) give no or partial rows.",
+ "ingredients": {
+  "scope": [
+   "div.dynamic-entry-content"
+  ],
+  "rows": "div.dynamic-entry-content > h2:-soup-contains(Ingredient) ~ ul:not(h2:-soup-contains(Ingredient) ~ h2 ~ ul):not(:-soup-contains('For the')) li, div.dynamic-entry-content > h2:-soup-contains(Ingredient) ~ ul:-soup-contains('For the') ~ p:not(h2:-soup-contains(Ingredient) ~ h2 ~ p), div.dynamic-entry-content > p:has(> strong:-soup-contains(Ingredient)) ~ ul:not(p:has(> strong:-soup-contains(Ingredient)) ~ p:has(> strong) ~ ul) li",
+  "headings": "div.dynamic-entry-content > h2:-soup-contains(Ingredient) ~ h3:not(h2:-soup-contains(Ingredient) ~ h2 ~ h3), div.dynamic-entry-content > h2:-soup-contains(Ingredient) ~ ul:not(h2:-soup-contains(Ingredient) ~ h2 ~ ul):-soup-contains('For the') > li"
+ },
+ "method": {
+  "css": [
+   "div.dynamic-entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.gb-element-e5bbe252"
+   ],
+   "strip": "^\\s*Author:\\s*|\\s*Published:.*$"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": []
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

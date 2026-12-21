@@ -1,0 +1,49 @@
+{
+ "domain": "nutritionhealthreview.com",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD. Recipe in an accordion: first item Ingredients, then Directions, then Nutrition.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-accordion-item:has(> .elementor-tab-title:-soup-contains('Ingredients')) > .elementor-tab-content",
+   "div.elementor-accordion > div.elementor-accordion-item:first-child > .elementor-tab-content"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "skip": "^\\s*(?:Servings?\\b|Serves\\b|Makes\\b|Yield)",
+  "row_strip": "^[\\s•·\\-–]+"
+ },
+ "method": {
+  "css": [
+   "div.elementor-accordion-item:has(> .elementor-tab-title:-soup-contains('Directions')) > .elementor-tab-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*Nutrition Health Review\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-63c179f img:not([data-src*='/2021/06/Recipes']):not([src*='/2021/06/Recipes'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-accordion-item:has(> .elementor-tab-title:-soup-contains('Ingredients')) > .elementor-tab-content p:is(:-soup-contains('Serving'), :-soup-contains('Serves'))"
+   ]
+  }
+ }
+}

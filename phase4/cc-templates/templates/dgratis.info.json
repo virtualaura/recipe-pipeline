@@ -1,0 +1,74 @@
+{
+ "domain": "dgratis.info",
+ "version": 1,
+ "notes": "Newspaper-theme WordPress blog (td-post-content), no JSON-LD and no recipe plugin on 176 of 176 pages. Ingredients are free post text between an 'Ingredients' label and a method label (Instructions/Directions/Method/Preparation/How to prepare): <p> blocks split at <br> (most pages), pasted Facebook <div dir=auto> blocks, or h2 + ul/ol (div.entry-content). Rows = blocks from the Ingredients label to the first method label after it; the first method-label <p> with <br> is included because the last group often shares it ('8-10 ice cream cones<br>Directions:'). Method lines in that block leak as rows on some pages. 'For the X:' lines are group headings. Author 'jimmy' in the byline on 175 of 175 recipe pages. Featured photo on 169 of 175; the 6 others have no photo in the post. Servings/Prep/Cook/Total labels in post text on 51 of 175. No image credit, category or source printed.",
+ "ingredients": {
+  "scope": [
+   "div.td-post-content"
+  ],
+  "rows": ":is(div.td-post-content, div.entry-content) > :is(p,div,ul,ol):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')):not(:has(h2,h3,h4,ul,ol,p)), :is(div.td-post-content, div.entry-content) > :is(p,div,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')):not(:has(h2,h3,h4,ul,ol,p)) ~ :is(p,div,ul,ol):has(~ :is(p,div,h2,h3,h4,ol):is(:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS'),:-soup-contains('irections'),:-soup-contains('IRECTIONS'),:-soup-contains('ethod:'),:-soup-contains('METHOD'),:-soup-contains('reparation:'),:-soup-contains('reparation :'),:-soup-contains('ethod :'),:-soup-contains('How to prepare'),:-soup-contains('How to make'),:-soup-contains('nstrucciones')):not(:has(h2,h3,h4,ul,p))):not(:is(div.td-post-content, div.entry-content) > :is(p,div,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')):not(:has(h2,h3,h4,ul,ol,p)) ~ :is(p,div,h2,h3,h4,ol):is(:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS'),:-soup-contains('irections'),:-soup-contains('IRECTIONS'),:-soup-contains('ethod:'),:-soup-contains('METHOD'),:-soup-contains('reparation:'),:-soup-contains('reparation :'),:-soup-contains('ethod :'),:-soup-contains('How to prepare'),:-soup-contains('How to make'),:-soup-contains('nstrucciones')):not(:has(h2,h3,h4,ul,p)) ~ *), :is(div.td-post-content, div.entry-content) > :is(p,div,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')):not(:has(h2,h3,h4,ul,ol,p)) ~ p:has(br):is(:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS'),:-soup-contains('irections'),:-soup-contains('IRECTIONS'),:-soup-contains('ethod:'),:-soup-contains('METHOD'),:-soup-contains('reparation:'),:-soup-contains('reparation :'),:-soup-contains('ethod :'),:-soup-contains('How to prepare'),:-soup-contains('How to make'),:-soup-contains('nstrucciones')):not(:is(div.td-post-content, div.entry-content) > :is(p,div,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')):not(:has(h2,h3,h4,ul,ol,p)) ~ :is(p,div,h2,h3,h4,ol):is(:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS'),:-soup-contains('irections'),:-soup-contains('IRECTIONS'),:-soup-contains('ethod:'),:-soup-contains('METHOD'),:-soup-contains('reparation:'),:-soup-contains('reparation :'),:-soup-contains('ethod :'),:-soup-contains('How to prepare'),:-soup-contains('How to make'),:-soup-contains('nstrucciones')):not(:has(h2,h3,h4,ul,p)) ~ *)",
+  "split_br": true,
+  "heading_regex": "(?i)^\\W*(?!ingredients\\b|instructions\\b|directions\\b|method\\b|preparation\\b|notes?\\b|optional\\b)((?:for )?[^:]{2,40}?)\\s*:\\s*$",
+  "skip": "^\\W*(ingredients|instructions|directions|method|instrucciones|preparation)\\W*:?\\W*$|^\\d\\ufe0f?\\u20e3|^\\W*(?:step \\d+\\b|prep time\\s*:|cook(?:ing)? time\\s*:|total time\\s*:|kcal\\s*:|calories\\s*:|servings\\s*:)|^(?![\\W]*[\\d½¼¾⅓⅔])[^\\n]{90,}[.!]$"
+ },
+ "method": {
+  "css": [
+   ":is(div.td-post-content, div.entry-content) > :is(p,div,h2,h3,h4):is(:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS'),:-soup-contains('irections'),:-soup-contains('IRECTIONS'),:-soup-contains('ethod:'),:-soup-contains('METHOD'),:-soup-contains('reparation:'),:-soup-contains('reparation :'),:-soup-contains('ethod :'),:-soup-contains('How to prepare'),:-soup-contains('How to make'),:-soup-contains('nstrucciones')):not(:has(h2,h3,h4,ul,p)) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.td-post-header div.td-post-author-name a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.td-post-featured-image img",
+    "div.td-post-content img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.td-post-featured-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.td-post-content :is(li,p):-soup-contains('Servings:')"
+   ],
+   "strip": "^.*?Servings:\\s*|\\s*(?:\\||\\b(?:Kcal|Calories|Prep|Cook|Total)\\b).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.td-post-content :is(li,p):-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*(?:\\||\\b(?:Kcal|Calories|Servings|Cook|Total|Chill|Refrig)\\b).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.td-post-content :is(li,p):-soup-contains('Cooking Time:')",
+    "div.td-post-content :is(li,p):-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?Cook(?:ing)? Time:\\s*|\\s*(?:\\||\\b(?:Kcal|Calories|Servings|Total|Chill|Refrig)\\b).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.td-post-content :is(li,p):-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?Total Time:\\s*|\\s*(?:\\||\\b(?:Kcal|Calories|Servings)\\b).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

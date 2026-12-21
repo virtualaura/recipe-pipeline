@@ -1,0 +1,50 @@
+{
+ "domain": "eating-normal.com",
+ "version": 1,
+ "notes": "Weebly blog. Posts from 2020-2021 print ingredients as ul > li inside the div.paragraph that contains 'Ingredients' (10 of 119 pages give rows). Posts from 2022 on have no visible ingredient list in saved HTML; the recipe card exists only as JSON-LD (103 pages carry JSON-LD), which ingredient scope cannot read, so they give no rows. Archive and previous/N pages with more than one div.blog-post are listings and are excluded by the scope. No visible author byline, servings or photo credit on 3 of 3 probed posts; author name appears only in JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "div#wsite-content:not(:has(div.blog-post ~ div.blog-post)) div.blog-content div.paragraph:-soup-contains('Ingredients')"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "div#wsite-content:not(:has(div.blog-post ~ div.blog-post)) div.blog-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#wsite-content:not(:has(div.blog-post ~ div.blog-post)) h2.blog-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#wsite-content:not(:has(div.blog-post ~ div.blog-post)) div.blog-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#wsite-content:not(:has(div.blog-post ~ div.blog-post)) div.blog-content img"
+   ],
+   "take": "attr:alt",
+   "drop": "^Picture$",
+   "absent_if_unmatched": true
+  }
+ }
+}

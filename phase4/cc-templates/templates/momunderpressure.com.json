@@ -1,0 +1,96 @@
+{
+ "domain": "momunderpressure.com",
+ "version": 1,
+ "notes": "Two layouts on 90 pages: WPRM card on 34 pages (JSON-LD 34), plain WordPress post with lists in div.entry-content on 56. WPRM: rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name, name from the card (.wprm-recipe-name, differs from h1 on the soy chorizo tacos page). Plain posts: rows ul > li inside div.entry-content, groups from h2-h6 or a paragraph with no full stop directly before a ul; one page (curried-cauliflower-soup) has no ul and holds the rows in two br-separated paragraphs after the h3. Author: no byline on the page; 'Michele' appears only in the footer copyright and sidebar bio, wprm-recipe-author on 0 of 90, so author is declared absent. Servings and times: taken only from the WPRM card; 'Serves' on 1 of 90, in a WPRM instruction step on the pumpkin lasagna page. No recipe_source, recipe_book or image credit text: 'adapted from', 'recipe from', 'courtesy', 'Recipe by', 'Inspired by', 'Reprinted', 'Photo by', 'Photo credit' on 0 of 90. Image: .wprm-recipe-image img, else first image in div.entry-content; the sidebar bio photo is outside that scope.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul > li, div.entry-content:not(:has(ul > li)) > h3 + p, div.entry-content:not(:has(ul > li)) > h3 + p + p",
+  "headings": ".wprm-recipe-group-name, h2, h3, h4, h5, h6, p:has(+ ul):not(:-soup-contains('.'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > ul ~ p, div.entry-content > ul ~ ol > li, div.entry-content:not(:has(ul > li)) > h3 ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

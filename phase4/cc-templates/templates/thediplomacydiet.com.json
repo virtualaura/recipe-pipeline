@@ -1,0 +1,70 @@
+{
+ "domain": "thediplomacydiet.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD, no plugin. Ingredients are li rows in div.col-md-4.single_recipe_sidebar under an 'Ingredients' heading; method is an ol in div.col-md-8; name in div.col-md-8 > h2; a p holds 'Serves: N | X Minute Prep Time | Y Minutes to Cook' as separate child elements; main photo in div.larg_img img. No author byline on sampled pages. Sub-groups like 'Toppings:' are plain li rows.",
+ "ingredients": {
+  "scope": [
+   "div.single_recipe_sidebar"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*(?:For the\\s+)?([A-Za-z][A-Za-z &'-]{1,30}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.col-md-8 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.col-md-8 > h2",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Diplomacy Diet$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.col-md-8 p:-soup-contains('Serves') > :-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*:?\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.col-md-8 p:-soup-contains('Serves') > :-soup-contains('Prep')"
+   ],
+   "strip": "\\s*Prep Time\\s*$",
+   "drop": "^(?:0+\\s*Minutes?)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.col-md-8 p:-soup-contains('Serves') > :-soup-contains('Cook')"
+   ],
+   "strip": "\\s*to Cook\\s*$",
+   "drop": "^(?:0+\\s*Minutes?)?$"
+  },
+  "image_url": {
+   "css": [
+    "div.larg_img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.larg_img img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "littlefatboy.com",
+ "version": 1,
+ "notes": "Kirby-style custom site. Ingredients in div.typeset.ingredients as p rows, grouped by div.block-type-heading blocks; hero image in section.title-block; author in span.author ('–Frankie'); yield, time and category in span.yield, span.time, span.category.",
+ "ingredients": {
+  "scope": [
+   "div.typeset.ingredients:not(.quick-ingredients):not(.quick-ingredients *)"
+  ],
+  "rows": "p, li",
+  "headings": "div.block-type-heading",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-body div.typeset:not(.ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.title-block h1"
+   ],
+   "strip": "\\s*\\|\\s*Open Source Recipe\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "section.title-block span.author"
+   ],
+   "strip": "^[–—-]\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.yield"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.title-block img"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "span.category"
+   ],
+   "strip": "^.*·\\s*in\\s+"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

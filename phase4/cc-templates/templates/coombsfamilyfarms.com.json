@@ -1,0 +1,100 @@
+{
+ "domain": "coombsfamilyfarms.com",
+ "version": 1,
+ "notes": "98 WordPress recipe posts with no recipe plugin and no JSON-LD. The article body section.entry-content holds a free-form label such as Ingredients followed by p rows or ul rows, then a label such as Directions, or method prose with no label. No page has an author byline element; pages by a named author carry a 'Made for' line. Reprinted and Excerpted occur on 0 of 98 pages, so recipe_book is declared absent.",
+ "ingredients": {
+  "scope": [
+   "section.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') ~ p:not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','Preheat','In a ')):not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') ~ :is(ol,:is(h2,h3,h4,h5,h6,p):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','Preheat','In a ')) ~ p), :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') ~ :is(ol,:is(h2,h3,h4,h5,h6,p):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','Preheat','In a ')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') ~ p:not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','Preheat','In a ')):not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') ~ :is(ol,:is(h2,h3,h4,h5,h6,p):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','Preheat','In a ')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') ~ :is(ol,:is(h2,h3,h4,h5,h6,p):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','Preheat','In a ')) ~ p), p:-soup-contains('Ingredients','INGREDIENTS'):has(br):not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Preheat')), p:-soup-contains('Sauce:','Glaze:','Dressing:','Marinade:','Frosting:','Topping:','Filling:','Crust:'):has(br):not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Preheat')), ul li",
+  "headings": ":is(h2,h3,h4,h5,h6):not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','Ingredients','INGREDIENTS')), :is(h2,h3,h4,h5,h6):-soup-contains(' Ingredients','Ingredients for','Ingredients For')",
+  "split_br": true,
+  "heading_regex": "^(?!(?:INGREDIENTS|Ingredients)\\s*:?\\s*$)(For\\b.*?|.*:)\\s*:?$",
+  "skip": "^(?:\\*?Makes|Serves|Servings|Yields?)\\b|^_+$|^(?:INGREDIENTS|Ingredients)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "section.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.entry-content > :is(p,h2,h3,h4,h5,h6):-soup-contains('Made for')"
+   ],
+   "strip": "^Made for\\b.*?\\bby\\b\\s*",
+   "drop": ".{80,}|^Made for",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.entry-content > :is(p,h2,h3,h4):-soup-contains('Serves','Servings','Makes','Yield')"
+   ],
+   "strip": "^\\*\\s*|^Original Recipe.*?:\\s*|\\s*(?:Prep|Cook|Total) Time.*$",
+   "drop": ".{60,}"
+  },
+  "image_url": {
+   "css": [
+    "section.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "section.entry-content > p:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photo(?:\\s+by|\\s+credit|\\s+courtesy of)?\\s*:?\\s*|\\s*\\.\\s*$",
+   "drop": ".{60,}",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.entry-content > :is(p,h3,h4):-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*:\\s*|\\s*(?:Cook|Total) Time.*$",
+   "drop": ".{40,}",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "section.entry-content > :is(p,h3,h4):-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time\\s*:\\s*|\\s*(?:Prep|Total) Time.*$",
+   "drop": ".{40,}|^N/?A$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "section.entry-content > :is(p,h3,h4):-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time\\s*:\\s*|\\s*(?:Prep|Cook) Time.*$",
+   "drop": ".{40,}",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "section.entry-content > :is(p,h3,h4):-soup-contains('Original Recipe','dapted from','courtesy of','nspired by'):not(:-soup-contains('Photo'))"
+   ],
+   "strip": "^.*?(?:Original Recipe from|[Aa]dapted from|courtesy of|[Ii]nspired by)\\s*|\\s*:?\\s*(?:Makes|Serves|Yield).*$|\\.\\s.*$|\\s*[:.]\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

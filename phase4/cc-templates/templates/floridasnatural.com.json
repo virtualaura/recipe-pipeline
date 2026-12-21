@@ -1,0 +1,62 @@
+{
+ "domain": "floridasnatural.com",
+ "version": 1,
+ "notes": "Drupal recipe nodes, no JSON-LD on 235 pages. Title in article.recipe h2.green; intro, ingredient list and (on some pages) instructions sit in div.field--name-field-right-column-text, ingredients in the ul(s) after h3 'Ingredients' and before h3 'Instructions'. Recipe photo is the only img inside article.recipe.",
+ "ingredients": {
+  "scope": [
+   "article.recipe div.field--name-field-right-column-text"
+  ],
+  "rows": "ul:not(h3:-soup-contains('Instruction') ~ ul) li",
+  "headings": "h3:not(:-soup-contains('What')):not(:-soup-contains('Instruction')):not(:-soup-contains('Ingredients'):not(:-soup-contains(' '))):not(h3:-soup-contains('Instruction') ~ h3), p:has(> strong):-soup-contains('For the'):not(h3:-soup-contains('Instruction') ~ p)"
+ },
+ "method": {
+  "css": [
+   "article.recipe div.field--name-field-right-column-text h3:-soup-contains('Instruction') ~ ul",
+   "article.recipe div.field--name-field-right-column-text h3:-soup-contains('Instruction') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe h2.green",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe div.field--name-field-right-column-text p:-soup-contains('Serves')",
+    "article.recipe div.field--name-field-right-column-text p:-soup-contains('Makes')",
+    "article.recipe div.field--name-field-right-column-text p:-soup-contains('Yield')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.recipe img[src*='/sites/default/files/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.recipe img[src*='/sites/default/files/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article.recipe div.field--name-field-right-column-text p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^\\s*Recipe from\\s*:?\\s*|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

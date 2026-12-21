@@ -1,0 +1,105 @@
+{
+ "domain": "fitmomjourney.com",
+ "version": 1,
+ "notes": "109 saved pages: 98 Mediavine Create cards (section.mv-create-card), 9 EasyRecipe cards (div.easyrecipe), 2 roundup pages with no card. Ingredient group headings are plain li rows ('For The Cake Sandwiches:'), tagged by heading_regex. 7 of 98 mv-create cards have no card image; image falls back to the first site wp-image photo in entry-content. 3 of 98 mv-create cards have no div.mv-create-copy and no visible byline, so author is absent. No image credit, source or book notice found on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.easyrecipe div.ERSIngredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4",
+  "heading_regex": "^(?i)((?:for|to make) (?:the )?[a-z][^\\d,]{1,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions",
+   "div.easyrecipe div.ERSInstructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h1.mv-create-title",
+    "section.mv-create-card h2.mv-create-title",
+    "div.easyrecipe .ERSName",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.mv-create-card div.mv-create-copy",
+    "div.easyrecipe span[itemprop=author]"
+   ],
+   "strip": "^\\s*©\\s*"
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-yield span.mv-create-time-format",
+    "div.easyrecipe span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format",
+    "div.easyrecipe time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format",
+    "div.easyrecipe time[itemprop=cookTime]"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format",
+    "div.easyrecipe time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine",
+    "div.easyrecipe span[itemprop=recipeCuisine]"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category",
+    "div.easyrecipe span[itemprop=recipeCategory]"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "div.entry-content img[class*='wp-image-'][src*='fitmomjourney.com/wp-content/uploads/']:not([src*='Coupon'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

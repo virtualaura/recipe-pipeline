@@ -1,0 +1,82 @@
+{
+ "domain": "meranermuehle.it",
+ "version": 1,
+ "notes": "Shopware shop with recipe pages under /private/en/. Ingredients in table.table.ingredients inside div.recipe-ingredients; one tr per row (quantity, unit, name cells); group headings are tr with td.ingredient-name.title, some pages carry a '-' title row. Times in div.recipe-infos (Total time, Baking/cooking time, Rest time). Yield line is div.mb-4 under the Ingredients h2. Collaborator shown as h3 'In collaboration with ...' under h1. Recipe photo in div.recipe-detail-main gallery; og:image is the site logo. Product pages (flour, almonds) have no ingredient table.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients table.table.ingredients"
+  ],
+  "rows": "tr:not(:has(td.title))",
+  "headings": "tr:has(td.title)",
+  "skip": "^\\s*-?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail-main h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.product-detail-buy h3:-soup-contains('collaboration with')"
+   ],
+   "strip": "^.*?collaboration with\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-ingredients > div.mb-4"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-infos > *:-soup-contains('Total time') > *:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-infos > *:-soup-contains('Baking/cooking') > *:last-child"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-infos > *:-soup-contains('Rest time') > *:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-detail-main img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-detail-main img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-category-label ~ * a"
+   ],
+   "drop": "^\\d+\\s*-",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

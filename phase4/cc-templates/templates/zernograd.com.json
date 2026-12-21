@@ -1,0 +1,80 @@
+{
+ "domain": "zernograd.com",
+ "version": 1,
+ "notes": "Static recipe pages (site name ВКУСНЫЕ ЗАМЕТКИ), no JSON-LD. Ingredients in ul.ing-list > li (span[itemprop=recipeIngredient]); group headings are li rows ending in ':'. Hero photo img in div.recipe-hero div.photo. div.statbar holds Подготовка/Готовка/Всего/Порций; cuisine link /cuisines/, course link /courses/ in breadcrumb. Порций absent on 40 of 125 pages. No author or image credit shown ('Автор' on 0 of 125 pages).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-body ul.ing-list"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*((?:Для|For) [^–:]{2,40}|[^–:]{2,60}(?=:\\s*$)):"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero div.photo img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-hero div.photo img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.statbar > :has(> :-soup-contains('Порций')) > :last-child"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.statbar > :has(> :-soup-contains('Подготовка')) > :last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.statbar > :has(> :-soup-contains('Готовка')) > :last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.statbar > :has(> :-soup-contains('Всего')) > :last-child"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.intro a[href*='/cuisines/']"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.intro a[href*='/courses/']"
+   ],
+   "many": true
+  }
+ }
+}

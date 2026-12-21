@@ -1,0 +1,72 @@
+{
+ "domain": "potatoes.com",
+ "version": 1,
+ "notes": "YOOtheme ZOO cookbook layout on 72 of 72 pages, no JSON-LD. Ingredients are li rows in div.element-text inside div.pos-directions; group headings are li lines ending in a colon (Mushroom Marinade:). Rows are ul > li because potato-dips-and-seasonings puts method steps in ol li inside the same element. Method in div.element-textarea. Photo in div.pos-media div.element-image img on 72 of 72. 'By:' credit li on 62 of 72 (author_name). 'Serves:' li on 66 of 72. 'Prep:'/'Cook:' li on 10 of 72. No image credit, no recipe source or book wording found on 72 of 72.",
+ "ingredients": {
+  "scope": [
+   "div.pos-directions div.element-text"
+  ],
+  "rows": "ul > li",
+  "heading_regex": "^\\s*([^\\d][^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.pos-directions div.element-textarea"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pos-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.element:-soup-contains('By:')"
+   ],
+   "strip": "^\\s*By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "li.element:-soup-contains('Serves:')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.element:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.element:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.pos-media div.element-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pos-media div.element-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.element-itemcategory a"
+   ],
+   "many": true
+  }
+ }
+}

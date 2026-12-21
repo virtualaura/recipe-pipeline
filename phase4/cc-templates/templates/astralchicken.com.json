@@ -1,0 +1,64 @@
+{
+ "domain": "astralchicken.com",
+ "version": 1,
+ "notes": "WordPress theme without JSON-LD. Recipe card div#recipesIngredientsMethod holds div.ing-wrap (ul > li rows, strong group headings) and div.mtd-wrap (method). Title in h2.recipe-entry-title; times and servings in div.rcp-time-servers; photo is img.wp-post-image in div.thumbnail. 8 of 424 pages are recipes_categories listings without the card.",
+ "ingredients": {
+  "scope": [
+   "div#recipesIngredientsMethod"
+  ],
+  "rows": "div.ing-wrap",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "heading_regex": "^\\s*(?!Ingredients\\s*:)([^\\d½¼¾⅓⅔][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#recipesIngredientsMethod div.mtd-wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rcp-serves div.rcp-time-value"
+   ],
+   "drop": "^\\W*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.rcp-prep-time div.rcp-time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.rcp-cook-time div.rcp-time-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article div.thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article div.thumbnail img.wp-post-image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

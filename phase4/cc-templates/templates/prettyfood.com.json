@@ -1,0 +1,53 @@
+{
+ "domain": "prettyfood.com",
+ "version": 1,
+ "notes": "WordPress Genesis blog, no recipe plugin, no JSON-LD. Recipe text sits in div.pf-content: a bold 'Ingredients:' paragraph, ul lists (optionally under bold sub-headings like 'For the filling for apples'), then a bold 'Directions:' paragraph and prose. 1474 of 1810 pages are image attachment pages (type-attachment) with no recipe; 292 recipe posts carry 'Ingredients:', 44 more use a split 'Ingredients :' heading. No visible byline (header shows title and date only on 2 of 2 checked), no servings or times fields.",
+ "ingredients": {
+  "scope": [
+   "article.type-post div.pf-content"
+  ],
+  "rows": "ul > li, p:has(> br):has(> b:-soup-contains('Ingredients'), > strong:-soup-contains('Ingredients')), p:has(> b:-soup-contains('Ingredients'), > strong:-soup-contains('Ingredients')):not(:has(> br)):not(:has(+ ul)) ~ p, p:has(> img):has(> b:-soup-contains('Ingredients'), > strong:-soup-contains('Ingredients')):not(:has(+ ul)) ~ p",
+  "split_br": true,
+  "heading_regex": "^\\s*(Ingredients)\\s*:?\\s*$",
+  "headings": "p:has(> b, > strong):not(:has(> br):has(> b:-soup-contains('Ingredients'), > strong:-soup-contains('Ingredients')))",
+  "skip_groups": "^\\s*(Directions|Instructions|Method|Preparation|Supplies|Equipment|Tips|Notes)"
+ },
+ "method": {
+  "css": [
+   "article.type-post div.pf-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.type-post h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.type-post div.pf-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.type-post div.pf-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

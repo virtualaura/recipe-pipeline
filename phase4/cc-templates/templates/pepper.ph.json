@@ -1,0 +1,75 @@
+{
+ "domain": "pepper.ph",
+ "version": 1,
+ "notes": "Next.js streamed pages: the recipe body sits in div[hidden] fragments and the tail rows of an ingredient list (and sometimes whole group boxes) are streamed into separate div#S:n fragments after the main shell, so rows are taken from the whole body by the ingredient li class. Each group is a div.rounded-xl box with a div.font-headline heading ('Ingredients' when ungrouped); 8 of 519 pages use p.text-[15px] rows instead of li; FAQ boxes with '?' headings are excluded; 6 of 519 pages (content-gated or article-only) have no list. 171 of 519 pages have no credits block. Stats grid: Difficulty, Servings, Prep Time, Total Time; no Cook Time label on the site. Credits are buttons under the method; the first is the cook, the label under a name is usually an Instagram handle, occasionally a role ('cooking', 'photography').",
+ "ingredients": {
+  "scope": [
+   "body:has(li.border-brand-gray-200.py-2, div.rounded-xl p.text-\\[15px\\])"
+  ],
+  "rows": "li.border-brand-gray-200.py-2:not(div.rounded-xl:has(> div.font-headline:-soup-contains('?')) li), div.rounded-xl:not(:has(> div.font-headline:-soup-contains('?'))) p.text-\\[15px\\]",
+  "headings": "div.rounded-xl:has(ul.pt-ul-asterisk, p.text-\\[15px\\]):not(:has(> div.font-headline:-soup-contains('?'))) > div.font-headline"
+ },
+ "method": {
+  "css": [
+   "ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.full-bleed-x img.object-cover",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.full-bleed-x img.object-cover[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "section div.mb-4 > button div.font-headline"
+   ]
+  },
+  "image_credit": {
+   "css": [
+    "section div.mb-4 > button:has(div.text-xs:-soup-contains-own('photography')) div.font-headline"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.min-w-0:has(> div:-soup-contains-own('Servings')) > div.font-mono.text-brand-white"
+   ],
+   "drop": "^—$"
+  },
+  "prep_time": {
+   "css": [
+    "div.min-w-0:has(> div:-soup-contains-own('Prep Time')) > div.font-mono.text-brand-white"
+   ],
+   "drop": "^—$"
+  },
+  "total_time": {
+   "css": [
+    "div.min-w-0:has(> div:-soup-contains-own('Total Time')) > div.font-mono.text-brand-white"
+   ],
+   "drop": "^—$"
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "h1 + * a"
+   ],
+   "many": true
+  }
+ }
+}

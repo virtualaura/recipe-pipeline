@@ -1,0 +1,87 @@
+{
+ "domain": "cleverhousewife.com",
+ "version": 1,
+ "notes": "cleverhousewife.com, 75 saved pages: WP Recipe Maker card on 54, EasyRecipe card (div.easyrecipe, li.ingredient) on 20, no card on 1 (prickly-pear-pepper-jelly: only a shopping-list ul, left with no rows). WPRM groups via .wprm-recipe-group-name on 13 pages; EasyRecipe has no heading element, group headings are li rows ending in ':' (Guacamole: on santa-fe-steak-salad-taco-boats), tagged by heading_regex. Author: post byline span.entry-author-name (Emily Buys) on every page plus the card author (.wprm-recipe-author e.g. Laurel, Clever Housewife; .easyrecipe .author on some EasyRecipe pages), captured as a list. Image: .wprm-recipe-image img on WPRM; EasyRecipe cards show no photo, so the first wp-image in the post body (excluding the Disclosure.jpg banner) is taken. Servings on 45 of 74 card pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.easyrecipe div.ERIngredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "heading_regex": "^([A-Za-z][^:\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text, div.easyrecipe li.instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "div.easyrecipe .ERName",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name, .wprm-recipe-author, div.easyrecipe .author"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.easyrecipe span.yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time",
+    "div.easyrecipe time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time",
+    "div.easyrecipe time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time",
+    "div.easyrecipe time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content p img[class*='wp-image-']:not([alt='Disclosure'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content p img[class*='wp-image-']:not([alt='Disclosure'])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "domain": "wisconsincheese.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 750 pages; microformat/itemprop markup. Ingredients are span.p-ingredient[itemprop=recipeIngredient] in div.recipe-sidebar div.ingredient-section; group headings are h3.ingredient-heading; the div.ingredient-section--cheese block is a 'Proudly Wisconsin Badge' note with no rows. Author shown only as meta article:author 'Wisconsin Cheese Staff'.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-sidebar"
+  ],
+  "rows": "span.p-ingredient",
+  "headings": "div.ingredient-section:not(.ingredient-section--cheese) h3.ingredient-heading"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.p-name",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img.u-photo",
+    "img.u-photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.servings.cell"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.time.cell:has(:-soup-contains('Active'))"
+   ],
+   "strip": "^\\s*Active Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img.u-photo"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

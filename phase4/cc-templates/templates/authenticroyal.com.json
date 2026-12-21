@@ -1,0 +1,63 @@
+{
+ "domain": "authenticroyal.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, no recipe plugin. Ingredients are p rows under h3 Ingredients in the first column of div.mod-recipe-information; method in the second column. Header div.recipe-header-title holds h1 and three div.recipe-card-info-item: total time, cuisine, Serves. Hero photo is lazy (data-src) in div.recipe-header-img.",
+ "ingredients": {
+  "scope": [
+   "div.mod-recipe-information div.lg\\:flex > div:first-child"
+  ],
+  "rows": "p, li",
+  "headings": "h4",
+  "heading_regex": "^((?:For|To) [^\\d,]{2,40}?(?=:?$)|[A-Z][^\\d,:]{1,40}(?=:$)):?$"
+ },
+ "method": {
+  "css": [
+   "div.mod-recipe-information div.lg\\:flex > div:nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header-title div.recipe-card-info-item:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header-title div.recipe-card-info-item:nth-of-type(1)"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe-header-title div.recipe-card-info-item:nth-of-type(2)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-header-img img"
+   ],
+   "take": "attr:data-src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-header-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

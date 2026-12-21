@@ -1,0 +1,70 @@
+{
+ "domain": "quakeroats.ph",
+ "version": 1,
+ "notes": "One layout on 105 of 105 pages: div.ingridients ul.ingridients-list li.ingridient, method in div.procedures. Sections sit inside li.ingridient as own text plus ul or p on 14 of 105 pages, or as a flat row ending in a colon. Own text before a p has no line break, so the heading is glued to the first row; heading_regex tags it and keeps the row. 'Serves' rows in the ingredient list on 10 of 105 pages are the only servings. No author, photo credit, times, source or book on 105 of 105 pages (raw markers By, Author, Recipe by, Prep Time, Cook Time, Total Time, Recipe from, dapted from, courtesy). Every img.video has alt 'video' on 105 of 105 pages, not a description.",
+ "ingredients": {
+  "scope": [
+   "div.ingridients ul.ingridients-list"
+  ],
+  "rows": "li",
+  "split_br": true,
+  "skip": "^(?:Serves\\b|NOTE\\s*:)",
+  "heading_regex": "^((?i:Main Ingredients|Triple Chocolate Pancakes|Homemade Chocolate Sauce|Buko Pandan Pancakes|Chai Tea Pancakes|Oats Crust|Caramelized Bananas|Cream Cheese Batter|Cream Cheese Frosting|Streusel|Marinade|Egg wash|Sesame Chicken|Garlic Mushrooms|Sushi Oats|Garnish|Toppings \\(optional\\)|For Baked|For No Bake|To serve|Turmeric Oats|TexMex Oats|Mexican Beef|DIY Salsa)|[^:]{2,40}(?=:\\s*$))(?::?\\s*$|\\s+\\S)"
+ },
+ "method": {
+  "css": [
+   "div.procedures div.procedure-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-details-image-container h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-details-image-container img.video"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingridients li:not(:has(li)):-soup-contains('Serves')"
+   ],
+   "strip": "^NOTE\\s*:\\s*|\\.\\s.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

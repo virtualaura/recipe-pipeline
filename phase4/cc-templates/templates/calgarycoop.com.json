@@ -1,0 +1,70 @@
+{
+ "domain": "calgarycoop.com",
+ "version": 1,
+ "notes": "WordPress theme, no recipe plugin; 225 pages. Ingredients appear twice (div.mobile-ingredients and div.desktop-ingredients); scope takes the desktop copy only. Each div.recipe-ingredients-section has an h4 heading ('Ingredients' or a group name such as 'Double stuffed potatoes'). Hero photo is div.image-container img.wp-post-image (150 of 150 tried pages); related-recipe images are excluded. Servings/times are labelled divs in div.recipe-details (servings 144 of 150). No author byline, no image credit on the 3 inspected pages or in any tried page.",
+ "ingredients": {
+  "scope": [
+   "div.desktop-ingredients div.recipe-ingredients"
+  ],
+  "rows": "ul.recipe-ingredients-list > li",
+  "headings": "div.recipe-ingredients-section > h4"
+ },
+ "method": {
+  "css": [
+   "[class*=nstruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hero-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.image-container img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image-container img.wp-post-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details div:-soup-contains('Servings'):not(:has(div))"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details div:-soup-contains('Prep Time'):not(:has(div))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details div:-soup-contains('Cook Time'):not(:has(div))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details div:-soup-contains('Total Time'):not(:has(div))"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  }
+ }
+}

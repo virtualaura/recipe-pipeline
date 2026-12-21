@@ -1,0 +1,58 @@
+{
+ "domain": "booths.co.uk",
+ "version": 1,
+ "notes": "No JSON-LD on 321 pages. Ingredients are li in #shoppingList ul.strip; group headings are li rows wrapped in u/strong or plain 'For the X' text. Hero img, servings and li.time sit in div.container.recipe.large (filled 150/150 on try). No author or image credit shown on the sampled pages; meta author is the web agency.",
+ "ingredients": {
+  "scope": [
+   "#shoppingList ul.strip"
+  ],
+  "rows": "li",
+  "headings": "li:has(> u), li:has(> strong), li:has(> b)",
+  "heading_regex": "^((?:For|To) (?:the )?[A-Za-z ]{2,40}):?$"
+ },
+ "method": {
+  "css": [
+   "#content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.container.recipe.large h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.container.recipe.large img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.container.recipe.large img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.container.recipe.large li:-soup-contains('serving')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.container.recipe.large li.time"
+   ],
+   "strip": "\\s*to prepare\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

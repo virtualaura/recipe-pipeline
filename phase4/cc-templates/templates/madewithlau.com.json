@@ -1,0 +1,80 @@
+{
+ "domain": "madewithlau.com",
+ "version": 4,
+ "notes": "Next.js site; each recipe page carries a print-only card (div.hidden.print:block) with h1 title, Prep/Cook/Total/Serves line and an Ingredients block under h2; rows are divs with amount and name spans; group headings are span-less divs (Sauce, Seasoning Ingredients). Author shown as Daddy Lau in the byline.",
+ "ingredients": {
+  "scope": [
+   "div.print\\:block div:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div:has(> span)",
+  "headings": "div > div:not(:has(span))"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.print\\:block h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.lg\\:grid a div.font-heading"
+   ],
+   "strip": "^By\\s+|\\s*·.*$"
+  },
+  "servings": {
+   "css": [
+    "div.print\\:block span:-soup-contains('Serves:')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.print\\:block span:-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.print\\:block span:-soup-contains('Cook:')",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook:\\s*",
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "div.print\\:block span:-soup-contains('Total:')"
+   ],
+   "strip": "^Total:\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "img[alt*='Daddy Lau']:not([alt='Daddy Lau'])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

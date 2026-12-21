@@ -1,0 +1,90 @@
+{
+ "domain": "glutenfreealaska.com",
+ "version": 1,
+ "notes": "Kadence WordPress blog, 55 pages. 22 pages carry a WPRM card (rows li.wprm-recipe-ingredient, group names on some); 33 are free-text posts in div.pf-content where the list follows a p holding 'Ingredients'/'ingredients:'/'you will need' (one p per line or one p split at <br>), and ends at a p holding 'Directions' where present. Free-text lines of 120+ chars that do not start with an amount are method prose and skipped. Author is the entry-meta byline on 49 of 49 pages with rows. Servings only in WPRM cards (2 of 49). Image: featured image, else WPRM image, else first in-content wp-image; none on 12 of 49. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "article.single-entry div.pf-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p:is(:-soup-contains('ngredients'), :-soup-contains('ill need')):has(br):not(p:-soup-contains('irections') ~ p), p:is(:-soup-contains('ngredients'), :-soup-contains('ill need')) ~ p:not(p:-soup-contains('irections') ~ p):not(p:-soup-contains('irections')), p:is(:-soup-contains('ngredients'), :-soup-contains('ill need')) ~ ul > li",
+  "skip": "^(?:ingredients|the ingredients|you will need)\\s*:?\\s*$|^(?![\\d½¼¾⅓⅔⅛]).{120,}$",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author.vcard a",
+    "header.entry-header span.author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.post-top-featured",
+    "div.wprm-recipe-image img",
+    "article.single-entry div.pf-content img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.post-top-featured",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings-container"
+   ],
+   "strip": "^Servings\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container"
+   ],
+   "strip": "^Prep Time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container"
+   ],
+   "strip": "^Cook Time\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container"
+   ],
+   "strip": "^Total Time\\s*:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-course-container"
+   ],
+   "strip": "^Course\\s*:?\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-cuisine-container"
+   ],
+   "strip": "^Cuisine\\s*:?\\s*"
+  }
+ }
+}

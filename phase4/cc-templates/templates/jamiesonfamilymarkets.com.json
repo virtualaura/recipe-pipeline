@@ -1,0 +1,64 @@
+{
+ "domain": "jamiesonfamilymarkets.com",
+ "version": 1,
+ "notes": "YOOtheme layout, no JSON-LD. Ingredients are li.el-item rows in the ul after the 'Ingredients for N Servings' h2 in div.uk-width-1-3@m; each row has a bold amount div and a name div. Method in div.uk-width-2-3@m. Hero photo img.el-image.uk-object-cover. No author, image credit or source printed.",
+ "ingredients": {
+  "scope": [
+   "div.uk-width-1-3\\@m ul.uk-list.uk-margin-large:not(.uk-list-divider)"
+  ],
+  "rows": "li.el-item",
+  "skip": "^(?:Preparation|Cooking|Total) Time\\b"
+ },
+ "method": {
+  "css": [
+   "div.uk-width-2-3\\@m:has(h2:-soup-contains('Method')) > :not(:has(.uk-grid-divider)):not(.uk-grid-divider)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.uk-position-relative"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.el-image.uk-object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.el-image.uk-object-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.uk-width-1-3\\@m h2.uk-h4 span.uk-text-primary"
+   ],
+   "strip": "\\s*(?:people\\s+)?Servings?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.uk-width-1-3\\@m li:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.uk-width-1-3\\@m li:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

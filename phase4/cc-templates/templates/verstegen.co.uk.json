@@ -1,0 +1,66 @@
+{
+ "domain": "verstegen.co.uk",
+ "version": 1,
+ "notes": "Beaver Builder pages, no JSON-LD on 178 of 178 pages. Ingredients sit in div.fl-rich-text after an h3 'Ingredients' heading, as <p> per row or one <p> split at <br>. Method sits after an h3 'Method'. Times are fl-html spans 'Prep Time: 10 Mins'. No author, servings or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.fl-col-content:has(> h3.fl-heading:-soup-contains('Ingredients')) > div.fl-rich-text"
+  ],
+  "rows": "p, li",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.fl-col-content:has(> h3.fl-heading:-soup-contains('Method')) > div.fl-rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.fl-heading",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "^Verstegen\\s+|\\s*\\|.*$"
+  },
+  "image_url": {
+   "css": [
+    "img.swiper-slide-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.swiper-slide-image"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span:has(> strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep Time:\\s*",
+   "drop": "^(?:N/?A|none|0+|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "span:has(> strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^Cook Time:\\s*",
+   "drop": "^(?:N/?A|none|0+|-+)$"
+  }
+ }
+}

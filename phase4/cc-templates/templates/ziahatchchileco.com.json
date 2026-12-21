@@ -1,0 +1,66 @@
+{
+ "domain": "ziahatchchileco.com",
+ "version": 1,
+ "notes": "Shopify blog, 128 pages under /blogs/recipes/, no JSON-LD recipe. Recipe sits in div.article__body: an h3 'Ingredients:' heading, rows as '- ' paragraphs or ul > li, then an h3 'Directions:' heading (Directions on 128 of 128 pages). Several 'X Ingredients:' h3 headings mark groups (pizza crust). No author on 128 of 128 pages (header shows date and title only). Photo is an img inside the article body; og:image is not shown on the page. 'Courtesy of' credit on 1 of 128 pages.",
+ "ingredients": {
+  "scope": [
+   "div.article__body"
+  ],
+  "rows": ":is(h2,h3,h4,h5):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4,h5):-soup-contains('Directions') ~ p), :is(h2,h3,h4,h5):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,h5):-soup-contains('Directions') ~ ul) > li",
+  "headings": ":is(h2,h3,h4,h5):-soup-contains('Ingredients'):not(:is(h2,h3,h4,h5):-soup-contains('Directions') ~ *):is(:is(h2,h3,h4,h5):-soup-contains('Ingredients') ~ *, :has(~ :is(h2,h3,h4,h5):-soup-contains('Ingredients')))",
+  "row_strip": "^\\s*[-–•]\\s*",
+  "skip": "^\\s*[-–]?\\s*$|^Makes (?:about|enough)\\b",
+  "heading_regex": "^((?:For (?:the )?[^,:]{1,40}?|[A-Z][\\w &/-]{0,40}Ingredients|Other|Toppings?|Garnish))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article__body :is(h2,h3,h4,h5):-soup-contains('Directions') ~ :is(p, ol, ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title",
+    "div.article__body h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.article__body strong:-soup-contains('Makes')",
+    "div.article__body :is(h2,h3,h4,h5):-soup-contains('Ingredients'):is(:-soup-contains('Yield'), :-soup-contains('akes about'))"
+   ],
+   "strip": "^Ingredients\\s*\\(\\s*(?:The below\\s+)?|\\)\\s*:?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.article__body img[src*='/files/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article__body img[src*='/files/'][alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.article__body :is(h2,h3,h4,h5,p):-soup-contains('Courtesy of')"
+   ],
+   "strip": "^.*?Courtesy of\\s+(?:our\\s+Friend\\s+)?|\\s*[.!]\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

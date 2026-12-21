@@ -1,0 +1,60 @@
+{
+ "domain": "nourishns.ca",
+ "version": 1,
+ "notes": "Elementor single-recipe template; no JSON-LD on 143 of 143 pages. Ingredients in widget div.elementor-element-1be857f (li rows, <br>-joined lines inside li split; group headings are p/h directly under the widget container). Photo in widget 97391fe (143/143). Author is the text under the 'Recipe Author:' heading; 4 pages print 'Adapted from ...' there, dropped as author and taken as recipe_source. Servings under the 'Servings' heading (143/143). No photo credit on 143 of 143 pages; no structured times.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-1be857f div.elementor-widget-container"
+  ],
+  "rows": "li",
+  "headings": ":scope > p, :scope > :is(h2,h3,h4,h5,h6)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-heading:-soup-contains('Directions') + div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-widget-heading:-soup-contains('Recipe Author') + div"
+   ],
+   "drop": "^(?:[Aa]dapted from|Recipe from|Recipe courtesy|Inspired by)\\b"
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget:-soup-contains('Servings') + div"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-widget-text-editor:is(:-soup-contains('Adapted from'), :-soup-contains('dapted from'), :-soup-contains('Recipe from'), :-soup-contains('Recipe courtesy'), :-soup-contains('Inspired by'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|Recipe from|Recipe courtesy of|Inspired by)\\s*(?:the\\s+)?|\\s*:\\s*https?://\\S+$|\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-97391fe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-97391fe img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

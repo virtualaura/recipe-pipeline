@@ -1,0 +1,66 @@
+{
+ "domain": "canadasfoodisland.ca",
+ "version": 1,
+ "notes": "WordPress (Divi) custom recipe layout, no JSON-LD. Ingredients in div.ingredients_wrap ul > li; group headings are h5 inside the ul. Method in div.directions_wrap. Servings and time in div.recipe-meta. Source as 'Recipe courtesy of X' in div.recipe-info div.content. Photo in div.recipe-gallery img.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients_wrap"
+  ],
+  "rows": "ul > li",
+  "headings": "ul > h5"
+ },
+ "method": {
+  "css": [
+   "div.directions_wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-info h1"
+   ],
+   "strip": "[\\s\\ufffc]+$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-gallery img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info div.recipe-meta"
+   ],
+   "strip": "^(?:.*·\\s*)?(?=[^·]*Servings)|\\s*Servings.*$|^(?!.*Servings).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info div.recipe-meta"
+   ],
+   "strip": "\\s*·.*$|^(?!\\d+\\s*[dhm]\\b).*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info div.content:-soup-contains('courtesy of')"
+   ],
+   "strip": "^.*?courtesy of\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-info div.breadcrumbs"
+   ],
+   "strip": "^\\s*Home\\s+Recipes\\s*",
+   "drop": "^\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

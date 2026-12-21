@@ -1,0 +1,57 @@
+{
+ "domain": "spirulinegandalf.com",
+ "version": 1,
+ "notes": "Joomla site, no JSON-LD. Two recipe layouts inside div.item-page: div.fiche (h2 title, div.item-image photo, div.ingredients with ul li and h4 group headings, div.instruction method) on 74 of 81 pages; div[itemprop=articleBody] div.container (headings, ingredient ul, method ul/ol after a Direction/Preparation heading, no photo, no h2) on 5 pages. Category listing pages (2) repeat 34 div.fiche blocks outside div.item-page and give no rows. No author, times or credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.item-page div.fiche div.ingredients",
+   "div.item-page div[itemprop=articleBody] div.container"
+  ],
+  "rows": "div.ingredients li, div.container > ul:not(:is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Direction'),:-soup-contains('Préparation'),:-soup-contains('Preparation'),:-soup-contains('Preparaci'),:-soup-contains('Instruc'),:-soup-contains('Méthode'),:-soup-contains('Method')) ~ ul) > li",
+  "headings": "div.ingredients h4, div.ingredients h3, div.ingredients strong, div.container > :is(h2,h3,h4,h5)",
+  "skip_groups": "(?i)^\\s*(directions?|instructions?|method|preparaci[oó]n|pr[ée]paration|elaboraci[oó]n|modo de preparaci[oó]n)\\b"
+ },
+ "method": {
+  "css": [
+   "div.item-page div.fiche div.instruction",
+   "div.item-page div[itemprop=articleBody] div.container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.item-page div.fiche > h2",
+    "title"
+   ],
+   "strip": "\\s+[-–]\\s+Super(?:food|alimentos?|aliment).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.item-page div.fiche div.item-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.item-page div.fiche div.item-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.item-page div.fiche :is(p,h3,h4,h5,span,strong):not(div.instruction *):is(:-soup-contains-own('orciones'),:-soup-contains-own('ervings'),:-soup-contains-own('personnes'))",
+    "div.item-page div[itemprop=articleBody] div.container > :is(h2,h3,h4,h5,p):is(:-soup-contains-own('orciones'),:-soup-contains-own('ervings'),:-soup-contains-own('personnes'))"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

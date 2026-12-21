@@ -1,0 +1,54 @@
+{
+ "domain": "mayerchissick.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 61 of 61 pages. Name in div.topRecipes h1 on 58 of 58 recipe pages; body in div.recipesRight. Ingredients are ul > li on most pages, br-split p or plain p rows after an Ingredients h2/h3/p on 8 pages; ul lists after h2 Instructions are method or variations. Two-recipe pages use 'Recipe no' h3 groups. Photo in div.heroSection img on 46 of 58 pages, one in-body photo (matzah-ball). No author, servings or image credit element on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.recipesRight"
+  ],
+  "rows": "ul:not(h2:-soup-contains('nstructions') ~ ul) > li,h3:-soup-contains('Ingredients') + p, p:not(:has(br)):-soup-contains('Ingredients') + p:has(br), p:has(br):-soup-contains('Ingredients:'):not(:-soup-contains('Preparation')), div.recipesRight:not(:has(ul > li)) h2:-soup-contains('Ingredients') ~ p:not(h2:-soup-contains('nstructions') ~ p), div.recipesRight:has(h3:-soup-contains('Recipe no')):not(:has(ul > li)) h3 ~ p:not(:-soup-contains('Preparation'))",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "headings": "p:has(+ ul):not(h2:-soup-contains('nstructions') ~ p), h3:-soup-contains('Recipe no'), div.recipesRight:has(h3:-soup-contains('Recipe no')):not(:has(ul > li)) p:-soup-contains('Preparation')",
+  "skip_groups": "^\\s*Preparation",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipesRight ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.topRecipes h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.heroSection img",
+    "div.recipesRight img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.heroSection img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

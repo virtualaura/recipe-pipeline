@@ -1,0 +1,88 @@
+{
+ "domain": "hojicha.co",
+ "version": 1,
+ "notes": "Shopify blog with a Recipe Kit card (div.rk_*) on all 108 pages; country subdomains (au, ca, de, fr, ie, nl, sg, uk) repeat the same recipes. Card ingredients are span.rk_ingredient_content; on 36 of 108 pages the card has .rk_group_heading elements whose text is the placeholder 'blank', so they are not used as group names. Card meta rows: Servings, Prep Time, Cook Time, Cuisine, Category (no Total Time seen). Author 'Hojicha Co.' printed in the card header. Recipe photo is div.rk_image img (images.getrecipekit.com). No image credit, source or book seen.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients"
+  ],
+  "rows": "span.rk_ingredient_content",
+  "headings": ".rk_group_heading:not(:-soup-contains('blank'))"
+ },
+ "method": {
+  "css": [
+   "[class^=rk_directions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rk_heading",
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".rk_header a, .rk_header span, .rk_header p"
+   ]
+  },
+  "servings": {
+   "css": [
+    "*:has(> .rk_meta:-soup-contains('Servings')) > .rk_meta + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "*:has(> .rk_meta:-soup-contains('Prep')) > .rk_meta + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> .rk_meta:-soup-contains('Cook')) > .rk_meta + *"
+   ],
+   "drop": "^0\\s*minutes?$"
+  },
+  "total_time": {
+   "css": [
+    "*:has(> .rk_meta:-soup-contains('Total')) > .rk_meta + *"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "*:has(> .rk_meta:-soup-contains('Cuisine')) > .rk_meta + *"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "*:has(> .rk_meta:-soup-contains('Category')) > .rk_meta + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

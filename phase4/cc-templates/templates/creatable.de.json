@@ -1,0 +1,69 @@
+{
+ "domain": "creatable.de",
+ "version": 1,
+ "notes": "Bricks-builder WordPress site, no JSON-LD and no recipe plugin on 166 of 166 pages. Ingredients are one main table, one row per ingredient (name | amount), under h2 'Zutaten (N Portion)'. Method follows h2 'Zubereitung'. Times are printed as 'Gesamt: ... | Vorbereitung: ... | Kochzeit: ...'. No printed author or photo credit found on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "main table"
+  ],
+  "rows": "tr"
+ },
+ "method": {
+  "css": [
+   "main h2:-soup-contains('Zubereitung') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section:has(h1) img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section:has(h1) img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main h2:-soup-contains('Zutaten')"
+   ],
+   "strip": "^Zutaten\\s*\\(|\\)\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "main :-soup-contains('Gesamt:'):not(:has(*))"
+   ],
+   "strip": "^.*?Gesamt:\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "main :-soup-contains('Vorbereitung:'):not(:has(*))"
+   ],
+   "strip": "^.*?Vorbereitung:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "main :-soup-contains('Kochzeit:'):not(:has(*))"
+   ],
+   "strip": "^.*?Kochzeit:\\s*|\\s*\\|.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

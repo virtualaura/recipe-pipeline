@@ -1,0 +1,51 @@
+{
+ "domain": "eatwellonuc.org.uk",
+ "version": 1,
+ "notes": "Joomla articles, no JSON-LD on 179 of 179 pages. Recipe text is free text in div[itemprop=articleBody]: one div or p per line, one p split by br, or ul li (3 pages). Sections are headed 'Ingredients:-', 'For the X:-', 'Method:-'; method steps are numbered '(1)'. Rows start at the first body child containing 'Ingredients'; heading_regex tags ':-' lines; rows under Method headings and numbered steps are dropped. ol lists are method only (pie page). 27 of 179 pages have no Ingredients block (news, chatter): no rows. No servings, times or image credit printed. Category = Joomla tags.",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=articleBody]"
+  ],
+  "rows": "div[itemprop=articleBody] > :-soup-contains('Ingredients'), div[itemprop=articleBody] > :-soup-contains('Ingredients') ~ :is(div, p):not(.article_tool_container), div[itemprop=articleBody] > :-soup-contains('Ingredients') ~ ul > li",
+  "skip": "^\\(\\s*\\d+\\s*\\)",
+  "split_br": true,
+  "heading_regex": "^(.{2,60}?)\\s*:-?\\s*$",
+  "skip_groups": "^(Method|Instructions|Directions)\\b"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=articleBody]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.item-page div.page-header h2",
+    "div.item-page div.page-header"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "dd.createdby[itemprop=author] span[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[itemprop=articleBody]:-soup-contains('Ingredients') img:not([src*='/plugins/'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div[itemprop=articleBody]:-soup-contains('Ingredients') img:not([src*='/plugins/'])"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.tags li[itemprop=keywords]"
+   ],
+   "many": true
+  }
+ }
+}

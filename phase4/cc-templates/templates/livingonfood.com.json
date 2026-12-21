@@ -1,0 +1,49 @@
+{
+ "domain": "livingonfood.com",
+ "version": 1,
+ "notes": "Hand-written static HTML, no JSON-LD, no recipe plugin. Recipe sits in div.blog: h2 title, h3/h4 section headings (Ingredients, Ingredients (crust), Dry Ingredients, Full batch), ingredient ul lists or a p with line breaks, then h3 Directions with p steps. No img on 65 of 65 pages (count '<img'). No author byline; footer is a copyright line only.",
+ "ingredients": {
+  "scope": [
+   "div.blog"
+  ],
+  "rows": "div.blog li:not(ol li):not(div.footnote li):not(:is(h3,h4):is(:-soup-contains('irection'),:-soup-contains('quipment')) ~ * li):not(:is(h3,h4):is(:-soup-contains('irection'),:-soup-contains('quipment')) ~ li), div.blog > :is(h3,h4):-soup-contains('irection') ~ :is(h3,h4):-soup-contains('Ingredients (') ~ ul > li, div.blog > :is(h3,h4):-soup-contains('ngredient') ~ p:not(:is(h3,h4):-soup-contains('irection') ~ p)",
+  "headings": "div.blog > :is(h3,h4):not(:empty):not(:-soup-contains('irection')):not(:-soup-contains('Note')):not(:-soup-contains('careful')):not(:-soup-contains('quipment')):not(:is(h3,h4):is(:-soup-contains('irection'),:-soup-contains('quipment')) ~ *), div.blog > :is(h3,h4):-soup-contains('Ingredients (')",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.blog > :is(h3,h4):-soup-contains('irection') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog > h2",
+    "title"
+   ],
+   "strip": "^Living On Food:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.blog > p:-soup-contains('Makes ')"
+   ],
+   "strip": "\\.\\s.*$|\\.\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "domain": "tofurky.com",
+ "version": 1,
+ "notes": "93 pages, all /recipes/ singles with no JSON-LD. Ingredients sit between p.title-sm 'what you'll need:' and p.title-sm 'how to make:' in div.recipe-content, as one p split at br (most pages), one p per row, or plain div per row (summer-sheet-pan-sausage-dinner). Group headings are lines inside the list, not a stable element. Author, image credit, times and source are not printed on the 93 pages per count markers.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content:has(> p.title-sm)"
+  ],
+  "rows": "p.title-sm:-soup-contains('need') ~ :is(p, div):not(.title-sm):not(.divider):not(p.title-sm:-soup-contains('how to') ~ *), p.title-sm:-soup-contains('how to') ~ p:-soup-contains('BONUS:')",
+  "split_br": true,
+  "heading_regex": "(?i)^((?:what you.ll need for |for |to serve|to top|to garnish|bonus:)[^\\d,]{0,60}?|[^\\d,:]{2,40}(?=:$)):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content > p.title-sm:-soup-contains('how to') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content > strong:-soup-contains('Makes')",
+    "div.recipe-content > strong:-soup-contains('erving')",
+    "div.recipe-content > p:has(~ p.title-sm:-soup-contains('need')):-soup-contains('Makes'):not(:-soup-contains('.'))",
+    "div.recipe-content > p:has(~ p.title-sm:-soup-contains('need')):-soup-contains('erving'):not(:-soup-contains('.'))",
+    "div.recipe-content > p:has(~ p.title-sm:-soup-contains('need')):is(:-soup-contains('Makes'), :-soup-contains('erving'))"
+   ],
+   "strip": "^.*[.!?…]\\s*",
+   "drop": "^(?!Makes\\b|\\d).*$|^.{41,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "domain": "yankeedoodlepaddy.com",
+ "version": 1,
+ "notes": "WordPress blog, no recipe plugin, no JSON-LD on 158 pages. Recipe is plain <p> paragraphs in div.entry-content: an 'Ingredients'/'INGREDIENTS' paragraph, then one <p> per ingredient or one <p> split by <br>, then an 'Instructions'/'Method'/'Directions' paragraph (sometimes the last line of the ingredient <p>). Group headings are lines ending in ':' ('For the filling:') or uppercase 'FOR THE ...'. Author shown in span.author.vcard.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :-soup-contains-own('Serves'), :has(> :is(strong, b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))), p:is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :-soup-contains-own('Serves'), :has(> :is(strong, b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) ~ p:not(p:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ p), p:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ p:is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :-soup-contains-own('Serves'), :has(> :is(strong, b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) ~ p:not(p:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ p:is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :-soup-contains-own('Serves'), :has(> :is(strong, b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) ~ p:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ p)",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients|INGREDIENTS|Instructions|INSTRUCTIONS|Method|METHOD|Directions|DIRECTIONS)\\s*:?\\s*$|^\\s*(?:Serves|Makes|Preparation time|Prep time|Cooking time|Baking time|Cook time)\\b[^,]{0,40}$",
+  "heading_regex": "^(?!\\s*(?:Ingredients|INGREDIENTS|Instructions|INSTRUCTIONS|Method|METHOD|Directions|DIRECTIONS)\\s*:)((?:For |FOR )?[^:]{2,40}):\\s*$|^(FOR THE [A-Z0-9 ,&/'-]+)$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content p:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('Yield'))"
+   ],
+   "drop": "^.{50,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

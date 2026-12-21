@@ -1,0 +1,50 @@
+{
+ "domain": "ruscuisine.com",
+ "version": 2,
+ "notes": "Legacy table layout, no JSON-LD on 967 of 967 pages. Ingredients are <br>-separated text after <b>Ingredients:</b>, held either in td.txtstandard > div[align=justify] (which also holds the Method <p> and Cuisine / Source / Recipe category lines) or in its own <p> (40 of 150 tried pages). 'Method:' is matched as a heading and its group is skipped, which drops the method and trailing metadata lines. Group headings are '--Dough:' or 'Sauce:' lines (Filling:/Dough:/Sauce:/For the markers on 83 of 967 pages). No recipe photo on 4 of 4 probed pages: only /im/*.gif, /im/cooking-girls.jpg site art and a /banners/ png; no /images/, /upload or /photo paths on 967 pages. No author line ('Author:' 0); author_name reads the name before the first comma of the 'Source:' line, URL/book sources dropped. No servings line ('Serves'/'Servings' 11 of 967, in method text). Lines starting with a single '-' continue the previous row (MasterCook wrap); '---DOUGH---' lines are group headings.",
+ "ingredients": {
+  "scope": [
+   "td.txtstandard:has(b:-soup-contains('Ingredients:'))"
+  ],
+  "rows": "div[align='justify']:has(> b:-soup-contains('Ingredients:')), p:has(> b:-soup-contains('Ingredients:'))",
+  "split_br": true,
+  "heading_regex": "^\\s*(?!Ingredients\\b)(?=--|Method\\s*:|[^:]*:\\s*\\.?\\s*$)(?:-{2,}\\s*)?([A-Za-z][A-Za-z &,'()/-]{0,40}?)\\s*:?(?:\\s*-{2,})?(?:\\s*\\.|(?<=Method:).*)?\\s*$",
+  "skip_groups": "^Method$",
+  "continuation": "^-(?!-)\\s*[A-Za-z]",
+  "skip": "^\\s*(Ingredients:?|measures conversion.*|\\[\\+\\])\\s*$|^\\s*(Method|Cuisine|Source|Recipe category)\\s*:"
+ },
+ "method": {
+  "css": [
+   "td.txtstandard > div[align='justify'] > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "td.txtstandard h1"
+   ],
+   "strip": "\\s+recipe$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "td.txtstandard > div[align='justify']:has(> b:-soup-contains('Cuisine:'))"
+   ],
+   "strip": "^[\\s\\S]*Cuisine:\\s*|\\s*(Source|Recipe category):[\\s\\S]*$"
+  },
+  "author_name": {
+   "css": [
+    "td.txtstandard > div[align='justify']:has(> b:-soup-contains('Source:'))"
+   ],
+   "strip": "^[\\s\\S]*Source:\\s*|\\s*\\([^)]*\\)|\\s*(['’`]s\\s+(collection|recipe)|,|;|Origin:|Recipe category:)[\\s\\S]*$",
+   "drop": "https?:|www\\.|\\.(com|org|net|ru)\\b|\\b(book|magazine|cookbook|site|internet|unknown)\\b"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

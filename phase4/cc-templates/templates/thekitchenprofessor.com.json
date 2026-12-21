@@ -1,0 +1,36 @@
+{
+ "domain": "thekitchenprofessor.com",
+ "version": 1,
+ "notes": "WordPress/GenerateBlocks blog, no recipe plugin and no JSON-LD on 74 of 74 pages. Most pages are articles and product reviews. Recipes are freeform inside div.dynamic-entry-content: a heading or paragraph naming Ingredients (or You'll need) followed by a ul/ol list; sub-lists follow under a short heading ('Sauce', 'For your Latik sauce'). Roundup pages ('sides for roast beef') carry several recipes, each with its own 'Ingredients for N servings' list. Servings only appear in prose or list headings ('Ingredients for 4 servings', 'Serves 2'); no servings element. og:image is the hero photo.",
+ "ingredients": {
+  "scope": [
+   "div.dynamic-entry-content"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p):-soup-contains('ngredient', 'You’ll need', 'You will need', 'you’ll need', 'you will need', 'Ideas for topping') + :is(ul,ol) > li, :is(h2,h3,h4,h5,p):-soup-contains('ngredient', 'You’ll need', 'You will need', 'you’ll need', 'you will need', 'Ideas for topping') + :is(ul,ol) + :is(h3,h4,h5,p):not(:-soup-contains('irection', 'Steps', 'nstruction', 'Method', 'How to', 'Preparation', 'Note')) + :is(ul,ol) > li, :is(h3,h4,h5,p):is(:-soup-contains('For the '), :-soup-contains('For your ')) + :is(ul,ol) > li",
+  "headings": ":is(h2,h3,h4,h5,p):-soup-contains('ngredient', 'You’ll need', 'You will need', 'you’ll need', 'you will need', 'Ideas for topping'):has(+ :is(ul,ol)), :is(h2,h3,h4,h5,p):-soup-contains('ngredient', 'You’ll need', 'You will need', 'you’ll need', 'you will need', 'Ideas for topping') + :is(ul,ol) + :is(h3,h4,h5,p):not(:-soup-contains('irection', 'Steps', 'nstruction', 'Method', 'How to', 'Preparation', 'Note')):has(+ :is(ul,ol)), :is(h3,h4,h5,p):is(:-soup-contains('For the '), :-soup-contains('For your ')):has(+ :is(ul,ol))"
+ },
+ "method": {
+  "css": [
+   "div.dynamic-entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.wp-block-post-author-name"
+   ],
+   "strip": ",\\s*Editor$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

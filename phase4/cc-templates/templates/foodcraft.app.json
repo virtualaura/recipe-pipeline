@@ -1,0 +1,78 @@
+{
+ "domain": "foodcraft.app",
+ "version": 7,
+ "notes": "foodcraft.app (Next.js, Tailwind). Ingredient box: div.rounded-2xl holding h2 'Ingredients'. Row li = amount span.font-mono + div.flex-1 (name div, calorie note div, diet tag). Amount is the prefix, the first div is the row; the calorie note and parenthesised prep note are not taken. Page amounts are scaled to the page's serving count, not the JSON-LD amounts. Prep/Cook shown as 'N min Prep'. v2: author is the site (meta author 'FoodCraft'; no person shown); servings = the serving stepper value beside the Ingredients heading (the page scales amounts to it).",
+ "ingredients": {
+  "scope": [
+   "div.rounded-2xl:has(> h2:-soup-contains('Ingredients'))",
+   "div.rounded-2xl:has(h2:-soup-contains('Ingredients'))",
+   "div.rounded-2xl:has(> ul.space-y-3 > li > span.font-mono)"
+  ],
+  "rows": "ul.space-y-3 > li > div.flex-1 > div:first-child",
+  "prefix": "ul.space-y-3 > li > span.font-mono"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.aspect-\\[4\\/3\\] > div.absolute.inset-0 > img.object-cover"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.flex.flex-wrap.gap-2 > a[href$=-cuisine]",
+    "div.flex.flex-wrap.gap-2 > a[href$=-kjokken]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.flex.flex-wrap.gap-2 > a[href$=-cuisine] + a",
+    "div.flex.flex-wrap.gap-2 > a[href$=-kjokken] + a",
+    "div.flex.flex-wrap.gap-2 > a:has(+ a[href$=-difficulty])",
+    "div.flex.flex-wrap.gap-2 > a:has(+ a[href$='/easy'])",
+    "div.flex.flex-wrap.gap-2 > a[href$='/complete-meals']"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> div.text-body-xs:-soup-contains('Prep'))"
+   ],
+   "strip": "\\s*Prep$"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> div.text-body-xs:-soup-contains('Cook'))",
+    "ld:cookTime"
+   ],
+   "strip": "\\s*Cook$",
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.rounded-2xl:has(h2:-soup-contains('Ingredients')) span.tabular-nums.w-6",
+    "div.rounded-2xl:has(> ul.space-y-3 > li > span.font-mono) span.tabular-nums.w-6"
+   ]
+  }
+ }
+}

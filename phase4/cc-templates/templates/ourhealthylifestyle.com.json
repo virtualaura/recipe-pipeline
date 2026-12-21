@@ -1,0 +1,62 @@
+{
+ "domain": "ourhealthylifestyle.com",
+ "version": 1,
+ "notes": "Plain WordPress posts (magbook theme), no recipe plugin, no JSON-LD on 67 of 67 pages. Ingredients are ul lists after a bold 'Ingredients' paragraph inside div.entry-content; group headings are bold paragraphs ('SAUCE', 'LASAGNA NOODLES') or 'For the ...:' list items. Some pages repeat 'X Ingredients:' + 'Cooking Procedure:' blocks (salmon-avocado-toast). Method is an ol or a ul directly after 'Cooking Procedure:' / 'How to make ...'. Nutrition ul follows 'Nutrition per Serving' on 17 of 67 pages. No servings field: 'Servings:' on 1 of 67 pages. Author is the byline span.author.vcard on 67 of 67.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > ul:is(:is(p:has(strong), h2, h3, h4):-soup-contains('Ingredients') ~ ul):not(:is(p:has(strong), h2, h3, h4):not(:-soup-contains('Ingredients')):-soup-contains('Nutrition', 'Procedure', 'How to', 'How To', 'Instructions', 'Directions', 'Method', 'Steps', 'Tips', 'Related posts') ~ ul) > li, div.entry-content > ul:is(:is(p:has(strong), h2, h3, h4):not(:-soup-contains('Ingredients')):-soup-contains('Nutrition', 'Procedure', 'How to', 'How To', 'Instructions', 'Directions', 'Method', 'Steps', 'Tips', 'Related posts') ~ :is(p:has(strong), h2, h3, h4):-soup-contains('Ingredients') ~ ul):not(:is(p:has(strong), h2, h3, h4):not(:-soup-contains('Ingredients')):-soup-contains('Nutrition', 'Procedure', 'How to', 'How To', 'Instructions', 'Directions', 'Method', 'Steps', 'Tips', 'Related posts') ~ :is(p:has(strong), h2, h3, h4):-soup-contains('Ingredients') ~ :is(p:has(strong), h2, h3, h4):not(:-soup-contains('Ingredients')):-soup-contains('Nutrition', 'Procedure', 'How to', 'How To', 'Instructions', 'Directions', 'Method', 'Steps', 'Tips', 'Related posts') ~ ul) > li",
+  "skip": "^This is good for .*servings\\.?$",
+  "heading_regex": "^((?:For|To) [^.]{2,40}):$",
+  "headings": "div.entry-content > :is(p:has(strong), h3, h4):not(:-soup-contains('Ingredients', 'Nutrition', 'Procedure', 'How to', 'How To', 'Instructions', 'Directions', 'Method', 'Steps', 'Tips', 'Related')):has(+ ul):is(:is(p:has(strong), h2, h3, h4):-soup-contains('Ingredients') ~ *):not(:is(p:has(strong), h2, h3, h4):-soup-contains('Nutrition', 'Procedure', 'How to', 'How To', 'Instructions', 'Directions', 'Method', 'Steps', 'Tips', 'Related posts') ~ *), div.entry-content > :is(p:has(strong), h2, h3, h4):-soup-contains('Ingredients'):is(:has(~ :is(p:has(strong), h2, h3, h4):-soup-contains('Ingredients')), :is(p:has(strong), h2, h3, h4):-soup-contains('Ingredients') ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(ol, p, ul):not(:is(p, h2, h3, h4):-soup-contains('Related posts') ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "main#main > article:first-of-type > header.entry-header span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content li:-soup-contains('Servings:')",
+    "div.entry-content > ul > li:-soup-contains('This is good for')"
+   ],
+   "strip": "^Servings:\\s*|^This is good for (?:at least )?|\\s*\\.$"
+  },
+  "image_url": {
+   "css": [
+    "main#main > article:first-of-type div.post-image-content img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main#main > article:first-of-type div.post-image-content img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "main#main > article:first-of-type > header.entry-header span.cats-links a"
+   ],
+   "many": true
+  }
+ }
+}

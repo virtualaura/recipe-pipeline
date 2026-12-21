@@ -1,0 +1,75 @@
+{
+ "domain": "whitworths-sugar.co.uk",
+ "version": 1,
+ "notes": "Shopify blog with Recipe Kit card (div.rk_card). All 314 saved pages (recipes and blogs/news articles) carry one card; recipe name is the card heading h2.rk_heading (news h1 is the article title). Ingredients are li in div.rk_ingredients, group headings h4.rk_group_heading; meta grid h2.rk_meta + p (Category, Servings, Prep Time, Cook Time). Card photo is div.rk_card img (images.getrecipekit.com). Card author span.rk_author ('Author: X'); theme byline div.author otherwise.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4.rk_group_heading"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.rk_card h2.rk_heading",
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.rk_author",
+    "div.author"
+   ],
+   "strip": "^Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Servings')) > p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Prep')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Cook')) > p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Total')) > p"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Category')) > p:not(:empty)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_card img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_card img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

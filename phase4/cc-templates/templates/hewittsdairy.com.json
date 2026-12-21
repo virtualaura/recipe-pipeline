@@ -1,0 +1,82 @@
+{
+ "domain": "hewittsdairy.com",
+ "version": 1,
+ "notes": "WordPress custom recipe layout, no JSON-LD on 62 of 62 pages. Ingredients are printed twice (div.ingredients-mob and div.ingredients); scope takes the first only. Group headings are h4 inside the list container (e.g. 'Topping' on apple-pie-cottage-cheese-pancakes). No 'Yields:' on 5 of 62 pages. Title in div.recipes-main-container h1 (div#recipes-main missing on 1 of 62) (h1.entry-title is the slug). Photo in div#recipe-header img. Byline 'by admin' in span.author.vcard. Yields and Preparation in div.serving.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-mob",
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipes-main-container h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.serving > * > *:-soup-contains('Yields')"
+   ],
+   "strip": "^\\s*Yields:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.serving > * > *:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\s*Preparation:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-header img",
+    "div#recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-header img",
+    "div#recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "footer.entry-footer span.cat-links a"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

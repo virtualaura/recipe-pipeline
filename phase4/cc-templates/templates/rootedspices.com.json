@@ -1,0 +1,76 @@
+{
+ "domain": "rootedspices.com",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-aa548cb"
+  ],
+  "rows": "div.elementor-widget-container",
+  "split_br": true,
+  "heading_regex": "^((?:For|To) (?:the )?[^\\d,:]{2,40}?):?$",
+  "skip": "^(?:Makes|Serves) \\d"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-text-editor:not(.elementor-element-aa548cb)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "li:-soup-contains('Serves:')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "li:-soup-contains('Course:')"
+   ],
+   "strip": "^\\s*Course:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_book": {
+   "css": [
+    "p:is(:-soup-contains('Taken from'), :-soup-contains('Recipe from'), :-soup-contains('Photography:')):-soup-contains(' by ')"
+   ],
+   "strip": "^\\s*(?:Taken from|Recipe from)\\s*|\\s+by\\s.*$"
+  },
+  "author_name": {
+   "css": [
+    "p:is(:-soup-contains('Taken from'), :-soup-contains('Recipe from'), :-soup-contains('Photography:')):-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\sby\\s+|\\s+(?:Published|Photography)\\b.*$"
+  },
+  "image_credit": {
+   "css": [
+    "p:-soup-contains('Photography by')",
+    "p:-soup-contains('Photography:')"
+   ],
+   "strip": "^.*Photography(?:\\s+by|:)\\s*"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

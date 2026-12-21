@@ -1,0 +1,85 @@
+{
+ "domain": "biochemprotein.com",
+ "version": 1,
+ "notes": "Shopify site, two layouts. /blogs/recipes/ pages (about 45 of 57) use article.recipe-template: h1 in section.recipe-hero, ingredients as li in section#recipe-ingredients div.ingredients, method in div.directions, tags in p.recipe-tags, photo img.video-img; no author, servings or times printed. /blogs/blog/ pages (12) are free-form articles in div.article-rte: an Ingredients heading (h3 or p) followed by p or ul li rows, then a Directions/Instructions heading; some are articles with no recipe. No JSON-LD; no author shown on any layout.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-ingredients div.ingredients",
+   "div.article-rte"
+  ],
+  "rows": "div.copy li, div.article-rte > :is(h2,h3,h4,p):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method')) ~ p, :is(h2,h3,h4,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method')), :is(h2,h3,h4,p):-soup-contains('Ingredients') ~ ul ~ p), div.article-rte > :is(h2,h3,h4,p):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method')) ~ ul) > li",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.directions",
+   "div.article-rte ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-hero h1",
+    "h1.article-header__title"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article-rte > p:-soup-contains('Makes')",
+    "div.article-rte > p:-soup-contains('Serves')",
+    "div.article-rte > p:-soup-contains('Servings')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-hero img.video-img",
+    "img.video-img",
+    "div.article-hero__media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-hero img.video-img",
+    "img.video-img",
+    "div.article-hero__media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.recipe-tags"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.article-rte p:-soup-contains('Originally posted on')"
+   ],
+   "strip": "^.*?Originally posted on\\s*|\\.\\s*$",
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "div.article-rte > p:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.article-rte > p:-soup-contains('Total time')"
+   ],
+   "strip": "^Total time:\\s*"
+  }
+ }
+}

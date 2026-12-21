@@ -1,0 +1,67 @@
+{
+ "domain": "ranasrecipe.com",
+ "version": 1,
+ "notes": "Qode theme recipe card: rows are tr.qodef-ingredients-items inside div#section-ingredients (205 of 206 pages); group headings are h-tags inside the card (5 on mediterranean-seafood-paella), the first being the generic 'Ingredients:' label, excluded. Method is div#section-preperation (site spelling). Author from div.print-author-section with the date stripped. og:image missing on 2 of 206 pages (kofta-kebab), fallback to the first post-body photo. Servings missing on 3 of 206. easy-sheet-pan-mediterranean-salmon has an empty ingredient card. No image credit shown on 150 of 150 pages tried.",
+ "ingredients": {
+  "scope": [
+   "div#section-ingredients"
+  ],
+  "rows": "tr.qodef-ingredients-items",
+  "headings": "h1:not(:-soup-contains('Ingredients:')), h2:not(:-soup-contains('Ingredients:')), h3:not(:-soup-contains('Ingredients:')), h4:not(:-soup-contains('Ingredients:')), h5:not(:-soup-contains('Ingredients:')), h6:not(:-soup-contains('Ingredients:'))"
+ },
+ "method": {
+  "css": [
+   "div#section-preperation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.print-author-section"
+   ],
+   "strip": "\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2},\\s+\\d{4}\\s*$"
+  },
+  "servings": {
+   "css": [
+    "p.qodef-recipe-serves"
+   ],
+   "strip": "(?i)\\s*servings?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "p.qodef-recipe-prep-time"
+   ],
+   "strip": "(?i)^\\s*prep time:\\s*|\\.\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "p.qodef-recipe-cook-total-time"
+   ],
+   "strip": "(?i)^\\s*cook time:\\s*|\\.\\s*$",
+   "drop": "^0+\\s*(?i:minutes?)?$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.qodef-recipe-content img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.qodef-e-tags a"
+   ],
+   "many": true
+  }
+ }
+}

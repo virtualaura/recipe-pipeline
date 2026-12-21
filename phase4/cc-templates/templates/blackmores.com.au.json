@@ -1,0 +1,62 @@
+{
+ "domain": "blackmores.com.au",
+ "version": 1,
+ "notes": "Contentstack site, no JSON-LD on 52 of 52 pages. Recipe card is a section with h4 'Ingredients', meta p lines (Serves, Prep time, Cook time, diet), one or more ul.ul-richtext ingredient lists, h4 'How to make' with an ol, then h4 'Notes' with more ul.ul-richtext. Rows are li in ul.ul-richtext between the Ingredients and How to make headings. No group headings in the saved pages (no '<strong>For' on 52 of 52). Author in dl with dt AUTHOR (duplicated mobile/desktop). 9 of 52 pages have no recipe card: 5 product/category pages, 3 copies of a multi-recipe beetroot article, 1 fish-oil hub.",
+ "ingredients": {
+  "scope": [
+   "section:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h4:-soup-contains('Ingredients') ~ ul.ul-richtext:not(h4:-soup-contains('How to make') ~ ul) > li"
+ },
+ "method": {
+  "css": [
+   "h4:-soup-contains('How to make') + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+recipe$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "dl:has(dt:-soup-contains('AUTHOR')) dd.font-bold"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section:has(> h4:-soup-contains('Ingredients')) > p:-soup-contains('Serves')",
+    "section:has(> h4:-soup-contains('Ingredients')) > p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?:Serves|Makes):?\\s*|\\s*(Prep|Cook|Chill|Cool)\\s+time.*$|\\s*(Gluten|Dairy|Vegan|Vegetarian).*$"
+  },
+  "prep_time": {
+   "css": [
+    "section:has(> h4:-soup-contains('Ingredients')) > p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep time:?\\s*|\\s*(Cook|Chill|Cool)\\s+time.*$|\\s*(Gluten|Dairy|Vegan|Vegetarian).*$"
+  },
+  "cook_time": {
+   "css": [
+    "section:has(> h4:-soup-contains('Ingredients')) > p:-soup-contains('Cook time')"
+   ],
+   "strip": "^.*?Cook time:?\\s*|\\s*(Chill|Cool)\\s+time.*$|\\s*(Gluten|Dairy|Vegan|Vegetarian).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

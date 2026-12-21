@@ -1,0 +1,54 @@
+{
+ "domain": "acooksbeet.com",
+ "version": 1,
+ "notes": "WordPress theme, no recipe plugin, no JSON-LD (0 of 55). Ingredients are one <p> per line in section.post_content after a label paragraph: bold 'Ingredients:' on 53, bold 'Ingredients' without colon on eggplant-parmesan, unbolded 'Ingredients:' on 2018-3-16-quinoa. The list ends at the next bold paragraph or 'The Cook's 2 Cents:' (unbolded on quinoa); a row can mention 'see The Cook's 2 Cents' (broccoli-soup), so the stop needs the colon. Group headings are bold 'For ...:' paragraphs (thai-noodles, cauliflower-buffalo-wings). Older Squarespace imports put numbered method steps as <p> after the rows; skip drops '^N. '. Servings from 'Yields:' on 51 of 55. No visible author byline and no photo credit on 55 of 55 (no post_info_item, vcard, byline, 'Posted by'). Featured photo div.post_thumb img on 55 of 55.",
+ "ingredients": {
+  "scope": [
+   "section.post_content"
+  ],
+  "rows": "p:is(:has(strong:-soup-contains('Ingredient')), :-soup-contains('Ingredients:')) ~ p:not(p:is(:has(strong), :-soup-contains('2 Cents:'), :-soup-contains('2 cents:')):not(:has(strong:-soup-contains('Ingredient'))):not(:-soup-contains('Ingredients:')):not(:has(strong:-soup-contains('For '))) ~ p):not(:has(strong)):not(:-soup-contains('2 Cents:')):not(:-soup-contains('2 cents:'))",
+  "headings": "p:is(:has(strong:-soup-contains('Ingredient')), :-soup-contains('Ingredients:')) ~ p:not(p:is(:has(strong), :-soup-contains('2 Cents:'), :-soup-contains('2 cents:')):not(:has(strong:-soup-contains('Ingredient'))):not(:-soup-contains('Ingredients:')):not(:has(strong:-soup-contains('For '))) ~ p):has(strong:-soup-contains('For '))",
+  "skip": "^\\s*\\d+\\.\\s",
+  "heading_regex": "^\\s*(For (?:the )?[^:]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.post_content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post_title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post_thumb img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.post_content p:-soup-contains('Yields:')"
+   ],
+   "strip": "^\\s*Yields:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post_thumb img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

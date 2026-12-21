@@ -1,0 +1,59 @@
+{
+ "domain": "lurch.de",
+ "version": 1,
+ "notes": "Shopware shop-studio recipe pages; ingredient list is rendered twice (mobile div.d-lg-none and desktop), scope takes the mobile copy only. Groups are h3 ingredient-list__title. Servings only as the value of the People input in the quantity form. Duration in content-meta and preparations__meta. No author shown; JSON-LD author empty. Category listing pages (/en/Recipes/Burger/) have no ingredient container.",
+ "ingredients": {
+  "scope": [
+   "div.shop-studio-recipes-recipe-detail-tabs-description-ingredients:not(div.d-lg-none *)"
+  ],
+  "rows": "div.shop-studio-recipes-recipe-detail-tabs-description-ingredients__content__ingredient-list__ingredient",
+  "headings": "h3.shop-studio-recipes-recipe-detail-tabs-description-ingredients__content__ingredient-list__title"
+ },
+ "method": {
+  "css": [
+   "div.d-lg-none ~ div.shop-studio-recipes-recipe-detail-tabs-description-preparations",
+   "div.shop-studio-recipes-recipe-detail-tabs-description-preparations"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.shop-studio-recipes-recipe-detail-content-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.shop-studio-recipes-recipe-detail-content-media img.gallery-slider-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.shop-studio-recipes-recipe-detail-content-media img.gallery-slider-image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "form.shop-studio-recipes-recipe-detail-tabs-description-ingredients__quantity-form input"
+   ],
+   "take": "attr:value"
+  },
+  "total_time": {
+   "css": [
+    "div.shop-studio-recipes-recipe-detail-tabs-description-preparations__meta li:-soup-contains('Total time')"
+   ],
+   "strip": "^Total time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

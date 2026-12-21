@@ -1,0 +1,67 @@
+{
+ "domain": "lettucegrow.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD. Recipe card div#Recipe: h1 in div.recipe-title, info bar div.receipe-servings / div.receipe-prep-time / div.receipe-cook-time, ingredients in div.recipe-ingredients li, method in div.recipe-instructions, photo in div.recipe-image-wrapper img.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-description p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s*:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.receipe-servings"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.receipe-prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.receipe-cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image-wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image-wrapper img"
+   ],
+   "take": "attr:alt",
+   "strip": "\\s+-\\s+Lettuce Grow$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

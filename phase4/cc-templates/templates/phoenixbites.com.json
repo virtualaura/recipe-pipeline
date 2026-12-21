@@ -1,0 +1,81 @@
+{
+ "domain": "phoenixbites.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) card div.wpurp-container, one per page. Rows li.wpurp-recipe-ingredient; group headings span.wpurp-recipe-ingredient-group. Servings/prep/cook in td cells; Course/Cuisine tag rows. Author printed in p.meta 'Posted on: ... by NAME'.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-container"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-container li.wpurp-recipe-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.main > h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.main > p.meta"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s*(?:No|\\d+)\\s+Comments?\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.wpurp-container td:has(> span.wpurp-recipe-servings)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wpurp-container td:has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wpurp-container td:has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.wpurp-container td:has(> span.wpurp-recipe-passive-time)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wpurp-container img.wpurp-recipe-image:not([src*='/cropped-'])",
+    "div.main img[class*='wp-image']:not([src*='/cropped-'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wpurp-container img.wpurp-recipe-image:not([src*='/cropped-'])",
+    "div.main img[class*='wp-image']:not([src*='/cropped-'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.wpurp-container :has(> .wpurp-recipe-tag-name:-soup-contains('Course')) .wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wpurp-container :has(> .wpurp-recipe-tag-name:-soup-contains('Cuisine')) .wpurp-recipe-tag-terms"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

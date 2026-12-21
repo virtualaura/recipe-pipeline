@@ -1,0 +1,88 @@
+{
+ "domain": "lifeshehas.com",
+ "version": 1,
+ "notes": "lifeshehas.com: WP Recipe Maker (WPRM) card on 145 of 165 pages; 1 EasyRecipe card (div.ERIngredients li.ingredient); the other 19 older posts have no card: rows from the ul directly after an 'Ingredients' / 'You will need' / 'What you need' heading in div.entry-content (6 of 165 give no rows: prose or pasted-email layouts). WPRM rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name (on 15 of 165). Author: post byline span.meta-info-author a on all pages; .wprm-recipe-author on some cards. Servings span.wprm-recipe-servings often shows 0 (dropped). Image: .wprm-recipe-image img, else og:image. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.ERIngredients",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient,:is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients', 'INGREDIENTS', 'ou will need', 'ou Will Need', 'hat you need', 'hat You Need', 'hat You’ll Need', 'hat you’ll need') + ul > li",
+  "headings": ".wprm-recipe-group-name, li.ERSeparator"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   ".ERInstructions li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-info-author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "drop": "^0+$"
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time.wprm-recipe-details"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time.wprm-recipe-details"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time.wprm-recipe-details"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

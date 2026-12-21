@@ -1,0 +1,67 @@
+{
+ "domain": "tiopablo.co.nz",
+ "version": 1,
+ "notes": "Wix blog posts, no JSON-LD (0 of 83 pages). Post body is div._7UvJA (78 pages) or div.djv6C (5 pages); each child div holds one p, heading or list. Ingredients are the child divs after the first one whose p/heading contains 'Ingredient' and before the first one containing Directions/Instructions/Method/Preparation. Some pages put the whole list in one p with <br> (brown-rice-horchata, chicken-tostadas-with-chilpotle-coleslaw). Group headings are short p lines ending in ':' (Patties:, Guacamole:) or h2-h4. No servings, times or photo credit fields; author is the visible writer line, the same value as article:author.",
+ "ingredients": {
+  "scope": [
+   "div._7UvJA",
+   "div.djv6C"
+  ],
+  "rows": ":is(div._7UvJA, div.djv6C) > div:is(div:has(> :is(p,h2,h3,h4):-soup-contains('Ingredient')) ~ div):not(div:has(> :is(p,h2,h3,h4):is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('Preparation'))) ~ div, div:has(> :is(p,h2,h3,h4):is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('Preparation')))) :is(p, h2, h3, h4)",
+  "headings": ":is(h2, h3, h4):not(:-soup-contains('Ingredient'))",
+  "heading_regex": "^\\s*([A-Z][^:\\d]{0,40}):\\s*$",
+  "skip": "^[\\s\\u200b]*$|^\\s*(?:List of )?Ingredients\\s*:?[\\s\\u200b]*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ":is(div._7UvJA, div.djv6C) > div:is(div:has(> :is(p,h2,h3,h4):is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('Preparation'))) ~ div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "^[\\s\\u200b]+|[\\s\\u200b]+$"
+  },
+  "author_name": {
+   "css": [
+    "meta[property='article:author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "article a[href*='/categories/']"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "domain": "remingtoniga.com",
+ "version": 1,
+ "notes": "YOOtheme (UIkit) recipe pages, no JSON-LD. Ingredient list is ul.uk-list.uk-margin-remove-top in div.uk-width-1-3@m, one li.el-item per ingredient (amount div + name div). Servings in h2 'Ingredients for N Servings'; times in ul.uk-list-divider. Recipe photo in the h1 grid (div.uk-grid-large img, alt = recipe name). No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.uk-width-1-3\\@m ul.uk-list.uk-margin-remove-top:not(.uk-list-divider)"
+  ],
+  "rows": "li.el-item",
+  "heading_regex": "^([A-Za-z][^\\d:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.uk-width-1-3\\@m ~ div ol",
+   "div.uk-width-1-3\\@m ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.uk-width-1-3\\@m h2.uk-h4 span.uk-text-primary"
+   ],
+   "strip": "\\s*Servings$"
+  },
+  "prep_time": {
+   "css": [
+    "ul.uk-list-divider li:-soup-contains('Preparation Time') .el-content",
+    "ul.uk-list-divider li:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^Preparation Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.uk-list-divider li:-soup-contains('Cooking Time') .el-content",
+    "ul.uk-list-divider li:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^Cooking Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.uk-grid-large img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.uk-grid-large img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

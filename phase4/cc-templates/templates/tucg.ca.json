@@ -1,0 +1,96 @@
+{
+ "domain": "tucg.ca",
+ "version": 1,
+ "notes": "Shopify blog article. Recipe text sits in div.article__content as free ul/li rows, with a heading element before each list; no JSON-LD and no recipe card. 92 of 96 saved pages are recipes; 4 are /tagged/ listings with no article body and give no rows. Plain 'Ingredients:' headings are not group headings. Servings printed on 2 of 96 pages: an ingredient heading and an intro line. 'Prep Time', 'Cook Time' and 'Total Time' count 0 of 96. No cuisine, meal type or image credit was seen in the pages probed; those three were not counted across all pages.",
+ "ingredients": {
+  "scope": [
+   "div.article__content"
+  ],
+  "rows": "ul li",
+  "headings": "*:not(ul):not(li):has(+ ul):not(:-soup-contains('Ingredients:'))",
+  "skip_groups": "^(Cook Noodles|Cook Protein|Saut. Veggies|Combine Everything|Serve|Instructions|Prepare the Rhubarb|Finishing Touches)$"
+ },
+ "method": {
+  "css": [
+   "div.article__content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.h2",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/cdn/shop/articles/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.element--border-radius > figure.lazy-image img.img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "header span.blog-item__author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.article__content :-soup-contains('Serves')"
+   ],
+   "strip": "(?s)^.*?Serves\\s+|(?<=\\d)\\s*[^\\d–-].*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.article__meta-tags a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.article__content p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*Recipe by\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

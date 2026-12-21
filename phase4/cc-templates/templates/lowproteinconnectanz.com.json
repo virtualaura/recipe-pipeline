@@ -1,0 +1,73 @@
+{
+ "domain": "lowproteinconnectanz.com",
+ "version": 1,
+ "notes": "AEM layout, no JSON-LD on 98 of 98 pages. Ingredients are ul lists in up to three div.text blocks of the grid that holds the Ingredients and Directions titles; Directions are in ol. A p reading Equipment is on 5 of 98 pages by marker count; on 4 a tool ul follows it in the same block and is excluded, on naan-bread-loprofin no ul follows. The food block after it is kept. No group headings on 28 of 28 pages scanned. Product tiles are p elements and are not rows. Marker counts on 98 pages: Cooking time: 13; Author, Recipe by, Photo, Adapted from, Recipe courtesy, Reprinted, Preparation time, Prep time, Total time: 0.",
+ "ingredients": {
+  "scope": [
+   "div.aem-Grid:has(> div.title.cmp-title__dark)"
+  ],
+  "rows": "div.text ul:not(p:-soup-contains('Equipment') ~ ul) li"
+ },
+ "method": {
+  "css": [
+   "div.text ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title.cmp-title__left h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.image.cmp-img__round img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image.cmp-img__round img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.text:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.text:-soup-contains('Course:')"
+   ],
+   "strip": "^\\s*Course:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.text:-soup-contains('Cooking time:')"
+   ],
+   "strip": "^\\s*Cooking time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

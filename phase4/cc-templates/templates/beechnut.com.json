@@ -1,0 +1,45 @@
+{
+ "domain": "beechnut.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 59 of 59 pages. 34 of 59 saved pages are /recipe/ pages with h1 in div.content-inner, p.author byline and img.main-img hero; 25 are listing pages (/recipes/age, /recipes/topic, /recipes/ingredient, /recipe_ingredient) and give no rows. Ingredients are ul li inside div.content-area-inner; directions are an ol, or a ul under a 'Directions' strong label (pb-puree-sandwich, speedy-spaghetti-sauce), and tips a ul under 'Tips' (peas-green-beans-asparagus), dropped by skip_groups. Multi-recipe pages name each sub-recipe in a strong outside the lists (2-ways-give-baby-greens, 3-recipes-take-bite-teething, 4-easy-baby-breakfast-cereals); 'What you need' / 'Ingredients' labels are excluded from headings so the sub-recipe name stays the group. No servings, times or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.content-area-inner"
+  ],
+  "rows": "ul li",
+  "headings": ":is(h2, h3, h4, strong:not(li strong), b:not(li b)):not(:-soup-contains('need')):not(:-soup-contains('Need')):not(:-soup-contains('Ingredients'))",
+  "skip_groups": "(?i)^\\s*(directions|instructions|method|steps|tips|notes?|how to)"
+ },
+ "method": {
+  "css": [
+   "div.content-area-inner ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.content-inner h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.content-inner p.author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img.main-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.main-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

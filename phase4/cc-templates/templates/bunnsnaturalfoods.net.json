@@ -1,0 +1,85 @@
+{
+ "domain": "bunnsnaturalfoods.net",
+ "version": 1,
+ "notes": "Drupal panels layout, no JSON-LD. Ingredients in div.field-ingredients li; some rows hold a nested ul of examples. /recipes/vegan is a listing (no field-ingredients). Group headings appear as p>strong (veggie-lettuce-wraps) or as the element text of an li holding a nested ul (springtime-salad, maca tea); the nested li are the rows. No author field on 110 of 110 pages. Recipe source pane on 20 pages: book citations 'Title by Author ($price, Publisher, year)', one 'Recipe courtesy of', one 'Photo by' credit. No cook or total time panes.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(ul))",
+  "headings": "p:has(strong), li:has(> ul) > *:not(ul)"
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.field-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.field-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:is(:-soup-contains('courtesy'), :-soup-contains(' by '))"
+   ],
+   "strip": "^Recipe courtesy of\\s+|^.*?\\sby\\s+|\\s*\\(.*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source:not(:-soup-contains('courtesy'))"
+   ],
+   "strip": "^From\\s+|\\s+by\\s.*$|\\s*\\(.*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*?Photo by\\s+|[\\s.)]+$",
+   "absent_if_unmatched": true
+  }
+ }
+}

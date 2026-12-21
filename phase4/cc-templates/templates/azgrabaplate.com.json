@@ -1,0 +1,81 @@
+{
+ "domain": "azgrabaplate.com",
+ "version": 1,
+ "notes": "WordPress Genesis site with the MealPlannerPro recipe card (div#mpprecipe-container, ul#mpprecipe-ingredients-list li.ingredient, group headings div.ingredient-label inside the list). 169 of 177 pages carry ul#mpprecipe-ingredients-list; 8 do not.",
+ "ingredients": {
+  "scope": [
+   "ul#mpprecipe-ingredients-list",
+   "div.entry-content:has(> :-soup-contains('INGREDIENTS') + ul)"
+  ],
+  "rows": "li.ingredient, :scope > ul > li",
+  "headings": "div.ingredient-label, :scope > :has(+ ul):not(:-soup-contains('INGREDIENTS'))",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "ol#mpprecipe-instructions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#mpprecipe-container [itemprop='recipeYield']",
+    "div#mpprecipe-container [itemprop='servingSize']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[itemprop='image']",
+    "div.entry-content img[class*='wp-image-']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[itemprop='image']",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "div#mpprecipe-container [itemprop='prepTime']"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div#mpprecipe-container [itemprop='cookTime']"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div#mpprecipe-container [itemprop='totalTime']"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div#mpprecipe-container [itemprop='recipeCuisine']"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div#mpprecipe-container [itemprop='recipeCategory']"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

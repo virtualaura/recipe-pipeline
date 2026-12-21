@@ -1,0 +1,76 @@
+{
+ "domain": "weightlossresources.co.uk",
+ "version": 5,
+ "notes": "Hand-built site, no plugin. 368+188+87+17 of 686 pages carry ul.ingredients with li[itemprop=recipeIngredient] inside div.section.group in div.maincontent; older in-season pages put the list in article after an h2 or h3 'Ingredients' (10 pages without ul.ingredients). Multi-recipe pages (rhubarb-crumble) name each recipe in an h2, used as group heading. Recipe photo is main figure img; 213 of 686 pages have no figure, only a promo book image (no og:image), so image absent. No 'By' author line on 126 of 686 pages. No image credit on 686 pages (36 figcaptions are descriptions). Servings in ul.fa-ul 'Recipe makes:' strong (293 of 299 tried).",
+ "ingredients": {
+  "scope": [
+   "div.maincontent div.section.group:has(ul.ingredients)",
+   "article"
+  ],
+  "rows": "ul.ingredients li, h2:-soup-contains('Ingredients'):not(:-soup-contains('Other Ingredients')) ~ ul li, h3:-soup-contains('Ingredients'):not(:-soup-contains('Other Ingredients')) ~ ul li",
+  "headings": "h2:not(:-soup-contains('Ingredients')):not(:-soup-contains('Method')):not(:-soup-contains('Nutrition Information'))",
+  "skip_groups": "^Equipment"
+ },
+ "method": {
+  "css": [
+   "article ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article p:-soup-contains('By ')"
+   ],
+   "strip": "^By\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.fa-ul li:-soup-contains('Recipe makes') strong",
+    "ul.fa-ul li:-soup-contains('serving') strong",
+    "article h4 strong:-soup-contains('serves')",
+    "article > p:-soup-contains('Serves')",
+    "p.intro:-soup-contains('Serves')",
+    "article p:-soup-contains('(serves')"
+   ],
+   "strip": "^[^|]*\\|\\s*(?=serves)|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "ul.fa-ul li:-soup-contains('Prep time') strong"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ul.fa-ul li:-soup-contains('Cook time') strong",
+    "ld:cookTime"
+   ],
+   "absent_if_unmatched": true,
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "image_url": {
+   "css": [
+    "main figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

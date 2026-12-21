@@ -1,0 +1,78 @@
+{
+ "domain": "florencechef.com",
+ "version": 1,
+ "notes": "WordPress recipe theme (talisa-wp / progression), no JSON-LD. Recipe body in div#recipe_content_pro: h3 Ingredients, optional h4 group headings, ul > li rows, h3 Direction, ol > li steps. Meta in div#recipe_meta_information: 'Recipe by Carlo', span.time-pro total, div#time-more-pro 'Prep | Cook | Servings'. Photo in div#featured-recipe-progression. Listing pages (/recipe_type/, /recipe_ingredients/) have no div#recipe_content_pro.",
+ "ingredients": {
+  "scope": [
+   "div#recipe_content_pro"
+  ],
+  "rows": "ul > li:not(:has(ul)):not(h3:-soup-contains('Direction') ~ ul li):not(ol li)",
+  "headings": "h4, li:has(> ul) > p",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-–]\\s*",
+  "heading_regex": "^((?:For|To) [^•]{2,60}?):?$"
+ },
+ "method": {
+  "css": [
+   "div#recipe_content_pro > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#page-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#author-single-pro a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#time-more-pro:-soup-contains('Servings')"
+   ],
+   "strip": "^.*?Servings:\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div#time-more-pro:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#time-more-pro:-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div#recipe_meta_information span.time-pro"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#featured-recipe-progression img.wp-post-image",
+    "div#featured-recipe-progression ul#progression-gallery-recipe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#featured-recipe-progression img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div#bread-crumb a[href*='/recipe_type/']"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

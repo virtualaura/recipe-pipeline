@@ -1,0 +1,82 @@
+{
+ "domain": "proteinatlas.ca",
+ "version": 1,
+ "notes": "Astro site, one layout. Recipe card: h1.recipe-hero__title with a '(NNg Protein)' suffix, img.recipe-hero__image hero photo, span.recipe-hero__servings 'Serves N', div.time-item rows (Prep/Cook/Total), ul#ingredients-list > li rows (amount + item + detail spans), steps in section.recipe-layout [class*=step]. No visible author byline; 'Sources Research-Backed' block lists 3 research references per page (span.source-author), not captured. /tools/ and listing pages have no ingredients list.",
+ "ingredients": {
+  "scope": [
+   "ul#ingredients-list"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "section.recipe-layout [class*=step]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-hero__title"
+   ],
+   "strip": "\\s*\\(\\d+g Protein\\)\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.recipe-hero__servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-hero__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-hero__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.time-item:has(span.time-label:-soup-contains('Prep')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.time-item:has(span.time-label:-soup-contains('Cook')) span.time-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.time-item:has(span.time-label:-soup-contains('Total')) span.time-value"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "p.recipe-hero__eyebrow"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "article.recipe-page p:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from\\s+|(?:'s\\s.*|\\.\\s*)$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

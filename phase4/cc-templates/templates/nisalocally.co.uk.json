@@ -1,0 +1,87 @@
+{
+ "domain": "nisalocally.co.uk",
+ "version": 1,
+ "notes": "89 pages: 88 recipes, 1 listing (/recipes/) with no rows. One section.ingredients-list with one ul on all pages probed; 1 page (mimi-s-beat-the-budget-10-challenge) has a heading row ending in a colon. Times use JSON-LD because the visible div.recipe-detail-item rows are labelled only by svg icons, which the applier strips; 6 pages have a cook-time icon with no prep-time icon, so position cannot tell the two apart. JSON-LD matched the first visible time on the 9 pages compared. Servings absent on 10 of 88 pages. No visible author: 'By ' occurs only in the newsletter consent text on the 4 pages probed, and meta author is the site account. recipe_source wording occurs on 2 pages (hot-dogs, cuban-breeze); image credit on 1 (hot-dogs). No recipe_book wording: 'cookbook' on 0 of 89 pages.",
+ "ingredients": {
+  "scope": [
+   "section.ingredients-list"
+  ],
+  "rows": "li",
+  "heading_regex": "^([^:]{3,40}):$"
+ },
+ "method": {
+  "css": [
+   "section.content:has(span.recipe-steps-title)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.hero h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.hero picture img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.hero picture img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-detail-item:-soup-contains('people')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "h2.recipe-intro:-soup-contains('image courtesy of')"
+   ],
+   "strip": "^.*?image courtesy of\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-tags span.tag"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "h2.recipe-intro:-soup-contains('courtesy of')",
+    "h2:-soup-contains('created by')"
+   ],
+   "strip": "^.*?(?:courtesy of|created by)\\s+|\\s+is the .*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

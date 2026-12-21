@@ -1,0 +1,84 @@
+{
+ "domain": "gamechangersmovie.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 64 of 64 pages. Ingredients are li in div.recipe--ingredients div.list--wrapper ul (64 of 64). Photo is img in div.recipe--img (64 of 64). Times and servings are label/value divs in div.nutrition--inner: SERVINGS on 64, PREP TIME on 43, COOK TIME on 44, TOTAL TIME on 5. No author, credit, source or book shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe--ingredients div.list--wrapper"
+  ],
+  "rows": "li",
+  "headings": "div.list--wrapper > span"
+ },
+ "method": {
+  "css": [
+   "div.recipe--directions",
+   "div.directions--inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page--title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe--img img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe--img img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.nutrition--inner > div:-soup-contains('SERVINGS')"
+   ],
+   "strip": "^\\s*SERVINGS:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.nutrition--inner > div:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^\\s*PREP TIME:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.nutrition--inner > div:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^\\s*COOK TIME:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.nutrition--inner > div:-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "^\\s*TOTAL TIME:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.related--recipes *:-soup-contains('Explore other'):not(:has(*:-soup-contains('Explore other')))"
+   ],
+   "strip": "^\\s*Explore other\\s+|\\s+favorites\\.?.*$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

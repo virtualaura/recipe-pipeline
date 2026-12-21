@@ -1,0 +1,66 @@
+{
+ "domain": "viewcavamenu.com",
+ "version": 1,
+ "notes": "WordPress/GenerateBlocks, no JSON-LD and no recipe plugin on 145 of 145 pages. The recipe is free text in div.dynamic-entry-content: an h2/h3 'Ingredients' heading (emoji prefix, sometimes '(Serves N)'), optional h3 group headings each followed by a ul, then an 'Instructions'/'Method'/'Directions' heading. Rows are the leaf li between the Ingredients heading and the Instructions heading; nested optional add-in lists give their leaf items. Equipment groups are dropped. A related-posts box injected inside some li runs into that row (tolerated). Author is the author box name (Sara Mitchell on every sampled page). Photo is og:image; no photo credit shown. 12 pages without h1/recipe give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.dynamic-entry-content"
+  ],
+  "rows": ":is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(ul,ol):not(:is(h2,h3,h4):is(:-soup-contains('Instruction'),:-soup-contains('Method'),:-soup-contains('Direction'),:-soup-contains('Steps'),:-soup-contains('How to Make')) ~ *) li:not(:has(li))",
+  "headings": ":is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(h3,h4):not(:-soup-contains('Ingredient')):not(:is(h2,h3,h4):is(:-soup-contains('Instruction'),:-soup-contains('Method'),:-soup-contains('Direction'),:-soup-contains('Steps'),:-soup-contains('How to Make')) ~ *)",
+  "skip_groups": "(?i)equipment|tools"
+ },
+ "method": {
+  "css": [
+   "div.dynamic-entry-content > :is(h2,h3,h4):is(:-soup-contains('Instruction'),:-soup-contains('Method'),:-soup-contains('Direction'),:-soup-contains('Steps'),:-soup-contains('How to Make')) ~ :is(ol,ul,p,h3,h4):not(:is(h2,h3,h4):is(:-soup-contains('Instruction'),:-soup-contains('Method'),:-soup-contains('Direction'),:-soup-contains('Steps'),:-soup-contains('How to Make')) ~ hr ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.gb-text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.abh_name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.dynamic-entry-content li:has(> strong:-soup-contains('Serv'))",
+    "div.dynamic-entry-content :is(h2,h3):-soup-contains('Yield'):not(:-soup-contains('Time')) + ul > li",
+    "div.dynamic-entry-content :is(h2,h3):-soup-contains('Ingredient'):-soup-contains('Serves')"
+   ],
+   "strip": "^.*?\\(\\s*(?=Serves)|(?<=\\d)\\)\\s*$|^Serv(?:es|ings)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.dynamic-entry-content li:has(> strong:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep(?: Time)?\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.dynamic-entry-content li:has(> strong:is(:-soup-contains('Cook'),:-soup-contains('Bake')))"
+   ],
+   "strip": "^(?:Cook|Bake)(?: Time)?\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.dynamic-entry-content li:has(> strong:-soup-contains('Total'))"
+   ],
+   "strip": "^Total(?: Time)?\\s*:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

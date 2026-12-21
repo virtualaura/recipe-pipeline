@@ -1,0 +1,47 @@
+{
+ "domain": "behealthypa.org",
+ "version": 1,
+ "notes": "WordPress site without recipe plugin or JSON-LD; 182 recipe pages plus the /recipes/ listing. Ingredients in div.module.box-wrap under an h2 'Ingredients:' heading: most pages use ul > li rows, some (e.g. mushroom-barley-soup) use one p per row with the amount in strong. No group headings seen. Directions in the next box-wrap. Main photo is img[itemprop=image] in div.module.media (alt empty). Servings only as an article-level p 'Makes N servings' on a few pages. No author, times, credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.module.box-wrap:has(> :-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p",
+  "skip": "^\\s*Ingredients?\\s*:?\\s*$",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "div.module.box-wrap:has(> :-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.module.media img[itemprop='image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article > p:-soup-contains('servings')"
+   ],
+   "strip": "^\\s*Makes\\s+|\\s*servings?\\s*\\.?\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

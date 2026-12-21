@@ -1,0 +1,93 @@
+{
+ "domain": "fittyfoodlicious.com",
+ "version": 1,
+ "notes": "fittyfoodlicious.com, 207 pages, five layouts by card marker: WPRM 143 (incl. 2 round-ups with a WPRM card), EasyRecipe div.ERIngredients 23, Recipes Generator div.ccm-section-ingredients 13, therecipewiz hrecipe 10, no card 18 (17 with a post-body 'Ingredients' paragraph/heading followed by a ul, 1 round-up). Scopes tried in that order; post-body fallback takes only the ul directly after an element containing 'ngredient', no group headings (the anchor p carries prep/cook time text). WPRM rows carry a checkbox glyph, stripped. Name: .wprm-recipe-name, else h1.entry-title. Author: WPRM card 'Genevieve Jerome', ccm itemprop author, else byline span.entry-author-name 'Genevieve'. Image: .wprm-recipe-image img, else the first post photo (a.tasty-pins-banner-image-link img); the EasyRecipe card img is a 'put image link here' placeholder and the therecipewiz img a data:svg placeholder. No image credit on sampled pages. try on 207: 200 with rows, 7 without, 5 failing pages from site row omissions (tomato pie row 3 has an empty name).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.ERIngredients",
+   "div#therecipewiz div#recbody",
+   "div.ccm-section-ingredients",
+   "div.entry-content:has(> :is(h2, h3, h4, p):-soup-contains('ngredient') + ul)"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient, li:has(> span.ingredient), div.ccm-section-ingredients li, div.entry-content > :is(h2, h3, h4, p):-soup-contains('ngredient') + ul > li",
+  "headings": ".wprm-recipe-group-name, li.ERSeparator, .ERSeparator, .ccm-section-title",
+  "row_strip": "^▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.ERInstructions li",
+   "div#therecipewiz [class*=instruction]",
+   "div.ccm-section-instructions li, [itemprop=recipeInstructions]",
+   "div.entry-content > :is(h2, h3, h4, p):-soup-contains('nstructions', 'irections', 'ethod') ~ ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "div.ccm-author span[itemprop=author]",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div#therecipewiz span.yield",
+    "span.ccm-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "a.tasty-pins-banner-image-link img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "a.tasty-pins-banner-image-link img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

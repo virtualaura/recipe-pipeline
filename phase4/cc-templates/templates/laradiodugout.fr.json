@@ -1,0 +1,56 @@
+{
+ "domain": "laradiodugout.fr",
+ "version": 1,
+ "notes": "French WordPress posts, no JSON-LD (0 of 71). Ingredients are free-text <p> lines in div.entry-inner after an 'Ingrédients' line, ended by a Préparation/Déroulé/Progression line; multi-part recipes repeat the Ingrédients/Préparation pair per part (fenouil-en-trois-facons). No author shown (byline is date only, 3 of 3 inspected). Servings only inside the ingredient paragraph. Photo credit in wp-caption text on 60 of 67 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-inner"
+  ],
+  "rows": ":is(p, h2, h3, h4):-soup-contains('Ingrédient', 'Ingredient', 'INGRÉDIENT', 'INGREDIENT', 'Liste des ingrédients'), :is(p, h2, h3, h4):-soup-contains('Ingrédient', 'Ingredient', 'INGRÉDIENT', 'INGREDIENT', 'Liste des ingrédients') ~ :is(p, h2, h3, h4):not(:is(p, h2, h3, h4):-soup-contains('Ingrédient', 'Ingredient', 'INGRÉDIENT', 'INGREDIENT', 'Liste des ingrédients') ~ :is(p, h2, h3, h4):-soup-contains('Préparation', 'PRÉPARATION', 'PREPARATION', 'Preparation', 'Déroulé', 'DÉROULÉ', 'DEROULEMENT', 'Déroulement', 'Progression', 'Réalisation', 'RÉALISATION', 'REALISATION'):not(:has(~ :is(p, h2, h3, h4):-soup-contains('Ingrédient', 'Ingredient', 'INGRÉDIENT', 'INGREDIENT', 'Liste des ingrédients'))) ~ *), :is(p, h2, h3, h4):-soup-contains('Ingrédient', 'Ingredient', 'INGRÉDIENT', 'INGREDIENT', 'Liste des ingrédients') ~ ul > li",
+  "row_strip": "^\\s*[•\\-–*]\\s*",
+  "split_br": true,
+  "heading_regex": "^(?!(?i:ingr[ée]dients?))((?i:pr[ée]paration|suggestions?|astuces?|conseils?|le conseil|accords?|d[ée]roulement|d[ée]roul[ée]|progression|r[ée]alisation|recette|[ée]tapes|m[ée]thode)\\b[^:]{0,40}?|[^:]{2,60}?(?=\\s*:\\s*$))\\s*:?\\s*$",
+  "skip": "^(?:(?i:(?:liste des |les )?ingr[ée]dients?)\\b.*|Pour \\d+.*personnes.*|Temps de .*|.*©.*)$",
+  "skip_groups": "^(?i:pr[ée]paration|suggestion|astuce|conseil|le conseil|accord|d[ée]roul|progression|r[ée]alisation|recette|[ée]tapes|m[ée]thode)"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-inner div.wp-caption img",
+    "div.entry-inner img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-inner div.wp-caption img",
+    "div.entry-inner img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-inner div.wp-caption p.wp-caption-text"
+   ],
+   "strip": "^\\s*(?:Photo\\s*:?\\s*)?©\\s*|^.*?©\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "li.category"
+   ],
+   "strip": "\\s*/\\s*RECETTES\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

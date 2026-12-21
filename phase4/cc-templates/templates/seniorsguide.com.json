@@ -1,0 +1,76 @@
+{
+ "domain": "seniorsguide.com",
+ "version": 1,
+ "notes": "WordPress block posts, no JSON-LD on 187 of 187 pages. Recipe card is plain blocks inside div.post-content: h2 recipe title, p Serves/Makes, p Active Time/Total Time, h3 'Ingredients:', optional h4 group headings, ul.wp-block-list, h3 'Directions:', ol. Rows are ul > li after an Ingredients / What you need / Serves / Makes / Servings: marker; directions are always ol. Multi-recipe pages use h2/h3 sub-recipe titles as group headings. 14 of 187 pages are articles without a recipe (no rows). Byline span.post-author-name missing on 16 of 173 recipe pages. No figcaption or photo credit seen; og:image is the featured recipe photo.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": ":is(:is(h2, h3, h4, h5, p:has(> strong), p:has(> b)):-soup-contains('Ingredients', 'What you need', 'What You Need'), h4:-soup-contains('Serves', 'Makes'), p:has(> strong:-soup-contains('Serves', 'Makes')), p:-soup-contains('Servings:')) ~ ul > li",
+  "headings": ":is(h2, h3, h4, h5, p:has(> strong), p:has(> b)):-soup-contains('Ingredients', 'What you need', 'What You Need') ~ :is(h2, h3, h4, h5):not(:-soup-contains('Ingredients', 'Directions', 'Instructions', 'Serves', 'Makes', 'Method', 'Tip', 'Note', 'Nutrition'))"
+ },
+ "method": {
+  "css": [
+   "div.post-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.post-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.post-content > :is(h3, h4, h5):-soup-contains('Serves', 'Makes', 'Yield')",
+    "div.post-content > p > :is(strong, b, em, i):-soup-contains('Serves', 'Makes', 'Yield', 'Servings:')",
+    "div.post-content > p:-soup-contains-own('Serves', 'Makes', 'Yield')"
+   ],
+   "strip": "\\s*(Active|Prep|Total|Cook|Hands-on)\\s+[Tt]ime.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.post-content > p:-soup-contains('Active Time', 'Prep Time')"
+   ],
+   "strip": "^.*?Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.post-content > p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_source": {
+   "css": [
+    "div.post-content p:-soup-contains('Recipe courtesy of')"
+   ],
+   "strip": "^.*?Recipe courtesy of\\s+(?:the\\s+)?|\\.?\\s*Servings:.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.post-content p:-soup-contains('eprinted with permission from “')"
+   ],
+   "strip": "^.*?permission from\\s+“|[.,]?”.*$"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

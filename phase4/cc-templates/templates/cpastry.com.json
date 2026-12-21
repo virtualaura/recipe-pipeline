@@ -1,0 +1,50 @@
+{
+ "domain": "cpastry.com",
+ "version": 1,
+ "notes": "YOOtheme builder pages: ingredients are <br>-split <p> blocks labelled 'Ingredients:' (Frisian 'Yngrediïnten') in the hero div.uk-text-lead and/or the Method column (div.uk-width-2-3@m), sections titled either by a separate <p> (blueberry-tart 'Glaze') or a '<Name> Ingredients:' line (chocolate-meringue-cake); one older article layout (raspberry-orange-cake) with 'Written by hammond' byline. No og:image or hero photo in saved HTML; the only recipe photo is the 'Watch Recipe Video' thumbnail (104 of 113 pages with a name); author byline only on the article layout (1 of 113); servings line 'Serves N' on 13 of 113; no image credit on any sampled page. 15 listing pages (recipe_flag) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.pf-content"
+  ],
+  "rows": "p:-soup-contains('ngredi'):not(:-soup-contains('Step')):not(:-soup-contains('Stap')):not(:-soup-contains('1-')), div.uk-text-lead p:-soup-contains('ngredi') ~ p:not(:-soup-contains('Step')):not(:-soup-contains('Stap')):not(:-soup-contains('1-'))",
+  "headings": "div.uk-width-2-3\\@m p:not(:-soup-contains('ngredi')):not(:-soup-contains('Recipe')):not(:has(br)):has(+ p:-soup-contains('ngredi'):not(:-soup-contains('Step')))",
+  "split_br": true,
+  "heading_regex": "^\\s*(.+?)\\s+(?:[Ii]ngredients?|[Yy]ngredi\\w*)\\s*:?\\s*$",
+  "skip": "(?i)^\\s*(?:ingredients?\\s*:?|yngredi\\w*\\s*:?|recipe|serves\\b.*|sheet size\\b.*|.*\\brecipe\\s*)$"
+ },
+ "method": {
+  "css": [
+   "div.pf-content p:-soup-contains('1-')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.uk-article-meta a[href*='/author/']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.uk-text-lead p:-soup-contains('Serves'), div.uk-width-2-3\\@m div.el-content p:-soup-contains('Serves'), div.pf-content p:-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?Serves\\s*|(?<=\\d)\\s+(?!(?:Pieces?|People|Persons?|Portions?|Slices?|Servings?|Pcs)\\b)[\\s\\S]*$|(?:(?<=Pieces)|(?<=People)|(?<=Slices)|(?<=Servings)|(?<=Portions))\\s[\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "div.pf-content a[href*='youtube'] img[src*='/cache/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

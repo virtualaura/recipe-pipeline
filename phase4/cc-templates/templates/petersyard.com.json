@@ -1,0 +1,84 @@
+{
+ "domain": "petersyard.com",
+ "version": 1,
+ "notes": "WordPress theme, no recipe plugin. Recipe text is free HTML in article div.entry-content: an ingredient heading (h4/h5 or p>strong 'Ingredients:' / 'You will need:'), then ul>li lists or p blocks split by <br>, group headings as h5/h6 or lines ending in ':', then a 'Method:' heading and ol/ul/p steps. Some pages hold several recipes (summer/cocktails, anna-barnetts-valentines-menu); every list is taken. Hero photo in div.banner-image-container on 82 of 82 pages. Author shown as 'By NAME' or 'Recipe by NAME' on 14 of 82; meta author (admin, Jack Elkins) is not shown on the page. No image credit seen on any sampled page. try: 82 of 82 pages pass, 0 no-row pages.",
+ "ingredients": {
+  "scope": [
+   "article div.entry-content"
+  ],
+  "rows": "ul:not(:is(:is(h2,h3,h4,h5,h6,p:has(> strong, > span, > b)):is(:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS')), p:-soup-contains('Method:')) + ul) > li,p:has(> strong, > span, > b):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS'),:-soup-contains('To serve')):has(br),:is(:is(h2,h3,h4,h5,h6,p:has(> strong, > span, > b)):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS'),:-soup-contains('ou will need'),:-soup-contains('OU WILL NEED')), p:-soup-contains('Ingredients:')) ~ p:not(:is(:is(h2,h3,h4,h5,h6,p:has(> strong, > span, > b)):is(:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS')), p:-soup-contains('Method:')) ~ p):not(:is(:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS'))), :is(:is(h2,h3,h4,h5,h6,p:has(> strong, > span, > b)):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS'),:-soup-contains('ou will need'),:-soup-contains('OU WILL NEED')), p:-soup-contains('Ingredients:')) ~ :is(h2,h3,h4,h5,h6,p:has(> strong, > span, > b)):not(:is(:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS'))) + p:has(br):not(:is(:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS')))",
+  "headings": ":is(h2,h3,h4,h5,h6):not(:is(:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS'),:-soup-contains('ou will need'),:-soup-contains('OU WILL NEED'),:-soup-contains('Serves'),:-soup-contains('Makes')))",
+  "split_br": true,
+  "heading_regex": "^([^:\\d]{2,60}):\\s*$",
+  "skip": "^\\s*$|^Preheat\\b",
+  "skip_groups": "^(?:Our )?Notes?\\b"
+ },
+ "method": {
+  "css": [
+   "article div.entry-content ol",
+   "article div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article div.entry-content > p:first-child:-soup-contains('By ')",
+    "article div.entry-content > :is(h4,h5,h6,p):-soup-contains('Recipe by ')"
+   ],
+   "strip": "^.*?\\b[Bb]y\\s+|\\.\\s.*$|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "article div.entry-content > :is(p,h4,h5,h6):is(:-soup-contains('Serves'),:-soup-contains('Makes'),:-soup-contains('Serving:'))"
+   ],
+   "strip": "^.*?(?=Serves|Makes)|^\\s*Serving:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "article div.entry-content > p:-soup-contains('Preparation time:')"
+   ],
+   "strip": "^\\s*Preparation time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.banner-image-container div.item.active img",
+    "div.banner-image-container img",
+    "article img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.RecipeAttributes__Time"
+   ],
+   "strip": "^\\s*Cooking time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "article div.post-category"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "article div.entry-content p:has(> em):is(:-soup-contains('courtesy of'),:-soup-contains('dapted from'),:-soup-contains('ecipe from'))"
+   ],
+   "strip": "^.*?(?:courtesy of|[Aa]dapted from|[Rr]ecipe from)\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  }
+ }
+}

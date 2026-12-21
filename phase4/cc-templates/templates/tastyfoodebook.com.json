@@ -1,0 +1,86 @@
+{
+ "domain": "tastyfoodebook.com",
+ "version": 1,
+ "notes": "tastyfoodebook.com, 71 saved pages, two layouts: WP Delicious Recipes posts under /recipe/ (div.dr-entry-content, 55 pages) and Kadence plain posts (div.entry-content.single-content, 15 pages); 1 listing page (/recipe, Recipe Index) gives no rows. The full ingredient list is in the article text after an 'Ingredients' marker (h2-h5, or a p reading 'Ingredients:' / 'Ingredients (' / with strong or br), as ul lists or p blocks split at br; the plugin card list (.dr-ingredients-list) is a short stub on some pages (apple-pie: 6 bare foods vs 17 article rows), so the article list is taken first and the card only when the article has no marker. Rows stop at the next non-Ingredient heading or an Instructions/Directions/Method/Preparation paragraph. Group headings are p or br lines ending ':' (heading_regex); on 2 pages (new-york-style-bagels) the group name is a bare text node in a nested li and is not captured, rows are. Servings: '[class*=yield]' on plugin pages (50 of 70); plain posts show none in a field. No image credit on sampled pages. Author: span.dr-byline a.fn, Mariana Santos on 70 of 70.",
+ "ingredients": {
+  "scope": [
+   "div.dr-entry-content",
+   "div.entry-content.single-content",
+   ".dr-ingredients-list"
+  ],
+  "rows": ":is(:is(h2,h3,h4,h5):-soup-contains('Ingredient'), p:-soup-contains('Ingredients:'), p:-soup-contains('Ingredients ('),p:has(> :is(strong,b):-soup-contains('Ingredient')), p:has(> br):-soup-contains('Ingredients')) ~ ul:not(:is(:is(h2,h3,h4,h5):-soup-contains('Ingredient'), p:-soup-contains('Ingredients:'), p:-soup-contains('Ingredients ('),p:has(> :is(strong,b):-soup-contains('Ingredient')), p:has(> br):-soup-contains('Ingredients')) ~ :is(:is(h2,h3,h4,h5):not(:-soup-contains('Ingredient')), p:is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method:'), :-soup-contains('Preparation:'))) ~ ul) li:not(:has(ul)), :is(:is(h2,h3,h4,h5):-soup-contains('Ingredient'), p:-soup-contains('Ingredients:'), p:-soup-contains('Ingredients ('),p:has(> :is(strong,b):-soup-contains('Ingredient')), p:has(> br):-soup-contains('Ingredients')) ~ p:not(:is(:is(h2,h3,h4,h5):-soup-contains('Ingredient'), p:-soup-contains('Ingredients:'), p:-soup-contains('Ingredients ('),p:has(> :is(strong,b):-soup-contains('Ingredient')), p:has(> br):-soup-contains('Ingredients')) ~ :is(:is(h2,h3,h4,h5):not(:-soup-contains('Ingredient')), p:is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method:'), :-soup-contains('Preparation:'))) ~ p):not(:is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method:'), :-soup-contains('Preparation:'))), :is(p:-soup-contains('Ingredients:'), p:-soup-contains('Ingredients ('),p:has(> :is(strong,b):-soup-contains('Ingredient')), p:has(> br):-soup-contains('Ingredients')), :scope.dr-ingredients-list li",
+  "split_br": true,
+  "heading_regex": "^(?:[–—-]\\s*)?([^:]{1,45}):\\s*$",
+  "row_strip": "^[–—•-]\\s*"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction, div.dr-entry-content ol li, div.entry-content.single-content ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline a.fn",
+    "span.dr-byline",
+    "header.entry-header .author a",
+    "header.entry-header .entry-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "[class*=yield]:not(:has([class*=yield]))"
+   ],
+   "strip": "^Servings:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.dr-image img.wp-post-image",
+    "div.article-post-thumbnail img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.dr-image img.wp-post-image",
+    "div.article-post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*|(?<=[a-z])\\s+mins?$"
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*|(?<=[a-z])\\s+mins?$"
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*|(?<=[a-z])\\s+mins?$"
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "domain": "digikaa.com",
+ "version": 1,
+ "notes": "WordPress copy of a Blogger site (The Comforting Vegan). No JSON-LD and no recipe plugin on 119 of 119 pages. The recipe is free markup in div.entry-content: a bold/underlined 'Ingredients' line, ingredient p's (or li's on a few pages), then a 'Directions' line; rows run from the Ingredients element to the Directions line. Many pages print the list inline in one paragraph with ' -' separators and no <br>, which no template option splits. Month-archive posts ('April 2014') carry the recipe title only in the photo-caption table. Author is the '– Amy' sign-off at the end of the post. No servings, times or photo credit markup.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content :is(p, li):has(u:-soup-contains('Ingredients'), b:-soup-contains('Ingredients'), strong:-soup-contains('Ingredients')), div.entry-content :is(p, li):has(u:-soup-contains('Ingredients'), b:-soup-contains('Ingredients'), strong:-soup-contains('Ingredients')) ~ :is(p, li), div.entry-content p:has(u:-soup-contains('Ingredients'), b:-soup-contains('Ingredients'), strong:-soup-contains('Ingredients')) ~ ul > li",
+  "split_br": true,
+  "heading_regex": "^(Ingredients|Directions|Instructions)(?![a-z])",
+  "skip_groups": "^(Directions|Instructions)$",
+  "skip": "^(?!.*(?:^|\\s)-\\s?\\d)(?=.{200,}).*[.!?]\\s+[A-Z]|^[–-]\\s*Amy$",
+  "row_strip": "^-\\s*(?=\\S)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(p, li):has(:-soup-contains('Directions')) ~ :is(p, li)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title",
+    "div.entry-content > table td:has(> b, > u)"
+   ],
+   "strip": "^The Comforting Vegan\\s*:\\s*",
+   "drop": "^(?:The Comforting Vegan|(?:January|February|March|April|May|June|July|August|September|October|November|December) \\d{4})$"
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Amy')"
+   ],
+   "strip": "^[–-]\\s*",
+   "drop": "^.{25,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[src*='blogger']",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

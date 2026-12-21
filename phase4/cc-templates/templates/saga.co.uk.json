@@ -1,0 +1,77 @@
+{
+ "domain": "saga.co.uk",
+ "version": 1,
+ "notes": "Saga Magazine CMS, no recipe plugin. 73 saved pages: 67 recipes, 6 articles (gardens, homes, health) with no ingredient tab. Ingredients in div.tabs__content[id^=tab-ingredients] as li rows with h3 group headings ('For the filling', 'For the pastry'); method in the tab-method sibling. Author box h3.article-author__title 'Written by: X' on 30 of 67 recipes; the other 37 show no author on the page. Servings/prep/cook from div.recipe-icons items (servings on 55 of 67). Hero photo img.article-header__img on 67 of 67. Book notices are a paragraph in div.rich-text__container ('Recipe from X by Y (Publisher), RRP', 'Extracted from', 'Recipe taken from', or the title first); photo credits as 'Photography ©', 'Images ©', 'Hero image ©' paragraphs on 8 of 67 recipes. No 'Adapted from' or 'courtesy' on any of 73 pages.",
+ "ingredients": {
+  "scope": [
+   "div.tabs__content[id^='tab-ingredients']"
+  ],
+  "rows": "li",
+  "headings": ":is(h2, h3, h4, h5, p:has(> strong)):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.tabs__content[id^='tab-method']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-header__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h3.article-author__title"
+   ],
+   "strip": "^Written by:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-icons__item:has(> div.recipe-icons__item__label:-soup-contains('Serves')) div.recipe-icons__item__value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-icons__item:has(> div.recipe-icons__item__label:-soup-contains('Prep')) div.recipe-icons__item__value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-icons__item:has(> div.recipe-icons__item__label:-soup-contains('Cook')) div.recipe-icons__item__value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.article-header__img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.article-header__img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "p:-soup-contains('©'):is(:-soup-contains('hotograph'), :-soup-contains('mage'))"
+   ],
+   "strip": "^.*©\\s*|,?\\s*\\d{4}\\s*\\.?\\s*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.tabs ~ * p:is(:-soup-contains('RRP'), :-soup-contains('published by'), :-soup-contains('Recipe from'), :-soup-contains('Recipes from'), :-soup-contains('Extracted from'), :-soup-contains('aken from'))",
+    "div.rich-text__container p:is(:-soup-contains('RRP'), :-soup-contains('published by'), :-soup-contains('Recipe from'), :-soup-contains('Recipes from'), :-soup-contains('Extracted from'), :-soup-contains('aken from'))"
+   ],
+   "strip": "^(?:Recipes?\\s+(?:extract\\s+)?(?:taken\\s+|extracted\\s+)?from|Extracted from|Taken from)\\s+|(?:,?\\s+by\\s+|\\s*\\(|,\\s*published|\\s+is published|,?\\s*RRP)[\\s\\S]*$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

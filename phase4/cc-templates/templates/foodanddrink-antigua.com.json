@@ -1,0 +1,80 @@
+{
+ "domain": "foodanddrink-antigua.com",
+ "version": 1,
+ "notes": "WordPress (businessfinder theme), no JSON-LD, no recipe plugin. Recipe is free text in div.post-content.entry-content: h5 'INGREDIENTS: <group>' headings, each followed by a p with one ingredient per <br> line, then h5 'METHOD ...' headings with method paragraphs. Chef byline is the h4 in div.frame-inner ('Recipe by Chef X'). Servings and times are h5 lines ('Serves 4', 'PREPARATION TIME: 20mins.', 'COOKING TIME: 30mins. SERVES: 6'). Some groups are inline lines inside the p ('Ingredients: Dressing'). Counts on 59 pages: h4 byline on 56 (3 jello-shot pages show only 'Antigua Distillery Limited'); content photo (img.wp-image-*) on 58 (fettuccine page has none); servings line on 44. No image credit, source or book notice seen.",
+ "ingredients": {
+  "scope": [
+   "div.post-content.entry-content"
+  ],
+  "rows": "h5:is(:-soup-contains('NGREDIENT'), :-soup-contains('ngredient')) ~ p:not(h5:is(:-soup-contains('ETHOD'), :-soup-contains('ethod'), :-soup-contains('SSEMBLY'), :-soup-contains('ssembly'), :-soup-contains('IRECTION'), :-soup-contains('irection')) ~ p)",
+  "headings": "h5:is(:-soup-contains('NGREDIENT'), :-soup-contains('ngredient'))",
+  "split_br": true,
+  "heading_regex": "^(?i:ingredients?)\\s*:\\s*(.+?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.post-content.entry-content h5:is(:-soup-contains('ETHOD'), :-soup-contains('ethod')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.frame-inner h4"
+   ],
+   "strip": "^.*?\\bby\\s+|[,\\s]+$"
+  },
+  "servings": {
+   "css": [
+    "div.post-content.entry-content h5:is(:-soup-contains('Serves'), :-soup-contains('SERVES'), :-soup-contains('Makes'), :-soup-contains('MAKES'), :-soup-contains('Yield'), :-soup-contains('YIELD'))"
+   ],
+   "strip": "^.*?(?i:serves|makes|yields?)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.post-content.entry-content h5:is(:-soup-contains('PREP'), :-soup-contains('Prep'))"
+   ],
+   "strip": "^.*?(?i:time)\\s*:?\\s*|\\s*(?i:serves|cooking|yields?|makes).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.post-content.entry-content h5:is(:-soup-contains('COOKING TIME'), :-soup-contains('Cooking Time'), :-soup-contains('Cooking time'))"
+   ],
+   "strip": "^.*?(?i:cooking time)\\s*:?\\s*|\\s*(?i:serves|yields?|makes).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-content.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-content.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.categories.meta-info a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

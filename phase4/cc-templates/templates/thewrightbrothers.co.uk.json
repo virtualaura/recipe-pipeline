@@ -1,0 +1,68 @@
+{
+ "domain": "thewrightbrothers.co.uk",
+ "version": 1,
+ "notes": "Shopify blog. Ingredients in div.block-ingredients as <p> or <li> rows, method in div.block-instructions. Hero photo is the one non-megamenu img inside header; author in p.article__published ('date by NAME'); time and servings in header ul.recipe-facts-list.",
+ "ingredients": {
+  "scope": [
+   "div.block-ingredients"
+  ],
+  "rows": "li, p:not(li p)",
+  "headings": "h3, h4, p > strong:only-child, p > b:only-child",
+  "skip": "^\\s*$",
+  "split_br": true,
+  "heading_regex": "^(?:For (?:the )?)?([A-Za-z][^:\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.block-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header p.article__published"
+   ],
+   "strip": "^.*?\\bby\\s+"
+  },
+  "servings": {
+   "css": [
+    "header li.recipe-facts-list__item:has(> span.recipe-facts-list__label:-soup-contains('Serves')) span.recipe-facts-list__value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "header li.recipe-facts-list__item:has(> span.recipe-facts-list__label:-soup-contains('Time')) span.recipe-facts-list__value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header img:not(.megamenu__card-image img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header img:not(.megamenu__card-image img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "header h1:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

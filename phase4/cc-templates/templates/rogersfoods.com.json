@@ -1,0 +1,78 @@
+{
+ "domain": "rogersfoods.com",
+ "version": 1,
+ "notes": "CMSMasters Good Food theme recipe pages, no JSON-LD (229 of 229 pages). Ingredients are rows of table.cmsmasters_project_ingredients (229 of 229); group headings are plain rows without markup ('Icing', 'For the Pastry Cream:'), and '...' separator rows sit between groups. 14 of 229 pages have no h1 (newer 'Rogers Recipe Upload' layout); the name falls back to the title tag. Author is the visible 'by ...' span (229 of 229). No image credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "table.cmsmasters_project_ingredients"
+  ],
+  "rows": "tr",
+  "row_strip": "^\\s*[•·]\\s*",
+  "skip": "^[\\s.•·…]*$",
+  "heading_regex": "^(?!.*\\d)([^:•]{2,50}?(?=\\s*:$)|[A-Z][\\w’'-]*(?:\\s+(?:[A-Z][\\w’'&-]*|the|of|and|for|&|-))*)\\s*:?$",
+  "skip_groups": "^Recipe Notes"
+ },
+ "method": {
+  "css": [
+   "div.cmsmasters_open_project_right_wrap > :has(h3:-soup-contains('Instructions')):not(:has(#respond))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.cmsmasters_project_title",
+    "title"
+   ],
+   "strip": "\\s+[–-]\\s+Rogers Foods\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "span.cmsmasters_project_author[itemprop=author]"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.cmsmasters_project_info_item_inner:has(> :first-child:-soup-contains('Yield')) > :last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.cmsmasters_project_info_item_inner:has(> :first-child:-soup-contains('Prep')) > :last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.cmsmasters_project_info_item_inner:has(> :first-child:is(:-soup-contains('Bake'), :-soup-contains('Cook'))) > :last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.cmsmasters_project_info_item_inner:has(> :first-child:-soup-contains('Total')) > :last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.cmsmasters_img_wrap img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.cmsmasters_img_wrap img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.cmsmasters_project_category"
+   ],
+   "strip": "^in\\s+"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

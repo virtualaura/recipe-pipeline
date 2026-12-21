@@ -1,0 +1,63 @@
+{
+ "domain": "arancahealthy.com",
+ "version": 1,
+ "notes": "89 pages, all recipes, no JSON-LD. Ingredient block has three layouts: li rows, one p per row, or one p split at br with leading hyphens (14 of 89 had no li). Hero background is the generic Recetas-home.jpg on 63 of 89 pages, so image_url reads og:image; 1 page has no og:image and uses its body photo. Author is printed on 20 of 89 pages, in the h1 after 'by' or in an intro line 'Receta de X'. Servings on 59 of 89. No image credit or image alt recorded on the pages read. Numbered method steps ('1- ...') on 17 pages trigger amount_after; they are method lines in div.block-elaboration, outside the ingredient scope.",
+ "ingredients": {
+  "scope": [
+   "div.block-ingredients:not(.block-elaboration)"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child))",
+  "headings": "p:has(> strong:only-child)",
+  "split_br": true,
+  "heading_regex": "^\\s*(?:-\\s*)?([^:]{2,60}):\\s*$",
+  "row_strip": "^\\s*[-–•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.block-elaboration"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s+[Bb][Yy]\\s+@?.*$"
+  },
+  "author_name": {
+   "css": [
+    "h1.entry-title:-soup-contains(' by ')",
+    "div.entry-content-text p:is(:-soup-contains('Receta de '), :-soup-contains('preparada por '))"
+   ],
+   "strip": "^.*?(?:\\sby\\s+|Receta de\\s+|preparada por\\s+)",
+   "drop": "^.{60,}$"
+  },
+  "servings": {
+   "css": [
+    "div.categories span:-soup-contains('Persona')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.categories span:-soup-contains('Tiempo')"
+   ],
+   "strip": "^.*\\|\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "article.receta img[src*='wp-content/uploads']:not(.loading_image)"
+   ],
+   "take": "img",
+   "drop": "Recetas-home|/themes/void/"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

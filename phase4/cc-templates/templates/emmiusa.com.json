@@ -1,0 +1,58 @@
+{
+ "domain": "emmiusa.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 132 of 132 pages. Recipe card is article.recipe: h1.entry-title, p.author 'By ...', div.recipe-meta (Yield/Prep Time/Cook Time with itemprop), ul.list-unstyled.ingredients with one li per row, group headings as li ending in ':' (often wrapped in b; b is also used inline for cheese names), method in an ol. The page body has no recipe photo img in saved HTML (body imgs are lazy logo placeholders and product shots); og:image is the recipe photo.",
+ "ingredients": {
+  "scope": [
+   "article.recipe ul.ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^(.{2,80}?)\\s*:$"
+ },
+ "method": {
+  "css": [
+   "article.recipe div.content-box ol",
+   "article.recipe div.content-box:not(:has(ul.ingredients))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.recipe p.author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "article.recipe [itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta :-soup-contains('Cook Time') + *"
+   ]
+  }
+ }
+}

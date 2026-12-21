@@ -1,0 +1,45 @@
+{
+ "domain": "papakwan.com",
+ "version": 1,
+ "notes": "Hugo blog, no JSON-LD on 63 of 63 pages. Recipe body is section.post-body with h2#ingredients, optional h2#equipment, h2#instructions, h2#tips. Ingredient rows are ul or ol > li between h2#ingredients and the next h2 (ol on generic-brown-sauce, one-pot-rice, chicken-and-broccoli); h3 sub-headings (Essential / Optional on wonton-noodles-in-duck-broth) group them. 3 of 63 pages have no ingredient list (duck-broth, dukbokki, general-tsos-shrimp). Photo is img/main.jp*, featured.jp* or the first image before the first h2 inside post-body; 13 of 63 pages have no body image (og:image is the favicon). No author, servings, image credit or times printed on 63 of 63 pages.",
+ "ingredients": {
+  "scope": [
+   "section.post-body"
+  ],
+  "rows": "h2#ingredients ~ :is(ul, ol):not(h2#ingredients ~ h2 ~ *) > li",
+  "headings": "h2#ingredients ~ h3:not(h2#ingredients ~ h2 ~ h3)"
+ },
+ "method": {
+  "css": [
+   "section.post-body > h2#instructions ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.post-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.post-body img[src*='main.jp']",
+    "section.post-body img[src*='featured.jp']",
+    "section.post-body > p:not(h2 ~ p) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

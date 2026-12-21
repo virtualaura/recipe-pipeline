@@ -1,0 +1,55 @@
+{
+ "domain": "hamiltonbeachcommercial.com",
+ "version": 1,
+ "notes": "HubSpot blog, no JSON-LD on 283 pages. Recipe is free rich text in span#hs_cos_wrapper_post_body: an 'Ingredients' marker element, then sibling div/p/ul rows, then an 'Instructions' or 'Directions' marker. 33 /recipes/topic/ listing pages. Author only in meta name=author, not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "span#hs_cos_wrapper_post_body"
+  ],
+  "rows": "span#hs_cos_wrapper_post_body > :-soup-contains('Ingredients'):not(:-soup-contains('nstructions'), :-soup-contains('irections')), span#hs_cos_wrapper_post_body > :-soup-contains('Ingredients') ~ :not(:-soup-contains('nstructions'), :-soup-contains('irections'), :is(:-soup-contains('Ingredients'), :-soup-contains('Ingredients') ~ *):is(:-soup-contains('nstructions'), :-soup-contains('irections')) ~ *), span#hs_cos_wrapper_post_body > :is(:-soup-contains('Ingredients'), :-soup-contains('Ingredients') ~ *):is(:-soup-contains('nstructions'), :-soup-contains('irections')):not(:is(:-soup-contains('Ingredients'), :-soup-contains('Ingredients') ~ *):is(:-soup-contains('nstructions'), :-soup-contains('irections')) ~ *):has(> :is(div,p,ul,ol)) > :not(:-soup-contains('nstructions'), :-soup-contains('irections'), :-soup-contains('nstructions') ~ *, :-soup-contains('irections') ~ *, :has(~ :-soup-contains('Ingredients'))), span#hs_cos_wrapper_post_body > :is(:-soup-contains('Ingredients'), :-soup-contains('Ingredients') ~ *):is(:-soup-contains('nstructions'), :-soup-contains('irections')):not(:is(:-soup-contains('Ingredients'), :-soup-contains('Ingredients') ~ *):is(:-soup-contains('nstructions'), :-soup-contains('irections')) ~ *):not(:has(> :is(div,p,ul,ol)))",
+  "split_br": true,
+  "skip": "^(?:Ingredients?|(?:Cooking )?(?:Directions|Instructions))?\\s*:?\\s*$",
+  "heading_regex": "^(?!Ingredients|Directions|Instructions|Cooking Directions|Garnish)((?:For (?:the )?)?[A-Z][^:.]{1,40}):$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span#hs_cos_wrapper_name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "span#hs_cos_wrapper_post_body img:not([src*='hs-cta']):not([src*='no-cache'])",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "span#hs_cos_wrapper_post_body img:not([src*='hs-cta']):not([src*='no-cache'])"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span#hs_cos_wrapper_post_body :is(p,div,li):-soup-contains('Yield'):not(:has(:-soup-contains('Yield')))"
+   ],
+   "strip": "^.*?Yields?\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "span#hs_cos_wrapper_post_body :is(span,p):-soup-contains('Recipe by'):not(:has(:-soup-contains('Recipe by')))"
+   ],
+   "strip": "^.*?Recipe by\\s*|\\)\\s*$",
+   "many": true
+  }
+ }
+}

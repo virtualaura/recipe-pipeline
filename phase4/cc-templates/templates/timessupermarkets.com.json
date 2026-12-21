@@ -1,0 +1,79 @@
+{
+ "domain": "timessupermarkets.com",
+ "version": 1,
+ "notes": "Drupal recipe module, 81 pages, no JSON-LD. 78 of 81 pages list ingredients as div.recipe-ingredients div.section > div > div rows (amount + span.ingredient-name); 3 of 81 leave div.recipe-ingredients empty and put ul > li ingredient lists with strong sub-headings inside div.recipe-instructions. Servings is the value of the yield input in div.recipe-summary; prep/cook/total time labels print with no values (4 of 4 probed pages). 41 of 81 pages have a 'Source' row in div.recipe-summary naming the chef; it is taken as recipe_source. No author byline. Image credit appears as 'iMages by ...' in div.recipe-notes on some pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients:has(span.ingredient-name) div.section",
+   "div.recipe-instructions div.section"
+  ],
+  "rows": "div.section > div > div:has(span.ingredient-name), ul > li",
+  "headings": "strong"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions div.section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-header"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-name-field-recipe-photo img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-name-field-recipe-photo img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-summary input[name*='yield']"
+   ],
+   "take": "attr:value",
+   "drop": "^0*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-notes div.section:-soup-contains('iMages')"
+   ],
+   "strip": "^.*?iMages\\W+by\\W+|\\s*\\(.*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-summary tr:has(th:-soup-contains('Source')) td"
+   ],
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

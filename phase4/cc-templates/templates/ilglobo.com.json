@@ -1,0 +1,71 @@
+{
+ "domain": "ilglobo.com",
+ "version": 1,
+ "notes": "Custom CMS (no known platform), 431 English pages, all recipe pages. Ingredients sit in div.collapse-field panels titled 'Ingredients' (all 431 pages), as <p> blocks with <br> lines; 424 pages prefix lines with a bullet, 7 newer pages use '-' or no prefix. Group headings are lines ending ':' ('For the gnocchi:', 'Base:'). div.meta-info shows Dish (category), Difficulty, Method, Serves (on 323 of 431 pages), Rating; no times, no cuisine and no photo credit on any of 431 pages. Main photo is div.img-wrapper img on 431 of 431 pages; og:image is a separate listing image and is not used. Author is the h4 in the sidebar div.store-desc (a person or 'Editorial Team').",
+ "ingredients": {
+  "scope": [
+   "div.collapse-field:has(> :first-child:-soup-contains('Ingredients')) div.field-content"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^([^•\\-].{0,60}):\\s*$",
+  "row_strip": "^\\s*[•\\-–]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.collapse-field:has(> :first-child:-soup-contains('Method')) div.field-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.store-desc h4"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.meta-info > *:-soup-contains('Serves') > *:last-child"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.meta-info > *:-soup-contains('Dish') > *:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.resource div.img-wrapper img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

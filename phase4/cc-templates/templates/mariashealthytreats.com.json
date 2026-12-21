@@ -1,0 +1,82 @@
+{
+ "domain": "mariashealthytreats.com",
+ "version": 1,
+ "notes": "65 pages, German. Two layouts: WPRM card on 31 pages (rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name, servings and times in the card); older Genesis posts on 34 pages with an h2/h3 'Zutaten' heading followed by a ul or by p elements split at br, method in an ol after 'Zubereitung'. Multi-recipe old posts carry recipe titles as h2/h3 headings, used as groups. p rows are taken only when a 'Zubereitung' heading follows, which keeps the Back-SOS article out. Author: header span.entry-author-name 'Tabitha-Maria' on 62 of 62 recipe pages. Image: WPRM card image, else the first wp-image in the post. Servings on 24 of 62 (card pages only). No image credit on the site. 3 pages give no rows: 2 articles without a recipe, and standard-oatmeal whose ingredients are bare text in div.entry-content.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content:not(:has(.wprm-recipe))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h2,h3,h4,p):-soup-contains('Zutaten') ~ ul:not(.wprm-recipe-ingredients) > li, div.entry-content > :is(h2,h3,h4):-soup-contains('Zutaten') + p:has(~ :is(h2,h3,h4):-soup-contains('Zubereitung')), div.entry-content > :is(h2,h3,h4):-soup-contains('Zutaten') + p ~ p:has(~ :is(h2,h3,h4):-soup-contains('Zubereitung')):not(:is(h2,h3,h4):-soup-contains('Zubereitung') ~ p)",
+  "headings": ".wprm-recipe-group-name, div.entry-content > :is(h2,h3,h4):not(:-soup-contains('Zutaten')):not(:-soup-contains('Zubereitung'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content:not(:has(.wprm-recipe)) ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

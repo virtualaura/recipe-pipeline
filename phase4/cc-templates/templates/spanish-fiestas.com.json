@@ -1,0 +1,55 @@
+{
+ "domain": "spanish-fiestas.com",
+ "version": 1,
+ "notes": "WordPress GeneratePress, no JSON-LD, 122 recipe pages. Ingredients are ul.wp-block-list in div.entry-content: 82 pages inside div.gb-container-f1e8cbd1, 32 with a bare h3 Ingredients, 8 with no Ingredients heading. Sub-recipe lists (ali oli) follow outside the card under h2/h3, so scope is the whole entry-content. Group headings are p after a list or h2/h3 after a list. No author byline on 122 of 122 pages (only comment authors). Photo is the first entry-content image other than the 640-spanish-tapas book ad; 8 of 122 pages have none. Photo credit in figcaption 'Photo:' on 6 pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul.wp-block-list li",
+  "headings": "ul.wp-block-list + p:not(:-soup-contains('Serves')):not(:-soup-contains('Makes')), ul.wp-block-list ~ h2, ul.wp-block-list ~ h3:not(:-soup-contains('Ingredients')), div:has(ul.wp-block-list) ~ h2, div:has(ul.wp-block-list) ~ h3:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.gb-container-f1e8cbd1:has(h3:-soup-contains('Ingredients')) p:is(:-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('For about'))",
+    "div.entry-content h3:-soup-contains('Ingredients') ~ p:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img:not([src*='640-spanish-tapas'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img:not([src*='640-spanish-tapas'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content figcaption:-soup-contains('Photo:')"
+   ],
+   "strip": "^.*Photo:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "aldentepasta.com",
+ "version": 1,
+ "notes": "aldentepasta.com: Shopify blog with a WP Recipe Maker ingredient/instruction block pasted into the article on 47 of 53 pages (no JSON-LD, no wprm name/servings/time/author/image spans); the other 6 pages list ingredients as plain ul > li in div.article__content.rte, followed by an ol method and on some pages a tips ul after the method (dropped: rows only from ul before the first ol). Group headings .wprm-recipe-group-name on 1 of 53 (taco-pasta-skillet, 'Topping Options'). Name from h1 on 53/53. Photo div.article__featured-image img on 53/53. Servings and times in div.blog-post-metafields-cell ('Servings: 4', 'Preparation Time:', 'Cooking Time:', 'Total Time:') on pages that carry them. Category from article tags div.article__meta-tags a. No author byline and no image credit on the 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.article__content.rte"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul:not(ol ~ ul) > li",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.article__content.rte ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article__featured-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article__featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.blog-post-metafields-cell:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-post-metafields-cell:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-post-metafields-cell:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.blog-post-metafields-cell:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.article__meta-tags a"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

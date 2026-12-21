@@ -1,0 +1,74 @@
+{
+ "domain": "wellness.com",
+ "version": 1,
+ "notes": "Recipe pages are /recipe/...; /recipes/<category>/<letter> are listing pages with no #ingredients. Recipe card is div#monograph-content: an info table (Servings, Preparation Time, Cook Time, Total Time, Cuisine, Type, Meal), div#ingredients ul li, then Directions. Grouped recipes nest the list: an outer li holds the group name and an inner ul of rows (asian-rye-berry-salad: Salad, Dressing). Photo is a bare img in #monograph-content (s3 static.wellness.com). No visible author byline in the recipe card.",
+ "ingredients": {
+  "scope": [
+   "#monograph-content #ingredients"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "li:has(li) > :not(ul)"
+ },
+ "method": {
+  "css": [
+   "#monograph-content #directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.reference-content-container h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "#monograph-content img[src*='static.wellness.com']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#monograph-content tr:has(> :first-child:-soup-contains('Servings')) > :last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#monograph-content tr:has(> :first-child:-soup-contains('Preparation Time')) > :last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "#monograph-content tr:has(> :first-child:-soup-contains('Cook Time')) > :last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "#monograph-content tr:has(> :first-child:-soup-contains('Total Time')) > :last-child"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "#monograph-content tr:has(> :first-child:-soup-contains('Cuisine')) > :last-child"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "#monograph-content tr:has(> :first-child:-soup-contains('Meal')) > :last-child"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "#monograph-content tr:has(> :first-child:-soup-contains('Type')) > :last-child"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

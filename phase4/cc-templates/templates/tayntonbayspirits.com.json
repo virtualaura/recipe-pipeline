@@ -1,0 +1,49 @@
+{
+ "domain": "tayntonbayspirits.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Recipe pages under /recipes/ have h1.recipe-heading, h2.recipe-subheading 'By AUTHOR | FEATURING PRODUCT', div.recipe-ingridient-list (p rows, some with <br> lines) and div.recipe-steps-list. Product pages have no ingredient list (3 of 58 pages). No yield on 55 of 55 recipe pages ('servings' appears only in 'Make it a pitcher' notes). Photo credit '📷: @handle' on 4 of 58 pages. Subheading has no 'By' on 2 pages ('FEATURING ...' only) and is empty on 6.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingridient-list"
+  ],
+  "rows": "p, li",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-steps-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h2.recipe-subheading"
+   ],
+   "strip": "(?i)^\\s*by\\s+|\\s*\\|.*$|\\s*\\bfeaturing\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-content p:-soup-contains('📷')"
+   ],
+   "strip": "^[\\s\\S]*?📷[^@]{0,6}(?=@)|\\s[\\s\\S]*$",
+   "drop": "^[^@]",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

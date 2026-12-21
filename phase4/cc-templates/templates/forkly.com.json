@@ -1,0 +1,81 @@
+{
+ "domain": "forkly.com",
+ "version": 1,
+ "notes": "WordPress theme without JSON-LD. Recipe block: div.content-block > div.recipe-block > div.recipe-meta, div.recipe-equipment, div.recipe-ingredients, div.recipe-method. 261 of 268 pages have div.recipe-ingredients; 7 are articles without a recipe block. Section headings inside a list are plain li rows ending in a colon. Pages with several recipe blocks name each block in a preceding div.content-block > h2. Photo captions: wp-caption-text on 5 of 268 pages; on the 2 pages read, the caption is in the article body, and div.featured-image has no text. 'Recipe from', 'dapted from', 'Recipe by', 'ecipe courtesy', 'Reprinted' on 0 of 268 pages. 'cookbook' on 93 pages; on the 2 pages read it is outside div.content-block.",
+ "ingredients": {
+  "scope": [
+   "div.content-block:has(div.recipe-ingredients)"
+  ],
+  "rows": "div.recipe-ingredients li",
+  "headings": "div.content-block:has(> div.recipe-block ~ div.recipe-block) > h2:has(~ div.recipe-block)",
+  "heading_regex": "^([^:]{2,60}):$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.featured-heading > :first-child"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-byline div.byline a[href*='/author/']",
+    "div.author-name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta div:has(> span.recipe-meta-title:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta div:has(> span.recipe-meta-title:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta div:has(> span.recipe-meta-title:-soup-contains('Cook'))"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.byline a:not([href*='/author/'])"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

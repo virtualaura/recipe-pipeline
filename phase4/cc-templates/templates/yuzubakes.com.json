@@ -1,0 +1,78 @@
+{
+ "domain": "yuzubakes.com",
+ "version": 1,
+ "notes": "Custom Drupal recipe node. Recipe card div.recipe-ingredient-sets holds div.recipe-ingredients with li rows; group headings are h3 inside div.recipe-ingredients (vegan-fruit-tarts 3, baklava-rolls 2; gigante-beans-salad and wholegrain-pizza-dough none). Page images are lazy-loaded with a data:image/gif placeholder src, so image_url uses og:image. Author in div.article-author strong. Timings and yield in ul.recipe-timings; categories and cuisine in p.recipe-categories.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredient-sets div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.article h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article-author strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.recipe-yields"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.prep-time"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.cook-time"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.total-time"
+   ],
+   "strip": "^\\s*Total:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "header.article img.responsive-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "p.recipe-categories"
+   ],
+   "strip": "^\\s*Categories:\\s*|\\s*Cusine:.*$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "p.recipe-categories:-soup-contains('Cusine:')"
+   ],
+   "strip": "^.*Cusine:\\s*"
+  }
+ }
+}

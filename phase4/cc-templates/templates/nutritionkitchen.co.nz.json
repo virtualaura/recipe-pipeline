@@ -1,0 +1,53 @@
+{
+ "domain": "nutritionkitchen.co.nz",
+ "version": 1,
+ "notes": "Joomla article pages; no JSON-LD. Recipe is plain <p> paragraphs in section.article-content: intro prose, a p 'Ingredients', ingredient p rows, a p 'Method', method p rows. Photo is the one img in the article body (68/68 pages; paths /images/recipes_free and /images/recipies_paid). Beetroot pesto (2 pages) puts two sub-recipes in divs, each with a non-p heading. Servings only inside 'Ingredients (serves N)' on 8/68 pages. No byline, author element or photo credit on 68/68 pages (count of itemprop=author, createdby, Written by).",
+ "ingredients": {
+  "scope": [
+   "section.article-content[itemprop=articleBody]"
+  ],
+  "rows": ":scope > p:is(p:-soup-contains('Ingredients') ~ p):not(p:-soup-contains('Method') ~ p):not(:-soup-contains('Method')), :scope > div > p:is(p:-soup-contains('Ingredients') ~ p):not(p:-soup-contains('Method') ~ p):not(:-soup-contains('Method')), :scope > div > :not(p)",
+  "headings": ":scope > div > :not(p)",
+  "heading_regex": "^([A-Z][^\\d:]{1,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.article-content[itemprop=articleBody] > p:is(p:-soup-contains('Method') ~ p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.article-content p:-soup-contains('Ingredients'):-soup-contains('serve')"
+   ],
+   "strip": "^Ingredients\\s*\\(\\s*(?:to\\s+)?|\\)\\s*:?\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "section.article-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.article-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "fitat60.com",
+ "version": 1,
+ "notes": "Shopify blog with Recipe Kit (rk_) card. Ingredients are li in ul#recipe-ingredients inside div.rk_ingredients; method in div.rk_directions; photo is the card img on images.getrecipekit.com; author in div.auth_name p; servings in div.cook-time p.rk_author-name; category list in p.recipe_category. Non-recipe blog pages (blogs/nutrition etc.) have no rk card.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients"
+  ],
+  "rows": "ul#recipe-ingredients > li",
+  "headings": "ul#recipe-ingredients > h4, ul#recipe-ingredients > h3"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.rk_header h2.rk_heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.auth_name p"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.cook-time:-soup-contains('Servings') p.rk_author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_card img[src*='getrecipekit']",
+    "div.rk_card img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_card img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.prep_time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_time div.cook-time:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "p.recipe_category"
+   ]
+  }
+ }
+}

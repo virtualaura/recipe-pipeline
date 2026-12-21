@@ -1,0 +1,88 @@
+{
+ "domain": "toneandtaste.com",
+ "version": 1,
+ "notes": "toneandtaste.com: Brizy page builder with a WP Recipe Maker (WPRM) card on 56 of 56 pages. Rows li.wprm-recipe-ingredient inside div.wprm-recipe-ingredients-container; group headings .wprm-recipe-group-name (6 on triple-chocolate-cheesecake, none on 5 other probed pages). The Brizy article body repeats ingredients in prose lists; only the WPRM card is taken. Times: WPRM time spans print the unit twice ('5 minutes minutes'), stripped. No .wprm-recipe-author on 6 of 6 probed pages; JSON-LD author 'Admin' is not shown, so author is absent. Image .wprm-recipe-image img on 6 of 6 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-prep_time) span.wprm-recipe-time"
+   ],
+   "strip": "(?<=hours)\\s+hours\\b|(?<=hour)\\s+hour\\b|(?<=minutes)\\s+minutes\\b|(?<=minute)\\s+minute\\b|(?<=mins)\\s+mins\\b",
+   "drop": "^0\\s*(?:minutes?|mins?)?$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-cook_time) span.wprm-recipe-time"
+   ],
+   "strip": "(?<=hours)\\s+hours\\b|(?<=hour)\\s+hour\\b|(?<=minutes)\\s+minutes\\b|(?<=minute)\\s+minute\\b|(?<=mins)\\s+mins\\b",
+   "drop": "^0\\s*(?:minutes?|mins?)?$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-total_time) span.wprm-recipe-time"
+   ],
+   "strip": "(?<=hours)\\s+hours\\b|(?<=hour)\\s+hour\\b|(?<=minutes)\\s+minutes\\b|(?<=minute)\\s+minute\\b|(?<=mins)\\s+mins\\b",
+   "drop": "^0\\s*(?:minutes?|mins?)?$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

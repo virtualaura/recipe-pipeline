@@ -1,0 +1,80 @@
+{
+ "domain": "frankzobitz.com",
+ "version": 1,
+ "notes": "93 of 93 pages are recipe pages with one layout, no JSON-LD. Each page carries the list and method twice: div.recipe-content and a print copy in div#recipe-details, so scope and method use the direct children of div.recipe-content. Image is div.recipeSlider img.rsImg; 6 of 93 pages show the placeholder cdn/recipes/default.png, treated as no photo. Group heading is a line ending in a colon ('Topping:' on 2 of 93 pages) or starting with two dashes ('-- Dressing', '-- Streusel' on 2 of 93 pages). Servings shows '-' on 93 of 93 pages. No author and no image credit printed on 93 of 93 pages. The 'Source:' paragraph holds a person, place or book, and on some pages a remark such as 'Yummy', dropped here. A second description paragraph 'Comments:' on some pages is not a source.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content > ul#ingredients-list"
+  ],
+  "rows": "label[itemprop=ingredients]",
+  "heading_regex": "^(?=--|[^-]*:$)[-\\s]*([A-Z][A-Za-z ]{1,30}):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content > ol.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#titlebar h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.rsImg[itemprop=image]:not([src*='default.png'])"
+   ],
+   "take": "attr:src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.rsImg[itemprop=image]:not([src*='default.png'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.recipe-details strong[itemprop=recipeYield]"
+   ],
+   "drop": "^-*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.recipe-details strong[itemprop=prepTime]"
+   ],
+   "drop": "^-*$"
+  },
+  "cook_time": {
+   "css": [
+    "section.recipe-details strong[itemprop=cookTime]"
+   ],
+   "drop": "^-*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-content > p[itemprop=description]:has(> b:-soup-contains('Source:'))"
+   ],
+   "strip": "^Source:\\s*",
+   "drop": "^(?:Source:\\s*)?(?:Great for Sunday brunch|Drink Responsibly|It is yummy\\.?|Yummy|Common knowledge\\?|Goes nicely with fresh fruit!|Thanksgiving favorite|Various|Misc|St\\.? Martin.s (?:Salad Book|Cookbook)|365 Ways to Cook Chicken)?\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe-content > p[itemprop=description]:has(> b:-soup-contains('Source:')):is(:-soup-contains('Salad Book'), :-soup-contains('Cookbook'), :-soup-contains('365 Ways to Cook Chicken'))"
+   ],
+   "strip": "^Source:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

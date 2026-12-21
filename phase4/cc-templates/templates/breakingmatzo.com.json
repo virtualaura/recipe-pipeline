@@ -1,0 +1,55 @@
+{
+ "domain": "breakingmatzo.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 115 of 115 pages. Recipe card is div.post-section.recipe-ingredients (106 of 115 pages) with li rows and strong group headings as direct children; method in div.post-section.recipe-instructions. 8 pages have no card: ul lists in section.entry-content, each after a heading element; Supplies/Tips lists skipped. 1 page (tuna tartare) has ingredients in one p with br, not captured. Yield in div.recipe-yields; byline span.author; hero photo in div.post-thumbnail.",
+ "ingredients": {
+  "scope": [
+   "div.post-section.recipe-ingredients",
+   "section.entry-content"
+  ],
+  "rows": "ul > li",
+  "headings": "div.recipe-ingredients > strong, section.entry-content > *:has(+ ul)",
+  "skip_groups": "^(?:Supplies|Equipment|Tips|Notes?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.post-section.recipe-instructions",
+   "section.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.byline span.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-yields"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

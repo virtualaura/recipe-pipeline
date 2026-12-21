@@ -1,0 +1,58 @@
+{
+ "domain": "unian.net",
+ "version": 1,
+ "notes": "News site (Russian) with recipe articles mixed among lifestyle news; 131 pages, rows on 55, no rows on 76 (non-recipe articles). No recipe card: ingredients are plain div.article-text > p or > ul > li lines between h2 recipe headings, method is prose p. The tool's parser hides JSON-LD scripts, so the scope is gated on two sibling ingredient-like li/p carrying units (digit+г/гр/шт, мл, кг, ч.л, ст.л, стакан, по вкусу). ul.js-ul-anchor is a table of contents; link-only li and 'Вас также могут заинтересовать' groups are related-article lists. Prose rows dropped by length/sentence regex. Servings shown only as 'Ингредиенты на N порции' (1 of 55). image_url is the first in-article photo; credit from its caption after '/'.",
+ "ingredients": {
+  "scope": [
+   "div.article-text:has(> ul:not(.js-ul-anchor) > li:-soup-contains('0 г', '5 г', '0г', '0 гр', '5 гр', ' мл', '1 шт', '2 шт', '3 шт', '4 шт', '5 шт', '6 шт', ' шт.', ' шт;','по вкусу', 'стакан', 'ч.л', 'ч. л', 'ст.л', 'ст. л', ' кг', 'щепотк', 'зубчик') ~ li:-soup-contains('0 г', '5 г', '0г', '0 гр', '5 гр', ' мл', '1 шт', '2 шт', '3 шт', '4 шт', '5 шт', '6 шт', ' шт.', ' шт;','по вкусу', 'стакан', 'ч.л', 'ч. л', 'ст.л', 'ст. л', ' кг', 'щепотк', 'зубчик'))",
+   "div.article-text:has(> p:-soup-contains(' - ', ' – ', ' — '):-soup-contains('0 г', '5 г', '0г', '0 гр', '5 гр', ' мл', '1 шт', '2 шт', '3 шт', '4 шт', '5 шт', '6 шт', ' шт.', ' шт;','по вкусу', 'стакан', 'ч.л', 'ч. л', 'ст.л', 'ст. л', ' кг', 'щепотк', 'зубчик') ~ p:-soup-contains(' - ', ' – ', ' — '):-soup-contains('0 г', '5 г', '0г', '0 гр', '5 гр', ' мл', '1 шт', '2 шт', '3 шт', '4 шт', '5 шт', '6 шт', ' шт.', ' шт;','по вкусу', 'стакан', 'ч.л', 'ч. л', 'ст.л', 'ст. л', ' кг', 'щепотк', 'зубчик'))"
+  ],
+  "rows": ":scope > p:not(:has(a.read-also)), :scope > ul:not(.js-ul-anchor) > li:not(:has(> a:only-child)), :scope > ol > li:not(:has(> a:only-child))",
+  "headings": ":scope > h2, :scope > h3",
+  "skip": "^.{110,}$|^[^-–—:]{45,}[.!?]$|^[^;]{60,}[.!?]$|^.{40,}:$|^\\s*$|понадобится|интересно:|^(Ингредиенты|Процесс приготовления|Приготовление|Способ приготовления|Читайте также|Фото|Видео)",
+  "skip_groups": "заинтересовать|[Чч]итайте также|[Сс]мотрите также|[Пп]охожие"
+ },
+ "method": {
+  "css": [
+   "div.article-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.article__author--bottom"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-text > .photo_block:first-child img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article-text .photo_block img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.article-text > .photo_block:first-child .subscribe_photo_text"
+   ],
+   "take": "tight",
+   "strip": "^.*?/\\s*(?:[Фф]ото:?\\s*)?"
+  },
+  "servings": {
+   "css": [
+    "div.article-text > p:-soup-contains('Ингредиенты на')"
+   ],
+   "strip": "^Ингредиенты\\s+на\\s+"
+  }
+ }
+}

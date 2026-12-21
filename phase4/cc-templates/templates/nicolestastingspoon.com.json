@@ -1,0 +1,99 @@
+{
+ "domain": "nicolestastingspoon.com",
+ "version": 1,
+ "notes": "nicolestastingspoon.com, 161 saved pages, adapted from the WPRM starter mydailymoment.com. WPRM card (li.wprm-recipe-ingredient) on 157 of 161 try pages; groups .wprm-recipe-group-name on 55 pages by count (count covers 179 pages, more than the 161 try pages); 3 pages use a Jetpack recipe card (div.jetpack-recipe-ingredients p, lines split at <br>, group lines ending in ':' tagged by heading_regex); 1 page (how-to-clarify-butter) has no recipe card. Author shown in div.entry-author 'Author: Nicolestastingspoon' on 160 of 160 recipe pages; no .wprm-recipe-author. No WPRM servings on 16 of 157 WPRM pages. WPRM time spans repeat the unit ('15 minutes minutes'); strip removes the repeat. Image: .wprm-recipe-image img, else the post thumbnail (Jetpack pages). No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.jetpack-recipe-ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.jetpack-recipe-ingredients p",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^(?!Notes?\\s*:)([A-Z][^:\\d]{2,40}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.jetpack-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h3.jetpack-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "div.entry-footer div.entry-author",
+    "div.entry-author"
+   ],
+   "strip": "^\\s*Author\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "li.jetpack-recipe-servings"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=hours) hours|(?<=hour) hour|(?<=minute) minute|(?<=days) days|(?<=day) day"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=hours) hours|(?<=hour) hour|(?<=minute) minute|(?<=days) days|(?<=day) day"
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-custom_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=hours) hours|(?<=hour) hour|(?<=minute) minute|(?<=days) days|(?<=day) day"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time",
+    "li.jetpack-recipe-time span.time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=hours) hours|(?<=hour) hour|(?<=minute) minute|(?<=days) days|(?<=day) day"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-thumb img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-thumb img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

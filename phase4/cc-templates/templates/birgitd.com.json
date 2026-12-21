@@ -1,0 +1,85 @@
+{
+ "domain": "birgitd.com",
+ "version": 1,
+ "notes": "WordPress block theme. 80 of 121 pages carry a WPRM card (ingredients, groups, servings, times, cuisine/course); 41 older posts have no card: ingredients are ul > li lists in div.entry-content under p/h headings ('Zutaten für 2 Pers.:'), skipped share-button li rows ('Wird in neuem Fenster geöffnet'). Title from h2.wprm-recipe-name, else .wp-block-post-title with 'N° 48 – ' prefix stripped. Author byline div.wp-block-post-author 'Birgit D' on all sampled pages. Image: WPRM card image, else og:image. No image credit seen. try: 121/121 pages with rows, 119 pass.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul > li",
+  "skip": "\\(Wird in neuem Fenster geöffnet\\)|^[—–-]+$",
+  "headings": ".wprm-recipe-group-name, p:has(+ ul), h2:has(+ ul), h3:has(+ ul), h4:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container div.wprm-recipe-instructions-container",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    ".wp-block-post-title"
+   ],
+   "strip": "^N°\\s*\\d+\\s*[–-]\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.wp-block-post-author",
+    "span.wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-container"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "many": true
+  },
+  "meal_type": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "many": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

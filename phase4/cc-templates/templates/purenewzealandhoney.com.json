@@ -1,0 +1,65 @@
+{
+ "domain": "purenewzealandhoney.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 56 of 56 pages. Recipe text is free-form inside div.article__content: an 'Ingredients' / 'You'll need' heading, then ul lists (44 recipe pages) or p blocks split at br (salmon noodles), ended by a Method / How to Make heading. Group headings are p elements before each ul (harissa carrots, ribs) or 'Name:' lines inside p blocks. No author byline and no photo credit on any sampled page; hero image in div.hero. 12 /blogs/blogs/ articles give no rows. Serves/Time/Prep time printed in one p on 12 of 44 pages.",
+ "ingredients": {
+  "scope": [
+   "div.article__content"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p):is(:-soup-contains('Ingredient'), :-soup-contains('ll need'), :-soup-contains('ll Need')) ~ ul:not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('How to Make'), :-soup-contains('How to make')) ~ ul) > li, :is(h2,h3,h4,h5,p):is(:-soup-contains('Ingredient'), :-soup-contains('ll need'), :-soup-contains('ll Need')) ~ p:not(:has(~ ul)):not(ul ~ p):not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('How to Make'), :-soup-contains('How to make')) ~ p):not(:is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('How to Make'), :-soup-contains('How to make'))), p:-soup-contains('ptional toppings:')",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^0-9:]{2,40})\\s*:\\s*$",
+  "headings": ":is(h2,h3,h4,h5,p):is(:-soup-contains('Ingredient'), :-soup-contains('ll need'), :-soup-contains('ll Need')) ~ :is(p,h3,h4,h5):has(+ ul):not(:-soup-contains('Serves')):not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('How to Make'), :-soup-contains('How to make')) ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.article__content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero img"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.article__content p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*|\\s*(?:\\||Time\\s*:|Prep|Keeps|Makes).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article__content p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep time\\s*:?\\s*|\\s*(?:\\||Keeps|Cook).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.article__content p:-soup-contains('Serves'):-soup-contains('Time:'):not(:-soup-contains('Prep time'))"
+   ],
+   "strip": "^.*?Time\\s*:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.article__content p:is(:-soup-contains('Inspired by'), :-soup-contains('Recipe by'), :-soup-contains('Adapted from'), :-soup-contains('Recipe from'), :-soup-contains('Recipe courtesy'))"
+   ],
+   "strip": "^.*?(?:Inspired by|Recipe by|Adapted from|Recipe from|Recipe courtesy of)\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "domain": "ketomealsandrecipes.com",
+ "version": 1,
+ "notes": "Custom theme. Ingredients in ul#ingredientList, one li per row; group headings are li.ingredient-title (BUFFALO BBQ SAUCE, Dry ingredients). Method follows h4.section-title.ingredients (DIRECTIONS). Sidebar ul.single-nutritions holds author (li.recipe-avatar), Cuisine, Category, Created. Servings in h4.widgettitle 'Servings: N'. No prep/cook/total time markup on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "ul#ingredientList"
+  ],
+  "rows": "li:not(.ingredient-title)",
+  "headings": "li.ingredient-title"
+ },
+ "method": {
+  "css": [
+   "h4.section-title.ingredients ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [
+    "li.recipe-avatar a",
+    "li.recipe-avatar"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "h4.widgettitle:-soup-contains('Servings')"
+   ],
+   "strip": "^.*Servings:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.featured-image.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.featured-image.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Category:')"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

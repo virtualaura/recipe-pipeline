@@ -1,0 +1,72 @@
+{
+ "domain": "katacooks.com",
+ "version": 1,
+ "notes": "Astro site, no JSON-LD on 74 of 74 pages. Recipe is free text in article div.prose: a p or h3 'Ingredients' marker, then ul lists (some sections are ol, e.g. zucchini-crepes filling) with p/h3 group headings, then a p 'Instructions' marker and an ol method. Tips lists after Instructions are excluded. Author 'Kata' in the header byline on 74 of 74. Servings and times in one p 'Servings: 8 - Prep: 15 min - Cook: 20 min - Total: 35 minutes' (59 of 74); 4 pages show none. No photo credit on 74 of 74 (count 'Photo by', 'Photo credit', 'Image:'). Image from og:image (Contentful).",
+ "ingredients": {
+  "scope": [
+   "article div.prose"
+  ],
+  "rows": "div.prose > :is(p,h2,h3,h4):-soup-contains('Ingredients') ~ :is(ul,ol):not(div.prose > :is(p,h2,h3,h4):is(:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Preparation')) ~ *) > li",
+  "headings": "div.prose > :is(p,h2,h3,h4):-soup-contains('Ingredients') ~ :is(p,h3,h4):not(div.prose > :is(p,h2,h3,h4):is(:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Preparation')) ~ *):not(:-soup-contains('Instructions'))"
+ },
+ "method": {
+  "css": [
+   "article div.prose ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article header div.flex.flex-col.justify-between span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article div.prose > p:is(:-soup-contains('Servings:'),:-soup-contains('Serves:'))",
+    "article div.prose > ul > li:is(:-soup-contains('Servings:'),:-soup-contains('Serves:'))"
+   ],
+   "strip": "^.*?Serv(?:ings|es)\\s*:\\s*|\\s+[-•|–—]\\s+(?:Prep|Cook|Total|Bake|Rest|Chill).*$"
+  },
+  "prep_time": {
+   "css": [
+    "article div.prose > p:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s+[-•|–—]\\s+(?:Prep|Cook|Total|Bake|Rest|Chill|Serv).*$"
+  },
+  "cook_time": {
+   "css": [
+    "article div.prose > p:-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s+[-•|–—]\\s+(?:Prep|Cook|Total|Bake|Rest|Chill|Serv).*$"
+  },
+  "total_time": {
+   "css": [
+    "article div.prose > p:-soup-contains('Total:')"
+   ],
+   "strip": "^.*?Total:\\s*|\\s+[-•|–—]\\s+(?:Prep|Cook|Total|Bake|Rest|Chill|Serv).*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

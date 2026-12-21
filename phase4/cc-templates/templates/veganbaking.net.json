@@ -1,0 +1,61 @@
+{
+ "domain": "veganbaking.net",
+ "version": 1,
+ "notes": "Jreviews (Joomla) listing pages, no JSON-LD on 227 of 227. Two ingredient layouts inside div.jrListingFulltext: bare text lines split by <br> (about 190 pages; split from the whole fulltext, scope 2) and one <div> per line (about 33 pages; leaf divs, scope 1). Ingredients follow an h2 '... Recipe' and end at the first numbered step h3 '1) ...'; heading_regex tags 'For the X' group headings and the '1)' line, skip_groups drops everything under '1)' (method, related-recipe module). Intro prose (100+ chars without a leading amount), 'Find more ... on Veganbaking.net', Amazon links and 'Category:' lines are skipped; row_strip removes an h2 '... Recipe' run into the first row. Placeholder photo submit-a-photo.png treated as no photo (image on 198 of 225). Author in div.jrAuthorInfo on 225 of 225. Servings from the prose line 'This recipe makes ...' on 185 of 225. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.jrListingFulltext:has(div:not(.moduletable *) + div + div + div)",
+   "div.jr-listing-detail"
+  ],
+  "rows": "div.jrListingFulltext div:not(.moduletable):not(.moduletable *):not(:has(div)), div.jrListingFulltext:not(:has(div:not(.moduletable *) + div + div + div))",
+  "headings": "div.jrListingFulltext h3",
+  "split_br": true,
+  "heading_regex": "^(?:.*?Recipe\\s*(?=For )|.*?(?<!\\d)(?=1\\)\\s?[A-Z]))?(For (?:the |your )?[A-Za-z' &-]{1,40}?(?=:?(?:[\\d½¼¾⅓⅔⅛⅜⅝⅞]|$))|1\\)(?=\\s?[A-Z]))",
+  "skip_groups": "^\\d+\\)",
+  "skip": "^(?!.*Recipe\\s*[\\d½¼¾⅓⅔⅛⅜⅝⅞])(?:.*Veganbaking\\.net|.*at Amazon\\.?$|Category: |(?:Whisk|Add|Fill|Mix|Bake|Preheat|Combine|Stir|Pour|Place|Let|Cool|Beat|Cream|Fold|Remove|Transfer|Serve)\\b.*\\.$|(?![\\d½¼¾⅓⅔⅛⅜⅝⅞]).{100,}$)",
+  "row_strip": "^.*?Recipe\\s*(?=[\\d½¼¾⅓⅔⅛⅜⅝⅞])"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.contentheading span[itemprop='name']",
+    "h1.contentheading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.jrAuthorInfo"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.jrListingFulltext img[itemprop='image']:not([src*='submit-a-photo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.jrListingFulltext img[itemprop='image']:not([src*='submit-a-photo'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.jrListingFulltext:-soup-contains('This recipe makes')"
+   ],
+   "strip": "^.*?This recipe makes\\s+|\\.(?:\\s.*)?$",
+   "drop": "^.{80,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.jrPathway > span:nth-last-child(2) span[itemprop='title']"
+   ]
+  }
+ }
+}

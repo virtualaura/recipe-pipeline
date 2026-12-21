@@ -1,0 +1,56 @@
+{
+ "domain": "lovebeets.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 57 of 57 pages. Ingredients are flat li rows in ul.recipe-lists inside section.single-recipe-content; no group heading elements (0 of 57 pages have <strong>); sub-recipe names are printed inside rows ('Pesto: ...', '(jam)') and stay as row text. Recipe photo is a CSS background-image on div.single-banner-right (57 of 57). Banner spans carry 'Serves:' (43 of 57) and 'Preparation:' times; no author, byline or photo credit shown on any page ('By ', 'Photo' 0 of 57).",
+ "ingredients": {
+  "scope": [
+   "section.single-recipe-content"
+  ],
+  "rows": "ul.recipe-lists li"
+ },
+ "method": {
+  "css": [
+   "section.single-recipe-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-banner-left h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single-banner-left span:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.single-banner-left span:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\s*Preparation:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-banner-right[style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*[\"']?|[\"']?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.single-banner-left p"
+   ]
+  }
+ }
+}

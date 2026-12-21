@@ -1,0 +1,61 @@
+{
+ "domain": "haveanoliveday.eu",
+ "version": 1,
+ "notes": "Gantry article layout on 83 of 83 pages, no JSON-LD. Ingredients are p rows, with or without a bullet character, in the g-content block holding h3 Ingredients. h4 group headings on 3 of 83 pages by marker count. Prep Time h5 on 47 of 83 pages. Author: 'Written by' on 0 of 83 pages; 'Super User' is in meta author only, not shown. Photo credit, source and book markers on 0 of 83 pages. Servings are printed in the Ingredients h3, absent on 1 of 83 pages.",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=articleBody] div.g-content:has(h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p",
+  "headings": "h4",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=articleBody] div.g-content:has(h3:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div[itemprop=articleBody] h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[itemprop=articleBody] h3:-soup-contains('Ingredients')"
+   ],
+   "strip": "^\\s*Ingredients\\s*[:(]?\\s*|\\s*\\(\\s*\\d+ per person.*$|\\)\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div[itemprop=articleBody] h5:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div[itemprop=articleBody] div.g-content > p img[src*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

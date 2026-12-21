@@ -1,0 +1,109 @@
+{
+ "domain": "hangrywoman.com",
+ "version": 1,
+ "notes": "WordPress + Elementor + Tasty Recipes card. Recipe name is the card title. 157 of 169 pages carry a Tasty card; 12 are articles or category/index pages with no card. Ingredient rows are li on most cards and p lines on some (pumpkin-challah, low-carb-keto-waffles, chocolate-covered-strawberries); h3 'Ingredients' is the block label, not a group. Group headings are p/li lines ending in ':' or starting 'For ' (heading_regex). One card (no-knead-garlic-bread) has no visible ingredient list. No image credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "h4",
+  "heading_regex": "^((?:For\\s[^\\d:,]{1,40})|(?:[^\\d:]{1,40})(?=:))\\s*:?\\s*$",
+  "row_strip": "^[●•]\\s*",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details li.author .tasty-recipes-author-name",
+    "h2.elementor-author-box__name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "strip": "^(?!.*\\breprinted\\s+from\\s).*$|^.*?\\breprinted\\s+from\\s+(the\\s+)?|\\s+cookbook\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

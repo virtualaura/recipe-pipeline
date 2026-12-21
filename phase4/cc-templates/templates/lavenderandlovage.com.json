@@ -1,0 +1,95 @@
+{
+ "domain": "lavenderandlovage.com",
+ "version": 1,
+ "notes": "Mediavine Create card (section.mv-create-card) on 80 of 92 pages; group headings are h4 in mv-create-ingredient-group-header on some cards and plain li lines ending in a colon on others. 12 of 92 pages have no card: 2 are 2011 posts with a ul after an 'Ingredients:' paragraph (captured by the second scope), 10 give no rows. Photo-credit markers (Photo credit, Image credit, Photo by, Photograph, Images:, Photo:) on 0 of 92 pages. 3 of 14 probed pages have 2 cards; rows of both cards are kept and the fields come from the first card.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.entry-content:has(> :-soup-contains('Ingredients:'))"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li, div.entry-content > :-soup-contains('Ingredients:') ~ ul li:not(:has(li))",
+  "headings": "div.mv-create-ingredient-group-header > h4",
+  "heading_regex": "^((?:[A-Z][A-Za-z&'’,/ -]{2,40})):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card .mv-create-title-primary",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "section.mv-create-card div.mv-create-notes-content p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^.*?Recipe from\\s+|\\.\\s*$",
+   "drop": "^Karen\\b",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

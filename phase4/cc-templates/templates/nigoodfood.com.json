@@ -1,0 +1,69 @@
+{
+ "domain": "nigoodfood.com",
+ "version": 1,
+ "notes": "WordPress theme foodni, no JSON-LD, no recipe plugin. Recipe card is article.type-recipe div.single-box: one or more div.ingredients blocks, each a strong heading (e.g. 'Main Ingredients', 'Wheaten Wafers') followed by ul > li rows; div.instructions blocks hold the method. div.recipe-info-box holds Difficulty, div.preptime, div.cooktime and a Servings div. Photo is div.featured-image img.wp-post-image. No author byline seen.",
+ "ingredients": {
+  "scope": [
+   "article.type-recipe div.single-box"
+  ],
+  "rows": "div.ingredients li",
+  "headings": "div.ingredients > strong"
+ },
+ "method": {
+  "css": [
+   "article.type-recipe div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.type-recipe h1.entry-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.type-recipe div.featured-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.type-recipe div.featured-image img.wp-post-image[alt]"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info-box > div:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*",
+   "drop": "^\\s*-?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info-box div.preptime"
+   ],
+   "strip": "^\\s*Preparation Time\\s*\\(mins\\)\\s*",
+   "drop": "^\\s*[-–0]*\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info-box div.cooktime"
+   ],
+   "strip": "^\\s*Cooking Time\\s*\\(mins\\)\\s*",
+   "drop": "^\\s*[-–0]*\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

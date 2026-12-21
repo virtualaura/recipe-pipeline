@@ -1,0 +1,57 @@
+{
+ "domain": "rickscooking.com",
+ "version": 2,
+ "notes": "Elementor theme, no JSON-LD. Recipe text is a flat WordPress post body in div.elementor-widget-theme-post-content: an 'Ingredients' heading (h1.wp-block-heading on 549 of 676 pages, h3 with strong on 108) followed by p rows or ul li rows, then a 'Directions' heading. Group headings are plain p rows ending in a colon ('For the marinade:'). 19 of 676 pages have no Ingredients heading (unstructured paragraphs) and give no rows. Servings shown as 'Serves N' on 48 and 'Servings: N' on 25 of 676 pages. No author, credit, times or category on 20 of 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content"
+  ],
+  "rows": ":is(h1,h2,h3,h4,h5,h6,p:has(> strong:only-child)):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,h5,h6):not(:is(h1,h2,h3,h4,h5,h6,p:has(> strong:only-child)):-soup-contains('Directions','Instructions','Method','Preparation','Notes') ~ *):not(:is(h1,h2,h3,h4,h5,h6,p:has(> strong:only-child)):-soup-contains('Directions','Instructions','Method','Preparation','Notes')):not(:-soup-contains('Ingredients')), :is(h1,h2,h3,h4,h5,h6,p:has(> strong:only-child)):-soup-contains('Ingredients') ~ ul li:not(:is(h1,h2,h3,h4,h5,h6,p:has(> strong:only-child)):-soup-contains('Directions','Instructions','Method','Preparation','Notes') ~ ul li)",
+  "headings": ":is(h2,h3,h4,h5,h6):not(:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "heading_regex": "^([^0-9½¼¾⅓⅔][^:]{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-area h1.elementor-heading-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:-soup-contains-own('Serves'):not(:-soup-contains('Step'))",
+    "div.elementor-widget-theme-post-content p:-soup-contains-own('Servings'):not(:-soup-contains('Step'))",
+    "div.elementor-widget-theme-post-content p:-soup-contains-own('servings','Makes','Yield'):not(:-soup-contains('Step'))"
+   ],
+   "strip": "^.*?\\b(Serves|Servings):?\\s*(?=\\S)",
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-ba3a8f1 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-ba3a8f1 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

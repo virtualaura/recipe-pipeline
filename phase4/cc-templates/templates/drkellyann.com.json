@@ -1,0 +1,55 @@
+{
+ "domain": "drkellyann.com",
+ "version": 1,
+ "notes": "Shopify blog, free-form article body (div.page__body.page__container.content-blog), no recipe plugin on 502 of 506 pages. Ingredient lines are ul>li on most pages and one p per line on others (15-minute-spicy-red-curry-wonton-soup); rows are taken only after an 'Ingredients' heading (p, h2-h5, or bare strong as on winter-weightloss-soup) and dropped under Directions/Method/Instructions/Notes/Equipment headings (skip_groups), so multi-recipe pages (lemon-sips-spritzers, 3 Ingredients/Method pairs) keep every section. Pages without an Ingredients heading sibling fall back to all ul>li. Lines ending ':' (Glazed Salmon:, For poke marinade:) become groups. Author is the visible 'About the Author' box (150/150 in try). Photo is the hero img in div.promotion[itemprop=image] (149/149). No image credit on any sampled page. Servings from the Serves/Yield line, 94/149.",
+ "ingredients": {
+  "scope": [
+   "div.page__body.page__container.content-blog"
+  ],
+  "rows": ":is(p, h2, h3, h4, h5, strong, b):-soup-contains('Ingredients', 'INGREDIENTS') ~ :is(p, h3, h4, h5), :is(p, h2, h3, h4, h5, strong, b):-soup-contains('Ingredients', 'INGREDIENTS') ~ :is(ul, ol) > li, div.content-blog:not(:has(:is(p, h2, h3, h4, h5, strong, b):-soup-contains('Ingredients', 'INGREDIENTS') ~ :is(ul, p))) ul > li",
+  "headings": ":is(p, h2, h3, h4, h5, strong, b):-soup-contains('Ingredients', 'INGREDIENTS', 'Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Method:', 'Method', 'Preparation:', 'Note:', 'Notes', 'Variation:', 'Variations:', 'Tip:', 'Tips:', 'Equipment'), div:not(:has(p, ul, ol, li, div, h2, h3, h4)):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Method', 'Notes')",
+  "heading_regex": "^(?!\\W*(?:Ingredients|INGREDIENTS|Directions|DIRECTIONS|Instructions|INSTRUCTIONS|Method|Preparation|Notes?|Variations?|Tips?|Serves|Yields?|Prep|Cook|Total|To|If|When|Optional|Once|Serve|Make|How|Store|Storage|Assemble|Assembly|Step|Prepare|Bake|Then|While|After|Before)\\b)([A-Z][^:]{1,70}):\\s*$",
+  "skip_groups": "^\\W*(\\w+\\s)?(Directions|Instructions|Method|Preparation|Notes?|Variations?|Tips?|Equipment)\\b"
+ },
+ "method": {
+  "css": [
+   "div.page__body.page__container.content-blog"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop='headline']",
+    "h1"
+   ],
+   "strip": "\\s+(Recipe\\s*)?\\|\\s*Dr\\.? Kellyann$"
+  },
+  "author_name": {
+   "css": [
+    "h4.author-bio-box__name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.page__body.page__container.content-blog p:-soup-contains('Serves'), div.page__body.page__container.content-blog p:-soup-contains('Yield')"
+   ],
+   "strip": "^.*?(Serves|Servings|Yields?)\\s*:\\s*|\\s*(Prep|Cook|Total|Portions|C ook)\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.promotion[itemprop='image'] img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.promotion[itemprop='image'] img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

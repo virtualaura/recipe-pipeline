@@ -1,0 +1,68 @@
+{
+ "domain": "kikakitchen.com",
+ "version": 1,
+ "notes": "WordPress Astra, no recipe plugin. Ingredients are plain ul lists in div.entry-content after an h2/h3/h4 containing 'Ingredienti' (h3 on 113 of 127 pages, h2 on 7); extra groups headed by h3/h4/p directly before a ul. An RSS 'Ti potrebbe interessare' ul (ul.wpra-item-list) sits above, and a 'Ricette correlate:' link ul after the method on 126 of 127 pages; both are excluded. Servings and times sit in a figure.wp-block-table icon table (Persone / Preparazione / Cottura / Pronto in). No visible byline; the only visible name is the footer notice 'Le immagini e le ricette ... sono di proprieta' di Federica Corsaro', used for author_name and image_credit. 1 listing page (dolci-con-nutella).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4):-soup-contains('Ingredienti') ~ ul:not(.wpra-item-list):not(:-soup-contains('Ricette correlate') ~ ul) > li",
+  "headings": ":is(h2,h3,h4):-soup-contains('Ingredienti'), :is(h2,h3,h4,h5,p):has(+ ul:not(.wpra-item-list))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('sono di proprieta')"
+   ],
+   "strip": "^.*?di proprieta'? di\\s+|\\s+P\\.?\\s?iva.*$"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content figure.wp-block-table td:-soup-contains('Persone') strong"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content figure.wp-block-table td:-soup-contains('Preparazione') strong"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content figure.wp-block-table td:-soup-contains('Cottura') strong"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content figure.wp-block-table td:-soup-contains('Pronto in') strong"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "p:-soup-contains('Le immagini'):-soup-contains('sono di proprieta')"
+   ],
+   "strip": "^.*?di proprieta'? di\\s+|\\s+P\\.?\\s?iva.*$"
+  }
+ }
+}

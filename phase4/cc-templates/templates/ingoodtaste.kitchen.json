@@ -1,0 +1,89 @@
+{
+ "domain": "ingoodtaste.kitchen",
+ "version": 1,
+ "notes": "WordPress with EasyRecipe card (div.easyrecipe) on 164 of 166 pages; no JSON-LD. Group headings are li.ingredient rows like 'For the Chicken Strips:' (10 pages contain 'For the'). Card 'Author:' span holds a person, a restaurant or 'Adapted from X' (28 pages contain 'Adapted from'); post author is in div.author-content h5. Hero photo is div.post-img img; 'Photo: Leigh Loftus' captions sit on body photos (62 pages).",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe div.ERSIngredients"
+  ],
+  "rows": "li.ingredient",
+  "heading_regex": "^\\s*([A-Z][^0-9:]{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe div.ERSInstructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.easyrecipe div.ERSName",
+    "div.post-header h1"
+   ],
+   "strip": "^\\s*\\[ad\\]\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe div.ERSAuthor span[itemprop=author], div.author-content h5"
+   ],
+   "drop": "^(?:Adapted|Inspired|Recipe)\\s+(?:from|by)\\b",
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.easyrecipe div.ERSAuthor span[itemprop=author]:is(:-soup-contains('dapted from'), :-soup-contains('nspired by'), :-soup-contains('ecipe from'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Ii]nspired by|[Rr]ecipe from)\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeCuisine]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-img img.wp-post-image",
+    "div.easyrecipe link[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-img img.wp-post-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.post-entry p.wp-caption-text:-soup-contains('Photo:')"
+   ],
+   "strip": "^.*?Photo\\s*:\\s*"
+  }
+ }
+}

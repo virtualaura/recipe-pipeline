@@ -1,0 +1,73 @@
+{
+ "domain": "vforlife.org.uk",
+ "version": 1,
+ "notes": "Custom CMS with schema.org Recipe microdata, no JSON-LD. Ingredients are li[itemprop=ingredients] in ul lists inside div.mb with h2 Ingredients; group headings are h4.h-margin between lists. Image is img[itemprop=image]; logo excluded.",
+ "ingredients": {
+  "scope": [
+   "div[itemtype*='schema.org/Recipe'] div.mb:has(> h2:-soup-contains('Ingredients'))",
+   "div[itemtype*='schema.org/Recipe']"
+  ],
+  "rows": "li[itemprop='ingredients']",
+  "headings": "h4, h3"
+ },
+ "method": {
+  "css": [
+   "div[itemprop='recipeInstructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div[itemtype*='schema.org/Recipe'] span[itemprop='name']",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop='image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop='image'][alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop='recipeYield']"
+   ],
+   "strip": "^\\s*Serves:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "meta[itemprop='prepTime']"
+   ],
+   "take": "content"
+  },
+  "cook_time": {
+   "css": [
+    "meta[itemprop='cookTime']"
+   ],
+   "take": "content"
+  },
+  "recipe_category": {
+   "css": [
+    "div[itemtype*='schema.org/Recipe'] > nav a[href^='/recipes/']:not([href='/recipes/'])"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "[itemprop='author']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

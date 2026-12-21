@@ -1,0 +1,54 @@
+{
+ "domain": "mysweetsavings.com",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > :is(p, h2, h3, h4):is(:-soup-contains('ngredients:'), :-soup-contains('NGREDIENTS'), :-soup-contains('ngredients :'), :has(strong:-soup-contains-own('ngredients')), :has(b:-soup-contains-own('ngredients')), :has(span:-soup-contains-own('ngredients')), :-soup-contains-own('Ingredients')) ~ p:not(:is(:-soup-contains('irections'), :-soup-contains('IRECTIONS'), :-soup-contains('nstructions'), :-soup-contains('NSTRUCTIONS'))):has(~ :is(ol, p:is(:-soup-contains('irections'), :-soup-contains('IRECTIONS'), :-soup-contains('nstructions'), :-soup-contains('NSTRUCTIONS')))), div.entry-content > :is(p, h2, h3, h4):is(:-soup-contains('ngredients:'), :-soup-contains('NGREDIENTS'), :-soup-contains('ngredients :'), :has(strong:-soup-contains-own('ngredients')), :has(b:-soup-contains-own('ngredients')), :has(span:-soup-contains-own('ngredients')), :-soup-contains-own('Ingredients')) ~ ul:has(~ :is(ol, p:is(:-soup-contains('irections'), :-soup-contains('IRECTIONS'), :-soup-contains('nstructions'), :-soup-contains('NSTRUCTIONS')))) > li, div.entry-content:not(:has(> :is(p, h2, h3, h4):is(:-soup-contains('ngredients:'), :-soup-contains('NGREDIENTS'), :-soup-contains('ngredients :'), :has(strong:-soup-contains-own('ngredients')), :has(b:-soup-contains-own('ngredients')), :has(span:-soup-contains-own('ngredients')), :-soup-contains-own('Ingredients')))) > p:has(strong, b) ~ p:not(:is(:-soup-contains('irections'), :-soup-contains('IRECTIONS'))):has(~ p:is(:-soup-contains('irections'), :-soup-contains('IRECTIONS'), :-soup-contains('nstructions'), :-soup-contains('NSTRUCTIONS')))",
+  "row_strip": "^\\s*[●•·]\\s*",
+  "heading_regex": "^\\s*(?:For the\\s+)?([A-Z][A-Za-z '&]{1,30}):\\s*$",
+  "skip": "(?i)^\\s*(?:ingredients|instructio\\s*ns|directions)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p:is(:-soup-contains('irections'), :-soup-contains('IRECTIONS'), :-soup-contains('nstructions'), :-soup-contains('NSTRUCTIONS')) ~ p",
+   "div.entry-content > ol",
+   "div.entry-content > p:is(:-soup-contains('irections'), :-soup-contains('IRECTIONS'), :-soup-contains('nstructions'), :-soup-contains('NSTRUCTIONS')) ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

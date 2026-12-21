@@ -1,0 +1,67 @@
+{
+ "domain": "igatas.com.au",
+ "version": 1,
+ "notes": "Craft CMS site, no JSON-LD on 337 pages. Ingredients: ul/li in section.section-recipe-ingredients div.col-md-4; first child is the 'Ingredients' title. Group headings are direct p/h3/h4 children between lists (p on ~34 pages, h4 on ~13). 22 of 337 pages have no ul: rows are p children with a '·' bullet, one page puts rows in a single p split at br. 'You will need:' equipment group on christmas-party-canapes. div.recipe-icons has 4 unlabelled children: difficulty, prep time, cook time, servings (positional; 3 of 3 sampled). Hero image in div.col-lg-6.offset-xl-1. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "section.section-recipe-ingredients div.col-md-4"
+  ],
+  "rows": "li, :scope:not(:has(li)) > p",
+  "headings": ":scope:has(li) > p, :scope > h3:not(:first-child), :scope > h4:not(:first-child), :scope > h5, :scope > h6",
+  "row_strip": "^[·•]\\s*",
+  "split_br": true,
+  "skip_groups": "(?i)you will need|equipment"
+ },
+ "method": {
+  "css": [
+   "section.section-recipe-ingredients div.col-md-8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.section-title-recipe h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.section-title-recipe div.offset-xl-1 img",
+    "section.section-title-recipe img.img-fluid"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.section-title-recipe div.offset-xl-1 img",
+    "section.section-title-recipe img.img-fluid"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-icons > *:nth-child(2)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-icons > *:nth-child(3)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-icons > *:nth-child(4)"
+   ]
+  }
+ }
+}

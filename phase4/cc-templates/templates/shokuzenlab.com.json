@@ -1,0 +1,68 @@
+{
+ "domain": "shokuzenlab.com",
+ "version": 1,
+ "notes": "73 saved pages; 2 are recipe pages (/recipe/*-english-ver/), the other 71 are recipe_category listings and Japanese columns whose recipes appear only as cardlink teasers (no ingredient list; div.recipe_material on 0 of 71). Recipe pages: ingredients in div.recipe_material dl as dt (food) / dd (amount) pairs after a 材料/分量 header pair; amounts follow the food and are joined by continuation (all 14 dd amounts on the 2 pages start with a digit). Sub-heading ＜Curry-Teriyaki-Sauce＞ is a dt on 1 of 2 pages. Servings in the h3 'Ingredients(for 2 people)'. Author in li.post_author on 2 of 2. Recipe photos are slider backgrounds; og:image is one of them. No times, cuisine, credit or source on 2 of 2.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_material dl"
+  ],
+  "rows": "dt, dd",
+  "skip": "^(材料|分量)$",
+  "continuation": "^\\d[\\d\\s/.\\-~]*[a-zA-Z]{0,6}\\.?\\s*(\\(.*\\))?$",
+  "heading_regex": "^＜(.+)＞$"
+ },
+ "method": {
+  "css": [
+   "div.recipe_howto"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#recipe_title_area h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.post_author"
+   ],
+   "strip": "^投稿者\\s*[:：]\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe_material h3"
+   ],
+   "strip": "^Ingredients\\s*\\(\\s*(?:for\\s+)?|\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

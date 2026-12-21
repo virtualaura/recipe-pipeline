@@ -1,0 +1,60 @@
+{
+ "domain": "glutenfreeandgiggly.com",
+ "version": 1,
+ "notes": "Wix blog posts. The post body is a flat run of div[data-breakout] blocks; the ingredient list is a ul under an h2-h4 'Ingredients' heading, followed by Instructions. Intro lists ('Why You'll Love') and tips lists sit under their own headings and are dropped by skip_groups. Hashtag listing pages (17 of 55) have no post body.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div[data-breakout])"
+  ],
+  "rows": "div[data-breakout]:has(:is(h2,h3,h4,h5,h6,p > span > strong:only-child):-soup-contains('ngredient')) ~ div li:not(div[data-breakout]:has(:is(h2,h3,h4,h5,h6,p > span > strong:only-child):-soup-contains('ngredient')) ~ div[data-breakout]:has(:is(h2,h3,h4,h5,h6):is(:-soup-contains('nstruction'),:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Step'),:-soup-contains('How to'),:-soup-contains('How To'),:-soup-contains('Serve'),:-soup-contains('Tips'))) ~ div li)",
+  "headings": "h2, h3, h4, h5, h6, p:not(li p):has(> span:only-child > strong:only-child)"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "#comp-mhgmhn0k h3"
+   ],
+   "strip": "^About\\s+"
+  },
+  "servings": {
+   "css": [
+    "div:has(> div[data-breakout]) :is(p,h3,h4,h5,h6):-soup-contains('Yield:')",
+    "div:has(> div[data-breakout]) :is(p,h3,h4,h5,h6):-soup-contains('Serves ')"
+   ],
+   "strip": "^.*?(Yield:|Serves)\\s*|\\s*(Prep|Cook|Total) Time.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> div[data-breakout]) :is(p,h3,h4,h5,h6):-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*(Cook|Total) Time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> div[data-breakout]) :is(p,h3,h4,h5,h6):-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*Total Time.*$"
+  },
+  "image_url": {
+   "css": [
+    "div:has(> div[data-breakout]) img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div:has(> div[data-breakout]) img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

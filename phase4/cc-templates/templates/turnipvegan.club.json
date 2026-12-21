@@ -1,0 +1,52 @@
+{
+ "domain": "turnipvegan.club",
+ "version": 1,
+ "notes": "Webflow CMS. Ingredients in div.shopping-list.w-richtext, duplicated once inside a .w-condition-invisible block (2 copies on 3 of 3 inspected pages); scope excludes the invisible copy. Group headings are <p> before each <ul>; empty zero-width <p> spacers between groups. Hero photo is a CSS background-image div; og:image carries the recipe photo. Title in h3.display-2.dark; no h1 for the recipe. No servings or times shown.",
+ "ingredients": {
+  "scope": [
+   "div.shopping-list:not(.w-condition-invisible div.shopping-list)"
+  ],
+  "rows": "li, p:not(:has(strong))",
+  "headings": "p:has(strong), h3, h4, h5, h6",
+  "skip": "^[\\s\\u200d•]*$",
+  "row_strip": "^[\\s\\u200d]*[•·\\-–]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.main-recipe div.w-richtext:not(.shopping-list):not(.w-condition-invisible *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.display-2.dark",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+Turnip Vegan Recipe Club$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.uui-blogsection02_category-link"
+   ]
+  }
+ }
+}

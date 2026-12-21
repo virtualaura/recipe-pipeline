@@ -1,0 +1,72 @@
+{
+ "domain": "stonyfield.com",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD on 203 pages. Ingredients in section.cb12_recipe_body div.recipe_main div.ingredients ul li, amount in li strong; method in div.instructions ol li.step. div.recipe_overview p holds Prep Time, Serves, Cook Time. Recipe photo is the banner img outside div.featured-product (featured-product holds Stonyfield product shots). No author or image credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section.cb12_recipe_body div.recipe_main div.ingredients"
+  ],
+  "rows": "li, p:not(:has(+ ul))",
+  "headings": "h2, h3, h4, h6, h5:not(.subhead), p:has(+ ul)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "section.cb12_recipe_body div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.cb04_recipe_banner h1.desktop-only",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.cb04_recipe_banner img:not(div.featured-product img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.cb04_recipe_banner img:not(div.featured-product img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_overview p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe_overview p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe_overview p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:\\s*",
+   "drop": "^0+\\s*MINUTES?$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe_tags"
+   ]
+  }
+ }
+}

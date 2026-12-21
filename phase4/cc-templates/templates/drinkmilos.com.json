@@ -1,0 +1,74 @@
+{
+ "domain": "drinkmilos.com",
+ "version": 1,
+ "notes": "Custom WordPress dp_recipes post type. Of 104 saved pages, 95 carry ul.recipe-ingrients and 9 /product/ pages carry none, so product pages give no rows. Details row div.recipe-single-details on 91 pages, absent on 4 recipe pages. Servings printed on 85 of 95 recipe pages. No total time label on 104 of 104 pages. Markers 'Photo by', 'Photo credit', 'Photo:', 'Adapted from', 'Recipe from', 'courtesy' and 'Reprinted' on 0 of 104 pages, so image_credit, recipe_source and recipe_book are declared absent. No ingredient group headings on the 10 pages probed; 'For the' occurs in method steps only on the 2 pages read.",
+ "ingredients": {
+  "scope": [
+   "article.dp_recipes"
+  ],
+  "rows": "ul.recipe-ingrients li"
+ },
+ "method": {
+  "css": [
+   "article.dp_recipes ol.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.dp_recipes h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-single-details p:has(> strong:-soup-contains('Recipe By'))"
+   ],
+   "strip": "^\\s*Recipe By\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-single-details p:has(> strong:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-single-details p:has(> strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-single-details p:has(> strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.dp_recipes figure.banner img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.dp_recipes figure.banner img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

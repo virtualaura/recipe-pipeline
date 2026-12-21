@@ -1,0 +1,70 @@
+{
+ "domain": "silverspringfoods.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. 106 of 115 pages carry the recipe card div.recipe-info: h2 'Ingredients:', ul > li rows (itemprop=ingredients missing on 17 pages, so rows are selected by ul > li), h4 group headings (crab-louie-salad: Dressing, Salad), ol method. 9 /products/ pages have no div.recipe-info and give no rows. h1 holds two children: category, then recipe name; the breadcrumb name drops hyphens. Recipe photo is a /large/ img in section#main on 106 of 106 recipe pages. Yield and total time in itemprop spans. The string 'author' appears on 0 of 115 pages; no image credit, source or book notice found.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info"
+  ],
+  "rows": "ul > li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.flexbox h1 > *:last-child",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section#main img[src*='/large/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section#main img[src*='/large/']"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.flexbox h1 > *:first-child"
+   ],
+   "drop": "^\\s*$"
+  }
+ }
+}

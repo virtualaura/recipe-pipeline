@@ -1,0 +1,63 @@
+{
+ "domain": "haveagonews.com.au",
+ "version": 1,
+ "notes": "tagDiv Newspaper WordPress theme, no JSON-LD on 81 of 81 pages. Ingredients are plain ul li in div.td-post-content on most pages; a few pages without ul put them in an ol after an 'Ingredients:' h4, or one p per ingredient after a p with strong 'Ingredients:' up to the 'Method' p. Group headings are p elements with strong/u text before each ul (e.g. 'Ingredients – Chocolate, avocado and date icing'); method is ol or p. Author is the byline link in div.td-post-author-name (a person or 'Have a Go News'). Recipe photo is og:image on 81 of 81 pages. No photo credit text ('redit', 'Picture', 'Image:') on 81 of 81 pages. Prep, cook and serves share one p or h4 ('Preparation: 15 minutes Cooking: nil Serves: 1') on about 39 pages.",
+ "ingredients": {
+  "scope": [
+   "div.td-post-content"
+  ],
+  "rows": "ul li, :scope:not(:has(ul)) > :is(h3, h4, p):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) + ol > li, :scope:not(:has(ul)) > p:has(strong:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ p:not(:has(strong)):not(p:has(strong:is(:-soup-contains('Method'), :-soup-contains('METHOD'))) ~ p)",
+  "headings": "p:has(strong), h2, h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.td-post-content ol",
+   "div.td-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.td-post-header div.td-post-author-name a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.td-post-content :is(p, h4):-soup-contains('Serves')",
+    "div.td-post-content :is(p, h4):-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?:Serves|Makes)\\s*:?\\s*|\\s*(?:Preparation|Cooking|Prep)\\b.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.td-post-content :is(p, h4):-soup-contains('Preparation:')",
+    "div.td-post-content :is(p, h4):-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep(?:aration)?\\s*:\\s*|\\s*(?:Cooking|Cook|Serves|Makes)\\b.*$",
+   "drop": "^(?:nil|none|-+)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.td-post-content :is(p, h4):-soup-contains('Cooking:')",
+    "div.td-post-content :is(p, h4):-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook(?:ing)?\\s*:\\s*|\\s*(?:Serves|Makes|Prep(?:aration)?)\\b.*$|[;.,]\\s*$",
+   "drop": "^(?:nil|none|-+)?$"
+  }
+ }
+}

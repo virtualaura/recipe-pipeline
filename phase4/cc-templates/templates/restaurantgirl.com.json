@@ -1,0 +1,49 @@
+{
+ "domain": "restaurantgirl.com",
+ "version": 1,
+ "notes": "WordPress posts without a recipe plugin or JSON-LD (0 of 55 pages). The recipe is plain p paragraphs in div.entry.post: an 'Ingredients:' paragraph (rows split at br, either in the same paragraph or in the following ones), then a 'Directions' paragraph. Some pages carry two or more recipes, each with its own Ingredients/Directions pair, so rows are the Ingredients paragraph plus the following paragraphs up to the next Directions paragraph. Group headings are 'For the ...' lines. No servings, times or image credit on sampled pages. Author is span.vcard.author (Sarah Zorn on 51 of 51 recipe pages).",
+ "ingredients": {
+  "scope": [
+   "div.entry.post"
+  ],
+  "rows": "p:-soup-contains('Ingredients'),p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')), p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')), p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')), p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')), p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')), p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')), p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) + p:not(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:'))",
+  "split_br": true,
+  "row_strip": "^\\s*Ingredients\\s*:?\\s*",
+  "skip": "^\\s*(Ingredients\\s*:?)?\\s*$",
+  "heading_regex": "^(For (?:the )?[^\\d,]{2,40}?|Directions|Instructions|Method|Preparation)\\s*:?$",
+  "skip_groups": "^(Directions|Instructions|Method|Preparation)$"
+ },
+ "method": {
+  "css": [
+   "div.entry.post p:is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method:'), :-soup-contains('Preparation:')) ~ p:not(:-soup-contains('Ingredients'))",
+   "div.entry.post p:is(:-soup-contains('Directions'), :-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.vcard.author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry.post img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "domain": "cuisinersansallergies.fr",
+ "version": 1,
+ "notes": "WordPress custom theme (cuisinersansallergies-v3.2). Ingredients in aside.ing-aside div#ingredients-list ul > li, each li a figure/figcaption with qty, unit, 'de' and name spans; group headings are li.sname ('Pour la crème :'). Method in div.entry-content [class*=step] blocks 'Étape N'. Author in div.meta.vcard strong. Servings only in the FAQ answer 'prévue pour N personnes'. Hero photo img.cover; breadcrumb carries the recipe name too.",
+ "ingredients": {
+  "scope": [
+   "aside.ing-aside div#ingredients-list"
+  ],
+  "rows": "li:not(.sname)",
+  "headings": "li.sname"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > div[class*=step]",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header div.meta.vcard strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.recipe-faq details:has(summary:-soup-contains('personnes'))"
+   ],
+   "strip": "^.*?prévue pour\\s+|\\.\\s.*$|\\.$"
+  },
+  "total_time": {
+   "css": [
+    "span.time-total"
+   ],
+   "strip": "^Temps nécessaire\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.time-prep"
+   ],
+   "strip": "^Préparation\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.time-baking"
+   ],
+   "strip": "^Cuisson\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.cover",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.cover"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-content div.post-type-title[itemprop=recipeCategory]"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.entry-content div.post-type-title[itemprop=recipeCuisine]"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

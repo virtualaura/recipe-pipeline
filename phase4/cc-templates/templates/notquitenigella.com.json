@@ -1,0 +1,80 @@
+{
+ "domain": "notquitenigella.com",
+ "version": 1,
+ "notes": "Svelte site, no recipe plugin. 61 saved pages: 50 recipe posts (p.publish-details on 50), 11 category listings (/categories/, hub-subsection on 9) giving no rows. The recipe card is the div.entry-content holding 'Preparation time' (most pages), else 'Recipe by' (cornbread-ham-stuffing), else a ul plus 'Step 1' (mummy-turkey, no markers on 11 pages); the first div.entry-content on newer posts (dumpling-lasagne) has intro lists that are skipped. Ingredients are ul > li; group headings are p > strong (e.g. 'Chestnut shortbread:', 'For rest of cake'), step paragraphs start with strong 'Step N'. Servings 'Serves:/Makes/Yield' on 23 of 50 recipe pages. No photo credit on any page ('Photo by'/'Photography' 0 of 61). 'Adapted from' on 2 pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content:has(> p:-soup-contains('Preparation time'))",
+   "div.entry-content:has(> p:-soup-contains('Recipe by'))",
+   "div.entry-content:has(> ul):has(> p:-soup-contains('Step 1'))"
+  ],
+  "rows": "div.entry-content > ul > li",
+  "headings": "div.entry-content > p > strong:not(:-soup-contains('Step'))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content:has(> p:-soup-contains('Step 1'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.entry-content:has(> p:-soup-contains('Preparation time')) > h2",
+    "h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "p.publish-details a[href*='about']",
+    "p.publish-details"
+   ],
+   "strip": "^.*was written by\\s+|\\s+and published.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*Adapted from\\s+(?:an?\\s+)?(?:recipe\\s+(?:by|from)\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Preparation time')"
+   ],
+   "strip": "^.*Preparation time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*Cooking time:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Serves')",
+    "div.entry-content > p:-soup-contains('Makes')",
+    "div.entry-content > p:-soup-contains('Yield')"
+   ],
+   "strip": "^(?:Serves|Makes|Yield)\\s*:\\s*"
+  }
+ }
+}

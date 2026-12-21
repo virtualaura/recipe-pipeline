@@ -1,0 +1,59 @@
+{
+ "domain": "melora.co.uk",
+ "version": 1,
+ "notes": "Shopify blog, free-form article body (div.article-template__content), no JSON-LD on 73 of 73 pages. Ingredients appear as ul > li (most pages), as one p split at br with '- ' or bullet prefixes (honey-butter-cookies, manuka-honey-oatmeal-cookies, beat-the-bloat), or as direct child spans (dive-into-the-season soup). Group headings are p/h1-h4 elements or heading lines inside a br paragraph; rows under benefit, tip, perfect-for and method headings are dropped. No author or image credit shown on 73 of 73 pages. 7 of 73 pages give no rows (news articles; energising-juice-with-manuka-honey has a recipe in div markup that is not captured).",
+ "ingredients": {
+  "scope": [
+   "div.article-template__content"
+  ],
+  "rows": "ul > li, p:has(br):not(li *), :scope > span",
+  "split_br": true,
+  "heading_regex": "(?i)^\\W*((?:ingredients|instructions|method|directions|steps)\\b[^.]{0,30}?)\\s*:?\\s*$",
+  "headings": ":is(p, h1, h2, h3, h4, h5, h6):not(li *):not(:has(br))",
+  "skip_groups": "(?i)^.{70,}$|why |benefit|tip|perfect|serving|method|instruction|direction|variation|health|love|swap|pair|stor(e|ing)|note|how to|nutrition|prep time|enjoy|occasion|make it|feature|key |secret|boost|support",
+  "skip": "(?i)^(prep|cook|total) time\\s*:|^(serves|servings|yields?|category)\\s*:|^(?![-•*\\d½¼¾⅓⅔]|[^:]{1,40}:)[^\\n]{60,}$",
+  "row_strip": "^[-•*\\s]+"
+ },
+ "method": {
+  "css": [
+   "div.article-template__content ol",
+   "div.article-template__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article-template__content li:is(:-soup-contains('Servings:'), :-soup-contains('Serves:'), :-soup-contains('Yields:'))",
+    "div.article-template__content :is(p, h2, h3, h4):is(:-soup-contains('Makes '), :-soup-contains('Serves ')):not(:has(br))"
+   ],
+   "strip": "^(?:Servings|Serves|Yields)\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

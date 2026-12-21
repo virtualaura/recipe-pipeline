@@ -1,0 +1,75 @@
+{
+ "domain": "arcadie.fr",
+ "version": 1,
+ "notes": "WordPress Visual Composer, French recipes, 86 of 88 pages have an INGREDIENTS h2; /recettes-plats/ style listings have none. Ingredients are ul li or p with br and bullet characters. Groups are h3 or p strong. Photo is in the title bar. No author printed; meta author is not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_wrapper:has(> div.wpb_text_column h2:-soup-contains('INGRÉDIENTS'))"
+  ],
+  "rows": "ul li, p:not(:has(> strong:only-child))",
+  "headings": "h3, h4, p:has(> strong:only-child)",
+  "split_br": true,
+  "row_strip": "^\\s*[•·]\\s*",
+  "skip_groups": "^\\s*(Mat[ée]riel|Ustensile)"
+ },
+ "method": {
+  "css": [
+   "div.wpb_wrapper:has(> div.wpb_text_column h2:-soup-contains('TAPES'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title_subtitle_holder_inner h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.title div.image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.title div.image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.icon_text_inner:has(> div.icon_title:-soup-contains('Recette pour')) > p",
+    "div.icon_text_inner:has(> div.icon_title:-soup-contains('Pour')) > p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.icon_text_inner:has(> div.icon_title:-soup-contains('Préparation')) > p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.icon_text_inner:has(> div.icon_title:-soup-contains('Cuisson')) > p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "div.icon_text_inner:has(> div.icon_title:-soup-contains('Infusion')) > p",
+    "div.icon_text_inner:has(> div.icon_title:-soup-contains('Réfrigération')) > p"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

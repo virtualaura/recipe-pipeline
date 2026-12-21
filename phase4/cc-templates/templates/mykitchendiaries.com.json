@@ -1,0 +1,80 @@
+{
+ "domain": "mykitchendiaries.com",
+ "version": 2,
+ "notes": "Custom theme. Ingredients in aside.recipe-sidebar div.ingredients-card div.content as p.ingredient-item, grouped under h4 headings (ESSENTIAL ITEMS in div.column1, OPTIONAL in div.column2). Name in h1.recipe-title, author in span.chef-name, photo img.dish-image, servings as value of the servings input, prep and cook time in div.recipe-meta. 1859 of 1863 pages have rows, 464 with an OPTIONAL group; 4 pages have an empty ingredients card. No image credit on 150 of 150 tried pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-card div.content",
+   "div.ingredients-card"
+  ],
+  "rows": "p.ingredient-item",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div#directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.chef-info:-soup-contains('chef') span.chef-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.servings [value]"
+   ],
+   "take": "attr:value"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta > *:-soup-contains('prep time')",
+    "ld:prepTime"
+   ],
+   "strip": "(?i)^\\s*prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta > *:-soup-contains('cook time')",
+    "ld:cookTime"
+   ],
+   "strip": "(?i)^\\s*cook time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img.dish-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-tags a",
+    "ld:recipeCategory"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "many": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img.dish-image[alt]"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

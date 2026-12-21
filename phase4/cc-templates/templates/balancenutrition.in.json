@@ -1,0 +1,71 @@
+{
+ "domain": "balancenutrition.in",
+ "version": 1,
+ "notes": "Next.js site, no recipe JSON-LD on most pages; og:title is the site title on 216 of 219 pages, so recipe_name comes from the article h1 (uppercase). Ingredients are li.pl-4 in article ul.list-disc under an INGREDIENTS div; group headings are plain li rows ending in a colon ('For the Stock:'). Method is div.list-decimal with 'Step N:' items. Recipe photo is a res.cloudinary.com recipes/images img in the article. No author, servings, times or credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "article div.mt-6:has(ul.list-disc)"
+  ],
+  "rows": "ul.list-disc > li",
+  "heading_regex": "^\\s*(.{2,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "article div.list-decimal"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article img.object-cover[src*='recipes/images']",
+    "article img.object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img.object-cover[src*='recipes/images']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

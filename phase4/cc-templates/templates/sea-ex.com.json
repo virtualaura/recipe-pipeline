@@ -1,0 +1,51 @@
+{
+ "domain": "sea-ex.com",
+ "version": 1,
+ "notes": "Static table HTML, no JSON-LD (0 of 195 pages). Ingredients are one <font> per section with <br> lines inside a td (138+22 pages) or a <p> (how-to pages, 18); extra sections are further <font> blocks with a bold heading (crayfish-papayasalsa). Source line wraps split rows; lines starting with or/and/to/with are joined. No recipe photo on any sampled page: only logo, anniversary banner and related-video thumbnails (195 of 195 counted). No author shown. Servings only as bold 'Serves N' (64 of 195). 3 /thailand/ text pages use a bold-heading layout where method text follows the ingredients in the same font. 11 of 150 tried pages have no ingredient block (how-to and info pages).",
+ "ingredients": {
+  "scope": [
+   "td:has(> font > :is(strong,b):-soup-contains('Ingredients'))",
+   "p:has(> font > :is(strong,b):-soup-contains('Ingredients'))"
+  ],
+  "rows": "font:not(:has(font))",
+  "headings": "font:not(:has(font)) > :is(b,strong)",
+  "split_br": true,
+  "continuation": "^(?:or|and|to|with|for|in|into|cut|plus)\\b",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "td:has(> font > :is(strong,b):-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "^[^:]*RECIPES? FOR [^:]*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "font > b:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*|\\.\\s*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

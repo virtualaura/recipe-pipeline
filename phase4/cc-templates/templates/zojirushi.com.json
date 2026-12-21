@@ -1,0 +1,52 @@
+{
+ "domain": "zojirushi.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 491 of 491 pages. Ingredients are li rows inside div.recipe2AreaFst; group headings are the last b/strong in a p ('For Meatballs:'). Bread-machine pages repeat the full list once per machine model under headings 'Ingredients (for BB-CEC20):'; every block is kept as its own group. Servings only from 'Ingredients (serves N)' / '(makes ...)' text (288 of 490 pages). No author and no photo credit shown on sampled pages. Photo is img.rpsImg3 (490 of 490). 1 of 491 pages gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe2AreaFst"
+  ],
+  "rows": "li",
+  "headings": "p > b:last-of-type, p > strong:last-of-type"
+ },
+ "method": {
+  "css": [
+   "div.recipe2Area, div.recipe2AreaLst"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#title2 h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.rpsImg3"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.rpsImg3"
+   ],
+   "take": "attr:alt",
+   "strip": "</?i>"
+  },
+  "servings": {
+   "css": [
+    "div.recipe2AreaFst p b:-soup-contains('Ingredients (serves'), div.recipe2AreaFst p strong:-soup-contains('Ingredients (serves'), div.recipe2AreaFst p b:-soup-contains('Ingredients (makes'), div.recipe2AreaFst p strong:-soup-contains('Ingredients (makes')"
+   ],
+   "strip": "^Ingredients \\(|\\):?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

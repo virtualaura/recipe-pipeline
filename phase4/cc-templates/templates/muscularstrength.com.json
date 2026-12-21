@@ -1,0 +1,47 @@
+{
+ "domain": "muscularstrength.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 227 of 227 pages. Recipe is free text in div.articlecontent: a 'Nutritional Facts' ul, then a p 'Ingredients:' (or 'Icing ingredients:', 'Cookie Dough Ball Ingredients:' per group) followed by ul > li rows, then 'Directions:' with an ol. Some pages hold several recipes, each with its own 'Ingredients:' p (Pumpkin-Protein-Desserts: 4). Nutrition ul can follow an ingredient list (Triple-Protein-Sandwiches), so nutrition rows are skipped by pattern. Intro lists before the first ingredients p are not rows. Author is the 'posted by' account in span.postedBy on 7 of 7 probed pages. Photo is og:image (includes/images/recipes/). Servings only in prose ('This recipe yields 10 servings.'). No image credit seen. 6 listing pages (recipes/All, recipes/Breakfast) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.articlecontent"
+  ],
+  "rows": ":scope > p:is(:-soup-contains('Ingredients'), :-soup-contains('ngredients:')) ~ ul > li",
+  "headings": ":scope > p:is(:-soup-contains('Ingredients'), :-soup-contains('ngredients:'))",
+  "skip": "^\\s*(?:Serving Size|Calories|Protein|Carbs|Carbohydrates|Fat|Fats|Fiber|Fibre|Sugars?|Sodium|Net Carbs)\\s*:\\s*[\\d.]"
+ },
+ "method": {
+  "css": [
+   "div.articlecontent ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.aH"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.postedBy a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.articlecontent p:-soup-contains('ecipe yields')"
+   ],
+   "strip": "^.*?yields\\s+|\\s*\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

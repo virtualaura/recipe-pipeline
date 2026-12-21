@@ -1,0 +1,65 @@
+{
+ "domain": "laeggs.com",
+ "version": 1,
+ "notes": "WordPress theme eggCommission, no JSON-LD, no recipe plugin. Ingredients are table rows (td name, td amount) inside div#single-recipe-content; group headings are h3 or h4 before each table. Time and yield in div.single-recipe-meta; YIELD empty on 16 of 117 recipe pages. Main photo in div.sticky img on 117 of 117. No author byline on 3 of 3 inspected pages. 1 listing page (/recipes) gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div#single-recipe-content div.small-12.medium-8.large-7"
+  ],
+  "rows": "tr",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "div#single-recipe-content ol.recipe-directions__list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single-recipe-meta > div:-soup-contains('YIELD')"
+   ],
+   "strip": "^\\s*YIELD\\s*",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.single-recipe-meta > div:-soup-contains('TIME')"
+   ],
+   "strip": "^\\s*TIME\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.sticky img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.sticky img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.single-category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

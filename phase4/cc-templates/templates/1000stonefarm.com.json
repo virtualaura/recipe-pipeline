@@ -1,0 +1,55 @@
+{
+ "domain": "1000stonefarm.com",
+ "version": 1,
+ "notes": "WordPress blog posts, no JSON-LD, no recipe plugin. Most recipes list ingredients as ul li in section.entry; posts without a ul write ingredients as one p per line or lines in a p, mixed with prose paragraphs.",
+ "ingredients": {
+  "scope": [
+   "article section.entry"
+  ],
+  "rows": "ul > li, section.entry:not(:has(ul)) > p",
+  "headings": "h2:not(:-soup-contains('Ingredients')), h3:not(:-soup-contains('Ingredients')), h4:not(:-soup-contains('Ingredients')), p > strong:only-child:not(:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "heading_regex": "^(?i:(for (?:the )?[^:.]{1,30})):?\\s*$",
+  "skip": "^(?=.{200,})|^(?=.{80,}).*[a-z]{2}\\.\\s*$|^(?=.{60,})(?=.*[a-z]{3}[.!?]\\s+[A-Z])|^(?i:ingredients|directions|instructions|method)\\b.*$|:\\s*$|^[A-Z][a-z]+!+$"
+ },
+ "method": {
+  "css": [
+   "article section.entry ol",
+   "article section.entry"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article li.post-author a",
+    "article li.post-author"
+   ],
+   "strip": "^by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "article section.entry img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article section.entry img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article li.post-category a"
+   ],
+   "many": true
+  }
+ }
+}

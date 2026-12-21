@@ -1,0 +1,67 @@
+{
+ "domain": "shoppigglywiggly.com",
+ "version": 1,
+ "notes": "YOOtheme/UIkit layout, no JSON-LD on 58 of 58 pages. Ingredient list is the ul after h2 'Ingredients for N Servings'; one li.el-item per ingredient (amount div + name div). Method is the uk-width-2-3 column with h2 'Method'; a second uk-width-2-3 column holds related recipes. og:image is default-featured-image.jpg on 58 of 58 pages, so the photo comes from the img in the h1 grid (recipe-named file, alt = recipe name, 58 of 58). No author or photo credit shown on 58 of 58 pages. No group heading markup; one sampled page (crab bowl) has a plain li '—' separator followed by a sub-recipe name as a row.",
+ "ingredients": {
+  "scope": [
+   "h2:-soup-contains('Ingredients') + ul"
+  ],
+  "rows": "li.el-item",
+  "skip": "^\\s*[—–-]+\\s*$"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Method') + ol",
+   "div.uk-width-2-3\\@m:has(> h2:-soup-contains('Method')) ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "h2:-soup-contains('Ingredients') span.uk-text-primary"
+   ],
+   "strip": "\\s*Servings$"
+  },
+  "prep_time": {
+   "css": [
+    "li.el-item:has(:-soup-contains('Preparation Time')) div.el-content",
+    "li.el-item:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^.*Preparation Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.el-item:has(:-soup-contains('Cooking Time')) div.el-content",
+    "li.el-item:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^.*Cooking Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.uk-grid:has(> div h1) img:not([src*='placeholder']):not([src$='.svg'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.uk-grid:has(> div h1) img:not([src*='placeholder']):not([src$='.svg'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "domain": "nushfoods.co.uk",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 163 pages. Recipe card is div.ingredients (p rows, headings like 'For the pancakes' only as a plain line before a <br>, no heading markup) and div.method. Some pages open the list with a diet tag line and a 'Serves N' / 'Makes N' line (Serves on 87, Makes on 8 of 163). Photo is div.recipeBanner img with a src on 157 of 163; 6 pages have an empty banner (no photo). No author, times or credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^(?:(?:VEGAN|DAIRY[- ]FREE|GLUTEN[- ]FREE|VEGETARIAN|HIGH PROTEIN|PLANT[- ]BASED)[\\s\\u2013\\u2014&,/-]*)+$|^(?:Serves|Makes)\\s+\\S+.{0,20}$",
+  "heading_regex": "^((?:For the|For|The)\\s+[^\\d,()]{2,40}|To (?:Top|Serve|Decorate|Garnish|Ice|ice|top|serve|decorate|garnish)[^\\d,()]{0,30})\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.sectionOne h3.mb-5"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.ingredients p:-soup-contains('Serves')",
+    "div.ingredients p:-soup-contains('Makes')"
+   ],
+   "strip": "^(?:Serves|Makes)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipeBanner img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

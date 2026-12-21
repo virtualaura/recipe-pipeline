@@ -1,0 +1,52 @@
+{
+ "domain": "grandinetti.org",
+ "version": 1,
+ "notes": "Drupal book pages, no JSON-LD on 421 pages. Ingredients are ul/li inside div.field-name-body; group headings are h3 or p>strong.",
+ "ingredients": {
+  "scope": [
+   "div.field-name-body div.field-item"
+  ],
+  "rows": "ul > li",
+  "headings": "h3, h4, p > strong, p > b",
+  "skip_groups": "(?i)^\\s*(instructions|directions|method|preparation)\\b"
+ },
+ "method": {
+  "css": [
+   "div.field-name-body div.field-item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.with-tabs",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-name-body img[src*='/sites/default/files/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-name-body div.field-item > p:-soup-contains('Makes'):not(:-soup-contains('Step ')), div.field-name-body div.field-item > div:-soup-contains('Makes'):not(:-soup-contains('Step ')), div.field-name-body div.field-item > p:-soup-contains('Serves'):not(:-soup-contains('Step ')), div.field-name-body div.field-item > div:-soup-contains('Serves'):not(:-soup-contains('Step ')), div.field-name-body div.field-item > p:-soup-contains('Yield'):not(:-soup-contains('Step '))"
+   ],
+   "strip": "^.*?(?=\\b(Serves|Makes|Yield))",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

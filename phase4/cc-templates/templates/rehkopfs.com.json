@@ -1,0 +1,56 @@
+{
+ "domain": "rehkopfs.com",
+ "version": 1,
+ "notes": "YOOtheme/UIkit page builder, no JSON-LD on 59 of 59 pages. One ingredient ul (id template-Ygj5E0lB#0) per page, one li.el-item per ingredient (amount div + name div); a second ul.uk-list-divider holds Preparation Time / Cooking Time (div.el-title / div.el-meta). Servings in span.uk-text-primary inside the h2 'Ingredients for N Servings'. og:image is the site placeholder default-featured-image.jpg on sampled pages (churros, grape-salad); the recipe photo is the img from the allianceretailgroup bucket in div.uk-grid-item-match beside the h1, alt = recipe name. No author, image credit or source printed on sampled pages. Group headings are rare and appear as plain li rows ('Topping' on asian-pork-lettuce-wraps).",
+ "ingredients": {
+  "scope": [
+   "ul.uk-list.uk-margin-remove-top:not(.uk-list-divider)"
+  ],
+  "rows": "li.el-item",
+  "heading_regex": "^((?:For the [^,]{2,40}?)|Toppings?|Garnish|Glaze|Sauce|Filling|Frosting|Dressing|Crust)\\s*:?$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h2.uk-h4 span.uk-text-primary"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.uk-grid-item-match img[src*='allianceretailgroup']:not(.uk-logo-inverse)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.uk-grid-item-match img[src*='allianceretailgroup']:not(.uk-logo-inverse)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ul.uk-list-divider li:has(div.el-title:-soup-contains('Preparation Time')) div.el-meta"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ul.uk-list-divider li:has(div.el-title:-soup-contains('Cooking Time')) div.el-meta"
+   ]
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "domain": "katscleankitchen.com",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD and no recipe plugin. Ingredients and directions are free text in div.blog-content div.paragraph, headings in <strong> (INGREDIENTS, PIE INGREDIENTS, DIRECTIONS). Two layouts: one <br> line per ingredient, or a <strong> ingredients heading followed by <ul>/<ol> li rows; directions follow in the same paragraph.",
+ "ingredients": {
+  "scope": [
+   "div.blog-content"
+  ],
+  "rows": "div.paragraph:-soup-contains('ngredients', 'NGREDIENTS', 'ngredient:', 'NGREDIENT:'):not(:has(> strong:-soup-contains('ngredient', 'NGREDIENT') + ul, > strong:-soup-contains('ngredient', 'NGREDIENT') + ol)), div.paragraph:-soup-contains('ngredients', 'NGREDIENTS', 'ngredient:', 'NGREDIENT:') ~ div.paragraph:not(:has(> strong:-soup-contains('ngredient', 'NGREDIENT') + ul, > strong:-soup-contains('ngredient', 'NGREDIENT') + ol)), div.paragraph:has(> strong:-soup-contains('ngredient', 'NGREDIENT') + ul, > strong:-soup-contains('ngredient', 'NGREDIENT') + ol) > strong, div.paragraph:has(> strong:-soup-contains('ngredient', 'NGREDIENT') + ul, > strong:-soup-contains('ngredient', 'NGREDIENT') + ol) li",
+  "split_br": true,
+  "heading_regex": "^\\**\\s*((?i:(?:[\\w'&,/\\- ]{0,40}\\s)?(?:ingredients?|directions?|instructions?|method|preparation)(?:\\s[\\w'&,/\\- ]{0,30})?|steps|to serve|for serving|for the [^:]{1,40})|[A-Z][A-Z &'/\\-]{2,40}?)(?:\\s*:?\\s*\\**\\s*$|(?i:(?<=directions)|(?<=instructions))\\s*:)",
+  "skip_groups": "direction|instruction|method|preparation|steps"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-post h2.blog-title a.blog-title-link",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.blog-content div.wsite-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "h2.blog-author-title"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.blog-content div.paragraph:-soup-contains('dapted from', 'dapted this recipe from', 'ecipe from', 'nspired by', 'ecipe by', 'ourtesy of') a"
+   ],
+   "many": true
+  }
+ }
+}

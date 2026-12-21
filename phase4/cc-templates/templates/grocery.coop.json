@@ -1,0 +1,62 @@
+{
+ "domain": "grocery.coop",
+ "version": 1,
+ "notes": "Drupal-style node markup on WordPress: ingredients in div.field-name-field-recipe-ingred as ul > li, group headings as h3 (e.g. '*Dashi'); method in div.field-name-field-recipe-prep; author, servings and total time in div.field-label-inline ('By:', 'Servings:', 'Total Time:'); recipe photo img.print-no.",
+ "ingredients": {
+  "scope": [
+   "div.field-name-field-recipe-ingred"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, strong:not(li strong):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div[class*='field-name-field-recipe-prep']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.field-name-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.field-label-inline:-soup-contains('By:') a",
+    "div.field-label-inline:-soup-contains('By:')"
+   ],
+   "strip": "^By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.field-label-inline:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.field-label-inline:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.node-recipe img.print-no"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.node-recipe img.print-no[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

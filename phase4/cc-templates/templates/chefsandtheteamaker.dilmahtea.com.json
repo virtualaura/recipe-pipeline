@@ -1,0 +1,62 @@
+{
+ "domain": "chefsandtheteamaker.dilmahtea.com",
+ "version": 1,
+ "notes": "WordPress showcase posts, no JSON-LD on 129 of 129 pages. Recipe text is free paragraphs in div.post-content: bullet lines in one p with br (73 pages), bullet line per p (14), no bullets after a strong Ingredients line (24), or Ingredients: in its own p followed by row p's until Preparation (10), or ul > li (1). try: ingredients pass 121 of 129, no rows 0. Component headings as p > span.highlight (8 pages) or as an em/strong first line inside the bullet p (27 pages). Author in div.author strong.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "p:has(> :is(strong, b):-soup-contains('Ingredients')) + ul > li, p:-soup-contains('•'),p:has(> strong:-soup-contains('Ingredients')), p:has(> b:-soup-contains('Ingredients')), p:has(> :is(strong, b):-soup-contains('Ingredients')):not(:has(br)) ~ p:not(:-soup-contains('•')):not(:has(> strong, > b, > span.highlight)):not(p:has(:is(strong, b):is(:-soup-contains('Preparation'), :-soup-contains('Method'))) ~ p)",
+  "headings": "p:has(> span.highlight), p:-soup-contains('DISH COMPONENT'):not(:has(br)), p:has(> strong > :is(i, em)):not(:has(br)), p:has(> :is(i, em) > strong):not(:has(br))",
+  "split_br": true,
+  "heading_regex": "^(?:Ingredients\\s+for\\s+(?:the\\s+)?|(?!Ingredients|Method|Serves|Preparation)(?=[^•\\d][^:]{1,60}:$))([^:]{2,60}?)\\s*:?$",
+  "skip": "^(?:Ingredients|Preparation|Method(?: of Preparation)?|Serves\\s*:?\\s*\\d*|\\d+\\s+Portions)\\s*:?$",
+  "row_strip": "^•\\s*"
+ },
+ "method": {
+  "css": [
+   "div.post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.item-details > h1",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-by div.author strong",
+    "div.recipe-by div.author"
+   ],
+   "strip": "^Recipe by\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.post-content p > strong:-soup-contains('Serves')",
+    "div.post-content p > b:-soup-contains('Portions')"
+   ],
+   "strip": "^Serves\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

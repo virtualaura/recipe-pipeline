@@ -1,0 +1,64 @@
+{
+ "domain": "botanicalkitchen.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD (0 of 182 pages). Recipe card: div.row.recipe_details > div.col-4 holds h4 Ingredients and form#form_add with one or more ul.ingredients_list (82 of 182 pages); several lists follow each other without headings; li.line_space is an empty spacer. Method in div.method_box. Serves / Cooks in / Prep time in div.some_details li. Photos are img.recipt_img in a carousel; first item.active is the main photo. Author not shown on recipe pages (Karina Hines only in menu links). 4 member-locked pages (div.blur_area) have no ingredient list; 96 pages are listings, category pages and blog.botanicalkitchen.com menu posts without ingredient lists.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_details form#form_add"
+  ],
+  "rows": "ul.ingredients_list > li:not(.line_space)",
+  "headings": "form#form_add > h4"
+ },
+ "method": {
+  "css": [
+   "div.method_box"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#page-container:has(form#form_add) > h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.some_details li:has(> span:-soup-contains('Serves')) b"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.some_details li:has(> span:-soup-contains('Prep time')) b"
+   ],
+   "drop": "^0\\s*(mins?)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.some_details li:has(> span:-soup-contains('Cooks in')) b"
+   ],
+   "drop": "^0\\s*(mins?)?$"
+  },
+  "image_url": {
+   "css": [
+    "div.carousel-inner div.item.active img.recipt_img",
+    "img.recipt_img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.carousel-inner div.item.active img.recipt_img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

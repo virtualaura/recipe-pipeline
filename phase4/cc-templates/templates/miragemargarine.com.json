@@ -1,0 +1,64 @@
+{
+ "domain": "miragemargarine.com",
+ "version": 1,
+ "notes": "Cornerstone (Pro theme) pages, no JSON-LD on 78 of 78 pages. The ingredient section is the x-section holding div.e12758-e42 (amount column) on 78 of 78 pages; each row is an x-row-inner with an amount column and a food column. Group headings are x-text-headline elements other than 'Ingredients' (e.g. 'Pistachio Cake', 'Toppings', 'Dish'); the 'Directions' headline follows the last row. The recipe photo is the background layer img (div.x-bg-layer-lower-img img, lazy src) on 78 of 78 pages; its alt is the site slogan \"Bake it 'til you make it\" on 5 of 5 probed pages, kept as printed. Serves/Prep/Cook lines on 78 of 78 pages; no author byline or photo credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.x-section:has(div.e12758-e42)"
+  ],
+  "rows": "div.x-row-inner:has(> div.e12758-e42)",
+  "headings": "div.x-text-headline:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.x-section:has(div.e12758-e42) div.x-text-headline ~ div.x-text:not(.x-text-headline)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.x-bg-layer-lower-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.x-bg-layer-lower-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.x-text-content-text:-soup-contains('Serves:')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.x-text-content-text:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.x-text-content-text:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

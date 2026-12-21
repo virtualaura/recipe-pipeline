@@ -1,0 +1,87 @@
+{
+ "domain": "floeyeliner.com",
+ "version": 1,
+ "notes": "WordPress Astra blog. 16 of 151 pages carry a WPRM card (author 'Flora', servings, times); 81 more carry a GenerateBlocks div.recipe-card with div.recipe-card-ingre (p>strong group headings, ul lists). The other 54 pages have the list as plain wp-block-list ul under an h2/h3 'Ingredients' or 'What You'll Need' heading; lists under other headings (tips, why you'll love) are dropped by skip_groups. No author byline outside WPRM cards.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.recipe-card-ingre",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.recipe-card-ingre li, div.entry-content:not(:has(> h2:-soup-contains('(Recipe Card)'))) > ul > li, div.entry-content > h2:-soup-contains('(Recipe Card)') ~ ul > li, div.entry-content:not(:has(> h2:-soup-contains('(Recipe Card)'))) > :is(h2,h3,h4):is(:-soup-contains('Ingredients'),:-soup-contains('ll Need'),:-soup-contains('You Need')) + p:not(:has(> strong:only-child))",
+  "headings": ".wprm-recipe-group-name, div.recipe-card-ingre p:has(strong), div.entry-content > :is(h2,h3,h4), div.entry-content > p:has(> strong:only-child)",
+  "skip_groups": "(?i)\\b(?:instructions?|directions?|method|why|how|steps?|step-by-step|tips?|notes?|variations?|substitut\\w*|swaps?|serving suggestions?|stor(?:e|age|ing)|faq|frequently|questions?|equipment|tools|love|make[- ]ahead|more|related|pair\\w*|occasions?|best results|ideas|benefits|perfect for|customi[sz]\\w*|optional upgrade)\\b",
+  "skip": "^(?i:you[’']ll need)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content > ol, div.entry-content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings",
+    "div.entry-content > :is(h2,h3,h4):-soup-contains('Ingredients ('):is(:-soup-contains('Serves'),:-soup-contains('Makes'))"
+   ],
+   "strip": "^Ingredients\\s*\\(\\s*|\\)\\s*$"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image",
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-cuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

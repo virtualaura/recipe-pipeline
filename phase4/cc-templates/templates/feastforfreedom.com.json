@@ -1,0 +1,74 @@
+{
+ "domain": "feastforfreedom.com",
+ "version": 1,
+ "notes": "Joomla site, no JSON-LD. Ingredients are rows of table.tg (bullet cell, amount cell, food cell) inside dd.fields-group3; some rows lack itemprop=recipeIngredient, so all tr are taken.",
+ "ingredients": {
+  "scope": [
+   "article.fst-pr-pg"
+  ],
+  "rows": "table.tg tr",
+  "headings": "div.fst-rec-note, div.fst-rec-note-mini",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "article.fst-pr-pg ol:has(li[itemprop=recipeInstructions])",
+   "article.fst-pr-pg li[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.fst-pr-pg div.page-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.fst-pr-pg span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article.fst-pr-pg span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "article.fst-pr-pg span.feast-prep-time"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "article.fst-pr-pg span.feast-cook-time"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "article.fst-pr-pg span[itemprop=recipeCategory]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "article.fst-pr-pg figure.feast-img-caption:has(img[itemprop=image]) figcaption:-soup-contains('Image by')"
+   ],
+   "strip": "^Image by:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.fst-pr-pg figure.feast-img-caption img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

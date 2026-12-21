@@ -1,0 +1,59 @@
+{
+ "domain": "amoy.com",
+ "version": 1,
+ "notes": "Custom Vue site, no JSON-LD on 76 of 76 pages. Ingredients sit in div.recipe--content under h2.recipe--heading sections (Ingredients, Seasoning, Marinade, Thickening; unused sections hidden with display:none). On 70 of 76 pages each section is one span of comma-joined ingredients; 4 pages use ul/li; 2 pages have empty sections. Recipe photo is a CSS background-image in section.showcase. No author, servings, times or credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe--content:has(> h2.recipe--heading)"
+  ],
+  "rows": "div.recipe--text:not([style*='none']) li, div.recipe--text:not([style*='none']) p, div.recipe--text:not([style*='none']) > span:not(:has(li, p))",
+  "split_br": true,
+  "headings": "h2.recipe--heading:not([style*='none'])",
+  "skip": "^\\[\\]$"
+ },
+ "method": {
+  "css": [
+   "div.timeline--text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.showcase--name",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.showcase [style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*[\"']?|[\"']?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

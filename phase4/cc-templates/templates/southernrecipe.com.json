@@ -1,0 +1,71 @@
+{
+ "domain": "southernrecipe.com",
+ "version": 1,
+ "notes": "Wix site, no JSON-LD, 147 pages, all recipe pages. Ingredients are one rich-text ol in div.comp-md7oel7o4, one bullet-prefixed source line per ingredient; a 'Name:' line heads each group. 'Serves:' and 'Prep Time:' labels with the value in the next div on 147 of 147 pages; no 'Cook Time', 'Total Time', 'Recipe by', 'Photo by', 'Courtesy', 'Adapted from' or 'Recipe from' text on 0 of 147 pages. Photo is img[alt='recipe image'] on 147 of 147 pages, same file as og:image.",
+ "ingredients": {
+  "scope": [
+   "div.comp-md7oel7o4"
+  ],
+  "rows": "ol",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-]\\s*",
+  "heading_regex": "^([^•\\d][^:]{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.comp-md7oel7r2"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.comp-ky4wnhi0 h1",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Southern Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "img[alt='recipe image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div:has(> p:-soup-contains('Serves:')) + div"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> p:-soup-contains('Prep Time:')) + div"
+   ]
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

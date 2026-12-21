@@ -1,0 +1,69 @@
+{
+ "domain": "truefoodsblog.com",
+ "version": 1,
+ "notes": "Custom theme recipe card (div.recipe-card-ingredients, div.ingredients-section with div.ingredients-section-name and div.ingredient rows of name + amount). The card is printed twice per page; the copy inside div.sidebar is excluded. Two header layouts: overlay header (div#single-header-overlay-wrapper) and plain header (div.recipe-header with featured image); both carry div.header-meta with category and author links. No JSON-LD on 174 of 174 pages; no photo credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients:not(div.sidebar *)",
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "div.ingredient, li.wprm-recipe-ingredient",
+  "headings": "div.ingredients-section-name, .wprm-recipe-ingredient-group-name"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.pf-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.header-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.header-meta a[href*='/author/']",
+    "div.header-meta a[href*='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-card-meta:not(div.sidebar *)"
+   ],
+   "strip": "^.*make\\s+|\\s*servings?.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-card-meta:not(div.sidebar *)"
+   ],
+   "strip": "^Time to cook\\s+|\\s*,\\s*make.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-media.featured-image img",
+    "div.pf-content img[class*='wp-image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-media.featured-image img",
+    "div.pf-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.header-meta a[href*='/recipe-category/']"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

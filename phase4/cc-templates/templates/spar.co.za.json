@@ -1,0 +1,67 @@
+{
+ "domain": "spar.co.za",
+ "version": 1,
+ "notes": "Kentico pages, two layouts (/Recipes/View and /SPAR2U/recipes/View) with the same recipe markup: h1 in div.recipe-view, div.recipe-section blocks for Ingredients (ul > li rows, strong group headings between lists), Method and Hints & Tips. 268 of 280 pages carry Recipe Ingredients; 12 are site pages (privacy policy, store regions, search). The recipe photo URL is the text of div.recipe-image (no img element). Stats in div.recipe-stats: Difficulty, Prep Time, Cooking Time, Serves. No byline, image credit, source or book on any of 280 pages ('Recipe by', 'Photograph', 'Adapted from', 'Recipe courtesy', class=author: 0 of 280).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-view div.recipe-section:not(.method):has(h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "strong, h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-view div.recipe-section.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-view h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-view div.recipe-image"
+   ],
+   "take": "tight",
+   "drop": "^(?!/getattachment/)",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-stats div:has(> :-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*(?:(?:Serves|Yield)\\s*:\\s*)?"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-stats div:has(> :-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-stats div:has(> :-soup-contains('Cooking Time'))"
+   ],
+   "strip": "^\\s*Cooking Time\\s*"
+  }
+ }
+}

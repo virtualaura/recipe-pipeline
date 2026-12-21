@@ -1,0 +1,63 @@
+{
+ "domain": "roundglassliving.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 291 pages. Ingredients in section#ingredients div.ingredientList as ul > li; group headings are h4 children of div.ingredientList (vegetarian-dhansak, springtime-rolls). Servings in div.servings with a SERVES/MAKES label. Hero photo is the first image under div.left; credit in p.photo-credit ('Photo by X' or 'By X'), absent on 30 of 283 ingredient pages. Method text is the second child of section#directions (the third is the related-ingredients panel). 8 of 291 pages are articles with no recipe. Author name in the heading inside div.author.",
+ "ingredients": {
+  "scope": [
+   "section#ingredients div.ingredientList"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "section#directions > :nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.desktop h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author h4, div.author h3, div.author h5"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section#ingredients div.servings"
+   ],
+   "strip": "\\s*(SERVES|MAKES)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.left > div:first-child > div > img",
+    "div.left > div > div > img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [
+    "div#byline p.photo-credit",
+    "p.photo-credit"
+   ],
+   "strip": "^(Photo(graph)?\\s+)?([Bb]y|[Cc]ourtesy( of)?)\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.duration.preptime"
+   ],
+   "strip": "^PREP\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.duration.cookingtime"
+   ],
+   "strip": "^COOK\\s*"
+  }
+ }
+}

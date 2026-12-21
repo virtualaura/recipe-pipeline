@@ -1,0 +1,84 @@
+{
+ "domain": "brighterdayfoods.com",
+ "version": 1,
+ "notes": "Drupal panels, no JSON-LD on 110 of 110 pages. Ingredients in div.field-ingredients as ul > li; group headings are h3 inside an li that wraps a nested ul (eggnog-french-toast-casserole); some li carry a nested 'such as' ul (detox-broth). Directions in div.field-directions. Recipe photo in div.pane-content div.field-image under /files/.../recipes/; the logo also sits in a div.field-image. Prep time in div.field-prep-time; no cook or total time fields on any page (count). Yield in div.field-yield on most pages. div.field-recipe-source names a book as 'Title by Author ($price, Publisher)'. No author byline, no photo credit. /recipes/vegan is a listing page without field-ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(ul)), li:has(> ul):not(:has(> h3))",
+  "headings": "h3, h4, p"
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.pane-node-field-image div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-node-field-image div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^\\s*From\\s+|\\s+by\\s+.*$|\\s*\\(.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\s+by\\s+|\\s*,?\\s*\\(.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

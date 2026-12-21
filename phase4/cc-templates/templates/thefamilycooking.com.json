@@ -1,0 +1,106 @@
+{
+ "domain": "thefamilycooking.com",
+ "version": 1,
+ "notes": "WordPress (GeneratePress) + Tasty Recipes card on 56 of 58 saved pages; the other 2 saved pages carry only the post intro (no ingredients). Group headings are li rows ending in ':' inside the card (chocolate-babka). Author 'Laura' in the post byline on 55 of 55 recipe pages. lemon-zucchini-bread card ingredient list renders '[object Object]' (no rows); its cook time 'undefined' is dropped. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, p",
+  "heading_regex": "^([A-Z][^:\\d]{1,40}):$",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img",
+    "meta[property='og:image']",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "span.byline span.author-name",
+    ".tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield",
+    ".tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ],
+   "drop": "^(?:undefined|0 minutes)$"
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".tasty-recipes-author-name"
+   ],
+   "strip": "^(?!.*\\breprinted\\s+from\\s).*$|^.*?\\breprinted\\s+from\\s+(the\\s+)?|\\s+cookbook\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

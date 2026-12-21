@@ -1,0 +1,71 @@
+{
+ "domain": "oklahomajoes.com.au",
+ "version": 1,
+ "notes": "ASP.NET recipe pages, 103 of 103 with div#ctl00_ContentPlaceHolder1_ingredients. Rows are br-separated lines in p and blockquote p; group headings are h3 siblings on most pages; 5 probed pages use strong inside p, matched by heading_regex on their exact names. Main photo is a CSS background on a div, also in og:image on 103 of 103 pages. No byline element found; 2 of 103 pages name a creator in the intro text ('created by our partner').",
+ "ingredients": {
+  "scope": [
+   "#ctl00_ContentPlaceHolder1_ingredients"
+  ],
+  "rows": "p",
+  "headings": "h3",
+  "heading_regex": "^(Salmon|Maple Bourbon BBQ Sauce|Dry Rub|Salsa|S'mores|Tools/Accessories|Leg of Lamb|Rub|Dill Sauce)$",
+  "skip_groups": "^Tools/Accessories$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "#ctl00_ContentPlaceHolder1_method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#ctl00_ContentPlaceHolder1_title"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "#ctl00_ContentPlaceHolder1_intro p:-soup-contains('created by our')"
+   ],
+   "strip": "^.*?created by our [Pp]artner,\\s*|\\s+at\\s+.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "#ctl00_ContentPlaceHolder1_intro p:is(:-soup-contains('ourtesy of'), :-soup-contains('recipe from'))"
+   ],
+   "strip": "^.*?(?:[Cc]ourtesy of|recipe from)\\s+|\\s+uses\\s.*$|\\.(?:\\s.*)?$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".metrics dl:has(> dt:-soup-contains('Servings')) > dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "#ctl00_ContentPlaceHolder1_prepTime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".metrics dl:has(> dt:-soup-contains('Cook')) > dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

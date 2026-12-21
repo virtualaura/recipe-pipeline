@@ -1,0 +1,74 @@
+{
+ "domain": "hood.com",
+ "version": 1,
+ "notes": "Sitecore site, no JSON-LD on 243 of 243 pages. Ingredients are li rows in div[itemprop=ingredients] (li.p-ingredient on 203 pages, plain li in ul.ingredient-list on 40). Group headings are h5 inside the ingredient div (asparagus-gratin: ASPARAGUS:, BECHAMEL:). Prep, total time and servings are div.item blocks in div.recipe-detail-content-info; no cook time block on sampled pages. Photo is the img in div.recipe-detail-content-image. No author, image credit or source printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=ingredients]",
+   "div.recipe-detail div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h5"
+ },
+ "method": {
+  "css": [
+   "div.recipe-detail div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.basic-hero h1",
+    "h1"
+   ],
+   "strip": "\\s*\\|\\s*Hood\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-detail-content-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-detail-content-image img"
+   ],
+   "take": "attr:alt",
+   "strip": "\\s+image$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-detail-content-info div.item:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^\\s*PREP TIME:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-detail-content-info div.item:-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "^\\s*TOTAL TIME:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-detail-content-info div.item:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^\\s*COOK TIME:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-detail-content-info div.item:-soup-contains('SERVINGS')"
+   ],
+   "strip": "^\\s*SERVINGS:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

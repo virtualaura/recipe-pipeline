@@ -1,0 +1,82 @@
+{
+ "domain": "lineupcook.com",
+ "version": 4,
+ "notes": "Next.js site, no platform plugin; JSON-LD on 215 of 1069 pages and not used. Ingredient card is a div.rounded-xl whose first child reads 'Ingredients For N servings'; each row is div.flex.items-start under div.space-y-2. No group headings found on sampled pages (0 non-row children on 3 probed pages; 0 heading rows on 150 try pages). Hero photo img.object-cover from ik.imagekit.io/lineupcook/recipes on 837 of 1069 pages ('AI Image' label); 232 pages have no hero photo (only the ali.png avatar). Author is the profile link in the byline ('@ ali'), the avatar initials are stripped. No photo credit shown (AI images).",
+ "ingredients": {
+  "scope": [
+   "div.rounded-xl:has(> div:first-child:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.space-y-2 > div.flex.items-start",
+  "headings": "div.space-y-2 > :not(div.flex.items-start)"
+ },
+ "method": {
+  "css": [
+   "div.rounded-xl:has(> div:first-child:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ld:author.name",
+    "div.flex.flex-wrap.items-center a[href^='/profile/']"
+   ],
+   "strip": "^[A-Z]{1,3}\\s+(?=@)"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.grid > div:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.grid > div:-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.grid > div:-soup-contains('Cook:')"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.object-cover.transition-transform[src*='lineupcook%2Frecipes']",
+    "meta[property='og:image'][content*='ik.imagekit.io/lineupcook/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.object-cover.transition-transform[src*='lineupcook%2Frecipes']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

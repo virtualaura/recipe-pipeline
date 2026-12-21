@@ -1,0 +1,53 @@
+{
+ "domain": "triton-foods.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, Japanese, no JSON-LD on 108 of 108 pages. Every saved page is a recipe page (div.recipe__ingredients__table on 108 of 108). h1 is the section title 海藻レシピ; the recipe name is the text after the catchcopy span in h2.recipe__data__recipe-name, taken from <title> minus the site suffix. Ingredients are table rows th (food) + td (amount); 【A】 and ■ mark mixing groups inside the row text (5 pages), no group heading rows. Servings in section.recipe__ingredients h2 (材料2人分). Photo is a lazy slider image (data-lazy) in div.product__slider. No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients__table"
+  ],
+  "rows": "tr",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "ol.recipe__process__order"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "title"
+   ],
+   "strip": "\\s*\\|\\s*株式会社トリトンフーヅ\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.product__slider img"
+   ],
+   "take": "attr:data-lazy",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.recipe__ingredients header h2"
+   ],
+   "strip": "^材料"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe__data ul.tag-list li a[href*='/recipe-tag/']"
+   ],
+   "drop": "^(?:\\d+分以内|簡単)$",
+   "many": true
+  }
+ }
+}

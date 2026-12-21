@@ -1,0 +1,73 @@
+{
+ "domain": "dewfreshproducts.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 60 of 60 pages, no h1. Recipe name is the active side-menu link (div.side-menu a.item.active). Ingredients sit in div.ingredients as p rows (dash-prefixed), li rows, or one p split by br; group headings are p lines ending in ':'. Recipe photo is the article img outside div.recipe-info (recipe-info holds product pack shots). Servings/time/category are text in div.recipe-info (servings on 41 of 60). Author only as a title credit ('by X', 'in collaboration with X', '(Chef X)'), 23 of 60. No image credit on 60 of 60. One page holds rows in bare divs (risotto-with-frankfurters); several hold all rows in one p split by br.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "p, li, div:not(:has(p, li, div))",
+  "split_br": true,
+  "heading_regex": "^\\s*(?:[–•-]\\s*)?([^–•\\d][^:]{1,60}):\\s*$",
+  "row_strip": "^\\s*[–•-]\\s*",
+  "skip": "^\\s*(?:Serves\\s+\\d+|Estimated Calories\\b.*)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.side-menu a.item.active",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Dewfresh Products$"
+  },
+  "image_url": {
+   "css": [
+    "article.recipe img:not(div.recipe-info img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.side-menu a.item.active:is(:-soup-contains(' by '), :-soup-contains('collaboration with'), :-soup-contains('(Chef'), :-soup-contains('Chef '))"
+   ],
+   "take": "text",
+   "strip": "^.*?(?:\\bin collaboration with|\\bby|\\()\\s+(?=\\S)|\\)\\s*$|^.*?(?=\\bChef\\s)",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info"
+   ],
+   "take": "text",
+   "strip": "^.*?(?=\\d+\\s*Portions?)|(?<=Portions)\\s.*$|(?<=Portion)\\s.*$",
+   "drop": "^(?!.*Portion).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info"
+   ],
+   "take": "text",
+   "strip": "^.*?Portions?\\s*|\\s*(?:Easy|Medium|Hard|Difficult).*$",
+   "drop": "^(?!.*\\b(?:min|mins|hr|hrs|hour|hours)\\b).*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-info"
+   ],
+   "take": "text",
+   "strip": "^.*?(?:Easy|Medium|Hard|Difficult)\\s*",
+   "drop": "^(?!\\w).*$|.*\\d.*"
+  }
+ }
+}

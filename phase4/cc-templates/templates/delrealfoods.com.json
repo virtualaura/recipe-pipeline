@@ -1,0 +1,64 @@
+{
+ "domain": "delrealfoods.com",
+ "version": 1,
+ "notes": "WPBakery recipe pages on buy.delrealfoods.com: h1 title in header, ingredients as li in the column holding h2.vc_custom_heading 'INGREDIENTS', method in the column with h2 'Instructions', prep/cook/servings in div.icon-content boxes (h5 label/unit, h4 number, p label; all 54 pages show 'Minutes'). Group headings as h3.vc_custom_heading (carnitas-egg-rolls) or p > strong (sweet-and-spicy-beef-empanadas) on 2 of 54 pages. No visible author byline and no photo credit on 54 of 54 pages (count 'Recipe by' 0/54).",
+ "ingredients": {
+  "scope": [
+   "div.wpb_column:has(h2.vc_custom_heading:-soup-contains-own('INGREDIENTS','Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "h3.vc_custom_heading, p > strong:only-child",
+  "continuation": "^de\\s|^[^()]*\\)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wpb_column:has(h2:-soup-contains-own('nstructions','NSTRUCTIONS','irections','IRECTIONS'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.main-title-section-wrapper h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.icon-content:has(h5:-soup-contains('Servings')) h4"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.icon-content:has(p:-soup-contains('Prep Time'))"
+   ],
+   "strip": "\\s*Prep Time\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.icon-content:has(p:-soup-contains('Cook Time'))"
+   ],
+   "strip": "\\s*Cook Time\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "figure.wpb_wrapper img.vc_single_image-img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.wpb_wrapper img.vc_single_image-img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

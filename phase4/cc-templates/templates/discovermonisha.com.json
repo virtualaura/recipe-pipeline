@@ -1,0 +1,65 @@
+{
+ "domain": "discovermonisha.com",
+ "version": 1,
+ "notes": "Neptune by Osetin theme. Recipe card: div.single-ingredients.hidden-on-mobile > table.ingredients-table; each tr is either a group heading (div.ingredient-heading) or a row (span.ingredient-amount + span.ingredient-name + optional info popup). Servings in input.ingredient-serves-num value. One time in li.single-meta-cooking-time. Hero photo in div.single-main-media. /ingredient/ pages are glossary pages without a recipe card. Author 'Monisha' in h3.author-name.",
+ "ingredients": {
+  "scope": [
+   "div.single-ingredients.hidden-on-mobile table.ingredients-table"
+  ],
+  "rows": "tr:not(:has(div.ingredient-heading)) > td:last-child",
+  "headings": "div.ingredient-heading",
+  "heading_regex": "^((?:For|FOR)\\s[A-Za-z ]+?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.single-content-self"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-title h1",
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+Discover Monisha\\s*-?\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "h3.author-name",
+    "li.social-bottom-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "input.ingredient-serves-num"
+   ],
+   "take": "attr:value",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "li.single-meta-cooking-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.single-main-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-main-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

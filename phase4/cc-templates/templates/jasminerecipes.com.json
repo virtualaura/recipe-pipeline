@@ -1,0 +1,79 @@
+{
+ "domain": "jasminerecipes.com",
+ "version": 1,
+ "notes": "Custom site, no recipe plugin. Recipe card is section#recipe.recipe-compact; ingredients in div.ingredient-group, each with a heading element and ul.ingredients-list of li.ingredient-item span.ingredient-text. Article body has an intro ingredient list (ul#paragraph-5) that is not used. Times and servings in div.recipe-compact__info. Author in div.recipe-meta a.recipe-meta__link.",
+ "ingredients": {
+  "scope": [
+   "section#recipe div.ingredients-compact"
+  ],
+  "rows": "li.ingredient-item span.ingredient-text",
+  "headings": "div.ingredient-group > :not(ul)"
+ },
+ "method": {
+  "css": [
+   "section#recipe [class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.landing__title",
+    "h2.recipe-compact__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta a.recipe-meta__link"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-compact__info"
+   ],
+   "strip": "^.*Servings\\s*|\\s*Difficulty.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-compact__info:-soup-contains('Prep')"
+   ],
+   "strip": "^.*?Prep\\s*|\\s*(Cook|Total|Servings|Difficulty).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-compact__info:-soup-contains('Cook')"
+   ],
+   "strip": "^.*?Cook\\s*|\\s*(Total|Servings|Difficulty).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-compact__info:-soup-contains('Total')"
+   ],
+   "strip": "^.*?Total\\s*|\\s*(Servings|Difficulty).*$"
+  },
+  "image_url": {
+   "css": [
+    "article.article > figure img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.article > figure img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

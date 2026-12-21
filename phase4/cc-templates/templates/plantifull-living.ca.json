@@ -1,0 +1,75 @@
+{
+ "domain": "plantifull-living.ca",
+ "version": 1,
+ "notes": "No JSON-LD on 88 of 88 pages. Each page prints the ingredient list twice; the scope takes div.ingredients_wrapper.hide-mobile-portrait, not the mobile copy. Rows are li, or p on pages that use paragraphs (booby-cookies, fermented-cucumbers-with-dill) or add p lines after a list (taiwanese-tofu-rice-bowl: 2 foods). A p directly before a ul is a group heading (quinoa-salad, vegan-ham-roast-with-maple-glaze). Time and servings values are the second div of each div.text-group; servings filled on 61 of 88 pages. No byline: 'Denise' appears in the title tag only on 3 of 3 pages read, '>By ' on 2 of 2 pages read is the cookie banner. 'Photo', 'Adapted', 'Recipe from', 'courtesy', 'Reprinted', 'Inspired by' occur on 0 of 88 pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients_wrapper.hide-mobile-portrait div.ingredients_content"
+  ],
+  "rows": "li:not(:has(li)), div.custom-checkbox-list p:not(:has(+ ul))",
+  "headings": "div.custom-checkbox-list p:has(+ ul), h3, h4, h5, h6",
+  "heading_regex": "^(.+):$",
+  "skip": "^[\\s\\u200b\\u200d]*$"
+ },
+ "method": {
+  "css": [
+   "div.instructions_wrapper div.text-rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-header_image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-header_image"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "div.ingredients_wrapper.hide-mobile-portrait div.text-group:has(> div:-soup-contains('Prep time')) > div:nth-child(2)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.ingredients_wrapper.hide-mobile-portrait div.text-group:has(> div:-soup-contains('Cook time')) > div:nth-child(2)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.ingredients_wrapper.hide-mobile-portrait div.text-group:has(> div:-soup-contains('Total time')) > div:nth-child(2)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.ingredients_wrapper.hide-mobile-portrait div.text-group:has(> div:-soup-contains('Serves')) > div:nth-child(2)"
+   ]
+  }
+ }
+}

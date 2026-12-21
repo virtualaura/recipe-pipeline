@@ -1,0 +1,58 @@
+{
+ "domain": "cauldronfoods.co.uk",
+ "version": 1,
+ "notes": "Svelte site on Contentful images. 93 of 105 pages hold div.recipetabs-ingredients and h1.recipeheader-headline; 9 product pages and 3 blog pages hold neither and give no rows. Ingredient rows sit in two columns, as li on most pages and as bare p directly under div.prose on 14 pages (hot-honey-falafel-wraps, moroccan-falafel-bowl); group headings are h3. The tip box div.recipetabs-tip sits inside div.recipetabs-columns under an 'Our tip' h3, so skip_groups drops it. Serves and minutes sit in div.recipeheader-body div.iconset-item-body. No author byline on the page: the brand appears only in the logo's sr-only text and JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "div.recipetabs-ingredients div.recipetabs-columns"
+  ],
+  "rows": "li, div.prose > p",
+  "headings": "h3",
+  "skip_groups": "^Our tip"
+ },
+ "method": {
+  "css": [
+   "div.recipetabs-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipeheader-headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.splitpanel img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.splitpanel img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeheader-body div.iconset-item-body:-soup-contains('Serves')",
+    "div.recipeheader-body div.iconset-item-body:-soup-contains('Makes')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipeheader-body div.iconset-item-body:-soup-contains('min')",
+    "div.recipeheader-body div.iconset-item-body:-soup-contains('hour')",
+    "div.recipeheader-body div.iconset-item-body:-soup-contains('hr')"
+   ]
+  }
+ }
+}

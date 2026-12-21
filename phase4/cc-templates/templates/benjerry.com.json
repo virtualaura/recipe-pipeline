@@ -1,0 +1,70 @@
+{
+ "domain": "benjerry.com",
+ "version": 1,
+ "notes": "Recipe pages under /flavors/recipes/ (98 of 215 pages) carry section.recipe-ingredients with div.checklist holding group headings (any non-ul child, e.g. 'Brownie Base Ingredients', or a lone 'Ingredients') and ul > li rows, div.recipe-step method steps and div.recipe-image photo. Yield and times sit in a dl as dt label + dd value on some pages (Total Yield on 35 of 98, Prep Time on 31 of 98 recipe pages). No visible author or photo credit on 2 of 2 probed recipe pages (the JSON-LD/carousel 'Ben & Jerry's' is not a byline). Flavor product pages (110) and other pages have no recipe card and give no rows.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-ingredients div.checklist"
+  ],
+  "rows": "li",
+  "headings": ":scope > :not(ul)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-heading h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "dt:-soup-contains('Yield') + dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "dt:-soup-contains('Prep') + dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "dt:-soup-contains('Cook') + dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "dt:-soup-contains('Total Time') + dd"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

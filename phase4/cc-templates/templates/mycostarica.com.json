@@ -1,0 +1,67 @@
+{
+ "domain": "mycostarica.com",
+ "version": 1,
+ "notes": "No JSON-LD on 81 of 81 pages. 80 recipe pages and 1 listing page (/recipes). Recipe body is div.col-xs-8.destination-display div.inner: h2 name, optional intro p, a p of strong labels (Cooking Time marker on 80 of 81 pages, Prep marker on 2 of 81), h3 Ingredients, span rows inside p, optional h4 group headings (7 of 81 pages), h3 Directions. On 2 of 81 pages (arroz-con-pollo, costa-rican-terrine) a later group heading is a span row ending in a colon, handled by heading_regex. Ensalada-rusa has an empty ingredient p, so it gives no rows. No recipe photo on 20 of 20 sampled pages: 0 img in div.destination-display, and the page images are 1 logo plus 99 lazyload destination thumbnails on every page. No visible author on 20 of 20 sampled pages; meta article:author is a Facebook URL and is not shown. Markers 'Recipe from', 'Adapted', 'courtesy', 'Recipe by', 'Source:' are on 0 of 81 pages.",
+ "ingredients": {
+  "scope": [
+   "div.destination-display div.inner"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Directions') ~ p) > span",
+  "headings": "h3:-soup-contains('Ingredients') ~ h4:not(h3:-soup-contains('Directions') ~ h4)",
+  "heading_regex": "^([A-Z][^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.destination-display div.inner h3:-soup-contains('Directions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.destination-display h2"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.inner p:has(> strong:-soup-contains('Yield'))"
+   ],
+   "strip": "^.*Yield\\s*:\\s*|\\s*(?:Cooking Time|Level|Prep Time)\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.inner p:has(> strong:-soup-contains('Cooking Time'))"
+   ],
+   "strip": "^.*Cooking Time\\s*:\\s*|\\s*(?:Yield|Level|Prep Time)\\s*:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.inner p:has(> strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^.*Prep Time\\s*:\\s*|\\s*(?:Yield|Level|Cooking Time)\\s*:.*$"
+  }
+ }
+}

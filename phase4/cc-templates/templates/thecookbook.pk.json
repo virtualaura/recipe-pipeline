@@ -1,0 +1,61 @@
+{
+ "domain": "thecookbook.pk",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD. Ingredients in ul.recipe-ingredients (84 of 86 pages; the 2 others are /recipe and /blogs listings). Method in div.step-box. Servings in the Serving block ('4 Persons'); Cook Time block on 84 pages, no prep or total time; no printed author or image credit on sampled pages. Main photo is the lazy-loaded img in the post featured-image widget outside the related-recipe loop items; its alt is empty on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "ul.recipe-ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.step-box"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image:not(.e-loop-item *) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.e-con-full:has(div.serving-wrapper) :-soup-contains('Persons'):not(:has(*))"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.e-con-full:has(:-soup-contains('Cook Time'):not(:has(*))):not(:has(div.e-con-full))"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-categories"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image:not(.e-loop-item *) img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

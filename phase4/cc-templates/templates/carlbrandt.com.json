@@ -1,0 +1,45 @@
+{
+ "domain": "carlbrandt.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card is div.relatedRecipe: h1.center name, div.relatedLeft div.details with strong 'Ingredients:' then ul, strong 'Directions:' then ol. Photo is a CSS background on div.relatedRight div.rImage. No author, servings, times or credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.relatedRecipe div.relatedLeft div.details"
+  ],
+  "rows": "ul > li",
+  "headings": "div.details > strong:not(:-soup-contains('Ingredients')):not(:-soup-contains('Directions')):not(:-soup-contains('Preparation')):not(:-soup-contains('Tip'))",
+  "row_strip": "^\\s+"
+ },
+ "method": {
+  "css": [
+   "div.relatedRecipe div.relatedLeft div.details ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.relatedRecipe h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.relatedRecipe div.rImage[style*='url(']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

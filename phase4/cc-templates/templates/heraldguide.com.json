@@ -1,0 +1,59 @@
+{
+ "domain": "heraldguide.com",
+ "version": 1,
+ "notes": "67 newspaper recipe posts, no JSON-LD. Ingredients in div.pigeon-remove as ul>li or <br>-split <p>; 1 of 67 uses div.shortcode-ingredients. Directions <p> excluded by text. Default-Post-Recipes placeholder thumbnail on 3 of 67 pages (image absent). Serves/Makes paragraph on 9 of 67. No image credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.shortcode-ingredients",
+   "div.pigeon-remove"
+  ],
+  "rows": "ul > li, p:has(br):not(:-soup-contains('Directions'))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "row_strip": "^\\s*Ingredients\\s*:?\\s*",
+  "heading_regex": "^\\(?([A-Za-z][^\\d:()]{0,40}?)\\s*[:)]\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.pigeon-remove"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "span.entry-meta-author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.entry-thumbnail img:not([src*='Default-Post'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.pigeon-remove > p:-soup-contains('Serves'), div.pigeon-remove > p:-soup-contains('Makes')"
+   ],
+   "drop": "^(?!(?:Serves|Makes|Yield)).*$|^.{60,}$",
+   "strip": "\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.pigeon-remove > p:-soup-contains('Courtesy of'), div.pigeon-remove > p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?(?:Courtesy of|Recipe by)\\s+|\\.\\s*$",
+   "many": true
+  }
+ }
+}

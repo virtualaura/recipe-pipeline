@@ -1,0 +1,106 @@
+{
+ "domain": "recipeboy.com",
+ "version": 1,
+ "notes": "recipeboy.com: WP Recipe Maker card on 105 of 105 saved pages. The intro post has its own ingredient lists, so the scope is the card's ingredients container. Group headings on 25 of 105 pages. No card image on 4 of 105; those pages show post photos, used as the fallback. Author Lori Lange in the card on 105 of 105 tried. No 'Photo credit' or 'Photo by' text on 105 of 105, so image_credit is declared absent. 'cookbook:' on 11 of 105; recipe_book and recipe_source read from that notice only.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time, .wprm-recipe-custom_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content figure img",
+    "div.entry-content p img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content figure img",
+    "div.entry-content p img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_book": {
+   "css": [
+    "div.wprm-recipe-summary:-soup-contains('cookbook:')",
+    "div.entry-content p:-soup-contains('cookbook:')"
+   ],
+   "strip": "^.*?\\bcookbook:\\s*|\\s+by\\s+.*$|\\.(?:\\s.*)?$",
+   "drop": "^.{80,}$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-summary:-soup-contains('cookbook:'):-soup-contains(' by ')",
+    "div.entry-content p:-soup-contains('cookbook:'):-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\bcookbook:\\s*.*?\\s+by\\s+(?:Chef\\s+)?|\\.\\s.*$|\\.\\s*$",
+   "drop": "^.{60,}$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

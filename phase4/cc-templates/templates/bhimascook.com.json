@@ -1,0 +1,49 @@
+{
+ "domain": "bhimascook.com",
+ "version": 1,
+ "notes": "WordPress Hueman theme blog posts, no recipe plugin (50 of 50 sampled). Ingredients are free-form lists (ul/ol) or tables after an h1/h2/h3 heading containing 'Ingredient', ended by a method, nutrition, cost or substitution heading; h3/h4 between them are group headings. og:image under /uploads/2023/12/ is one of 3 stock files (9.png, a-yellow-t..., brown-and-beige-textile...) reused across unrelated recipes (13 of 50 pages); one page uses the share card bhimascook.com_.og_.png; these give no image_url. No photo credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.entry-inner"
+  ],
+  "rows": ":is(h1,h2,h3,h4):-soup-contains('Ingredient','ingredient','INGREDIENT'):not(:-soup-contains('Why','Tips','FAQ')) ~ :is(ul,ol):not(:is(h1,h2,h3,h4):-soup-contains('Ingredient','ingredient','INGREDIENT') ~ :is(h1,h2,h3):-soup-contains('Step','Method','Instruction','Procedure','How to','How To','Preparation','Directions','Utensils','Equipment','Why','Tips','Process','Making','Cooking','Nutrition','Cost','Price','Items Quantity','Serving','Taste','Substitut','Variation','Storage','Which','Serve') ~ *) > li, :is(h1,h2,h3,h4):-soup-contains('Ingredient','ingredient','INGREDIENT'):not(:-soup-contains('Why','Tips','FAQ')) ~ :is(table,figure,div):not(:is(h1,h2,h3,h4):-soup-contains('Ingredient','ingredient','INGREDIENT') ~ :is(h1,h2,h3):-soup-contains('Step','Method','Instruction','Procedure','How to','How To','Preparation','Directions','Utensils','Equipment','Why','Tips','Process','Making','Cooking','Nutrition','Cost','Price','Items Quantity','Serving','Taste','Substitut','Variation','Storage','Which','Serve') ~ *) tr:not(:has(> th))",
+  "headings": ":is(h1,h2,h3,h4):-soup-contains('Ingredient','ingredient','INGREDIENT'):not(:-soup-contains('Why','Tips','FAQ')) ~ :is(h3,h4):not(:is(h1,h2,h3,h4):-soup-contains('Ingredient','ingredient','INGREDIENT') ~ :is(h1,h2,h3):-soup-contains('Step','Method','Instruction','Procedure','How to','How To','Preparation','Directions','Utensils','Equipment','Why','Tips','Process','Making','Cooking','Nutrition','Cost','Price','Items Quantity','Serving','Taste','Substitut','Variation','Storage','Which','Serve') ~ *)",
+  "skip": "^\\s*(Ingredients?|Item|Items)\\s*(\\||$)"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.post-byline span.vcard.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-inner tr:has(> td:first-child:-soup-contains('Yield','Serves','Servings','Serving')) > td:last-child"
+   ],
+   "drop": "^(Difficulty|Prep|Cook|Total)"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "/uploads/2023/12/|bhimascook\\.com_\\.og_\\.png",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "li.category"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

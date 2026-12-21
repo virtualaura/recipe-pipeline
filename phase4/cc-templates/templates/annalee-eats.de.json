@@ -1,0 +1,72 @@
+{
+ "domain": "annalee-eats.de",
+ "version": 1,
+ "notes": "119 saved pages, three layouts: 60 with a WPRM card (div.wprm-recipe-container), 34 with an old shortcode block (p '[ingredients title=...]' followed by a plain ul, closed by p '[/ingredients]'), 25 older Blogger-import posts with ingredients and method as br-separated spans in one paragraph. No times in any layout. No visible byline; WPRM author shown on 4 pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p:-soup-contains('[ingredients') + ul > li, div.entry-content > :has(u:-soup-contains('Zutaten f')) ~ :is(div, p):has(~ div:-soup-contains('Passende Rezepte')), div.entry-content > p:has(u:-soup-contains('Zutaten f'))",
+  "split_br": true,
+  "headings": ".wprm-recipe-group-name",
+  "skip": "^(?:Pinnen!|.{30,}[.!…]\\s*)$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "ol.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings-container",
+    "p:-soup-contains('[ingredients title')"
+   ],
+   "strip": "^Portionen\\s+|^\\[ingredients title=[\"“”]?Zutaten\\s+(?:für\\s+)?|[\"“”]?\\]$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-course"
+   ]
+  }
+ }
+}

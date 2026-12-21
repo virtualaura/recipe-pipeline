@@ -1,0 +1,60 @@
+{
+ "domain": "thekitchendoesntbite.com",
+ "version": 1,
+ "notes": "Avada/Fusion WordPress, no JSON-LD, no recipe plugin, 64 recipe pages. Recipe body is div.fusion-text-1: an ingredient heading (h4, or p holding only strong/b: 'What you need:', 'Ingredients for the X:', 'Ingredientes') followed by ul>li or p with <br> lines, sometimes nested in divs, then a method heading ('What to do:', 'What you need to do:', 'Procedure for ...'). Rows are li/p after an ingredient heading and before the first method heading. Author in h4.fusion-title-heading 'By Doreen Colondres [for ...]' on 64 of 64 pages. Photo credit 'Picture by: X' on 8 of 64. No servings or times on 64 of 64 pages.",
+ "ingredients": {
+  "scope": [
+   "div.fusion-text-1"
+  ],
+  "rows": ":is(li, p):is(:is(h3, h4, p:has(> :is(strong, b):only-child)):is(:-soup-contains('need'), :-soup-contains('ngredient'), :-soup-contains('NGREDIENT')):not(:-soup-contains('to do')) ~ *, :is(h3, h4, p:has(> :is(strong, b):only-child)):is(:-soup-contains('need'), :-soup-contains('ngredient'), :-soup-contains('NGREDIENT')):not(:-soup-contains('to do')) ~ * *):not(:is(h3, h4, p:has(> :is(strong, b):only-child)):is(:-soup-contains('to do'), :-soup-contains('rocedure'), :-soup-contains('reparation'), :-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('PREPARATION')) ~ *, :is(h3, h4, p:has(> :is(strong, b):only-child)):is(:-soup-contains('to do'), :-soup-contains('rocedure'), :-soup-contains('reparation'), :-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('PREPARATION')) ~ * *, :is(h3, h4, p:has(> :is(strong, b):only-child)):is(:-soup-contains('to do'), :-soup-contains('rocedure'), :-soup-contains('reparation'), :-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('PREPARATION')))",
+  "headings": ":is(h3, h4, p:has(> :is(strong, b):only-child)):is(:-soup-contains('ngredients for'), :-soup-contains('For the'), :-soup-contains('for the')):not(:-soup-contains('to do'))",
+  "split_br": true,
+  "skip": "^Discover more ",
+  "heading_regex": "^((?:For|FOR) [^:]{1,40}|[A-Z][^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.fusion-text-1 ol",
+   "div.fusion-text-1"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h4.fusion-title-heading:-soup-contains('By')",
+    "p > em:first-child:-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s*|\\s+for\\s.*$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.attachment-full.size-full"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    ".fusion-title-heading:-soup-contains('Picture by')"
+   ],
+   "strip": "^\\s*Picture by\\s*:?\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

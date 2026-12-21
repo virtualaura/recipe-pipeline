@@ -1,0 +1,59 @@
+{
+ "domain": "foodforlife.com",
+ "version": 1,
+ "notes": "Drupal node-recipe pages. Ingredients sit in div.field-name-field-recipe-ingredients div.field-item as li rows and also as bare <p> rows between lists (mango-black-bean-burritos: '1 can black beans' in <p>); group headings are <p> wrapping <i>/<em>/<strong> ('For the crema:') or plain <p> text ('Vegan Thousand Island Dressing', kept as a row). A leading <p> often holds the yield ('4 servings', 'About 4½ cups'), skipped as a row and read as servings. Method in div.field-name-field-recipe-directions. Photo in div.field-name-field-recipe-image with empty alt; no photo credit on sampled pages. Author in div.field-name-field-recipe-author on 48 of 134 recipe pages in try. Listing pages (/recipes/gluten-free) have no ingredient field and give no rows (16 of 150 in try).",
+ "ingredients": {
+  "scope": [
+   "div.field-name-field-recipe-ingredients div.field-item"
+  ],
+  "rows": "li, div.field-item > p:not(:has(> :is(i, em, strong, b):only-child)), div.field-item > div",
+  "headings": "div.field-item > :is(p:has(> :is(i, em, strong, b):only-child), h2, h3, h4, h5)",
+  "split_br": true,
+  "row_strip": "^\\s*[-–•*]\\s*",
+  "heading_regex": "^(?:For\\s+(?:the\\s+)?)?([^\\d:]{2,40}):$",
+  "skip": "(?i)^(?:\\d+\\s+servings?\\.?|serves\\b.*|makes\\b.*|yields?\\b.*|serving size\\b.*|about\\s+[\\d½¼¾\\s/-]+\\s*(?:cups?|servings?|dozen)\\.?)$"
+ },
+ "method": {
+  "css": [
+   "div[class*=field-name-field-recipe-direction]",
+   "div[class*=direction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.node-recipe div.field-name-field-recipe-author",
+    "h2.recipe__author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.field-name-field-recipe-ingredients div.field-item > p:is(:-soup-contains('serving'), :-soup-contains('Serving'), :-soup-contains('Makes'), :-soup-contains('Yield'), :-soup-contains('About '), :-soup-contains('Serves'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.node-recipe div.field-name-field-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.node-recipe div.field-name-field-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

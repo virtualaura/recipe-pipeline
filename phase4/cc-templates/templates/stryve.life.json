@@ -1,0 +1,83 @@
+{
+ "domain": "stryve.life",
+ "version": 1,
+ "notes": "Next.js/Prismic recipe pages with hashed CSS-module classes (matched by prefix). Ingredient list is li.IngredientList_item > label with name, optional details and amount after the name; some rows carry a one-letter initials badge (Ingredient_initials) instead of a photo, stripped by row_strip. No group headings markup found (IngredientList_group/subtitle/heading 0 of 52 pages). No visible author: 'Rob' appears in JSON-LD only, no meta author and no byline on 52 of 52 pages. Servings shown in IngredientList_servings. Times in RecipeMasthead dl (Total/Prep/Chill/Cook).",
+ "ingredients": {
+  "scope": [
+   "div[class*='RecipeLayout_ingredientsWrapper']"
+  ],
+  "rows": "li[class*='IngredientList_item'] label",
+  "row_strip": "^([A-Z])\\s+(?=\\1)"
+ },
+ "method": {
+  "css": [
+   "section[class*='RecipeLayout_instructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[class*='RecipeMasthead_title']",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[class*='RecipeLayout_image__'] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[class*='RecipeLayout_image__'] img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p[class*='IngredientList_servings']"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div[class*='RecipeMasthead_metaItem']:has(dt:-soup-contains('Total')) dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div[class*='RecipeMasthead_metaItem']:has(dt:-soup-contains('Prep')) dd"
+   ],
+   "drop": "^0m$"
+  },
+  "cook_time": {
+   "css": [
+    "div[class*='RecipeMasthead_metaItem']:has(dt:-soup-contains('Cook')) dd"
+   ],
+   "drop": "^0m$"
+  },
+  "additional_time": {
+   "css": [
+    "div[class*='RecipeMasthead_metaItem']:has(dt:-soup-contains('Chill')) dd"
+   ],
+   "drop": "^0m$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

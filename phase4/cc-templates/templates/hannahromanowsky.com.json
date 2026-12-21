@@ -1,0 +1,100 @@
+{
+ "domain": "hannahromanowsky.com",
+ "version": 1,
+ "notes": "hannahromanowsky.com: Avada site, WP Recipe Maker card on 61 of 75 saved pages (li.wprm-recipe-ingredient). The other 14 are legacy free-form posts (ingredients as br-lines or p.p3 inside fusion-content-tb, mixed with method text), left without rows. Groups .wprm-recipe-group-name on 24 of 61. Equipment is a separate container outside the ingredient scope. Author: .wprm-recipe-author on 4 pages; the 'Hannah Romanowsky' text elsewhere is the footer copyright line, so author is absent otherwise. Image .wprm-recipe-image img on 61 of 61 WPRM pages. Source/book only in .wprm-recipe-notes ('Recipe courtesy of', 'Adapted from X's recipe in BOOK', 'Recipe from BOOK by X'). No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img[data-orig-src]"
+   ],
+   "take": "attr:data-orig-src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-notes :is(p,span,div):is(:-soup-contains('ourtesy of'),:-soup-contains('dapted from'),:-soup-contains('Recipe from'))"
+   ],
+   "strip": "^.*?(?:[Cc]ourtesy of|[Aa]dapted from)\\s+|^.*?Recipe from\\s.*?\\s+by\\s+|'s recipe in .*$|\\.\\s.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".wprm-recipe-notes :is(p,span,div):is(:-soup-contains('recipe in '),:-soup-contains('Recipe from'))"
+   ],
+   "strip": "^.*?(?:recipe in|Recipe from)\\s+|\\s+by\\s+.*$|\\.\\s.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

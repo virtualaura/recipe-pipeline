@@ -1,0 +1,63 @@
+{
+ "domain": "hempco.net.au",
+ "version": 1,
+ "notes": "No JSON-LD on 100 of 100 pages. All 100 pages carry div.mh__recipe-info with one block under the h2 Ingredients and one under the h2 Directions. Rows are li in the Ingredients block; group headings are bold p or div children, h3 or h4. Equipment lists (4 of 100 pages carry the word), Tips lists and the 'Why It's Great' lists sit in the same block as li under their own heading and are dropped by skip_groups. Servings are printed on about a quarter of pages in several forms (Serves:, Serves N, Yields:, Makes:, Makes about N Servings). No photo credit, source or book markers on 100 of 100 pages.",
+ "ingredients": {
+  "scope": [
+   "div.mh__recipe-info > div:has(h2:-soup-contains('Ingredients')) div.mh__recipe-info__text"
+  ],
+  "rows": "li",
+  "headings": ":is(p,div) > :is(strong,b,span[style*='bold']):not(li *), h3, h4, div:-soup-contains('Why It'):not(:has(div))",
+  "skip_groups": "(?i)why it|^\\W*tips?\\b|equipment|^\\W*tools\\b"
+ },
+ "method": {
+  "css": [
+   "div.mh__recipe-info > div:has(h2:-soup-contains('Directions')) div.mh__recipe-info__text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.mh__blog-grid__card-author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img#image-88-61989"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.mh__blog__main :is(p,div):not(:has(p,div)):has(> :is(strong,b,span):-soup-contains('Yields:'))",
+    "div.mh__blog__main :is(p,div):not(:has(p,div)):has(> :is(strong,b,span):-soup-contains('Makes:'))",
+    "div.mh__blog__main :is(strong,b):-soup-contains('Serves')",
+    "div.mh__blog__main :is(strong,b):-soup-contains('Makes')",
+    "div.mh__blog__main :is(strong,b):-soup-contains('Servings')",
+    "div.mh__recipe-info__text p:-soup-contains('(Makes')"
+   ],
+   "strip": "^\\W*(?:Serves|Yields|Makes)\\s*:?\\s*|\\s*(?:Prep|Cook|Chill|Total)\\s*[Tt]ime\\b.*$|\\)\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.mh__blog__main :is(p,div):not(:has(p,div)):has(> :is(strong,b,span):is(:-soup-contains('Prep Time'),:-soup-contains('Prep time')))"
+   ],
+   "strip": "^.*?Prep\\s*[Tt]ime\\s*:?\\s*|\\s*(?:Cook|Chill|Total)\\s*[Tt]ime\\b.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.mh__blog__main :is(p,div):not(:has(p,div)):has(> :is(strong,b,span):is(:-soup-contains('Cook Time'),:-soup-contains('Cook time')))"
+   ],
+   "strip": "^.*?Cook\\s*[Tt]ime\\s*:?\\s*|\\s*(?:Chill|Total)\\s*[Tt]ime\\b.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

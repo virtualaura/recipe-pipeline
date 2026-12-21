@@ -1,0 +1,68 @@
+{
+ "domain": "fitfoodwizard.com",
+ "version": 3,
+ "notes": "fitfoodwizard.com: React site. Of 3,225 saved pages, about 2,870 are tag-filter listing pages (/recipes/tag:tag); 357 recipe pages (/recipe/...) carry JSON-LD. Rows: div.recipeDetailIngredients li; group headings are rows ending ':' ('Dough:'), tagged by heading_regex and kept. Rows often end '(I recommend this one)' (affiliate link text; tolerated). Prep table: table.prepTimeTable rows 'Preparation time', 'Yields'. Author: div.authorBox__name. Image: og:image (full size; the body img.recipeDetailImage is a _thumb), the site logo dropped. No method selector: the checks use the page text after the rows. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.recipeDetailIngredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^([^:]{2,40}):$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.headingFlex h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.authorBox__name"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "table.prepTimeTable tr:-soup-contains('Yields') td:last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "table.prepTimeTable tr:-soup-contains('Preparation') td:last-child"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "img.recipeDetailImage"
+   ],
+   "take": "img",
+   "drop": "/static/logo/"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipeDetailImage"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipeDetailTags a[href='/recipes/breakfast'], div.recipeDetailTags a[href='/recipes/dinner-and-lunch'], div.recipeDetailTags a[href='/recipes/salad'], div.recipeDetailTags a[href='/recipes/soups'], div.recipeDetailTags a[href='/recipes/healthy-desserts'], div.recipeDetailTags a[href='/recipes/snacks'], div.recipeDetailTags a[href='/recipes/smoothies-and-drinks'], div.recipeDetailTags a[href='/recipes/holidays-and-christmas'], div.recipeDetailTags a[href='/recipes/spreads']",
+    "ld:recipeCategory"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

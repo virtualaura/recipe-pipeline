@@ -1,0 +1,54 @@
+{
+ "domain": "protamil.com",
+ "version": 1,
+ "notes": "122 pages, no JSON-LD. Each recipe sits in div.print-div as bare text lines split by <br>: photo img (alt = recipe name, 122 of 122), an <strong>INGREDIENTS:</strong> label (108; INGREDIENT: 8; Ingredients: 2; 'Ingredients for X:' 4), rows, then <strong>METHOD:</strong> and steps. Rows come from split_br; heading_regex tags INGREDIENTS / 'For X:' / 'Ingredients for X:' / METHOD lines, and rows under METHOD are dropped (skip_groups), so a second ingredient section after a first METHOD (hari-bhari-biryani) is kept. Intro prose lines of 120+ chars are skipped (oats-upma, hari-bhari-biryani). No author, servings or image credit on 122 of 122 pages ('Posted by', 'Author', 'Serves', 'Recipe by', 'Courtesy' counted 0); the meta author is a site account not shown.",
+ "ingredients": {
+  "scope": [
+   "div.cont-page"
+  ],
+  "rows": "div.print-div",
+  "split_br": true,
+  "heading_regex": "^((?:METHOD|Method|PREPARATION|Preparation|DIRECTIONS?|Directions?)\\b[^:]{0,20}|INGREDIENTS?|Ingredients?|(?:INGREDIENTS?|Ingredients?) (?:for|FOR) [^:]{1,40}|(?:For|FOR) [^:]{1,40}(?=:))\\s*:?\\s*$",
+  "skip_groups": "^(?:METHOD|PREPARATION|DIRECTIONS?)",
+  "skip": "^.{120,}$"
+ },
+ "method": {
+  "css": [
+   "div.print-div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.print-div img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_url": {
+   "css": [
+    "div.print-div img[src*='images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.print-div img[src*='images/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

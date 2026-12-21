@@ -1,0 +1,53 @@
+{
+ "domain": "madena.de",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.rte.capitalize-first-letter"
+  ],
+  "rows": "ul li, p:has(br)",
+  "headings": "h2, h3, h4",
+  "skip_groups": "^\\s*(Zubereitung|Anleitung|Tipp|Pro Person|Pro Portion|Nährwert)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.rte.capitalize-first-letter"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.section-header__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rte :is(h2, h3, h4):-soup-contains('Zutaten'):is(:-soup-contains('Portion'), :-soup-contains('Person'), :-soup-contains('für'))",
+    "div.rte p strong:-soup-contains('Für '):-soup-contains('Portion')"
+   ],
+   "strip": "^\\D*?(?=\\d)|^Zutaten\\s*\\(?\\s*(?:[Ff]ür\\s+)?|\\)?\\s*:?\\s*(Zubereitungszeit.*)?$"
+  },
+  "prep_time": {
+   "css": [
+    "div.rte p strong:-soup-contains('Zubereitungszeit')"
+   ],
+   "strip": "^.*Zubereitungszeit\\s*:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

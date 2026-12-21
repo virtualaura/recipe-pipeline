@@ -1,0 +1,56 @@
+{
+ "domain": "foodhaus.com",
+ "version": 1,
+ "notes": "Dynamicweb shop site; recipe pages under /english/recipes/ have div#RecipeIngredients with ul > li rows and div#RecipeMethod; 43 of 214 pages are /shop-here/ product pages with no RecipeIngredients. Group headings are plain li rows such as 'Ingredients for Hollandaise Sauce'. No JSON-LD; og:image is the site logo; recipe photo in ul.slider-container img. Prep-time, Bake-time, Servings in table.RecipeTable. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div#RecipeIngredients"
+  ],
+  "rows": "li",
+  "headings": "h5",
+  "heading_regex": "(?i)^(?:Ingredients\\s+)?for\\s+(?:the\\s+)?(.{2,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div#RecipeMethod"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1",
+    "a.lastBreadcrumbNT"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "table.RecipeTable tr:nth-of-type(2) td:nth-of-type(3)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "table.RecipeTable tr:nth-of-type(2) td:nth-of-type(1)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "table.RecipeTable tr:nth-of-type(2) td:nth-of-type(2)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "ul.slider-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

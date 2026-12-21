@@ -1,0 +1,57 @@
+{
+ "domain": "joaquimsfoodworld.com",
+ "version": 1,
+ "notes": "FoodHub (modeltheme) WordPress theme, 181 pages. 166 pages carry the ingredient list as li in div.ingredient-description form.ac-custom; 15 show 'This recipe has no ingredients!' and 14 of those print title, intro, 'Ingredients:' and 'Procedure:'/'Instructions:' as source lines inside one p, split by split_br; the intro prose line is skipped (14+ words ending in . or !), the title line stays as a row. the-crispy-suckling-pig has prose only and gives no rows. Meta row (p.info-recipe) nests unclosed p tags, so servings/cuisine/total time select the innermost p holding the label. Author 'Added by Joaquim' on all pages. No image credit, recipe source or book seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredient-description form.ac-custom",
+   "div:has(> p:-soup-contains('ngredients'))"
+  ],
+  "rows": "li, p:-soup-contains('ngredients')",
+  "split_br": true,
+  "heading_regex": "^(Ingredients|Procedure|Instructions|Directions|Method)\\s*:?\\s*$",
+  "skip_groups": "^(Procedure|Instructions|Directions|Method)",
+  "skip": "^(?:\\S+\\s+){14,}.*[.!]$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.mt_listing_content_sidebar_part_author_listing_inner"
+   ],
+   "strip": "^Added by\\s*"
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Yields'):not(:has(p:-soup-contains('Yields'))) span.info-aditional"
+   ],
+   "strip": "\\s*Cuisine\\b.*$"
+  },
+  "total_time": {
+   "css": [
+    "p:-soup-contains('Total Time'):not(:has(p:-soup-contains('Total Time'))) span.info-aditional"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "p.info-recipe.recipe-top span.info-aditional"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "p:-soup-contains('Cuisine'):not(:has(p:-soup-contains('Cuisine'))) span.info-aditional"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.main-featured-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

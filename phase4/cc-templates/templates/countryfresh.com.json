@@ -1,0 +1,70 @@
+{
+ "domain": "countryfresh.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (dfadairybrands), no JSON-LD. Recipe card: div.recipe-info-block with h4 'Ingredients' holds ul>li rows or p rows; group headings are p with strong or u. Second div.recipe-info-block (h4 'How to') is the method. Prep/Cook/Serves in div.prep-info. Photo in div.recipe-image.print-only, no alt, no credit. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child)):not(:has(> u:only-child))",
+  "split_br": true,
+  "heading_regex": "^([A-Za-z][^\\d:]{1,40}):$",
+  "headings": "p:has(> strong:only-child), p:has(> u:only-child), h3, h5"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:not(:has(> h4:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2",
+    "h2.underlined"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*",
+   "drop": "^(?:N/?A|-+)?$"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "drop": "^(?:N/?A|-+)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "drop": "^(?:N/?A|-+)?$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

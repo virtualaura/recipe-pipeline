@@ -1,0 +1,87 @@
+{
+ "domain": "bbqpitboys.com",
+ "version": 1,
+ "notes": "Shopify blog, two layouts. (a) Recipe Kit card (div.rk_card, rk_body on 154 of 559 pages; 31 of those have an empty card with no ingredient text): rows span.rk_ingredient_content, servings/times/cuisine/category in div.rk_meta columns, author link in div.rk_subheading, photo in div.rk_image. (b) Older article body: ul lists under an h3 'THE INGREDIENTS YOU'LL NEED:' with 'FOR THE ...' h3 group headings, method under h3 'GETTING READY' / 'DIRECTIONS'; lists after those headings are method steps. About 29 pages put ingredients as bare text lines under h3 'Ingredients' with no element per line; not addressable by CSS, they give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients",
+   "div.article-content.halo-text-format"
+  ],
+  "rows": "ul:not(:is(h3, h4, p):-soup-contains('DIRECTIONS', 'Directions', 'GETTING READY') ~ ul) > li",
+  "headings": "h3:has(+ ul):not(:-soup-contains('INGREDIENTS', 'Ingredients'):not(:-soup-contains('FOR ', 'For '))):not(:is(h3, h4, p):-soup-contains('DIRECTIONS', 'Directions', 'GETTING READY') ~ h3)"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions",
+   "div.article-content.halo-text-format"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.rk_card h2.rk_heading",
+    "div.article-heading h3.title",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "image_url": {
+   "css": [
+    "div.rk_card div.rk_image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_card div.rk_image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.rk_card div.rk_subheading a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Servings')) > p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Prep Time')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Cook Time')) > p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Total Time')) > p"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Cuisine')) > p"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Category')) > p"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ul.tag-list li"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

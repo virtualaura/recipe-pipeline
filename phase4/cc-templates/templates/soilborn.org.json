@@ -1,0 +1,63 @@
+{
+ "domain": "soilborn.org",
+ "version": 3,
+ "notes": "Hand-written WordPress recipe pages, no JSON-LD and no recipe plugin. Recipe body is div[style*='width:85%'] with h1, h3 'Ingredients:', one or more p with br-separated lines, h3 'Directions:', ol of steps. 'Ingredients:</h3>' and 'Directions:</h3>' both on 1132 of 1132 pages. No recipe photo inside the recipe body on sampled pages (only logo, volunteer/donate banners). No author, servings field, times or categories.",
+ "ingredients": {
+  "scope": [
+   "div[style*='width:85%']"
+  ],
+  "rows": "h3:-soup-contains('Ingredient') ~ p:not(h3:-soup-contains('Direction') ~ p), h3:-soup-contains('Ingredient') ~ ul:not(h3:-soup-contains('Direction') ~ ul) > li",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Za-z][A-Za-z ,&'()\\-]{0,40}):\\s*$",
+  "skip": "^\\s*$|^\\s*Note:\\s|^\\s*(?:Yields?|Serves)\\s+\\d[^,;]{0,20}$"
+ },
+ "method": {
+  "css": [
+   "div[style*='width:85%'] ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div[style*='width:85%'] h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[style*='width:85%'] p:-soup-contains('Serves')",
+    "div[style*='width:85%'] p:-soup-contains('Servings')",
+    "div[style*='width:85%'] p:-soup-contains('Yield')",
+    "div[style*='width:85%'] :is(em,strong,b):-soup-contains('Makes')"
+   ],
+   "strip": "\\s*Source\\s*>>.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div[style*='width:85%'] p:-soup-contains('Recipe from', 'recipe from', 'Adapted from', 'adapted from', 'Adapted From', 'Courtesy of', 'courtesy of', 'Source:')"
+   ],
+   "many": true,
+   "strip": "^.*?\\b(?:recipe\\s+(?:adapted\\s+)?from|adapted\\s+from|courtesy\\s+of|source(?=\\s*:))\\s*:?\\s*|\\s*>>.*$|\\s*\\).*$|,\\s.*$|\\.\\s.*$|\\.$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div[style*='width:85%'] p:-soup-contains('Recipe by:') em"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

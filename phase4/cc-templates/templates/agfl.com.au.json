@@ -1,0 +1,104 @@
+{
+ "domain": "agfl.com.au",
+ "version": 1,
+ "notes": "agfl.com.au: WP Recipe Maker (WPRM) card on recipe posts; category archive pages (/gluten-free-recipes/...) carry no card and give no rows. Groups as h4.wprm-recipe-group-name (DOUGH, SAMBAL, SATAY SAUCE). Author in span.wprm-recipe-author as 'Recipe by X' or 'Recipe X | Photograph Y'; meta author (Cara Boatswain) is a site account and not used. Book extracts named in div.wprm-recipe-notes ('This is an edited extract from <book> by ...', 'Image and text from <book> by ...') with photographer credit ('Photographer: (c) X', 'photography by X'). Recipe photo in .wprm-recipe-image img, fallback img.post-top-featured.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "strip": "^Recipes?\\s+extracted\\s+from\\s.*?\\sby\\s+|^Recipe\\s+(?:by\\s+)?|\\s*(?:\\||[.,;]\\s*Photograph).*$|\\.$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.post-top-featured"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.post-top-featured"
+   ],
+   "take": "attr:alt",
+   "strip": "^Alt text:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    ".wprm-recipe-author:-soup-contains('Photograph')",
+    ".wprm-recipe-notes:-soup-contains('hotograph')"
+   ],
+   "strip": "^.*?(?:Photographer|[Pp]hotography by|Photograph(?:y|s)?)\\s*:?\\s*©?\\s*(?:by\\s+)?|[.,;]\\s.*$|\\.$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".wprm-recipe-notes:is(:-soup-contains('extract from'), :-soup-contains('text from'))",
+    ".wprm-recipe-author:-soup-contains('extracted from')"
+   ],
+   "strip": "^.*?(?:extracted from|extract from|text from)\\s*[‘'“\"]?|[’'”\"]?\\s+by\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

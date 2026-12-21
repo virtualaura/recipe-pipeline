@@ -1,0 +1,113 @@
+{
+ "domain": "sallysbakingaddiction.com",
+ "version": 2,
+ "notes": "WordPress + Tasty Recipes card (728 of 736 pages carry tasty, 8 wprm). Recipe name is the card title h2.tasty-recipes-title, fallback h1.entry-title. 708 of 736 pages have .tasty-recipes-ingredients-body; 28 have no card (articles, tool lists) and give no rows. Group headings are h4 in the ingredient body (407 pages contain an h4 anywhere); some first groups have no heading. Every card page carries .tasty-recipes-image. No photo-credit marker on 735 of 736 pages. wprm selectors are fallbacks only; the 8 wprm pages also carry the Tasty card.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients",
+   ".wprm-recipe-ingredients-container"
+  ],
+  "rows": "li",
+  "headings": "h4, h3, p, .wprm-recipe-group-name",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions",
+   ".wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "span.post-author-link",
+    ".tasty-recipes-details li.author a",
+    ".wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-yield",
+    ".wprm-recipe-servings"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time",
+    ".wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time",
+    ".wprm-recipe-cook_time-container"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time",
+    ".wprm-recipe-total_time-container"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category",
+    ".wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine",
+    ".wprm-recipe-cuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-notes-body :is(li,p):-soup-contains('Adapted from','Recipe from','Inspired by','Recipe courtesy','Reprinted with permission from','reprinted with permission from','excerpted from')"
+   ],
+   "strip": "(?is)^.*?\\b(?:adapted from|recipe from|inspired by|recipe courtesy of|reprinted with permission from|excerpted from)\\s+(?:the beautiful cookbook\\s+)?|\\.\\s.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".tasty-recipes-notes-body a[href*='/sallys-cookbooks/']",
+    ".tasty-recipes-notes-body :is(li,p):-soup-contains('cookbook','Cookbook'):-soup-contains('Recipe from','Reprinted','reprinted','excerpted from') a"
+   ],
+   "strip": "\\s+Cookbook$",
+   "absent_if_unmatched": true
+  }
+ }
+}

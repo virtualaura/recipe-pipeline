@@ -1,0 +1,70 @@
+{
+ "domain": "mutfaginisev.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe post type with microdata, no JSON-LD. 95 of 96 pages are recipes (80 https URLs plus 15 http duplicates); /en/ is a listing with no rows. Ingredients are li in div.ingredients. Group headings are b or strong elements on 7 of 80 pages; bare text between lists was found on 2 of 80 (elmali-turta, somon-salamura), not selectable, rows kept untagged. Method is the first ol in div.steps; a later ol holds ps notes and a ul holds a tea spoon measurement legend (try flagged tea on 57 of 96 pages before this selector). Author Zehra is only in meta[itemprop=author] on recipe pages sampled, so not captured. Markers 'photo by', 'Photo by' and 'photo:' count 0 of 96 pages. Book title printed on 1 page (etli-dovme-asi).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "div.ingredients > b, div.ingredients > strong"
+ },
+ "method": {
+  "css": [
+   "div.steps > ol:first-of-type"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article:has(div.ingredients) h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article:has(div.ingredients) img.post-thumb"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article:has(div.ingredients) img.post-thumb"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".entry-meta span:-soup-contains('servings:')"
+   ],
+   "strip": "^\\s*servings:\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".entry-meta span[itemprop=totalTime]"
+   ],
+   "strip": "^\\s*time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    ".entry-meta span[itemprop=recipeType] a"
+   ],
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.contentbody p:-soup-contains('the book called')"
+   ],
+   "strip": "^.*the book called\\s+|\\.\\s+Adapting.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

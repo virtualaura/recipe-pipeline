@@ -1,0 +1,64 @@
+{
+ "domain": "177milkstreet.com",
+ "version": 3,
+ "notes": "Next.js site with hashed CSS-module classes. 194 of 198 saved pages show the member paywall ('To access this recipe, you need to be a member') with no ingredient list in the HTML; JSON-LD there holds only a truncated list ending '... and more. Sign up'. 3 open recipe pages carry the ingredient list in div.RecipeBodyContent_sidebarContent as li.RecipeBodyContent_ingredientItemBlockItem (amount div + description div). 1 page is a /stories/ article. No ingredient group headings seen on the open pages. Author in span.AuthorDateDisplay_text under the header on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div[class*='RecipeBodyContent_sidebarContent']"
+  ],
+  "rows": "li[class*='RecipeBodyContent_ingredientItemBlockItem']",
+  "headings": "[class*='RecipeBodyContent_ingredientGroup'], [class*='RecipeBodyContent_ingredientSubheading']"
+ },
+ "method": {
+  "css": [
+   "[class*='RecipeBodyContent_instruction']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[class*='RecipeHeader_title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*='RecipeHeader_meta'] span[class*='AuthorDateDisplay_text'] a"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div[class*='RecipeSummaryContent'] li[class*='ItemLabelList_item']:has([class*='ItemLabelList_label']:-soup-contains('Makes')) [class*='ItemLabelList_value']"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div[class*='RecipeSummaryContent'] li[class*='ItemLabelList_item']:has([class*='ItemLabelList_label']:-soup-contains('Cook Time')) [class*='ItemLabelList_value']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[class*='RecipeHeader_imageContainer'] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[class*='RecipeHeader_imageContainer'] img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

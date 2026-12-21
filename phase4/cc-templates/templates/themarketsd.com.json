@@ -1,0 +1,76 @@
+{
+ "domain": "themarketsd.com",
+ "version": 1,
+ "notes": "Drupal panels layout, no JSON-LD on 110 of 110 pages; 1 listing page. Ingredients are innermost li in div.field-ingredients; group headings are h2-h4 or strong inside the list. No author byline on 110 of 110 pages. div.field-recipe-source holds a book notice on 20 pages, a photo credit on 1.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "h2, h3, h4, strong"
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.pane-node-field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "\\s*\\|?\\s*\\bby\\s.*$|\\s*\\|?\\s*\\(\\$.*$|\\s*Photo by.*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*Photo by\\s*|\\.\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

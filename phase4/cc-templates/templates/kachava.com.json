@@ -1,0 +1,71 @@
+{
+ "domain": "kachava.com",
+ "version": 1,
+ "notes": "Custom Shopify/Sanity layout, no recipe plugin. Ingredients are li rows in div.bg-kachavaLightBrown, one per section.p-6 with an h3 heading ('Ingredients' or group names such as 'Acai Bowl' / 'To Serve'); 150 of 150 pages have rows. Author is section.px-6.mb-3 (name div, else Instagram handle span); absent on 27 of 150 pages. Times shown as 'Total' and 'Prep' only; no servings on 150 of 150 pages; hero img alt empty on 11 of 11 inspected pages; no image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.max-w-3xl.m-auto.w-full:has(div.bg-kachavaLightBrown)"
+  ],
+  "rows": "div.bg-kachavaLightBrown li",
+  "headings": "section.p-6:has(div.bg-kachavaLightBrown) h3"
+ },
+ "method": {
+  "css": [
+   "section.p-6:has(h3:-soup-contains('How to make'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.px-6.mb-3 div.text-neutral-500",
+    "section.px-6.mb-3 span"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "section.px-6 div:has(> div:-soup-contains-own('Total'))"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.px-6 div:has(> div:-soup-contains-own('Prep'))"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "section.px-6 div:has(> div:-soup-contains-own('Cook'))"
+   ],
+   "strip": "^\\s*Cook\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.w-full.p-0 > picture img.rounded-xl"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.w-full.p-0 > picture img.rounded-xl"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

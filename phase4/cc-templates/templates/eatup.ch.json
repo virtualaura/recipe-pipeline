@@ -1,0 +1,76 @@
+{
+ "domain": "eatup.ch",
+ "version": 1,
+ "notes": "Custom WordPress theme (fw-recipe), no JSON-LD. Ingredients are tr rows of table.table-tripped inside div.entry-ingredient (8-15 rows on 4 of 4 probed pages), group headings are plain tr rows with no ' - ' separator and no digit (Wähe/Guss on pflaumenwaehe, Lasagne/Sauce bolognese/Béchamelsauce on lasagne-al-forno), tagged by heading_regex and kept as rows. Title only in breadcrumb li.last-item and og:title; h1 is the logo. Photos in ul.slides img. Author in p.meta-author a. Times in span.meta-time labelled Prepare/Cook/Total; servings in span.meta-serving. Category archive pages (fw-recipe-taxonomy-slug) have no ingredient table.",
+ "ingredients": {
+  "scope": [
+   "div.entry-ingredient table"
+  ],
+  "rows": "tr",
+  "skip": "^\\s*-?\\s*$",
+  "heading_regex": "^(?!.*\\s-\\s)(?!\\s*-)([^\\d]{2,60})$"
+ },
+ "method": {
+  "css": [
+   "div.entry-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "ol.ht-breadcrumb li.last-item",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+eatup\\.ch$"
+  },
+  "author_name": {
+   "css": [
+    "p.meta-author a",
+    "p.meta-author"
+   ],
+   "strip": "^Post by\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.meta-serving"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.meta-time:-soup-contains('Prepare')"
+   ],
+   "strip": "^Prepare:\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "span.meta-time:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook:\\s*",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "span.meta-time:-soup-contains('Total')"
+   ],
+   "strip": "^Total:\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "ul.slides img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

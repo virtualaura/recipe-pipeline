@@ -1,0 +1,62 @@
+{
+ "domain": "arizerner.com",
+ "version": 1,
+ "notes": "No JSON-LD on 103 of 103 pages. Sections are h1 or h2 headings with ids (ingredients, directions or instructions, notes) inside div.post-content. Group headings are p elements or h2 elements with 'ingredients' in the id. Photos on 6 of 103 pages. 'Adapted from' in a notes list item on 6 of 103 pages. Author and image credit declared absent.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "[id*='ingredients'] ~ ul:not(#directions ~ ul):not(#instructions ~ ul):not(#notes ~ ul) > li",
+  "headings": "h2[id*='ingredients']:not(#ingredients), [id*='ingredients'] ~ p:not(:has(img)):not(#directions ~ p):not(#instructions ~ p):not(#notes ~ p)"
+ },
+ "method": {
+  "css": [
+   "#directions ~ ol",
+   "#instructions ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-content > p:-soup-contains('Servings:')",
+    "div.post-content > p:-soup-contains('Yield:')"
+   ],
+   "strip": "^(?:Servings|Yield):\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "#notes ~ ul li:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s*|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

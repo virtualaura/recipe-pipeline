@@ -1,0 +1,51 @@
+{
+ "domain": "drannwellness.com",
+ "version": 1,
+ "notes": "WordPress theme 'drann', no JSON-LD on 126 of 126 pages. Recipe in div.single-recipe div.target: h2 name, span 'Serves N', intro p, h3 Ingredients, ul lists (optionally preceded by p>strong group headings, 6 of 126 pages have strong), h3 Directions. No recipe photo inside div.recipe-cont on 4 of 4 probed pages; only theme logos. No author byline; site name only in og:site_name. 1 listing page (/recipes) has no div.single-recipe.",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe div.target"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') ~ ul:not(h3:-soup-contains('Directions') ~ ul) > li, h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Directions') ~ p):not(:has(> strong))",
+  "split_br": true,
+  "heading_regex": "^For\\s+(?:the\\s+)?(.{2,40}?):\\s*$",
+  "headings": "h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Directions') ~ p) > strong"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe div.target h3:-soup-contains('Directions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-recipe div.target > h2"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.single-recipe div.target > span:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe div.recipe-cont img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

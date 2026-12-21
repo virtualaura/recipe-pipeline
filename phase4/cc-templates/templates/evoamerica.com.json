@@ -1,0 +1,50 @@
+{
+ "domain": "evoamerica.com",
+ "version": 1,
+ "notes": "Elementor recipe pages, no JSON-LD (85 of 85). Ingredients in ul.ingredients li.ingredient on 84 of 85; kewpie-shrimp uses an unclassed nested ul in widget elementor-element-6df19a4. Group headings are li rows ending ':' on 3 pages; on 7 easyrecipe pages a heading follows a literal '[br]' text inside the previous li and stays glued to that row. Author and servings in div.ekit-stylish-list-content-text ('Author: X', 'Servings: N'); author on 85 of 85, servings on 83 of 85. Recipe photo from og:image (85 of 85); no photo credit, times, source or book text found ('Photo', 'Prep Time', 'Recipe from', 'Adapted from' on 0 of 85).",
+ "ingredients": {
+  "scope": [
+   "ul.ingredients",
+   "div.elementor-element-6df19a4 div.elementor-widget-container"
+  ],
+  "rows": "li:not(:has(li))",
+  "heading_regex": "^(?:For\\s+(?:the\\s+)?)?([A-Z][^:\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-container:has(> ul.instructions)",
+   "div.elementor-widget-container:has(li.instruction)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.ekit-stylish-list-content-text:-soup-contains('Author:')"
+   ],
+   "strip": "^\\s*Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.ekit-stylish-list-content-text:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

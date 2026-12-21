@@ -1,0 +1,55 @@
+{
+ "domain": "almonds.org",
+ "version": 1,
+ "notes": "Drupal site with locale subdomains (www, uk, de, fr, it, mx, in, jp, kr) serving the same recipes, mostly English text. Ingredients are li inside div.ingredients within div.article-content__box-row; a group heading is a div.h6 directly before its div.ingredients (empty div.h6 on ungrouped pages). Servings is the other div.h6 in that row, with a localized label (Serves/Portionen/Porciones/人数). Author is a chef credit sentence ('Created by Chef', 'Developed by', 'Recipe by', 'Recipe courtesy of') on 83 of 150 tried pages. No photo credit on any page. JSON-LD has no yield. try: 150/150 pages give rows; servings 129/150.",
+ "ingredients": {
+  "scope": [
+   "div.article-content__box-row:has(div.ingredients)"
+  ],
+  "rows": "div.ingredients li",
+  "headings": "div.h6:has(+ div.ingredients)"
+ },
+ "method": {
+  "css": [
+   "div.article-content__box-row:not(:has(div.ingredients))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.a-masthead__subtitle--article"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.article-content__box-row div.h6:not(:has(+ div.ingredients))"
+   ],
+   "strip": "^(?:[^\\d:：]+[:：]\\s*)+"
+  },
+  "author_name": {
+   "css": [
+    ":is(p, div, span):-soup-contains-own('by Chef'):not(:has(:-soup-contains-own('by Chef')))",
+    ":is(p, div, span):-soup-contains-own('Developed by')",
+    ":is(p, div, span):-soup-contains-own('Recipe by')",
+    ":is(p, div, span):-soup-contains-own('courtesy of')"
+   ],
+   "strip": "^.*?(?:[Bb]y|courtesy of)\\s*:?\\s*(?:Chef\\s+)?|\\s+(?:for|of|at|from)\\s+.*$|,\\s.*$|\\.\\s.*$|\\.$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "picture.image img.img"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "thebetterfish.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 56 of 56 pages. Ingredients in div.post-description--ingredients div.ingredient-section--ingredients as li rows (55 of 56 pages) or one bullet paragraph split at <br> (southwestern-barramundi-fish-tacos); group headings div.ingredient-section--header. Prep, cook and servings in div.post-header--callouts. No byline; 'Recipe by X' in the intro paragraph on 4 pages, 'Recipe adapted from X' on 5, 'photography by X' credit on 29.",
+ "ingredients": {
+  "scope": [
+   "div.post-description--ingredients"
+  ],
+  "rows": "div.ingredient-section--ingredients li, div.ingredient-section--ingredients p",
+  "headings": "div.ingredient-section--header",
+  "split_br": true,
+  "row_strip": "^\\s*[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.post-description--description"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-header--title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-description--description *:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe and photography by'), :-soup-contains('Recipe, food styling'), :-soup-contains('Recipe and food styling')):not(:has(*:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe and photography by'), :-soup-contains('Recipe, food styling'), :-soup-contains('Recipe and food styling'))))"
+   ],
+   "strip": "^.*?Recipe(?:,| and)?[^.]*? by\\s+|,\\s*(?:food styling and\\s+)?photography by.*$|\\.\\s.*$|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.post-header--callouts > *:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.post-header--callouts > *:-soup-contains('Prep')"
+   ],
+   "strip": "\\s*Prep\\b"
+  },
+  "cook_time": {
+   "css": [
+    "div.post-header--callouts > *:-soup-contains('Cook')"
+   ],
+   "strip": "\\s*Cook$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-featured-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.post-description--description *:-soup-contains('hotography by'):not(:has(*:-soup-contains('hotography by')))"
+   ],
+   "strip": "^.*?[Pp]hotography by\\s+|\\.\\s.*$|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.post-description--description *:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy')):not(:has(*:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy'))))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Rr]ecipe courtesy of)\\s+(?:the\\s+)?|\\.\\s.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

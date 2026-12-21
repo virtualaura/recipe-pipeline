@@ -1,0 +1,64 @@
+{
+ "domain": "fergusonfarms.farm",
+ "version": 1,
+ "notes": "GrazeCart recipe pages, 73 of 73 pages are recipes with h1.recipe__heading and img.recipe__coverPhotoImg. section.recipe__ingredients often lists only the farm products sold ('(1lb) Bison Ground'); on many pages the full ingredient list sits in the Directions prose (section.recipe__instructions div.tw-prose) as ul li or as p lines after an 'Ingredients' heading or 'Ingredients:' / 'You'll need:' paragraph (steak-salad, calico-beans, giddy-up-steak, grilled-flat-iron-steak-fajitas). Rows take both. Long rows (120+ chars) not starting with an amount are dropped: method steps and Cook's Notes tips. recipeYield on 38 of 73 pages, prepTime on 29, cookTime on 35. No image credit on any page. Author is span[itemprop=author] in div.recipe__author on 73 of 73.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__contentContainer"
+  ],
+  "rows": "section.recipe__ingredients li, section.recipe__ingredients p, section.recipe__instructions ul li,section.recipe__instructions div.tw-prose > :is(:is(h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')),p:is(:-soup-contains('Ingredients:'),:-soup-contains('INGREDIENTS'),:-soup-contains('need:'))) ~ p:not(:is(h2,h3,h4):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('How to'),:-soup-contains('How To'),:-soup-contains('Method'),:-soup-contains('Tips')) ~ p)",
+  "headings": "section.recipe__instructions :is(h3,h4):is(:-soup-contains('For '), :-soup-contains('ngredients'))",
+  "heading_regex": "^(For (?:the )?[^.]{2,40}):$",
+  "skip": "^(?:[^\\d½¼¾⅓⅔⅛⅜].{119,}|Ingredients:?|INGREDIENTS)$"
+ },
+ "method": {
+  "css": [
+   "section.recipe__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe__author span[itemprop='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop='recipeYield']"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop='prepTime']"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop='cookTime']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe__coverPhotoImg"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe__coverPhotoImg"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

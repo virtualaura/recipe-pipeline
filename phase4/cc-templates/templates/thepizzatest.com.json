@@ -1,0 +1,65 @@
+{
+ "domain": "thepizzatest.com",
+ "version": 1,
+ "notes": "Newman's Own mirror, custom WordPress theme. Recipe pages: h1.entry-title, div.ingredient (h2 heading, then ul/li rows or one p split at br), div.directions method, img.wp-post-image photo. Serves/Prep Time/Cook Time are <p><span>Label:</span> value</p>. No author shown on the page (JSON-LD fp-admin only).",
+ "ingredients": {
+  "scope": [
+   "div.ingredient"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^([^\\d:]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeContent p:has(> span:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipeContent p:has(> span:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipeContent p:has(> span:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  }
+ }
+}

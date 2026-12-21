@@ -1,0 +1,87 @@
+{
+ "domain": "chefdavedettmen.com",
+ "version": 1,
+ "notes": "Two recipe card plugins: WP Ultimate Recipe (wpurp, 93 of 124 pages) and Delicious Recipes card (dr-ingredients-list, 27 of 124 pages, 1 page carries both); 4 pages carry neither: the /recipe/ archive and 3 older blog posts (type-page) with ingredients in <br>-split paragraphs, not captured because split_br splits card rows at source newlines. author_name, servings, times absent on the blog posts. No 'Photo by', 'Photo credit', 'Image by', 'Adapted from' or 'Recipe from' on 124 of 124 pages. Headings: span.wpurp-recipe-ingredient-group and div.dr-ingredients-list h3. Main photo from og:image; wpurp-recipe-image is a 150px thumbnail.",
+ "ingredients": {
+  "scope": [
+   "div.dr-ingredients-list",
+   "div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.recipe-ingredient, li.wpurp-recipe-ingredient",
+  "headings": "h3, span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.dr-instructions",
+   "ul.wpurp-recipe-instruction-container, li.wpurp-recipe-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "table.wpurp-table td:has(span.wpurp-recipe-servings)",
+    "span.wpdelicious-meta.dr-yields"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time",
+    "td:has(> span.wpurp-recipe-prep-time)"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)",
+    "td:has(> span.wpurp-recipe-cook-time)"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time",
+    "td:has(> span.wpurp-recipe-passive-time)"
+   ],
+   "strip": "^Rest Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "li.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

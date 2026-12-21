@@ -1,0 +1,69 @@
+{
+ "domain": "kitchenvoyage.com",
+ "version": 1,
+ "notes": "Static site, no JSON-LD on 117 of 117 pages. 114 pages carry article.recipe-card with section.recipe-ingredients (h3 'Ingredients' + one ul, no group headings on sampled cards) and section.recipe-instructions. 3 pages have no recipe card (feta-jalapeno-cornbread, sweet-potato-boat, pancake-batter): the first ul of div.post-body is the ingredient list. 4 card pages carry a second '[recipe-ingredients]' bonus recipe in the post body (homemade-potato-gnocchi); only the card is taken. Author 'Marica' only in a hidden itemprop=author meta on 114 pages, never printed ('>Marica' on 0 pages), so author_name is absent. Yield and total time in dl.recipe-meta; no prep or cook time markup on any page.",
+ "ingredients": {
+  "scope": [
+   "div.post-body > ul:has(+ ol), article.recipe-card section.recipe-ingredients",
+   "div.post-body:not(:has(article.recipe-card)) > ul:nth-of-type(1)"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\*?\\s*([^\\d\\s*][^:]{0,40}?)\\s*:\\s*\\*?$"
+ },
+ "method": {
+  "css": [
+   "article.recipe-card section.recipe-instructions",
+   "div.post-body:not(:has(article.recipe-card))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.post-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe-card [itemprop=recipeYield]"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "total_time": {
+   "css": [
+    "article.recipe-card [itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.post-hero img",
+    "div.post-body figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.post-hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

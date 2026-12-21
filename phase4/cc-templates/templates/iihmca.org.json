@@ -1,0 +1,49 @@
+{
+ "domain": "iihmca.org",
+ "version": 1,
+ "notes": "WordPress (kwayy theme), no JSON-LD. Recipe body in div.entry-content: a paragraph with a strong 'Ingredients' label, then either ul/ol lists or <br> lines in the same paragraph, then a Method/Instructions part (sometimes inside the last li or the same paragraph) and a Chef Tips ul. Group headings are 'For the ...' lines. No servings shown.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:has(strong:-soup-contains('ngredients', 'NGREDIENTS')), p:has(strong:-soup-contains('ngredients', 'NGREDIENTS')) ~ :is(ul, ol):not(p:has(strong:-soup-contains('Method', 'METHOD', 'Instructions', 'INSTRUCTIONS', 'Procedure', 'PROCEDURE', 'Preparation', 'PREPARATION', 'Tips', 'TIPS')) ~ *) > li, p:has(strong:-soup-contains('ngredients', 'NGREDIENTS')) ~ p:not(:has(strong:-soup-contains('Method', 'METHOD', 'Instructions', 'INSTRUCTIONS', 'Procedure', 'PROCEDURE', 'Preparation', 'PREPARATION', 'Tips', 'TIPS'))):not(p:has(strong:-soup-contains('Method', 'METHOD', 'Instructions', 'INSTRUCTIONS', 'Procedure', 'PROCEDURE', 'Preparation', 'PREPARATION', 'Tips', 'TIPS')) ~ *)",
+  "split_br": true,
+  "heading_regex": "^((?:For|FOR)\\b[^.,;]{0,40}?|Method|METHOD|Instructions|INSTRUCTIONS|Procedure|PROCEDURE|Preparation|PREPARATION)\\s*:?\\s*$",
+  "skip_groups": "^(?:method|instructions|procedure|preparation)$",
+  "skip": "^ingredients?\\s*:?\\s*$",
+  "row_strip": "^\\d+\\s*\\.\\s*"
+ },
+ "method": {
+  "css": [
+   "div.entry-content p:has(strong:-soup-contains('Method', 'METHOD', 'Instructions', 'INSTRUCTIONS', 'Procedure', 'PROCEDURE'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ],
+   "strip": "^Author\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

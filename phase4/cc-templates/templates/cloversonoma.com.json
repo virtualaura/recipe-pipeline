@@ -1,0 +1,71 @@
+{
+ "domain": "cloversonoma.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (gallantry), no JSON-LD. Ingredients in div.single-recipe--ingredients div.ingredients as ul/li or p with <br> lines; group headings as p or strong lines ending in ':'. Method in div.directions. Servings/times in div.grid--text--meta (Servings on 68 of 153 pages). Author only as 'Recipe by <link>' in the intro paragraph (4 of 153 pages). No photo credit found.",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe--ingredients div.ingredients"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^\\s*([^:]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe--ingredients div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-recipe--main h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.grid--text--intro p:-soup-contains('Recipe by') a:last-of-type"
+   ],
+   "strip": "^@"
+  },
+  "servings": {
+   "css": [
+    "div.grid--text--meta > *:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.grid--text--meta > *:-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.grid--text--meta > *:-soup-contains('Cook time')"
+   ],
+   "strip": "^\\s*Cook time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.grid--text--meta > *:-soup-contains('Total time')"
+   ],
+   "strip": "^\\s*Total time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.breadcrumbs a:nth-of-type(2)",
+    "div.breadcrumbs span > span:nth-of-type(2) > a"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

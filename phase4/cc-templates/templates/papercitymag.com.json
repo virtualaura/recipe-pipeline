@@ -1,0 +1,84 @@
+{
+ "domain": "papercitymag.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD. Recipe card in article.recipe-article: div.recipe-ingredients holds h4 group headings and ul.ingredient-list > li rows (amount span + span.ingred); div.recipe-directions holds the method; div.recipe-info holds the yield; h2.chef holds a chef link (?chef=) and a restaurant link (?restaurant=); hero photo in div.main-header-image. Infinite-scroll chunks may append further articles, so selectors take the first match.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-article div.recipe-ingredients"
+  ],
+  "rows": "ul.ingredient-list > li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "article.recipe-article div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-article div.heading h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h2.chef a[href*='chef=']"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "h2.chef a[href*='restaurant=']"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info"
+   ],
+   "strip": "^.*?(?=\\b(?:[Ss]erves|[Mm]akes|[Yy]ields?)\\b)",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.main-header-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.main-header-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info:-soup-contains('prep time:')"
+   ],
+   "strip": "^.*?prep time:\\s*|\\s*,.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info:-soup-contains('cook time:')"
+   ],
+   "strip": "^.*?cook time:\\s*|\\s+(?:serves|makes|yields?)\\b.*$"
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

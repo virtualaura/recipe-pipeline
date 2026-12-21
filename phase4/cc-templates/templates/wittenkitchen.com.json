@@ -1,0 +1,83 @@
+{
+ "domain": "wittenkitchen.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, no recipe plugin. Ingredients in div.entry--recipe__ingredients as ul > li on 274 of 274 pages; group headings are li rows ending in a colon (e.g. 'Crème Anglaise:'). Servings in div.entry--recipe__servings on 254 of 274 pages. Hero image img.wp-post-image in div.entry__media on 191 of 274 pages; on the other 83 the media block is background-image slides, so og:image (same photo) is taken. 'Recipe by / contributed by Becky Duffett, author of / excerpted from How to Feed Yourself' on 4 pages gives recipe_source and recipe_book. Tags are not used as category (mix of foods and site sections). No visible author byline; meta author is 'admin'.",
+ "ingredients": {
+  "scope": [
+   "div.entry--recipe__ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*([^\\d][^:]{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry--recipe__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry__media img.wp-post-image",
+    "html:has(div.entry__media [style*='background-image']) meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry__media img.wp-post-image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry--recipe__servings"
+   ],
+   "strip": "^\\s*Servings\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.entry--recipe__time :-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry--recipe__time :-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.entry--recipe__time :-soup-contains('Total')"
+   ],
+   "strip": "^.*?Total\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "p:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe contributed by')) > a:first-child"
+   ],
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "p:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe contributed by')):is(:-soup-contains('author of'), :-soup-contains('excerpted from')) em"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

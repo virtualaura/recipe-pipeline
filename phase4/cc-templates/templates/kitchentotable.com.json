@@ -1,0 +1,80 @@
+{
+ "domain": "kitchentotable.com",
+ "version": 1,
+ "notes": "Hand-coded PHP pages, no JSON-LD, content in div#recipe. Three ingredient layouts: ul > li; two-column tables (amounts in the first td, foods in the second, so table rows carry no amount); paragraphs split at br. Images in div#recipe are often product shots (clay_baker, Kaiser, Gobel, Breville, Cuisinart), excluded from image_url.",
+ "ingredients": {
+  "scope": [
+   "div#recipe"
+  ],
+  "rows": "div#recipe:not(:has(td + td)):not(:has(p:-soup-contains('recipe for the Fish Grill'))):not(:has(h1:-soup-contains('Great Summer Salads'))) ul > li, div#recipe td + td:not(:has(td)), div#recipe:not(:has(td + td)):not(:has(ul > li)) :is(h2,h3,h4,p):-soup-contains('Ingredient') ~ p, div#recipe:not(:has(td + td)):not(:has(ul > li)) p:-soup-contains('Ingredients:'), div#recipe:not(:has(td + td)):not(:has(ul > li)) p:-soup-contains('To make the'), div#recipe:not(:has(td + td)):not(:has(ul > li)) p:-soup-contains('To make the') ~ p, div#recipe:has(p:-soup-contains('recipe for the Fish Grill')) p:-soup-contains('Ingredients') ~ p:not(ul ~ p):not(:-soup-contains('to be prepared')), div#recipe p:-soup-contains('Booster')",
+  "headings": "h2:not(:-soup-contains('Ingredient')):not(:-soup-contains('Instruction')):not(:-soup-contains('Direction')), h3:not(:first-child):not(:-soup-contains('Ingredient')):not(:-soup-contains('Instruction')):not(:-soup-contains('Direction')), h4:not(:-soup-contains('Ingredient')):not(:-soup-contains('Instruction')):not(:-soup-contains('Direction')), h3:-soup-contains('Ingredient'):has(br), p:has(> strong:-soup-contains(':')):not(:has(br)):not(:-soup-contains('Ingredients')):not(:-soup-contains('Temperature')):not(:-soup-contains('Time')):not(:-soup-contains('Author')):not(:-soup-contains('Type')):not(:-soup-contains('Serves')):not(:-soup-contains('Yield')):not(:-soup-contains('Booster'))",
+  "split_br": true,
+  "skip": "^(Ingredients\\b.*|Directions:?|Instructions:?|To prepare .*:|To package .*:|Step \\d.*|Makes .*|Serves .*|Preheat .*|Bake .*|Place .*|Mix .*|Melt .*|Peel .*|Spread .*|Decorate .*|dip half .*|Quickly .*|Let .*|Serve .*|Enjoy.*|Use a .*|[^\\d½¼¾⅓⅔].{50,}\\.\\s.*)$",
+  "skip_groups": "^(Hardware|Preparation|Directions|Instructions|Method|Of Soup and Love|Did you know)",
+  "heading_regex": "^(?!Ingredients)(For\\s+\\S.{0,30}|[A-Z][^:]{1,40}:)\\s*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe h1:not(:empty)",
+    "div#recipe :is(h2,h3)"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe p.author"
+   ],
+   "strip": "^Author:\\s*|\\s*\\(.*$"
+  },
+  "servings": {
+   "css": [
+    "div#recipe strong:-soup-contains('Serves:')",
+    "div#recipe p:-soup-contains('Serves')",
+    "div#recipe p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?\\b(?=Serves|Makes)|\\s*Prep.*$",
+   "drop": "^.{50,}$"
+  },
+  "image_url": {
+   "css": [
+    "div#recipe img:not([src*='clay_baker']):not([src*='Kaiser']):not([src*='Gobel']):not([src*='Breville']):not([src*='Cuisinart']):not([src*='ExtraHands']):not([src*='LoafPan']):not([src*='dipchillers']):not([src*='enewsletters']):not([src$='.gif'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe img:not([src*='clay_baker']):not([src*='Kaiser']):not([src*='Gobel']):not([src*='Breville']):not([src*='Cuisinart']):not([src*='ExtraHands']):not([src*='LoafPan']):not([src*='dipchillers']):not([src*='enewsletters']):not([src$='.gif'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe strong:-soup-contains('Preparation Time')",
+    "div#recipe p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?(?:Prep|Preparation) Time:?\\s*|\\s*Cook.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe strong:-soup-contains('Cooking Time')",
+    "div#recipe p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook(?:ing)? Time:?\\s*|\\s*Serves.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div#recipe h1:-soup-contains('recipe from')",
+    "div#recipe p:-soup-contains('courtesy of')",
+    "div#recipe p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe from|courtesy of)\\s+(?:the\\s+)?|,\\s*circa.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

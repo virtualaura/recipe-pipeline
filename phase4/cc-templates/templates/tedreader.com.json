@@ -1,0 +1,76 @@
+{
+ "domain": "tedreader.com",
+ "version": 1,
+ "notes": "WordPress Divi site, no JSON-LD on 76 of 76 pages. Recipe body is div.recipe-content: optional h3.title 'Special Equipment' p, then h3.title 'Ingredients' followed by one or more p blocks with <br>-separated lines (group names as <strong> at the start of a p), then h3.title 'Instructions'. Servings in div.recipe-deatils h3 'Servings' + p. Title in div.banner h1 with ' - Ted Reader' only in <title>. Photo is the first img in div.gallery (og:image fallback). Author: the site is Ted Reader's; no per-recipe byline printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content"
+  ],
+  "rows": "h3.title:-soup-contains('Ingredients') ~ :is(p, div):not(h3.title:-soup-contains('Instructions') ~ *),h3.title:-soup-contains('Ingredients') ~ :is(ul, ol):not(h3.title:-soup-contains('Instructions') ~ *) li",
+  "split_br": true,
+  "heading_regex": "^(?!.*\\b(?:[Tt]aste|[Ss]alt|[Pp]epper|[Oo]il|[Oo]ptional|[Nn]eeded|[Ss]erving|[Ss]pray|[Ww]ater|[Ll]eaves|[Ss]prigs)\\b)((?:[Ff]or (?:the )?)?[A-Z][A-Za-z’'&/ -]{2,45}?):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content h3.title:-soup-contains('Instructions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.banner h1",
+    "h1"
+   ],
+   "strip": "\\s+-\\s+Ted Reader$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-deatils div.detail:has(> h3:-soup-contains('Serving')) > p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.gallery img[src*='/uploads/']:not([src*='Gourmet-Grilling'])",
+    "meta[property='og:image'][content*='/uploads/']:not([content*='Gourmet-Grilling'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-deatils div.detail:has(> h3:-soup-contains('Prep')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-deatils div.detail:has(> h3:-soup-contains('Cook')) > p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-deatils div.detail:has(> h3:-soup-contains('Total')) > p"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe-content p:-soup-contains('Taken from')"
+   ],
+   "strip": "^.*?Taken from\\s+|\\.\\s*$"
+  },
+  "image_alt": {
+   "css": [
+    "div.gallery img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

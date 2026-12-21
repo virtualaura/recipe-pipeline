@@ -1,0 +1,60 @@
+{
+ "domain": "cinderella.co.nz",
+ "version": 1,
+ "notes": "84 recipe pages, no JSON-LD. Recipe card is div.col.two.align-left: h2.star name, div.col.three meta cells (Makes / Prep Time / Cooking Time), h3 Ingredients, p paragraphs with rows split at <br>, h3 Method. Group headings are lines ending in a colon inside the paragraphs (Base:, Filling:, Date and Butterscotch Sauce:). 'Makes' on 75 of 84 pages, 'Serves' on 0; no meta cells at all on 5 pages. Photo only as og:image (84 of 84). No author or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.col.two.align-left"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Method') ~ p)",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.col.two.align-left h3:-soup-contains('Method') ~ ol",
+   "div.col.two.align-left h3:-soup-contains('Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.col.two.align-left h2.star",
+    "h2.star"
+   ],
+   "strip": "\\s*\\|\\s*Cinderella$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.col.two.align-left div.col.three:-soup-contains('Makes')",
+    "div.col.two.align-left div.col.three:-soup-contains('Serves')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.col.two.align-left div.col.three:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.col.two.align-left div.col.three:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

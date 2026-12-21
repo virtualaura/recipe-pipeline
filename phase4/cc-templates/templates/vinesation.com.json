@@ -1,0 +1,44 @@
+{
+ "domain": "vinesation.com",
+ "version": 1,
+ "notes": "Lightspeed shop CMS, no JSON-LD on 117 of 117 pages. Recipe text is free-form in div.textcategory (p lines with <br>, sometimes ul li, one page inline spans in div.post-body), opened by an 'Ingredients'/'INGREDIENTS' line on 109 of 110 recipe pages and closed by an 'Instructions'/'Directions' line. Rows start at the Ingredients line, so intro prose is not taken. 7 product pages (*.html) have no div.textcategory and give no rows. No recipe photo, byline or servings field in the recipe text.",
+ "ingredients": {
+  "scope": [
+   "div.textcategory"
+  ],
+  "rows": ":is(p,h1,h2,h3,h4,h5,h6,div.post-body):-soup-contains('Ingredients','INGREDIENTS'), :is(p,h1,h2,h3,h4,h5,h6,div.post-body):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p,h1,h2,h3,h4,h5,h6,div),:is(p,h1,h2,h3,h4,h5,h6):-soup-contains('Ingredients','INGREDIENTS') ~ :is(ul,ol) li, div.textcategory:not(:-soup-contains('Ingredients','INGREDIENTS')) :is(p,li,h1,h2,h3,h4,h5,h6)",
+  "split_br": true,
+  "heading_regex": "^((?:INGREDIENTS|Ingredients|INSTRUCTIONS|Instructions|DIRECTIONS|Directions|METHOD|Method|PREPARATION|Preparation|NOTES?|Notes?|How to make)\\b[^.]{0,30}?|[^.:]{0,25}\\b(?:Method|METHOD)|[A-Z][A-Z0-9 &'/,()-]{2,40}|What you.ll need|(?:For|To) (?:the )?[^.:]{1,40}):?\\s*$",
+  "skip_groups": "^(?:INSTRUCTIONS|Instructions|DIRECTIONS|Directions|METHOD|Method|PREPARATION|Preparation|NOTES?|Notes?|How to make)|\\bMethod$"
+ },
+ "method": {
+  "css": [
+   "div.textcategory"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.textcategory img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": []
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

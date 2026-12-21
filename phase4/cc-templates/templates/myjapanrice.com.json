@@ -1,0 +1,63 @@
+{
+ "domain": "myjapanrice.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 56 of 56 pages. Ingredients in div.c-frame__detail dl.c-indexList: dt amount, dd food; group headings are h4 in c-frame__detail (28 of 56 pages); div.c-notes p inside the frame (7 of 56) holds extra ingredient lines split at br, with ■ lines as group headings (seasonal-fruit dumplings). /recipe/ pages are Japanese text with English h1 span. Main photo img.p-mainVisualRecipe__backgroundImage on 56 of 56. No author byline shown; servings in span.c-frame__titleSub; total time in p.p-blockHeading02__sub; categories in span.p-recipe-category__item.",
+ "ingredients": {
+  "scope": [
+   "div.c-frame__detail:has(dl.c-indexList)"
+  ],
+  "rows": "dl.c-indexList > dd, div.c-notes p",
+  "prefix": "dl.c-indexList > dt",
+  "headings": "h4",
+  "split_br": true,
+  "heading_regex": "^■\\s*(.+)$"
+ },
+ "method": {
+  "css": [
+   "div.p-howto"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.c-heading01 > span.c-heading01__main",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.p-mainVisualRecipe__backgroundImage",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.c-frame:has(dl.c-indexList) span.c-frame__titleSub"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.p-blockHeading02 p.p-blockHeading02__sub"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.p-recipe-category span.p-recipe-category__item"
+   ],
+   "many": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

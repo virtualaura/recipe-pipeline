@@ -1,0 +1,63 @@
+{
+ "domain": "pureharvest.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme (ven-*), no JSON-LD. Ingredients in div.ven-recipe-single-detail with h3 'Ingredients', content div holds ul/li rows and h4 group headings; method in the sibling 'Instructions' block. Servings and times in ul.ven-recipe-properties li (servings first, 'Prep:' and 'Cook:' items). Hero image in div.ven-recipe-single-introduce__image. No author shown; product-category pages carry no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.ven-recipe-single-detail:has(> h3:-soup-contains('Ingredients')) div.ven-recipe-single-detail__content"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.ven-recipe-single-detail:not(:has(> h3:-soup-contains('Ingredients'))):has(> h3:-soup-contains('Instructions')) div.ven-recipe-single-detail__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ven-recipe-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.ven-recipe-single-introduce__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.ven-recipe-single-introduce__image img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.ven-recipe-properties > li:first-child:not(:-soup-contains('Prep')):not(:-soup-contains('Cook'))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.ven-recipe-properties > li:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.ven-recipe-properties > li:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

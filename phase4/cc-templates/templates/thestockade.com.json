@@ -1,0 +1,89 @@
+{
+ "domain": "thestockade.com",
+ "version": 1,
+ "notes": "WordPress theme acorn-one-widescreen, no recipe plugin, 62 pages. Ingredients are free-form p (lines split by br) or ul/li in div.entry-content, between a heading containing 'Ingredient' and a heading containing Directions/Instructions/Preparation/Method/STEPS; two ingredient/direction cycles are followed (lemon-icebox-dessert crust). 7 of 62 pages carry div#recipe-ingredients outside entry-content; it is used first when it has li (breakfast-frittata has an empty one). Method lines inside an ingredient block (apricot-nectar-cake) are dropped by an imperative-verb sentence skip. Photo is a 150px wp-image thumbnail in entry-content, largest srcset taken; 54 of 62 pages. Servings/times from div#serves-times (servings on 47 of 62). Author byline 'by admin' only on the 4 non-/recipe/ blog posts. Image credit as '(Photo courtesy/credit ...)' on 4 pages; recipe_source 'Courtesy of Food Network' on crawfish-bread.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients:has(li)",
+   "div.entry-content"
+  ],
+  "rows": ":is(p, li):is(:is(p, h2, h3, h4):-soup-contains('Ingredient', 'INGREDIENT'), :is(p, h2, h3, h4):-soup-contains('Ingredient', 'INGREDIENT') ~ p, :is(p, h2, h3, h4):-soup-contains('Ingredient', 'INGREDIENT') ~ :is(ul, ol) > li):not(:is(p, h2, h3, h4):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:') ~ *, :is(p, h2, h3, h4):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:') ~ :is(ul, ol) > li, :-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:')), :is(p, li):is(:is(p, h2, h3, h4):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:') ~ :is(p, h2, h3, h4):-soup-contains('Ingredient', 'INGREDIENT'), :is(p, h2, h3, h4):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:') ~ :is(p, h2, h3, h4):-soup-contains('Ingredient', 'INGREDIENT') ~ p, :is(p, h2, h3, h4):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:') ~ :is(p, h2, h3, h4):-soup-contains('Ingredient', 'INGREDIENT') ~ :is(ul, ol) > li):not(:is(p, h2, h3, h4):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:') ~ :is(p, h2, h3, h4):-soup-contains('Ingredient', 'INGREDIENT') ~ :is(p, h2, h3, h4):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:') ~ *, :is(p, h2, h3, h4):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:') ~ :is(p, h2, h3, h4):-soup-contains('Ingredient', 'INGREDIENT') ~ :is(p, h2, h3, h4):-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:') ~ :is(ul, ol) > li, :-soup-contains('Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS', 'Preparation', 'PREPARATION', 'Method', 'METHOD', 'STEPS', 'Steps:'))",
+  "headings": ":is(p:has(strong):not(:has(br)), h2, h3, h4)",
+  "split_br": true,
+  "skip": "^(?:\\d+[.)]\\s*)?(?:Grease|Preheat|Bake|Combine|Blend|Mix|Stir|Pour|Spoon|Spray|Whisk|Melt|Serve|Cover|Bring|Refrigerate|Beat|Fold|Spread|Transfer|In (?:a|an|the|mixing|large|small|medium|another|separate)) .*[a-z]{3,}.*\\.$",
+  "heading_regex": "^((?:[A-Z][\\w'’&]*\\s+){0,4}(?:Ingredients?|INGREDIENTS?)(?:\\s+(?:for|For)\\s+[\\w'’ ]{1,30})?)\\s*:?$",
+  "row_strip": "^\\s*[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "div#recipe-instructions:has(li)",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#content h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-meta span.author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#serves-times > div:has(> span.title:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#serves-times > div:has(> span.title:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#serves-times > div:has(> span.title:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div#serves-times > div:has(> span.title:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content em:-soup-contains('Photo courtesy', 'Photo credit')"
+   ],
+   "strip": "^\\(?\\s*Photo (?:courtesy|credit)\\s*(?:of\\b)?\\s*:?\\s*|\\s*\\)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content em:-soup-contains('Courtesy of')"
+   ],
+   "strip": "^\\s*Courtesy of\\s*|\\s*:.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "domain": "happyfamilyorganics.com",
+ "version": 1,
+ "notes": "Nuxt/Contentful site, 135 pages, 119 recipe pages, 16 non-recipe. Three ingredient layouts: li.what-youll-need-entry (most pages; 1+ extra groups can follow in div.legacy-copy before the 'How to make it' h1), legacy div.legacy-copy with h1 'What you'll need' + h4 or p>strong group headings + ul (4 pages), AEM div.cmp-contentfragment__element--body (1 page). Hero photo is client-rendered (empty vv-visual div); its URL is only in JSON-LD image; og:image is one generic image on every page. No visible author on 131 of 135 pages (author only in JSON-LD and the newsletter consent label); no photo credit marker on 135 of 135. Servings from the plate-icon li in ul.recipe-details (95 of 119); cook time from the clock-icon li (17 pages).",
+ "ingredients": {
+  "scope": [
+   "main",
+   "body"
+  ],
+  "rows": "li.what-youll-need-entry, div.legacy-copy > ul:not(:is(h1,h2):not(:-soup-contains('need')) ~ ul) > li, div.cmp-contentfragment__element--body ul > li",
+  "headings": "div.legacy-copy > :is(h3,h4,h5):not(:is(h1,h2):not(:-soup-contains('need')) ~ *), div.legacy-copy > p:has(> strong:-soup-contains('ngredients')):not(:is(h1,h2):not(:-soup-contains('need')) ~ *)",
+  "row_strip": "^[•·\\-\\s]+"
+ },
+ "method": {
+  "css": [
+   "div.legacy-copy",
+   "div.cmp-contentfragment__element--sideDescription"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.article-marquee h1.title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-details li:has(> span.icon-plate) span.detail"
+   ],
+   "strip": ",\\s*\\d+\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-details li:has(> span.icon-clock) span.detail"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "ld:image"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  }
+ }
+}

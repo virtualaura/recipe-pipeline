@@ -1,0 +1,89 @@
+{
+ "domain": "pascaleskitchen.com",
+ "version": 1,
+ "notes": "Custom rh- recipe layout on 53 of 54 pages; 1 category listing page (recipes/categories/basics-tips) has no rh- markup. Ingredients are flat li rows in aside.rh-ingredients ul.rh-ingredients__list; no group heading markup (rh-ingredients__group/subheading 0 of 54). Yield in p.rh-ingredients__yield, author in p.rh-recipe__author ('By Pascale Beale'), photo credit in p.rh-recipe__image-credit, times in div.rh-recipe__stats items, tags in div.rh-recipe__tags, method in the sibling after the aside.",
+ "ingredients": {
+  "scope": [
+   "aside.rh-ingredients"
+  ],
+  "rows": "ul.rh-ingredients__list > li"
+ },
+ "method": {
+  "css": [
+   "aside.rh-ingredients + *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rh-recipe__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.rh-recipe__author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "p.rh-ingredients__yield"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.rh-recipe__hero-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.rh-recipe__hero-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "p.rh-recipe__image-credit"
+   ],
+   "strip": "^\\s*Photography by\\s+",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.rh-recipe__stats > *:has(.rh-stat__label:-soup-contains('Total'))"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.rh-recipe__stats > *:has(.rh-stat__label:-soup-contains('Prep'))"
+   ],
+   "strip": "^\\s*Prep\\s*Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.rh-recipe__stats > *:has(.rh-stat__label:-soup-contains('Cook'))"
+   ],
+   "strip": "^\\s*Cook\\s*Time\\s*",
+   "drop": "^(?:0+|N/?A|none|-+)$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.rh-recipe__tags > *"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "domain": "calgaryguardian.com",
+ "version": 1,
+ "notes": "WordPress MH theme news articles, no JSON-LD recipe (0 of 70). Recipe in div.entry-content: h3 'Ingredients:' then ul > li, sub-groups as p > strong ('For the Cake'), method in ol or (1 page) ul under h3 'Directions:' dropped by skip_groups. 1 of 70 pages (chicken-oaxaca-mole) has ingredients as one <br> paragraph after a p > span > strong 'Ingredients'. Title 'Recipe for X from Y': name strips both ends, Y is recipe_source. Servings in a p ('Serves: 8-10') on 30 of 70 pages; Prep/Cook/Total Time on 3 of 70. No image credit on 70 of 70 (only caption 'Chicken Oaxaca Mole by Alli Said', a chef caption). Author from entry-meta byline.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul > li, p:has(> span > strong:-soup-contains('Ingredients')) + p",
+  "headings": "h3, p > strong",
+  "split_br": true,
+  "skip_groups": "(?i)^\\s*(directions|method|instructions|preparation|variations?|tips?|notes?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "^Recipe for\\s+|\\s+from\\s+.*$"
+  },
+  "author_name": {
+   "css": [
+    "span.entry-meta-author a.fn"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Serves'), :-soup-contains('Servings:'), :-soup-contains('Makes '))"
+   ],
+   "strip": "^.*?\\b(?:Serves|Servings|Makes)\\b\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*(?:Cook Time|Total Time|Servings):.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*(?:Prep Time|Total Time|Servings):.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?Total Time:\\s*|\\s*(?:Prep Time|Cook Time|Servings):.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "h1.entry-title:-soup-contains(' from ')"
+   ],
+   "strip": "^.*?\\s+from\\s+",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

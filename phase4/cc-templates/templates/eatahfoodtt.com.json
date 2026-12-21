@@ -1,0 +1,90 @@
+{
+ "domain": "eatahfoodtt.com",
+ "version": 1,
+ "notes": "eatahfoodtt.com: two layouts. WP Recipe Maker (WPRM) card on about 2/3 of pages (adapted from the mydailymoment.com WPRM starter). Older posts (116 of 391 pages show 'Ingredients' with no WPRM ingredients container) put the recipe in div.entry-content: a heading (h2/h3/p, e.g. 'Ingredients', 'INGREDIENTS:', 'Cassava Fries Ingredients') before each ul, method in ol or in a ul after a 'Method' heading, and a 'Related Recipes' ul of links. The fallback scope takes entry-content ul rows except lists after a Method or Related heading. Servings shown on 15 of 103 WPRM pages in try round 1, so absent elsewhere. Author: WPRM author span, else the post byline span.entry-author-name.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :scope > :not(:-soup-contains('Method', 'METHOD', 'Related', 'Directions', 'Instructions')) + ul > li",
+  "headings": ".wprm-recipe-group-name, :scope > :not(ul):not(ol):not(:-soup-contains('Method', 'METHOD', 'Related', 'Directions', 'Instructions')):has(+ ul)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

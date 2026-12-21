@@ -1,0 +1,87 @@
+{
+ "domain": "manitobachicken.ca",
+ "version": 1,
+ "notes": "WordPress Divi, no recipe plugin. div.recipe-content holds h3 Ingredients, br-separated p blocks, h3 Preparation, method p blocks (190 of 190 pages carry recipe-content, Ingredients and Preparation h3). Group headings are lines ending in a colon ('Marinade:'). div.recipe-information holds Preparation Time, Cook Time, Cut, Serves as p > strong label. Hero photo is the img in div.et_post_meta_wrapper. Author is span.author.vcard 'Manitoba Chicken'.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content"
+  ],
+  "rows": "h3:-soup-contains('Ingredient') ~ p:has(~ h3:-soup-contains('Preparation'))",
+  "split_br": true,
+  "heading_regex": "^([^:]{2,60}):\\s*$",
+  "skip": "^\\s*\\*{0,2}\\s*Notes?\\s*:\\s*\\S",
+  "skip_groups": "^Notes?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content h3:-soup-contains('Preparation') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-information p:has(> strong:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves:?\\s*(?:Serves\\s+)?"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-information p:has(> strong:-soup-contains('Preparation Time'))"
+   ],
+   "strip": "^\\s*Preparation Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-information p:has(> strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-information p:has(> strong:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.et_post_meta_wrapper img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-content p:is(:-soup-contains('ecipe courtesy'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe by'), :-soup-contains('ecipe created by'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe courtesy of|[Aa]dapted from|[Rr]ecipe from|[Rr]ecipe (?:created )?by)\\s*:?\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "latonnellehotel.com",
+ "version": 1,
+ "notes": "Cooked plugin (cp_recipe). Ingredients are div.cooked-single-ingredient inside div.cooked-recipe-ingredients; headings are div.cooked-heading (138 of 138 pages carry headings, often only 'Ingredients:'). The servings widget prints the plugin default 'Yields 1 Serving' on 3 of 3 probed pages, including a page whose heading says 'For 8 people'; servings is taken from a heading naming people/persons only. No author shown on 3 of 3 inspected pages (JSON-LD 'webmaster' only). Photo in div.cooked-post-featured-image on 136 of 138 pages; method images are the hotel logo.",
+ "ingredients": {
+  "scope": [
+   "div.page-content > div.cooked-recipe-ingredients, div.page-content > div.cooked-recipe-directions"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient, div.cooked-dir-content p:-soup-contains('•')",
+  "headings": "div.cooked-single-ingredient.cooked-heading, div.cooked-recipe-directions div.cooked-heading:has(~ div p:-soup-contains('•'))",
+  "split_br": true,
+  "skip": "^<span title=",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "div.page-content > div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.cooked-recipe-ingredients .cooked-heading:-soup-contains('people')",
+    "div.cooked-recipe-ingredients .cooked-heading:-soup-contains('persons')"
+   ],
+   "strip": "^\\(?\\s*(?:For|Pour)\\s+|\\s*:?\\)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category"
+   ],
+   "strip": "^Cat[ée]gorie\\s*"
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

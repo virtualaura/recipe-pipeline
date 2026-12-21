@@ -1,0 +1,68 @@
+{
+ "domain": "shiftsetgo.com",
+ "version": 1,
+ "notes": "Next.js site, 191 pages, all /recipes/ pages. Hero div.relative.z-10 holds breadcrumb, category link, h1 and a meta row (stage, 'Prep: N minutes', 'Cook: N minutes', 'Serves N'). Recipe card is div.mb-10 blocks with h2 Ingredients / Instructions / Tips. Ingredient rows are li; group headings (e.g. 'Cookies', 'Icing' on healthy-christmas-cookies-with-icing) are plain li with no distinguishing markup, so they stay rows. No author, no image credit shown; 'Yield' only in scripts.",
+ "ingredients": {
+  "scope": [
+   "div.mb-10:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.mb-10:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.mb-10 div.rounded-xl img.object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.mb-10 div.rounded-xl img.object-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.relative.pt-32 div.relative.z-10 > :nth-child(4) > :-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.relative.pt-32 div.relative.z-10 > :nth-child(4) > :-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "section.relative.pt-32 div.relative.z-10 > :nth-child(4) > :-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.relative.pt-32 div.relative.z-10 > :nth-child(2)"
+   ]
+  }
+ }
+}

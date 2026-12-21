@@ -1,0 +1,81 @@
+{
+ "domain": "friendscookbook.com",
+ "version": 1,
+ "notes": "Custom 2012 recipe-sharing site, no JSON-LD on 656 pages; microdata spans. Ingredients are flat span[itemprop=ingredients] siblings inside div.recipe.box after an h3 'Ingredients'; no group heading elements, but 10 of 656 pages have 'For the X:' heading rows inside the ingredient spans. div.aboutcontainer holds category (p.category), author (a[itemprop=author]), date, prep/cook times, and 'Serves N'. div.imagecontainer img is the recipe photo, or the placeholder images/recipe-300x225.png on 244 of 656 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe.box"
+  ],
+  "rows": "span[itemprop=ingredients]",
+  "heading_regex": "^\\s*(For (?:the )?[^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe.box span[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.aboutcontainer a[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.aboutcontainer p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "div.aboutcontainer span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.aboutcontainer span[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.imagecontainer img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.imagecontainer img[src*='/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.aboutcontainer p.category a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

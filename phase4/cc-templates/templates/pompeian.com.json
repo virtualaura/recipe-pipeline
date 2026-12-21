@@ -1,0 +1,74 @@
+{
+ "domain": "pompeian.com",
+ "version": 1,
+ "notes": "Elementor brand site, no recipe plugin, no Recipe JSON-LD. Ingredients in div.ingredients-content: an h3 INGREDIENTS label, then p elements, usually one p split by <br> (homemade-gyoza), sometimes one p per row; h4 group headings on 3 of 307 pages (pumpkin-chia-olive-oil-cake); colon lines 'For the sauce:' as group headings on about 20 pages (cacio-e-pepe-chicken). Method in div.preparation-content (306 of 307 pages). Stats in p.recipe_stats ('Prep time: 20 mins', 'Servings: 8'). No img element carries the recipe photo in saved HTML; og:image is the only photo source, 8 of 307 pages point it at an 'opendocument' PNG, dropped. No author byline, no image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-content"
+  ],
+  "rows": "p, li",
+  "headings": "h4, h5",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d:]{2,50}):\\s*$",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.preparation-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Pompeian$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content",
+   "drop": "opendocument|site_logo"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.recipe_stats:-soup-contains('Serving')",
+    "p.recipe_stats:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*(?:Servings|Yields?)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p.recipe_stats:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep(?:aration)? time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "p.recipe_stats:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook(?:ing)? time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "p.recipe_stats:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total time\\s*:\\s*"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

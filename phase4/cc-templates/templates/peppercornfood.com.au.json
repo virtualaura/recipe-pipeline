@@ -1,0 +1,81 @@
+{
+ "domain": "peppercornfood.com.au",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD. Recipe card is div.content-text: h3 title, h4 time/serves line, then two div.content-column.one_half columns (ingredients, preparation). Rows are li, bullet p lines (4 pages) or br-joined li lines; 78 of 78 pages give rows on try. No author byline, image credit or source on 78 of 78 pages.",
+ "ingredients": {
+  "scope": [
+   "div.content-text > div.content-column.one_half:first-of-type"
+  ],
+  "rows": "li:not(:has(li)), p:not(:has(li)):not(li p)",
+  "split_br": true,
+  "row_strip": "^\\s*[•·]\\s*",
+  "skip": "^\\s*$",
+  "heading_regex": "^([A-Z][^:]{1,40}):\\s*$",
+  "headings": ":is(h1, h2, h3, h4, h5, h6, p strong, p b):not(:-soup-contains('ngredients')):not(:-soup-contains('NGREDIENTS'))"
+ },
+ "method": {
+  "css": [
+   "div.content-text > div.content-column.one_half:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.content-text > h3"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.content-text > h4:-soup-contains('Prep')"
+   ],
+   "strip": "^.*?Prep\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.content-text > h4:-soup-contains('Cook')"
+   ],
+   "strip": "^.*?Cook\\s*|\\s*\\|.*$"
+  },
+  "servings": {
+   "css": [
+    "div.content-text > h4"
+   ],
+   "strip": "^.*?Serves\\s*|^.*?Makes\\s*",
+   "drop": "^(?!.*\\d).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.content-text > h4"
+   ],
+   "strip": "\\s*\\|.*$",
+   "drop": "^(?:Prep|Cook|Serves|Makes).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.content-img img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

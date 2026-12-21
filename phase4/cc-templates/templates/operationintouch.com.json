@@ -1,0 +1,63 @@
+{
+ "domain": "operationintouch.com",
+ "version": 3,
+ "notes": "Unilever-hosted recipe site, no known platform. Ingredients are li rows in div.ingredients ol (4 of 4 probed pages); group headings are li rows ending in ':' (e.g. 'STRANGEWICHES:'). Method in div.recipe-directions-wrapper. Photo in figure.pull-left img (assets.unileversolutions.com). Times in span.preparationTime_value / span.cookingTime_value; servings in span.yield_value_display. No author or image credit shown. 125 of 1867 pages have no recipe photo (og:image is the site logo; only a sign-up widget figure), so og:image is not used.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "ol > li",
+  "heading_regex": "^\\s*([A-Za-z][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-description h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.yield_value_display"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.preparationTime_value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.cookingTime_value",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "image_url": {
+   "css": [
+    "div.myRecipeDetail figure.pull-left img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.myRecipeDetail figure.pull-left img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

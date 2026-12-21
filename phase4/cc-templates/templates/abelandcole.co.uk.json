@@ -1,0 +1,77 @@
+{
+ "domain": "abelandcole.co.uk",
+ "version": 1,
+ "notes": "Custom Abel & Cole recipe pages (3030), no JSON-LD. Ingredients are one flat li[itemprop=ingredients] list in div.ingredients ul; group headings are li rows starting 'For ' on 42 of 3030 pages. Method in div.recipe-method-text; main photo img.img-main in div.recipe-img (144 of 150 tried pages); author in div[itemprop=author] (2700 of 3030 pages, absent on the rest); yield span[itemprop=recipeYield]; total time time[itemprop=totalTime]; prep/cook in div.more-info text ('Prep: x | Cook: y' or 'x (prep) | y (cooking)'). Image credit shown only once in 3030 pages, in div.more-info ('Recipe & images by ...').",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^(For (?:the )?[^:]{1,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[itemprop=author]",
+    "div.author",
+    "div.more-info:-soup-contains('Recipe & images by')"
+   ],
+   "strip": "^Recipe & images by\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.more-info:-soup-contains('Prep:')",
+    "div.more-info:-soup-contains('(prep)')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*\\(prep\\).*$|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.more-info:-soup-contains('Cook:')",
+    "div.more-info:-soup-contains('(cooking)')"
+   ],
+   "strip": "^.*?Cook:\\s*|^.*\\|\\s*|\\s*\\(cook\\w*\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-img img.img-main"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-img img.img-main"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.more-info:-soup-contains('images by')"
+   ],
+   "strip": "^.*?images by\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

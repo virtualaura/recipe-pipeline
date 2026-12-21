@@ -1,0 +1,78 @@
+{
+ "domain": "buywesteatbest.org.au",
+ "version": 1,
+ "notes": "Custom WordPress theme. Ingredients in aside section.recipe__ingredients, one div.recipe__ingredients-group per group, heading in button.recipe__ingredients-group--title (second span; first span is visually-hidden). Author is printed only in the method intro as '(This recipe was created by X for Y)'; the JSON-LD author 'Julie Hosking' is not shown. Servings printed in the method intro ('Serves 4', 'Makes 2 smoothies'). Prep and cook times in div.recipe__video-card__meta.",
+ "ingredients": {
+  "scope": [
+   "section.recipe__ingredients"
+  ],
+  "rows": "div.recipe__ingredients-group ul li",
+  "headings": "button.recipe__ingredients-group--title > span:not(.visually-hidden):not(.icon)"
+ },
+ "method": {
+  "css": [
+   "section.recipe__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.recipe picture img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.recipe picture img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "section.recipe__content p:-soup-contains('created by')",
+    "section.recipe__content p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?(?:created by|Recipe by)\\s+|\\s+(?:for|and supplied|from|with)\\b.*$|\\s*[).,].*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.recipe__content p:-soup-contains('Serves ')",
+    "section.recipe__content p:-soup-contains('Makes ')"
+   ],
+   "strip": "^.*?\\b(?=Serves |Makes )|\\s*[.)(;,].*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__video-card__meta__preparation-time"
+   ],
+   "strip": "^Preparation\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__video-card__meta__cooking-time"
+   ],
+   "strip": "^Cooking\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "recipe_source": {
+   "css": [
+    "section.recipe__content p:-soup-contains('supplied by')",
+    "section.recipe__content p:-soup-contains('Recipe by'):-soup-contains(' from ')"
+   ],
+   "strip": "^.*?(?:supplied by|Recipe by .*? from)\\s+|\\s*[).].*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

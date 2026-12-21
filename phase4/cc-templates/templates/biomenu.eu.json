@@ -1,0 +1,52 @@
+{
+ "domain": "biomenu.eu",
+ "version": 1,
+ "notes": "Webshop (unas) recipe pages; no JSON-LD on 57 of 57 pages. Recipe card is div.w-recipe: intro, title heading, an 'Ingredients (...)' heading (h3 or h4), ul lists with optional h4 group headings, then a 'Preparation...' heading and method paragraphs, then product carousel outside the card. No author, servings element, times or photo credit shown on sampled pages; servings only inside the Ingredients heading text.",
+ "ingredients": {
+  "scope": [
+   "div.w-recipe"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p):-soup-contains('Ingredients', 'ingredients:', 'ingredients (') ~ ul:not(:is(h2,h3,h4,h5,p):-soup-contains('Preparation') ~ ul) > li, :is(h2,h3,h4,h5):-soup-contains('Ingredients'):not(:has(~ ul)) ~ p:not(:-soup-contains('Preparation')):not(:is(h2,h3,h4,h5,p):-soup-contains('Preparation') ~ p)",
+  "headings": ":is(h2,h3,h4,h5):-soup-contains('Ingredients', 'ingredients:', 'ingredients (') ~ :is(h3,h4,h5):not(:-soup-contains('Preparation')):not(:is(h2,h3,h4,h5,p):-soup-contains('Preparation') ~ *), :is(h3,h4,h5):-soup-contains('ingredients:', 'ingredients ('), :is(h2,h3,h4,h5):-soup-contains('Ingredients'):has(~ ul) ~ p:not(:-soup-contains('Preparation')):not(:is(h2,h3,h4,h5,p):-soup-contains('Preparation') ~ p)"
+ },
+ "method": {
+  "css": [
+   "div.w-recipe :is(h2,h3,h4,h5):-soup-contains('Preparation') ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main#main div.main__title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.w-recipe p.w-guide-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.w-recipe p.w-guide-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.w-recipe :is(h2,h3,h4,h5):-soup-contains('Ingredients (')"
+   ],
+   "strip": "^Ingredients\\s*\\(\\s*|\\)\\s*:?\\s*$"
+  }
+ }
+}

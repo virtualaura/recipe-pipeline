@@ -1,0 +1,68 @@
+{
+ "domain": "anitasrecipes.com",
+ "version": 2,
+ "notes": "Custom ASP.NET site, div#recipe. Ingredients are li in ul.unstyled inside div.col-sm-8.col-md-9; each li is an amount span plus a food span. Group headings are li with a blank amount span and a food span ending in ':' (pasta-salad 'Dressing:'). Method is the last div child of the left column. Photo is img[itemprop=photo] /Content/Images/Recipes/; some pages have no photo (pasta-salad). No author shown on page; 'Adapted from' is a source credit. Servings in right column div.",
+ "ingredients": {
+  "scope": [
+   "div#recipe div.col-sm-8.col-md-9"
+  ],
+  "rows": "ul.unstyled > li",
+  "heading_regex": "^\\s*([^:]{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#recipe div.col-sm-8.col-md-9 > div:last-child"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1.Impress"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#recipe div.col-sm-4.col-md-3 > div:-soup-contains('serving')"
+   ],
+   "take": "tight"
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=photo][src*='/Content/Images/Recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=photo][src*='/Content/Images/Recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div#recipe div.col-sm-8.col-md-9 div:-soup-contains('Adapted from'):not(:has(div))"
+   ],
+   "take": "tight",
+   "strip": "^\\s*Adapted from\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#recipe a[href*='/recipes/category/']"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

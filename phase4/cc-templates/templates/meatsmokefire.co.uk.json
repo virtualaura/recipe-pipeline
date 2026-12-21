@@ -1,0 +1,55 @@
+{
+ "domain": "meatsmokefire.co.uk",
+ "version": 2,
+ "notes": "Divi builder pages, no JSON-LD (495 of 495). Ingredients sit in an et_pb_text module whose first child heading is 'Ingredients' (454 pages) or 'INGREDIENTS' (28), with ul li rows and p group headings; method is the next module (ol). Name is h1.et_pb_slide_title on 484 pages, other h1 on 10. Photo is og:image (the slider background). No author, servings or photo credit on 3 of 3 inspected pages. 3 pages with no rows: listing pages such as /recipes/vegetables/.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_text:has(> div.et_pb_text_inner > :is(h1,h2,h3,h4,h5,h6,p):first-child:is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))):has(li)"
+  ],
+  "rows": "li",
+  "headings": ":is(h2,h3,h4,h5,h6,p,strong):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS'))",
+  "skip_groups": "(?i)^\\s*equipment"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_text:has(> div.et_pb_text_inner > :first-child:is(:-soup-contains('Method'),:-soup-contains('METHOD')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.et_pb_slide_title",
+    "h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_text_inner :is(p,h2,h3,h4,h5,h6,strong,span):-soup-contains-own('Serves'):not(:has(*:-soup-contains('Serves')))"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "div.et_pb_fullwidth_image img[alt]:not([alt=''])",
+    "div.et_pb_column_2_3 span.et_pb_image_wrap img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

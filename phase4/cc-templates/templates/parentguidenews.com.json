@@ -1,0 +1,57 @@
+{
+ "domain": "parentguidenews.com",
+ "version": 1,
+ "notes": "253 saved pages, two layouts: wpzoom recipe card (77 pages, span.wpzoom-rcb-ingredient-name, group titles in strong.ingredient-item-group-title) and plain WordPress content (176 pages) where an h3/h4 'Ingredients' heading is followed by <p> blocks split at <br> or a <ul>, up to the next heading (Directions/Instructions/Yield); 2 pages use a <p> 'Ingredients:' line followed by a <ul>. Recipe photo is the background-image of div.page-cover; 153 of 253 pages have an empty url() there and no other recipe photo (og:image is the site logo), so image_url is absent on those. Author is span.entry-author in div.entry-meta; 'Unattributed' is dropped. meta author (Kristen Aversano) is a site account not shown on the page and is not used. No image credit seen on sampled pages. Servings from the 'Yield' heading paragraph, the wpzoom Servings detail, or the recipe-info Servings column.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "span.wpzoom-rcb-ingredient-name, div.entry-content > :is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ p:not(div.entry-content > :is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ :is(h2,h3,h4,h5) ~ p), div.entry-content > :is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ ul:not(div.entry-content > :is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ :is(h2,h3,h4,h5) ~ ul) > li, div.entry-content > p:-soup-contains('ngredients:') + ul > li",
+  "headings": "strong.ingredient-item-group-title",
+  "heading_regex": "^((?:For|To make) (?:the )?[^:]{1,40}):\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "ul.directions-list",
+   "div.entry-content > :is(h2,h3,h4,h5):is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method')) ~ :is(p, ol, ul):not(div.entry-content > :is(h2,h3,h4,h5):is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method')) ~ :is(h2,h3,h4,h5) ~ *)",
+   "div.entry-content > p:-soup-contains('ngredients:') + ul ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-meta span.entry-author"
+   ],
+   "drop": "^\\s*Unattributed\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.page-cover[style*='url(http']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > :is(h2,h3,h4,h5):-soup-contains('Yield') + p",
+    "div.recipe-info div.wp-block-column:has(strong:-soup-contains('Servings')) > p:not(:has(strong))",
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.cats-tags a[rel~='category']:not(:-soup-contains('Recipes'))"
+   ],
+   "many": true
+  }
+ }
+}

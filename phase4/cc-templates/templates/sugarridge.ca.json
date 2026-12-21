@@ -1,0 +1,56 @@
+{
+ "domain": "sugarridge.ca",
+ "version": 1,
+ "notes": "WordPress (understrap) posts with no recipe plugin and no JSON-LD on 52 of 52 pages; the recipe is free text in div.entry-content div.insideWrapper. Ingredient layouts seen: ul > li lists (thai-mushroom-kale-soup), one p per line (raw-balls-of-bliss), p with <br> lines (kitchari), a blockquote (chocolate-raspberry-brownies), and pages with no Ingredients heading (apple-oatmeal-pancakes, lemon-tahini-dressing). Rows are taken after a p/h heading containing 'Ingredients' and stop at a heading containing Instructions/Preparation/Method/Directions; lists after Notes/Modifications/Tip headings and lists before the Ingredients heading are excluded. Author is the byline span.author (adminteam or Liz Frost) on every page. Photo is the featured image div.imageWrapp img.wp-post-image on 52 of 52 pages; no image credit, times or category shown. Servings only as a 'Serves'/'Makes' paragraph on about 9 of 50 pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content div.insideWrapper"
+  ],
+  "rows": "ul:not(:is(p, h2, h3, h4, h5, h6):is(:-soup-contains('Notes'), :-soup-contains('Modifications'), :-soup-contains('Tip'), :-soup-contains('Instructions'), :-soup-contains('Preparation'), :-soup-contains('Method'), :-soup-contains('Directions')):not(:has(br)) ~ ul):not(:has(~ :is(p, h2, h3, h4, h5, h6):is(:-soup-contains-own('Ingredients'), :has(strong:-soup-contains('Ingredients')), :has(b:-soup-contains('Ingredients'))))) > li, :is(p, h2, h3, h4, h5, h6):is(:-soup-contains-own('Ingredients'), :has(strong:-soup-contains('Ingredients')), :has(b:-soup-contains('Ingredients'))) ~ p:not(:is(p, h2, h3, h4, h5, h6):is(:-soup-contains('Instructions'), :-soup-contains('Preparation'), :-soup-contains('Method'), :-soup-contains('Directions')):not(:has(br)) ~ p):not(:is(:-soup-contains('Instructions'), :-soup-contains('Preparation'), :-soup-contains('Method'), :-soup-contains('Directions')):not(:has(br))), :is(p, h2, h3, h4, h5, h6):is(:-soup-contains-own('Ingredients'), :has(strong:-soup-contains('Ingredients')), :has(b:-soup-contains('Ingredients'))) ~ blockquote:not(:is(p, h2, h3, h4, h5, h6):is(:-soup-contains('Instructions'), :-soup-contains('Preparation'), :-soup-contains('Method'), :-soup-contains('Directions')):not(:has(br)) ~ blockquote) > p, div.insideWrapper:not(:has(:is(p, h2, h3, h4, h5, h6):is(:-soup-contains-own('Ingredients'), :has(strong:-soup-contains('Ingredients')), :has(b:-soup-contains('Ingredients'))))) > p:is(:has(~ ol), :has(br))",
+  "headings": ":is(p, h2, h3, h4, h5, h6):is(:-soup-contains-own('Ingredients'), :has(strong:-soup-contains('Ingredients')), :has(b:-soup-contains('Ingredients')))",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:\\d]{2,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content div.insideWrapper ol",
+   "div.entry-content div.insideWrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.byline span.author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.imageWrapp img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.imageWrapp img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.insideWrapper > p:-soup-contains-own('Serves')",
+    "div.insideWrapper > p:-soup-contains-own('Makes')"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

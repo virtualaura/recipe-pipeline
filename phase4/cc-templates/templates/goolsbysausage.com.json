@@ -1,0 +1,78 @@
+{
+ "domain": "goolsbysausage.com",
+ "version": 1,
+ "notes": "Cooked plugin (cp_recipe) on 54 of 54 pages. The card is printed twice: div.entry-content > div.cooked-recipe-ingredients and a copy inside div.cooked-panel (fullscreen mode); scope takes the entry-content child only. Group headings div.cooked-heading inside the ingredient list on some pages (sausage-and-mushroom-lasagna 'For the Sauce'). Times in span.cooked-prep-time/cook-time/total-time on 20 of 54 pages; no servings on 54 of 54; no visible author (GS-Admin is JSON-LD only) on 54 of 54; no image credit. Recipe photo img.wp-post-image in div.cooked-post-featured-image on 54 of 54. 'Recipe from the Goolsby family.' in the method on 5 of 54.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-single-ingredient, div.cooked-heading",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img.wp-post-image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content span.cooked-prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content span.cooked-cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content span.cooked-total-time"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > div.cooked-recipe-directions p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^\\s*Recipe from\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  }
+ }
+}

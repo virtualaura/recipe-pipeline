@@ -1,0 +1,75 @@
+{
+ "domain": "organicvalley.coop",
+ "version": 1,
+ "notes": "Next.js site with CSS-module class names (RecipeIngredients-module..., RecipeDirections-module..., RecipeTiming-module...). 237 of 238 saved pages carry li.__ingredientItem rows; 1 page (/recipes) is the listing and gives no rows. No ingredient group heading class found on 238 pages (count of sectionTitle/subhead/group markers = 0). Author is button#recipe_author; absent on some pages (raspberry-lemon-parfaits). Times sit in div.__mobileList children labelled Prep, Cook, Chill/Freeze, Total; servings in div.__servingsInner, sometimes with a per-serving size in parentheses. Recipe photo is the Sanity CDN og:image. No photo credit, recipe source or book notice markers found.",
+ "ingredients": {
+  "scope": [
+   "section[class*='RecipeIngredients-module'], div[class*='RecipeIngredients-module'][class*='__container']"
+  ],
+  "rows": "li[class*='__ingredientItem']"
+ },
+ "method": {
+  "css": [
+   "li[class*='RecipeDirections-module'][class*='__step']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[class*='RecipeDetailPage-module'][class*='__title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "button#recipe_author span[class*='__name']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[class*='RecipeTiming-module'][class*='__servingsInner']"
+   ],
+   "strip": "\\s*\\(.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div[class*='__mobileList'] > *:-soup-contains('Prep')"
+   ],
+   "strip": "\\s*Prep$"
+  },
+  "cook_time": {
+   "css": [
+    "div[class*='__mobileList'] > *:-soup-contains('Cook')"
+   ],
+   "strip": "\\s*Cook$"
+  },
+  "additional_time": {
+   "css": [
+    "div[class*='__mobileList'] > *:is(:-soup-contains('Chill'), :-soup-contains('Freeze'))"
+   ],
+   "strip": "\\s*(?:Chill|Freeze)$"
+  },
+  "total_time": {
+   "css": [
+    "div[class*='__mobileList'] > *:-soup-contains('Total')"
+   ],
+   "strip": "\\s*Total$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='cdn.sanity.io']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ol[class*='__breadcrumbList'] li:last-child a",
+    "ol[class*='__breadcrumbList'] li:last-child"
+   ],
+   "strip": "^>\\s*"
+  }
+ }
+}

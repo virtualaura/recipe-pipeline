@@ -1,0 +1,77 @@
+{
+ "domain": "healthydudley.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 120 of 120 pages. Ingredients are plain <p> blocks with <br> lines inside the div.mb-12 after the 'Ingredients' title; group headings are their own <p> lines ('For the spice mix (masala)', 'To serve:'), 'For the ' on 8 of 120 pages. A 'Nutritional Data' prose <p> follows the list on 5 of 120 pages. Prep, cook time and servings are span-labelled divs on 120 of 120 pages. Recipe photo in div.relative.mb-5 on 107 of 120 pages. No author, credit, source or book shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.mb-12:has(> p:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p:not([class]):not(:-soup-contains('Nutritional Data'))",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?|To serve|To garnish|To decorate|Topping|Filling|Sauce|Dressing|Marinade)[^0-9]{0,50}?)\\s*:?\\s*$",
+  "continuation": "^pieces\\b"
+ },
+ "method": {
+  "css": [
+   "div.mb-16:has(> p:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "nav.flex.mb-5 li:last-child a",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Healthy Dudley$"
+  },
+  "image_url": {
+   "css": [
+    "div.relative.mb-5 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.relative.mb-5 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div:has(> span:-soup-contains('Servings:'))"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> span:-soup-contains('Preparation Time:'))"
+   ],
+   "strip": "^\\s*Preparation Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> span:-soup-contains('Cooking Time:'))"
+   ],
+   "strip": "^\\s*Cooking Time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

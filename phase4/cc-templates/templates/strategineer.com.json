@@ -1,0 +1,58 @@
+{
+ "domain": "strategineer.com",
+ "version": 1,
+ "notes": "Hugo-style static site, no JSON-LD on 52 of 52 pages. Ingredients are li.ingredient-list-item in one flat ul inside div.col on 52 of 52 pages; no group headings found (h2 is only 'Notes'). A separate 'Tools' list (ul.post-bullet-list in div.col.print-display-none) is equipment and is not in scope. Name in a.p-name. Photo img.img-fluid (/recipes/<slug>/thumbnail.jpg) on some pages only; others have only the favicon avatar. Servings in a div 'Serves N'. No times. Author is the persona in div.author-blurb ('Name's Strat; ...') on every page.",
+ "ingredients": {
+  "scope": [
+   "div.col:has(> ul > li.ingredient-list-item)"
+  ],
+  "rows": "li.ingredient-list-item"
+ },
+ "method": {
+  "css": [
+   "ol:has(> li.recipe-step-item)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "a.p-name",
+    "meta[property='og:title']"
+   ],
+   "strip": "^Strat's Recipes - "
+  },
+  "image_url": {
+   "css": [
+    "img.img-fluid[src*='/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.d-flex.justify-content-center.print-display-none:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "p.tag"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [
+    "div.author-blurb a"
+   ],
+   "strip": "^Name's\\s+|\\s*;.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "domain": "honestcooking.com",
+ "version": 1,
+ "notes": "WordPress + Tasty Recipes card on 167 of 167 saved pages (wprm markup string also present). Post h1 is h1.cs-entry__title; card title h2.tasty-recipes-title. Post byline span.cs-meta-author-name can differ from the card Author line.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4, h3, p",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.cs-entry__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".cs-entry__header-content span.cs-meta-author-name, .tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "strip": "^(?!.*\\breprinted\\s+from\\s).*$|^.*?\\breprinted\\s+from\\s+(the\\s+)?|\\s+cookbook\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

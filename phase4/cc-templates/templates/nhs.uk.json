@@ -1,0 +1,80 @@
+{
+ "domain": "nhs.uk",
+ "version": 1,
+ "notes": "NHS Healthier Families recipes. Ingredients in div.bh-recipe-instructions > ... div.nhsuk-grid-column-one-third ul li; method in div.bh-recipe-instructions__method. Hero photo in div.bh-recipe__image img. Prep/Cook/Serves in the second p of div.bh-recipe__description. No author, credit, source or book shown.",
+ "ingredients": {
+  "scope": [
+   "div.bh-recipe-instructions div.nhsuk-grid-column-one-third"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, p > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div.bh-recipe-instructions__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.bh-recipe h1"
+   ],
+   "strip": "\\s+recipe$"
+  },
+  "image_url": {
+   "css": [
+    "div.bh-recipe__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.bh-recipe__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.bh-recipe__description p:-soup-contains('Serves')",
+    "div.bh-recipe__description p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?:Serves|(?=Makes))\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.bh-recipe__description p:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*(?:\\||Cook:|Set:|Serves|Makes).*$"
+  },
+  "additional_time": {
+   "css": [
+    "div.bh-recipe__description p:-soup-contains('Set:')"
+   ],
+   "strip": "^.*?Set:\\s*|\\s*(?:\\||Cook:|Serves|Makes).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.bh-recipe__description p:-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s*(?:\\||Serves|Makes).*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

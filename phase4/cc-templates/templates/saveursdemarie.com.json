@@ -1,0 +1,69 @@
+{
+ "domain": "saveursdemarie.com",
+ "version": 1,
+ "notes": "WordPress theme (Uncode), no recipe plugin, no JSON-LD. Recipe is plain post HTML: p servings, h2 Ingrédients, p blocks of br-separated lines with bold amounts, h2 Préparation, p method. Group headings are bold lines ending in a colon inside the ingredient p. Préparation is h2 on 108 of 133 pages and a bold p on 25. Yield is the p just before h2 Ingrédients on 133 of 133 (portions, douzaines, biscuits). No photo credit, 'Source', 'Inspiré', 'Recette de', 'livre' or 'Photo' text on 133 of 133 pages.",
+ "ingredients": {
+  "scope": [
+   "div.post-content div.row-parent:has(> h2)"
+  ],
+  "rows": "h2:-soup-contains('Ingr') ~ p:not(h2:-soup-contains('Prépar') ~ p):not(p:has(> strong:-soup-contains('Préparation'))):not(p:has(> strong:-soup-contains('Préparation')) ~ p)",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d:][^:]{0,50}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.post-content h2:-soup-contains('Prépar') ~ p",
+   "div.post-content p:has(> strong:-soup-contains('Préparation')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-info div.author-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.post-content div.row-parent > p:has(+ h2:-soup-contains('Ingr'))"
+   ],
+   "drop": "^.{60,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-media div.t-entry-visual-cont img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-media div.t-entry-visual-cont img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-info div.category-info a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

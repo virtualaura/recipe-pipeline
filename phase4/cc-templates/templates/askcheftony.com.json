@@ -1,0 +1,84 @@
+{
+ "domain": "askcheftony.com",
+ "version": 2,
+ "notes": "Custom WordPress recipe post type. Ingredients are li.ingr-item in ul#recipe-ingredients inside section#act-recipe-ingredients (one flat list, no group headings on sampled pages). Steps in section#act-recipe-steps. Hero photo in div.act-recipe-hero-shell. Visible author is div#print-credit 'Recipe from Ask Chef Tony'; 'Chef Tony Negroni' appears only in head meta. Prep/Cook/Total/Serves in div.act-recipe-glance__fact. No cuisine or category field; the Savoroid figcaption is a mascot caption, not taken.",
+ "ingredients": {
+  "scope": [
+   "ul#recipe-ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "section#act-recipe-steps ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#print-credit"
+   ],
+   "strip": "^Recipe from\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.act-recipe-glance__fact:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "div.act-recipe-glance__fact:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s+"
+  },
+  "cook_time": {
+   "css": [
+    "div.act-recipe-glance__fact:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook\\s+"
+  },
+  "total_time": {
+   "css": [
+    "div.act-recipe-glance__fact:-soup-contains('Total')"
+   ],
+   "strip": "^Total time\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.act-recipe-hero-shell img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.act-recipe-hero-shell img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

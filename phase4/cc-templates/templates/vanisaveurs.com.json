@@ -1,0 +1,65 @@
+{
+ "domain": "vanisaveurs.com",
+ "version": 1,
+ "notes": "WordPress + Elementor, French, no JSON-LD on 65 of 65 pages. Ingredients are free-form markup (li, p or div lines, '– ' prefixes) in Elementor text-editor widgets; the first contains 'Ingrédients'; further groups can sit in a sibling column of the same section (cornes-de-gazelle), so scope is the innermost section; the method widget carries class recette-prepa and is excluded. On some pages the method follows in the same widget after a 'Préparation' line, dropped through skip_groups. Group headings are 'Pour la ...:' lines. Title is the single Elementor heading (no h1 on 65 of 65), often ending 'Par <blogger>'; that blogger is captured as a second author next to the byline VaniSaveurs. Servings only where the Ingrédients line says 'pour N ...' (11 of 65).",
+ "ingredients": {
+  "scope": [
+   "section:has(div.elementor-widget-text-editor:-soup-contains('ngrédients')):not(:has(section div.elementor-widget-text-editor:-soup-contains('ngrédients')))",
+   "div.elementor-widget-wrap:has(> div.elementor-widget-text-editor:-soup-contains('ngrédients'))",
+   "div.elementor-widget-text-editor:-soup-contains('ngrédients')"
+  ],
+  "rows": "div.elementor-widget-text-editor:not(.recette-prepa) :is(li, p:not(li p), div:not(.elementor-widget-container):not(:has(div, p, li)))",
+  "split_br": true,
+  "skip": "^(?i:ingr[ée]dients?)\\s*:?\\s*$",
+  "heading_regex": "^((?:Pour|Préparation|Pr[ée]paration)\\b[^:]{0,60}?)\\s*:?\\s*$",
+  "skip_groups": "^Pr[ée]paration",
+  "row_strip": "^\\s*[–—•\\-]+\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recette-prepa"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".elementor-widget-heading .elementor-heading-title"
+   ],
+   "strip": "\\s+[Pp]ar\\s+.*$"
+  },
+  "author_name": {
+   "css": [
+    "span.author-name[itemprop=name], .elementor-widget-heading .elementor-heading-title:-soup-contains('Par ')"
+   ],
+   "strip": "^.*\\s[Pp]ar\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-text-editor :is(p, div, span, strong):not(:has(p, div, li, ul, br)):-soup-contains('Ingrédients'):-soup-contains('pour ')"
+   ],
+   "strip": "^.*?Ingr[ée]dients\\s*:?\\s*(?:pour\\s+)?",
+   "drop": "^\\D*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

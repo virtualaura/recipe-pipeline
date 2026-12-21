@@ -1,0 +1,83 @@
+{
+ "domain": "theenglishgarden.co.uk",
+ "version": 1,
+ "notes": "Gatsby magazine site, 57 saved pages, no recipe plugin, JSON-LD on 8. Two layouts: a structured card (div.mb-5 with h2 Ingredients > div.test, Overview with Prep Time/Cook Time/Serves) and free article text in div.cmc-content-text where an Ingredients marker (p b, h2 or h3) is followed by ul lists or plain p lines, ended by a Method marker or the next heading. Group headings are the p/h3 before each ul, or 'For the ...' p lines. Promo lists ('Love Christmas?', 'You may also like', '... recipes') and method lists after a Method marker are excluded. try: 55 of 57 pages give rows, 2 without (grow guide and one other); servings 46/55, image_credit 47/55 (lead figcaption only when it carries Credit/Photo).",
+ "ingredients": {
+  "scope": [
+   "div.mb-5:has(> h2:-soup-contains('Ingredients')) > div.test",
+   "div.cmc-content-text"
+  ],
+  "rows": ":scope.test > ul.cmc-list-ul > li, :scope > :is(p,h2,h3,h4):-soup-contains('Ingredients') ~ ul.cmc-list-ul:not(:is(p,h2,h3,h4):-soup-contains('Method') + ul):not(:is(p,h2,h3,h4):is(:-soup-contains('Love '), :-soup-contains('You may also'), :-soup-contains('recipes')) + ul) > li, :scope:not(:has(> ul.cmc-list-ul)) > :is(h2,h3,h4,p:has(> b),p:has(> strong)):-soup-contains('ngredients') ~ p:not(:is(p,h2,h3,h4):-soup-contains('Method') ~ p):not(:-soup-contains('ngredients') ~ :is(h2,h3,h4):not(:-soup-contains('ngredients')) ~ p):not(:-soup-contains('Method')):not(:-soup-contains('Serves'))",
+  "continuation": "^Plus\\b",
+  "headings": ":scope > :is(p,h3,h4):has(+ ul.cmc-list-ul):not(:-soup-contains('Ingredients')):not(:-soup-contains('Serves')):not(:-soup-contains('Makes')):not(:-soup-contains('Method'))",
+  "heading_regex": "^((?:For|To make|To serve)\\b[^\\d,.]{0,50}?):?$",
+  "skip": "^(?:Extracted from|Recipe from|Recipes? (?:taken|adapted) from|Photography|Images?:)\\b|^(?:Cook|Meanwhile|To make|Add|Place|Heat|Put|Preheat|Mix|Stir|Bring|Serve|Using|Pour|Combine|Whisk)\\b(?=.{80,}).*\\.$"
+ },
+ "method": {
+  "css": [
+   "div.cmc-content-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.cmc-header-1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.cmc-header-5:-soup-contains('Author')"
+   ],
+   "strip": "^\\s*Author\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "p:has(> span:-soup-contains('Serves:'))",
+    "div.cmc-content-text > p:-soup-contains('Serves')",
+    "div.cmc-content-text > p:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p:has(> span:-soup-contains('Prep Time:'))"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "p:has(> span:-soup-contains('Cook Time:'))"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.block.lead img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.block.lead img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "figure.block.lead figcaption:-soup-contains('redit')",
+    "figure.block.lead figcaption:-soup-contains('Photo:')"
+   ],
+   "strip": "^.*?(?:Photo credit|Credit|Photo)\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.cmc-content-text p:-soup-contains('Extracted from')"
+   ],
+   "strip": "^.*?Extracted from\\s+|\\s+by\\s+.*$|\\s*\\(.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

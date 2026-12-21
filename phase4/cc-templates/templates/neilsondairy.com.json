@@ -1,0 +1,75 @@
+{
+ "domain": "neilsondairy.com",
+ "version": 1,
+ "notes": "Custom CMS (no plugin). Recipe card: div.ingredients holds one or more ul lists; group headings are p > strong ('Sauce', 'Cake', 'Shortbread Base') before each ul; bold product links inside li are not headings. Method in div.directions. Hero photo in div.recipe-overview > img: lazy data:-placeholder src with data-desktop-image on 74 of 166 pages, real src on the others; og:image equals the hero URL on both layouts, so it is taken only when the hero img exists. Prep/Total/Serving in div.recipe-summary dt/dd; no Cook time label seen. No author, photo credit, source or book markers on any of 166 pages ('Recipe by', 'Photo', 'courtesy', 'Adapted from', 'Source:', 'cookbook' 0 hits). 6 of 166 pages are product pages with no div.ingredients and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li, p:has(> strong)",
+  "headings": "p:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(div.recipe-overview > img) meta[property='og:image']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-overview > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-summary li:has(dt:-soup-contains('Serving')) dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary li:has(dt:-soup-contains('Prep')) dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-summary li:has(dt:-soup-contains('Cook')) dd"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-summary li:has(dt:-soup-contains('Total')) dd"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

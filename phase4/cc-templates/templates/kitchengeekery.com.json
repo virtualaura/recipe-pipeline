@@ -1,0 +1,80 @@
+{
+ "domain": "kitchengeekery.com",
+ "version": 1,
+ "notes": "Next.js site with microdata (wprm-derived). Ingredients sit in div.mb-6 blocks under the parent holding h2 'Ingredients': first block h2 + ul, optional extra blocks h3 ('Optional Ingredients') + ul whose li lack itemprop (victoria-sponge-cake, hummus-beiruti, pinto-bean-dip). Instructions are the div.mb-6[itemprop=recipeInstructions] sibling. Equipment is outside the div.mb-6 blocks. Hero photo is div.float-none img (itemprop=image on 75 of 136 pages, absent attribute on the rest). No visible author byline: itemprop=author 0 of 136 pages; 'Kitchen Geekery' appears only as a footer heading and logo. Image credit printed only as 'Photo: ...' in one page's text (grapefruit-givre).",
+ "ingredients": {
+  "scope": [
+   "div:has(> div.mb-6 > h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.mb-6:not([itemprop=recipeInstructions]) > ul > li",
+  "headings": "div.mb-6:not([itemprop=recipeInstructions]) > h3"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.yield[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.category[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.cuisine[itemprop=recipeCuisine]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.float-none img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.float-none img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "p:-soup-contains('Photo:')"
+   ],
+   "strip": "^.*?Photo:\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

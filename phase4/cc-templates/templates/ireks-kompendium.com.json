@@ -1,0 +1,52 @@
+{
+ "domain": "ireks-kompendium.com",
+ "version": 1,
+ "notes": "IREKS Compendium of Baking Technology (TYPO3, no JSON-LD). 40 of 145 saved pages are recipes under /en/recipes/ (all 40 carry section.pagenav-recipes and a 'Total weight' tfoot); the other 105 are technology articles. Each ingredient group is a div.frame-type-table with an h2 'Ingredients <group>' and a table.ce-table whose tbody rows are name | amount | unit and whose tfoot is 'Total weight'. Processing tables (no tfoot) are interleaved between ingredient tables. One recipe photo from /fileadmin/Bilder/. No author, servings, times or image credit on recipe pages.",
+ "ingredients": {
+  "scope": [
+   "body:has(section.pagenav-recipes)"
+  ],
+  "rows": "div.frame-type-table:has(table.ce-table > tfoot) table.ce-table > tbody > tr",
+  "headings": "div.frame-type-table:has(table.ce-table > tfoot) header h2"
+ },
+ "method": {
+  "css": [
+   "div.frame-type-table:not(:has(tfoot)) table.ce-table",
+   "div.frame-type-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "body:has(section.pagenav-recipes) div.frame-type-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "body:has(section.pagenav-recipes) div.frame-type-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

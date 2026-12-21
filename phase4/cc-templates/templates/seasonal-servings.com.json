@@ -1,0 +1,82 @@
+{
+ "domain": "seasonal-servings.com",
+ "version": 5,
+ "notes": "Recipe method is a series of step blocks under h2 'Preparation of ...'; each step has an h3 title and its own ingredient ul (div.space-y-2.md:order-2) with li rows of span amount + strong name; unquantified items share one li as a comma list. Hero photo img.md:h-96 on 832 of 1037 pages; no photo credit or time labels found on the domain (count).",
+ "ingredients": {
+  "scope": [
+   "div.mt-12.md\\:grid"
+  ],
+  "rows": "div.space-y-2.md\\:order-2 li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.mt-12.md\\:grid"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-hero-info span.font-bold:-soup-contains('Ingredients for')"
+   ],
+   "strip": "^Ingredients for\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "p.recipe-times span:-soup-contains('Preparation')"
+   ],
+   "strip": "^Preparation\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "p.recipe-times span:-soup-contains('Total')"
+   ],
+   "strip": "^Total\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "nav.recipe-breadcrumb a[href*='/category/']"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.md\\:h-96"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.md\\:h-96"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

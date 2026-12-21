@@ -1,0 +1,79 @@
+{
+ "domain": "motivuscrossfit.com",
+ "version": 1,
+ "notes": "Webflow CMS recipe pages, no JSON-LD. Title in h2 inside div.heading-wrapper.recipe; h1 is a navbar banner. Recipe body div.recipe-content holds h3 Ingredients / div.recipe-rtb, h3 Instructions / div.recipe-rtb, h3 Notes / div.recipe-rtb. Times and course in div.recipe-details label:value items. Hero photo img.hero-image; no author or servings shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content > h3:-soup-contains('Ingredients') + div.recipe-rtb"
+  ],
+  "rows": "li, p",
+  "headings": "h4, h5, h6, p:has(> strong:only-child)",
+  "skip": "^[\\s\\u200b\\u200c\\u200d\\ufeff]*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content > h3:-soup-contains('Instructions') + div.recipe-rtb"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.heading-wrapper.recipe h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.hero-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.hero-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-details > *:-soup-contains('Course')"
+   ],
+   "strip": "^\\s*Course\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details > *:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details > *:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details > *:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*:\\s*",
+   "drop": "^\\s*$"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "goodfoods.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no recipe plugin. Ingredients sit in div.group whose div.group__head reads 'what you'll need'; rows are li (some pages put the whole list in one p with <br> and bullet characters). Group headings are rows ending in ':' (e.g. 'SUSHI RICE INGREDIENTS:'). Title in h3.h1 of section.single-title; servings and total time in div.recipe-alt__actions-item.",
+ "ingredients": {
+  "scope": [
+   "div.group:has(> div.group__head:-soup-contains('need')) div.group__body",
+   "div.group:has(div.group__head:-soup-contains('ngredient')) div.group__body"
+  ],
+  "rows": "li",
+  "split_br": true,
+  "row_strip": "^[\\s●•·\\-–*]+",
+  "heading_regex": "^(?!Ingredients\\s*:?\\s*$)(.{2,60}?)\\s*:\\s*$",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.group:has(> div.group__head:-soup-contains('nstructions')) div.group__body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.single-title h3.h1",
+    "section.single-title h1",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s*(?:Recipe)?\\s*[-—–|]\\s*Good Foods.*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-alt__actions-item:-soup-contains('Servings') span"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-alt__actions-item:-soup-contains('Time') span"
+   ],
+   "strip": "^\\s*(?:Total\\s+)?Time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

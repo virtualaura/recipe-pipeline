@@ -1,0 +1,115 @@
+{
+ "domain": "barbecuebible.com",
+ "version": 4,
+ "notes": "Custom WordPress theme (bbq_2.0), no JSON-LD. Recipe card div.recipe_details: ul.recipe_notes (li strong label + value: Yield, Advance Prep, Active Prep, Grill Time, Total Time, Method, Equipment), div.ingredient_sets with one div.ingredient_set per group (h4 heading, often empty) and ul.ingredients li rows, then a steps div.recipe_section. Many pages have an h4 'You'll also need:' group (equipment plus some foods), kept as rows. Main photo is img.post_img[itemprop=image] in article.recipe, absent on part of the pages. Author only in a hidden itemprop span; the visible author is the header site name 'Steven Raichlen's BARBECUE BIBLE'.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_details div.ingredient_sets"
+  ],
+  "rows": "ul.ingredients > li",
+  "headings": "div.ingredient_set > h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe_details div.recipe_section:not(.ingredient_sets)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe h1.page_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#site_header_main h1"
+   ],
+   "strip": "(?i)['’]s\\s+barbecue\\s+bible\\s*$"
+  },
+  "servings": {
+   "css": [
+    "ul.recipe_notes li:has(> strong:-soup-contains('Yield'))",
+    "ul.recipe_notes li:has(> strong:-soup-contains('Serves'))",
+    "article.recipe p:-soup-contains('Method:'):-soup-contains('Serves')",
+    "article.recipe p:-soup-contains('Method:'):-soup-contains('Makes')",
+    "article.recipe p:-soup-contains('Method:'):-soup-contains('Yield')",
+    "article.recipe p:-soup-contains('Serves'):not(:-soup-contains('Method:')):not(:-soup-contains('Steps'))",
+    "article.recipe p:-soup-contains('Makes '):-soup-contains(' serve '):not(:-soup-contains('Method:')):not(:-soup-contains('Steps'))",
+    "div.recipe_steps div.step p:-soup-contains('Serves ')",
+    "div.single_post p:-soup-contains-own('Makes '):not(:-soup-contains('Step')):not(:-soup-contains('Method:'))"
+   ],
+   "strip": "^\\s*(Yield|Serves)\\s*:\\s*|^.*?\\s(?=Serves\\s+\\d)|\\.\\s+\\(.*$|\\.\\s*$|\\s*\\b(Method|Advance [Pp]rep\\w*|Equipment|Total [Tt]ime|Active [Pp]rep|Grill [Tt]ime)\\s*:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe_notes li:has(> strong:-soup-contains('Active Prep'))",
+    "ul.recipe_notes li:has(> strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe_notes li:has(> strong:-soup-contains('Grill Time'))",
+    "ul.recipe_notes li:has(> strong:-soup-contains('Cooking Time'))",
+    "ul.recipe_notes li:has(> strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "ul.recipe_notes li:has(> strong:-soup-contains('Advance Prep'))"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe_notes li:has(> strong:-soup-contains('Total Time'))"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "article.recipe > h3 > a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.recipe img.post_img[itemprop='image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.recipe img.post_img[itemprop='image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div[itemprop='description'] small:-soup-contains('Photo Credit')",
+    "article.recipe :is(p,span):-soup-contains('xcerpted from'):-soup-contains('Photograph')"
+   ],
+   "strip": "^.*?Photo Credit:\\s*|^.*?Photographs?\\s*(by|©)\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "article.recipe :is(p,span):-soup-contains('xcerpted from')",
+    "article.recipe :is(p,span):-soup-contains('eprinted from')"
+   ],
+   "strip": "^.*?(xcerpted|eprinted) from\\s+|\\s*(©|\\bby\\b|\\(|\\.\\s|,\\s*[Cc]opyright).*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article.recipe :is(p,span):-soup-contains('ecipe courtesy of')",
+    "article.recipe :is(p,span):-soup-contains('dapted from')"
+   ],
+   "many": true,
+   "strip": "^.*?(ecipe courtesy of|[Aa]dapted from)\\s+|\\s*(©|\\bby\\b|\\().*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

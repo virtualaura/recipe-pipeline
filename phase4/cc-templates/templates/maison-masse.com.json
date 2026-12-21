@@ -1,0 +1,73 @@
+{
+ "domain": "maison-masse.com",
+ "version": 1,
+ "notes": "maison-masse.com: 114 French posts. WPRM card on 46 (rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name); the other pages carry the recipe as free post HTML in div.content-inner: ul lists after h2/h3/h4/p headings, bold-only li as sub-headings, h3 + p or 'Ingrédients' p + p blocks split at br, and on 2 Olivier Cloteau pages h4 + p rows with ' — ' amounts while their ul hold the method (excluded). Method steps under Déroulé/Etape/Astuce/Instructions headings dropped by skip_groups. Name from h1.entry-title (WPRM card has no name). Author is the post byline span.meta-author (Sabine MASSE, Ludovic Masse, Communication Maison Masse) on 110 of 110 recipe pages. Image from og:image: WPRM card img src is a lazy SVG placeholder. Servings only on WPRM cards (44 of 110). recipe_source is the chef from a first paragraph 'Recette de X'. No printed photo credit found; ©thvallier appears only in image filenames.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.content-inner"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.content-inner h3 + p:not(:has(+ ul)), div.content-inner p:has(> strong:-soup-contains('ngrédients')) + p:not(:has(+ ul)), div.content-inner h4 + p:-soup-contains(' — '):has(br), div.content-inner ul:not(p:-soup-contains(' — ') ~ ul) > li:not(:has(> strong:only-child))",
+  "headings": ".wprm-recipe-group-name, div.content-inner :is(h3, h4, h5), div.content-inner p:has(+ ul), div.content-inner p:has(> strong:-soup-contains('ngrédients')), div.content-inner ul > li:has(> strong:only-child)",
+  "skip_groups": "^\\s*(?:D[ée]roul[ée]|[EÉ]tapes?\\b|Astuces?\\b|Instructions?\\b|Pr[ée]paration\\b|Progression\\b|M[ée]thode\\b|Recette\\b)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.content-inner > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.content-inner > p:first-child:-soup-contains('ecette de')"
+   ],
+   "strip": "^.*?[Rr]ecette (?:de|d[’'])\\s*|\\s*,.*$|\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

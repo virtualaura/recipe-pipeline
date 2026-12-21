@@ -1,0 +1,75 @@
+{
+ "domain": "bluebarnkitchen.com",
+ "version": 1,
+ "notes": "Two recipe plugins on 91 pages: Simmer (ul.simmer-ingredients inside div.simmer-recipe-ingredients, 88 pages; group headings are h4 between ul lists) and Yummly Rich Recipes (ul#yrecipe-ingredients-list, 3 pages; group headings are rows such as 'For the crust:'). Yummly pages also carry an empty Simmer block reading 'This recipe has no ingredients'. No recipe photo: article.type-recipe img matched 0 of 91 pages; images in other article tags belong to related posts. No image credit on any page.",
+ "ingredients": {
+  "scope": [
+   "ul#yrecipe-ingredients-list",
+   "div.simmer-recipe-ingredients"
+  ],
+  "rows": "li[itemprop=ingredients]",
+  "headings": "h4",
+  "heading_regex": "^((?:For|To) [^:]{1,50}):$"
+ },
+ "method": {
+  "css": [
+   "ol#yrecipe-instructions-list",
+   ".simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title:not(:empty)",
+    "div#yrecipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=servingSize]",
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "*:has(> [itemprop=prepTime])"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> [itemprop=cookTime])"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "*:has(> [itemprop=totalTime])"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

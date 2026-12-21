@@ -1,0 +1,63 @@
+{
+ "domain": "cottagedelight.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme, 135 recipe pages, 0 listings. Card is article#recipe-single section.top: dl with div.prep, div.cooking_time, div.serves, div.ingredients (dt 'Ingredients:' then one dd per row, some dd wrap a product link). Group headings are dd rows ending in ':' ('For the Coconut Cake:'), tagged by heading_regex. Hero photo is section.top figure img.photo (134/135); later figure img.photo elements are related recipes, so image fields stay inside section.top. Author only in JSON-LD (hcldev, mollyHC, Tim Evans), not shown on the page; no image credit on sampled pages. Method is div#cooking-method div.method ol; its steps trigger amount_after on 3 pages (check false positive).",
+ "ingredients": {
+  "scope": [
+   "article#recipe-single div.ingredients"
+  ],
+  "rows": "dd",
+  "headings": "dt:not(:-soup-contains('Ingredients:'))",
+  "heading_regex": "^\\s*([^\\d\\s][^:]{0,50}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#cooking-method div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article#recipe-single h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article#recipe-single div.serves dd"
+   ],
+   "drop": "^\\s*Serves\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "article#recipe-single div.prep dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "article#recipe-single div.cooking_time dd"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article#recipe-single section.top figure img.photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article#recipe-single section.top figure img.photo"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

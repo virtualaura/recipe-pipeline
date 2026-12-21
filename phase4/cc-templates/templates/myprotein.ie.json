@@ -1,0 +1,46 @@
+{
+ "domain": "myprotein.ie",
+ "version": 1,
+ "notes": "Custom blog layout (no recipe plugin, no Recipe JSON-LD) on 291 pages. The recipe is free content in div.container.mx-auto.article: h2 'Ingredients', then ul > li rows, then h2 'Method'/'Instructions' with ol. Sub-group headings are custom <error> elements ending in ':' (chicken-breast-3-ways) or h2 'For the ...' (mochi-ice-cream). Multi-recipe pages use h2 recipe name + h3 'Ingredients' (4-high-protein-dinner-recipes). Newer posts put a 'Jump to:' anchor list first (anchor lists excluded) and ingredients as '•' spans in one p (11 pages). Nutrition tables sometimes come as ul rows (skipped by regex). Servings in a short 'Makes'/'Serves' line on 113 of 144 try pages. No servings JSON-LD; no image credit seen. try: 142 of 150 pass, 6 pages without rows (nutrition articles).",
+ "ingredients": {
+  "scope": [
+   "div.container.mx-auto.article"
+  ],
+  "rows": "div.article > ul:not(:has(> li > a[href^='#'])) > li, div.article > p > span:-soup-contains('•')",
+  "row_strip": "^\\s*•\\s*",
+  "skip": "^(?:Calories|Total fat|Total Carbohydrates|Carbohydrates|Carbs|Protein|Fat|Fibre|Sugars?|Saturates?|kcal)\\W*[\\d.]+\\s*(?:g|kcal)?$|^Calories(?:\\s*\\|?\\s*(?:Protein|Carbs|Carbohydrates|Fat|Fibre|Sugars?))+\\s*$|^\\d+(?:\\.\\d+)?\\s*(?:kcal)?(?:\\s*\\|?\\s*\\d+(?:\\.\\d+)?\\s*g)+\\s*$",
+  "headings": "div.article > h2, div.article > h3:not(:-soup-contains('Ingredients')), div.article > h2:-soup-contains('Ingredients') ~ error:-soup-contains(':')",
+  "skip_groups": "(?i)equipment|you.ll need to make|utensils|tools"
+ },
+ "method": {
+  "css": [
+   "div.container.mx-auto.article > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-details a"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.article > error:is(:-soup-contains('Makes'), :-soup-contains('Serves')), div.article > p:is(:-soup-contains('Makes'), :-soup-contains('Serves'))"
+   ],
+   "strip": "^Servings:\\s*",
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.article > img.object-cover"
+   ],
+   "take": "img"
+  }
+ }
+}

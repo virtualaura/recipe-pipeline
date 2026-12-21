@@ -1,0 +1,46 @@
+{
+ "domain": "europeanmushrooms.eu",
+ "version": 1,
+ "notes": "79 saved pages, no JSON-LD. Ingredients in div.ingredient_content as h3 amount + p food pairs; an h3 with no following p is a whole ingredient (Salt and pepper to season, Olive oil). Two layouts: older bg-accent7 block with p.italic servings, newer section.new-tpl-ing with servings outside the block. 8 of 79 pages give no rows: 2 non-recipe pages and recipe shells whose ingredient block holds only the servings line (leek soup, Moroccan couscous). No group heading elements; 'For assembly:' lines are tagged by heading_regex. No byline, no photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredient_content"
+  ],
+  "rows": "h3, p:not(.italic)",
+  "prefix": "h3:has(+ p:not(.italic))",
+  "heading_regex": "^((?:For|To) [^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.recette_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredient_content p.italic",
+    "section.new-tpl-ing p:not(div.ingredient_content p)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section img[src*='/uploads/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "domain": "tessrecipes.com",
+ "version": 1,
+ "notes": "Custom theme, no plugin. section#recipe-card on 83 of 83 pages holds li.ingredient-item rows (flat list, no group markup: ingredient-group/ingredient-heading markers on 0 of 83), recipe-timing time-items (Preparation, Cooking, Servings) and rc-tag Category/Cuisine. A longer narrative ingredient list with 'Why this?' notes sits above the card and is not used. Main photo is figure.main-image img on 83 of 83. Author is the 'By' link in div.recipe-meta. No image credit, source or book seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card [class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Category')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

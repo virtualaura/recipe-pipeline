@@ -1,0 +1,73 @@
+{
+ "domain": "marriner.com",
+ "version": 1,
+ "notes": "Springer Mountain Farms recipe site (springermountainfarms.marriner.com), custom Bulma theme, 547 pages. The screen copy sits in div.is-hidden-print; a print copy repeats the ingredients, so rows are scoped to the screen copy. Ingredients come in div.columns.measurements blocks, one block per recipe part (ingredient column div.column.is-two-fifths paired with directions div.column.is-three-fifths); each row is an amount div.column.is-3.measurement (sometimes empty) followed by div.column.is-9. The blocks carry no group heading text on sampled pages (aloha-chicken-tacos: 3 blocks, no labels). 1 of 547 pages (irish-pub-chicken-nachos) has no measurements block and gives no rows. Image from og:image (present on 547 of 547). Author is the h3 in div.column.author, with the @handle or 'Chef' label stripped. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.is-hidden-print div.smf-max-width.ingredients"
+  ],
+  "rows": "div.column.is-two-fifths div.column.is-9",
+  "prefix": "div.column.is-two-fifths div.column.is-3.measurement"
+ },
+ "method": {
+  "css": [
+   "div.is-hidden-print div.smf-max-width.ingredients div.column.is-three-fifths"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.is-hidden-print h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.is-hidden-print div.column.author h3"
+   ],
+   "strip": "(\\s+@\\S+|\\s+Chef)+$"
+  },
+  "servings": {
+   "css": [
+    "div.columns.yield > div:-soup-contains('Yield')"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "div.columns.yield div.prep-time:not(.prep-total-time):-soup-contains('Prep', 'PREP')"
+   ],
+   "strip": "\\s*(Prep|PREP)$",
+   "drop": "^\\s*(Prep|PREP)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.columns.yield div.prep-time:not(.prep-total-time):-soup-contains('Cook', 'COOK')"
+   ],
+   "strip": "\\s*(Cook|COOK)$",
+   "drop": "^\\s*(Cook|COOK)?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.columns.yield div.prep-total-time"
+   ],
+   "strip": "\\s*Total Time$",
+   "drop": "^00:00"
+  },
+  "recipe_category": {
+   "css": [
+    "div.is-hidden-print div.smf-max-width.pt-6 div.column.is-three-fifths > :first-child > *"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

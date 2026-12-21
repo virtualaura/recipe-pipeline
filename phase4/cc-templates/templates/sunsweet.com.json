@@ -1,0 +1,68 @@
+{
+ "domain": "sunsweet.com",
+ "version": 1,
+ "notes": "Umbraco site, no JSON-LD on 317 of 317 pages. Ingredients sit in div.ingredients-instructions__card.ingredients > div.ingredients-instructions__summary as p (most), li[itemprop=ingredients], or leaf div rows (prune-drop); 4 of 150 sampled pages put the whole list in one p split by br. Group headings are p/li with a strong child (kale-salad, diy-charcuterie-board, salmon-with-a-prune-glaze); some pages print plain-text headings (chocolate-prune-tart 'Crust', 'Filling') which stay as rows. Author only as 'Recipe created by' / 'Recipe by' text in the page (40 of 315 pages). Servings only in the nutrition accordion (14 of 315). No photo credit marker on 317 of 317 pages. Times shown as '-1 Minutes' on some pages are dropped.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-instructions__card.ingredients div.ingredients-instructions__summary"
+  ],
+  "rows": "p, li, div:not(:has(div, p, li))",
+  "headings": "p:has(> strong), li:has(> strong)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.ingredients-instructions__card:not(.ingredients) div.ingredients-instructions__summary"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-info__header"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "main :-soup-contains('Recipe created by', 'Recipe by'):not(:has(:-soup-contains('Recipe created by', 'Recipe by')))"
+   ],
+   "strip": "^.*?Recipe (?:created )?by\\s+(?:award-winning chef\\s+)?|(?:\\s+of\\s+|[.;!]\\s|[.;!,]?\\s*$).*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info__accordion-section__inner > :-soup-contains('Makes about')",
+    "div.recipe-info__accordion-section__inner > :-soup-contains('Serves', 'Yield', 'servings')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-info__img img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-info__img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ],
+   "drop": "^-"
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ],
+   "drop": "^-"
+  }
+ }
+}

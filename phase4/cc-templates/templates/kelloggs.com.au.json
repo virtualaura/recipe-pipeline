@@ -1,0 +1,71 @@
+{
+ "domain": "kelloggs.com.au",
+ "version": 1,
+ "notes": "Kellogg's AU AEM site, microdata recipe card: h1.kstl-recipe-name, ul#ingredients li[itemprop=recipeIngredient], [itemprop=recipeInstructions], span[itemprop=recipeYield] 'SERVINGS: n'. Recipe photo on images.kglobalservices.com. No JSON-LD, no author byline. Product pages (/products/) carry no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.kstl-recipe-ingredients"
+  ],
+  "rows": "ul.ingredients > li",
+  "headings": "h3.ingredient-section"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.kstl-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ],
+   "strip": "^\\s*SERVINGS\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img[src*='kglobalservices.com'][src*='recip']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='kglobalservices.com'][src*='recip']"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:null|undefined|\\s*)$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "[itemprop=prepTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "[itemprop=totalTime]"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

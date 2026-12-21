@@ -1,0 +1,66 @@
+{
+ "domain": "starkist.com",
+ "version": 1,
+ "notes": "es.starkist.com Spanish pages, no JSON-LD. Recipe card: div.recipe-single-ingredients ul > li, method div.recipe-single-directions li. Photo is the first img in div.recipe-single-header (second img is the CharlieApproved badge). Times and servings in li.prep-time, li.cook-time, li.servings. No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-single-ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-single-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1.h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-single-header img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-single-header img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.servings span[itemprop=recipeYield]",
+    "li.servings"
+   ],
+   "strip": "^Porciones:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.prep-time"
+   ],
+   "strip": "^[^:]*:\\s*",
+   "drop": "^(?:N/?A|0+)$"
+  },
+  "cook_time": {
+   "css": [
+    "li.cook-time"
+   ],
+   "strip": "^[^:]*:\\s*",
+   "drop": "^(?:N/?A|0+)$"
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "domain": "grillgrate.com",
+ "version": 1,
+ "notes": "Beaver Builder recipe pages (122 of 130 have div.fl-module-recipe-ingredients; 8 are blog/listing pages). No JSON-LD on 130 of 130. Ingredient rows are div.ingredient-li; author is 'By Chef Michael' text module; prep time in p.prep-time. Servings is a scaler input with value 1 on 7 of 7 checked pages (amounts are scaled, e.g. '0.17 tbsp'), so no servings is captured. Group headings are 'For the ...' rows inside div.ingredient-li (8 pages by 'For the' count). No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.fl-module-recipe-ingredients"
+  ],
+  "rows": "div.ingredient-li",
+  "heading_regex": "(?i)^(for (?:the )?[^\\d]{2,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.fl-module-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.fl-row:has(div.fl-module-recipe-ingredients) h1.fl-blocks-plain-text",
+    "h1.fl-blocks-plain-text"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.fl-module-plain-text:-soup-contains('By ') div.fl-module-content"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "p.prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "p.cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "p.total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fl-row:has(h1.fl-blocks-plain-text) img[src*='/uploads/20']:not([alt='print']):not([src*='Group-']):not([src*='share'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.fl-row:has(h1.fl-blocks-plain-text) img[src*='/uploads/20']:not([alt='print']):not([src*='Group-']):not([src*='share'])"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-tags a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

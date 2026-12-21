@@ -1,0 +1,93 @@
+{
+ "domain": "aspire.tv",
+ "version": 1,
+ "notes": "WordPress Cooked plugin (cp_recipe) on 144 of 144 pages. Ingredient list in div.entry-content div.cooked-recipe-ingredients; a full-screen copy in div.cooked-fsm is excluded by the scope. Group headings are div.cooked-heading; some pages open with an 'Equipment' group (baked-italian-eggs). No visible author or photo credit on sampled pages (author only in JSON-LD). Times printed by Cooked can be negative ('-125 min' on simple-homemade-chicken-ramen).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content div.cooked-recipe-ingredients:not(div.cooked-fsm *)"
+  ],
+  "rows": "div.cooked-ingredient",
+  "headings": "div.cooked-heading",
+  "skip_groups": "^\\s*(Equipment|Tools|Special Equipment)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content div.cooked-recipe-directions:not(div.cooked-fsm *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content span.cooked-servings > a",
+    "div.entry-content span.cooked-servings"
+   ],
+   "strip": "\\s*Servings?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content div.cooked-post-featured-image img[alt]"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content span.cooked-prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "drop": "^\\s*-|^\\s*0+\\s*mins?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content span.cooked-cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "drop": "^\\s*-|^\\s*0+\\s*mins?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content span.cooked-total-time"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "drop": "^\\s*-|^\\s*0+\\s*mins?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-content span.cooked-category a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

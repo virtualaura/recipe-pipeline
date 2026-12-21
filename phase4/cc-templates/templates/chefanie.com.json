@@ -1,0 +1,53 @@
+{
+ "domain": "chefanie.com",
+ "version": 1,
+ "notes": "Shopify blog (article.article, div.article__body.rte), many posts imported from Squarespace (div.sqs-block-content). No JSON-LD, no recipe plugin. Free-form body: an 'Ingredients'/'INGREDIENTS' line (p or div), then rows as li, or p lines with bullet or dash prefixes, then a 'Directions' line and the method. Rows are taken only after the ingredients line; rows after a Directions/Instructions line are dropped. No author shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.article__body"
+  ],
+  "rows": ":is(:is(p, div, h2, h3, h4, strong):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')):not(:has(p, div, ul, li)) ~ *, :is(p, div, h2, h3, h4, strong):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')):not(:has(p, div, ul, li)) ~ * *, :is(p, div, h2, h3, h4, strong):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')):not(:has(p, div, ul, li)) ~ * * *):is(li, p, h2, h3, h4, div:not(:has(div, p, ul, li))):not(:is(p, div, h2, h3, h4, strong):not(:has(p, div, ul, li)):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD'), :-soup-contains('PREPARATION')), :is(p, div, h2, h3, h4, strong):not(:has(p, div, ul, li)):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD'), :-soup-contains('PREPARATION')) ~ *, :is(p, div, h2, h3, h4, strong):not(:has(p, div, ul, li)):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD'), :-soup-contains('PREPARATION')) ~ * *, :is(p, div, h2, h3, h4, strong):not(:has(p, div, ul, li)):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD'), :-soup-contains('PREPARATION')) ~ * * *)",
+  "skip_groups": "^\\W*(?:directions|instructions|method|preparation)\\b",
+  "heading_regex": "^([A-Za-z][^:.•]{1,45}):\\s*$",
+  "split_br": true,
+  "row_strip": "^[\\s•·*\\-–]+"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.section-header__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.article__body img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article__body img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article__body :is(p, div, li):not(:has(p, div, li)):-soup-contains('Serves')",
+    "div.article__body :is(p, div, li):not(:has(p, div, li)):-soup-contains('Makes ')",
+    "div.article__body :is(p, div, li):not(:has(p, div, li)):-soup-contains('Yield')"
+   ],
+   "strip": "^.*?(?:Serves|Makes|Yields?)\\s*:?\\s*|\\.\\s*$|\\.\\s.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

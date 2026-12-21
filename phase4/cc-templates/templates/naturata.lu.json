@@ -1,0 +1,53 @@
+{
+ "domain": "naturata.lu",
+ "version": 1,
+ "notes": "117 recipe pages, no JSON-LD. Ingredients in aside div.block.ingredients table, one tr per row (amount td + name td); group headings are tr rows with an empty second td ('For the salad:', 'Base', 'Dressing'); 'Material' group is equipment. Method in div.block.blockBody div.redactor. Photo in div.banner figure img on 117 of 117; brand logos sit in a figure link. 'Recipe and photo[:] NAME' paragraph on 43 of 117 pages gives author and photo credit. No servings element; the word appears in text on 2 of 117 pages.",
+ "ingredients": {
+  "scope": [
+   "div.block.ingredients table"
+  ],
+  "rows": "tr:not(:has(> td:nth-child(2):empty))",
+  "headings": "tr:has(> td:nth-child(2):empty):not(:has(> td:first-child:empty))",
+  "skip_groups": "^(?:Material|Equipment|Utensils)\\b"
+ },
+ "method": {
+  "css": [
+   "div.block.blockBody div.redactor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.banner figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.redactor p:-soup-contains('Recipe and photo')"
+   ],
+   "strip": "^.*?Recipe and photo\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.redactor p:-soup-contains('Recipe and photo')"
+   ],
+   "strip": "^.*?Recipe and photo\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.banner figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

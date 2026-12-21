@@ -1,0 +1,80 @@
+{
+ "domain": "goneforawander.com",
+ "version": 1,
+ "notes": "Custom Wagtail-style layout. 127 of 130 pages are recipes with div.recipe-ingredients (h5 group headings before each ul on about 28 pages); 3 tag listing pages have no recipe-ingredients. Times and servings are p elements in div.recipe-heading labelled 'Prep Time:', 'Cook Time:', 'Total Time:', 'Servings:'. Recipe photo is the picture img in div.recipe-intro; related recipe cards use div.recipe-image. Author 'Richard Allen' is in JSON-LD only, not shown on the page (0 visible matches on sampled pages). Tags list (div.recipe-tags-list) mixes cuisine and category; not mapped.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "h5"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-heading h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-heading p:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-heading p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-heading p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-heading p:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-intro picture img",
+    "div.recipe-intro picture source"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-intro picture img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

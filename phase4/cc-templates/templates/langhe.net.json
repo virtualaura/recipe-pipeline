@@ -1,0 +1,71 @@
+{
+ "domain": "langhe.net",
+ "version": 1,
+ "notes": "WordPress theme lovelanghe, no recipe plugin. Two ingredient layouts: div.list-box with list-box__row key/value pairs (39 of 167 pages), or free text in div.content with an Ingredients/Ingredienti h2, p group headings and ul lists, followed by an equipment h2 (Cosa serve / What to prepare) and a Procedure/Procedura h2. Author in div.signature__author. Header photo in div.header-image__image-wrapper. Photo credit as a 'Crediti Foto:' or 'Photo credit:' paragraph on 19 of 167 pages. No visible servings or times on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.base-section__inner:has(> div.list-box div.list-box__row)",
+   "div.content:has(> ul)"
+  ],
+  "rows": "div.list-box__row, div.content > ul:not(:is(h2,h3,h4):is(:-soup-contains('Procedur'),:-soup-contains('Procedimento'),:-soup-contains('Preparation'),:-soup-contains('Preparazione'),:-soup-contains('Method'),:-soup-contains('Process'),:-soup-contains('PROCEDUR'),:-soup-contains('PREPARATION'),:-soup-contains('Directions'),:-soup-contains('Cosa serve'),:-soup-contains('What to prepare'),:-soup-contains('What you need'),:-soup-contains('Occorrente'),:-soup-contains('Equipment'),:-soup-contains('Curiosit')) ~ ul) > li",
+  "headings": "div.content > :is(h2,h3,h4):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ :is(p,h3,h4):not(:is(h2,h3,h4):is(:-soup-contains('Procedur'),:-soup-contains('Procedimento'),:-soup-contains('Preparation'),:-soup-contains('Preparazione'),:-soup-contains('Method'),:-soup-contains('Process'),:-soup-contains('PROCEDUR'),:-soup-contains('PREPARATION'),:-soup-contains('Directions'),:-soup-contains('Cosa serve'),:-soup-contains('What to prepare'),:-soup-contains('What you need'),:-soup-contains('Occorrente'),:-soup-contains('Equipment'),:-soup-contains('Curiosit')) ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.t-article__title-container"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.signature__author",
+    "h4.authorbox__name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.header-image__image-wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.header-image__image-wrapper img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.content p:-soup-contains('Crediti Foto')",
+    "div.content p:-soup-contains('Photo credit')"
+   ],
+   "strip": "^.*?(?:Crediti Foto|Photo credit)\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.base-section__wrapper--content-taglinks div.tags__inner a:not(:-soup-contains('Magazine')):not(:-soup-contains('Recipes')):not(:-soup-contains('Ricette'))"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

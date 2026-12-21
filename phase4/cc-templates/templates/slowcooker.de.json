@@ -1,0 +1,101 @@
+{
+ "domain": "slowcooker.de",
+ "version": 1,
+ "notes": "Two layouts on 101 pages. Mediavine Create card (section.mv-create-card) on 86 pages. Plain-text REZKONV block in div.post-entry on 7 pages: one p per ingredient section, lines split at br, section names between = signs, a QUELLE section holding 'Erfasst', method paragraphs after it. 8 pages have neither. No author name in post header or card and no photo credit in card on 20 of 20 sampled pages; the name appears in meta author and the footer copyright line.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.post-entry:has(> p:-soup-contains('REZKONV'))"
+  ],
+  "rows": "li, p:-soup-contains('REZKONV') ~ p:not(:-soup-contains('Erfasst')):not(p:-soup-contains('Erfasst') ~ p)",
+  "headings": "h3, h4",
+  "split_br": true,
+  "heading_regex": "^=+\\s*(.+?)\\s*=+$",
+  "skip_groups": "^QUELLE$",
+  "skip": "^(?:Titel|Kategorien|Menge):|^[-—]+\\s*Erfasst|^[-—]+\\s*Gabriele|^=+$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions",
+   "div.post-entry p:-soup-contains('Erfasst') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h1.mv-create-title",
+    "div.post-entry p:-soup-contains('Titel:')"
+   ],
+   "strip": "^[\\s\\S]*?Titel:\\s*|\\s*Kategorien:[\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "div.post-entry:has(> p:-soup-contains('REZKONV')) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "div.post-entry:has(> p:-soup-contains('REZKONV')) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card .mv-create-time-yield span.mv-create-time-format",
+    "div.post-entry p:-soup-contains('Menge:')"
+   ],
+   "strip": "^[\\s\\S]*?Menge:\\s*|[\\r\\n][\\s\\S]*$"
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-active span.mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-total span.mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^Küche:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category",
+    "div.post-entry p:-soup-contains('Kategorien:')"
+   ],
+   "strip": "^Kategorie:\\s*|^[\\s\\S]*?Kategorien:\\s*|\\s*Menge:[\\s\\S]*$"
+  },
+  "recipe_source": {
+   "css": [
+    "section.mv-create-card .mv-create-notes p:is(:-soup-contains('Rezept stammt von'), :-soup-contains('stammt das Rezept von'))",
+    "section.mv-create-card .mv-create-description:is(:-soup-contains('Rezept stammt von'), :-soup-contains('stammt das Rezept von'))",
+    "div.post-entry p:-soup-contains('Erfasst')"
+   ],
+   "strip": "^[\\s\\S]*?(?:Rezept stammt|stammt das Rezept) von\\s*|\\.\\s[\\s\\S]*$|\\.$|\\s+und\\s[\\s\\S]*$|^[\\s\\S]*?QUELLE\\s*=+\\s*(?:abgewandelt von\\s*)?|\\s*[-—]+\\s*Erfasst[\\s\\S]*$",
+   "many": true
+  }
+ }
+}

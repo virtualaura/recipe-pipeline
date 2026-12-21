@@ -1,0 +1,82 @@
+{
+ "domain": "gomacro.com",
+ "version": 1,
+ "notes": "Shopify blog; no JSON-LD on 181 of 181 pages. Ingredients are li in div.recipe__column-left div.metafield-rich_text_field, method in div.recipe__column-right. Times are child divs of div.article__time; servings in div.recipe__number-of-servings (absent on berry-tart). Photo is article img under /cdn/shop/articles/. No author, credit, cuisine or source on sampled pages. /blogs/recipes/tagged/ pages are listings with no recipe column.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__column-left div.metafield-rich_text_field"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.recipe__column-right"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.section-header--article h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe__number-of-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.article__time > *:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.article__time > *:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*",
+   "drop": "^0+\\s*minutes?$"
+  },
+  "total_time": {
+   "css": [
+    "div.article__time > *:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article img[src*='/cdn/shop/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img[src*='/cdn/shop/articles/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

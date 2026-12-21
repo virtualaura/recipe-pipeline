@@ -1,0 +1,86 @@
+{
+ "domain": "supervalue.co.nz",
+ "version": 2,
+ "notes": "Custom sv-recipe layout on 579 of 591 pages (div#ingredients, div#instructions, div.sv-recipe__summary-hero present); 12 pages are listing/landing pages without these blocks and give no rows. Ingredient rows are li inside div#ingredients; h4 'Ingredients' is the block title, h5 elements are group headings (halloween-layer-cake: Chocolate Cake, Chocolate Cream Cheese Icing, Decorations). Author shown as 'Recipe Author: X' in div.sv-recipe__author-name on 106 of 591 pages. Servings shown as 'Makes N' meta item on 148 of 148 tried pages. Times are unlabelled meta items (icon only, no prep/cook label in the HTML), so not captured. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "li",
+  "headings": "h5, h6, p, strong"
+ },
+ "method": {
+  "css": [
+   "div#instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.sv-recipe__heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.sv-recipe__author-name"
+   ],
+   "strip": "^\\s*Recipe Author:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.sv-recipe__meta-item:-soup-contains('Makes')",
+    "li.sv-recipe__meta-item:-soup-contains('Serves')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.sv-recipe__summary-hero img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.sv-recipe__summary-hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.sv-recipe__tags span.sv-tag__text",
+    "ld:recipeCategory"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "drop": "^PT0?M$"
+  },
+  "cook_time": {
+   "css": [
+    "ul.sv-recipe__meta > li.sv-recipe__meta-item:nth-of-type(2)",
+    "ld:cookTime"
+   ],
+   "drop": "^PT0?M$|^(?!\\d+\\s*(min|hr|hour))"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

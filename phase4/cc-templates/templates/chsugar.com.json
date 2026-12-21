@@ -1,0 +1,77 @@
+{
+ "domain": "chsugar.com",
+ "version": 1,
+ "notes": "Drupal brand site. Ingredients in div#recipe-ingredients as li rows with h3 group headings; method in div.instructions_card; prep/cook/yield in one text node div.recipe_cook_details; hero photo in div.banner_sec_bg.item > img; no author shown.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.instructions_card .descriptive_card_cont"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hero-title-heading",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_cook_details:-soup-contains('Yield')"
+   ],
+   "strip": "^.*?Yields?:\\s*|\\s*/.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe_cook_details:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*/.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe_cook_details:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*/.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_cook_details:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time:\\s*|\\s*/.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.banner_sec_bg.item > img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.banner_sec_bg.item > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p:-soup-contains('Categories:') + * a"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

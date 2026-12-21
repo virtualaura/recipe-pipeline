@@ -1,0 +1,67 @@
+{
+ "domain": "dorothylane.com",
+ "version": 2,
+ "notes": "Custom Tailwind site, no recipe plugin; 614 English pages, all with JSON-LD. The ingredient block #ingredientsContainer appears twice per page (desktop and mobile copies); the copy inside div.col-span-8 is used (1 of 2 on 3 of 3 probed pages). Flat ul/li list with no group heading markup (8 of 8 probed pages). Hero photo is img in div.mb-5.relative under the h1 (2 of 2 probed); og:image is the fallback. Author is the strong in the POSTED/BY meta list (150 of 150 on try). No visible servings, times or photo credit on the probed pages (servings and times sit only in JSON-LD).",
+ "ingredients": {
+  "scope": [
+   "div.col-span-8 #ingredientsContainer"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.col-span-8 div.mb-10:-soup-contains('NSTRUCTIONS'):not(:has(#ingredientsContainer))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mx-5"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ul.space-y-1.text-xs.uppercase li strong"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.mb-5.relative img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.mb-5.relative img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.col-span-8 div.grid-cols-3.bg-gray-lightest > div:nth-of-type(3):-soup-contains('SERVINGS') > *:last-child"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.col-span-8 div.grid-cols-3.bg-gray-lightest > div:nth-of-type(1):-soup-contains('PREP') > *:last-child:is(:-soup-contains('min'), :-soup-contains('hr'), :-soup-contains('hour'), :-soup-contains('sec'), :-soup-contains('day'))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.col-span-8 div.grid-cols-3.bg-gray-lightest > div:nth-of-type(2):-soup-contains('COOK') > *:last-child:is(:-soup-contains('min'), :-soup-contains('hr'), :-soup-contains('hour'), :-soup-contains('sec'), :-soup-contains('day'))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

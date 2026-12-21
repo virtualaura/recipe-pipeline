@@ -1,0 +1,68 @@
+{
+ "domain": "davita.com",
+ "version": 1,
+ "notes": "WordPress block theme (dv-recipe), 317 recipe pages of 324. Ingredients: ul.wp-block-list li after h2 'Ingredients' and before h2 'Preparation' in div.entry-content, only on pages with h1.wp-block-dv-recipe-header__title (an article page lists recipe links under an Ingredients-like h2). No group headings seen on 324 pages. Header photo on 161 of 317 recipe pages; the rest show no recipe photo. Author: p.dv-recipe__author-value ('Submitted by:') on 316 of 317; about 12 pages print 'Recipe from \"Book\" by Authors. Submitted by X' there, split into recipe_book, author_name and recipe_source. Servings: 'Portions: N'. No image credit, no times on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "main:has(h1.wp-block-dv-recipe-header__title) div.entry-content"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Preparation') ~ ul) > li",
+  "headings": "h2:-soup-contains('Ingredients') ~ :is(h3, h4, p):not(h2:-soup-contains('Preparation') ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content h2:-soup-contains('Preparation') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-dv-recipe-header__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.dv-recipe__author-value"
+   ],
+   "strip": "^.*?cookbook from\\s.*?[Ss]ubmitted by\\s+|^(?:Recipe\\s+)?[Ff]rom\\s+[“\"][^”\"]+[”\"]\\s*(?:cookbook\\s+)?(?:[Bb]y\\s+)?|\\.?\\s*(?:Recipe modified and )?[Ss]ubmitted by\\s.*$|\\.\\s*$",
+   "drop": "^(?:from|[Ff]rom the)\\s"
+  },
+  "recipe_book": {
+   "css": [
+    "p.dv-recipe__author-value:is(:-soup-contains('“'), :-soup-contains('\"'))"
+   ],
+   "strip": "^[^“\"]*[“\"]|[”\"].*$"
+  },
+  "recipe_source": {
+   "css": [
+    "p.dv-recipe__author-value:-soup-contains('cookbook from')"
+   ],
+   "strip": "^.*?cookbook from\\s+(?:the\\s+)?|\\.?\\s*(?:Recipe modified and )?[Ss]ubmitted by\\s.*$|\\.\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.wp-block-dv-recipe-header__meta-item--portions"
+   ],
+   "strip": "^Portions:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-dv-recipe-header__featured-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-block-dv-recipe-header__featured-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

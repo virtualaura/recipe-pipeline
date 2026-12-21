@@ -1,0 +1,60 @@
+{
+ "domain": "perfectpuree.com",
+ "version": 3,
+ "notes": "Three layouts over 2765 pages (count): table.recipepane with td.rec_ingredient rows and td[colspan] group/method headings (2105); paragraph blocks with strong 'Ingredients for X:' headings and bullet lines split at br (548); plain ul > li under an 'Ingredients:' paragraph (112). td.recipe_header holds h1 name, p1 servings, p3 contributor (shown author). No JSON-LD. No image credit on 150 of 150 try pages. Newer paragraph-layout pages show a chef portrait as their only image (banana-cream-pie, duck-tart).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "table.recipepane tr:not(:has(> td:first-child:-soup-contains('.') + td)) > td.rec_ingredient:not(:-soup-contains('•')), table.recipepane tbody > td.rec_ingredient:not(:-soup-contains('•')), table.recipepane td[colspan]:not(:-soup-contains('Method', 'Video', 'Serving Suggestion', 'Note', 'Tip')), div.entry-content > ul > li, div.entry-content > p:has(> strong:-soup-contains('Ingredient')), div.entry-content > p:-soup-contains('•')",
+  "split_br": true,
+  "heading_regex": "^(?:Ingredients?\\s*(?:for\\s+(?:the\\s+)?)?)?(.*?):\\s*$",
+  "skip": "^Yield:",
+  "row_strip": "^[•\\s]+"
+ },
+ "method": {
+  "css": [
+   "table.recipepane",
+   "div.entry-content ol",
+   "div.entry-content > p:has(> strong:-soup-contains('Method')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "td.recipe_header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "td.recipe_header p:nth-of-type(3)"
+   ],
+   "strip": "\\s*(?:\\((?:IG|Instagram)\\b[^)]*\\)|[,;/|].*$)"
+  },
+  "servings": {
+   "css": [
+    "td.recipe_header p:nth-of-type(1)",
+    "div.entry-content > p:-soup-contains('Yield:')"
+   ],
+   "strip": "^.*?Yield:\\s*|\\s*•.*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image",
+    ".wp-post-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

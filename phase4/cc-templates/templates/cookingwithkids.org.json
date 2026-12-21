@@ -1,0 +1,57 @@
+{
+ "domain": "cookingwithkids.org",
+ "version": 1,
+ "notes": "WordPress WPBakery theme, no JSON-LD on 50 of 50 pages. Ingredients are the ul inside the div.wpb_text_column whose h3 reads Ingredients; the method ol sits in the same or a sibling column. Group headings are p/strong lines inside the ingredient column (llapingachos). Servings is a 'Serves N' / 'Makes ...' line, mostly h5 (34 of 50), other tag on 5 of 50, absent on 11 of 50 (baked-pears). Recipe photo is img.img-with-animation (750x750). Author is span.meta-author ('By Robert'). No times, no photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_text_column:has(h3:-soup-contains('Ingredients')):has(ul li)",
+   "div.wpb_text_column:has(ul li)"
+  ],
+  "rows": "ul li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.wpb_text_column ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "div.wpb_text_column h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.wpb_wrapper > h5:is(:-soup-contains('Serves'), :-soup-contains('Makes'))",
+    "div.wpb_wrapper > :is(h3,h4,h6,p,strong):is(:-soup-contains-own('Serves'), :-soup-contains-own('Makes'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.img-with-animation[src*='/wp-content/uploads/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.img-with-animation[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

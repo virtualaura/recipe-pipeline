@@ -1,0 +1,64 @@
+{
+ "domain": "mycooprocks.coop",
+ "version": 3,
+ "notes": "Drupal-style node on WordPress: div.node-recipe with div.field-name-field-recipe-ingred (ul/li rows, h3 group headings on some pages, some pages with malformed li so rows split at source lines), div.field-name-field-recipe-prep method, div.group-rec-info with Total Time and Servings labels, 'By:' author line, main photo img.print-no inside the node.",
+ "ingredients": {
+  "scope": [
+   "div.node-recipe div.field-name-field-recipe-ingred"
+  ],
+  "rows": "span",
+  "headings": "h3",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*$",
+  "heading_regex": "(?i)^\\s*((?:Equipment(?: needed)?|Materials|Serving suggestions?)):?\\s*$",
+  "skip_groups": "(?i)^Serving suggestions?$"
+ },
+ "method": {
+  "css": [
+   "div.node-recipe div.field-name-field-recipe-prep"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.node-recipe div.field-name-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.content-block > div.field-label-inline:-soup-contains('By:') span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.group-rec-info div.field-label-inline:-soup-contains('Servings') span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.group-rec-info div.field-label-inline:-soup-contains('Total Time') span"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.node-recipe img.print-no"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.node-recipe img.print-no",
+    "ld:image.caption",
+    "ld:image.alternateName"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "domain": "athome.co.za",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.PortableText:has(> :is(:is(h2, h3, h4):-soup-contains('Ingredients', 'INGREDIENTS'), p:-soup-contains-own('Ingredients:', 'Ingredients :', 'INGREDIENTS'), p:has(:is(strong, b):-soup-contains('Ingredients', 'INGREDIENTS'))))",
+   "div.PortableText:has(> p:is(:-soup-contains-own(' tsp'), :-soup-contains-own(' Tbsp'), :-soup-contains-own(' tbsp'), :-soup-contains-own(' cup')))",
+   "div.PortableText:has(> :-soup-contains('Serves', 'SERVES', 'serves', 'Makes', 'MAKES'))"
+  ],
+  "rows": ":scope > :is(:is(h2, h3, h4):-soup-contains('Ingredients', 'INGREDIENTS'), p:-soup-contains-own('Ingredients:', 'Ingredients :', 'INGREDIENTS'), p:has(:is(strong, b):-soup-contains('Ingredients', 'INGREDIENTS'))) ~ p, :scope > :is(:is(h2, h3, h4):-soup-contains('Ingredients', 'INGREDIENTS'), p:-soup-contains-own('Ingredients:', 'Ingredients :', 'INGREDIENTS'), p:has(:is(strong, b):-soup-contains('Ingredients', 'INGREDIENTS'))) ~ :is(ul, ol) > li, :scope:not(:has(> :is(:is(h2, h3, h4):-soup-contains('Ingredients', 'INGREDIENTS'), p:-soup-contains-own('Ingredients:', 'Ingredients :', 'INGREDIENTS'), p:has(:is(strong, b):-soup-contains('Ingredients', 'INGREDIENTS'))))) > p, :scope:not(:has(> :is(:is(h2, h3, h4):-soup-contains('Ingredients', 'INGREDIENTS'), p:-soup-contains-own('Ingredients:', 'Ingredients :', 'INGREDIENTS'), p:has(:is(strong, b):-soup-contains('Ingredients', 'INGREDIENTS'))))) > :is(ul, ol) > li",
+  "headings": ":scope > :is(h2, h3, h4), :scope > p:is(:-soup-contains-own('Method', 'METHOD', 'Instructions', 'INSTRUCTIONS', 'Ingredients', 'INGREDIENTS'), :has(:is(strong, b):-soup-contains('Method', 'METHOD', 'Instructions', 'INSTRUCTIONS', 'Ingredients', 'INGREDIENTS')))",
+  "skip_groups": "^\\s*(?:Method|METHOD|Instructions|INSTRUCTIONS|Preparations?\\s*:?\\s*$|PREPARATIONS?\\s*:?\\s*$|Directions|DIRECTIONS|Tip|TIP|Note|NOTE)",
+  "split_br": true,
+  "heading_regex": "^((?:For|FOR) (?:the |THE )[^0-9:]{2,60}|[A-Z][^0-9:]{2,40}(?=:)|[A-Z][A-Z &/,'-]{2,40}[A-Z])\\s*:?\\s*$",
+  "skip": "^\\s*(?:Ingredients|INGREDIENTS|Method|METHOD|Instructions)\\s*:?\\s*$|^\\s*(?:Serves|SERVES|Makes|MAKES)\\b"
+ },
+ "method": {
+  "css": [
+   "div.PortableText:has(> :-soup-contains('Method', 'METHOD'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*@home\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains-own('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*:?\\s*|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.PortableText > p:-soup-contains('Serves', 'SERVES', 'serves')"
+   ],
+   "strip": "^\\s*(?:Serves|SERVES|serves)\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

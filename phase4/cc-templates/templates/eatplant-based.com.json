@@ -1,0 +1,109 @@
+{
+ "domain": "eatplant-based.com",
+ "version": 1,
+ "notes": "eatplant-based.com: WP Recipe Maker (WPRM) card on 167 of 168 pages; 1 listing page (50-vegan-christmas-cookies) has no card. Rows li.wprm-recipe-ingredient, group headings .wprm-recipe-group-name on 51 of 168 pages. Author .wprm-recipe-author on 6 of 6 probed pages (Terri Edwards, guest authors). Image .wprm-recipe-image img on 6 of 6 probed pages. Times span.wprm-recipe-prep_time / cook_time / total_time. 'Photo Credit:' figcaption on 19 of 168 pages, under the post photo. 'Recipe from' line on 9 pages: cookbook titles go to recipe_book, organisations to recipe_source. No course or cuisine spans on 6 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.wprm-recipe-custom_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content figcaption:-soup-contains('Photo Credit')"
+   ],
+   "strip": "^\\s*Photo Credit\\s*:\\s*|\\s*\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ":is(p,span,div):has(> :is(em,strong):-soup-contains('Recipe from')):-soup-contains('Cookbook')",
+    "p:-soup-contains('Recipe from'):-soup-contains('Cookbook')"
+   ],
+   "strip": "^\\s*Recipe from\\s+|\\s+(?:and is called|where)\\b.*$|[.,]\\s.*$|\\s*[.,]\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('Recipe from'):not(:-soup-contains('Cookbook'))"
+   ],
+   "strip": "^\\s*Recipe from\\s+(?:the\\s+)?|\\s*\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

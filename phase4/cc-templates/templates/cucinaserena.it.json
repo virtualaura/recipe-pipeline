@@ -1,0 +1,73 @@
+{
+ "domain": "cucinaserena.it",
+ "version": 1,
+ "notes": "Astra blog posts with no recipe card (87 of 87 pages have no wprm-recipe-container and no JSON-LD). Ingredients are plain ul lists in div.entry-content, sometimes nested in a div, after an 'Ingredienti' heading or the time/persons table; tip lists and related-recipe lists are also ul, so a list is taken by its preceding element or by amount words in its items. Time/persons table on 25 of 87 pages by raw marker clock.gif. Photo credit: a copyright notice naming the site on 2 of 87 pages by raw marker 'foto di'.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(p,i,em,strong,h2,h3,h4,h5,h6):-soup-contains('ngredient') + ul > li, table + ul > li, :is(figure,div):has(table) + ul > li, ul:has(> li:is(:-soup-contains(' g '),:-soup-contains(' gr '),:-soup-contains(' ml '),:-soup-contains(' g.'),:-soup-contains('q.b'),:-soup-contains('cucchia'))) > li",
+  "headings": ":is(p,i,em,strong,div,h3,h4,h5,h6):is(:-soup-contains('ngredienti'),:-soup-contains('Per ')):not(:-soup-contains('person')):not(:-soup-contains('ngredienti:')):not(:has(ul)):has(+ ul), :is(h3,h4,h5,h6):-soup-contains('ngredienti per'):not(:-soup-contains('person'))"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img:not([src*='clock']):not([src*='persons'])",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img:not([src*='clock']):not([src*='persons'])"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content table td:has(img[src*='persons']) + td",
+    "div.entry-content table td:-soup-contains('Persone') + td",
+    "div.entry-content table td:nth-of-type(4)",
+    "div.entry-content :is(p,h3,h4,h5,h6):-soup-contains('ngredienti per'):-soup-contains('person')"
+   ],
+   "strip": "^.*ngredienti per\\s*|\\s*:?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content table td:has(img[src*='clock']) + td",
+    "div.entry-content table td:-soup-contains('Tempo') + td",
+    "div.entry-content table td:nth-of-type(2)"
+   ]
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:-soup-contains('foto di questo articolo')"
+   ],
+   "strip": "^.*esclusiva di\\s*|\\s*,.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "h1.entry-title:-soup-contains('ricetta di')"
+   ],
+   "strip": "^.*ricetta di\\s*",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('tratta dal libro')"
+   ],
+   "strip": "^.*tratta dal libro[^“\"]*[“\"]|[”“\"].*$"
+  }
+ }
+}

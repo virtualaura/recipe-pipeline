@@ -1,0 +1,60 @@
+{
+ "domain": "simplydesigning.net",
+ "version": 1,
+ "notes": "Recipes are free-form post content: an 'Ingredients:' label (p or heading) directly in div.entry-content, then one or more ul lists, each optionally preceded by a group label (e.g. 'Topping:'), then an 'Instructions' label and an ol. A hidden div.mv-create-jtr-hint-wrapper holds an unrelated recipe card (No-Knead Artisan Bread, Chocolate Parfait) on 50 of 83 pages; it is excluded. No JSON-LD recipe values on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredients') ~ ul:not(div.entry-content > :is(p,h2,h3,h4):-soup-contains('Instructions', 'Directions') ~ ul) > li",
+  "headings": "div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredients') ~ :is(p,h3,h4):has(+ ul):not(:-soup-contains('Ingredients')):not(div.entry-content > :is(p,h2,h3,h4):-soup-contains('Instructions', 'Directions') ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(p,h2,h3,h4):-soup-contains('Instructions', 'Directions') + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content > p img[src*='/wp-content/uploads/']",
+    "div.entry-content > figure img[src*='/wp-content/uploads/']",
+    "div.entry-content img[src*='/wp-content/uploads/']:not(.mv-create-jtr-hint-wrapper img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content > p img[src*='/wp-content/uploads/']",
+    "div.entry-content > figure img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header span.entry-categories a, footer.entry-footer span.entry-categories a"
+   ],
+   "many": true
+  }
+ }
+}

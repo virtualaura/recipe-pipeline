@@ -1,0 +1,42 @@
+{
+ "domain": "countryandtownhouse.com",
+ "version": 1,
+ "notes": "WordPress magazine, no JSON-LD and no recipe plugin on 71 of 73 pages. Recipes sit in div.blog-post-inner as plain ul lists after an h3/h4/strong 'Ingredients' heading; many pages carry 2-4 recipes under h3 titles. Sub-groups are p > strong lines ('For the dressing:'). Article lists without an Ingredients heading (wine guides) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.blog-post-inner"
+  ],
+  "rows": ":is(h2, h3, h4, h5, p):-soup-contains('Ingredients', 'INGREDIENTS', 'ingredients') ~ ul:not(:is(h2, h3, h4, h5, p):-soup-contains('Equipment', 'EQUIPMENT') + ul) > li",
+  "headings": ":is(h3, h4, p:has(> strong:only-child), p:has(> b:only-child)):not(:-soup-contains('Ingredients', 'INGREDIENTS', 'Method', 'METHOD', 'Serves', 'Makes', 'Equipment', 'EQUIPMENT'))",
+  "skip_groups": "^(?:Top |Chef'?s? )?[Tt]ips?\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.blog-post-inner ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.blog-post-inner p:-soup-contains('Serves', 'Makes')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

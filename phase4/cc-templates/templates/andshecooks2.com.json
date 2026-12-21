@@ -1,0 +1,68 @@
+{
+ "domain": "andshecooks2.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe body is flat <p> siblings inside div.post: <p><strong>Ingredients:</strong></p>, one <p> per row, then <p><strong>Directions:</strong></p>. Group headings are plain <p> lines ending in a dash ('Crust-'). Title in h2.post-title, author in span.date 'Posted by Sandy Bergsten'. Photos are inline <img> under /media/ inside div.post.",
+ "ingredients": {
+  "scope": [
+   "div.post"
+  ],
+  "rows": "p:-soup-contains('Ingredients') ~ p:not(:-soup-contains('Directions')):not(:-soup-contains('Ingredients')):not(p:-soup-contains('Directions') ~ p), p:-soup-contains('Directions') ~ p:-soup-contains('Ingredients') ~ p:not(:-soup-contains('Directions')):not(:-soup-contains('Ingredients')):not(p:-soup-contains('Directions') ~ p:-soup-contains('Ingredients') ~ p:-soup-contains('Directions') ~ p)",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Za-z][^\\d]{0,50}?)\\s*[-:–]\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.post p:-soup-contains('Directions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post h2.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post span.date"
+   ],
+   "strip": "^\\s*Posted by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.post img[src*='/media/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post img[src*='/media/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post span.categories a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.post p:-soup-contains('Directions') ~ p:is(:-soup-contains('Serves '), :-soup-contains('Makes '))"
+   ],
+   "drop": "^(?!\\s*(?:Serves|Makes)\\b).*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.post > p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^\\s*\\(?\\s*(?:[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by)\\s+|\\)?\\s*\\.?\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

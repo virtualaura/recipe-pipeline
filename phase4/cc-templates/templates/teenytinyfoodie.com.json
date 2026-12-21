@@ -1,0 +1,64 @@
+{
+ "domain": "teenytinyfoodie.com",
+ "version": 1,
+ "notes": "Old WordPress theme (mosaico), no recipe plugin, no JSON-LD on 154 of 154 pages. Recipe card is free text in div.entry: a title list (ul whose first li is a bold-only name, then 'Yields ...', age range, 'Adapted from ...'), then <p> labels ('Ingredients:', 'For the fish:', 'Dry ingredients:') each followed by a ul of '-' rows; 135 of 154 pages have '<li>-' rows. Roundup pages ('Baby Food Recipes 3/5/12') hold several recipes, each named by a bold div or li heading. Comments (li.comment) and related posts sit inside div.entry and are excluded. No author byline, no photo credit on 154 of 154 pages (counted 'rel=\"author\"', 'Posted by', 'Photo by', 'Photo credit'). Servings only via 'Yields'/'Makes' title-list lines.",
+ "ingredients": {
+  "scope": [
+   "div.entry"
+  ],
+  "rows": "ul:not(.children) > li:not(.comment):not(:has(> b:only-child:not(:empty))):not(:has(> strong:only-child:not(:empty)))",
+  "headings": "p:has(+ ul), ul > li:has(> b:only-child:not(:empty)), ul > li:has(> strong:only-child:not(:empty)), div:has(> strong:only-child:not(:empty))",
+  "skip": "^\\s*(?:Yields?\\b|Makes\\b|Serves\\b|Adapted from\\b|\\d+\\s*[-–]\\s*\\d+\\s*months?\\s*$|\\d+\\+?\\s*months?\\s*$)"
+ },
+ "method": {
+  "css": [
+   "div.entry > p, div.entry > div:not(.relpost-thumb-container) p, div.entry ol > li:not(.comment)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.entry ul > li:first-child > b:only-child:not(:empty)",
+    "div.entry ul > li:first-child > strong:only-child:not(:empty)",
+    "h2.leading"
+   ],
+   "strip": "^\\s*Monday Meal\\s*:\\s*|\\s*:\\s*(?:\\{[^}]*\\}\\s*)?Monday Meal.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry img[src*='/wp-content/uploads/']:not(.relpost-block-single-image)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry img[src*='/wp-content/uploads/']:not(.relpost-block-single-image)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry li:-soup-contains('Yield')",
+    "div.entry li:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*(Yields?|Makes)\\s*:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry li:-soup-contains('Adapted from')"
+   ],
+   "strip": "^\\s*Adapted from\\s+",
+   "many": true
+  }
+ }
+}

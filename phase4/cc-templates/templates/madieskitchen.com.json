@@ -1,0 +1,89 @@
+{
+ "domain": "madieskitchen.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) card inside a WordPress theme. Ingredients are li.wpurp-recipe-ingredient; group headings are span.wpurp-recipe-ingredient-group (3 on bailys-caramel-cheesecake). No visible author byline on sampled pages (post caption prints date and categories only; 'autumnbates' appears only in recent-comments widget). Recipe photo is img.wpurp-recipe-image. Origin is printed in div.wpurp-recipe-notes ('Recipe by Foods of Our Lives', 'Inspired by ...'). /ingredient/ pages are listings without a recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span.wpurp-recipe-title",
+    "div.post-caption h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "table.wpurp-table td:has(span.wpurp-recipe-servings)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wpurp-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpurp-recipe-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "td:has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "td:has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "td:has(> span.wpurp-recipe-passive-time)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "li.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpurp-recipe-notes p:is(:-soup-contains('Recipe by'), :-soup-contains('nspired by'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'))",
+    "div.wpurp-recipe-notes:is(:-soup-contains('Recipe by'), :-soup-contains('nspired by'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'))"
+   ],
+   "strip": "^.*?(?:Recipe by|[Ii]nspired by|[Aa]dapted from|[Rr]ecipe from)\\s*:?\\s*|\\s*(?:at\\s+)?https?://\\S*.*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

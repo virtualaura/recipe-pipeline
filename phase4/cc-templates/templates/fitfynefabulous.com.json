@@ -1,0 +1,89 @@
+{
+ "domain": "fitfynefabulous.com",
+ "version": 1,
+ "notes": "Two recipe card plugins: WPRM (60 of 136 pages) and Blog Yumprint (75 of 136, the ingredient list in div.blog-yumprint-ingredient-section, one section per group, each with a div.blog-yumprint-subheader). One EasyRecipe page (fabulous-deviled-avocado-eggs, li.ingredient under div.ERIngredientsHeader). Title in h1.entry-title. Recipe photo is the post featured image span.post-featured-img img; breakfast-roasted-sweet-potato has none (og:image there is the FFF-social-img share card). Author shown as 'By Coach Twy' in span.meta-author.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.blog-yumprint-recipe",
+   "div:has(> div.ERIngredientsHeader)"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.blog-yumprint-ingredient-section li, li.ingredient",
+  "headings": ".wprm-recipe-group-name, div.blog-yumprint-ingredient-section div.blog-yumprint-subheader",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.blog-yumprint-method-section",
+   "ol:has(> li.instruction), ul:has(> li.instruction)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.blog-yumprint-serves"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "image_url": {
+   "css": [
+    "span.post-featured-img img",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "span.post-featured-img img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container",
+    "div.blog-yumprint-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container",
+    "div.blog-yumprint-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-container",
+    "div.blog-yumprint-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  }
+ }
+}

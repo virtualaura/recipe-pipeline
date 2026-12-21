@@ -1,0 +1,62 @@
+{
+ "domain": "blog.mb-1830.com",
+ "version": 1,
+ "notes": "WordPress theme without recipe plugin or JSON-LD (0 of 159 pages). Ingredients are li in two or more ul.recipe-ingredients inside div.single-recipe: first the Maison Bremond product list, then the other ingredients; no group headings inside the lists on any sampled page (method mentions of 'For the' only, 19 pages). h3 in the page are related recipes. Servings in div.boeki-incrementor ('- 4 + person(s)') on all pages. Times in div.recipe-infos, free text ('10 min', 'Preparation: 10 minutes - Cooking: 12 min.'). No author byline; 'Recipe (by) ©Catherine Kluger - Photo credit ©Guillaume Czerw' paragraph on 5 of 159 pages gives author and photo credit; other pages show neither.",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe"
+  ],
+  "rows": "ul.recipe-ingredients > li"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.banner img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.single-recipe p:-soup-contains('Recipe'):-soup-contains('©')"
+   ],
+   "strip": "^.*?Recipe\\s+(?:by\\s+)?©\\s*|\\s*[-–]\\s*Photo.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.boeki-incrementor"
+   ],
+   "strip": "^-\\s*|\\s*\\+"
+  },
+  "image_credit": {
+   "css": [
+    "div.single-recipe p:-soup-contains('Photo credit')"
+   ],
+   "strip": "^.*?Photo credit\\s*©?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-infos > *:-soup-contains('reparation')"
+   ],
+   "strip": "^.*?[Pp]reparation(?:\\s+time)?\\s*:\\s*|\\s*-?\\s*Cooking.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-infos > *:-soup-contains('ooking')"
+   ],
+   "strip": "^.*?[Cc]ooking(?:\\s+time)?\\s*:\\s*"
+  }
+ }
+}

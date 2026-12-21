@@ -1,0 +1,108 @@
+{
+ "domain": "crossfieldcollection.com",
+ "version": 1,
+ "notes": "Genesis/Foodie Pro WordPress site of pasted recipes in free-form post bodies: ingredient lines sit in p with br, in ul/li, in plain div, in a pasted WPRM list or a pasted WP Ultimate Recipe list. 49 of 88 pages carry body.single-post; the other 39 carry h1.archive-title and are date archives, excluded by the scope. One post (2765-2) is password-protected. Rows are every line of the post body before an Instructions or Directions heading, minus lines that read as method, notes or recipe meta; lines holding an amount and a unit are kept even when they read as prose.",
+ "ingredients": {
+  "scope": [
+   "body.single-post div.entry-content"
+  ],
+  "rows": "div.wpurp-recipe-ingredient, div:not(:has(div, p, ul, ol, li, h2, h3, h4, h5)):not([class*='instruction']):not([class*='wprm-recipe-rating']):not(:is(h2, h3, h4, h5):-soup-contains('Instructions', 'Directions', 'INSTRUCTIONS', 'DIRECTIONS') ~ *), p:not(:is(h2, h3, h4, h5):-soup-contains('Instructions', 'Directions', 'INSTRUCTIONS', 'DIRECTIONS') ~ *), li:not(.wprm-recipe-instruction):not(.wpurp-recipe-instruction):not(:is(h2, h3, h4, h5):-soup-contains('Instructions', 'Directions', 'INSTRUCTIONS', 'DIRECTIONS') ~ * li)",
+  "headings": "h2, h3, h4, h5",
+  "split_br": true,
+  "heading_regex": "(?i)^(For (?:the )?.{2,40}?|.{0,40}Ingredients?)\\s*:?$",
+  "skip": "https?://|^(?:source|credit to|recipe source|made |yields?\\b|makes \\d|official pdf|pdf of|instructions|directions|preparation directions|nutritional information|password:|jump to recipe|(?:prep|cook|total) time\\b|servings\\b|serves\\b|course\\b|cuisine\\b|keyword\\b|author\\b|mix well|more pictures|and the one from|recipe notes?$)|^\\d{1,2}\\.\\s+[A-Za-z]|^\\d{2}-\\d{2}-\\d{2}|^(?!.*\\d\\s*(?:cups?|tablespoons?|teaspoons?|tbsp|tsp|ounces?|oz|lbs?|pounds?|cans?|box|package)\\b)(?:.{160,}|[^\\d½¼¾⅓⅔⅛·•].{50,}\\.$)|^(?:preheat|heat oven|bake\\s|beat\\s|whisk\\s|stir\\s|pour\\s|combine\\s|place\\s|spread\\s|let cool|in (?:a |an |the |large |medium |small |separate )|add the|sprinkle the|spray (?:a|the)\\s|grease (?:a|the|well)\\s|prepare\\s|remove\\s|recipe found|tried\\s)"
+ },
+ "method": {
+  "css": [
+   "body.single-post div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body.single-post h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "body.single-post div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "body.single-post div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "body.single-post span.entry-author-name, body.single-post span.wprm-recipe-author"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "body.single-post span.wprm-recipe-servings-with-unit",
+    "body.single-post span.wprm-recipe-servings",
+    "body.single-post div.entry-content p:-soup-contains('Yield')",
+    "body.single-post div.entry-content p:-soup-contains('Makes')",
+    "body.single-post div.entry-content p:-soup-contains('Serves:')"
+   ],
+   "strip": "^.*?\\b(?:Yields?|Makes|Serves)\\s*:?\\s*|\\.\\s.*$",
+   "drop": "^(?!\\d|about|approx)|.{41,}"
+  },
+  "image_credit": {
+   "css": [
+    "body.single-post div.entry-content p:-soup-contains('Credit to'):-soup-contains('picture')"
+   ],
+   "strip": "^.*?Credit to\\s+|\\s+for recipe and picture.*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "body.single-post div.wprm-recipe-prep-time-container"
+   ],
+   "strip": "^Prep Time\\s+|\\s+(?:minutes|hours?)(?=\\s+(?:minutes|hours?)\\b)"
+  },
+  "cook_time": {
+   "css": [
+    "body.single-post div.wprm-recipe-cook-time-container"
+   ],
+   "strip": "^Cook Time\\s+|\\s+(?:minutes|hours?)(?=\\s+(?:minutes|hours?)\\b)"
+  },
+  "total_time": {
+   "css": [
+    "body.single-post div.wprm-recipe-total-time-container"
+   ],
+   "strip": "^Total Time\\s+|\\s+(?:minutes|hours?)(?=\\s+(?:minutes|hours?)\\b)"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "body.single-post span.wprm-recipe-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "body.single-post span.wprm-recipe-course"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "body.single-post span.entry-categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "body.single-post div.entry-content p:-soup-contains('Source')",
+    "body.single-post div.entry-content p:-soup-contains('Credit to')"
+   ],
+   "strip": "^.*?(?:Source\\s*:|Credit to)\\s*|\\s+for recipe.*$",
+   "drop": ".{121,}",
+   "many": true
+  }
+ }
+}

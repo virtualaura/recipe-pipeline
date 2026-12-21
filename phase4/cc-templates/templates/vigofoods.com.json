@@ -1,0 +1,80 @@
+{
+ "domain": "vigofoods.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 172 of 172 pages. Recipe card div#go-to-recipe: div.featured-image img, div.recipe-info list (Prep Time, Total Time, Yield), div.ingredients ul.voi-ingredient-list li (product links carry a span.voi-add 'Add ... to cart' button), then Directions as bare p elements. No printed author byline; a few pages name the creator in the h1 ('by ...') or a 'This recipe was created by' line.",
+ "ingredients": {
+  "scope": [
+   "div#go-to-recipe div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, li > strong:only-child, p > strong:only-child",
+  "skip": "^\\s*$",
+  "row_strip": "\\s*Add [^\\n]* to cart\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#go-to-recipe > p",
+   "div#go-to-recipe ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#go-to-recipe div.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#go-to-recipe div.featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div#go-to-recipe > p:-soup-contains('recipe was created by')",
+    "div#go-to-recipe > :is(h4, h5, h6, p):-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?(?:recipe was created by|Recipe by)\\s*|\\s*\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info li:has(> strong:-soup-contains('Yield')) > span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info li:has(> strong:-soup-contains('Prep Time')) > span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info li:has(> strong:-soup-contains('Cook Time')) > span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info li:has(> strong:-soup-contains('Total Time')) > span"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ol.category-breadcrumb li:not(:first-child)"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

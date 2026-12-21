@@ -1,0 +1,65 @@
+{
+ "domain": "karafs.co.uk",
+ "version": 1,
+ "notes": "Kara Foodservice recipe pages, custom theme. Ingredients are p elements in div.recipe-information__details__ingredients; first p is the label 'Ingredients'; group headings are p lines ending in ':' ('For the marinade:'). Main photo in div.recipe-information__images__main. Key facts block holds time and servings. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-information__details__ingredients"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "heading_regex": "^\\s*(.{2,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-process__container__steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-information__details__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-information__images__main img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-information__images__main img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-information__details__categories"
+   ],
+   "strip": "\\s*,\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-information__details__key-facts__block:-soup-contains('Min')",
+    "div.recipe-information__details__key-facts__block:-soup-contains('Hour')"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-information__details__key-facts__block:nth-of-type(2)"
+   ]
+  }
+ }
+}

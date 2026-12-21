@@ -1,0 +1,55 @@
+{
+ "domain": "gazoakleychef.com",
+ "version": 1,
+ "notes": "WordPress theme avantgarde, no JSON-LD. Ingredients are p elements in div.recipe-ingredients after an h2 'Ingredients'; group headings are strong/h3 inside the block. Method in div.recipe-method. No author, servings or times shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "p, li",
+  "headings": "h3, h4, p:has(> strong, > b):not(:has(> :not(strong, b)))",
+  "split_br": true,
+  "continuation": "^\\(.*\\)$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.slider-banner-image img.wp-post-image",
+    "div.entry-thumbnail img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div:-soup-contains('Serves:'):not(:has(div:-soup-contains('Serves:')))"
+   ],
+   "strip": "^Serves:\\s*",
+   "drop": "^\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-recipe-categories"
+   ]
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "domain": "judyjoo.com",
+ "version": 1,
+ "notes": "Custom CMS. Ingredients in div.ingredients: optional h4 with em holding the yield, h4 group headings, ul > li rows. Method in div.method. Recipe photo is img.cms_inplace in div.recipedescr (absent on some pages, e.g. pancake-dipping-sauce-choganjang-65). Author shown only as the site logo 'Judy Joo'. No times, cuisine, category or photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#recipe div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4:not(:-soup-contains('Serves'), :-soup-contains('SERVES'), :-soup-contains('Makes'), :-soup-contains('MAKES'), :-soup-contains('makes'))"
+ },
+ "method": {
+  "css": [
+   "div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main#contentstart div.title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header a.logo span.textlabel"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.ingredients h4:is(:-soup-contains('Serves'), :-soup-contains('SERVES'), :-soup-contains('Makes'), :-soup-contains('MAKES'), :-soup-contains('makes'))"
+   ],
+   "strip": "\\s*Prep time:.*$|\\s*Total time:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.ingredients h4 strong:-soup-contains('Prep time:')"
+   ],
+   "strip": "^.*?Prep time:\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.ingredients h4 strong:-soup-contains('Total time:')"
+   ],
+   "strip": "^.*?Total time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipedescr img.cms_inplace"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipedescr img.cms_inplace[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "domain": "tomsfeast.com",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 89 of 89 pages. 12 of 89 pages have no post-content widget and carry the list in a text-editor widget after an Ingredients h3. The other pages carry free text in the post-content widget: a bold Ingredients line in p or pre, lines split at br or source lines, then a bold Method or Directions line. Up to 3 Ingredients blocks per page are selected, each ending at a Method line or a prose paragraph. No author byline found: 'By Tom' and 'Written by' markers on 0 of 89 pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-wrap:has(> div.elementor-widget-heading h3:-soup-contains('Ingredients')):has(> div.elementor-widget-text-editor)",
+   "div.elementor-widget-theme-post-content"
+  ],
+  "rows": "div.elementor-widget-text-editor li, div.elementor-widget-text-editor p:not(:has(+ ul)), pre, :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')), :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ p:not(:has(> :is(strong,b):-soup-contains('Method','Directions','Instructions')),:-soup-contains('. ','1)')):not(:is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ :is(p,pre):is(:has(> :is(strong,b):-soup-contains('Method','Directions','Instructions')),:-soup-contains('. ','1)')) ~ *), :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ p:not(:has(> :is(strong,b):-soup-contains('Method','Directions','Instructions')),:-soup-contains('. ','1)')):not(:is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ :is(p,pre):is(:has(> :is(strong,b):-soup-contains('Method','Directions','Instructions')),:-soup-contains('. ','1)')) ~ *), :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ p:not(:has(> :is(strong,b):-soup-contains('Method','Directions','Instructions')),:-soup-contains('. ','1)')):not(:is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')) ~ :is(p,pre):is(:has(> :is(strong,b):-soup-contains('Method','Directions','Instructions')),:-soup-contains('. ','1)')) ~ *), div.elementor-widget-container:not(:has(> :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')))) > p:has(> :is(strong,b)):not(:-soup-contains('. ','Waste not')):has(+ p:-soup-contains('0g','tbsp','tsp','ml ','tablespoon')) ~ p:not(:has(> :is(strong,b):-soup-contains('Method','Directions','Instructions')),:-soup-contains('. ','1)')):not(div.elementor-widget-container:not(:has(> :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')))) > p:has(> :is(strong,b)):not(:-soup-contains('. ','Waste not')):has(+ p:-soup-contains('0g','tbsp','tsp','ml ','tablespoon')) ~ :is(p,pre):is(:has(> :is(strong,b):-soup-contains('Method','Directions','Instructions')),:-soup-contains('. ','1)')) ~ *)",
+  "headings": "div.elementor-widget-container:not(:has(> :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')))) > p:has(> :is(strong,b)):not(:-soup-contains('. ','Waste not')):has(+ p:-soup-contains('0g','tbsp','tsp','ml ','tablespoon')), div.elementor-widget-text-editor p:has(+ ul),div.elementor-widget-theme-post-content p:has(> :is(strong,b)):not(:-soup-contains('. ','Waste not','Ingredients')):has(+ pre, + :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients')))",
+  "split_br": true,
+  "skip": "^\\s*[-–—]?\\s*$|^\\s*Ingredients(?:\\s+and\\s+equipment)?\\s*[-–—:]*\\s*(?:(?:serves?|makes?)\\b.*)?$|^\\s*[-–—]?\\s*(?:[Ss]erves?|[Mm]akes?)\\b|^\\s*(?:Method|Directions|Instructions)\\b.{0,40}$|^\\s*\\[/?recipe\\]\\s*$",
+  "row_strip": "^\\s*Ingredients(?:\\s+and\\s+equipment)?\\s*[-–—:]+\\s*"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-wrap:has(> div.elementor-widget-heading h3:-soup-contains('Directions')) > div.elementor-widget-text-editor",
+   "div.elementor-widget-theme-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#main-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "#recipe-featured-image img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-theme-post-content :is(p,pre):has(> :is(strong,b):-soup-contains('Ingredients'))"
+   ],
+   "strip": "(?si)^\\s*Ingredients(?:\\s+and\\s+equipment)?\\s*[-–—:]*\\s*|(?<=\\d)\\s.*$",
+   "drop": "^(?!(?i:serves?|makes?)\\b)"
+  },
+  "image_credit": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:has(strong:-soup-contains('Photograph'))"
+   ],
+   "strip": "^.*?Photographs?\\s+by\\s+",
+   "absent_if_unmatched": true
+  }
+ }
+}

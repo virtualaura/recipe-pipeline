@@ -1,0 +1,75 @@
+{
+ "domain": "reynoldsbrands.com",
+ "version": 1,
+ "notes": "Custom Drupal theme, no recipe JSON-LD. Ingredients are ul.ingredients-list > li; rows carry label.form-check-label, group headings are li without a label (holding strong), e.g. 'For the kabobs:' on grilled-fruit-and-vegetable-kabobs, 'For Shrimp Boil' on shrimp-boil. The last row is often a Reynolds product (foil, liner) linked with a Learn More button. Meta block div.recipe-meta-info has h6 label + value pairs: Prep Time, Cook Time, Servings or Yield, Course. Hero image is img[src*=product_detail_slider]; no author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-list-wrap"
+  ],
+  "rows": "ul.ingredients-list > li label.form-check-label, ul.ingredients-list > li:not(:has(label))",
+  "headings": "ul.ingredients-list > li:not(:has(label))",
+  "skip": "^Reynolds (Wrap|Kitchens|Brands)?\\S*®"
+ },
+ "method": {
+  "css": [
+   "div.steps-wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.display-1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='product_detail_slider']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='product_detail_slider']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-info h6:-soup-contains('Servings') + *",
+    "div.recipe-meta-info h6:-soup-contains('Yield') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta-info h6:-soup-contains('Prep Time') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-info h6:-soup-contains('Cook Time') + *"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta-info h6:-soup-contains('Total') + *"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta-info h6:-soup-contains('Course') + *"
+   ]
+  }
+ }
+}

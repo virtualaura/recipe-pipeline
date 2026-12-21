@@ -1,0 +1,63 @@
+{
+ "domain": "tourlouisiana.com",
+ "version": 1,
+ "notes": "74 pages, no JSON-LD. 15 of 74 are empty shells (blank h1, empty span[itemprop=recipeInstructions], img src /images/recipe_images/ with no file) and give no rows. On the 59 recipe pages the recipe is hand-written HTML inside span[itemprop=recipeInstructions]: ingredients in ul li on 58, in p with br after an Ingredients heading on 1 (Coconut-Crusted-Gulf-Shrimp, with 'Name:' group lines); sub-recipes headed by h1 (Goat-Cheese-and-Blueberry-Salad). span[itemprop=recipeIngredient] (6 pages) duplicates the list as one text blob and is not used. No author or image credit shown on any page; origin printed as 'Courtesy of' on 19 pages, 'Recipe by' on 1.",
+ "ingredients": {
+  "scope": [
+   "span[itemprop=recipeInstructions]"
+  ],
+  "rows": "ul li, :is(h1,h2,h3,div):-soup-contains('Ingredients') ~ p:not(:is(h1,h2,h3,div,p):-soup-contains('Instructions') ~ p):not(:is(h1,h2,h3,div,p):-soup-contains('Directions') ~ p)",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:\\d]{0,40}):\\s*$",
+  "headings": "h1:not(:-soup-contains('Ingredients')):not(:-soup-contains('Instructions')):not(:-soup-contains('Directions'))"
+ },
+ "method": {
+  "css": [
+   "span[itemprop=recipeInstructions] ol",
+   "span[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ui-homepage-header-text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/images/recipe_images/']:not([src$='/recipe_images/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/images/recipe_images/']:not([src$='/recipe_images/'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "span[itemprop=recipeInstructions] p:-soup-contains('ourtesy of')",
+    "span[itemprop=recipeInstructions] div:not(:has(div)):-soup-contains('ourtesy of')",
+    "span[itemprop=recipeInstructions] b:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?(?:[Cc]ourtesy of|Recipe by)\\s+|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "domain": "iamgoingvegan.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe card: div.recipe-ingredients holds one h3 'Ingredients' and one ul of li rows (one ul on all probed pages, no group headings seen); some cards end with placeholder li 'n/a' rows, skipped. Author is the byline link in div.non-entry-meta (Tyler McFarland on 150 of 150 try pages). Hero photo in div.featured-image (150/150). Servings only in JSON-LD recipeYield (136/150); 'Servings', 'Prep Time', 'Cook Time' and 'Photo' appear as visible text on 0 of 191 pages. div.recipe-tags holds marketing hashtags (#Kid Friendly, #Best Vegetarian), not taken as category.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "skip": "^\\s*n/a\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.non-entry-meta p a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

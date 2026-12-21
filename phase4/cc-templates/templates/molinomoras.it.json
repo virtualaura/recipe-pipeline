@@ -1,0 +1,52 @@
+{
+ "domain": "molinomoras.it",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD recipe. Ingredients in div#ingredienti, as p with <br> lines, one p per row, or ul/li. Hero photo is a CSS background of /cdn/shop/articles, same file as meta og:image. No author, servings shown as free text in the side panel.",
+ "ingredients": {
+  "scope": [
+   "div#ingredienti",
+   "div#content > :-soup-contains('Ingredienti') + ul"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "heading_regex": "^((?:Per|For)\\s+(?:la|il|lo|l'|i|gli|le|the)\\b[^\\d.]{0,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div#content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.bg-panna.grid-cols-3 > :nth-child(1) > :nth-child(3)"
+   ],
+   "drop": "^\\D*$"
+  },
+  "total_time": {
+   "css": [
+    "div.bg-panna.grid-cols-3 > :nth-child(1) > :nth-child(1)"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

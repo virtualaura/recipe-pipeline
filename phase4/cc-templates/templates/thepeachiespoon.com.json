@@ -1,0 +1,88 @@
+{
+ "domain": "thepeachiespoon.com",
+ "version": 1,
+ "notes": "Shopify blog, 458 pages. Three layouts (count over 458): ccm recipe card div.ccm-wrapper (296, itemprop rows, author/servings/times), Recipe Kit card div.rk_ingredients (about 240, rows span.rk_ingredient_content, author in div.rk_subheading, servings/times/category in div.rk_grid), and body-only lists in div.article-template__content (about 50). Cards are taken before the body list; the body list repeats the same items with emoji and remarks. Cards carry no group names (Recipe Kit groups are unnamed); group headings come only from nested body lists (li > p + ul). Body lists after a STEPS heading are tips and are excluded. No image credit on any sampled page. 9 of 300 sampled pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.ccm-wrapper",
+   "div.rk_ingredients:has(span.rk_ingredient_content)",
+   "div.article-template__content"
+  ],
+  "rows": "li[itemprop=recipeIngredient], span.rk_ingredient_content, div.article-template__content ul:not(:is(h2,h3,h4,p):-soup-contains('STEPS') ~ ul) li:not(:has(li))",
+  "headings": "div.article-template__content li:has(> ul) > :not(ul)"
+ },
+ "method": {
+  "css": [
+   "div.ccm-wrapper [itemprop=recipeInstructions]",
+   "article [class*=rk_][class*=step]",
+   "div.article-template__content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.ccm-wrapper span[itemprop=author]",
+    "div.rk_subheading"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.ccm-wrapper span.ccm-yield__amount",
+    "div.rk_grid > *:-soup-contains('Servings') > p:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.ccm-wrapper img[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.ccm-wrapper img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.ccm-wrapper [itemprop=prepTime]",
+    "div.rk_grid > *:-soup-contains('Prep Time') > p:last-child"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.ccm-wrapper [itemprop=cookTime]",
+    "div.rk_grid > *:-soup-contains('Cook Time') > p:last-child"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.ccm-wrapper [itemprop=totalTime]",
+    "div.rk_grid > *:-soup-contains('Total Time') > p:last-child"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_grid > *:-soup-contains('Category') > p:last-child"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rk_grid > *:-soup-contains('Cuisine') > p:last-child"
+   ]
+  }
+ }
+}

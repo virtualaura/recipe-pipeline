@@ -1,0 +1,50 @@
+{
+ "domain": "haescommunity.org",
+ "version": 1,
+ "notes": "Free-form WordPress posts (Themify), 73 pages, no JSON-LD, no recipe plugin. Ingredients are p and ul>li siblings in div.entry-content after a heading (h2-h6, or p>strong) containing 'Ingredient', up to a method heading (Instructions/Preparation/Directions/Method/The recipe/Steps) not containing 'Ingredient'; a later 'Ingredients ...' heading reopens the list (icing, caramel). Later h2-h6 inside the list are group headings. Several pages write all ingredients in one p separated by '-' with no <br>; these stay one row (site markup). No author byline on 65 of 65 recipe pages ('Delicious by Emma' appears only in titles and prev/next links). Recipe photo inside entry-content on 6 of 65 pages; otherwise only logo and banner images. Servings only in an Ingredients heading (4 of 65). 8 of 73 pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > p:is(:is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient','NGREDIENT'), p:has(> :is(strong,b):-soup-contains('ngredient','NGREDIENT'))) ~ *):is(:not(:is(:is(h2,h3,h4,h5,h6):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD','The recipe','THE RECIPE','Steps','STEPS'), p:has(> :is(strong,b):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD'))) ~ *), :is(:is(h2,h3,h4,h5,h6):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD','The recipe','THE RECIPE','Steps','STEPS'), p:has(> :is(strong,b):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD'))) ~ :is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient','NGREDIENT'), p:has(> :is(strong,b):-soup-contains('ngredient','NGREDIENT'))) ~ *), div.entry-content > ul:is(:is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient','NGREDIENT'), p:has(> :is(strong,b):-soup-contains('ngredient','NGREDIENT'))) ~ *):is(:not(:is(:is(h2,h3,h4,h5,h6):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD','The recipe','THE RECIPE','Steps','STEPS'), p:has(> :is(strong,b):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD'))) ~ *), :is(:is(h2,h3,h4,h5,h6):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD','The recipe','THE RECIPE','Steps','STEPS'), p:has(> :is(strong,b):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD'))) ~ :is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient','NGREDIENT'), p:has(> :is(strong,b):-soup-contains('ngredient','NGREDIENT'))) ~ *) > li",
+  "headings": "div.entry-content > :is(h2,h3,h4,h5,h6):not(:not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD','The recipe','THE RECIPE','Steps','STEPS')):is(:is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient','NGREDIENT'), p:has(> :is(strong,b):-soup-contains('ngredient','NGREDIENT'))) ~ *):not(:is(:is(h2,h3,h4,h5,h6):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD','The recipe','THE RECIPE','Steps','STEPS'), p:has(> :is(strong,b):not(:-soup-contains('ngredient','NGREDIENT')):-soup-contains('nstruction','NSTRUCTION','reparation','REPARATION','irections','IRECTIONS','ethod','METHOD'))) ~ *)",
+  "split_br": true
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ],
+   "strip": "\\s*[–-]\\s*(Delicious by Emma)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "drop": "^[0-9a-fA-F-]{16,}(-\\d+x\\d+)?(-\\d+)?$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > :is(h2,h3,h4,h5,h6):-soup-contains('ngredient','NGREDIENT'):-soup-contains('erves','ERVES','people','PEOPLE','persons','servings')"
+   ],
+   "strip": "^\\D*|\\D*$"
+  }
+ }
+}

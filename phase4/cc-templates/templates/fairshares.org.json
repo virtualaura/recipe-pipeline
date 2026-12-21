@@ -1,0 +1,64 @@
+{
+ "domain": "fairshares.org",
+ "version": 1,
+ "notes": "353 pages, no JSON-LD, no recipe plugin (wprm on 1 page). Recipes are free text in one Elementor text-editor widget (335 pages) or a post entry-content (18 pages): leaf p/div/li lines, often <br>-split, some inside a migrated Drupal field-preparation block whose h2.pane-title 'Preparation' precedes the list and is excluded. Rows are leaf blocks split at <br>; lines of 150+ chars not starting with an amount or bullet are prose and skipped; heading lines (Ingredients, Other Ingredients, Filling, all-caps, 'X:') tag groups; rows under Directions/Preparation/Method headings are dropped. Author byline span.author.vcard on 18 of 353 pages only. Servings only as a 'Serves' text line (5 of 352 on try). Times only on 1 page (span.preptime). No image credits seen. Image: post-thumbnail, then first content img (wp-content or embedded Facebook photo); 17 of 352 pages have none.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-text-editor div.elementor-widget-container",
+   "div.entry-content"
+  ],
+  "rows": "p:not(:has(p, div, li, h1, h2, h3, h4, blockquote, table)), li:not(:has(li, p, div)), div:not(:has(p, div, li, h1, h2, h3, h4, blockquote, table, ul, ol)), h2:not(.pane-title), h3:not(.pane-title), h4, h5, h6, td:not(:has(p, div))",
+  "split_br": true,
+  "skip": "^(?![\\d½¼¾⅓⅔⅛*•\\-–]).{150,}$",
+  "heading_regex": "^((?i:Ingredients?|Other ingredients|Directions|Preparation|Method|Instructions|Procedure|Filling|Topping|Dressing|For the)\\b[^.]{0,50}?|[A-Z][A-Z &]{3,30}|[A-Za-z][^.:\\d]{1,40}(?=:$))\\s*:?$",
+  "skip_groups": "^(Directions|Preparation|Method|Instructions|Procedure|To make|Steps)\\b"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img",
+    "div.elementor-widget-text-editor img:not(.emoji):not([src*='/emoji/'])",
+    "div.entry-content img:not(.emoji):not([src*='/emoji/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-text-editor p:-soup-contains('Serves'):not(:has(p, div))",
+    "div.entry-content p:-soup-contains('Serves'):not(:has(p, div))"
+   ],
+   "drop": "^.{80,}$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.preptime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.cooktime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

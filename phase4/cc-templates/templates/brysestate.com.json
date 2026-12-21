@@ -1,0 +1,57 @@
+{
+ "domain": "brysestate.com",
+ "version": 1,
+ "notes": "Elementor WordPress wine-estate site, 52 pages, no JSON-LD. Recipe body is a container of text-editor widgets: 'Serving Size / Cook Time / Measurements' line, intro, an 'Ingredients:' strong heading (own widget on 44 pages, same widget as the ul on 7), ul li rows, a 'Directions:' heading, then step paragraphs. 1 page (spiked-apple-cider) has a bare ul with no headings. Sub-recipes (dressing, sauce, couscous, marinade) on about 8 pages are <br>-separated lines inside the directions paragraphs; they are taken with split_br and imperative step sentences are skipped. No author, image credit or JSON-LD shown on 52 pages; meta author is a site account only. Footer phone number 1-231-223-9303 triggers amount_after on 4 pages.",
+ "ingredients": {
+  "scope": [
+   "div.e-con:has(> div.elementor-widget-text-editor strong:-soup-contains('Ingredients'))",
+   "div.e-con:has(> div.elementor-widget-text-editor ul li):has(a.recipeLinkBack)"
+  ],
+  "rows": "div.elementor-widget-text-editor:has(strong:-soup-contains('Ingredients')) ul li, div.elementor-widget-text-editor:has(strong:-soup-contains('Ingredients')) ~ div.elementor-widget-text-editor:not(:has(strong:-soup-contains('Directions'))):not(div:has(strong:-soup-contains('Directions')) ~ div) li, div.elementor-widget-text-editor:has(strong:-soup-contains('Directions')) p:has(> br), div.elementor-widget-text-editor:has(strong:-soup-contains('Directions')) ~ div.elementor-widget-text-editor p:has(> br), div.e-con:not(:has(strong:-soup-contains('Ingredients'))) > div.elementor-widget-text-editor li",
+  "headings": "div.elementor-widget-text-editor:has(strong:-soup-contains('Ingredients')) ~ div.elementor-widget-text-editor:not(:has(strong:-soup-contains('Directions'))):not(div:has(strong:-soup-contains('Directions')) ~ div) p:has(> strong)",
+  "split_br": true,
+  "skip": "^(?:Add|Place|Serve|Bring|In a|Heat|Cook|Stir|Remove|Pour|Combine|To |While|After|Preheat|Make|MAKE AHEAD|NOTE|Note|TIP|Tip|Meanwhile|Once|Depending|When|Form|Toast|Season|Let|Allow|Transfer|Top|Using|If|Mix|Whisk|Spread|Slice|Sprinkle|Drain|Set|Return|Reduce|Melt|Prepare|Grill|Then|Cover|Bake|Roast|Saute|Sauté|Simmer|Finish|Garnish|Arrange|Layer|Cut|Chop)\\b.{40,}$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-text-editor:has(strong:-soup-contains('Directions'))",
+   "div.elementor-widget-text-editor:has(strong:-soup-contains('Directions')) ~ div.elementor-widget-text-editor",
+   "div.e-con:has(a.recipeLinkBack) > div.elementor-widget-text-editor:has(ul) ~ div.elementor-widget-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "^11"
+  },
+  "image_url": {
+   "css": [
+    "div.post-featured-image img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-text-editor p:-soup-contains('Serving Size')"
+   ],
+   "strip": "^.*?Serving Size:\\s*|\\s*Cook Time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget-text-editor p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*Measurements.*$"
+  }
+ }
+}

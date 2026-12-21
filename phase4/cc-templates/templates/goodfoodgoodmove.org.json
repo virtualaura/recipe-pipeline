@@ -1,0 +1,91 @@
+{
+ "domain": "goodfoodgoodmove.org",
+ "version": 1,
+ "notes": "Drupal recipe pages. 93 of 93 pages carry div.views-field-field-test-ingredients; 93 of 93 carry c-field--name-field-servings; 92 of 93 carry c-field--name-field-prep-time; 92 of 93 carry views-field-field-recipe-credit; 93 of 93 carry div.c-card__media. The marker 'Author' is on 0 of 93 pages. One page (sauteed-okra-onions-and-tomatoes) prints a second ingredient list inside the directions under a bold 'Soulful Seasoning Ingredients' line. Tag markers for Breakfast, Lunch, Dinner, Dessert and Snack are on 0 of 93 pages (each tested in one spacing form only).",
+ "ingredients": {
+  "scope": [
+   "div.c-view--display-recipe_bottom_info_block"
+  ],
+  "rows": "div.views-field-field-test-ingredients div.field-content li, div.views-field-field-directions div.field-content:has(> p > strong:-soup-contains('Ingredients')) > ul > li",
+  "headings": "div.views-field-field-directions div.field-content > p > strong:-soup-contains('Ingredients')"
+ },
+ "method": {
+  "css": [
+   "div.views-field-field-directions div.field-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.c-card--feature h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.c-card--feature div.c-card__media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.c-field--name-field-servings div.c-field__content"
+   ],
+   "strip": "^Yield:?\\s*"
+  },
+  "image_credit": {
+   "css": [
+    "div.views-field-field-recipe-credit div.field-content:-soup-contains('Photo Credit')"
+   ],
+   "strip": "^.*?Photo Credit:\\s*|\\.?\\s*Recipe contributed.*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.c-field--name-field-prep-time div.c-field__content"
+   ],
+   "drop": "(?i)prep time|cook time|oven"
+  },
+  "prep_time": {
+   "css": [
+    "div.c-field--name-field-prep-time div.c-field__content:-soup-contains('Prep time')",
+    "div.c-field--name-field-prep-time div.c-field__content:-soup-contains('prep time')",
+    "div.c-field--name-field-prep-time div.c-field__content:-soup-contains('in oven')"
+   ],
+   "strip": "^Prep time:\\s*|\\s*Cook time:.*$|\\s*prep time;.*$|;.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.c-field--name-field-prep-time div.c-field__content:-soup-contains('Cook time')",
+    "div.c-field--name-field-prep-time div.c-field__content:-soup-contains('in oven')"
+   ],
+   "strip": "^.*Cook time:\\s*|^[^;]*;\\s*|\\s+in oven.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.views-field-field-recipe-credit div.field-content"
+   ],
+   "strip": "^Recipe credit\\s*(?:Photo Credit:\\s*\\S+\\s+)?(?:(?:Recipe\\s+)?(?:[Cc]ontributed|[Pp]rovided)\\s+by\\s+|Adapted from\\s+|Recipe courtesy of\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.c-card--feature span.usa-tag"
+   ],
+   "drop": "^15 minutes or less$",
+   "many": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

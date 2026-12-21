@@ -1,0 +1,92 @@
+{
+ "domain": "camillestyles.com",
+ "version": 1,
+ "notes": "Two card layouts: Tasty Recipes (div.tasty-recipes-ingredients, 329 of 441 pages, group headings in <p>, one page lists ingredients in <ol>) and an older article.inset-card.recipe-card (106 pages, h4 'Ingredients', <p> group headings, method in <ol>). 25 pages have neither card (roundups such as 10-smoothies) and give no rows. Servings: Tasty yield or 'Serves N' text in the old card; 72 of 137 recipe pages on try. No image credit shown: 'Photo by' 0 of 441 pages; figcaption on 50 pages but none visible on probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients",
+   "div.wprm-recipe-ingredients-container",
+   "article.recipe-card div.content"
+  ],
+  "rows": "ul > li, div.tasty-recipes-ingredients ol > li",
+  "headings": "p, h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div.wprm-recipe-instructions-container",
+   "article.recipe-card div.content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.tasty-recipes-title",
+    "h2.wprm-recipe-name",
+    "article.recipe-card h2",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.tasty-recipes-author-name",
+    "span.single-post-header__author a",
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield",
+    "span.wprm-recipe-servings",
+    "article.recipe-card :-soup-contains-own('Serves')"
+   ],
+   "strip": "(\\s*\\d+(\\.\\d+)?\\s*x$|^Serves\\s+)"
+  },
+  "image_url": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "span.tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.tasty-recipes-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.tasty-recipes-category",
+    "div.single-post-header__categories"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.tasty-recipes-cuisine"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

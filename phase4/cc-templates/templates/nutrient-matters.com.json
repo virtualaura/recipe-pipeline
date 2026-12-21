@@ -1,0 +1,93 @@
+{
+ "domain": "nutrient-matters.com",
+ "version": 1,
+ "notes": "nutrient-matters.com: WP Delicious Recipes plugin (dr- classes), adapted from the foodblogrecipe.com starter. JSON-LD on 113 of 114 pages; 1 page is the Recipes Archive listing. The article body has its own ul.wp-block-list ingredient list; the card list is .dr-ingredients-list li. Group headings are h3.dr-title inside .dr-ingredients-list (steak-creamy-mushroom-sauce, raising-canes-chicken-tenders). Category is span.dr-recipe-keys a ('B Beef', the first letter is an icon). Author span.dr-byline ('nutrientmatters'). Image figure.dr-feature-image img; no recipe photo on 2 of 113 recipe pages (dumpling-wrappers, og:image is the site logo). No visible servings element and no JSON-LD yield on 113 of 113 (servings declared absent).",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time|^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-recipe-keys a"
+   ],
+   "strip": "^[A-Z]\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

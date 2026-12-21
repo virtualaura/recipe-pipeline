@@ -1,0 +1,72 @@
+{
+ "domain": "bistrofrenchy.com",
+ "version": 1,
+ "notes": "WordPress (Blocksy theme), no recipe plugin; 156 pages. Ingredients are the ul following an h2/h3 containing 'ngrédients' (154 of 156 pages carry 'Ingrédients'), up to the next non-ingredient h2; a later info ul (times, Portions, Calories) is excluded. Groups are nested li with a child ul (heading = li's non-ul child). Servings from 'Ingrédients pour N personnes' heading or 'Portions:' li (91 of 148 rows pages on try). Author 'Martin B' in li.meta-author on 148 of 148. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2, h3):-soup-contains('ngrédients') ~ ul:not(:is(h2, h3):-soup-contains('ngrédients') ~ h2:not(:-soup-contains('ngrédients')) ~ ul) li:not(:has(ul))",
+  "headings": ":is(h2, h3):-soup-contains('ngrédients') ~ ul:not(:is(h2, h3):-soup-contains('ngrédients') ~ h2:not(:-soup-contains('ngrédients')) ~ ul) li:has(> ul) > :not(ul)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.meta-author a.ct-meta-element-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(h2, h3):-soup-contains('ngrédients pour')",
+    "div.entry-content li:-soup-contains('Portions:')"
+   ],
+   "strip": "^.*?(?:ngrédients pour|Portions\\s*:)\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content li:-soup-contains('Temps de préparation')"
+   ],
+   "strip": "^.*?Temps de préparation\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content li:-soup-contains('Temps de cuisson')"
+   ],
+   "strip": "^.*?Temps de cuisson\\s*:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "li.meta-categories a"
+   ],
+   "many": true
+  }
+ }
+}

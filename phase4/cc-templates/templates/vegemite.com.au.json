@@ -1,0 +1,58 @@
+{
+ "domain": "vegemite.com.au",
+ "version": 1,
+ "notes": "WordPress theme vegemite-2020, no JSON-LD and no recipe plugin. Recipe card div.recipe holds h1, div.recipe-meta ('Prep Time: 20 mins | Cooking Time: 35 mins | Serves: 2'), div.recipe-ingredients > ul.ingredients > li, div.method. Recipe photo is a CSS background:url() on an element in div.single_recipe_container, not an <img>. No author, image credit, cuisine or source printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul.ingredients li",
+  "headings": "ul.ingredients > strong"
+ },
+ "method": {
+  "css": [
+   "div.recipe div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single_recipe_container [style*='uploads']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta:-soup-contains('Serves')"
+   ],
+   "strip": "^.*Serves\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^.*?Cooking Time\\s*:?\\s*|\\s*\\|.*$"
+  }
+ }
+}

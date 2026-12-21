@@ -1,0 +1,46 @@
+{
+ "domain": "kansaslivingmagazine.com",
+ "version": 1,
+ "notes": "Drupal site, no JSON-LD on 328 of 328 pages. One flat section holds h2.label-above 'Ingredients', ul/li or p rows (some p rows joined by br), h4 group headings, h2.label-above 'Instructions', then method p. Sub-recipes ('recipe below') follow the method under h4 (single-line p rows ending at a blank p) or h3 (one br-joined p). Author is h5.field-created 'By X' (315 of 327). No servings, times or image credit on the page (0 of 327). lattice-top-pie has no Instructions heading; numbered step lines are skipped.",
+ "ingredients": {
+  "scope": [
+   "section:has(> h2.label-above)"
+  ],
+  "rows": "h2.label-above:-soup-contains('Ingredients') ~ ul:not(h2.label-above:-soup-contains('Instructions') ~ ul) > li, h2.label-above:-soup-contains('Ingredients') ~ p:not(h2.label-above:-soup-contains('Instructions') ~ p), h2.label-above:-soup-contains('Instructions') ~ h4 + ul:not(h2:-soup-contains('You might also') ~ ul) > li, h2.label-above:-soup-contains('Instructions') ~ h4 ~ p:not(h2.label-above:-soup-contains('Instructions') ~ h4 ~ p:not(:-soup-contains('a','e','i','o','u','A','E','I','O','U')) ~ p):not(h2:-soup-contains('You might also') ~ p):-soup-contains('a','e','i','o','u','A','E','I','O','U'), h2.label-above:-soup-contains('Instructions') ~ :is(h3,h5) + p:not(h2:-soup-contains('You might also') ~ p)",
+  "split_br": true,
+  "skip": "^\\W*\\d{1,2}\\.\\s+[A-Z]",
+  "headings": "h2.label-above:-soup-contains('Ingredients') ~ h4:not(h2:-soup-contains('You might also') ~ h4), h2.label-above:-soup-contains('Instructions') ~ :is(h3,h5):not(h2:-soup-contains('You might also') ~ *)"
+ },
+ "method": {
+  "css": [
+   "h2.label-above:-soup-contains('Instructions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h5.field-created"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.field-name-field-header img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-name-field-header img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

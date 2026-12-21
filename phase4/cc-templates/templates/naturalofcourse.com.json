@@ -1,0 +1,79 @@
+{
+ "domain": "naturalofcourse.com",
+ "version": 1,
+ "notes": "Drupal panels layout, no JSON-LD on 110 of 110 pages. Ingredients in div.field-ingredients ul > li; group headings as p > strong or h-tags (veggie-lettuce-wraps, strawberry-shortcakes-summers-sweetest). Nested lists: a parent li is a label ('such as', 'Garnish, placed on one spear:', 'optional ingredients:') and its child li are the foods; only leaf li are rows. No author shown on any page. div.field-recipe-source on 20 of 110 pages: book citations 'From TITLE by AUTHOR ($price, publisher, year)' give recipe_book and recipe_source; 'Recipe courtesy of X' gives recipe_source only; 'Photo by X' in that field gives image_credit (1 page). Servings in div.field-yield (103 of 108), prep time in div.field-prep-time; no cook or total time fields. 1 listing page (/recipes/vegan).",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(ul)), :is(h1, h2, h3, h4, h5, h6, p:has(strong), p:has(b))",
+  "headings": ":is(h1, h2, h3, h4, h5, h6, p:has(strong), p:has(b))"
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.pane-node-field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img",
+    "div.field-image img:not([src*='/logos/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img",
+    "div.field-image img:not([src*='/logos/'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*?Photo by\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('courtesy of')",
+    "div.field-recipe-source:is(:-soup-contains(' by'), :-soup-contains('by '), :-soup-contains('by '), :-soup-contains(' by'))"
+   ],
+   "strip": "^.*?\\bcourtesy of\\s+|^.*?\\bby\\s+|\\s*\\(.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source:not(:-soup-contains('courtesy of'))"
+   ],
+   "strip": "^From\\s+|\\s+by\\s.*$|\\s*\\(.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

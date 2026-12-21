@@ -1,0 +1,78 @@
+{
+ "domain": "akshayakalpa.org",
+ "version": 1,
+ "notes": "WordPress WPBakery recipe pages under /recipes/; no JSON-LD. Ingredients in div.recipedetail-contentleft div.recipedetail-text; most pages a plain ul/li list, 4 of 61 sampled recipe pages use the wpzoom-rcb block (li.ingredient-item, group titles in strong.ingredient-item-group-title or a bare p). Title h1 in div.recipedetail-headersctnleft; Serves and Prep. Time in div.aio-icon-header; photo in div.recipedetail-headersctnright; author printed as 'This recipe is shared by X' in div.recipe-sharing. 15 of 76 pages are category/product listings with no recipe.",
+ "ingredients": {
+  "scope": [
+   "div.recipedetail-contentleft div.recipedetail-text"
+  ],
+  "rows": "li",
+  "headings": "strong.ingredient-item-group-title, p:not(li *)"
+ },
+ "method": {
+  "css": [
+   "div.recipedetail-contenright div.recipedetail-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipedetail-headersctnleft h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-sharing"
+   ],
+   "strip": "^\\s*This recipe is shared by\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipedetail-headersctnleft div.aio-icon-header:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipedetail-headersctnleft div.aio-icon-header:-soup-contains('Time')"
+   ],
+   "strip": "^\\s*Prep\\.?\\s*Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.vc_row:has(> div.recipedetail-headersctnleft) > div:not(.recipedetail-headersctnleft) img",
+    "div#wp-content > div:not(.vc_row) > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.vc_row:has(> div.recipedetail-headersctnleft) > div:not(.recipedetail-headersctnleft) img",
+    "div#wp-content > div:not(.vc_row) > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "domain": "safcol.com.au",
+ "version": 1,
+ "notes": "Custom WordPress recipe layout, no JSON-LD. Ingredients in div.ingredients-container ul.ingre li; group headings are li holding only a <b>. Method in div.instructions-container ol.method_step. Prep/cook times in div.recipe-info div.info-item; servings, Ready in, Course in table.recipe-details-table. Main photo is figure.wp-block-post-featured-image img. Archive pages (recipe-occasion, recipe-dietary) have no ingredients container.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-container"
+  ],
+  "rows": "li, div.more_information > p",
+  "split_br": true,
+  "heading_regex": "(?i)^\\s*((?:for|to) (?:the |a )?[a-z&' -]{2,40}?|garnish|dressing|sauce|topping|salad|base|filling|marinade|crumb|glaze|to serve)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.instructions-container ol.method_step",
+   "div.instructions-container div.more_information"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header-column h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "table.recipe-details-table tr:has(> td:-soup-contains('Servings')) > td:nth-of-type(2)",
+    "div.info-item:has(img[alt='Yield']) div.info-item-column:last-child p:last-child"
+   ],
+   "drop": "^0*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.info-item:has(img[alt='Prep Time']) div.info-item-column:last-child p:last-child"
+   ],
+   "drop": "^0+\\s*(Minutes?|Mins?)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.info-item:has(img[alt='Cook Time']) div.info-item-column:last-child p:last-child"
+   ],
+   "drop": "^0+\\s*(Minutes?|Mins?)?$"
+  },
+  "total_time": {
+   "css": [
+    "table.recipe-details-table tr:has(> td:-soup-contains('Ready in')) > td:nth-of-type(2)"
+   ],
+   "drop": "^0+\\s*(Minutes?|Mins?)?$"
+  },
+  "meal_type": {
+   "css": [
+    "table.recipe-details-table tr:has(> td:-soup-contains('Course')) > td:nth-of-type(2)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "table.recipe-details-table tr:has(> td:-soup-contains('Recipe Type')) > td:nth-of-type(2)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "domain": "lawrencefoods.com",
+ "version": 1,
+ "notes": "WordPress (eltd theme, WPBakery) recipe posts, no JSON-LD. Title in h3.eltd-post-title; recipe text in div.wpb_text_column: intro p, h3 INGREDIENTS:, ul, h3 ASSEMBLY:, ol, optional yield p. 'INGREDIENTS:' and 'ASSEMBLY' on 59 of 59 pages; 'Yield' on 7 of 59. Author 'Angela Riley' only in meta author, not shown on the page. Photo in article .eltd-post-image img.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_text_column:has(ul)"
+  ],
+  "rows": "ul > li",
+  "headings": "h3:not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('ASSEMBLY')), h4"
+ },
+ "method": {
+  "css": [
+   "div.wpb_text_column ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.eltd-post-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Lawrence Foods$"
+  },
+  "image_url": {
+   "css": [
+    "article .eltd-post-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article .eltd-post-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wpb_text_column p:-soup-contains('Yield')"
+   ],
+   "strip": "^[\\s\\S]*?(?=Yields?\\b)|(?:(?<=cup)(?!s)|(?<=cups))\\.?(\\s[\\s\\S]*)?$",
+   "drop": "^(?![\\s\\S]*\\d)",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.eltd-post-info-category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

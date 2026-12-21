@@ -1,0 +1,55 @@
+{
+ "domain": "pensieriefornelli.it",
+ "version": 1,
+ "notes": "WordPress theme modernize-v3-15, no JSON-LD, no recipe plugin (159 of 159 pages). Ingredients sit in div.single-content in two layouts: a tab box ul.gdl-tabs-content > li with <br> lines (102 of 159 pages; tab labels sit in a separate ul.gdl-tabs, last tab is Info with tempo/difficolta/costo), or a <p> with <br> lines after a <p> 'Ingredienti ...:' (57 pages); 31 pages are an older import (images on pensieriefornelli.com/images) with one <p> or <li> per ingredient and no end marker, so following prose is dropped by the skip regex (long lines, '-iamo' verbs). Tab labels (group names) sit apart from the tab contents and are not mapped to rows. Related posts (div.yarpp) and an Amazon 1px pixel are excluded from the image. Author in div.single-thumbnail-author ('by Gianni Scialò').",
+ "ingredients": {
+  "scope": [
+   "div.single-content"
+  ],
+  "rows": "ul.gdl-tabs-content > li, p:-soup-contains('Ingredienti'):has(br), p:-soup-contains('Ingredienti') + p, p:-soup-contains('Ingredienti') + p:not(:has(br)) ~ p, p:-soup-contains('Ingredienti') ~ ul:not(.gdl-tabs):not(.gdl-tabs-content) > li",
+  "headings": "p:-soup-contains('Ingredienti'):not(:has(br))",
+  "heading_regex": "^\\s*(Ingredienti\\b[^:]{0,60}):?\\s*$",
+  "split_br": true,
+  "skip": "(?i)^\\s*(?:[.…:]+|tempo\\b.*|difficolt.*|costo\\b.*|tempi\\b.*|cottura\\s*:.*|preparazione\\s*:.*|dosi\\b.*|porzioni\\s*:.*|.{110,}|\\w*iamo\\b.*|vedi articolo|andiamo ai fornelli.*|difficile|facile|media|medio|bassa|basso|alta|alto|economico|\\d+\\s*(?:minuti|ore|min)\\.?|prova a vedere.*|ecco (?:il|la|i|le|gli|lo|l’|l')\\s*nostr.*|non lo dite a nessuno.*)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.single-content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-thumbnail-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single-thumbnail-author"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.single-content p:-soup-contains('Ingredienti per'):is(:-soup-contains('persone'), :-soup-contains('porzioni'))"
+   ],
+   "strip": "^.*?Ingredienti per\\s*(?:[^(]*\\()?|\\)?\\s*:?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.single-content img:not(div.yarpp img):not([width='1']):not([src*='amazon'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.single-content img:not(div.yarpp img)"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

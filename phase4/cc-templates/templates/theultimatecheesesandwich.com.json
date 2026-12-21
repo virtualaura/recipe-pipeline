@@ -1,0 +1,76 @@
+{
+ "domain": "theultimatecheesesandwich.com",
+ "version": 1,
+ "notes": "Cooked plugin (cp_recipe) on 108 of 108 pages. The card list div.cooked-recipe-ingredients appears twice per page; the second copy sits in the full-screen-mode div.cooked-fsm and is excluded. Some pages print div.cooked-heading rows (e.g. 'INGREDIENTS' on fajita-grilled-cheese). Photo is img.attachment-cooked-large; related-recipe thumbnails use size-thumbnail.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-ingredients:not(div.cooked-fsm div)"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions:not(div.cooked-fsm div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-pagetitle"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.cooked-recipe-info span.cooked-author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings"
+   ],
+   "strip": "^\\s*Yields\\s+|\\s+Servings?\\s+Quarter.*$"
+  },
+  "image_url": {
+   "css": [
+    "article.cp_recipe img.attachment-cooked-large",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.cp_recipe img.attachment-cooked-large"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time:not(div.cooked-fsm *)"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time:not(div.cooked-fsm *)"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time:not(div.cooked-fsm *)"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.cooked-recipe-info span.cooked-category a"
+   ],
+   "many": true
+  }
+ }
+}

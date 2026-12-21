@@ -1,0 +1,66 @@
+{
+ "domain": "nourishedlife.co.uk",
+ "version": 1,
+ "notes": "Umbraco-style site, no JSON-LD (0 of 164 pages). Ingredients in div.ingredients.section-link as li, plus some p lines (To serve, Optional) and nested lists on a few pages (brussels-sprouts-slaw), so rows are leaf li and p. Method is the div.nutrition-facts-and-method child without the nutrition table. Hero photo div.heading-img img on 164 of 164 pages. One unlabelled time span.key-facts (total time) on some pages; servings span in div.recipe-tags-section. No author, image credit, source or book text on 164 of 164 pages (count of 'author', 'Recipe by', 'Photo', 'adapted from' = 0).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients.section-link"
+  ],
+  "rows": "li:not(:has(li, p)), p:not(:has(li))",
+  "split_br": true,
+  "heading_regex": "^\\s*For\\s+(?:the\\s+)?([^:]{1,40}?)\\s*:\\s*$",
+  "row_strip": "^\\s*-\\s*"
+ },
+ "method": {
+  "css": [
+   "div.nutrition-facts-and-method > div:not(:-soup-contains('nutrition facts')):not(:-soup-contains('Important information'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.heading-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.heading-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-tags-section :has(> span.text-serving)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-tags-section span.key-facts:is(:-soup-contains('min'), :-soup-contains('hr'), :-soup-contains('hour'))"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

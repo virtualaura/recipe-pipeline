@@ -1,0 +1,73 @@
+{
+ "domain": "martinsapples.com",
+ "version": 1,
+ "notes": "Two layouts: 80 of 90 pages are /recipe/ with div.single-* classes, 10 of 90 are /idea/ with div.idea__* classes. No JSON-LD on 90 of 90. No author or photo credit marker on 90 of 90. Labels are positional: category, time, yield. Rows are li or p; headings are h4 or a p before a ul.",
+ "ingredients": {
+  "scope": [
+   "div.single-ingredients:not(.single-ingredients--directions) div.single-ingredients__content",
+   "div.idea__ingredients__content"
+  ],
+  "rows": "li, p",
+  "headings": "h4, p:has(+ ul)",
+  "split_br": true,
+  "heading_regex": "^\\s*([^0-9½¼¾⅓⅔][^:]{1,40}):\\s*$",
+  "row_strip": "^\\s*[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.single-ingredients--directions div.single-ingredients__content",
+   "div.idea__directions__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-banner__headline h3",
+    "div.idea__banner__headline h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-banner__image img",
+    "div.idea__banner__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-banner__image img",
+    "div.idea__banner__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single-labels li:nth-child(3)",
+    "div.idea__details li:nth-child(3)"
+   ],
+   "strip": "\\.\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.single-labels li:nth-child(2)",
+    "div.idea__details li:nth-child(2)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.single-labels li:first-child",
+    "div.idea__details li:first-child"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

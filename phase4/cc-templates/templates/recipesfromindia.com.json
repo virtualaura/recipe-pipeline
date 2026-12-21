@@ -1,0 +1,71 @@
+{
+ "domain": "recipesfromindia.com",
+ "version": 1,
+ "notes": "96 of 96 pages are recipe pages from one custom layout: name in div.col-lg-12 > h2 (the h1 is the 'You may also try' block), hero img#background-image, ingredients in the tile headed 'Ingredients (4 servings)', one div.ingredient-row per ingredient. Row text carries Ingredient, Quantity and Preparation labels; the food is sometimes under Preparation (malai-kofta, dal-bati-churma), so whole rows are kept. Group names appear only as an Ingredient value on 2 of 96 pages: dal-bati-churma ('For Dal:' on each section's first row) is tagged by heading_regex; malai-kofta ('For Kofta' on every row, no colon) stays as row text, because tagging every row made end_check unconfirmed. No visible author, image credit, times, cuisine, category, source or book markers on 96 of 96 pages by tool count; author exists only in meta name=author, which is not shown.",
+ "ingredients": {
+  "scope": [
+   "div.shadow:has(> span.tileHeading:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.ingredient-row > div:not(.step-number)",
+  "row_strip": "^Ingredient:\\s*",
+  "heading_regex": "^(?:Ingredient:\\s*)?(For [A-Z][A-Za-z ]*?):\\s+Quantity:"
+ },
+ "method": {
+  "css": [
+   "div.step-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.col-lg-12 > h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img#background-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img#background-image"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "span.tileHeading:-soup-contains('Ingredients')"
+   ],
+   "strip": "^Ingredients\\s*\\(\\s*|\\s*servings?\\s*\\)\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

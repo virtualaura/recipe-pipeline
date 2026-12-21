@@ -1,0 +1,74 @@
+{
+ "domain": "chefyoyo.com",
+ "version": 3,
+ "notes": "Custom theme. Recipe card section#recipe-card holds ul.ingredients-list > li.ingredient-item on 684 of 689 pages, flat list, no group headings (count: ingredient-group 0 of 689). Card lists time items 'Preparation time', 'Cooking time', 'Servings' and rc-tag 'Category:'/'Cuisine:'. Main photo is figure.main-image img (688 of 689). Author shown as 'By NAME' in div.recipe-meta. No image credit on any page (count 'credit' 1 of 689, not a photo credit). Narrative tables/lists above the card are ignored.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card div.ingredients-section"
+  ],
+  "rows": "ul.ingredients-list > li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card .instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Category:')"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

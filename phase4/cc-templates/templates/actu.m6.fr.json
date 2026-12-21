@@ -1,0 +1,55 @@
+{
+ "domain": "actu.m6.fr",
+ "version": 1,
+ "notes": "WordPress news articles (M6+ ACTU), no recipe plugin. The recipe sits in div.the-content as headings (h2/h3, or p with strong) followed by ul lists; ingredients, Ustensiles and sometimes steps are all ul lists, so groups are filtered by heading. Byline 'par NAME le DATE' in p.google-preferred-source-mobile. Hero photo img.wp-post-image.",
+ "ingredients": {
+  "scope": [
+   "div.the-content"
+  ],
+  "rows": "ul > li",
+  "split_br": true,
+  "headings": "h2, h3, h4, p:has(> strong)",
+  "skip_groups": "(?i)^\\W*(ustensiles?|mat[ée]riel)\\W*$|[ée]tape|pr[ée]paration de la recette|conseil|lire aussi|astuce"
+ },
+ "method": {
+  "css": [
+   "div.the-content ol",
+   "div.the-content p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.google-preferred-source-mobile"
+   ],
+   "strip": "^\\s*par\\s+|\\s+le\\s+\\d{1,2}\\s.*$"
+  },
+  "servings": {
+   "css": [
+    "div.the-content :is(p,h2,h3,h4):is(:-soup-contains('personne'), :-soup-contains('PERSONNE'), :-soup-contains('Personne'))"
+   ],
+   "strip": "^.*?(?:pour|POUR|Pour)\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "div.the-content p:-soup-contains('Temps de préparation')"
+   ],
+   "strip": "^.*?Temps de préparation\\s*:\\s*|\\s*Temps de cuisson.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

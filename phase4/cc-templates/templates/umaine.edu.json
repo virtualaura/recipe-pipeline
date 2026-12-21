@@ -1,0 +1,79 @@
+{
+ "domain": "umaine.edu",
+ "version": 1,
+ "notes": "Two layouts on 203 pages: 105 WPRM cards (efnep-chic template; h4 ingredient group names on 36), 96 plain WordPress pages (h2.page-title, 'h3 Ingredients' followed by 1-3 <p> blocks split by <br>, sub-lists introduced by a 'Name:' line, sometimes a second Ingredients h3 for a second part), 2 blog posts (entry-title) with no recipe card. Plain pages show only nutrition-label images (13 of 13 checked), so no image_url; WPRM cards without div.wprm-recipe-image have no photo. No image credit on sampled pages. Author only in WPRM card (span.wprm-recipe-author).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div#content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div#content > h3:-soup-contains('Ingredient') + p, div#content > h3:-soup-contains('Ingredient') + p + p, div#content > h3:-soup-contains('Ingredient') + p + p + p, div#content > h3:-soup-contains('Ingredient') + p + p + p + p, div#content > h3:-soup-contains('Ingredient') + p + p + p + p + p",
+  "headings": "h4.wprm-recipe-ingredient-group-name",
+  "heading_regex": "^([^\\d½¼¾⅓⅔⅛\\s][^:]{0,60}):\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div#content > h3:not(:-soup-contains('Ingredient')) ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "div#content > h2.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "div#content > p:is(:-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('erving size'), :-soup-contains('erving Size'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-container"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

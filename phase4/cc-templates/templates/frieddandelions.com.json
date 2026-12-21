@@ -1,0 +1,88 @@
+{
+ "domain": "frieddandelions.com",
+ "version": 1,
+ "notes": "frieddandelions.com: WP Recipe Maker (WPRM) card (template-fried-dandelions) on 145 of 154 pages. Rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name (mashed-potatoes-and-gravy has them). Times in span.wprm-recipe-details.wprm-recipe-prep_time / cook_time / total_time (no *-container wrappers). Author: card .wprm-recipe-author on 4 of 5 probed pages; byline span.entry-author-name 'Sarah' on 5 of 5. Image .wprm-recipe-image img on 5 of 5 probed; og:image fallback. 9 of 154 pages are older posts with no WPRM card: the recipe is printed as div.entry-content > p with <br> lines (second scope, split_br); 'Dressing:' lines are group headings; photo captions starting '^^^' are skipped. try on 154 pages: rows on 154, ingredients pass 152.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content:not(:has(.wprm-recipe))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > p:has(br)",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "skip": "^\\s*(\\^\\^\\^|Photo credit|\\(This recipe)",
+  "heading_regex": "^\\s*([^0-9½¼¾⅓].{0,60}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

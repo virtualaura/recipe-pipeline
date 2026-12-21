@@ -1,0 +1,70 @@
+{
+ "domain": "clarencecourt.co.uk",
+ "version": 1,
+ "notes": "WordPress theme without recipe plugin or JSON-LD. Ingredients are <br>-separated lines in div.ingredients-container inside the #ingredients tab (a second copy without the tab sits in the desktop column). Group headings are inline lines ending in a colon. Times and servings in div.meta-container p.meta.",
+ "ingredients": {
+  "scope": [
+   "#ingredients div.ingredients-container"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "heading_regex": "^([^\\d][^:]{0,60}):\\s*$",
+  "skip": "^(Recipe Card|Ingredients)$"
+ },
+ "method": {
+  "css": [
+   "#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.meta-container p.meta:-soup-contains('Serves:')",
+    "div.meta-container p.meta:-soup-contains('Makes:')"
+   ],
+   "strip": "^\\s*(Serves|Makes):\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.meta-container p.meta:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.meta-container p.meta:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.col-lg-12.d-none.d-md-block img[src*='/app/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.col-lg-12.d-none.d-md-block img[src*='/app/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "em:-soup-contains('Photography:')"
+   ],
+   "strip": "^\\s*Photography:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "domain": "lunchlab.com",
+ "version": 1,
+ "notes": "Fizzy's Lunch Lab, custom site, no JSON-LD on 82 of 82 pages. All 82 pages carry img.foodImage, div.recipeContent, div.servingNum and div.time. Ingredients are one flat ul of li under div.recipeContent on 73 of 82 pages; 9 of 82 pages have h3 group headings with one ul per group. Markers Author, class=author, Credit, Photo, Recipe from, dapted from, courtesy and Reprinted are on 0 of 82 pages. Meta author CloudKid is not shown on the page; the footer's Sponsored By and Produced text is site credit, not a recipe author. div.time prints a phrase; phrases with no digit (Under an hour) are dropped from total_time, which moved 8 of 82 pages from level 1-2 to 1-2-3 on try.",
+ "ingredients": {
+  "scope": [
+   "div.recipeContent"
+  ],
+  "rows": "ul > li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.recipeContent > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeInfo h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.servingNum"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.time"
+   ],
+   "strip": "^Time\\s*",
+   "drop": "^[^0-9]*$"
+  },
+  "image_url": {
+   "css": [
+    "img.foodImage"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.tags a"
+   ],
+   "many": true
+  }
+ }
+}

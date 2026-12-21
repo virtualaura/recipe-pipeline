@@ -1,0 +1,71 @@
+{
+ "domain": "bigricks.com.au",
+ "version": 1,
+ "notes": "WordPress (The7 theme, WPBakery) without JSON-LD. Recipe body is one div.wpb_text_column: intro p, h3 Ingredients, ul, h3 Method, ol, h3 Recipe Alternatives. Title in h1.entry-title; og:title, og:image and meta author are site-wide stale values and are not used. Hero photo in div.post-thumbnail img. Byline 'By Sarah Stumbles' in the entry meta. Of 65 pages: 61 use the h3 Ingredients + ul layout; 1 (shredded-pork-and-coleslaw) has strong INGREDIENTS with strong group headings Pork / Coleslaw over two ul; 3 have Ingredients (h-tag or p > strong) followed by an ol; 1 is a product page with no recipe. Servings shown on 1 of 65 pages ('Serves 10-12'); no times, no image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_text_column:has(h3:-soup-contains('Ingredients'))",
+   "div.wpb_text_column:has(strong:-soup-contains('INGREDIENTS'))",
+   "div.entry-content:has(:is(h2,h3,h4,p > strong):-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul > li, :is(h2,h3,h4,p:has(> strong)):-soup-contains('Ingredients') + ol > li",
+  "headings": "strong:not(li strong):not(:is(h2,h3,h4) strong):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('METHOD')):not(:-soup-contains('Ingredients')):not(:-soup-contains('Method'))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(h2,h3,h4,p):-soup-contains('Method') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-meta .author.vcard",
+    "div.entry-meta a[rel=author]",
+    "div.entry-meta span.entry-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content *:-soup-contains-own('Serves')"
+   ],
+   "strip": "^Serves\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

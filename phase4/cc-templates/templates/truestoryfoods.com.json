@@ -1,0 +1,63 @@
+{
+ "domain": "truestoryfoods.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. 119 of 123 pages are recipes with div#recipeIngredients (li rows; group headings as p with strong; intro prose p sometimes precedes the list) and div#recipeHighlights (h6 label + value for Prep Time, Cook Time, Serves; no Total Time on 123 of 123). Author in p.author ('– Name'). 4 /all-products/ pages have no recipe.",
+ "ingredients": {
+  "scope": [
+   "div#recipeIngredients"
+  ],
+  "rows": "li",
+  "headings": "p:has(strong), h4, h5"
+ },
+ "method": {
+  "css": [
+   "section#recipeDetails div.col-lg-7"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header#productHeader h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author"
+   ],
+   "strip": "^\\s*[–-]\\s*"
+  },
+  "servings": {
+   "css": [
+    "#recipeHighlights div:has(> h6:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "#recipeHighlights div:has(> h6:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "#recipeHighlights div:has(> h6:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

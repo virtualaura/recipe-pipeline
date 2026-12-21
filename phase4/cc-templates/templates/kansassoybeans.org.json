@@ -1,0 +1,67 @@
+{
+ "domain": "kansassoybeans.org",
+ "version": 1,
+ "notes": "WordPress posts, no JSON-LD and no recipe plugin on 160 of 160 pages. Recipe text sits in section.post-single__content: p labels ('Ingredients:', 'Dressing Ingredients:', 'Directions:') followed by ul (ingredients) and ol (directions; sometimes a second ingredient group). Older posts put ingredients in a p with br lines. Photo is a wp-content upload inside the content; the header img.ksc is the site logo.",
+ "ingredients": {
+  "scope": [
+   "section.post-single__content"
+  ],
+  "rows": "section.post-single__content > ul > li, section.post-single__content > p:-soup-contains('ngredients') + ol > li, section.post-single__content:not(:has(> ul)) > p:has(br):not(p:has(br) ~ p), section.post-single__content:not(:has(> ul)) > p:has(br):-soup-contains('ngredients:')",
+  "headings": "section.post-single__content > p:has(+ ul):is(:-soup-contains(':'), :not(:has(img))), section.post-single__content > p:-soup-contains('ngredients'):has(+ ol)",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Z][\\w ]*Ingredients)\\s*:\\s*$",
+  "skip": "^[\\s•*.]*$"
+ },
+ "method": {
+  "css": [
+   "section.post-single__content > ol",
+   "section.post-single__content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-single_title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.post-single__content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.post-single__content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "section.post-single__content > :-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*:?\\s*",
+   "drop": "^.{60,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.post-single__content > p:-soup-contains('Serves')",
+    "section.post-single__content > p:-soup-contains('Yield')",
+    "section.post-single__content > p:-soup-contains('servings')"
+   ],
+   "drop": "^.{40,}$"
+  },
+  "recipe_source": {
+   "css": [
+    "section.post-single__content > p:-soup-contains('Source:')"
+   ],
+   "strip": "^\\s*Source:\\s*"
+  }
+ }
+}

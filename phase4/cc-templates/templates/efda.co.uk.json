@@ -1,0 +1,56 @@
+{
+ "domain": "efda.co.uk",
+ "version": 1,
+ "notes": "Elementor recipe pages (47 of 67 saved; 20 are recipe-tag listings with no rows). The post content holds the recipe in four markups: bare text with <br>, one <p> with <br>, legacy Drupal div.field-item, and ul/li lists (the li layout is scoped first so a 'Serves 2' li does not merge with rows). Ingredients run from the 'Ingredients' heading to 'Instructions'; group lines ('For the Starter', 'Dressing:') are tagged rows; intro prose before 'Ingredients' is dropped by length plus sentence-end. No author or image credit shown on sampled pages; servings ('Serves N' / 'Yield - N') on 28 of 47 recipe pages. fresh-banana-ice-cream has an empty Ingredients section in the saved HTML.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content:has(ul > li)",
+   "div.elementor-location-single"
+  ],
+  "rows": "div.elementor-widget-theme-post-content, p, li, h2, h3, h4",
+  "split_br": true,
+  "heading_regex": "^((?:Ingredients|Instructions|Method|Directions)\\b.{0,30}|For the [^.]{1,40}:?|To (?:finish|serve|garnish|decorate)[^.\\d]{0,30}:?|[^:.\\d]{1,40}:)$",
+  "skip_groups": "^(Instructions|Method|Directions|Alternatives|Toppings)",
+  "skip": "^(?:Serves|Yield|Makes)\\b|^(?![\\d½¼¾⅓⅔])(?=.{70,}$).*[.!?…]\\s*$|^(?![\\d½¼¾⅓⅔])(?=.{35,}$)(?=.*\\b(?:you|your|we|our|is|are|needs|will|should|this|it)\\b).*(?:[.!?…,]\\s*|.{70,})$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-caa8227 img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-caa8227 img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-theme-post-content :is(h2,h3,h4,p,div):-soup-contains('Serves'):not(:has(*:-soup-contains('Serves')))",
+    "div.elementor-widget-theme-post-content :is(h2,h3,h4,p,div):-soup-contains('Yield'):not(:has(*:-soup-contains('Yield')))"
+   ],
+   "strip": "^.*?(?=(Serves|Yield))|(?<=\\S)\\s+(?:\\d+\\s*(?:g|ml|mls|tbsp|tsp)\\b|Instructions).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

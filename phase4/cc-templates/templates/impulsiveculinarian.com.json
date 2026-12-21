@@ -1,0 +1,64 @@
+{
+ "domain": "impulsiveculinarian.com",
+ "version": 1,
+ "notes": "WordPress pages with no recipe plugin and no JSON-LD (87 of 87). The recipe sits in div.entry-content: ingredient headings, each followed by ul.wp-block-list, then an Instructions heading with the method list. Heading tag: Instructions in h4 on 84 of 87 pages, h5 on 1, h3 on 1, no Instructions heading on 1 (gluten-free-flour-recipe, ingredient list only). On 3 of 87 pages the section name is a parent li holding a nested ul, so split_br and heading_regex separate it. Other nested li are notes under one ingredient and become their own rows. A second ingredient section can follow the first Instructions heading (pulled pork, choux pastry). Author appears only in the About me paragraph (86 of 87). Servings appear only as a (Serves N) paragraph (6 of 87). No times, image credit, source or book markers: Prep Time 0 of 87, Photo 0 of 87, adapted 0 of 87, courtesy 0 of 87.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul.wp-block-list:not(:is(h3, h4, h5):-soup-contains('nstructions') ~ ul):not(li ul) > li, :is(h3, h4, h5):-soup-contains('ngredient') + ul.wp-block-list > li",
+  "headings": ":is(h3, h4, h5):not(:-soup-contains('Impulsive Culinarian')):not(:-soup-contains('nstructions'))",
+  "split_br": true,
+  "heading_regex": "^((?:[A-Z][\\w&-]* )*Ingredients)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(h3, h4, h5):-soup-contains('nstructions') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content p:-soup-contains('About me: My name is')"
+   ],
+   "strip": "^\\s*About me:\\s*My name is\\s+|,.*$"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:has(> em:-soup-contains('(Serves'))"
+   ],
+   "strip": "^\\s*\\(\\s*|\\s*\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "figure.featured-media img",
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.featured-media img",
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-categories-inner a"
+   ],
+   "many": true
+  }
+ }
+}

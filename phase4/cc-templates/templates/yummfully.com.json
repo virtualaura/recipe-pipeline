@@ -1,0 +1,96 @@
+{
+ "domain": "yummfully.com",
+ "version": 1,
+ "notes": "yummfully.com: WP Recipe Maker (WPRM) card, adapted from the mydailymoment.com starter. Rows li.wprm-recipe-ingredient; groups .wprm-recipe-group-name (on 2 of 6 probed pages); method .wprm-recipe-instruction-text. The intro post repeats a food list in plain ul/li, which is not taken. Author 'Katherine - Yummfully' in span.wprm-recipe-author on 5 of 6 probed pages. WPRM time containers print the unit twice ('10 minutes minutes'); the strip removes the repeat. Author span on 55 of 84 recipe pages; the other 29 print no author (no 'Katherine' in the HTML of blooming-apples). Image: .wprm-recipe-image img on 82 of 84 recipe pages; the other 2 (e.g. chicken-parmesan-rollatini) have a card without photo, so the first post photo in div.entry-content is taken. 2 listing pages (no-bake-desserts) have no card and give no rows. Custom times (chilling, marinating) on 8 pages go to additional_time. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time"
+   ],
+   "strip": "\\b(minutes?|hours?|mins?|days?)\\s+(?=\\1\\b)",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time"
+   ],
+   "strip": "\\b(minutes?|hours?|mins?|days?)\\s+(?=\\1\\b)",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time"
+   ],
+   "strip": "\\b(minutes?|hours?|mins?|days?)\\s+(?=\\1\\b)",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time"
+   ],
+   "strip": "\\b(minutes?|hours?|mins?|days?)\\s+(?=\\1\\b)",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content p img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

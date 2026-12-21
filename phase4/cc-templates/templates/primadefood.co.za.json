@@ -1,0 +1,99 @@
+{
+ "domain": "primadefood.co.za",
+ "version": 1,
+ "notes": "primadefood.co.za: WP Delicious Recipes plugin (dr- classes), adapted from foodblogrecipe.com. 63 saved pages: 56 carry the card list .dr-ingredients-list li with group headings h4 ('For the Creamy Sauce', 'For the Prawns'); 4 have no card and a plain article list (.dr-entry-content heading 'Ingredients' + ul, e.g. garam-masala, chicken-fry-with-potatoes); 2 freezer-breakfast guide pages have no ingredient list; 1 listing page (/recipe/). Servings span.dr-yields on 32 of 63 pages, not printed elsewhere (absent). Author span.dr-byline shows 'Apriena Jugoo Pummer' or 'admin@primade' as printed. Times span.dr-prep-time/dr-cook-time/dr-total-time (span.dr-sim-metaa and .wpdelicious-meta also carry dr-cook-time, excluded). Cuisine span.dr-cuisine; course span.dr-category (not .dr-recipe-keys). Image figure.dr-feature-image img. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   ".dr-entry-content > :is(h2,h3,h4):-soup-contains('Ingredients') + ul"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "span.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

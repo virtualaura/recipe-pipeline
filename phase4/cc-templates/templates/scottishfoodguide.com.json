@@ -1,0 +1,82 @@
+{
+ "domain": "scottishfoodguide.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe card inside an Elementor page, 101 of 101 pages. Group headings are plain ingredient rows ('For dressing:', 'Bere puddings:', 'For the Topping'), so heading_regex tags them. Author and photo credit are printed only in div.wpurp-recipe-notes, on a minority of pages; the JSON-LD author 'Wendy Barrie' is not visible on most pages and is not captured.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "heading_regex": "^((?:For\\s+[^:,]{2,30}?)|(?:[A-Z][\\w' -]{2,30}?(?=\\s*(?::|…|\\.\\.\\.)$)))\\s*(?::|…|\\.\\.\\.)?$"
+ },
+ "method": {
+  "css": [
+   "li.wpurp-recipe-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span.wpurp-recipe-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.wpurp-recipe-notes p:is(:-soup-contains('recipe:'),:-soup-contains('recipe, '),:-soup-contains('recipe & photo:'),:-soup-contains('Recipe by '),:-soup-contains('Recipe & photo supplied by'))"
+   ],
+   "strip": "^(?:recipe(?:,[^:]*| & photo)?:\\s*|Recipe by\\s+|Recipe & photo supplied by\\s+)|\\s+(?:from his childhood.*|https?://.*)$",
+   "drop": "^.{50,}$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings",
+    "div.wpurp-recipe-notes p:-soup-contains('Serves ')"
+   ],
+   "strip": "^.*?\\bServes\\s+|(?<=\\d)\\+?\\s.*$",
+   "drop": "^\\D"
+  },
+  "image_url": {
+   "css": [
+    ".elementor-widget-theme-post-featured-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".elementor-widget-theme-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.wpurp-recipe-notes p:is(:-soup-contains('photo & '),:-soup-contains('& photo:'),:-soup-contains('photo supplied'))"
+   ],
+   "strip": "^.*?(?:photo|styling)(?: supplied by)?\\s*:?\\s+(?=[^&\\s])|\\s+https?://.*$",
+   "drop": "^.{50,}$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ":has(> span.wpurp-recipe-prep-time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ":has(> span.wpurp-recipe-cook-time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpurp-recipe-notes p:-soup-contains('Recipe from ')"
+   ],
+   "strip": "^.*?Recipe from\\s+|,.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

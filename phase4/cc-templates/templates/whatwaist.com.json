@@ -1,0 +1,53 @@
+{
+ "domain": "whatwaist.com",
+ "version": 1,
+ "notes": "Shopify blog articles, 56 pages, no JSON-LD recipe. Ingredients are bare p siblings after an h3 (or bold p) containing INGREDIENTS/Ingredients inside div.article__content-inner; group headings are later h3 or bold-only p (detox-salad SESAME GINGER DRESSING, healthy-banana-bread TOPPING, vegan-potato-wraps THE WRAP, roasted-chickpea-gyros Tzatziki Sauce Ingredients after NOTES); rows under INSTRUCTIONS/DIRECTIONS/NOTES groups are dropped. green-rainbow-smoothie-bowl holds all rows in one p split at <br>. cinnamon-sugar-blondies has pasted WPRM spans without a row wrapper; rows are the name spans (amounts lost). Method is an ol. Hero photo in div.article__media on 56 of 56. No author, servings or times on 56 of 56 pages (marker count).",
+ "ingredients": {
+  "scope": [
+   "div.article__content-inner"
+  ],
+  "rows": "span.wprm-recipe-ingredient-name, span.wprm-recipe-ingredient-unit:not(:has(+ span.wprm-recipe-ingredient-name)),:is(h3, p):is(:-soup-contains('NGREDIENTS'), :-soup-contains('ngredients')) ~ p",
+  "headings": ":is(h3, p):is(:-soup-contains('NGREDIENTS'), :-soup-contains('ngredients')), :is(h3, p):is(:-soup-contains('NGREDIENTS'), :-soup-contains('ngredients')) ~ :is(h3, h4, p:has(> strong):not(:-soup-contains-own(' ')))",
+  "skip_groups": "^\\s*(instructions|directions|notes?|method|putting it all together|nutrition)\\b",
+  "split_br": true,
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   "div.article__content-inner ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article__media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article__media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

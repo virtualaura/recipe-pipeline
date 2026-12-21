@@ -1,0 +1,69 @@
+{
+ "domain": "deliciouslyorkshire.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress recipes post type; no JSON-LD on 96 of 96 pages. div.recipe__ingredients, div.recipe__meta and wp-post-image on 96 of 96 pages. Ingredients are plain p elements; group headings are plain p lines; 7 of 96 tried pages hold all rows in one p split by br. No byline, photo credit or Author marker on 96 of 96 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^Ingredients:?$",
+  "heading_regex": "^(?=For\\s[^,\\d–.]{1,40}:?\\s*$|To serve:?\\s*$|[^:]{1,40}:\\s*$)(.+?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.grid-one-half:has(> h3.recipe__method-heading)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe__meta"
+   ],
+   "strip": "^.*?(?=\\b(?:Serves|Makes)\\b)",
+   "drop": "^(?!Serves|Makes)"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe__meta"
+   ],
+   "strip": "\\s*\\b(?:Serves|Makes)\\b.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "p.recipe__excerpt:-soup-contains('from the team at')"
+   ],
+   "strip": "(?s)^.*?\\bfrom the team at\\s+(?:[\\w’' -]{1,30}?\\s+based\\s+)?|\\s*,.*$|\\s+(?-i:(?!(?:of|and|the)\\b)[a-z]).*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

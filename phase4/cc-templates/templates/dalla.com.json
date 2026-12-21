@@ -1,0 +1,61 @@
+{
+ "domain": "dalla.com",
+ "version": 1,
+ "notes": "Hand-built static site, no JSON-LD on 70 of 70 pages. One ingredient list directly after the h2 with span[data-i18n='ricette_ingredienti'] on 37 of 37 probed recipes, with no group headings on 37 of 37. A second ul.ric_ind_ul lists utensils on 22 of 37. Recipe photo in /static/images/recipe/ on 30 of 70 pages, none on 40 of 70. No alt on img.vista_image on 8 of 8 probed photo pages. The /en/, /eo/ and /no/ pages print the same Italian text as the root pages.",
+ "ingredients": {
+  "scope": [
+   "h2:has(span[data-i18n='ricette_ingredienti']) + div"
+  ],
+  "rows": "ul.ric_ind_ul li"
+ },
+ "method": {
+  "css": [
+   "h2[data-i18n='ricette_svolgimento'] + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ric_ind_title"
+   ],
+   "strip": "^Ricetta\\s+"
+  },
+  "author_name": {
+   "css": [
+    "ul.ric_versione em b"
+   ]
+  },
+  "servings": {
+   "css": [
+    "h2:has(span[data-i18n='ricette_per_quantita'])"
+   ],
+   "strip": "^Ingredienti\\s+(?:per\\s+)+"
+  },
+  "total_time": {
+   "css": [
+    "ul.ric_caratteristiche li:has(span[data-i18n='ricette_tempo']) b"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.vista_image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.ric_caratteristiche li:has(span[data-i18n='ricette_categorie']) a"
+   ],
+   "many": true
+  }
+ }
+}

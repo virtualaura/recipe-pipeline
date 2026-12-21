@@ -1,0 +1,78 @@
+{
+ "domain": "colmansusa.com",
+ "version": 1,
+ "notes": "Drupal site, 53 saved pages, 52 under /recipe/ plus /about. Ingredients sit in div.recipe-full--ingredients > div > div (a label div 'Ingredients' and a list div); each list child div is either one ingredient or a group block whose first <br> line is an unmarked group name (Halftime Honey Mustard Dipping Sauce, Onion Rings, Garnish on pastrami-onion-rings; Rice, For the Toppings on sushi-bowl; Meatballs, Mustard Cream Sauce on cubano-meatballs). Those names carry no markup, so they stay as rows except 'For ...' lines. Meta block div.recipe-meta-info holds Heat Level, Servings, Prep Time, Cook Time as label/value div pairs. Main photo is a div > img in div.row1; the product jar image in div.row1 is inside an <a>. No author, credit, source or book shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-full--ingredients"
+  ],
+  "rows": "div.recipe-full--ingredients > div > div > div",
+  "split_br": true,
+  "heading_regex": "^\\s*(For (?:the )?[A-Za-z][^\\d]{1,40}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-full--directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-full--display-title",
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.row1 div > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.row1 div > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-info div:has(> div:-soup-contains('Servings')) > div:nth-of-type(2)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta-info div:has(> div:-soup-contains('Prep Time')) > div:nth-of-type(2)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-info div:has(> div:-soup-contains('Cook Time')) > div:nth-of-type(2)"
+   ],
+   "drop": "^0+\\s*min$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta-info div:has(> div:-soup-contains('Total Time')) > div:nth-of-type(2)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

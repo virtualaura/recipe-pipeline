@@ -1,0 +1,96 @@
+{
+ "domain": "wineandspiritsmagazine.com",
+ "version": 1,
+ "notes": "wineandspiritsmagazine.com: WP Recipe Maker (WPRM) card on 118 of 119 pages (1 is the /recipes listing). No .wprm-recipe-name on 6 of 6 probed pages; name from h1.entry-title-story. Byline div.entry-meta-byline is mixed: 'by Amy Loveless', 'by Tennyson' (author) vs 'from Patent Pending NYC', 'adapted from Food & Beer by ...' (origin, kept as recipe_source). meta author 'the W&S Team' is not printed on the page. Groups .wprm-recipe-group-name on part of the pages ('Rosato Salentino', 'Serves 8', 'For a 10- to 12-pound turkey'). Photo .wprm-recipe-image img on 4 of 6 probed pages, article figure img on 1. No servings or time elements on 6 of 6 probed pages. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title-story",
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-meta-byline"
+   ],
+   "strip": "^\\s*by\\s+|\\s*•.*$",
+   "drop": "^\\s*(?:[Ff]rom|[Aa]dapted|[Rr]ecipe)\\b"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-meta-byline"
+   ],
+   "strip": "^\\s*(?:adapted\\s+)?from\\s+|\\s*•.*$",
+   "drop": "^\\s*by\\s",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "article figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "article figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

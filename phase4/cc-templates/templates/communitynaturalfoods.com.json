@@ -1,0 +1,78 @@
+{
+ "domain": "communitynaturalfoods.com",
+ "version": 1,
+ "notes": "Custom WordPress theme. Ingredients in div.recipe-ingredients > div.recipe-ingredients-section, each with optional h4.section-title and ul.recipe-ingredients-list li rows. Method in div.recipe-instructions. Servings and times in div.recipe-details div.detail-content (label + value). Hero photo img.wp-post-image in div.image-container; related-recipe cards also use wp-post-image inside div.card-container.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul.recipe-ingredients-list > li",
+  "headings": "h4.section-title"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.image-container img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image-container img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details div.detail-content:has(> :-soup-contains('Servings')) > :last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details div.detail-content:has(> :-soup-contains('Prep Time')) > :last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details div.detail-content:has(> :-soup-contains('Cook Time')) > :last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details div.detail-content:has(> :-soup-contains('Total Time')) > :last-child"
+   ]
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-instructions li:is(:-soup-contains('Adapted from'), :-soup-contains('adapted from'), :-soup-contains('Recipe from'), :-soup-contains('Recipe courtesy'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|Recipe from|Recipe courtesy of)\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

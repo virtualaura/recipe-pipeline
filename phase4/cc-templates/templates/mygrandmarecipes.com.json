@@ -1,0 +1,79 @@
+{
+ "domain": "mygrandmarecipes.com",
+ "version": 1,
+ "notes": "Custom theme. Recipe card section#recipe-card holds li.ingredient-item rows (394 of 395 pages) and the instructions; no ingredient group headings in the card. A separate narrative list in div.recipe-narrative repeats ingredients with substitutes and is not used. 1 page (brown-butter-pumpkin-snickerdoodles) has no card and no visible ingredient list. Author in div.recipe-meta link; times and servings in div.recipe-timing; category and cuisine in span.rc-tag; no image credit shown.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card :has(> h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Total')) span.time-value"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Category:')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

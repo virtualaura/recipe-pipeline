@@ -1,0 +1,54 @@
+{
+ "domain": "noel-usa.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, no recipe plugin. Two div#llistats blocks per page: 'Step by step:' and 'Ingredients:'; ingredient rows are child spans of the Ingredients block. Difficulty/servings/time spans follow a span with a bullet. Recipe photo is a CSS background-image in #interiorproductes; filled on 78 of 78 pages (a second, empty url() element exists on 65); img elements are logos only. No group headings found. Servings absent on 8 of 78. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div#llistats:-soup-contains('Ingredients')"
+  ],
+  "rows": "span"
+ },
+ "method": {
+  "css": [
+   "div#llistats:-soup-contains('Step by step')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#contrecipe h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "#interiorproductes [style*='background-image:url(http']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(['\"]?|['\"]?\\).*$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span:-soup-contains('●') ~ :-soup-contains('people')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span:-soup-contains('●') ~ :-soup-contains('min')"
+   ]
+  }
+ }
+}

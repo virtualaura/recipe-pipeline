@@ -1,0 +1,50 @@
+{
+ "domain": "cashmeresyrups.com.au",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 55 of 55 pages. Recipes are free text in div.article__content.rte: ingredients in ul > li, method in ol; multi-recipe posts put each recipe title in an h1/h2 inside the body. Per-recipe 'Tip' lists (a p containing 'Tip' directly before the ul) are excluded. /blogs/cafe-hub/ posts are trade articles with bullet lists and no recipe; scope excludes them via the canonical link (3 of 55). Daiquiri and black-cherry posts carry ingredients only in prose/ol (no ul): no rows. No byline on 55 of 55 pages (site name only in og:site_name and logo); no photo credit ('Photo' 0 of 55); no servings line ('Serves' on 0 of 55, 'serves'/'Makes' in prose on 3).",
+ "ingredients": {
+  "scope": [
+   "html:not(:has(link[rel='canonical'][href*='/blogs/cafe-hub/'])) div.article__block.article__content.rte"
+  ],
+  "rows": "ul:not(:is(p,h3,h4,h5):-soup-contains('Tip') + ul) > li",
+  "headings": "h1, h2"
+ },
+ "method": {
+  "css": [
+   "div.article__block.article__content.rte ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.hero motion-element.hero__media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero motion-element.hero__media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "domain": "yunomi.life",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 72 of 72 pages; free-form div.article__content. Ingredient list follows an element containing Ingredient/INGREDIENT as ul li (nested ul for groups), one p per line, a p split at br, or p inside nested divs; rows stop at the next Instructions/How to make/Method/Directions element, a second recipe after an Instructions element is read again. Group headings are the element before each ul. Author is the byline p before the date (57 of 57). 15 of 72 pages give no rows: product pages, a tag listing, and articles with no ingredient list (chazuke, matcha-ice-cream-treats).",
+ "ingredients": {
+  "scope": [
+   "div.article__content"
+  ],
+  "rows": ":is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains('Ingredient'), :-soup-contains('INGREDIENT')):not(:has(a)):not(:-soup-contains('Articles')) ~ :is(p, h5, h6):not(:is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains('Instruction'), :-soup-contains('INSTRUCTION'), :-soup-contains('How to Make'), :-soup-contains('How to make'), :-soup-contains('HOW TO MAKE'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ *), :is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains('Ingredient'), :-soup-contains('INGREDIENT')):not(:has(a)):not(:-soup-contains('Articles')) ~ :is(ul, ol):not(:is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains('Instruction'), :-soup-contains('INSTRUCTION'), :-soup-contains('How to Make'), :-soup-contains('How to make'), :-soup-contains('HOW TO MAKE'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ *) li,:is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains('Ingredient'), :-soup-contains('INGREDIENT')):not(:has(a)):not(:-soup-contains('Articles')) ~ div:not(:is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains('Instruction'), :-soup-contains('INSTRUCTION'), :-soup-contains('How to Make'), :-soup-contains('How to make'), :-soup-contains('HOW TO MAKE'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ *) :is(p, li), :is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains('Instruction'), :-soup-contains('INSTRUCTION'), :-soup-contains('How to Make'), :-soup-contains('How to make'), :-soup-contains('HOW TO MAKE'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ :is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains('Ingredient'), :-soup-contains('INGREDIENT')):not(:has(a)):not(:-soup-contains('Articles')) ~ :is(p, h5, h6, ul, ol, div)",
+  "headings": ":is(h1, h2, h3, h4):not(:has(+ ul, + ol)), :is(h1, h2, h3, h4, h5, h6, p):has(+ ul, + ol), :is(h5, h6, p):is(:-soup-contains('Ingredient'), :-soup-contains('INGREDIENT'), :-soup-contains('Instruction'), :-soup-contains('INSTRUCTION'), :-soup-contains('How to'), :-soup-contains('HOW TO'), :-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Preparation'), :-soup-contains('Steps'))",
+  "split_br": true,
+  "skip_groups": "(?i)^\\s*(ingredients used in|tips?\\b|instructions?|how to|method|directions|preparation|steps?\\b|related|notes?\\s*:?\\s*$|enjoy|recipes?\\s*:?\\s*$|equipment|what you('ll)? need)|recipes\\s*:?\\s*$|articles\\s*:?\\s*$|recommendation"
+ },
+ "method": {
+  "css": [
+   "div.article__content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article__title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article p.text-theme-light:has(> time)"
+   ],
+   "strip": "\\s*\\|[\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "div.article__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "domain": "mccormickforchefs.co.uk",
+ "version": 1,
+ "notes": "90 saved pages: 88 recipe pages (44 recipes, each at /recipes and /en-gb/recipes), 2 without a recipe (recipe-ideas, cookie-policy). Rows are li in div.ingredients; the first li holds h5 'Serves N', or 'Name: | Serves N' on multi-part recipes (10 of 88 recipe pages have no plain h5 'Serves' by marker count); some pages use plain li 'For the X:' or 'Pickled Peach:' as headings. Amount-only rows ('30 g') are the page's own: the food is missing from the saved HTML, and they are kept. No byline marker ('By McCormick', 'by McCormick', class author) on 90 of 90 pages; meta author McCormick also sits on cookie-policy. 'Cook time:' on 0 of 90 and 'Photo' on 0 of 88 recipe pages by marker count.",
+ "ingredients": {
+  "scope": [
+   "div.recipe div.ingredients"
+  ],
+  "rows": "li:not(:has(h5:not(:-soup-contains('|'))))",
+  "heading_regex": "^((?=.*\\|\\s*Serves|[^\\d]*:\\s*$)[^|:]+?)\\s*:?\\s*(?:\\|.*)?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#header h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredients li h5"
+   ],
+   "strip": "^(?:.*\\|\\s*)?Serves\\s+"
+  },
+  "image_url": {
+   "css": [
+    "section#header img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section#header img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Recipe type')"
+   ],
+   "strip": "^Recipe type:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

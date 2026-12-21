@@ -1,0 +1,83 @@
+{
+ "domain": "lukthel.com",
+ "version": 1,
+ "notes": "Custom ASP-style site, recipe pages at /recipe/N/slug. Ingredients in div.ingredients-block table, one tr per ingredient, text in the second td ('qty - Food' plus a span.text-muted note). Method in ul.direction-list. Times and servings in div.col-6 cells labelled by b.text-uppercase. Photo in div.recipe-detail div.image img; credit 'Image: ...' in an unclassed div inside div.content on 53 of 80 recipe pages. /recipe/trendings is a listing.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-block table"
+  ],
+  "rows": "tr > td:nth-of-type(2)"
+ },
+ "method": {
+  "css": [
+   "ul.direction-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.page-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-detail div.post span a"
+   ],
+   "strip": "\\s*/\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.ingredients-block div.col-6:has(> b:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*",
+   "drop": "^0 servings$"
+  },
+  "prep_time": {
+   "css": [
+    "div.ingredients-block div.col-6:has(> b:-soup-contains('Preparation Time'))"
+   ],
+   "strip": "^\\s*Preparation Time\\s*",
+   "drop": "^0 minutes$"
+  },
+  "cook_time": {
+   "css": [
+    "div.ingredients-block div.col-6:has(> b:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "drop": "^0 minutes$"
+  },
+  "total_time": {
+   "css": [
+    "div.ingredients-block div.col-6:has(> b:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "drop": "^0 minutes$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-detail > div.inner-box > div.image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-detail > div.inner-box > div.image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-detail div.content > div[style*='left: 80px']:-soup-contains('Image:')"
+   ],
+   "strip": "^\\s*Image:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-detail div.category.mb-1"
+   ]
+  }
+ }
+}

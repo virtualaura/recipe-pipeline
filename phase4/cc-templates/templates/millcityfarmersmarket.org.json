@@ -1,0 +1,70 @@
+{
+ "domain": "millcityfarmersmarket.org",
+ "version": 1,
+ "notes": "WordPress theme without recipe plugin or JSON-LD (0 of 307 pages). Recipe card is div.ingredients: h2/h3 title, optional '<p>By NAME' author (243 of 307 pages), optional div.recipe_meta (source, servings or prose), then div.ingredients_list with ul/li rows (266 pages) or <p> rows split at <br> (38 pages); group headings are h4 or bold-only <p>. Method is div.preparation. Main photo is the ul.slides banner image. No image credit text on 307 of 307 pages ('Photo by/credit/courtesy' count 0). 3 pages have no ingredients_list; some have an empty list.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients_list"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child)):not(:has(> b:only-child))",
+  "headings": "h2, h3, h4, h5, p:has(> strong:only-child), p:has(> b:only-child)",
+  "heading_regex": "^((?:For|Use) .{2,60}|[A-Z][A-Za-z '&,-]{2,40}):\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.instructions_list",
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.ingredients h2",
+    "div.ingredients h3",
+    "ul.slides div.caption h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.ingredients p:-soup-contains-own('By ')"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe_meta p:-soup-contains('From '), div.recipe_meta p:-soup-contains('dapted from'), div.recipe_meta p:-soup-contains('ecipe from'), div.recipe_meta p:-soup-contains('ourtesy of')"
+   ],
+   "drop": "^\\S+(?:\\s+\\S+){5,}$",
+   "strip": "^\\s*(?:Recipe\\s+)?(?:[Aa]dapted\\s+)?(?:[Ff]rom|[Cc]ourtesy of)\\s+|(?:'s)?\\s+'.*$|[,.].*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe_meta p:-soup-contains('cookbook')"
+   ],
+   "strip": "^.*?\\s'|'.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_meta p:-soup-contains('Serv')",
+    "div.recipe_meta p:-soup-contains('Makes')",
+    "div.recipe_meta p:-soup-contains('Yield')",
+    "div.recipe_meta"
+   ],
+   "drop": "^(?!\\s*(?:Makes|Serves|Yield|Servings))",
+   "strip": "\\.\\s.*$|\\.$"
+  },
+  "image_url": {
+   "css": [
+    "ul.slides li img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "domain": "kbkabaret.com",
+ "version": 1,
+ "notes": "WordPress GeneratePress posts, no recipe plugin, no JSON-LD (84 of 84 pages). Ingredients are ul > li in div.entry-content on most pages; group names are the p or h element directly before each ul (conch fritters: Fritter/Batter Ingredients, Sauce for Dipping). Some pages use an ol after an 'Ingredients:' paragraph (bonny bites fillings) or br-split paragraphs (baked alaska, the one page with no ul). No recipe photo on 84 of 84 pages: the only images are the site logo, social icons, an app badge and a sidebar CD background, so image fields are absent. Author is the byline span.author-name (KBKabaret) on 84 of 84. Servings printed on 23 of 84 as Serves/Servings/Yield/Makes text.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul > li, :is(p,h2,h3,h4,h5,h6):-soup-contains('ngredients', 'NGREDIENTS') + p, :is(p,h2,h3,h4,h5,h6):-soup-contains('ngredients', 'NGREDIENTS') + ol > li,div.entry-content:not(:has(ul)) p:has(br):is(:-soup-contains(' cup'), :-soup-contains('tsp'), :-soup-contains('tbs'), :-soup-contains('teaspoon'), :-soup-contains('tablespoon'))",
+  "split_br": true,
+  "skip": "^[_\\-\\s]+$",
+  "headings": "p:has(+ ul), h2:has(+ ul), h3:has(+ ul), h4:has(+ ul), h5:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol",
+   "div.entry-content p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name[itemprop=name]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(p,h2,h3,h4,h5,h6,strong,b,span):is(:-soup-contains('Serves'),:-soup-contains('Servings:'),:-soup-contains('Yield'),:-soup-contains('Makes'))"
+   ],
+   "strip": "^.*?(?:Serves|Servings|Yield|Makes)\\s*:?\\s*|\\)\\s*$|,.*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

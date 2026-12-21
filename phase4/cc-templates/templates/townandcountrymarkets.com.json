@@ -1,0 +1,73 @@
+{
+ "domain": "townandcountrymarkets.com",
+ "version": 3,
+ "notes": "Custom site (no plugin). Recipe card in section.detail-wrap: div.ingredients holds ul#us-unit-list (US units, used) and a second metric ul.ingredient-list (ignored); rows are li[itemprop=ingredients]. Group headings are plain rows ending in a colon ('Brie & Cranberry:' on filo-cups-3-ways). Method in div.steps. Times and yield in ul.time-yield li.stat .value. Photo is img[itemprop=image]; its src is empty when the page has no photo (shepherds-pie, thai-spiced-carrot-soup; og:image is then social-default.jpg). No author shown on 3 of 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "ul#us-unit-list",
+   "ul.ingredient-list.active",
+   "div.ingredients ul.ingredient-list"
+  ],
+  "rows": "li[itemprop=ingredients]",
+  "heading_regex": "^\\s*([^,]{2,60}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.value[itemprop=recipeYield]"
+   ],
+   "drop": "^(varies|any( amount| number)?|as many as you (wish|like|want)|enough to [^0-9]*)$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ul.time-yield li.stat:-soup-contains('Prep Time') .value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ul.time-yield li.stat:-soup-contains('Cook Time') .value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image][src*='ctfassets']",
+    "img.print-only[src*='ctfassets']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image][src*='ctfassets']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.tags a"
+   ],
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "domain": "organised.co",
+ "version": 1,
+ "notes": "Next.js site, one recipe body in section.pt-ds-9 div.prose-journal with flat children: intro p, h2#ingredients, group labels as p ending ':', ul>li rows, h2#method, ol. id=ingredients and id=method on 118 of 132 pages; 7 pages have id=ingredients without id=method (ingredients and method as p); 6 article pages have neither. Later recipes on multi-recipe pages use h2 without id; method is ol on most pages, ul on some (caramelised-apple-parfait). Serves/Makes on 97 of 132 pages. No 'Photo'/'credit' on 132 of 132 pages; no 'Recipe by'/'adapted from' on 132 of 132.",
+ "ingredients": {
+  "scope": [
+   "section.pt-ds-9 div.prose-journal"
+  ],
+  "rows": "h2#ingredients ~ ul:not(h2#method ~ *) > li, h2#ingredients ~ :is(p,h3,h4):not(h2#method ~ *), h2:not([id]):-soup-contains('Ingredients') ~ ul > li, h2:not([id]):-soup-contains('Ingredients') ~ p:has(+ ul), p:-soup-contains('Ingredients for') + ul > li",
+  "headings": "h2:not(:-soup-contains('Ingredients')):not(:-soup-contains('Method')):not(:-soup-contains('Instructions'))",
+  "heading_regex": "^(For\\s[^.:]{1,60}|[^.:]{1,60}(?=:)|Optional\\s[^.:\\d]{1,40})\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.pt-ds-9 div.prose-journal h2#method ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article section.pt-ds-7 div.type-body-small a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "article section.pt-ds-7 ul li:-soup-contains('Serves')",
+    "article section.pt-ds-7 ul li:-soup-contains('Makes')",
+    "div.prose-journal > p:has(+ h2#ingredients)"
+   ],
+   "drop": "^(?!\\s*(?:Serves|Makes|Yield)).*"
+  },
+  "image_url": {
+   "css": [
+    "section div.relative.w-full.overflow-hidden > img.object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "image_alt": {
+   "css": [
+    "section div.relative.w-full.overflow-hidden > img.object-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

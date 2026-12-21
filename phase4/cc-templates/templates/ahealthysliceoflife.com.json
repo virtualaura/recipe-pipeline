@@ -1,0 +1,94 @@
+{
+ "domain": "ahealthysliceoflife.com",
+ "version": 1,
+ "notes": "Tasty Recipes card on 80 of 92 pages; the other 12 have no div.tasty-recipes-ingredients-body. Of those 12, 2 old posts (recipe-veggie-filled-heart-shaped-calzones, recipe-simple-seafood-grill-packs) print the list as a br paragraph with en-dash lines, read through the div.entry-content scope; the other 10 give no rows. Card rows are li, or p with one ingredient each, or p with br lines (bbq-chicken-sweet-potato-bowls). Group headings are h3/h4 or a p holding strong (caramelized-onion-dip, kale-pesto-salad, watermelon-coconut-popsicles). The card Author slot holds 'adapted from X' on 3 pages and 'Brittany Dixon, inspired by The Lemon Bowl' on 1; the Category slot holds 'adapted from [url ...]Minimalist Baker[/url]' on spinach-muffins-lemon-zest. Those values go to recipe_source; author falls back to the byline.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients-body",
+   "div.entry-content"
+  ],
+  "rows": "div.tasty-recipes-ingredients-body li, div.tasty-recipes-ingredients-body p:not(:has(strong)), div.entry-content > p:has(br):-soup-contains('– ')",
+  "headings": "div.tasty-recipes-ingredients-body h3, div.tasty-recipes-ingredients-body h4, div.tasty-recipes-ingredients-body p:has(strong)",
+  "split_br": true,
+  "row_strip": "^[–-]\\s+",
+  "heading_regex": "(?i)^(for\\s[^,:]{1,40}|[^,:]{1,40}(?=:)):?$"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.tasty-recipes-title",
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-author-name:not(:-soup-contains('dapted from'))",
+    ".entry-author-name"
+   ],
+   "strip": ",\\s*inspired by.*$"
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-yield"
+   ],
+   "strip": "\\s*1\\s*x\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    "div.entry-content img:not([alt*='wccb'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ],
+   "drop": "(?i)adapted from|\\[url"
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-author-name:is(:-soup-contains('dapted from'), :-soup-contains('nspired by'))",
+    ".tasty-recipes-category:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?(?:adapted from|inspired by)\\s+(?:\\[url[^\\]]*\\])?|\\[/url\\]\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

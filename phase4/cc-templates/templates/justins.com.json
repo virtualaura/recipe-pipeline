@@ -1,0 +1,63 @@
+{
+ "domain": "justins.com",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 328 pages. Ingredients in widget div.elementor-element-dfeee72 (325+3 of 328 pages); method in the other div.ingredienttext widget. Rows are p, li, or p split at br; group headings are h2 inside the ingredient widget. Card facts are div.servtitle + div.servcontent pairs. Recipe photo only in og:image.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-dfeee72 div.elementor-text-editor"
+  ],
+  "rows": "p, li, h2, h3, h4",
+  "headings": "h2, h3, h4",
+  "split_br": true,
+  "heading_regex": "^\\s*(?:For the\\s+)?([A-Z][^\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ingredienttext:not(.elementor-element-dfeee72) div.elementor-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.titlerecipe",
+    "span.breadcrumb_last"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.servtitle:-soup-contains('SERVING') + div.servcontent"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.servtitle:-soup-contains('PREP') + div.servcontent"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.servtitle:-soup-contains('COOK') + div.servcontent"
+   ],
+   "drop": "^0+\\s*(?:minutes?|mins?)?$"
+  },
+  "total_time": {
+   "css": [
+    "div.servtitle:-soup-contains('TOTAL') + div.servcontent"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "domain": "villagefarmsfresh.com",
+ "version": 1,
+ "notes": "EasyRecipe 3.3 cards (div.easyrecipe) on /recipes/ posts and /easyrecipe-print/ pages; no JSON-LD on 231 pages. Group headings are div.ERSSectionHead inside div.ERSIngredients. About 10 newer posts have no card: a plain ul in div.entry-content. Print pages have no h1; the name is div.ERSName and the photo is in div.ERSTopRight.",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe div.ERSIngredients",
+   "div.entry-content:not(:has(div.easyrecipe))"
+  ],
+  "rows": "li.ingredient, div.entry-content > ul:not(:has(> li:-soup-contains(' = '))) > li",
+  "headings": "div.ERSSectionHead, div.entry-content > p:has(+ ul:not(:has(> li:-soup-contains(' = ')))), div.entry-content > h2:has(+ ul), div.entry-content > h3:has(+ ul), div.entry-content > h4:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe div.ERSInstructions",
+   "div.entry-content:not(:has(div.easyrecipe)) > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "div.easyrecipe div.ERSName"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe [itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeYield]"
+   ],
+   "strip": "\\s*Approx\\..*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeCuisine]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "div.easyrecipe div.ERSTopRight img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image",
+    "div.easyrecipe div.ERSTopRight img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

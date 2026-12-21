@@ -1,0 +1,82 @@
+{
+ "domain": "worldfoodtour.co.uk",
+ "version": 1,
+ "notes": "Saved pages: 94, all /recipe/ pages with table.ingredients-table on 94 of 94 by count. Group headings have two forms: div.ingredient-heading (poffertjes, beer-battered-cod-tacos, chicken-piri-piri), and a row with span.ingredient-amount holding the heading text and no span.ingredient-name (goyarti-gutabi). A row with an amount and no food name stays a row, with a note (pelmeni: '2 finely chopped') or without one (tabbouleh: '4'). The same list is printed again as div.print-ingredient, without the div.ingredient-heading rows, so the table is the row source. No servings marker on 6 of 94 pages, no cooking time on 10 of 94 pages. No image credit marker ('Photo', 'photo by', 'Credit', 'credit') on 94 of 94 pages by count.",
+ "ingredients": {
+  "scope": [
+   "div.single-ingredients table.ingredients-table"
+  ],
+  "rows": "tr:has(span.ingredient-amount, span.ingredient-name)",
+  "headings": "tr:has(div.ingredient-heading), tr:has(span.ingredient-amount):not(:has(span.ingredient-name)):not(:has(span.ingredient-info-icon)):not(:has(span[data-initial-amount^='0'], span[data-initial-amount^='1'], span[data-initial-amount^='2'], span[data-initial-amount^='3'], span[data-initial-amount^='4'], span[data-initial-amount^='5'], span[data-initial-amount^='6'], span[data-initial-amount^='7'], span[data-initial-amount^='8'], span[data-initial-amount^='9']))"
+ },
+ "method": {
+  "css": [
+   "div.single-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-big-titled-header-image h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.social-bottom-author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "input.ingredient-serves-num"
+   ],
+   "take": "attr:value",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "li.single-meta-cooking-time span"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.single-main-media-image-w.active img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-main-media-image-w.active img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.single-recipe-cuisines a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.single-content-self p:-soup-contains('Thank you to'):-soup-contains('recipe'), div.single-content-self p:-soup-contains('recipe from'), div.single-content-self p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?(?:Thank you to|recipe from|Recipe by)\\s+(?:the\\s+)?|\\s+(?:for (?:the|this|their|sharing)\\b|website).*$|\\.\\s*$",
+   "drop": "^.{61,}$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.single-content-self p:-soup-contains('cookbook') a"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

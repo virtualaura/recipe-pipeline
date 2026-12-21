@@ -1,0 +1,56 @@
+{
+ "domain": "mydynamics.co.za",
+ "version": 1,
+ "notes": "WordPress theme greenbox, no JSON-LD on 190 of 190 pages. Recipe pages: div.recipe-list-wrap on 169 of 190; 21 are recipe_tag listings, condition and book pages with no list. Ingredients are ul li; group headings are p before a second ul (malva-pudding 'Sauce'); on 52 pages some li start with <strong>, either a bold group heading (chicken-pie 'Filling') or a whole bold ingredient (peanut-butter-energy-balls Rooibos tea), so bold li stay rows. Method is the sibling after recipe-list-wrap; Tips follow it. Servings and total time in div.time-serve on 131 of 131 sampled recipe pages. No author, image credit or recipe source printed on sampled pages. Book named in div.recipe-book ('This recipe is from Cooking from the heart, ...').",
+ "ingredients": {
+  "scope": [
+   "div.recipe-list-wrap"
+  ],
+  "rows": "ul li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.recipe-list-wrap + *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.short-summary h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.time-serve"
+   ],
+   "strip": "^.*Serving size\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.time-serve"
+   ],
+   "strip": "^Ready in\\s*|\\s*Serving size.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe-book p:-soup-contains('recipe is from')"
+   ],
+   "strip": "^.*?recipe is from\\s*(?:the\\s+)?|\\s*\\.\\s*$"
+  }
+ }
+}

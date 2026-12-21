@@ -1,0 +1,77 @@
+{
+ "domain": "pcosmealplanner.com",
+ "version": 5,
+ "notes": "app.pcosmealplanner.com recipe pages (own markup). Rows: ul.ingredients-list-v2 span.ingredient-text. Method: div.instructions-section. Hero meta stats: minutes (total), servings (data-yield-display), cal. Author: the site (meta author 'PCOS Meal Planner'; no person shown). Photo: img src /images/recipes/N.jpg on 5 of 20 sampled pages; the other 15 have no img and og:image is a generated share card (images/recipes/cards/N.png), not a photo: image absent there. No photo credit on the page.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-section"
+  ],
+  "rows": "ul.ingredients-list-v2 span.ingredient-text"
+ },
+ "method": {
+  "css": [
+   "div.instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+-\\s+PCOS-Friendly( Recipe)?$"
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "span.meta-stat-value[data-yield-display]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.meta-stat:has(> span.meta-stat-label:-soup-contains('minutes'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-hero-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-eyebrow"
+   ],
+   "strip": "^PCOS-Friendly\\s+"
+  },
+  "recipe_source": {
+   "css": [
+    "li.instruction-step p:is(:-soup-contains('Note'), :-soup-contains('Source')):is(:-soup-contains('ased on'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'), :-soup-contains('Note: from'), :-soup-contains('ecipe by'))"
+   ],
+   "strip": "^(?:Note|Source)\\s*[:;]\\s*(?:recipe\\s+)?(?:based on|adapted from|inspired by|from)?\\s*(?:(?:an?|the)\\s+)?(?:recipe\\s+(?:from|by)\\s+)?|(?:'s)?\\s+recipe\\s*\\.?\\s*$|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

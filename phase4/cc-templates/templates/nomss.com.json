@@ -1,0 +1,104 @@
+{
+ "domain": "nomss.com",
+ "version": 1,
+ "notes": "WordPress Genesis/Feast theme + Tasty Recipes card (starter pinchofyum.com). Card ingredients body on 127 of 133 pages; 6 older posts have no card (prose or plain lists mixed with related-recipe links) and give no rows. Recipe name is the card title. Author is the card Author line (Nancy / Nancy Wu); no byline in the post header (entry-author on 0 of 133). Ingredient lines are li or plain p; group headings are bold p or plain p (e.g. 'Mala Chili Sauce Ingredients', 'Garnish'). Servings on 126 of 127 card pages.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body"
+  ],
+  "rows": "li, p:not(:has(strong, b))",
+  "headings": "h4, h3, p:has(strong, b)",
+  "heading_regex": "^([^\\d½¼¾⅓⅔]*?\\bIngredients?|Garnish(?:es)?|Toppings?|For the [^\\d]+|[^\\d]{2,40}:)\\s*$",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details li.author a",
+    ".tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "domain": "ricette-calorie.com",
+ "version": 1,
+ "notes": "Italian custom PHP site, no JSON-LD on 143 of 143 pages. Ingredients are the first column of the nutrition table in article (header row Alimento, footer rows Totale / Per porzione / Per 100g skipped); table present and rows found on 143 of 143 pages, no group headings seen. Method in section#Preparazione. Main photo is a.mainImage linking the .max.jpg (74 of 143 pages); pages without it show only related-recipe thumbnails in li, so image is absent there. Author in div.author 'A cura di X' on 80 of 143. Servings, category and total time in section#Informazioni (143 of 143 servings). No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "article table"
+  ],
+  "rows": "tr td:first-child",
+  "skip": "^(?:Alimento|Totale|Per porzione|Per 100\\s*g)$"
+ },
+ "method": {
+  "css": [
+   "section#Preparazione"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ],
+   "strip": "^Ricetta\\s+|,\\s*calorie e valori nutrizionali\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "div.author"
+   ],
+   "strip": "^A cura di\\s+"
+  },
+  "servings": {
+   "css": [
+    "section#Informazioni dd:-soup-contains('porzion')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section#Informazioni dd:first-of-type a:first-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article a.mainImage"
+   ],
+   "take": "attr:href",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article a.mainImage img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

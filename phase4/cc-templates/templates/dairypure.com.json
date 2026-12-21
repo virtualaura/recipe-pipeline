@@ -1,0 +1,79 @@
+{
+ "domain": "dairypure.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 93 of 93 pages. Ingredients sit in div.recipe-info-block under h4 Ingredients, as ul li or as plain p. Some pages hold the whole list in one p split by br. Group headings are p with strong or b (23 of 93 pages carry such a p) or p ending in a colon. Recipe photo is a CSS background on div.recipe-image; og:image gave the same URL on the 1 page compared, filled 93 of 93. No author shown on 93 of 93 pages. 'Recipe and image provided by' on 11 of 93 pages gives image_credit and recipe_source; 'Courtesy of' on 4 of 93 gives recipe_source. No img alt text: the print-only img src holds a slug.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p:not(:has(strong)):not(:has(b))",
+  "headings": "p:has(strong), p:has(b)",
+  "heading_regex": "^([^:\\d]{2,70}):\\s*$",
+  "split_br": true,
+  "skip": "^Makes\\s+[\\d¼½¾]"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) > span.prep-value"
+   ]
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('image provided by')"
+   ],
+   "strip": "^.*?image provided by\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|0+(?:\\s*min(?:ute)?s?)?)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|0+(?:\\s*min(?:ute)?s?)?)$"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('provided by')",
+    "div.recipe-info-block p:has(b:-soup-contains('Courtesy of'))"
+   ],
+   "strip": "^.*?provided by\\s*|^Courtesy of:?\\s*|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

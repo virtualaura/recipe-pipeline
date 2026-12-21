@@ -1,0 +1,87 @@
+{
+ "domain": "tastybites.app",
+ "version": 1,
+ "notes": "Angular recipe aggregator; every section is printed twice, a desktop copy under div.d-none.d-lg-flex and a mobile copy under div.small-view, so selectors are scoped to the desktop copy. 93 saved pages, all recipes, 0 listings. Author line is 'Site (Person)' or the site alone, with the site as a link to the original page: the person goes to author_name, the linked site to recipe_source, and on a site-only line the site is both. Hero photo is lazy (img has data-twic-src only), so image_url comes from og:image, which carries the same media id on the 4 pages compared. The visible time card printed '0 minutes' on 12 of 12 probed pages that have the card and is missing on 2 of 14 probed pages, so times come from JSON-LD. Cuisine badges are absent on 4 of 8 probed pages. 'Photo by', 'Photo credit', 'Photography', 'Credit:', 'From the book', 'Copyright' and 'Reprinted' occur on 0 of 93 pages.",
+ "ingredients": {
+  "scope": [
+   "div.d-none.d-lg-flex site-recipe-ingredients"
+  ],
+  "rows": "div.ingredient",
+  "headings": "h5.text-muted"
+ },
+ "method": {
+  "css": [
+   "div.d-none.d-lg-flex site-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.d-none.d-lg-flex app-recipe-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.d-none.d-lg-flex app-canonical-url p"
+   ],
+   "strip": "^[^(]*\\(|\\)\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.d-none.d-lg-flex app-canonical-url p > a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.d-none.d-lg-flex app-recipe-info div.card:has(p:-soup-contains('servings'))"
+   ],
+   "drop": "^0\\s+servings$"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ],
+   "drop": "^(?:PT0[HMS]?|P0D|PT0H0M|PT|P)$"
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "drop": "^(?:PT0[HMS]?|P0D|PT0H0M|PT|P)$"
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT0[HMS]?|P0D|PT0H0M|PT|P)$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.d-none.d-lg-flex twicimg.card-img-top img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.d-none.d-lg-flex app-recipe-description div.badge"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

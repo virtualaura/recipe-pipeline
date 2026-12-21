@@ -1,0 +1,68 @@
+{
+ "domain": "satellitehealthcare.com",
+ "version": 1,
+ "notes": "WordPress theme lbcore-boilerplate, no JSON-LD on 56 of 56 pages, no h1; the title is the h2. Recipe body is one div.wysiwyg: servings div, h3 Ingredients, ul lists with group headings as plain divs ('Dipping sauce:') or p ('A ingredients:'), h3 Preparations, ol steps, nutrition p. One group ul is wrapped in a div together with its heading (chicken-squash-over-rice); deviled eggs lists ingredients as '•' divs. Photo is a figure img from imgix wp-content/uploads on 15 of 54 recipe pages; the rest show no photo. No author, image credit or source line on 56 of 56 pages ('ecipe by', 'ubmitted by', 'ourtesy', 'dapted from', 'Photo' counted 0). Cuisine/Course p lines on 2 pages.",
+ "ingredients": {
+  "scope": [
+   "div.wysiwyg:has(h3:-soup-contains('ngredient'))"
+  ],
+  "rows": "ul li, div:-soup-contains('•'):not(:has(div))",
+  "row_strip": "^\\s*•\\s*",
+  "headings": "div.wysiwyg > div:not(:has(ul)):not(:-soup-contains('•')):not(:-soup-contains('erv')):not(:-soup-contains('ield')), div.wysiwyg > p:-soup-contains('ngredients:')"
+ },
+ "method": {
+  "css": [
+   "div.wysiwyg ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wysiwyg > div:-soup-contains('erv')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure img[src*='/wp-content/uploads/'], figure img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure img[src*='/wp-content/uploads/'], figure img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wysiwyg > p:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "div.wysiwyg > p:-soup-contains('Course:')"
+   ],
+   "strip": "^\\s*Course:\\s*"
+  }
+ }
+}

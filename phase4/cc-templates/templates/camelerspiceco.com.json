@@ -1,0 +1,69 @@
+{
+ "domain": "camelerspiceco.com",
+ "version": 1,
+ "notes": "Shopify blog article; no JSON-LD. Article body has two div.article-template__content halves: the first holds the Ingredients heading and rows (p or li, some p joined by br), the second the method. Group headings are p > strong. Blend product card div.quick-add sits inside the ingredient half.",
+ "ingredients": {
+  "scope": [
+   "div.article-template__content:first-of-type"
+  ],
+  "rows": "p:not(:has(> strong:only-child)), li",
+  "headings": "p:has(> strong:only-child)",
+  "split_br": true,
+  "skip": "^(?:Ingredients?|Add the blend used in this recipe|Add to Cart)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.article-template__content:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-medium img, div.article-template__hero-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article-preparation > :-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.article-preparation > :-soup-contains('Preparation time')"
+   ],
+   "strip": "^\\s*Preparation time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.article-preparation > :-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time\\s*"
+  },
+  "image_credit": {
+   "css": [
+    "div.article-template__content :is(p,span,em,li):-soup-contains('Photo Credit')"
+   ],
+   "strip": "^.*?Photo Credit\\s*:?\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

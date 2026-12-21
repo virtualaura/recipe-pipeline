@@ -1,0 +1,52 @@
+{
+ "domain": "mckeefoodservice.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 65 of 65 pages. Recipe body is div.rec-content: intro p, an 'Ingredients:' p, ul lists, an 'Instructions:'/'Directions:' p, ol or p steps. Title is .rec-title (h1 or h2); a second h1 inside rec-content is an SEO title. Photo is the img in div.rec-post. /recipes is the listing page. Some pages put directions in a ul under a Directions p or h3 (granola-wraps, winter-granola-bowl). No author, servings or photo credit on 65 of 65 pages.",
+ "ingredients": {
+  "scope": [
+   "div.rec-content"
+  ],
+  "rows": "ul > li",
+  "headings": "p:has(+ ul):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('. ')), p:has(+ p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) + ul):not(:-soup-contains('. ')):not(:-soup-contains('! ')), h2, h3, h4",
+  "skip_groups": "(?i)^\\s*(directions|instructions|steps|method|how to)"
+ },
+ "method": {
+  "css": [
+   "div.rec-content > ol",
+   "div.rec-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".rec-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rec-post img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rec-post img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

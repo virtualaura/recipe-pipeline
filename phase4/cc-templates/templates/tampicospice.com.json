@@ -1,0 +1,57 @@
+{
+ "domain": "tampicospice.com",
+ "version": 1,
+ "notes": "Drupal, no JSON-LD, 57 saved pages. 55 pages: div.post-body with h3 Ingredients, p rows split at br, h3 Serves (empty label on 6 of 6 probed pages), h3 Instructions. 1 page (homemade-taco-sauce): div.node__content with ul li rows, no author. 1 listing (recipes/beverages), no rows. Group headings are uppercase lines like 'FILLING:'. Photo: img in post-body on 44 pages; 11 pages show only the default_images bg-image placeholder. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.post-body",
+   "div.node__content"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Serves') ~ p):not(h3:-soup-contains('Instructions') ~ p), h3:-soup-contains('Ingredients') ~ ul:not(h3:-soup-contains('Instructions') ~ ul) > li",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Z &/'’-]{2,40}):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.post-body h3:-soup-contains('Instructions') ~ p",
+   "div.node__content h3:-soup-contains('Instructions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.page-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single-post-info div.post-author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.post-body h3:-soup-contains('Serves') + p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.post-body img[src*='/sites/default/files/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-body img[src*='/sites/default/files/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

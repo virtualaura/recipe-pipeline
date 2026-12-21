@@ -1,0 +1,90 @@
+{
+ "domain": "serendipityandspice.com",
+ "version": 1,
+ "notes": "Mediavine Create card (section.mv-create-card) on most pages; pages without a card use a plain ul in div.entry-content (breakfast-tacos, pumpkin-spice pops, asparagus, green bean casserole). No ingredient group headings in any sampled card; no servings (span.mv-create-yield) on 22 of 76 pages with rows; no image credit seen on any sampled page. Roundup easy-crock-pot-chicken-recipes gives no rows; bat-halloween-cookies lists ingredients as plain p elements and gives no rows.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.entry-content:not(:has(section.mv-create-card))"
+  ],
+  "rows": "ul > li",
+  "headings": "div.mv-create-ingredient-group :is(h4,h5)",
+  "heading_regex": "^([A-Z][A-Za-z ]{1,30}):$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions",
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h2.mv-create-title-primary",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.byline a.url"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card span.mv-create-yield"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "figure.post-thumbnail img",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "figure.post-thumbnail img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  }
+ }
+}

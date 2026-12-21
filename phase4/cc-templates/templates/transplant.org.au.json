@@ -1,0 +1,62 @@
+{
+ "domain": "transplant.org.au",
+ "version": 1,
+ "notes": "WordPress (Salient/WPBakery) site without JSON-LD, 51 pages, all recipes. Ingredient layouts after an h2 Ingredients: section.ingredients > ul > li (23 of 51), p elements with <br>-separated rows up to h2 Method (about 25), a bare ul > li (easy-mince-ideas), or section.pasta-salad elements with <br> rows (tropical-fruit-kebabs). Group headings are a <strong> line opening a p (Topping on vegie-lasagne, Dressing on citrus-coleslaw), matched by heading_regex. Servings ('6 people', fa-user icon) and one unlabelled time (clock icon) on 49 of 49 pages with rows. No author or image credit printed on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.text:has(> h2:-soup-contains('Ingredients'))",
+   "div.text:has(> section.ingredients)",
+   "div.wpb_text_column:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "section.ingredients li:not(section.method li), h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Method') ~ ul) > li, h2:-soup-contains('Ingredients') ~ p:not(h2:-soup-contains('Method') ~ p), h2:-soup-contains('Ingredients') ~ section.pasta-salad:not(h2:-soup-contains('Method') ~ section)",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?)?(?:Topping|Dressing|Sauce|Filling|Marinade|Glaze|Icing|Crumble|Base|Batter|Garnish|Salad|Syrup|Pastry))\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.markdown",
+   "h2:-soup-contains('Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.section-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hover-wrap-inner img.img-with-animation",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hover-wrap-inner img.img-with-animation"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.iwithtext:has(i.fa-user) div.iwt-text"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.iwithtext:has(i.steadysets-icon-clock) div.iwt-text"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

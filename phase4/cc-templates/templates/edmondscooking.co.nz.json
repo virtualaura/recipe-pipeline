@@ -1,0 +1,63 @@
+{
+ "domain": "edmondscooking.co.nz",
+ "version": 1,
+ "notes": "Ingredients in div.ingredient-list--content as li rows, some as p rows (brownie-pizza, donut-bites); group headings are p>strong without digits or h4 (hot-cross-buns-2, feijoa-crumble-slice); some li hold several ingredients split at br (lemon-passionfruit muffins). Times and servings in div.combo blocks: Prep Time on most pages, Serves on 76 of 275, Cook Time on 3. No visible recipe author: span.author is review commenters; 'Recipe by' on 0 of 279 pages. No photo credit. 4 of 279 pages have no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.ingredient-list--content"
+  ],
+  "rows": "li, p:not(:has(> strong, > b):not(:-soup-contains-own('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '½', '¼', '¾', '⅓')))",
+  "headings": "p:has(> strong, > b):not(:-soup-contains-own('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '½', '¼', '¾', '⅓')), h2, h3, h4",
+  "split_br": true,
+  "skip_groups": "^\\s*TIPS?\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content:has(> p.basic-title:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-details h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.combo-details:has(> div.combo-content:-soup-contains('Serves')) > div.combo-title"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.combo-details:has(> div.combo-content:-soup-contains('Prep Time')) > div.combo-title"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.combo-details:has(> div.combo-content:-soup-contains('Cook Time')) > div.combo-title"
+   ]
+  }
+ }
+}

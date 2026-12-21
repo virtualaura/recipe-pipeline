@@ -1,0 +1,78 @@
+{
+ "domain": "latambouilledebouille.com",
+ "version": 1,
+ "notes": "WordPress Cooked plugin, French. Ingredients in #progression-recipe-single-content > div.cooked-recipe-ingredients; the div.cooked-fsm full-screen copy repeats them and is excluded. Group headings are div.cooked-heading (4 on the meringues page, 0 on terrine and burger). Author name appears only as 'By BouilledeGum' in the related-recipes sidebar h6 on 3 of 3 inspected pages, not for the recipe itself, so author is not captured. No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "#progression-recipe-single-content > div.cooked-recipe-ingredients",
+   "div.articlebody"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient, div.articlebody > p:-soup-contains('– ')",
+  "row_strip": "^–\\s*",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "#progression-recipe-single-content > div.cooked-recipe-directions",
+   "div.articlebody"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "#progression-recipe-single-content div.cooked-post-featured-image img",
+    "div.articlebody img:not([src*='canalblog'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "#progression-recipe-single-content div.cooked-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#progression-recipe-single-content span.cooked-servings > a"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#progression-recipe-single-content span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "#progression-recipe-single-content span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "#progression-recipe-single-content span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "li.taxonomy.cp_recipe_category"
+   ]
+  }
+ }
+}

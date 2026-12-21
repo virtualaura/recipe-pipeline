@@ -1,0 +1,91 @@
+{
+ "domain": "drspencerweightloss.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) card on Genesis theme. The card's ingredient list appears twice in the HTML (once inside table.wpurp-columns, once outside, 2 of 2 checked pages); scope takes the copy inside the table, else the copy outside. Group names are div.wpurp-rows-row without a ul inside div.wpurp-recipe-ingredient-group-container (14 of 63 pages have named groups; ungrouped pages have an empty row). Servings is the value of the servings-changer input. 6 of 63 pages have no card image (photo only in entry-content). The /recipe/ archive page has no card.",
+ "ingredients": {
+  "scope": [
+   "table div.wpurp-recipe-ingredients",
+   "div.wpurp-recipe-ingredients:not(table *)"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "div.wpurp-recipe-ingredient-group-container div.wpurp-rows-row:not(:has(ul))"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "span.wpurp-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings-changer input"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "img.wpurp-recipe-image",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpurp-recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|PT0+[HMS]|N/?A|none|null|0+|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|PT0+[HMS]|N/?A|none|null|0+|-+)$"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|PT0+[HMS]|N/?A|none|null|0+|-+)$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "domain": "joanne-eatswellwithothers.com",
+ "version": 1,
+ "notes": "EasyRecipe 3.5 card (div.easyrecipe) on 58 of 61 saved pages; the 3 others are /recipes/ listing pages. Ingredient group headings are div.ERSSectionHead inside div.ERSIngredients on 32 of 58 card pages. No author byline and no ERSAuthor on 61 of 61 pages. Times (time[itemprop]) on 1 of 58. Card notes (div.ERSNotes) on 58 of 58 name the cookbook source on some pages ('Recipe from Midwest Made'). No JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe div.ERSIngredients"
+  ],
+  "rows": "li.ingredient",
+  "headings": "div.ERSSectionHead"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe div.ERSInstructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.easyrecipe div.ERSName",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.easyrecipe div.ERSTopRight img[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.easyrecipe div.ERSTopRight img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=prepTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=cookTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=totalTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.easyrecipe div.ERSNotes:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'), :-soup-contains('ased on'), :-soup-contains('ourtesy of'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by|[Bb]ased on|[Cc]ourtesy of)\\s*(?:(?:an?|the)\\s+recipe\\s+(?:from|by|in)\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

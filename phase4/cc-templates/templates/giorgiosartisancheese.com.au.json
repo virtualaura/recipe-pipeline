@@ -1,0 +1,82 @@
+{
+ "domain": "giorgiosartisancheese.com.au",
+ "version": 1,
+ "notes": "Webflow CMS, 88 recipe pages, no JSON-LD. Ingredients are p or li elements in div.ingredients div.w-richtext, some p joined with br; group headings are bold or italic p without an amount, or plain lines ending in a colon.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients div.w-richtext"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "headings": "p:has(> strong, > em):not(:-soup-contains('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔','⅛','Giorgio'))",
+  "heading_regex": "^(To serve|[^\\d½¼¾⅓⅔⅛:]{2,50}(?=:))\\s*:?\\s*$",
+  "skip": "^[\\s\\u200b-\\u200d\\ufeff]*$"
+ },
+ "method": {
+  "css": [
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.bannerwords"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.full-width-imagetext img.image-11",
+    "img.image-20"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.image-20"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.div-block-26:has(img[alt='Serving icon']) p"
+   ],
+   "strip": "^Serves:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.div-block-26:has(img[alt='Time icon']) p"
+   ],
+   "strip": "^Prep:\\s*",
+   "drop": "^None$"
+  },
+  "cook_time": {
+   "css": [
+    "div.div-block-26:has(img[alt='Cooking time icon']) p"
+   ],
+   "strip": "^Cook:\\s*",
+   "drop": "^None$"
+  },
+  "total_time": {
+   "css": [
+    "div.div-block-26:has(img[alt='Total time icon']) p"
+   ],
+   "strip": "^Total:\\s*",
+   "drop": "^None$"
+  },
+  "recipe_source": {
+   "css": [
+    "section.recipes [class*=note] p:-soup-contains('ecipe courtesy of')"
+   ],
+   "strip": "^.*?ecipe courtesy of\\s+(?:our good friend,\\s*)?|\\.\\s*$",
+   "many": true
+  }
+ }
+}

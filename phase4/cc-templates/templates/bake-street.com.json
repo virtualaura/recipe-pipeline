@@ -1,0 +1,54 @@
+{
+ "domain": "bake-street.com",
+ "version": 1,
+ "notes": "Custom theme, Spanish and English pages. Two layouts: newer pages carry div.summary_ingredients (ul > li rows, p > strong group headings); older pages (no summary_ingredients on 50 of 179 pages by count) put ingredient ul lists inside div.recipe_description next to intro and tip lists. Ingredient li contain strong; tip li do not (cheese-blintz-souffle 16 vs 5). Header photo is picture source img (missing on black-forest-cupcakes, which falls back to og:image). Author is the div.recipe_data author link ('Eva') on 4 of 4 probed pages. Servings only where a 'Ingredients for / Ingredientes para' line is printed (24 of 148 on try). No image credit seen. Equipment lists (MATERIAL NEEDED) are kept as rows: skip_groups made the end check flag them as amount lines after the last row.",
+ "ingredients": {
+  "scope": [
+   "div.summary_ingredients",
+   "div.recipe_description"
+  ],
+  "rows": "ul > li:has(strong)",
+  "headings": "p:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.recipe_body ol",
+   "div.recipe_description ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe_name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe_data a[href*='author']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "picture source img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.summary_ingredients > :is(p, h4, h5, div):is(:-soup-contains('Ingredients for'), :-soup-contains('Ingredientes para'))"
+   ],
+   "strip": "^(?i:ingredients for|ingredientes para)\\s*(?:an?\\s+)?|\\s*:\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe_header div.recipe_kicker a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

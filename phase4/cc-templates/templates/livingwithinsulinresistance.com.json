@@ -1,0 +1,97 @@
+{
+ "domain": "livingwithinsulinresistance.com",
+ "version": 1,
+ "notes": "WP Delicious Recipes plugin (dr- classes), JSON-LD on 239 of 240 pages. The article body has a glycemic table (figure.wp-block-table) that is not the ingredient list; the card list is .dr-ingredients-list li.recipe-ingredient with h3.dr-title group headings. Author: span.author-name in div.author-block. Servings: span.dr-sim-metaa.dr-yields. Times: span.dr-prep-time / dr-cook-time / dr-Rest-time / dr-total-time (span.dr-sim-metaa and span.wpdelicious-meta also carry dr-cook-time and hold the total time, so excluded). Course: span.dr-category. Image: figure.dr-feature-image img.wp-post-image.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li.recipe-ingredient",
+  "headings": "h3.dr-title, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-block span.author-name",
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "span.wpdelicious-meta.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time|^PT?(?:0+[HMS])+$|^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".dr-single-recipe span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

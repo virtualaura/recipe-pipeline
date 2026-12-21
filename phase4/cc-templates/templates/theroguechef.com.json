@@ -1,0 +1,55 @@
+{
+ "domain": "theroguechef.com",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.jet-listing-dynamic-field__content:has(ul)"
+  ],
+  "rows": "ul:not(:is(p, h2, h3, h4, h5, h6):-soup-contains('Instruction') ~ ul) > li, :is(p, h2, h3, h4, h5, h6):-soup-contains('Ingredient') + ul > li",
+  "headings": ":is(p, h2, h3, h4, h5, h6):not(:-soup-contains('Ingredient')):not(:-soup-contains('Instruction')), :is(p, h2, h3, h4, h5, h6):-soup-contains(' Ingredient')"
+ },
+ "method": {
+  "css": [
+   "div.jet-listing-dynamic-field__content ol, div.jet-listing-dynamic-field__content :is(p, h2, h3, h4, h5, h6):-soup-contains('Instruction') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.jet-listing-dynamic-field__content",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.jet-listing-dynamic-image__img.attachment-full",
+    "meta[property='og:image']",
+    "img.jet-listing-dynamic-image__img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.jet-listing-dynamic-image__img.attachment-full",
+    "img.jet-listing-dynamic-image__img"
+   ],
+   "take": "attr:alt",
+   "drop": "^[0-9A-Fa-f-]{20,}$"
+  },
+  "author_name": {
+   "css": []
+  },
+  "servings": {
+   "css": [
+    "div.jet-listing-dynamic-field__content:-soup-contains('Servings:')"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.jet-listing-dynamic-field__content:-soup-contains('Time:')"
+   ],
+   "strip": "^Time:\\s*"
+  }
+ }
+}

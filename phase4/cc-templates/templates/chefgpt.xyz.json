@@ -1,0 +1,52 @@
+{
+ "domain": "chefgpt.xyz",
+ "version": 1,
+ "notes": "Next.js blog (no JSON-LD on 290 of 290 pages). Recipe text is markdown in div.PostBody_*: 'Ingredients:' paragraph then ul > li rows; some pages nest ul > li 'Ingredients:' > ul (rows) and ol (steps). Multi-recipe posts mark recipe names as h2/h3, as the last li of the preceding ol, or as a numbered p before a nested ul; some (vietnamese banh mi) only name them in prose. No author byline, servings, times or image credit in the article on the 8 probed pages; header shows date and read time only. Cover photo is article img under /assets/images/posts/; og:image is a site banner.",
+ "ingredients": {
+  "scope": [
+   "div[class*='PostBody']"
+  ],
+  "rows": "ul > li:not(:has(ul, ol))",
+  "headings": "div[class*='PostBody'] h2, div[class*='PostBody'] h3, div[class*='PostBody'] h4, div[class*='PostBody'] > ol:has(+ p:-soup-contains('Ingredients')) > li:last-child, div[class*='PostBody'] > ol:has(+ ul) > li:last-child, div[class*='PostBody'] > p:has(+ ul:has(> li ul)):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div[class*='PostBody'] ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "article img[src*='/assets/images/posts/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img[src*='/assets/images/posts/']"
+   ],
+   "take": "attr:alt",
+   "strip": "^Cover Image for\\s+",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

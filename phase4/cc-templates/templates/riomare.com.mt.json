@@ -1,0 +1,47 @@
+{
+ "domain": "riomare.com.mt",
+ "version": 1,
+ "notes": "WordPress Flatsome site, no JSON-LD. Ingredients are one div.plutoregular inside div.columntexture, one ingredient per source line separated by <hr/>; the first line is 'for N servings'. Method is p.rowmethodrecipe. Recipe photo is the img in div.img-inner.",
+ "ingredients": {
+  "scope": [
+   "div.columntexture div.col-inner"
+  ],
+  "rows": "div.plutoregular",
+  "split_br": true,
+  "skip": "(?i)^\\s*for\\s+\\d+\\s+(?:servings?|people|persons?)\\s*:?\\s*$",
+  "heading_regex": "^\\s*(?:[Ff]or the\\s+)?([A-Za-z][^:\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "p.rowmethodrecipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.titoloricettasfiziosa"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.columntexture div.plutoregular"
+   ],
+   "strip": "(?is)^\\s*for\\s+|\\s*servings?\\b.*$|\\s*(?:people|persons?)\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.img-inner img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

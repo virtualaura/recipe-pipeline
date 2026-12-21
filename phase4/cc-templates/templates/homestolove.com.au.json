@@ -1,0 +1,87 @@
+{
+ "domain": "homestolove.com.au",
+ "version": 1,
+ "notes": "Two layouts in 91 pages: a recipe card (div.recipe-ingredients, 63 pages) and older articles with no card (28 pages), whose ingredients sit in ul lists or plain p tags under an Ingredients heading. Article pages with 'recipes' in the h1 are roundups of several recipes and give no rows. /recipes/ is a listing with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients",
+   "main:not(:has(h1.entry-title:-soup-contains('recipes'))) div.entry-content__main"
+  ],
+  "rows": "span[itemprop=ingredients], :is(:is(h2,h3,h4):-soup-contains('What you'),:is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT'))) ~ ul:not(:is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('HOW TO'),:-soup-contains('How to make'),:-soup-contains('Instructions')) ~ ul):not(:is(h2,h3,h4):-soup-contains('Related') ~ ul) > li, :is(:is(h2,h3,h4):-soup-contains('What you'),:is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT'))) ~ p:not(:is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('HOW TO'),:-soup-contains('How to make'),:-soup-contains('Instructions')) ~ p):not(ol ~ p):not(:is(h2,h3,h4):-soup-contains('Related') ~ p), :is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('HOW TO')) ~ :is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ p:not(ol ~ :is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ ol ~ p):not(:is(h2,h3,h4):-soup-contains('Related') ~ p), :is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('HOW TO')) ~ :is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ ul:not(:is(h2,h3,h4):-soup-contains('Related') ~ ul) > li",
+  "headings": "div.recipe-ingredients__title"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method",
+   "div.entry-content__main ol",
+   "div.entry-content__main > :is(h2,h3,h4):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('HOW TO')) ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-bio-content:not(:has(> span.author-meta:is(:-soup-contains('Photographer'),:-soup-contains('Stylist')))) > a.author"
+   ],
+   "drop": "^[a-z0-9]+(?:-[a-z0-9]+)+$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header__meta--portion",
+    "div.entry-content__main > p:is(:-soup-contains('Serves'),:-soup-contains('SERVES'),:-soup-contains('Makes'),:-soup-contains('MAKES'))"
+   ],
+   "drop": "^.{41,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-header__meta--prep-time div.recipe-meta--details--wrapper"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-header__meta--cook-time div.recipe-meta--details--wrapper"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-header__meta--standing-time div.recipe-meta--details--wrapper"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header__meta--total-time div.recipe-meta--details--wrapper"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-main-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-main-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.article-header__post-thumbnail:-soup-contains('Photography')",
+    "span.author-bio-content:has(> span.author-meta:-soup-contains('Photographer')) > a.author"
+   ],
+   "strip": "^.*?Photography\\s*:\\s*|\\s*\\|.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.article-header__post-thumbnail figcaption:-soup-contains('Recipe:')"
+   ],
+   "strip": "^.*?Recipe:\\s*|\\s*\\|.*$",
+   "many": true
+  }
+ }
+}

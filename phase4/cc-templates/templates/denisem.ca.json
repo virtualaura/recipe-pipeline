@@ -1,0 +1,77 @@
+{
+ "domain": "denisem.ca",
+ "version": 1,
+ "notes": "Webflow recipe pages with no JSON-LD (93 pages). Ingredients are square-bullet lines in p elements split by br, or ul li on the pages without square bullets, in div.recipe-bullet-list and, for multi-part recipes, again in div.recipe-instructions under h1/h3 section headings. An Ingredients h3 directly after a section heading is not a group.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__wrap"
+  ],
+  "rows": "div.recipe-bullet-list p, div.recipe-bullet-list li, div.recipe-instructions p:-soup-contains('■'), div.recipe-instructions li",
+  "headings": ":is(div.recipe-bullet-list, div.recipe-instructions) > :is(h1, h2, h3, h4):not(:is(h1, h2, h3, h4) + *)",
+  "skip": "^[\\s\\u200b-\\u200d]*$|^Makes\\b",
+  "skip_groups": "^Special Equipment",
+  "split_br": true,
+  "row_strip": "^■\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-xxl"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main img[src*='6323675854c80506e093be8d']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main img[src*='6323675854c80506e093be8d']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.copyright-wrapper div.body-xs"
+   ],
+   "strip": "^Copyright\\s*©\\s*|\\s*\\d{4}\\b.*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe__header p.paragraph.grey"
+   ],
+   "drop": "^(?!\\s*(?:serves?|makes?|yields?)\\b)"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-hero__body > *:first-child"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "main p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?adapted from\\s*(?:(?:an?|the)\\s+)?|[.\\s\\u200b-\\u200d]*(?:Originally published.*)?$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "main p:-soup-contains('dapted from') a:has(em)",
+    "main p:-soup-contains('dapted from') a[href*='amazon']"
+   ],
+   "strip": "\\s+by\\s+.*$|[.\\s\\u200b-\\u200d]+$"
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "domain": "ticktaste.com",
+ "version": 2,
+ "notes": "Custom CMS. Recipe card is section#recipe; ingredient rows are span[id^='ingredient-content-'] in div.recipe__interact-list blocks, one block per group, group name in an h4 before the block (5 groups on hot-honey-sweet-potato-bowl, 3 on steak-spinach-artichoke-pasta). The article above the card repeats ingredients in ul/dl lists; those are not used. Author, cuisine, category and servings ('Output 4 Portions') are in #recipe-info label/value pairs; times in div.recipe__times-item ('Setup time', 'Heat time', 'Complete duration'). Main photo is the first figure in article.article and equals og:image.",
+ "ingredients": {
+  "scope": [
+   "section#recipe:has(span[id^='ingredient-content-']:not(:empty))",
+   "div.article__wrapper:has(> h2[id^='paragraph-']:-soup-contains('Ingredients'))"
+  ],
+  "rows": "span[id^='ingredient-content-'], div.article__wrapper > h2:-soup-contains('Ingredients') ~ ul[id^='paragraph-'] > li",
+  "headings": "h4, div.article__wrapper > h2:-soup-contains('Ingredients') ~ p:has(+ ul[id^='paragraph-'])"
+ },
+ "method": {
+  "css": [
+   "section#recipe #recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.landing__title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "#recipe-info strong:-soup-contains('Created By') + *",
+    "div.meta__content a strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "#recipe-info strong:-soup-contains('Output') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Setup time')"
+   ],
+   "strip": "^\\s*Setup time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Heat time')"
+   ],
+   "strip": "^\\s*Heat time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Complete duration')"
+   ],
+   "strip": "^\\s*Complete duration\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "#recipe-info strong:-soup-contains('Cultural Background') + *"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "#recipe-info strong:-soup-contains('Classification') + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "article.article > figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.article > figure img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

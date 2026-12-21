@@ -1,0 +1,93 @@
+{
+ "domain": "kinders.com",
+ "version": 1,
+ "notes": "Custom Shopify/Contentful build. Ingredients in div#recipe-ingredients div.prose-ingredients as ul > li > p, with h3 group headings on some pages (3 on the lemon herb sheet pan page); instructions in div#recipe-ingredients div.lg:col-span-7 ol li. Times and serves are font-oregon divs with 'Total Time:', 'Prep Time:', 'Cook Time:', 'Marinate Time:' and 'Serves:' labels (Serves on 236 of 249 pages, Total Time on 249). Hero photo is a ctfassets img in the top section, repeated 4-6 times as responsive copies. No author byline, image credit or recipe source printed on sampled pages; 'Kinder's' only appears as product links.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients div.prose-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div#recipe-ingredients div.lg\\:col-span-7"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main section.flex.flex-col.lg\\:flex-row img[src*='ctfassets']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main section.flex.flex-col.lg\\:flex-row img[src*='ctfassets']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main div.font-oregon:-soup-contains('Serves:')"
+   ],
+   "strip": "^\\s*Serves:\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "main div.font-oregon:-soup-contains('Total Time:')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "main div.font-oregon:has(> span:-soup-contains('Prep Time:'))"
+   ],
+   "strip": "^\\s*Prep Time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "main div.font-oregon:has(> span:-soup-contains('Cook Time:'))"
+   ],
+   "strip": "^\\s*Cook Time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "main div.font-oregon:has(> span:-soup-contains('Marinate Time:'))"
+   ],
+   "strip": "^\\s*Marinate Time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

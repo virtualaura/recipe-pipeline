@@ -1,0 +1,56 @@
+{
+ "domain": "calraisins.org",
+ "version": 3,
+ "ingredients": {
+  "scope": [
+   "div.ingredient-part"
+  ],
+  "rows": "ul.ingredients > li",
+  "headings": "h3.ingredient-part-title"
+ },
+ "method": {
+  "css": [
+   "div.ingredient-part div.col-sm-6:not(:has(ul.ingredients))",
+   "div.page-content > p",
+   "div.page-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ],
+   "strip": "\\s+Save$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-row span.serves",
+    "div.recipe-meta-row:-soup-contains('Serves')",
+    "div.recipe-meta-row span.yield"
+   ],
+   "strip": "^.*?(Serves|Yield):\\s*|\\s*\\|.*$"
+  },
+  "image_url": {
+   "css": [
+    "main div[style*='wp-content/uploads']:not(.other-recipes *)"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta:-soup-contains('Category:')"
+   ],
+   "strip": "^.*?Category:\\s*|\\s*Tags:.*$"
+  }
+ }
+}

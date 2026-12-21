@@ -1,0 +1,75 @@
+{
+ "domain": "braga.ch",
+ "version": 1,
+ "notes": "YOOtheme pages, no JSON-LD on 220 pages. Ingredients are one div.el-title in the first ul of the 1/3 column, lines split by <br>; group headings are 'For the X:' lines (sometimes <strong>). Servings in the 'Ingredients for N Servings' h2. Times in ul.uk-list-divider label/value pairs. Method in ol.uk-list-secondary. No author, credit or source on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.uk-width-1-3\\@m ul.uk-margin-large.uk-margin-remove-top:not(.uk-list-divider)"
+  ],
+  "rows": "div.el-title",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For|Für)\\b.{0,60}?|[A-Z][^,\\d]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "ol.uk-list-secondary"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+-\\s+Braga\\s+·\\s+The Recipes$"
+  },
+  "image_url": {
+   "css": [
+    "div.uk-grid:has(h1) img[src*='recipes-post']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.uk-grid:has(h1) img[src*='recipes-post']"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.uk-width-1-3\\@m h2.uk-h4 span.uk-text-primary"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul.uk-list-divider > li:has(div.el-title:-soup-contains('Total Time')) div.el-meta"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.uk-list-divider > li:has(div.el-title:-soup-contains('Preparation Time')) div.el-meta"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ul.uk-list-divider > li:has(div.el-title:-soup-contains('Cooking Time')) div.el-meta"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

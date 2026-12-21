@@ -1,0 +1,78 @@
+{
+ "domain": "spicesinc.com",
+ "version": 1,
+ "notes": "Drupal recipe nodes. 625 of 627 pages carry div.spicy-recipe-ingredients; 2 are listing pages (/recipes/breakfast). Ingredients are either ul>li rows or p blocks split at <br> with an em group heading ('For the glaze:'). No author or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.spicy-recipe-ingredients > span"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^((?:For|To) [^\\d]{1,60}?|[A-Z][^\\d:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.spicy-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.spicy-recipe-header"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-banner-image-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-banner-image-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.spicy-recipe-yield > span"
+   ],
+   "strip": "^\\s*Recipe Yield\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.spicy-recipe-prep-time"
+   ],
+   "strip": "^Prep Time:\\s*Preparation Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.spicy-recipe-cook-time"
+   ],
+   "strip": "^Cooking Time:\\s*Cook Time\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.spicy-recipe-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*(Recipe Cuisine\\s*)?"
+  },
+  "recipe_category": {
+   "css": [
+    "div.spicy-recipe-category"
+   ],
+   "strip": "^Categories:\\s*(Recipe Category\\s*)?"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

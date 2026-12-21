@@ -1,0 +1,112 @@
+{
+ "domain": "karalydon.com",
+ "version": 1,
+ "notes": "WordPress + Tasty Recipes card: .tasty-recipes-ingredients and .tasty-recipes-image on 283 of 283 pages; no wprm card container on any page. Group headings are h4 in the ingredient block (87 of 283 pages). Recipe name is the card title; post h1 can differ (h1 '4th of July Salsa' vs card 'Red White and Blue Salsa'). Author is the post byline link in div.entry-meta; the card also prints 'Author: Kara @ The Foodie Dietitian' on 180 pages. No image credit markers on any page.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients",
+   ".wprm-recipe-ingredients-container"
+  ],
+  "rows": "li",
+  "headings": "h4, h3, p, .wprm-recipe-group-name",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions",
+   ".wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ],
+   "strip": "\\s*\\((?:recipe\\s+)?courtesy of [^)]*\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.post-meta div.entry-meta a[href$='/about/'], .tasty-recipes-details .tasty-recipes-author-name",
+    "div.post-meta div.entry-meta a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield",
+    ".wprm-recipe-servings"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "h2.tasty-recipes-title:-soup-contains('ourtesy of')",
+    ".tasty-recipes-notes-body :is(p, li):is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'), :-soup-contains('ourtesy of'))"
+   ],
+   "strip": "^.*?\\b(?:[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by|[Cc]ourtesy of)\\s+(?:the\\s+)?|\\)\\s*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true,
+   "note": "Origin sits in the card title '(courtesy of X)' or in a card note 'Adapted from X'."
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

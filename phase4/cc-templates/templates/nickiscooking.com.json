@@ -1,0 +1,71 @@
+{
+ "domain": "nickiscooking.com",
+ "version": 1,
+ "notes": "Custom Tailwind site, no JSON-LD on 80 of 80 pages. Ingredients in aside.col-span-1 (one ul per row), group headings as aside h3; steps in section.col-span-1. Recipe photo img.lg:max-h-100 on some pages only; og:image is a placeholder. No author shown.",
+ "ingredients": {
+  "scope": [
+   "aside.col-span-1"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "section.col-span-1"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article select option[selected]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.flex-1.p-4.text-center > :nth-child(2) > :-soup-contains('Time:')"
+   ],
+   "strip": "^\\s*Time:\\s*|\\s*\\(.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.flex-1.p-4.text-center > :nth-child(2) > :-soup-contains('prep')"
+   ],
+   "strip": "^.*\\(\\s*|\\s*prep.*$",
+   "drop": "[A-Za-z]{4,}|:"
+  },
+  "cook_time": {
+   "css": [
+    "div.flex-1.p-4.text-center > :nth-child(2) > :-soup-contains('cook')"
+   ],
+   "strip": "^.*[,(]\\s*|\\s*cook\\b.*$",
+   "drop": "[A-Za-z]{4,}|:"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article img.lg\\:max-h-100"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img.lg\\:max-h-100"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

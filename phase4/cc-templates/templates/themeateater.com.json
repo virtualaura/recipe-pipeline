@@ -1,0 +1,77 @@
+{
+ "domain": "themeateater.com",
+ "version": 1,
+ "notes": "Custom React layout (Contentful images). Recipe card: div.ingredients_399pI holds ul > li rows with group headings as p (e.g. 'Fish Brine'); a second print copy (div.printRecipe_5D61L) has no ingredients_399pI and is not matched. Hero photo div.postImage_5F8pM img on all 134 pages with the card; 25 of 159 pages are listings or articles with no card and give no rows. Info list div.additionalInformation_IC1TG: Course, Serves, Duration, Cuisine label/value pairs. No photo credit text ('Photo by', 'Photo:') on 159 of 159 pages. 'This recipe comes from' teasers in Related Recipes (div.container_2dMpP) belong to other recipes and are not captured.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients_399pI"
+  ],
+  "rows": "li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div[class*='instructions_']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.postTitle_xd21k"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.authorsContainer_aXpna a.name_50K7L"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.additionalInformation_IC1TG li:has(> :first-child:-soup-contains('Serves')) > :last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.additionalInformation_IC1TG li:has(> :first-child:-soup-contains('Duration')) > :last-child"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.additionalInformation_IC1TG li:has(> :first-child:-soup-contains('Course')) > :last-child"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.additionalInformation_IC1TG li:has(> :first-child:-soup-contains('Cuisine')) > :last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.postImage_5F8pM img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "meateater-logo",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.postImage_5F8pM img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.leftSide_Sb8bq div.description_FMLFJ p:-soup-contains('recipe comes from'):-soup-contains('book')"
+   ],
+   "strip": "^.*?book release\\s*[—–-]\\s*|\\.\\s*To purchase.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

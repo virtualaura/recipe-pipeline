@@ -1,0 +1,69 @@
+{
+ "domain": "freshgourmetcompany.com",
+ "version": 1,
+ "notes": "Custom WordPress theme. Recipe card in section.fg--single__recipe: div.ingredients holds h3 plus one p per row prefixed with a bullet; group headings are p lines without a bullet ending in a colon ('For the dressing:'). Name only in ul.breadcrumb last li (no h1 on 3 of 3 probed pages). div.icons holds span.icon.serv ('12 Servings') and span.icon.time (one unlabeled time). Hero image is img.wp-post-image in div.image. No author, credit, cuisine or source shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section.fg--single__recipe div.ingredients"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(> strong:only-child):not(:-soup-contains('•'))",
+  "heading_regex": "^\\s*([^•\\s][^•:]{0,60}):\\s*$",
+  "row_strip": "^\\s*[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "section.fg--single__recipe div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.fg--single__recipe ul.breadcrumb li:last-child",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+Fresh Gourmet Company$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.fg--single__recipe span.icon.serv"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.fg--single__recipe span.icon.time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.fg--single__recipe div.image img.wp-post-image",
+    "section.fg--single__recipe img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.fg--single__recipe div.image img.wp-post-image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

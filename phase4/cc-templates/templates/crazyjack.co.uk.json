@@ -1,0 +1,69 @@
+{
+ "domain": "crazyjack.co.uk",
+ "version": 1,
+ "notes": "WordPress theme without JSON-LD (0 of 85 pages). Ingredients are li in div.recipe-single-content--ingredients ul (85 of 85). Leading li > strong rows carry Serves/Makes/Prep/Cook meta or group headings ('For the Glaze', 'For the cake mix:'). Photo is img.wp-post-image in div.recipe-single-item. No author or credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-single-content--ingredients"
+  ],
+  "rows": "li",
+  "headings": "li:has(> strong):not(:-soup-contains('Serves')):not(:-soup-contains('Makes')):not(:-soup-contains('Prep')):not(:-soup-contains('Cook'))",
+  "skip": "^\\s*(?:Serves\\b|Makes\\b|Prep(?:aration)?(?: time)?\\s*:|Cook(?:ing)?(?: time)?\\s*:)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-single-content--method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-single-intro h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-single-item img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-single-item img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-single-content--ingredients li strong:-soup-contains('Serves')",
+    "div.recipe-single-content--ingredients li strong:-soup-contains('Makes')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-single-content--ingredients li strong:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep(?:aration)?(?: time)?\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-single-content--ingredients li strong:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook(?:ing)?(?: time)?\\s*:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

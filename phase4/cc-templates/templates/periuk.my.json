@@ -1,0 +1,77 @@
+{
+ "domain": "periuk.my",
+ "version": 1,
+ "notes": "Gatsby/Chakra site. Ingredients are p rows in div#tabpanel0 (Ingredients tab), directions in div#tabpanel1. Group headings are p rows ending in a colon (e.g. 'SPICE PASTE:'). Recipe name is the first h2.chakra-heading in the header block; author is span.chakra-text.css-q3zmrn. 'Prep time:' shows a difficulty word ('Slightly involved', 'A project'), not a time, so no times are captured. Hero photo from og:image.",
+ "ingredients": {
+  "scope": [
+   "div#tabpanel0"
+  ],
+  "rows": "p",
+  "heading_regex": "^([^a-z]{3,}):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#tabpanel1"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.css-q6n4wc h2.chakra-heading",
+    "h2.chakra-heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.css-q6n4wc span.chakra-text.css-q3zmrn",
+    "span.chakra-text.css-q3zmrn"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p.chakra-text.css-1vg6q84:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.css-8zft5l img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "figcaption:-soup-contains('Photo:')"
+   ],
+   "strip": "^.*?Photo:\\s*|[.,;]\\s*(Tableware|Plate|Props|Styling|Bowl|Crockery).*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.css-348yom div.css-q6n4wc > *:first-child"
+   ]
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

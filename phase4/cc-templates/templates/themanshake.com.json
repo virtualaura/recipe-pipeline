@@ -1,0 +1,64 @@
+{
+ "domain": "themanshake.com",
+ "version": 1,
+ "notes": "Shopify blog articles. Recipe body is one div.prose inside article.article-template: an Ingredients marker (h2/h3, p or bare strong, any case, sometimes 'Ingredients:'), ul li rows, sub-lists introduced by a p ('Salmon marinade:', 'For Antonio's Salad (optional):'), then a Method marker with ol/ul/p steps and on some pages a Nutritional list ('Serves - 2'). Some pages print the ingredients as one p split by br with 'For the Cake:' lines. Serves and Prep. Time sit in a table on some pages, in a p with strong labels on others. Hero photo in div.article-template__hero-container. No author byline.",
+ "ingredients": {
+  "scope": [
+   "html:has(link[rel='canonical'][href*='/blogs/recipes/']) article.article-template div.prose"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p,strong,b):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ ul:not(:is(h2,h3,h4,h5,p,strong,b):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ :is(h2,h3,h4,h5,p,strong,b):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Nutrition'),:-soup-contains('NUTRITION'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Recipe')) ~ ul) > li, :is(h2,h3,h4,h5,p,strong,b):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ p:not(:has(+ ul)):not(:is(h2,h3,h4,h5,p,strong,b):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ ul ~ p):not(:-soup-contains('ngredient')):not(:-soup-contains('NGREDIENT')):not(:is(h2,h3,h4,h5,p,strong,b):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ :is(h2,h3,h4,h5,p,strong,b):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Nutrition'),:-soup-contains('NUTRITION'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Recipe')) ~ p):not(:-soup-contains('Method')):not(:-soup-contains('METHOD')):not(:-soup-contains('Nutrition')):not(:-soup-contains('NUTRITION'))",
+  "headings": ":is(h2,h3,h4,h5,p,strong,b):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ :is(p:has(+ ul),h4,h5):not(:-soup-contains('ngredient')):not(:-soup-contains('NGREDIENT'))",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For|To) (?:the )?[^:]{1,40}):\\s*$",
+  "skip": "^\\s*(?:Tips?|Note)\\b"
+ },
+ "method": {
+  "css": [
+   "article.article-template div.prose"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.article-template table:has(th:-soup-contains('Serves')) tbody tr > td:nth-of-type(1)",
+    "article.article-template div.prose p:has(> strong:-soup-contains('Serves'))",
+    "article.article-template div.prose strong:-soup-contains('Serves ')",
+    "article.article-template div.prose :is(li,em):-soup-contains('Serves')"
+   ],
+   "drop": "^.{15,}$",
+   "strip": "^\\s*Serves\\s*[:\\-]?\\s*|\\s*(?:\\||Prep).*$"
+  },
+  "prep_time": {
+   "css": [
+    "article.article-template table:has(th:-soup-contains('Prep')) tbody tr > td:nth-of-type(2)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

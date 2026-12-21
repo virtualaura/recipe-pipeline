@@ -1,0 +1,96 @@
+{
+ "domain": "roemertopf.de",
+ "version": 1,
+ "notes": "WordPress Astra with the WPZOOM Recipe Card block: 78 of 95 saved pages have the card (img.wpzoom-recipe-card-image, span.recipe-card-author on 78 of 78); 17 are category or listing pages without the card and give no rows. Group headings (li.ingredient-item-group) on 29 of 78 pages. The h1 is an SEO title on many pages; the card title h2.recipe-card-title is the recipe name. Servings label is Portionen, or Menge on some pages. Prep label is Zubereitungszeit or Vorbereitungszeit; cook label is Kochzeit or Backzeit, and on pages with Vorbereitungszeit it can be Zubereitungszeit. Marker counts found no image credit, recipe source or recipe book: the only copyright mark is the site footer; Originalrezept and Buch hits came from a related-post excerpt and the word Buchweizen on the 2 pages read.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group)",
+  "headings": "li.ingredient-item-group",
+  "skip_groups": "^Zubehör"
+ },
+ "method": {
+  "css": [
+   "div.recipe-card-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-card-author"
+   ],
+   "strip": "^Rezept von\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Portionen'))",
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Menge'))"
+   ],
+   "strip": "^(?:Portionen|Menge):?\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Vorbereitungszeit'))",
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Zubereitungszeit'))"
+   ],
+   "strip": "^(?:Vorbereitungszeit|Zubereitungszeit):?\\s+"
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Kochzeit'))",
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Backzeit'))",
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Vorbereitungszeit')) ~ div.detail-item:has(> span.detail-item-label:-soup-contains('Zubereitungszeit'))"
+   ],
+   "strip": "^(?:Kochzeit|Backzeit|Zubereitungszeit):?\\s+"
+  },
+  "total_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Gesamtzeit'))"
+   ],
+   "strip": "^Gesamtzeit:?\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    ".recipe-card-course"
+   ],
+   "strip": "^Gang:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".recipe-card-cuisine"
+   ],
+   "strip": "^Küche:\\s*",
+   "drop": "Römertopf|Rezept"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

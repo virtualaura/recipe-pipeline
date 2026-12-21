@@ -1,0 +1,66 @@
+{
+ "domain": "freshpressedoliveoil.com",
+ "version": 3,
+ "notes": "WordPress posts, no JSON-LD. Ingredients sit in the first wp-block-column of a two-column block (ul.ingredients-list on newer posts, plain ul on older ones), headed 'Ingredients', group headings as p.wp-block-paragraph ('For the vinaigrette:'). Method in the second column. Author shown as byline 'by The Olive Oil Hunter'. Servings in a 'Serves N' paragraph.",
+ "ingredients": {
+  "scope": [
+   "div.wp-block-column:has(ul.ingredients-list)",
+   "div.wp-block-column:has(> ul):has(> :-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul > li",
+  "headings": "p, h2, h3, h4, h5",
+  "skip_groups": "^\\s*Equipment\\s*:?\\s*$",
+  "continuation": "^\\s*[a-z]"
+ },
+ "method": {
+  "css": [
+   "div.wp-block-column:not(:has(ul.ingredients-list)):not(:has(> :-soup-contains('Ingredients')))",
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves')",
+    "div.entry-content p:-soup-contains('Makes')",
+    "div.entry-content strong:-soup-contains('Yields')",
+    "div.entry-content p:-soup-contains('Yields')"
+   ],
+   "strip": "\\s*[—–].*$|\\s+-\\s+.*$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img",
+    "div.entry-content > figure.wp-block-image img",
+    "meta[property=\"og:image\"]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "domain": "crackerbarrel.ca",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 108 of 108 pages. Ingredients are li rows in div.recipe-ingredients; group headings are h2 after the first 'Ingredients' h2. Directions in div.recipe-directions. Servings and total time in ul.recipe-header-quickinfo. Recipe photo is a CSS background-image on header.recipe-header, not an img.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h2:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.recipe-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-header-quickinfo li:-soup-contains('Serving')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-header-quickinfo li:-soup-contains('Minute')",
+    "ul.recipe-header-quickinfo li:-soup-contains('Hour')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.recipe-header [style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(['\"]?|['\"]?\\).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

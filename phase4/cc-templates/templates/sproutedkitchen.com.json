@@ -1,0 +1,61 @@
+{
+ "domain": "sproutedkitchen.com",
+ "version": 1,
+ "notes": "Squarespace blog, 117 pages, no JSON-LD, no recipe plugin. The recipe is free paragraphs in div.sqs-block-html blocks inside article.entry: a title line 'NAME // Serves N' (107 of 117 pages), then ingredient lines one per p (ul > li on some pages, e.g. the persimmon scones page), then method paragraphs. Ingredients can continue in a later html block after images, so rows take every p in the entry and drop prose by length (170+ chars), the title line, source lines and numbered steps. Group headings are printed as '// name //' lines. Author from span.entry-author (117 of 117). No per-photo credit found; 'photography' appears on every page in site chrome only.",
+ "ingredients": {
+  "scope": [
+   "article.entry div.entry-content"
+  ],
+  "rows": "div.sqs-block-html p:not(li p), div.sqs-block-html ul > li",
+  "skip": "^.{170,}$|//\\s*(?:Serves?|Makes|Yields?)\\b|^[^.]{0,40}\\b(?:[Ii]nspired by|[Aa]dapted from|[Rr]ecipe from)\\b|^\\d+\\.\\s+[A-Z]",
+  "heading_regex": "^//\\s*(.+?)\\s*//$"
+ },
+ "method": {
+  "css": [
+   "article.entry div.entry-content div.sqs-block-html p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.entry h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.entry span.entry-author"
+   ],
+   "strip": "\\s*·\\s*$"
+  },
+  "servings": {
+   "css": [
+    "article.entry div.sqs-block-html p:-soup-contains('//')"
+   ],
+   "strip": "^.*?//\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "article.entry div.sqs-block-html p:is(:-soup-contains('Inspired by'), :-soup-contains('Adapted from'), :-soup-contains('Recipe from'), :-soup-contains('adapted from'), :-soup-contains('inspired by'))"
+   ],
+   "strip": "^.*?(?:[Ii]nspired by|[Aa]dapted from|Recipe from)\\s*|\\.\\s*$",
+   "drop": "^.{150,}$",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "article.entry div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article.entry p.entry-categories"
+   ]
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "domain": "anainthekitchen.eu",
+ "version": 1,
+ "notes": "WordPress posts without JSON-LD or recipe plugin (0 of 165 pages). The recipe sits in div.entry-content: an 'Ingredients' h3/h4, then ul > li rows; later groups are introduced by a p > strong line (e.g. 'sauce'); a p > strong line with servings/portion/persons/people before the first list is the yield. Method is plain paragraphs. Author 'ana' in .byline. Featured photo is the one img.wp-post-image inside the article; other wp-post-image elements are related posts.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > ul > li, div.entry-content:not(:has(> ul)) div ul > li",
+  "headings": "div.entry-content > h3, div.entry-content > h4, div.entry-content:has(> ul) > p:has(> strong):not(:-soup-contains('serving')):not(:-soup-contains('portion')):not(:-soup-contains('person')):not(:-soup-contains('people'))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ol, div.entry-content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".byline"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:has(> strong):is(:-soup-contains('serving'), :-soup-contains('portion'), :-soup-contains('person'), :-soup-contains('people'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.type-post img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.type-post img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

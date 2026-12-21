@@ -1,0 +1,73 @@
+{
+ "domain": "one-sonic-bite.com",
+ "version": 1,
+ "notes": "WordPress blog with Yumprint recipe cards (div.blog-yumprint-recipe), no JSON-LD on 65 of 65 pages. Some posts carry two cards (calzone: pizza dough plus filling; apple dumplings: dough plus filling); each card's ingredient section is captured in order. Serves line only on some cards (1 of 3 sampled). Adapted-from note in div.blog-yumprint-adapted on 2 of 6 sampled pages. Card author 'By Jennifer Remsa'.",
+ "ingredients": {
+  "scope": [
+   "div.blog-yumprint-ingredient-section"
+  ],
+  "rows": "li.blog-yumprint-ingredient-item",
+  "headings": "li.blog-yumprint-ingredient-item:not(:has(*)) strong, .blog-yumprint-subheader:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.blog-yumprint-method-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-yumprint-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-yumprint-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    ".blog-yumprint-serves"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.post-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=totalTime]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.blog-yumprint-adapted"
+   ],
+   "strip": "^(?:Adapted from|Recipe from|Based on|Inspired by)\\s+",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "fionarecipes.com",
+ "version": 1,
+ "notes": "Custom platform. Recipe card section#recipe-card: div.ingredients-section > ul.ingredients-list > li.ingredient-item; method in div.instructions-section. Byline in div.recipe-meta (By <a>Name</a>). Hero photo img.zoomable in figure.main-image. Times in div.recipe-timing div.time-item, tags in div.rc-tags-row span.rc-tag. 218 of 220 saved pages carry section#recipe-card; 2 are listing pages (/recipes/page-N/) with no rows. No ingredient group headings on any page (count: no ingredient-group markers, ul.ingredients-list holds only li.ingredient-item). No photo credit on any page. Cooking time 0 on no-cook recipes is dropped.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card div.ingredients-section"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card div.instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-timing div.time-item:-soup-contains('Servings') span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timing div.time-item:-soup-contains('Preparation') span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timing div.time-item:-soup-contains('Cooking') span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Category:')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

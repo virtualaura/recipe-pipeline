@@ -1,0 +1,82 @@
+{
+ "domain": "gouramanda.com",
+ "version": 1,
+ "notes": "EasyRecipe card on 85 of 85 pages, no JSON-LD; 5 pages use the old card without div.ERSIngredients; group headings are li.ingredient with a u or strong child (12 pages); no servings on 2 of 85 pages; no image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.ERSIngredients",
+   "div.easyrecipe"
+  ],
+  "rows": "li.ingredient",
+  "headings": "li.ingredient:has(> u), li.ingredient:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.ERSInstructions",
+   "div.easyrecipe div.instructions",
+   "div.easyrecipe ol.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1",
+    ".ERSName"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe [itemprop='author']",
+    "div.easyrecipe span.author"
+   ],
+   "strip": "\\s*\\{.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.easyrecipe span.author:-soup-contains('adapted from')"
+   ],
+   "strip": "^.*\\{\\s*adapted from\\s*|\\s*\\}.*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe [itemprop='recipeYield']",
+    "div.easyrecipe span.yield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.easyrecipe img[itemprop='image']",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop='prepTime']"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop='cookTime']"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop='totalTime']"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

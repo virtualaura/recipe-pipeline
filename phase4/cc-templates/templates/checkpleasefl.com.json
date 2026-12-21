@@ -1,0 +1,48 @@
+{
+ "domain": "checkpleasefl.com",
+ "version": 1,
+ "notes": "PBS Bento CMS, no JSON-LD on 141 of 141 pages. Ingredients and Directions share one rich-text div, either as br-split p blocks with strong labels or as one p per ingredient under heading tags. Rows are p before the Directions/Instructions marker plus p with br after it (gyoza dipping sauce). Recipe photo only as og:image under Recipe%20Images, 126 of 140 recipe pages. No author or photo credit printed (0 of 141). Servings printed on few pages (9 of 140 filled). 1 listing page (/recipes/) gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div[id^='rich-text-']:has(:is(strong,h1,h2,h3,h4,h5,h6):-soup-contains('Ingredients'))"
+  ],
+  "rows": "p:not(:is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'))):not(:is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ p), :is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ p:has(br)",
+  "headings": ":is(h1,h2,h3,h4,h5,h6):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions'))",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients\\s*:?|(?:Serves|Yield|Makes)\\s+\\d.*)\\s*$",
+  "heading_regex": "^\\s*((?:[Ff]or\\s+[^0-9:]{1,50})|(?:[A-Za-z][^0-9:]{0,50}(?=:)))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div[id^='rich-text-'] :is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions')), div[id^='rich-text-'] :is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ p:not(:has(br))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[id^='rich-text-'] :is(i,em,span,p):is(:-soup-contains('Serves'),:-soup-contains('Yield'),:-soup-contains('Makes')):not(:has(br))"
+   ],
+   "drop": "^(?!\\s*(?:Serves|Yield|Makes)\\s+\\d)"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='Recipe%20Images']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

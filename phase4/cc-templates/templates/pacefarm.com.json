@@ -1,0 +1,68 @@
+{
+ "domain": "pacefarm.com",
+ "version": 1,
+ "notes": "WordPress theme without a recipe plugin; 51 pages, JSON-LD on 51. Ingredients in section.section__recipe-main div.ingredients as ul > li, group headings as h4 (custard-tarts: 'Custard filling', 'Pastry'). Method in div.instructions > div.method. Header specs div.specs (heading + detail) for Prep, Cooking, Serves, Makes; related-recipe articles repeat div.specs and are excluded. Main photo figure.img-square img. div.credit after the method on 25 of 51 pages: 2 'Recipe by www.lyndeymilan.com' (author), 23 a bare organisation name such as 'Australian Eggs' (source).",
+ "ingredients": {
+  "scope": [
+   "section.section__recipe-main div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "section.section__recipe-main div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.details div.detail h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.section__recipe-main div.credit:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.specs:not(article div.specs):has(div.heading:-soup-contains('Serves')) > div.detail"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.specs:not(article div.specs):has(div.heading:-soup-contains('Prep')) > div.detail"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.specs:not(article div.specs):has(div.heading:-soup-contains('Cook')) > div.detail"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.img-square img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.img-square img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "section.section__recipe-main div.credit:not(:-soup-contains('Recipe by'))"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

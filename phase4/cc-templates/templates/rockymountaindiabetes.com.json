@@ -1,0 +1,70 @@
+{
+ "domain": "rockymountaindiabetes.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 52 pages. Recipe body is div.recipe-single: img.simple-shadow, optional p with times, h3 Ingredients + ul, h3 Instructions + ol, h3 Nutrition + ul, h3 Exchanges + ul, optional section.cookbook-banner. Title in div.title h1.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-single"
+  ],
+  "rows": "h3:-soup-contains('Ingredient') ~ ul:not(h3:-soup-contains('Instructions') ~ ul) > li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-single > ol",
+   "div.recipe-single h3:-soup-contains('Instructions') + *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(div.recipe-single) div.title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.cookbook-banner p:-soup-contains('recipe from') > :nth-child(1)"
+   ],
+   "strip": "\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "section.cookbook-banner p:-soup-contains('her book') > :nth-child(2)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": []
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-single img.simple-shadow"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-single img.simple-shadow"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-single > p:-soup-contains('Prep')"
+   ],
+   "strip": "^.*?Prep(?: Time)?:\\s*|\\s*Cook.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-single > p:-soup-contains('Cook')"
+   ],
+   "strip": "^.*?Cook(?: Time)?:\\s*"
+  }
+ }
+}

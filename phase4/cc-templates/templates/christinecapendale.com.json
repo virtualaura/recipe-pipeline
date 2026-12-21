@@ -1,0 +1,55 @@
+{
+ "domain": "christinecapendale.com",
+ "version": 1,
+ "notes": "Ohio/WPBakery theme, 349 pages under /recipes/, no JSON-LD. The recipe sits in tabs (Overview, Ingredients, Directions); the ingredient tab div.ingredient-items holds either p group headings plus ul/li rows, or one p per row with UPPERCASE group lines (biltong-pan-pizza). 58 of 349 pages have an empty ingredient tab (sub-tab count blank, e.g. traditional-milk-tart, dark-chocolate-torte) and give no rows. No og:image; the recipe photo is the first uploads image outside the 2024/06 theme/sponsor folder. No author byline on 349 of 349 pages ('By Christine' 0); servings in an Overview p on 125 of 349 ('Serves'/'Makes'); Prep shown on 2 of 349.",
+ "ingredients": {
+  "scope": [
+   "div.ingredient-items"
+  ],
+  "rows": "li, p",
+  "headings": "div.ingredient-items:has(li) p",
+  "split_br": true,
+  "skip": "^[§\\s]*$",
+  "heading_regex": "^([A-Z][A-Z ,&'-]{2,}):?$"
+ },
+ "method": {
+  "css": [
+   "div.tabs-content-item:nth-of-type(3)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/uploads/20']:not([src*='/2024/06/'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/uploads/20']:not([src*='/2024/06/'])"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.tabs-content-item:nth-of-type(1) p:-soup-contains('Serves')",
+    "div.tabs-content-item:nth-of-type(1) p:-soup-contains('Makes')"
+   ],
+   "strip": "^\\(|\\)$",
+   "drop": ".{60,}"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

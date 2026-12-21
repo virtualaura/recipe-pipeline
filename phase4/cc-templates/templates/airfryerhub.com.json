@@ -1,0 +1,61 @@
+{
+ "domain": "airfryerhub.com",
+ "version": 1,
+ "notes": "WordPress article site, no JSON-LD on 112 of 112 pages. Recipe card is plain markup: h2#recipe, then a p 'Ingredients:' followed by a ul (26 of 112 pages carry the 'Ingredients:' p after h2#recipe). 9 pages have h2#recipe with prose only and no list; the other ~77 pages are prose articles or roundups with no ingredient list. Article author is the sidebar author box (section.post-sidebar-author h5.title-author); li.meta-author elements (8 per page) belong to related-post cards, not the article; the entry header has no byline. No times or servings printed (0 of 112 for 'Prep Time'/'Cook Time').",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2#recipe ~ p:-soup-contains('Ingredients:') + ul > li"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(h3:-soup-contains('Step '), h3:-soup-contains('Step ') + p, h3:-soup-contains('Step ') + p + p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.post-sidebar-author h5.title-author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

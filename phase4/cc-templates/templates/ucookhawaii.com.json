@@ -1,0 +1,51 @@
+{
+ "domain": "ucookhawaii.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 79 of 79 pages. Two layouts. Layout A (75 pages): div.dish-ingredients with li > span.ingredient + span.amount; a sub-recipe is an li holding a span.ingredient name and a nested ul. Layout B (4 pages): div.row holding p.block-title 'Ingredients:' + ul and 'Procedure:' + ul blocks, sub-recipe names in other p.block-title or p > strong. Method in div.dish-procedure (A) or the ul after p.block-title 'Procedure:' (B). Yield in the 'Ingredients:' block title on 8 pages, in the h1 on 1 page. No author, image credit or times shown on sampled pages (no author markup on 2 of 2 probed pages).",
+ "ingredients": {
+  "scope": [
+   "div.dish-ingredients",
+   "div.row:has(> div.dish-image):has(> p.block-title)"
+  ],
+  "rows": "div.dish-ingredients li:not(:has(li)):not(div.dish-procedure li):not(li:not(:has(> span.ingredient)) li), div.row > p.block-title:-soup-contains('Ingredients') + ul > li",
+  "skip": "^\\s*(?:INGREDIENTS|PROCEDURE)\\s*:?\\s*$",
+  "headings": "li:has(li) > span.ingredient,p.block-title:not(:-soup-contains('Ingredients')):not(:-soup-contains('Procedure')), p:not(.block-title) > strong"
+ },
+ "method": {
+  "css": [
+   "div.dish-procedure",
+   "p.block-title:-soup-contains('Procedure') + ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-title h1",
+    "h1"
+   ],
+   "strip": "\\s*;\\s*Yield\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.dish-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.dish-ingredients p.block-title:-soup-contains('Yield')",
+    "div.page-title h1:-soup-contains('Yield')"
+   ],
+   "strip": "^.*?Yield\\s*[–:-]?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

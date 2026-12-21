@@ -1,0 +1,62 @@
+{
+ "domain": "minuterice.ca",
+ "version": 1,
+ "notes": "WordPress custom theme. Ingredients in div.recipe-ingredients ul.ingredients-list li (80 of 80 pages carry ingredients-list); some pages put the amount in its own li before the food li (wild-rice-butternut-squash-and-kale-salad), kept as separate rows. Group headings are plain li rows ('For the Enchiladas', 'Optional Toppings') on 5 of 80 pages, tagged by heading_regex. Method in div.step-content. Servings and time in div.recipe-info, labelled by icon alt (Servings / Cooking time / Ready in). Main photo img#imagen_visor in the carousel. No author byline shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul.ingredients-list > li",
+  "heading_regex": "^((?:For the|For) [A-Z][^,:()]{0,40}|Optional Toppings?|Toppings?|Garnish):?$"
+ },
+ "method": {
+  "css": [
+   "div.step-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img#imagen_visor"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img#imagen_visor"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info > *:has(img[alt='Servings'])"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info > *:has(img[alt='Cooking time'])"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info > *:has(img[alt='Ready in'])"
+   ]
+  }
+ }
+}

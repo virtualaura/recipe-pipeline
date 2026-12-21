@@ -1,0 +1,62 @@
+{
+ "domain": "redefinemeat.com",
+ "version": 1,
+ "notes": "Two layouts. Old WordPress layout (157 of 186 pages): div.wrap_ingrideines with h5 group headings and one div per row (product rows are div.product links); method div.preperation; photo div.images div.image img; servings and cooking time in div.dishes_menu.times. New Astro layout (fr pages, 20 of 186): dl.ring div.ring__row with dt text and dd amount; method div.rmain__method; photo div.rhero__media img; time li.rbadge; no servings, no author shown. 9 product pages have neither.",
+ "ingredients": {
+  "scope": [
+   "div.wrap_ingrideines",
+   "div.rmain__ing dl.ring"
+  ],
+  "rows": "div.wrap_ingrideines > div, div.ring__row",
+  "headings": "div.wrap_ingrideines > h5"
+ },
+ "method": {
+  "css": [
+   "div.preperation",
+   "div.rmain__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-recipe section.banner h1",
+    "h1.rhero__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.dishes_menu.times div.box.time:has(p.title:-soup-contains('Dishes')) p.value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.dishes_menu.times div.box.time:has(p.title:-soup-contains('Cooking time')) p.value",
+    "ul.rbadges li.rbadge"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe div.images div.image img",
+    "div.rhero__media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe div.images div.image img",
+    "div.rhero__media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

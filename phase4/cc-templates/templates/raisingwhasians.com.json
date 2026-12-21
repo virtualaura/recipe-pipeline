@@ -1,0 +1,82 @@
+{
+ "domain": "raisingwhasians.com",
+ "version": 1,
+ "notes": "Genesis theme. 69 of 107 pages carry a WPRM card (div.wprm-recipe-container, group headings h4.wprm-recipe-group-name on 4 pages per count). The other 37 are older posts: ingredients in a plain div.entry-content > ul after a label (Ingredients: / What You Will Need) or right before an ol / Directions heading; intro bullet lists (DVD extras, product claims) are excluded by those anchors. One page (parisian-mumbai-salad) uses p with br and en-dash lines. Visible author: WPRM author span, else 'Written by' link in p.entry-meta. Servings only in WPRM cards (65 of 94 pages with rows). No image credit printed on sampled pages. 13 of 107 pages give no rows: roundups, reviews and idea posts without a list.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :scope > :is(p,h2,h3,h4):-soup-contains('ngredients','INGREDIENTS','You will need','You’ll need','What you') + ul > li, :scope > :is(p,h2,h3,h4):-soup-contains('will need','Will Need','WILL NEED') ~ ul > li, :scope > ul:has(+ ol) > li, :scope > ul:has(+ * + ol) > li, :scope > ul:has(+ :is(p,h2,h3,h4):-soup-contains('Directions','Instructions','DIRECTIONS')) > li, :scope > ul:has(+ * + :is(p,h2,h3,h4):-soup-contains('Directions','Instructions','DIRECTIONS')) > li,:scope > p:has(> br):-soup-contains('– ')",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "row_strip": "^\\s*[–-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "p.entry-meta a[href*='/about/']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-container"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

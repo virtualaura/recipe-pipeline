@@ -1,0 +1,72 @@
+{
+ "domain": "sustainablekitchen.org",
+ "version": 1,
+ "notes": "Enfold theme (avia), no JSON-LD on 132 of 132 pages. Ingredients are p elements in the av_textblock_section after the h2 'Ingredients' heading; group headings are h3 ('For the Flatbread:') on a few pages. A button row (div.avia-buttonrow-wrap) carries category first (MAIN, SIDE AND SNACKS), then 'N MINS' or 'Cook time: N mins'. Servings print as 'Serves 4' (inside the ingredient block, skipped as a row) or 'Servings: 6' on about 14 pages. No author or image credit on the page.",
+ "ingredients": {
+  "scope": [
+   "div.av-special-heading:has(h2:-soup-contains('Ingredients')) + section.av_textblock_section"
+  ],
+  "rows": "p, h3",
+  "headings": "h3",
+  "skip": "^\\s*(?:Serves|Servings:?)\\s*\\d+\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.av-special-heading:has(h2:-soup-contains('Method')) + section.av_textblock_section",
+   "div.av-special-heading:has(h2:-soup-contains('Preparation')) + section.av_textblock_section",
+   "div.av-special-heading:has(h2:-soup-contains('Instructions')) + section.av_textblock_section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.av-special-heading-tag"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.avia_image[itemprop=thumbnailUrl]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.avia_image[itemprop=thumbnailUrl]"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "section.av_textblock_section p:-soup-contains('Servings:')",
+    "section.av_textblock_section p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*(?:Serves|Servings:?)\\s*|\\.\\s*$",
+   "drop": "^.{25,}$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.avia-buttonrow-wrap a:nth-of-type(1)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.avia-buttonrow-wrap a:-soup-contains('MINS')"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.avia-buttonrow-wrap a:-soup-contains('Cook time')"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

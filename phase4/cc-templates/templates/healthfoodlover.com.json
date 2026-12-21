@@ -1,0 +1,45 @@
+{
+ "domain": "healthfoodlover.com",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.post_box.top div.entry-content"
+  ],
+  "rows": "ul:not(.menu):not(:has(> li:-soup-contains('StumbleUpon'))) > li",
+  "headings": "p:is(:has(strong), :has(b), :-soup-contains(':')):not(:has(img)), h2, h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.post_box.top div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post_box.top h1.entry-title"
+   ],
+   "strip": "^(?:Recipe|Guest Post)\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.post_box.top span.author.vcard.fn"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post_box.top div.entry-content img[class*='wp-image-']",
+    "div.post_box.top div.entry-content img[src*='/wp-content/uploads/']:not([src*='banner'])",
+    "div.post_box.top div.entry-content img[src*='files.wordpress.com']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post_box.top div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "domain": "rayawellness.com",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD, no recipe plugin. Recipe text is free-form in div.entry-content: an 'Ingredients:' heading, then p/div/ul blocks with <br> lines, then a 'Method:' or 'Directions:' heading.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > :is(:is(h2,h3,h4,h5,h6,strong,b):-soup-contains('Ingredients'), :has(:is(h2,h3,h4,h5,h6,strong,b,span):-soup-contains('Ingredients'))):not(:is(h2,h3,h4,h5,h6,p,div,ol,ul):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions')) ~ *), div.entry-content > :is(:is(h2,h3,h4,h5,h6,strong,b):-soup-contains('Ingredients'), :has(:is(h2,h3,h4,h5,h6,strong,b,span):-soup-contains('Ingredients'))) ~ :not(:is(h2,h3,h4,h5,h6,p,div,ol,ul):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions')) ~ *):not(:is(h2,h3,h4,h5,h6):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions')))",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients|Method|Directions|Instructions)\\s*:?\\s*$",
+  "heading_regex": "^\\s*(?!(?:Ingredients|Method|Directions|Instructions)\\s*:)([^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Method'), :-soup-contains('Directions')) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.page-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.vcard.author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > h4:-soup-contains('Yield') + p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content > h4:-soup-contains('Prep Time') + p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content > h4:-soup-contains('Cook Time') + p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content > h4:-soup-contains('Total Time') + p"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

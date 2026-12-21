@@ -1,0 +1,68 @@
+{
+ "domain": "cellocheese.com",
+ "version": 1,
+ "notes": "Recipe card is an aside: label/value pairs (Prep, Cook, Serves), an Ingredients heading and one ul of li rows; group headings are li rows ending in ':' ('For the Parfait:'). Method is the ol after the aside under h3 Directions. Author shown only as the site name in the header nav.",
+ "ingredients": {
+  "scope": [
+   "main#content aside"
+  ],
+  "rows": "ul li",
+  "heading_regex": "^(?:For (?:the )?)?(.{2,60}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "main#content aside ~ * ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main#content section.relative h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main#content aside > :-soup-contains('Serves') + *",
+    "main#content aside > :-soup-contains('Yield') + *",
+    "main#content aside > :-soup-contains('Makes') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "main#content aside > :-soup-contains('Prep') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "main#content aside > :-soup-contains('Cook') + *"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "main#content aside > :-soup-contains('Total') + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main#content section.relative img[src*='svdcdn.com']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "main#content section.relative img[src*='svdcdn.com']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "domain": "mynewroots.org",
+ "version": 1,
+ "notes": "WordPress blog, 86 saved pages. Most posts hold the recipe as plain paragraphs in div.single-content, usually one p split by br after an Ingredients label, sometimes inside div.print-this-content (37 of 86). A few posts use WPRM cards (5 of 86 with wprm-recipe-ingredient-group). Some posts have no label: the list is the p or ps before the Directions p, or follows an italic Serves line.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container",
+   "div.single-content"
+  ],
+  "rows": ".wprm-recipe-ingredient, div.print-this-content:-soup-contains('Ingredients:'):not(:has(> p:-soup-contains('Ingredients'))), div.print-this-content > p:not(:-soup-contains('Directions')):not(p:-soup-contains('Directions') ~ p), p:-soup-contains('Ingredients'), p:-soup-contains('You will need'), p:has(> b:first-child:-soup-contains('For ')), p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions')), p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions')) + p:not(:-soup-contains('Directions')), p:has(> i:-soup-contains('Serves')), p:has(> i:-soup-contains('Makes')), p:has(+ p:-soup-contains('Directions')), p:has(> br):not(:has(+ p:-soup-contains('Ingredients'))):has(+ p + p:-soup-contains('Directions')), div.single-content > div:not(.print-this-content):has(i:-soup-contains('Serves')) ~ div:not(.print-this-content)",
+  "headings": ".wprm-recipe-ingredient-group-name, div.print-this-content > b:has(~ p), div.print-this-content > p:has(> b):has(> i)",
+  "split_br": true,
+  "skip": "^(?:Ingredients|You will need|Print recipe|Directions|Serves\\b.*|Makes\\b.*|serves\\b.*|makes\\b.*)\\s*:?\\s*$|^\\d+\\.\\s|^\\*[ *]*$|^Copyright\\b|^.{220,}$",
+  "heading_regex": "^(?!Ingredients|You will need|Directions)(.{2,60}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction",
+   "p:-soup-contains('Directions')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.vcard.author.author_name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.single-content i:-soup-contains('Serves')",
+    "div.single-content i:-soup-contains('serves')",
+    "div.single-content i:-soup-contains('Makes')",
+    "div.single-content i:-soup-contains('makes')",
+    "div.single-content em:-soup-contains('Serves')",
+    "div.single-content em:-soup-contains('Makes')"
+   ],
+   "drop": "^.{41,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.single-content img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-category a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.single-content i:-soup-contains('Recipe from')",
+    "div.single-content i:-soup-contains('dapted from')",
+    "div.single-content i:-soup-contains('nspired by')"
+   ],
+   "strip": "^(?:(?:Recipe|Adapted|adapted)\\s+from|Inspired\\s+by|inspired\\s+by)\\s+",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

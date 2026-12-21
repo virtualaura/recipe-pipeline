@@ -1,0 +1,65 @@
+{
+ "domain": "sivanskitchen.com",
+ "version": 1,
+ "notes": "Wix site, no JSON-LD on 69 of 69 pages. Two rich-content blocks div.Hquzw: the first holds the ingredients, the second the method. Prep Time, Cook Time and Serves are label/value rich-text pairs on 69 of 69 pages. Recipe photo is the single img inside main.",
+ "ingredients": {
+  "scope": [
+   "div.Hquzw"
+  ],
+  "rows": ":is(p, h2, h3, h4):not(:is(div._2QXJZ > :is(p, h2, h3, h4):is(:-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Instructions')), div._2QXJZ > :is(p, h2, h3, h4):is(:-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Instructions')) ~ *, div._2QXJZ > :is(p, h2, h3, h4):is(:-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Instructions')) ~ * *)), div._2QXJZ > :is(p, h2, h3, h4):is(:-soup-contains('Ingredients'), :-soup-contains('Filling:'), :-soup-contains('Topping:'), :-soup-contains('Glaze:')) ~ :is(p, h2, h3, h4):is(:-soup-contains('Ingredients'), :-soup-contains('Filling:'), :-soup-contains('Topping:'), :-soup-contains('Glaze:')), div._2QXJZ > :is(p, h2, h3, h4):-soup-contains('Directions') ~ p:-soup-contains('•'), div._2QXJZ > :is(p, h2, h3, h4):-soup-contains('Directions') ~ :is(p, h2, h3, h4):is(:-soup-contains('Filling:'), :-soup-contains('Ingredients:'), :-soup-contains('Dough:'))",
+  "skip": "^\\s*(?:Ingredients?\\s*:?\\s*)?$",
+  "heading_regex": "^(?![-•\\d])(.{2,60}?)\\s*:\\s*$",
+  "row_strip": "^\\s*(?:[-–•*]|\\d+[.)])\\s*",
+  "skip_groups": "^(?:Method|Directions?|Instructions?|Preparation|Steps?|How to|Instagram|Notes?|Tips?|Video|Storage|Storing|Serving suggestions?|Preheat|Prepare the|Combine|Assemble|Bake|Cool|Serve)\\b"
+ },
+ "method": {
+  "css": [
+   "div._2QXJZ > :is(p, h2, h3, h4):is(:-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Preparation')) ~ *",
+   "div.Hquzw"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main img:not([alt*='Amazon'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main img:not([alt*='Amazon'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=richTextElement]:-soup-contains('Serves') + div"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div[data-testid=richTextElement]:-soup-contains('Prep Time') + div"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div[data-testid=richTextElement]:-soup-contains('Cook Time') + div"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

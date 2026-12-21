@@ -1,0 +1,93 @@
+{
+ "domain": "samanthachenbakes.com",
+ "version": 1,
+ "notes": "Squarespace blog with a Cook Card Manager (ccm) recipe card in div#recipe.ccm-wrapper; no JSON-LD. Card on 40 of 67 saved pages; the other 27 (e.g. /recipes-2) have no card and give no rows. Ingredient group headings div.ccm-section-title on 35 of 40 card pages. Card photo in div.ccm-image img (imgur). Card author span[itemprop=author]; blog byline 'Written By Samantha Miller-Chen' also shown.",
+ "ingredients": {
+  "scope": [
+   "div#recipe.ccm-wrapper div.ccm-section-ingredients",
+   "div.sqs-html-content:has(> :is(h1,h2,h3,h4):-soup-contains('ngredients'):not(:-soup-contains('What'), :-soup-contains('You'), :-soup-contains('Need')))"
+  ],
+  "rows": "li[itemprop=recipeIngredient], div.sqs-html-content > ul > li",
+  "headings": "div.ccm-section-title, div.sqs-html-content > p"
+ },
+ "method": {
+  "css": [
+   "div#recipe.ccm-wrapper div.ccm-section-instructions",
+   "div.sqs-html-content:has(> :is(h1,h2,h3,h4):-soup-contains('nstructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe.ccm-wrapper [itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe.ccm-wrapper span[itemprop=author], div.blog-item-author-profile-wrapper span.author-name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.ccm-yield__amount[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe.ccm-wrapper div.ccm-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe.ccm-wrapper div.ccm-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.ccm-time-child[itemprop=prepTime]"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.ccm-time-child[itemprop=cookTime]"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "span.ccm-time-child:-soup-contains('Inactive time')"
+   ],
+   "strip": "^Inactive time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.ccm-time-child[itemprop=totalTime]"
+   ],
+   "strip": "^Total time:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.ccm-cuisine[itemprop=recipeCuisine]"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.ccm-categories[itemprop=recipeCategory]"
+   ],
+   "strip": "^Categor(?:y|ies):\\s*"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "domain": "stiritupmagazine.co.uk",
+ "version": 2,
+ "notes": "Custom WordPress theme with an Alpine.js portion calculator. Each page has two div.ingredients-recipe blocks: the first carries h3 group headings but its amounts are x-text spans empty in saved HTML; the second has static amounts but no group headings. The template reads the first block (headings over amounts). Hero photo is a CSS background; og:image is the recipe photo. No servings value (counter empty), no visible author or photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-recipe:has(span[x-text]):has(div.ingredients > div + div) div.ingredients",
+   "div.ingredients-recipe:not(:has(span[x-text])) div.ingredients",
+   "div.d-sm-none div.ingredients-recipe div.ingredients",
+   "div.ingredients-recipe div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "span.step-block"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.prod-clean-info div.display-content h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.time-box:-soup-contains('Cooking Time') span.time-box-details"
+   ],
+   "drop": "^\\s*$"
+  }
+ }
+}

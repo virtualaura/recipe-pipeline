@@ -1,0 +1,55 @@
+{
+ "domain": "lantmannenunibake.es",
+ "version": 1,
+ "notes": "Custom CMS (Episerver), Spanish recipes under /inspirate/recetas/, 66 pages. Recipe card div.recipe: h1.recipe-name, one photo in div.recipe picture img, div.recipe-ingredients with span.recipe-ingredients-yield (servings text on 34 of 60 pages with rows), div.recipe-ingredients-list holding ul > li[itemprop=recipeIngredient] rows, h3 group headings, on some pages p group headings ending in ':' (el-galactico) or ingredient rows as p only (hamburguesa-iberica), a p tip ('Consejo: ...') and on a few pages a p byline 'By NAME, Lantmännen Unibake COUNTRY', then div.recipe-instructions. No author outside these bylines (footer is a company blurb); no image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients-list"
+  ],
+  "rows": "li, p",
+  "headings": "h3",
+  "heading_regex": "^([^\\d][^:]{1,60}):\\s*$",
+  "skip": "^(?:By\\s.*Unibake|Por\\s|Consejo\\s*:|Tip\\s*:)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "span.recipe-ingredients-yield"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-ingredients p:-soup-contains('By'):-soup-contains('Unibake')"
+   ],
+   "strip": "^\\s*By\\s+|\\s*,.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

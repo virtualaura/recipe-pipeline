@@ -1,0 +1,80 @@
+{
+ "domain": "calorique.io",
+ "version": 1,
+ "notes": "Next.js nutrition site. 204 saved pages: 203 /recipe/ pages with an Ingredients card, 1 calculator page (recipe-nutrition-calculator) with no recipe. Ingredient rows are li items in the card whose h2 says Ingredients; rows print food names without amounts. Servings come from the Adjust Servings selector item marked '(default)'. No recipe photo: og:image is the site share card og-image.png and main has no img on sampled pages. No byline: 'Calorique' appears only in the footer copyright.",
+ "ingredients": {
+  "scope": [
+   "div.bg-dark-card:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul li"
+ },
+ "method": {
+  "css": [
+   "div.bg-dark-card:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "*:-soup-contains-own('(default)')"
+   ],
+   "strip": "\\s*\\(default\\)\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "*:has(> span:-soup-contains-own('Prep:'))"
+   ],
+   "strip": "^Prep:\\s*",
+   "drop": "^(?:None|0 min)$"
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> span:-soup-contains-own('Cook:'))"
+   ],
+   "strip": "^Cook:\\s*",
+   "drop": "^(?:None|0 min)$"
+  },
+  "total_time": {
+   "css": [
+    "*:has(> span:-soup-contains-own('Total:'))"
+   ],
+   "strip": "^Total:\\s*",
+   "drop": "^(?:None|0 min)$"
+  },
+  "recipe_category": {
+   "css": [
+    "*:has(> span:-soup-contains-own('Category:'))"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

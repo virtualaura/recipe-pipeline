@@ -1,0 +1,72 @@
+{
+ "domain": "foodand.co.uk",
+ "version": 1,
+ "notes": "No JSON-LD on 119 pages. Ingredients are p elements with br-separated lines in div.recipe__ingredients; group headings are p > strong lines. Hero photo is a CSS background, only og:image carries the URL. Contributors in h2.strapline span.contributor (prefix 'Recipe by', 'Photography by', 'Styling by'). Servings in div.recipe__meta p.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?:For |To )[^,]{2,60}?|[A-Z][^,\\d]{1,40}(?=:)):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.fa-hero h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h2.strapline span.contributor:has(> span.prefix:is(:-soup-contains('Recipe'), :-soup-contains('Words'))) span.name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe__meta p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(div.recipe__ingredients) meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [
+    "h2.strapline span.contributor:has(> span.prefix:-soup-contains('Photograph')) span.name"
+   ],
+   "many": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

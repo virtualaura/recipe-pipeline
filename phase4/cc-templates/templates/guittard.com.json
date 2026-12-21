@@ -1,0 +1,47 @@
+{
+ "domain": "guittard.com",
+ "version": 1,
+ "notes": "No JSON-LD on 75 of 75 pages. Each component is a section with ul.grid-cols-[auto_1fr] (amount cell + name cell); 72 of 75 pages have rows, 3 are listings. Name and photo from og meta (page img tags are base64 placeholders). Author from 'By Chef' on 21 of 72; Yield on 55 of 72; no photo credit found. Component h2 headings follow their list in page order, so they are not captured.",
+ "ingredients": {
+  "scope": [
+   "main",
+   "body"
+  ],
+  "rows": "section ul.grid-cols-\\[auto_1fr\\] > li > *:first-child, section ul.grid-cols-\\[auto_1fr\\] > li > *:last-child:not(:first-child):not(:empty)",
+  "prefix": "section ul.grid-cols-\\[auto_1fr\\] > li > *:first-child:not(:last-child):not(:has(~ *:last-child:empty))"
+ },
+ "method": {
+  "css": [
+   "section:has(ul.grid-cols-\\[auto_1fr\\]) div.order-2"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [
+    "*:has(> *:-soup-contains('By Chef'):not(:has(*)))"
+   ],
+   "strip": "^By\\s+(?:Chef\\s+)?"
+  },
+  "servings": {
+   "css": [
+    "*:-soup-contains('Yield'):not(:has(*)) + *"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

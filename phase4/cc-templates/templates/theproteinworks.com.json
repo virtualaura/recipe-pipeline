@@ -1,0 +1,61 @@
+{
+ "domain": "theproteinworks.com",
+ "version": 1,
+ "notes": "WordPress blog (The Locker Room), www/ie/fr/de subdomains; no recipe card plugin in the visible page: ingredients are free-form ul/li or p-with-br after an 'Ingredients' label, followed by a 'Method'/'Directions' label. Rows = lists and paragraphs that follow an ingredients label and do not follow a method label (labels containing 'time' are ignored, e.g. 'Preparation time' on de pages), plus a paragraph that holds the label and the list together. Group headings: h3/h4/h5 or a bold-only paragraph in that range, or inline lines matched by heading_regex. Try on 333 pages: 275 pass, 32 no rows (12 listing/no recipe), servings 90/301 from 'per Serving (out of N)' or 'Serves N'. No image credit, times or cuisine shown on sampled pages. Rating widget '0/5' sits inside entry-content and triggers amount_after on pages without a method label.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4,p,div):-soup-contains('Ingredient','INGREDIENT','Ingrédient','INGRÉDIENT','Zutaten','ZUTATEN','Ingrediente','Ingredienti') ~ :is(ul,ol):not(:is(h2,h3,h4,p,div):-soup-contains('Method','METHOD','Direction','DIRECTION','Instruction','INSTRUCTION','Préparation','PRÉPARATION','Zubereitung','ZUBEREITUNG','Preparation','PREPARATION','How to Make','HOW TO MAKE','Here’s how to make'):not(:-soup-contains('time','Time','TIME','Temps','Zeit','zeit')) ~ *) > li, :is(h2,h3,h4,p,div):-soup-contains('Ingredient','INGREDIENT','Ingrédient','INGRÉDIENT','Zutaten','ZUTATEN','Ingrediente','Ingredienti') ~ p:not(:is(h2,h3,h4,p,div):-soup-contains('Method','METHOD','Direction','DIRECTION','Instruction','INSTRUCTION','Préparation','PRÉPARATION','Zubereitung','ZUBEREITUNG','Preparation','PREPARATION','How to Make','HOW TO MAKE','Here’s how to make'):not(:-soup-contains('time','Time','TIME','Temps','Zeit','zeit')) ~ *):not(:has(> strong:only-child):not(:has(br))):not(:-soup-contains('Method','METHOD','Direction','DIRECTION','Instruction','INSTRUCTION','Préparation','PRÉPARATION','Zubereitung','ZUBEREITUNG','How to Make','HOW TO MAKE','Here’s how to make'):not(:-soup-contains('Ingredient','INGREDIENT','Ingrédient','INGRÉDIENT','Zutaten','ZUTATEN'))), p:-soup-contains('Ingredient','INGREDIENT','Ingrédient','INGRÉDIENT','Zutaten','ZUTATEN','Ingrediente','Ingredienti'):has(br)",
+  "headings": ":is(h2,h3,h4,p,div):-soup-contains('Ingredient','INGREDIENT','Ingrédient','INGRÉDIENT','Zutaten','ZUTATEN','Ingrediente','Ingredienti') ~ :is(h3,h4,h5,p:has(> strong:only-child):not(:has(br))):not(:is(h2,h3,h4,p,div):-soup-contains('Method','METHOD','Direction','DIRECTION','Instruction','INSTRUCTION','Préparation','PRÉPARATION','Zubereitung','ZUBEREITUNG','Preparation','PREPARATION','How to Make','HOW TO MAKE','Here’s how to make'):not(:-soup-contains('time','Time','TIME','Temps','Zeit','zeit')) ~ *)",
+  "split_br": true,
+  "row_strip": "^[\\s⭐️▪️•\\-–]+",
+  "heading_regex": "^\\[?((?:DRY|WET|Dry|Wet) (?:INGREDIENTS|Ingredients)|TOPPINGS?|Toppings?|For (?:the )?[^:\\]]{2,40}|To Top it off|Filling|Wrap|Crust|Base|Frosting|Icing|Sauce)\\]?\\s*:?\\s*$",
+  "skip": "^(Directions?|Method|Instructions?|Préparation|Preparation|Zubereitung|Ingredients|INGREDIENTS|RECIPE\\b.*|Macros?\\b.*|Serves\\b.*|Carbohydrates:.*Per Serving.*|\\d+(\\.\\d+)?/5|\\(\\d+ Reviews?\\)|[–\\-]?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(h2,h3,h4,p,div):-soup-contains('Method','METHOD','Direction','DIRECTION','Instruction','INSTRUCTION','Préparation','PRÉPARATION','Zubereitung','ZUBEREITUNG','Preparation','PREPARATION','How to Make','HOW TO MAKE','Here’s how to make'):not(:-soup-contains('time','Time','TIME','Temps','Zeit','zeit')) ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-meta span.author-meta"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :-soup-contains('(out of'):not(:has(:-soup-contains('(out of')))",
+    "div.entry-content :-soup-contains('Serves '):not(:has(:-soup-contains('Serves ')))"
+   ],
+   "strip": "^.*\\(out of\\s*|\\)\\s*:?\\s*$|^Serves\\s+",
+   "drop": "^(?!\\d[\\d\\-–]*(\\s+\\w+)?\\s*$)"
+  },
+  "image_url": {
+   "css": [
+    "article.blog-post div.post-thumbnail img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.blog-post div.post-thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-header-info div.categories a.category"
+   ]
+  }
+ }
+}

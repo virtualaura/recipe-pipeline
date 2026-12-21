@@ -1,0 +1,89 @@
+{
+ "domain": "ryukoch.com",
+ "version": 1,
+ "notes": "Two layouts. Bespoke ryukoch layout on 89 of 94 pages: div#ingredients-tools-table holds an Ingredients table first and a Utensils table second, each row th name plus td amount. WPRM layout on 4 mattzip pages under /de/rezepte/. 1 page, /en/basics/japanese-seaweed, has no recipe.",
+ "ingredients": {
+  "scope": [
+   "#ingredients-tools-table > div.table-responsive:first-of-type",
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "tr, li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "(?<=\\S)\\s+\\*(?=\\s)"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "main ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "#post-header img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "aside#sidebar figcaption strong.h5"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "#post-header img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "strong#numb",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "tr:has(> th:-soup-contains('Preparation time')) > td",
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "tr:has(> th:-soup-contains('Cooking Time')) > td",
+    "ld:cookTime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "tr:has(> th:-soup-contains('Total Time')) > td",
+    "ld:totalTime"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "tr:has(> th:-soup-contains('Cuisine')) > td",
+    "ld:recipeCuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "tr:has(> th:-soup-contains('Category')) > td",
+    "ld:recipeCategory"
+   ]
+  }
+ }
+}

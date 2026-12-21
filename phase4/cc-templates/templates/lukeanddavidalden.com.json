@@ -1,0 +1,89 @@
+{
+ "domain": "lukeanddavidalden.com",
+ "version": 1,
+ "notes": "lukeanddavidalden.com: WP Recipe Maker (WPRM) card on 118 of 118 pages, adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient; group headings h4.wprm-recipe-group-name (on 3 of 4 probed pages: Meatballs, Sauce, Dressing). Author: byline span.entry-author 'by Luke' plus card span.wprm-recipe-author where printed (Mary N. on the cauliflower salad page). Image: card .wprm-recipe-image img or the banner wp-post-image. Source: notes line 'Recipe from PreventionRD'.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author, span.entry-author[itemprop=author]"
+   ],
+   "strip": "^\\s*by\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.banner img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.banner img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-notes :is(p, span, div):-soup-contains('ecipe from'):not(:has(*:-soup-contains('ecipe from')))",
+    "div.wprm-recipe-notes:-soup-contains('ecipe from')"
+   ],
+   "strip": "^.*?[Rr]ecipe from\\s+|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

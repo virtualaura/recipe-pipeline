@@ -1,0 +1,75 @@
+{
+ "domain": "nutritiousbakes.com",
+ "version": 1,
+ "notes": "AI-written article blog (GeneratePress), no recipe card, no JSON-LD. Recipe ingredients are a plain ul right after an h2/h3/h4 heading naming Ingredients, or after one intro paragraph.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > :is(p,h4,h5,h6):-soup-contains('Ingredients:'):not(:-soup-contains('Other')) + ul",
+   "div.entry-content > :is(h2,h3,h4):-soup-contains('ngredient') + ul",
+   "div.entry-content > :is(h2,h3,h4):-soup-contains('ngredient') + p + ul",
+   "div.entry-content li > strong:-soup-contains('Ingredients:'):not(:-soup-contains('Other')) + ul"
+  ],
+  "rows": "li",
+  "heading_regex": "^(For (?:the )?[^:]{2,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name[itemprop='name']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

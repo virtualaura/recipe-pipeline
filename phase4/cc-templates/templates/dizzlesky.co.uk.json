@@ -1,0 +1,65 @@
+{
+ "domain": "dizzlesky.co.uk",
+ "version": 1,
+ "notes": "WordPress Bridge/WPBakery theme, no JSON-LD. Ingredients are li in div#timings div.q_list; group headings are p elements between the ul lists ('To serve'); a trailing p names equipment. 'Serves N' is a bare text node at the top of q_list. Prep, cooking and total time share one p in div#timings. Hero photo is img[itemprop=image] in div.title. 7 of 246 pages are /portfolio-tag/ listings without div#timings.",
+ "ingredients": {
+  "scope": [
+   "div#timings div.q_list"
+  ],
+  "rows": "li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.wpb_text_column:-soup-contains('Method') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title_subtitle_holder h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#timings div.q_list:-soup-contains('Serves')",
+    "div#timings div.q_list:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*(?:Serves|Makes)\\s*|(?<=\\d)\\s[\\s\\S]*$",
+   "drop": "^\\s*$|[A-Za-z]{3,}"
+  },
+  "prep_time": {
+   "css": [
+    "div#timings p:-soup-contains('Prep time')"
+   ],
+   "strip": "^[\\s\\S]*?Prep time:?\\s*|\\s*Cook(?:ing)? time[\\s\\S]*$|\\s*Total time[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#timings p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^[\\s\\S]*?Cooking time:?\\s*|\\s*Total time[\\s\\S]*$"
+  },
+  "total_time": {
+   "css": [
+    "div#timings p:-soup-contains('Total time')"
+   ],
+   "strip": "^[\\s\\S]*?Total time:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.title img[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

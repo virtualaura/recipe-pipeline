@@ -1,0 +1,75 @@
+{
+ "domain": "keepitsweetdesserts.com",
+ "version": 1,
+ "notes": "Squarespace blog with no JSON-LD on 93 of 93 pages. Recipe text sits in div.sqs-html-content after a p with 'Ingredients'. Sampled pages mostly use literal dash-prefixed p rows; ul lists are on 10 of 93 pages; peanut-butter-chocolate-chip-lactation-cookies uses undashed p rows. Sub-recipes repeat the Ingredients and Instructions blocks after the first method. 'Prep Time' is on 0 of 93 pages and 'Photo' is on 0 of 93 pages; other time labels were not counted, so no time fields are defined.",
+ "ingredients": {
+  "scope": [
+   "div.blog-item-content-wrapper"
+  ],
+  "rows": "p:-soup-contains('Ingredients') ~ p:-soup-contains('- '), p:-soup-contains('Ingredients') ~ ul:not(p:-soup-contains('Directions:') ~ ul) li, p:-soup-contains('Ingredients:'):not(:has(strong)):not(:has(em)) ~ p:not(:-soup-contains('Instructions:')):not(p:-soup-contains('Instructions:') ~ p)",
+  "headings": "p:-soup-contains('Ingredients') ~ p:has(> strong:only-child):not(:-soup-contains('Ingredients')):not(:-soup-contains('Instructions')):not(:-soup-contains('Directions')):not(:-soup-contains('Yield')):not(:-soup-contains('Notes')):not(:-soup-contains('Serves')), p:has(> strong:-soup-contains('Ingredients (')), p:-soup-contains('Ingredients') ~ p:has(> em:only-child):-soup-contains(':'):not(p:-soup-contains('Directions:') ~ p)",
+  "skip": "^(?:\\d+\\.\\s|Yield|Serves|Makes\\b)",
+  "row_strip": "^\\s*[-–]\\s*",
+  "heading_regex": "^\\s*[-–]?\\s*((?:For the )?[A-Z][^\\d:]{0,50}:|(?:[A-Z][\\w'’&-]*\\s*){1,4})\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.blog-item-content-wrapper p:-soup-contains('Instructions') ~ p",
+   "div.blog-item-content-wrapper p:-soup-contains('Instructions') ~ ol li",
+   "div.blog-item-content-wrapper p:-soup-contains('Directions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-meta-item--author span.author-name, div.blog-item-author-profile-wrapper span.author-name, div.blog-meta-item--author"
+   ],
+   "strip": "^Written By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.blog-item-content-wrapper p:has(strong:-soup-contains('Yield'))",
+    "div.blog-item-content-wrapper p:-soup-contains('Yield:')",
+    "div.blog-item-content-wrapper p:-soup-contains('Serves')",
+    "div.blog-item-content-wrapper p:-soup-contains('Makes')"
+   ],
+   "strip": "^(?:Yield|Serves)\\s*:\\s*",
+   "drop": "^.{60,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.blog-item-content-wrapper .image-block-wrapper img"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "span.blog-item-category-wrapper"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.blog-item-content-wrapper p:-soup-contains('dapted from'):not(:-soup-contains('Cookbook'))",
+    "div.blog-item-content-wrapper p:-soup-contains('ecipe from')"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from)\\s+|[\\s\"):.]+$",
+   "drop": "^.{60,}$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.blog-item-content-wrapper p:-soup-contains('dapted from'):-soup-contains('Cookbook')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:the\\s+)?|[\\s\"):.]+$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

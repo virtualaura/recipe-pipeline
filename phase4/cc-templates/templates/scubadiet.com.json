@@ -1,0 +1,65 @@
+{
+ "domain": "scubadiet.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 211 pages. Ingredients in a div.longdesc with h2 'Ingredients' nested inside the directions div.seven.longdesc; three row markups: p with br lines (most pages), li.ingredient lists with h3 group headings, div[data-role=recipe-ingredient] (1 page). Groups in p markup are 'Name:' lines. Photo [itemprop=image] maxthumb jpg on 65 of 211 pages; og:image is an empty maxthumb/ placeholder. Author span[itemprop=author] on every recipe page. No recipeYield on 211 pages; times only via itemprop prepTime/totalTime parents (PREP / READY IN). The READY IN block follows the ingredient list, so the amount-after check flags about 98 pages with a time string.",
+ "ingredients": {
+  "scope": [
+   "div.longdesc:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.longdesc > p, div.longdesc > div[data-role='recipe-ingredient'], div.longdesc li",
+  "headings": "div.longdesc > h3, div.longdesc > h4",
+  "split_br": true,
+  "heading_regex": "^([^\\d\\s][^:]{0,40}):\\s*$",
+  "skip": "^(?:Ingredients you.ll need:?|\\s*)$"
+ },
+ "method": {
+  "css": [
+   "div.seven.longdesc > p, div.seven.longdesc > ol > li div.txt, div.seven.longdesc > ol > li, div.seven.longdesc > div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "*:has(> [itemprop=prepTime])"
+   ],
+   "strip": "^\\s*PREP\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> [itemprop=cookTime])"
+   ],
+   "strip": "^\\s*COOK\\s*"
+  },
+  "total_time": {
+   "css": [
+    "*:has(> [itemprop=totalTime])"
+   ],
+   "strip": "^\\s*READY IN\\s*"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

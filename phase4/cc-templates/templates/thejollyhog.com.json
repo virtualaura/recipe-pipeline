@@ -1,0 +1,59 @@
+{
+ "domain": "thejollyhog.com",
+ "version": 1,
+ "notes": "No JSON-LD on 53 of 53 pages. Recipe card: div.ingredients.post-block with ul.ingredients li rows; some pages split groups into div.col-1/div.col-2 with a strong heading per column. Method in div.method.post-block. Header div.entry-meta li gives Serves N, total time, difficulty. Photo in ul.recipe-slider img. No author, credit or source printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content div.ingredients.post-block"
+  ],
+  "rows": "ul.ingredients li",
+  "headings": "strong:not(li strong), h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content div.method.post-block"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "header.entry-header div.entry-meta li:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "header.entry-header div.entry-meta li:nth-of-type(2)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "ul.recipe-slider img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "ul.recipe-slider img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

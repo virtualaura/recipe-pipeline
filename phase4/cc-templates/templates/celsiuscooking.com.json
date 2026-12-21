@@ -1,0 +1,95 @@
+{
+ "domain": "celsiuscooking.com",
+ "version": 1,
+ "notes": "celsiuscooking.com (recipes. subdomain): WP Delicious Recipes plugin (dr- classes), no JSON-LD on 63 of 63 pages. Card list .dr-ingredients-list li (name span + amount span), group headings h4.dr-title. Servings and category in div.dr-yields / div.dr-category ('6 - Servings', 'Dinner - Time of day'), each printed twice (desktop and mobile). Times span.dr-prep-time / dr-cook-time / dr-total-time. No author byline on sampled pages. Image figure.dr-feature-image img.wp-post-image; a 'rotate your phone' icon is not a recipe photo.",
+ "ingredients": {
+  "scope": [
+   ".ingredient-tools-wrapper",
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h4.dr-title, h3",
+  "skip_groups": "^Tools that|Equipment\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.dr-instructions-step-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.dr-yields"
+   ],
+   "strip": "\\s*-\\s*Servings?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "\\s*Prep Time:?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa)"
+   ],
+   "strip": "\\s*Cook Time:?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "\\s*Rest Time:?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "\\s*Total Time:?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "div.dr-category"
+   ],
+   "strip": "\\s*-\\s*Time of day\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

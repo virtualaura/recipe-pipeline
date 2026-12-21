@@ -1,0 +1,49 @@
+{
+ "domain": "naturallysassy.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin. Ingredients sit in section.entry-content div.large-4.medium-4.columns under h2 'The Ingredients', one p (or bare div) per row; some pages put all rows in one p split by br (christmas-nut-roast). Group headings are plain rows ('CAKE', 'Dressing :', 'For the Pastry:'), tagged by heading_regex. Method in the sibling div.large-8 column. Photo is img.wp-post-image on 270 of 270 pages with rows; og:image absent. No author printed in the body (the name 'Saskia' is only in head/JSON-LD; 0 body matches on almond-milk, kale-caesar-salad); no servings line ('Servings' on 1 of 275 pages, inside an ingredient row); no photo credits. 5 of 275 pages give no rows (roundups under /food/).",
+ "ingredients": {
+  "scope": [
+   "section.entry-content div.large-4.medium-4.columns:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li, div:not(:has(p, li, div))",
+  "split_br": true,
+  "heading_regex": "^(?:For (?:the )?)?([A-Z][A-Z &'-]{2,}|[A-Za-z][A-Za-z &'-]{1,30}\\s*:)\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.entry-content div.large-8.medium-8.columns"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.entry-title.single-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-category"
+   ]
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "blasytir.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 94 of 94 pages. Recipe pages have div.myleft (h1, Time/Serves/Tags paragraph), div.myright (photo), div.mycontent (h2 Introduction, Ingredients, Method, Top Tip). Group headings are plain p between the Ingredients and Method h2. The listing page /recipes has no div.mycontent and gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.mycontent"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Method') ~ ul) li:not(:has(li))",
+  "headings": "h2:-soup-contains('Ingredients') ~ p:not(h2:-soup-contains('Method') ~ p)"
+ },
+ "method": {
+  "css": [
+   "div.mycontent > h2:-soup-contains('Method') ~ :not(h2):not(h2:-soup-contains('Top Tip') ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.myleft h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.myleft p:has(b:-soup-contains('Serves'))"
+   ],
+   "strip": "^.*Serves:\\s*|\\s*Tags:.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.myleft p:has(b:-soup-contains('Time'))"
+   ],
+   "strip": "^\\s*Time:\\s*|\\s*Serves:.*$|\\s*Tags:.*$",
+   "drop": "^0 mins$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.myleft p:has(b:-soup-contains('Tags'))"
+   ],
+   "strip": "^.*Tags:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.mycontent > p:not(h2:-soup-contains('Ingredients') ~ p):is(:-soup-contains('reated for us'), :-soup-contains('courtesy of'), :-soup-contains('recipe from'))"
+   ],
+   "strip": "(?i)^.*?(?:created for us(?:\\s+in\\s+\\d{4})?\\s+by|courtesy of|recipe from)\\s+(?:the\\s+(?=talented|Executive))?(?:talented\\s+)?(?:up-and-coming\\s+)?(?:award-winning\\s+)?(?:Executive\\s+)?(?:food blogger,?\\s+|Chef and fellow Welshie,\\s*|Grove of Narberth Head Chef,\\s*|chef\\s+)?|\\s+(?:is|as part of|in|who|made)\\b.*$|[,.!;].*$|[‘’]",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.myright img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.myright img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "domain": "dairyfarmersmb.ca",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 242 pages. Recipe card: title h3 in div.GrilledCake-sectiom, times and servings in div.item-grill, photo in div.Grilled_Img, ingredients in div.Ingred-Box (ul li rows, group headings as h3/p.ingredient-divider children of the box), directions in the sibling column of div.Ingredients-left. Byline not shown; meta author is 'admin' only. 7 of 242 pages use a long-form layout (div.ingrident-long-main): name in h2.heading-agileinfo, a Tips box as a second div.Ingred-Box (excluded), no hero photo; 2 of them print rows as <p>• ...</p>.",
+ "ingredients": {
+  "scope": [
+   "div.Ingredients-left:not(:has(> *:-soup-contains('Tips'))) div.Ingred-Box"
+  ],
+  "rows": "li, p:-soup-contains('•')",
+  "headings": "div.Ingred-Box > h3, div.Ingred-Box > h4, div.Ingred-Box > h5, div.Ingred-Box > p:not(:-soup-contains('•'))",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "div.row:has(> div > div.Ingredients-left) > div:not(:has(div.Ingredients-left))",
+   "div:has(> div > h3:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.GrilledCake-sectiom h3",
+    "h2.heading-agileinfo"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.item-grill:-soup-contains('Serving')"
+   ],
+   "strip": "^Serving Size\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.item-grill:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.item-grill:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.item-grill:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.Grilled_Img img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.Grilled_Img img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

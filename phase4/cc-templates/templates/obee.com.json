@@ -1,0 +1,58 @@
+{
+ "domain": "obee.com",
+ "version": 1,
+ "notes": "Kentico CMS credit-union recipe blog, 56 pages, JSON-LD on 0. Ingredients mostly in two-column tables inside div.BlogPBody (ul li per td, read row by row); some pages use a bare ul (Caramelized-Onion-Hummus). Group headings are h4, p>strong ('For the topping:') or a 'Name:' line inside the list. No author, servings or image credit in the post body on 8 of 8 probed pages; the 'Total time: 1 hour 35 minutes | Servings: 8' text outside div.BlogPBody is identical on every page and is not captured. Recipe photo is the first /getmedia/ or /getattachment/ img in div.BlogPBody; 55 of 56 pages have one (pumpkin-pecan-slab-pie has none). Source credit is printed as 'Thanks to our friends at X for this recipe' on 50 of 56 pages.",
+ "ingredients": {
+  "scope": [
+   "div.BlogPBody.TextContent"
+  ],
+  "rows": "ul > li, table td:not(:has(li))",
+  "headings": "h4:not(:-soup-contains('Directions')):not(:-soup-contains('Notes')), p > strong:-soup-contains(':'):not(:-soup-contains('Directions')):not(:-soup-contains('Notes'))",
+  "heading_regex": "^([^\\d:][^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.BlogPBody ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-module h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.BlogPBody img:is([src*='/getmedia/'], [src*='/getattachment/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.BlogPBody img:is([src*='/getmedia/'], [src*='/getattachment/'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.BlogPBody p:-soup-contains('Thanks to')"
+   ],
+   "strip": "^[\\s\\S]*?Thanks to\\s+(?:our (?:good )?friends?\\s+(?:at|from|over at)\\s+)?|\\s+for\\s+(?:this|the|sharing|their)\\b[\\s\\S]*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

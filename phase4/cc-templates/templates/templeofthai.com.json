@@ -1,0 +1,75 @@
+{
+ "domain": "templeofthai.com",
+ "version": 1,
+ "notes": "Hand-written PHP site, 96 of 96 pages have div.recipes.view and no JSON-LD. Ingredients are ul > li under headings; link lists and method lists sit in the same container, so they are removed by heading (skip_groups) and by line text (skip). Credits are in p.sm_txt on 80 of 96 pages. 1 of 96 pages has no list rows: iced_tea_coffee.php gives its recipe in prose.",
+ "ingredients": {
+  "scope": [
+   "div.recipes.view"
+  ],
+  "rows": "ul > li",
+  "headings": "h2, h3, h4, h5",
+  "skip_groups": "(?i)^(directions|also see|see also|see more|more |short on time|make the|making |cooking |notes|tip\\b|pok pok|a thai recipe from)|\\bprepar(ation|ing)\\b|cookbook|cooking school",
+  "skip": "(?i)^(see |also see|find out|find asian|shop for|read more|another |buy |more about|how to make|in our store)|^(?!\\d).*\\brecipes?\\.?$"
+ },
+ "method": {
+  "css": [
+   "div.recipes.view > ol",
+   "div.recipes.view > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipes.view > h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipes.view h2:-soup-contains('Chef Andy Ricker')",
+    "div.recipes.view > p:-soup-contains('Chef Andy Ricker')",
+    "div.recipes.view p.sm_txt:-soup-contains('©'):not(:-soup-contains('Image of'))"
+   ],
+   "strip": "^.*?(?=Andy Ricker)|(?<=Andy Ricker).*$|^(?:Main image[^;]*;\\s*)?(?:Recipes?(?:\\s*#\\d+)?(?:\\s*(?:&|and)\\s*(?:other\\s+)?[Ii]mages?)?\\s*)?(?:[Cc]opyright\\s*)?(?:©\\s*)?(?:\\d{4}\\s*)?|\\s+Image\\s*©.*$|\\s*©.*$|\\s+\\d{4}\\s*[;.,]\\s.*$|\\s*[;.,]\\s.*$|\\s+\\d{4}\\.?$|\\.$",
+   "drop": "^(?:Pok Pok:|Image\\b|Main image\\b)"
+  },
+  "servings": {
+   "css": [
+    "div.recipes.view p:-soup-contains('Serves')",
+    "div.recipes.view li:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?\\bServes\\s+(?:about\\s+)?|(?<=\\d)\\s.*$|\\.+.*$",
+   "drop": "^\\D"
+  },
+  "image_url": {
+   "css": [
+    "div.recipes.view div.img_caption img:not([src*='/images/products/'])",
+    "div.recipes.view img[src*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipes.view div.img_caption img:not([src*='/images/products/'])",
+    "div.recipes.view img[src*='/images/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipes.view p.sm_txt:-soup-contains('mage'):-soup-contains('©'):not(:-soup-contains('Image of'))"
+   ],
+   "strip": "^.*?[Ii]mages?\\s+(?:[Cc]opyright\\s*)?©\\s*(?:\\d{4}\\s*)?[,\\s]*|\\s*;.*$|\\.\\s+Used\\b.*$|\\s+\\d{4}\\.?$|\\.$",
+   "drop": "^(?:Recipe|Copyright)\\b",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipes.view p.sm_txt:-soup-contains('Pok Pok:')",
+    "div#recipeBook:-soup-contains('his recipe') h2"
+   ],
+   "strip": "^.*?©\\s*\\d{4}\\s*|\\s*;.*$"
+  }
+ }
+}

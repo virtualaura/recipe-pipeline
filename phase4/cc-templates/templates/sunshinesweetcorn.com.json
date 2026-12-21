@@ -1,0 +1,70 @@
+{
+ "domain": "sunshinesweetcorn.com",
+ "version": 1,
+ "notes": "FoodiePress recipe card (section.foodiepress) on every recipe page; no JSON-LD. Ingredients are ul.ingredients > li, group headings li.separator. Yield in strong[itemprop=recipeYield] (absent on some pages). Author line p.author-data 'By cnadmin <date>'. Hero photo img.rsImg in div.recipeSlider.",
+ "ingredients": {
+  "scope": [
+   "section.foodiepress ul.ingredients"
+  ],
+  "rows": "li:not(.separator)",
+  "headings": "li.separator"
+ },
+ "method": {
+  "css": [
+   "section.foodiepress [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-header h1",
+    "h3.recipe-title[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author-data"
+   ],
+   "strip": "^\\s*By\\s+|\\s+[A-Z][a-z]+ \\d{1,2}, \\d{4}\\s*$"
+  },
+  "servings": {
+   "css": [
+    "strong[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeSlider img.rsImg",
+    "section.foodiepress img.recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeSlider img.rsImg"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "[itemprop=totalTime]"
+   ]
+  }
+ }
+}

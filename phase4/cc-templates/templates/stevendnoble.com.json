@@ -1,0 +1,81 @@
+{
+ "domain": "stevendnoble.com",
+ "version": 1,
+ "notes": "Jekyll Hydejack site, 101 saved pages, all recipes (h2#ingredients and h2#instructions on 101 of 101). Rows are ul > li between those two h2 elements; group headings are p > strong in the same span (bulgogi, banana bread with streusel topping). No nested ul and no other element type in that span on 20 of 20 probed pages. Times and cuisine are not printed: 'Prep Time', 'Cook Time', 'Total Time' and 'Cuisine' markers on 0 of 101 pages. Servings comes from the nutrition list 'Servings Per Recipe' (99 of 101). No image credit, source or book markers found ('Photo', 'Adapted from', 'Recipe from', 'Inspired by' on 0 of 101).",
+ "ingredients": {
+  "scope": [
+   "article.post"
+  ],
+  "rows": "h2#ingredients ~ ul:not(h2#instructions ~ ul) > li",
+  "headings": "h2#ingredients ~ :is(h3, h4, h5, p:has(> strong)):not(h2#instructions ~ *)"
+ },
+ "method": {
+  "css": [
+   "h2#instructions ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.img-wrapper.lead img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "a.sidebar-title h2"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article.post li:has(> strong:-soup-contains('Servings Per Recipe'))"
+   ],
+   "strip": "^Servings Per Recipe\\s*:\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "div.img-wrapper.lead img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "article.post div.post-date a.flip-title"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

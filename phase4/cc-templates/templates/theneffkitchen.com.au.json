@@ -1,0 +1,68 @@
+{
+ "domain": "theneffkitchen.com.au",
+ "version": 1,
+ "notes": "WordPress custom theme. Ingredients in section.Ingredients-section div.product-description as <p> blocks, often split by <br>. Group headings are <p><strong>Name</strong></p> with no digits; some ingredient lines are also wrapped whole or in part in <strong> (christmas-salad, chai-tres-leches-cake), so headings exclude <p> with own text and strong text with digits. Plain-text 'Name:' lines are tagged by heading_regex; rows under 'Equipment' are skipped. Author in span.author ('By ...') on 119 of 150 pages tried. Serves/prep/cooking in div.product-indication by icon span class; serves on 143 of 150. No image credit on the 20 digest pages.",
+ "ingredients": {
+  "scope": [
+   "section.Ingredients-section div.product-description"
+  ],
+  "rows": "p:-soup-contains-own('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔','a','e','i','o','u','A','E','I','O','U'), p:not(:has(> strong:only-child, > em:only-child, > b:only-child)), p:has(> strong:only-child:-soup-contains('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔')), p:has(> b:only-child:-soup-contains('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔'))",
+  "headings": "p:not(:-soup-contains-own('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔','a','e','i','o','u','A','E','I','O','U')) > strong:only-child:not(:-soup-contains('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔')), p:not(:-soup-contains-own('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔','a','e','i','o','u','A','E','I','O','U')) > b:only-child:not(:-soup-contains('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔'))",
+  "heading_regex": "^(Equipment|[A-Z][^:\\d]{1,40}):$",
+  "skip_groups": "^Equipment",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "section.method-section div.product-description"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.main-description span.author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.product-indication:has(span.serves-icon) p"
+   ],
+   "strip": "^Serves:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.product-indication:has(span.preparation-icon) p"
+   ],
+   "strip": "^Prep:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.product-indication:has(span.cooking-icon) p"
+   ],
+   "strip": "^Cooking:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "food-e-land.com",
+ "version": 1,
+ "notes": "Webflow recipe pages, no JSON-LD on 197 of 197 pages; 'INGREDIENTS' on 197 of 197. Three div.recipe-desc-div blocks: intro (h3 'a few words from me'), ingredients (h3 INGREDIENTS), method. Ingredients are p elements in div.recipe-rich-text; group labels are short p lines ending in a colon ('Frosting:', 'for marinate:'). Infobar values carry Webflow node ids: ...14fa9 servings (1 to 24 on 7 sampled pages), ...14fb3 prep, ...14fb5 cook, ...14fb7 total, ...14fb9 difficulty (1 to 4). No author, byline or source text on 197 of 197 pages ('By ', 'author', 'Recipe from', 'dapted from' 0 hits). Photo: img.recipe-image without w-dyn-bind-empty, og:image fallback.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-desc-div:has(h3:-soup-contains('INGREDIENTS')) div.recipe-rich-text"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "^[\\s\\u200d]*$",
+  "heading_regex": "^\\s*\\u200d?\\s*([A-Za-z][^:0-9]{0,40}):\\s*$",
+  "row_strip": "^[\\s\\u200d]+"
+ },
+ "method": {
+  "css": [
+   "div.recipe-desc-div:not(:has(h3:-soup-contains('INGREDIENTS'))):not(:has(h3:-soup-contains('few words'))) div.recipe-rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image:not(.w-dyn-bind-empty)",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-infobar [id$='d1ea7ec14fa9-26a07b2d']"
+   ],
+   "drop": "^0*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-infobar [id$='d1ea7ec14fb3-26a07b2d']"
+   ],
+   "drop": "^0*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-infobar [id$='d1ea7ec14fb5-26a07b2d']"
+   ],
+   "drop": "^0*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-infobar [id$='d1ea7ec14fb7-26a07b2d']"
+   ],
+   "drop": "^0*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

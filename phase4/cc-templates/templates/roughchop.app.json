@@ -1,0 +1,74 @@
+{
+ "domain": "roughchop.app",
+ "version": 1,
+ "notes": "Next.js app, no JSON-LD on 248 of 248 pages. Recipe card is main div.relative.shadow-md: h1 name, tag line of links (category=, cuisine= in href), a meta line with total time and yield, one ul.text-xl of ingredient li rows with no group headings (0 non-li children on 3 sampled pages), and an ol method. Recipe photo is the one main img with width=300 (alt = recipe name) on 5 of 5 sampled pages; ingredient icons are width=44. No author, image credit, source or book shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "main ul.text-xl"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "main ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ],
+   "strip": "^i\\s+"
+  },
+  "image_url": {
+   "css": [
+    "main img[width='300']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main img[width='300']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main span.inline-flex > span:not(:-soup-contains('minute')):not(:-soup-contains('hour'))"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "main div.mt-0.flex span:not(:has(*)):is(:-soup-contains('minute'), :-soup-contains('hour'))"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "main div.text-center.text-lg.mb-6 a[href*='category=']"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "main div.text-center.text-lg.mb-6 a[href*='cuisine']"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

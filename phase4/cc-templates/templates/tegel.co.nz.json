@@ -1,0 +1,81 @@
+{
+ "domain": "tegel.co.nz",
+ "version": 1,
+ "notes": "Custom Umbraco-style layout, no JSON-LD on 173 of 173 pages. Ingredients are li in div.recipe-ingredients; serving-scaled pages (45 of 173 with 'display: none') carry hidden li copies for the other serving sizes, so rows skip li with display none. Group headings are p ('For the marinade:') or h4 inside the list, and on 8 pages a strong inside an li ('Stuffing:'), split off by split_br. Product rows on scaled pages split the count onto its own line ('8'), dropped by skip. Name is the h2 in div.recipe-header (no h1). Servings is the selected option on scaled pages, else the 'Serves' meta item. Author is meta author 'Tegel'. No image credit, source or book seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li:not([style*=none])",
+  "headings": "h4, p",
+  "split_br": true,
+  "skip": "^\\s*[\\d½¼¾⅓⅔⅜.\\s]+\\s*$",
+  "heading_regex": "^((?:For )?(?:the )?[A-Za-z][A-Za-z &'-]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method",
+   "div.column-1of2:has(ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h2",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header li.recipe-meta__item:-soup-contains('Serves') [selected]",
+    "div.recipe-header li.recipe-meta__item:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header li.recipe-meta__item:-soup-contains('Time')"
+   ],
+   "strip": "^\\s*Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.block-hero-recipe__image div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.block-hero-recipe__image div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.block-hero-recipe__content ul.recipe-tags li.recipe-tags__item"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

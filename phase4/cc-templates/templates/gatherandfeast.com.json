@@ -1,0 +1,64 @@
+{
+ "domain": "gatherandfeast.com",
+ "version": 1,
+ "notes": "Drupal recipe nodes (div.node-recipe), no JSON-LD, no og:image. Ingredients are div.recipe-column ul > li (em inside), method is div.recipe-column ol > li. Meta strip div.recipe-dietary: div.recipe-diet codes (VEG, RSF, GF), then an unclassed time div ('15 minutes preparation time + 35 minutes cooking time' or bare '1 hr'), then the servings number. The only /files/styles/ images are related-recipe thumbnails (3 of 3 on each sampled page, inside a > img with related hrefs); no recipe photo in saved HTML. No byline; only a sidebar bio 'I'm Ashley, welcome to Gather & Feast'.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-column:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul > li",
+  "split_br": true,
+  "headings": "div.recipe-column > p, div.recipe-column > h3, div.recipe-column > h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-column ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-dietary > div:nth-of-type(n+2):last-of-type"
+   ],
+   "drop": "(?i)\\b(minutes?|hours?|hrs?|mins?)\\b|preparation time|cooking time"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-dietary > div:-soup-contains('preparation time')"
+   ],
+   "strip": "(?i)\\s*preparation time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-dietary > div:-soup-contains('cooking time')"
+   ],
+   "strip": "(?i)^.*\\+\\s*|\\s*cooking time.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-dietary > div:nth-of-type(n+2):not(:last-of-type):not(:-soup-contains('preparation')):not(:-soup-contains('cooking'))"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

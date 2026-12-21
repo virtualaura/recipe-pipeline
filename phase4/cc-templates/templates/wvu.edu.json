@@ -1,0 +1,64 @@
+{
+ "domain": "wvu.edu",
+ "version": 1,
+ "notes": "WVU School of Medicine culinary recipes (Umbraco blog). 272 pages, no JSON-LD. Body div.rte.e-content: p Prep/Cooking Time, h2 Ingredients, optional p group headings each followed by a ul, h2 Instructions with ol, h2 Nutrition Facts with a label image and a ul. Images in the body are nutrition labels (alt '... Nutrition Facts/Label'), no recipe photo on sampled pages. No author or byline shown; only 'Posted on' date.",
+ "ingredients": {
+  "scope": [
+   "div.rte.e-content"
+  ],
+  "rows": "h2:-soup-contains('Ingredient') ~ ul:not(h2:-soup-contains('Instruction') ~ ul) > li",
+  "headings": "h2:-soup-contains('Ingredient') ~ p:not(h2:-soup-contains('Instruction') ~ p)"
+ },
+ "method": {
+  "css": [
+   "div.rte.e-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blog__heading"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rte.e-content li:has(strong:-soup-contains('Number of Servings'))"
+   ],
+   "strip": "^\\s*Number of Servings Per Container\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.rte.e-content p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*:\\s*|\\s*Cook(?:ing)? Time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.rte.e-content p:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^.*?Cooking Time\\s*:\\s*|\\s*Total Time.*$"
+  },
+  "recipe_category": {
+   "css": [
+    "li.tag-group__item--topic"
+   ],
+   "many": true
+  }
+ }
+}

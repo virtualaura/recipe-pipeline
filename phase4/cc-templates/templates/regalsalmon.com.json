@@ -1,0 +1,63 @@
+{
+ "domain": "regalsalmon.com",
+ "version": 1,
+ "notes": "Umbraco site, no JSON-LD; microdata recipe card in section.recipe-detail. Ingredients in div.recipe-ingredients-column li.ingredients-list__item; method in div.recipe-method-column. Group headings inside the column (e.g. 'Crepe batter', 'Jerk Salmon'). Same recipes repeat under /us/, /au/, /nz/, /asia/. No visible author on 413 of 413 pages (meta author only). Prep/cook time shows 'N/A' on some pages (dropped). No image credit shown. try: 150 of 150 pages with rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients-column"
+  ],
+  "rows": "li.ingredients-list__item",
+  "headings": "h3, h4, h5, p strong, li.ingredients-list__heading"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method-column"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.recipe-detail-meta__content[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.recipe-detail-meta__content[itemprop=prepTime]"
+   ],
+   "drop": "^\\s*N/?A\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "span.recipe-detail-meta__content[itemprop=cookTime]"
+   ],
+   "drop": "^\\s*N/?A\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "picture.recipe-banner__image img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "picture.recipe-banner__image img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

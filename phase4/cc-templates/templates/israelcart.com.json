@@ -1,0 +1,75 @@
+{
+ "domain": "israelcart.com",
+ "version": 1,
+ "notes": "Custom WooCommerce theme (levhaolam). Recipe card in main: h1.recipe__title, div.recipe__addition_meta (serves / Difficulty / cook time; serves missing on 1 of 113 pages, no prep or total time on 113 of 113), div.recipe__ingredients > div.ingredients__list > div.ingredients__item (label + value + unit spans). Group headings are items whose label ends with ':' and has no amount ('For the donuts:', 17 of 113 pages contain 'For the '). Photo img src is a lazy-load placeholder plug.png; the real URL is in data-js-original-image (113 of 113). Author name appears only in JSON-LD, not on the page (no visible match on 71 pages with the JSON-LD name).",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients div.ingredients__list"
+  ],
+  "rows": "div.ingredients__item",
+  "heading_regex": "^\\s*(.+?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe__steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe_thumbnail_wrap img[data-js-original-image]"
+   ],
+   "take": "attr:data-js-original-image",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.addition_meta__col:has(> div.addition_meta__title:-soup-contains('serves')) div.addition_meta__value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.addition_meta__col:has(> div.addition_meta__title:-soup-contains('cook time')) div.addition_meta__value"
+   ]
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe__breadcrumb nav.woocommerce-breadcrumb a[href*='/recipes/']:not([href$='/recipes/'])"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

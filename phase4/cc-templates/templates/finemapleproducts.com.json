@@ -1,0 +1,73 @@
+{
+ "domain": "finemapleproducts.com",
+ "version": 1,
+ "notes": "WordPress/OceanWP shop with /recipe/ posts; no JSON-LD. Recipe body is plain div.entry-content: h2 'Ingredients (N servings)', optional h3 group headings, ul lists, then h2 'Instructions' with ol lists. Title in h3.single-post-title; header photo in first p; 'Source:' and 'Photo:' lines at the end. /produits/ pages are shop products with no recipe.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "skip": "^(?:Preparation|Instructions|Directions|Method)\\s*:?$",
+  "rows": ":is(h2:-soup-contains('ngredient') ~ ul, ul:has(h2:-soup-contains('ngredient')) ~ ul, div#top > ul):not(h2:is(:-soup-contains('nstruction'), :-soup-contains('reparation'), :-soup-contains('ethod'), :-soup-contains('irection')) ~ ul):not(ol ~ ul) > li",
+  "headings": ":is(h2:-soup-contains('ngredient') ~ :is(h2, h3), div#top > :is(h2, h3)):not(h2:is(:-soup-contains('nstruction'), :-soup-contains('reparation'), :-soup-contains('ethod'), :-soup-contains('irection')) ~ *):not(:is(:-soup-contains('nstruction'), :-soup-contains('reparation'), :-soup-contains('ethod'), :-soup-contains('irection'))):not(ol ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.single-post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > h2:-soup-contains('ngredient'):-soup-contains('(')",
+    "div.entry-content > p:-soup-contains('Yield')"
+   ],
+   "strip": "^[^(]*\\(|\\).*$|^.*?Yield\\s*:\\s*|\\s*(?:Preparation|Cooking).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content > p:not(h2 ~ p):-soup-contains('Preparation')"
+   ],
+   "strip": "^.*?Preparation[^:]*:\\s*|\\s*Cooking.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content > p:not(h2 ~ p):-soup-contains('Cooking:')"
+   ],
+   "strip": "^.*?Cooking\\s*:\\s*"
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Photo:')"
+   ],
+   "strip": "^.*?Photo\\s*:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Source:')"
+   ],
+   "strip": "^.*?Source\\s*:\\s*",
+   "many": true
+  }
+ }
+}

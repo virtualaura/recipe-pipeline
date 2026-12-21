@@ -1,0 +1,67 @@
+{
+ "domain": "cucinachiacchierina.net",
+ "version": 1,
+ "notes": "WordPress OceanWP blog, no JSON-LD, no recipe plugin. Recipe is free text in div.entry-content: a heading or paragraph containing 'Ingredienti', then ul lists, one p per ingredient, or one p with br lines, then a 'Procedimento' or 'Preparazione' heading; some posts repeat an 'Ingredienti' block for a filling after the method. Author shown in li.meta-author.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4,p):-soup-contains('Ingredienti') ~ ul > li, :is(h2,h3,h4,p):-soup-contains('Ingredienti') ~ :is(p,h2,h3,h4):not(:is(h2,h3,h4,p):is(:-soup-contains('Procedimento'),:-soup-contains('Preparazione'),:-soup-contains('procedimento')) ~ *):not(:is(:-soup-contains('Procedimento'),:-soup-contains('Preparazione'),:-soup-contains('procedimento'))), :is(h2,h3,h4,p):is(:-soup-contains('Procedimento'),:-soup-contains('Preparazione')) ~ :is(h2,h3,h4,p):-soup-contains('Ingredienti')",
+  "headings": ":is(h2,h3,h4,p):-soup-contains('Ingredienti') ~ :is(h2,h3,h4):not(:is(h2,h3,h4,p):is(:-soup-contains('Procedimento'),:-soup-contains('Preparazione'),:-soup-contains('procedimento')) ~ *), :is(h2,h3,h4,p):is(:-soup-contains('Procedimento'),:-soup-contains('Preparazione')) ~ :is(h2,h3,h4,p):-soup-contains('Ingredienti')",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.meta-author a[itemprop='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > :is(h2,h3,h4,p):-soup-contains('Ingredienti')"
+   ],
+   "strip": "^.*?\\(\\s*(?:per\\s+)?|\\)\\s*:?\\s*$",
+   "drop": "^(?!.*\\d).*$|Ingredienti"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "li.meta-cat a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

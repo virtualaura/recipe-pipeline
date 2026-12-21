@@ -1,0 +1,76 @@
+{
+ "domain": "diamondmeals.co.nz",
+ "version": 1,
+ "notes": "Concrete5 site, no JSON-LD on 105 of 105 pages. Ingredients are p or li elements in div.col-sidebar, some p with br line breaks; group headings are p lines beginning For.",
+ "ingredients": {
+  "scope": [
+   "div.col-sidebar"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "^\\w+ Match:|^We (?:baked|used) ",
+  "heading_regex": "^((?:For\\b|To serve\\b)[^:]{0,60}?|[^:]{2,60}?(?=:$))\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.col-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ccm-block-page-attribute-display-wrapper"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipes-header-bottom div.col-sm-5",
+    "h3.ccm-block-page-attribute-display-wrapper:-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?Serves:?\\s*|\\s*(?:Prep|Cook)[\\s\\S]*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "h3.ccm-block-page-attribute-display-wrapper:is(:-soup-contains('Prep time'), :-soup-contains('Prep Time'))"
+   ],
+   "strip": "(?i)^[\\s\\S]*?Prep time:?\\s*|\\s*(?:Cook time|Serves)[\\s\\S]*$",
+   "drop": "^(?:N/?A|none)?$"
+  },
+  "cook_time": {
+   "css": [
+    "h3.ccm-block-page-attribute-display-wrapper:is(:-soup-contains('Cook time'), :-soup-contains('Cook Time'))"
+   ],
+   "strip": "(?i)^[\\s\\S]*?Cook time:?\\s*|\\s*(?:Prep time|Serves)[\\s\\S]*$",
+   "drop": "^(?:N/?A|none)?$"
+  },
+  "recipe_source": {
+   "css": [
+    "h3.ccm-block-page-attribute-display-wrapper:-soup-contains('Recipe from')"
+   ],
+   "strip": "^[\\s\\S]*?Recipe from\\s+|\\.\\s*$",
+   "many": true
+  }
+ }
+}

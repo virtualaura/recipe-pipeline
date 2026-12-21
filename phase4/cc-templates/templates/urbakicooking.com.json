@@ -1,0 +1,36 @@
+{
+ "domain": "urbakicooking.com",
+ "version": 1,
+ "notes": "WordPress blog, no recipe plugin and no JSON-LD on 165 of 165 pages. The recipe sits in free article prose in div.the-content: an 'Ingredients' heading (h2/h3/h4 or p>strong) or 'For the ...' sub-headings followed by ul lists, then an Instructions heading or an ol of steps; tips, variations and serving lists (ul) follow later. Rows are the ul items after an ingredient marker up to the first stop marker (ol or Instructions/Step/Tips/Variation/Serve heading) after it, plus the ul (and a split second ul) directly after each marker for multi-recipe pages. 25 of 165 pages give no rows: articles without an ingredient list (prose recipes, round-ups).",
+ "ingredients": {
+  "scope": [
+   "div.the-content"
+  ],
+  "rows": ":is(:is(h2, h3, h4, h5):-soup-contains('Ingredients', 'INGREDIENTS', 'Ingredient List'), :is(h3, h4, h5):-soup-contains('For the', 'For The'), p:has(> strong:-soup-contains('Ingredients', 'INGREDIENTS'))) ~ ul:not(:is(:is(h2, h3, h4, h5):-soup-contains('Ingredients', 'INGREDIENTS', 'Ingredient List'), :is(h3, h4, h5):-soup-contains('For the', 'For The'), p:has(> strong:-soup-contains('Ingredients', 'INGREDIENTS'))) ~ :is(ol,:is(h2, h3, h4, h5):-soup-contains('Instructions', 'Directions', 'Method', 'Preparation', 'Step', 'How to Make', 'INSTRUCTIONS', 'Tips', 'Variation', 'Serve', 'FAQ', 'Storage', 'Store'), p:has(> strong:-soup-contains('Instructions', 'Directions', 'Method', 'Preparation', 'Step', 'INSTRUCTIONS', 'Tips', 'Variation'))) ~ ul) > li, :is(:is(h2, h3, h4, h5):-soup-contains('Ingredients', 'INGREDIENTS', 'Ingredient List'), :is(h3, h4, h5):-soup-contains('For the', 'For The'), p:has(> strong:-soup-contains('Ingredients', 'INGREDIENTS'))) + ul > li, :is(:is(h2, h3, h4, h5):-soup-contains('Ingredients', 'INGREDIENTS', 'Ingredient List'), :is(h3, h4, h5):-soup-contains('For the', 'For The'), p:has(> strong:-soup-contains('Ingredients', 'INGREDIENTS'))) + ul + :is(ul, div, p:not(:has(> strong:-soup-contains('Instructions', 'Directions', 'Method', 'Step', 'INSTRUCTIONS')))) + ul > li, :is(:is(h2, h3, h4, h5):-soup-contains('Ingredients', 'INGREDIENTS', 'Ingredient List'), :is(h3, h4, h5):-soup-contains('For the', 'For The'), p:has(> strong:-soup-contains('Ingredients', 'INGREDIENTS'))) + ul + ul > li",
+  "headings": ":is(h2, h3, h4, h5, p:has(> strong:only-child))"
+ },
+ "method": {
+  "css": [
+   "div.the-content :is(ol, :is(h2, h3, h4, h5):-soup-contains('Instructions', 'Directions', 'INSTRUCTIONS') + ul, p:has(> strong:-soup-contains('Instructions', 'Directions', 'INSTRUCTIONS')) + ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.content-thin h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

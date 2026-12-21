@@ -1,0 +1,66 @@
+{
+ "domain": "switch4good.org",
+ "version": 1,
+ "notes": "Bricks theme. Two layouts: Tasty Recipes card on 21 of 111 pages; free-text post content (div.brxe-post-content) on the rest, with an 'Ingredients' paragraph or h3, ingredient p/div/ul rows split at <br>, then 'Instruction(s)' or 'Directions'. Multi-recipe roundups (2+ 'Ingredients' headings) give no rows. try: 95 of 111 pages with rows, 16 without.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients-body",
+   "div.brxe-post-content:not(:has(> :is(p,h2,h3,h4):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4):-soup-contains('Ingredients')))"
+  ],
+  "heading_regex": "^([^\\d½⅓¼¾⅕][^,]{0,40}):$",
+  "rows": "div.tasty-recipes-ingredients-body li, div.tasty-recipes-ingredients-body p, div.brxe-post-content > p:has(> strong:first-child:-soup-contains('Ingredients')):not(:-soup-contains('Instructions')), div.brxe-post-content > :is(p,h2,h3,h4):-soup-contains('Ingredients') ~ :is(p,h3,h4,div):not(:is(p,h2,h3,h4):-soup-contains('Instruction', 'Directions') ~ *):not(:-soup-contains('Instruction', 'Directions')):not(:is(h2,h3,h4):-soup-contains('Ingredients')), div.brxe-post-content > :is(p,h2,h3,h4):-soup-contains('Ingredients') ~ ul:not(:is(p,h2,h3,h4):-soup-contains('Instruction', 'Directions') ~ *) > li",
+  "headings": "div.tasty-recipes-ingredients-body h4, div.brxe-post-content > :is(h3,h4):not(:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "row_strip": "^\\s*[–\\-•]\\s*",
+  "skip": "^\\s*(?:\\*|(?:Makes|Serves|Yield|Notes?|Instructions|Directions|Ingredients)\\b)"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions-body",
+   "div.brxe-post-content > :is(p,h2,h3,h4):-soup-contains('Instruction', 'Directions') ~ :is(p,ol,ul,div):not(hr ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "span.tasty-recipes-author-name",
+    "div.brxe-post-content :is(p,div):-soup-contains('reposted with permission of'):not(:has(:is(p,div):-soup-contains('reposted with permission of')))",
+    "div.brxe-post-content :is(p,div):-soup-contains('Recipe by', 'Photo by'):not(:has(:is(p,div):-soup-contains('Recipe by', 'Photo by')))"
+   ],
+   "strip": "^.*?(?:reposted with permission of|Recipe by|Recipe and Photo by)\\s+|\\s*[,/].*$"
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield",
+    "div.brxe-post-content em:-soup-contains('Serves')",
+    "div.brxe-post-content em:-soup-contains('Makes')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.tasty-recipes-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time"
+   ]
+  }
+ }
+}

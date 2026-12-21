@@ -1,0 +1,109 @@
+{
+ "domain": "sarahaasrdn.com",
+ "version": 1,
+ "notes": "WordPress (porcelain theme) + Tasty Recipes card. Recipe name is the card title h2.tasty-recipes-title. Group headings are h4 inside the ingredient block. Author is printed in the card Author line. 67 of 69 pages carry a card; 2 category listings have none. Some li hold several ingredients joined by <br> (mediterranean-veggie-burger), so split_br is on. Card image is taken before og:image; og:image is missing on 7 pages. Servings shown on 8 of 67 cards. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4, p",
+  "split_br": true,
+  "continuation": "^for garnish\\b",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "strip": "^(?!.*\\breprinted\\s+from\\s).*$|^.*?\\breprinted\\s+from\\s+(the\\s+)?|\\s+cookbook\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

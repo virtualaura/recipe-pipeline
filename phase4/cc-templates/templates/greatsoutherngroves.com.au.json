@@ -1,0 +1,59 @@
+{
+ "domain": "greatsoutherngroves.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme GSG; recipe body is div.recipe_prdt_inner with flat children: an INGREDIENTS line (h3 on most pages, p on salad-dressings), p rows (one p per row, or one p split at <br> on ribollita-soup, or ul > li on blackberry-apple-galette), a METHOD line, steps, sometimes a further section (e.g. '- ICING -' on tuscan-carrot-cake, several dressings on salad-dressings) with its own rows and METHOD. Section names (DRY, WET, FOR THE PASTRY, NOTES:, TO SERVE:) are caps lines, tagged by heading_regex. Rows are taken only after the first INGREDIENTS line, so intro paragraphs and pages without one (conversion chart, shipping) give no rows. Hero photo div.blog_inner_hero img on 66 of 66 recipe pages. No visible author byline, servings, image credit or times on sampled pages; JSON-LD carries a stale 'Strawberry Cheesecake Slice' recipe on every page and is not used.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_prdt_inner"
+  ],
+  "rows": "div.recipe_prdt_inner > :-soup-contains('INGREDIENTS', 'Ingredients') ~ :is(p, h3, h4):not(div.recipe_prdt_inner > :is(h3, h4, p):-soup-contains('METHOD', 'Method') ~ *), div.recipe_prdt_inner > :-soup-contains('INGREDIENTS', 'Ingredients') ~ :is(h3, h4, p):-soup-contains('METHOD', 'Method') ~ h3:not(:-soup-contains('METHOD', 'Method')):not(div.recipe_prdt_inner > :is(h3, h4, p):-soup-contains('METHOD', 'Method') ~ h3:not(:-soup-contains('METHOD', 'Method')) ~ :is(h3, h4, p):-soup-contains('METHOD', 'Method') ~ *), div.recipe_prdt_inner > :-soup-contains('INGREDIENTS', 'Ingredients') ~ :is(h3, h4, p):-soup-contains('METHOD', 'Method') ~ h3:not(:-soup-contains('METHOD', 'Method')) ~ :is(p, h3, h4):not(div.recipe_prdt_inner > :is(h3, h4, p):-soup-contains('METHOD', 'Method') ~ h3:not(:-soup-contains('METHOD', 'Method')) ~ :is(h3, h4, p):-soup-contains('METHOD', 'Method') ~ *), div.recipe_prdt_inner > :-soup-contains('INGREDIENTS', 'Ingredients') ~ :is(ul, ol) :is(li:not(:has(li)), :is(p, h3, h4):not(li *))",
+  "split_br": true,
+  "heading_regex": "^\\s*-?\\s*((?i:ingredients|method|directions|notes?|tips?|to serve|serving suggestions?)|[A-Z][A-Z &,'/()-]{2,}?)\\s*-?\\s*:?\\s*$",
+  "skip_groups": "(?i)^\\s*(method|directions?|instructions?|notes?|tips?|to serve|serving suggestions?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipe_prdt_inner > :-soup-contains('METHOD', 'Method') ~ :is(p, h3, h4, ul, ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe_prdt_inner h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.blog_inner_hero img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.blog_inner_hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.category_name"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  }
+ }
+}

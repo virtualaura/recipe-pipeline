@@ -1,0 +1,61 @@
+{
+ "domain": "boombay.in",
+ "version": 1,
+ "notes": "Shopify blog (Boombay sauce brand). 109 pages: 80 recipe pages, 29 without rows (blogs/articles, products). Card layout on 63 pages: div.recipe-ingredients ul li, div.recipe-info with 'Total Time:' and 'Serves:', method in div.recipe-methods-container. Article layout on 17 pages: lists in div.recipe-content under h2-h5 headings or 'For the X:' paragraphs; tips, notes, instructions, serving ideas and nutrition lists dropped by skip_groups. No author shown on sampled pages; no image credit; img.recipe-image absent on 1 of 80 (pumpkin-thai-curry).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients",
+   "div.recipe-content"
+  ],
+  "rows": "div.recipe-ingredients li, div.recipe-content ul > li",
+  "headings": "div.recipe-ingredients :is(h3,h4,h5,p,strong):not(:-soup-contains('Ingredients:')), div.recipe-content :is(h2,h3,h4,h5), div.recipe-content p:has(+ ul):not(:-soup-contains('Ingredients:')):is(:-soup-contains('ngredient'), :-soup-contains('For '))",
+  "skip_groups": "(?i)tip|instruction|method|step|note|serv(e|ing)|pair|nutrition|variation|swap|mistake|faq|why |benefit|store|storage|what is|how to|other|more|idea|version"
+ },
+ "method": {
+  "css": [
+   "div.recipe-methods-container",
+   "div.recipe-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-wrapper h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info > :-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info > :-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

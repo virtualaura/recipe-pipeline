@@ -1,0 +1,86 @@
+{
+ "domain": "sandrarecipes.com",
+ "version": 1,
+ "notes": "Custom site. Recipe card is section#recipe-card with div.ingredients-section ul.ingredients-list li.ingredient-item rows and li.step-item method steps. 100 of 102 saved pages carry the card; 2 are listing pages (/recipes/page-N/) with no rows. Narrative tables and lists above the card are not used for rows. No group headings on the 25 recipe pages probed. Markers 'Photo by', 'Photo credit', 'Image credit', 'dapted from', 'nspired by', 'courtesy of', 'Reprinted' and 'Cookbook' occur on 0 of 102 pages, so image_credit, recipe_source and recipe_book are declared absent. Total time is printed only in a narrative summary list, on 7 of 102 pages.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card div.ingredients-section"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card li.step-item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-narrative li:-soup-contains('Total time')"
+   ],
+   "strip": "^Total time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Category:')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  }
+ }
+}

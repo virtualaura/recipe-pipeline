@@ -1,0 +1,66 @@
+{
+ "domain": "helenbrowningsorganic.co.uk",
+ "version": 1,
+ "notes": "Free-form WordPress block content in div.content div.container: h1, img.featured, intro paragraphs, an Ingredients marker (h2/h3/h4 or p>strong), then either ul.wp-block-list lists or br-separated paragraphs, then a Method marker. No JSON-LD on 78 of 78 pages. No author, servings or times blocks.",
+ "ingredients": {
+  "scope": [
+   "div.content div.container"
+  ],
+  "rows": "div.container ul:not(li ul):not(:is(h2,h3,h4,h5,p):-soup-contains('Method') + ul) > li, div.container:not(:has(ul)) > :is(h2,h3,h4,h5,p):-soup-contains('Ingredient') ~ p:not(:is(h2,h3,h4,h5,p):-soup-contains('Method') ~ p):not(:-soup-contains('Method'))",
+  "headings": "div.container :is(h2,h3,h4):not(:-soup-contains('Ingredient')):not(:-soup-contains('Method')):not(:-soup-contains('tips')), div.container p:has(> strong):not(:-soup-contains('Ingredient')):not(:-soup-contains('Method')):not(:-soup-contains('Serves')):not(:-soup-contains('serves'))",
+  "split_br": true,
+  "continuation": "^\\s*\\(or ",
+  "heading_regex": "^\\s*((?:For|To) (?:the )?[^,.]{2,40}?)\\s*:\\s*$",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.content div.container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.content img.featured",
+    "div.content div.container figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content img.featured[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.content p:-soup-contains('Serves')",
+    "div.content p:-soup-contains('serves')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.content h1:-soup-contains('’s ')"
+   ],
+   "strip": "’s .*$",
+   "drop": "^Helen Browning",
+   "many": true
+  }
+ }
+}

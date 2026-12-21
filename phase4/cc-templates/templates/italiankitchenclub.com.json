@@ -1,0 +1,99 @@
+{
+ "domain": "italiankitchenclub.com",
+ "version": 1,
+ "notes": "FoodiePress theme, no JSON-LD on 98 of 98 pages. ul.ingredients is often a short tag list; the full list sits in paragraphs of div.post-content after an Ingredients line, ended by a Method line. Pages with no such paragraph use ul.ingredients. No times except pollo-alla-cacciatora (1 of 98); no image credit on 98 of 98 by marker count.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "p:is(:-soup-contains('Ingredients'), :-soup-contains('ngredients:'), :-soup-contains('ngredients :'), :-soup-contains('INGREDIENTS'), :-soup-contains('Ingredienti'), :-soup-contains('ngredienti:'), :-soup-contains('INGREDIENTI')), p:is(:-soup-contains('Ingredients'), :-soup-contains('ngredients:'), :-soup-contains('ngredients :'), :-soup-contains('INGREDIENTS'), :-soup-contains('Ingredienti'), :-soup-contains('ngredienti:'), :-soup-contains('INGREDIENTI')) ~ p:not(:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Procedimento'), :-soup-contains('PROCEDIMENTO'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION'), :-soup-contains('Preparazione'), :-soup-contains('rocedure'))):has(~ p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Procedimento'), :-soup-contains('PROCEDIMENTO'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION'), :-soup-contains('Preparazione'), :-soup-contains('rocedure'))), p:is(:-soup-contains('Ingredients'), :-soup-contains('ngredients:'), :-soup-contains('ngredients :'), :-soup-contains('INGREDIENTS'), :-soup-contains('Ingredienti'), :-soup-contains('ngredienti:'), :-soup-contains('INGREDIENTI')):not(:has(br)) + p, div.post-content:not(:has(p:is(:-soup-contains('Ingredients'), :-soup-contains('ngredients:'), :-soup-contains('ngredients :'), :-soup-contains('INGREDIENTS'), :-soup-contains('Ingredienti'), :-soup-contains('ngredienti:'), :-soup-contains('INGREDIENTI')))) ul.ingredients li",
+  "split_br": true,
+  "skip": "^(?:ingredients?|ingredienti|method|procedimento|preparation|preparazione)\\s*:?$|^(?:enjoy|buon appetito)|^\\S+(?:\\s+\\S+){6,}[.!]$",
+  "heading_regex": "^((?:[Pp]er|[Ff]or)\\s.{1,50}?|\\S.{0,50}?\\s(?:[Ii]ngredients?|INGREDIENTS?|[Ii]ngredienti)|[Ii]ngredients?\\s(?:for|per)\\s.{1,50}?)\\s*:$"
+ },
+ "method": {
+  "css": [
+   "div.post-content p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Procedimento'), :-soup-contains('PROCEDIMENTO'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION'), :-soup-contains('Preparazione'), :-soup-contains('rocedure'))",
+   "div.post-content p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Procedimento'), :-soup-contains('PROCEDIMENTO'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION'), :-soup-contains('Preparazione'), :-soup-contains('rocedure')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeSlider img.rsImg"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "p.author-data a.recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details a[href*='/serving/']"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-meta a[rel~='category']"
+   ],
+   "drop": "^(?:Uncategorized|Non categorizzato)$",
+   "many": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeSlider img.rsImg"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details li:-soup-contains('Prep Time') strong"
+   ],
+   "strip": "\\s+minutes$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details li:-soup-contains('Cook Time') strong"
+   ],
+   "strip": "\\s+minutes$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

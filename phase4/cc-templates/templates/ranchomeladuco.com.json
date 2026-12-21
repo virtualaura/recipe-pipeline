@@ -1,0 +1,76 @@
+{
+ "domain": "ranchomeladuco.com",
+ "version": 1,
+ "notes": "WordPress blog, no recipe plugin on 52 of 55 pages; recipe is free text in div.entry-content. Ingredients mostly in ul lists after an 'Ingredients:' paragraph (31 of 55), group headings as p>strong before each ul; one page lists ingredients as p between INGREDIENTS and DIRECTIONS paragraphs. 3 pages use a wpzoom recipe card whose saved HTML has no ingredient list (no rows). 2 pages run all ingredients into one text node with no separators (no rows). Author is the visible byline div.post_meta a[rel=author].",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul:not(:is(p, h2, h3, h4, h5, h6):is(:-soup-contains-own('DIRECTIONS'), :-soup-contains-own('Directions'), :-soup-contains-own('INSTRUCTIONS'), :-soup-contains-own('Instructions'), :-soup-contains-own('METHOD'), :-soup-contains-own('Method:')) ~ ul):not(.wpzoom-rating-stars) > li, p:-soup-contains-own('INGREDIENTS') ~ p:not(p:-soup-contains-own('DIRECTIONS') ~ p, p:-soup-contains-own('DIRECTIONS'), :has(> strong:only-child))",
+  "headings": "p:has(> strong:only-child):has(+ ul), p:-soup-contains-own('INGREDIENTS') ~ p:has(> strong:only-child)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p",
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post_meta a[rel='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > p:is(:-soup-contains('Serves'), :-soup-contains('SERVES'), :-soup-contains('Makes'), :-soup-contains('MAKES'), :-soup-contains('Yield'), :-soup-contains('YIELD'))"
+   ],
+   "drop": "^.{50,}$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "logo",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post_meta a[rel='category tag']"
+   ],
+   "drop": "^Recipes$",
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content :is(p, strong, em):-soup-contains-own('Recipe and photo')",
+    "div.entry-content :is(p, strong):-soup-contains-own('excerpt from')"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s*@\\S+.*$|\\.\\s.*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content :is(p, strong):-soup-contains-own('excerpt from')"
+   ],
+   "strip": "^.*?excerpt from\\s+|\\s+by\\s.*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content :is(p, strong, em):-soup-contains-own('Recipe and photo')",
+    "div.entry-content :is(p, strong):-soup-contains-own('Photography ©')"
+   ],
+   "strip": "^(?:.*Photography ©\\s*|.*?\\bby\\s+)|\\s*@\\S+.*$|\\.\\s.*$|\\.\\s*$"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

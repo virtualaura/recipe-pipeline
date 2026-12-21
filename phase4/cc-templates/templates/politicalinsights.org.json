@@ -1,0 +1,68 @@
+{
+ "domain": "politicalinsights.org",
+ "version": 1,
+ "notes": "WordPress Bimber theme; recipes are free text in div.entry-content: an 'Ingredients' h2/h3 followed by a ul, optional group headings (h2/h3 such as 'Cream Cheese Frosting', 'Streusel Topping:') each followed by a ul, then an 'Instructions' heading and ol. Group heading = a heading directly after an ingredient ul and directly before another ul.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4,p):-soup-contains('Ingredient') + ul > li, :is(h2,h3,h4,p):-soup-contains('Ingredient') + ul + :is(h2,h3,h4,p) + ul > li, :is(h2,h3,h4,p):-soup-contains('Ingredient') + ul + :is(h2,h3,h4,p) + ul + :is(h2,h3,h4,p) + ul > li, :is(h2,h3,h4,p):-soup-contains('Ingredient') + ul + :is(h2,h3,h4,p) + ul + :is(h2,h3,h4,p) + ul + :is(h2,h3,h4,p) + ul > li, h2 + p:-soup-contains('ingredient') + ul > li",
+  "headings": ":is(h2,h3,h4,p):-soup-contains('Ingredient') + ul + :is(h2,h3,h4,p):has(+ ul), :is(h2,h3,h4,p):-soup-contains('Ingredient') + ul + :is(h2,h3,h4,p) + ul + :is(h2,h3,h4,p):has(+ ul), :is(h2,h3,h4,p):-soup-contains('Ingredient') + ul + :is(h2,h3,h4,p) + ul + :is(h2,h3,h4,p) + ul + :is(h2,h3,h4,p):has(+ ul), h2:has(+ p:-soup-contains('ingredient') + ul)"
+ },
+ "method": {
+  "css": [
+   ":is(h2,h3,h4,p):is(:-soup-contains('Instruction'), :-soup-contains('Preparation'), :-soup-contains('Method'), :-soup-contains('Directions')) + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author a",
+    "span.entry-author"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-featured-media-main img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Yield:')"
+   ],
+   "strip": "(?s)^.*Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Preparation time:')"
+   ],
+   "strip": "(?s)^.*?Preparation time:\\s*|\\s*(?:Cooking time|Yield):.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Cooking time:')"
+   ],
+   "strip": "(?s)^.*?Cooking time:\\s*|\\s*Yield:.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "domain": "idahopreferred.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in div.recipe-ingredients (li rows, h3-h5 group headings); method in div.recipe-instructions; author in span.author-name; yield/prep/cook in ul.recipe-info; photo in div.overview div.image img.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li:not(:has(li, p)), p",
+  "headings": "h3, h4, h5, h6, li:has(li) > strong",
+  "split_br": true,
+  "heading_regex": "^([^0-9:][^:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.recipe-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.recipe-header span.author-name"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Serv')",
+    "ul.recipe-info li:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*(?:Yield|Servings?|Serves)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep(?:\\s*Time)?\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook(?:\\s*Time)?\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total(?:\\s*Time)?\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.overview div.image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.overview div.image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.description > :is(p, span):is(:-soup-contains('courtesy of'), :-soup-contains('Recipe from'))"
+   ],
+   "strip": "^.*?(?:[Cc]ourtesy of|Recipe from)\\s+(?:the\\s+)?|\\s*\\.?\\s*$",
+   "drop": "^.{80,}$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

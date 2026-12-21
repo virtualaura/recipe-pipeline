@@ -1,0 +1,80 @@
+{
+ "domain": "roshnisanghvi.com",
+ "version": 1,
+ "notes": "Shopify blog, 61 pages. 55 pages carry a Recipe Kit card (div.rk_ingredients: an h-tag 'Ingredients' then one ul; group headings are h4 inside the ul; .rk_meta labels with the value in the next sibling, servings on 42 of 55). 3 /blogs/nutrition-tips/ articles carry no card: 2 hold an inline recipe in div#toc-bracket ('Ingredients' p or h-tag, ul lists, a p sub-heading between lists, then 'Instructions'); 1 has no recipe. 2 /blogs/nutrition/ articles have no recipe. Article hero img is lazy (data:svg src), so image_url takes the card photo div.rk_image img, else og:image; 1 inline-recipe page has neither. Author is span.article--meta-item on 58 of 58 recipe pages. No image credit on any page.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients",
+   "div#toc-bracket:has(> :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients'))"
+  ],
+  "rows": ":is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients') ~ ul:not(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method')) ~ ul) li",
+  "headings": "ul h4, ul h3, ul h5, ul + p:has(+ ul):not(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method'))"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article--title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article--meta span.article--meta-item:not(:-soup-contains(', 20'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_image img[src^='http']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".rk_meta:-soup-contains('Servings') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".rk_meta:-soup-contains('Prep') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".rk_meta:-soup-contains('Cook') + *"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".rk_meta:-soup-contains('Total') + *"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".rk_meta:-soup-contains('Category') + *"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".rk_meta:-soup-contains('Cuisine') + *"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.article-image img",
+    "div.rk_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

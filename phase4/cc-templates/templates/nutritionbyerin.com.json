@@ -1,0 +1,76 @@
+{
+ "domain": "nutritionbyerin.com",
+ "version": 1,
+ "notes": "WordPress site, 113 pages. 106 pages carry a Yumprint card (div.blog-yumprint-recipe, ingredients li.blog-yumprint-ingredient-item, no group headings seen); 5 pages carry a Zip Recipes card (ul#zlrecipe-ingredients-list) with itemprop times, yield and category; 2 pages have no recipe card and give no rows. Images are lazy-loaded (1x1 gif src, real URL in data-lazy-src); the Yumprint card photo is missing on some pages (eggplant-pizza), so the first wp-image in the post body and then og:image are fallbacks. Author is the Yumprint 'By Erin Peisach, RDN' line; Zip Recipes pages print no author (5 of 5). Servings shown on 82 of 111 recipe pages. No image credit element in the inspect hints of 5 inspected pages. div.blog-yumprint-recipe-source names the site itself, not an outside source, so recipe_source is not captured.",
+ "ingredients": {
+  "scope": [
+   "div.blog-yumprint-ingredient-section",
+   "ul#zlrecipe-ingredients-list"
+  ],
+  "rows": "li.blog-yumprint-ingredient-item, li.ingredient"
+ },
+ "method": {
+  "css": [
+   "div.blog-yumprint-method-section",
+   "ol#zlrecipe-instructions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-yumprint-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-yumprint-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.blog-yumprint-serves",
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.blog-yumprint-photo-top-large",
+    "div.entry_content p img[class*='wp-image-']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry_content p img[class*='wp-image-']"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

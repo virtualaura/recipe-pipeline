@@ -1,0 +1,68 @@
+{
+ "domain": "yeovalley.co.uk",
+ "version": 1,
+ "notes": "Next.js site with CSS-module class names, no JSON-LD on 373 pages. Ingredients in div.Recipe-module...ingredientsContent: h3/h4 group headings followed by ul > li > p rows, or bare p rows (apple-and-berry-breakfast-crumble), or one p split by br (rhubarb-crumble-with-custard); some pages put a heading as an li ending in ':' (swedish-style-meatballs 'Sauce:'). Header meta list gives total time, 'Serves N' and difficulty. No author or image credit shown; hero photo in figure.RecipeHeader...image on 373 of 373 pages.",
+ "ingredients": {
+  "scope": [
+   "div[class*='ingredientsContent']:not([class*='ingredientsContentWrap'])"
+  ],
+  "rows": "h3, h4, li, p:not(li p)",
+  "headings": "h3, h4",
+  "split_br": true,
+  "heading_regex": "^([^\\d][^:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "div[class*='methodContent']:not([class*='methodContentWrap'])",
+   "div[class*='method'] ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[class*='RecipeHeader']",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure[class*='RecipeHeader'][class*='__image'] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure[class*='RecipeHeader'][class*='__image'] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li[data-testid='metaItem']:-soup-contains('Serves')",
+    "li[data-testid='metaItem']:-soup-contains('Makes')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul[class*='metaWrap'] > li[data-testid='metaItem']:first-child"
+   ],
+   "drop": "^(Serves|Makes|Beginner|Intermediate|Advanced)"
+  },
+  "recipe_category": {
+   "css": [
+    "li[class*='RecipeHeader'][class*='__tag']"
+   ],
+   "many": true
+  }
+ }
+}

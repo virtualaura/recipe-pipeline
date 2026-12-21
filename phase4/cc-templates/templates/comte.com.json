@@ -1,0 +1,58 @@
+{
+ "domain": "comte.com",
+ "version": 1,
+ "notes": "French WordPress recipe pages (167 saved). Ingredients are li.small rows in div.recette-single-top-ingredient div.text ul on 166 of 167 pages; croque-monsieur-au-comte-et-au-jambon has no ingredient block. Group headings are li rows ending in ':' (e.g. 'Pour la sauce:'). Method in div.recette-single-top-etapes-wrapper. Servings in a p 'Pour 4 Pour 6 personne(s)' where the first 'Pour 4' is a default label. Author only as 'Recette de X' in div.recette-credit h4 on 59 of 167 pages. 'Crédit' text is a footer menu link only, no photo credit.",
+ "ingredients": {
+  "scope": [
+   "div.recette-single-top-ingredient div.text"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*((?:Pour|For)\\b[^:]{0,80}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recette-single-top-etapes-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-header-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recette-credit h4"
+   ],
+   "strip": "^\\s*Recette\\s+(?:de|d['’])\\s*(?:©\\s*Une recette de\\s+)?|\\s+spécialement\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recette-single-top-ingredient p:-soup-contains('Pour')",
+    "div.recette-single-top-ingredient p:-soup-contains('Nombre de personne')"
+   ],
+   "strip": "^\\s*Pour\\s+\\d+\\s+(?=Pour|Ingr)|^\\s*Nombre de personnes?\\s*-\\s*|\\s*\\+\\s*$|\\s*:\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.page-header-image img",
+    "img.image-for-print"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.page-header-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

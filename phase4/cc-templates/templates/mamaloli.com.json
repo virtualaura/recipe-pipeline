@@ -1,0 +1,67 @@
+{
+ "domain": "mamaloli.com",
+ "version": 1,
+ "notes": "Genesis WordPress theme with hand-coded microdata, no JSON-LD. Ingredients are li[itemprop=ingredients] in one or more ul.ingredients inside div.entry-content; group headings are h3 (e.g. 'For the filling:'); some pages add h4 'Things You'll Need' with ul.things-need, which mixes equipment and garnish foods (Valentine's Day Cookies lists ground almonds there), so its rows are kept under that group. Yield in span[itemprop=recipeYield]; author span.entry-author-name; main photo img[itemprop=image].",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul.ingredients > li, ul.things-need > li",
+  "headings": "h3:not(.sd-title), h4"
+ },
+ "method": {
+  "css": [
+   "div.instructions[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "span.recipe-title[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ],
+   "take": "attr:content",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

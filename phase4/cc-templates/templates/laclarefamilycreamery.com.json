@@ -1,0 +1,84 @@
+{
+ "domain": "laclarefamilycreamery.com",
+ "version": 1,
+ "notes": "Custom WordPress theme 'element', 84 pages on recipes.laclarefamilycreamery.com, all recipe pages. Ingredients in section.recipes-details div.ingredients as ul > li; group headings are div.ingredients > p (p > strong) on 21 of 84 pages. Times and servings in one div.the-details p with strong labels; no Servings label on 2 of 84 pages. Photo is div.swiper-slide img.attachment-full on 84 of 84. No byline: class=\"author\", 'Recipe by', 'Written by' on 0 of 84 pages; 'LaClare Family Creamery' text appears only in product links and footer. 'Recipe from' and 'courtesy' on 0 of 84 pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "section.recipes-details div.ingredients"
+  ],
+  "rows": "ul > li, div.ingredients > p",
+  "headings": "div.ingredients > p"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-intro-content h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.the-details p:-soup-contains('Servings')"
+   ],
+   "strip": "^.*Servings\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.the-details p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*Total Time\\s*:\\s*|\\s*Servings.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.the-details p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*Prep Time\\s*:\\s*|\\s*Cook Time.*$|\\s*Total Time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.the-details p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*Cook Time\\s*:\\s*|\\s*Total Time.*$|\\s*Servings.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.swiper-slide img.attachment-full"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.swiper-slide img.attachment-full"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

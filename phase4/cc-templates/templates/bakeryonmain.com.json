@@ -1,0 +1,58 @@
+{
+ "domain": "bakeryonmain.com",
+ "version": 1,
+ "notes": "Elementor pages, no JSON-LD. Ingredients in text-editor widget div.elementor-element-5f4d5930 under an 'Ingredients' heading widget; method in the text-editor widget after the 'Directions' heading widget. Some pages carry blog prose after the list inside the same widget (lists after the first h2 there are prose lists).",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-5f4d5930 div.elementor-widget-container"
+  ],
+  "rows": "ul:not(:is(h1,h2) ~ ul) > li, ol:not(:is(h1,h2) ~ ol) > li, div:not(:is(h1,h2) ~ div), :is(h3,h4,h5,h6):not(:is(h1,h2) ~ *), p:not(:is(h1,h2) ~ p)",
+  "headings": ":is(h3,h4,h5,h6):not(:is(h1,h2) ~ *), div:not(:is(h1,h2) ~ div):is(:-soup-contains(':'), :has(strong)), p:not(:is(h1,h2) ~ p):has(> strong:only-child)",
+  "split_br": true,
+  "row_strip": "^[●•·\\-–]\\s*",
+  "heading_regex": "^((?:For the |For )?(?:[A-Z][\\w &()-]{0,30}? )?(?:Ingredients|Add-ins|Frosting|Topping|Toppings|Filling|Crust|Glaze|Sauce|Dressing|Batter|Crumble|Base|Icing)(?: \\(optional\\))?):?\\s*$|^([^:\\d]{2,40}):\\s*$",
+  "skip": "^(?:Makes|Serves|Yield|Prep Time|Cook Time|Total Time)\\b"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-heading:-soup-contains('Directions') ~ div.elementor-widget-text-editor",
+   "div.elementor-widget-heading:-soup-contains('Instructions') ~ div.elementor-widget-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-cc47122 img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-cc47122 img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-5f4d5930 div.elementor-widget-container > :is(div,p):not(:is(h1,h2) ~ *):is(:-soup-contains('Makes '),:-soup-contains('Servings'),:-soup-contains('Serves'))"
+   ],
+   "strip": "^(?:Makes|Serves|Yield\\s*:)\\s*",
+   "drop": "^.{60,}$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

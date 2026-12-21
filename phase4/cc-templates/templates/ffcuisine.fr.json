@@ -1,0 +1,51 @@
+{
+ "domain": "ffcuisine.fr",
+ "version": 1,
+ "notes": "Astra WordPress, French. Three ingredient layouts (count over 156 saved pages): div.liste-ingredient with div.nb-ingredient servings counter on 130 pages (a second div.liste-ingredient after an 'Ustensiles' heading holds equipment and is excluded); div.rcp card with ul#rcpIng on 5 pages (ul.ing second list is equipment); old h3 'INGRÉDIENTS (pour N personnes)' plus ul on 1 page; 20 pages are articles with no ingredient list. No group headings inside div.liste-ingredient on 5 of 5 probed pages. Servings is the value of the counter input. Main photo is the post-thumb outside article.ast-related-post (related posts reuse the same class). Steps are numbered h3 headings ('1. Préparer la pâte') after the list. No image credit and no times shown on the div.liste-ingredient layout.",
+ "ingredients": {
+  "scope": [
+   "div.nb-ingredient + div.liste-ingredient",
+   "div.liste-ingredient:has(span.chiffre-ingredient)",
+   "div.rcp",
+   "div.entry-content:has(h3:-soup-contains('INGRÉDIENTS'))"
+  ],
+  "rows": "div.ingredient, ul#rcpIng > li, h3:-soup-contains('INGRÉDIENTS') + ul > li"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(p, h2, h3, h4, ol, ul), div.rcp ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.nb-ingredient input"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumb-img-content:not(article.ast-related-post *) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumb-img-content:not(article.ast-related-post *) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

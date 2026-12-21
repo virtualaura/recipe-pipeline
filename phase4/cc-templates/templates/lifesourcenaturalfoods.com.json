@@ -1,0 +1,62 @@
+{
+ "domain": "lifesourcenaturalfoods.com",
+ "version": 1,
+ "notes": "Elementor text-editor widget holds 'Ingredients:' ul and 'Instructions:' ol; no JSON-LD on 503 pages. 16 pages list ingredients as '•' lines in one p. Groups are p after a ul, h6/p after 'Ingredients:', or a label inside a parent li of a nested ul. Author byline shown on 136 of 503 pages (post-info marker). No servings, times or image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-text-editor:has(ul > li):has(ol > li)",
+   "div.elementor-widget-text-editor:-soup-contains('Ingredients'):has(p:-soup-contains('•'))",
+   "div.elementor-widget-text-editor:-soup-contains('Ingredients'):has(ul > li)",
+   "div.elementor-widget-text-editor:has(ul > li)"
+  ],
+  "rows": "ul > li:not(:has(ul)), p:-soup-contains('•')",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*",
+  "headings": "li:has(> ul) > :is(p,strong,b,span), :is(ul + :is(p,div,h3,h4,h5,h6), :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') + :is(p,h3,h4,h5,h6)):not(:-soup-contains('Ingredients')):not(:-soup-contains('Instructions')):not(:-soup-contains('Directions')):not(:-soup-contains('•'))"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-text-editor ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1.entry-title",
+    "div.elementor-widget-text-editor:has(ul > li) h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.elementor-post-info__item--type-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "div.elementor-element-1ea47672 img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image",
+    "div.elementor-element-1ea47672 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "li:-soup-contains('Category') span.elementor-post-info__terms-list"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "domain": "seafood.co.nz",
+ "version": 1,
+ "notes": "TYPO3 site, no JSON-LD on 83 of 83 pages. Name in h2.mb-0 inside div.navy-banner; banner shows difficulty, time and (sometimes) Serves in div.d-flex.align-items-center. Ingredients are p elements in div.ingredients, some p hold several lines joined by br; group headings are p>strong on some pages, plain p on others. Author in div.credit.chef ('Recipe by ...') on 71 of 83 pages; photo credit div.image-credit on 3 of 83. Photo in div.banner-image img on 83 of 83.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "p:not(li p), li",
+  "headings": "p > strong",
+  "split_br": true,
+  "heading_regex": "^((?:[A-Za-z][^\\d:,]{1,40}(?=:))|FOR [A-Z ]{2,40}):?$"
+ },
+ "method": {
+  "css": [
+   "div.seafood-recipes-content div.row.m-0 > div:not(:has(div.ingredients))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.navy-banner h2.mb-0",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.credit.chef"
+   ],
+   "strip": "^\\s*Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.navy-banner div.d-flex.align-items-center:-soup-contains('Serves')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.navy-banner div.d-flex.align-items-center:-soup-contains(' min')",
+    "div.navy-banner div.d-flex.align-items-center:-soup-contains(' hour')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.banner-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [
+    "div.image-credit"
+   ],
+   "strip": "^\\s*Photo(?:graphy)?\\s*(?:credit)?\\s*[:\\-]?\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "div.banner-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*Play Video\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.seafood-recipes-content p:-soup-contains('supplied by')"
+   ],
+   "strip": "^.*?supplied by\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

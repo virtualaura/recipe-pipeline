@@ -1,0 +1,79 @@
+{
+ "domain": "maplefromcanada.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (erable), microdata, no JSON-LD on 302 pages. Ingredients are li[itemprop=recipeIngredient] in section.c-recipe_block blocks; a block's h4 is the group heading. Method in [itemprop=recipeInstructions]. Times in time.o-time and portions in data.o-time inside div.o-dual-info-box-recipe. No author byline on 302 pages. 'Recipe from' note on 3 pages, 'Photo credit' on 1 page. No info box (times, portions) on 31 of 302 pages. One listing page (recipes/themes/kids).",
+ "ingredients": {
+  "scope": [
+   "*:has(> section.c-recipe_block li[itemprop=recipeIngredient])"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "headings": "section.c-recipe_block > h4"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "drop": "^[0-9a-fA-F-]{16,}$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "p:-soup-contains('Photo credit')"
+   ],
+   "strip": "^\\s*Photo credit\\s*:\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('ecipe from')"
+   ],
+   "strip": "^.*?[Rr]ecipe from\\s+|\\.\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.o-dual-info-box-recipe data.o-time:-soup-contains('Portions')"
+   ],
+   "strip": "^\\s*Portions\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.o-dual-info-box-recipe time.o-time:has(span.o-time_label:-soup-contains('Prep')) span.o-time_value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.o-dual-info-box-recipe time.o-time:has(span.o-time_label:-soup-contains('Cook')) span.o-time_value"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "p[itemprop=recipeCategory]"
+   ]
+  }
+ }
+}

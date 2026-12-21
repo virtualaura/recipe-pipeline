@@ -1,0 +1,61 @@
+{
+ "domain": "laurainthekitchen.com",
+ "version": 2,
+ "notes": "Custom CMS, no JSON-LD on 1734 of 1738 pages. Ingredients are li in div#recipe-ingredients ul (1736 of 1738 pages); group headings are non-li children of that ul. Each recipe page shows a YouTube embed (iframe) instead of a recipe photo; og:image is the share-card thumbnail and no img of the recipe is shown on 20 of 20 sampled pages. No visible author byline, no image credit, numbered method text in div#recipe-process. Empty times render as 'minutes' and are dropped. Times and servings sit in div#recipe-details as label + text divs.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients",
+   "div.cs-ingredients-check-list"
+  ],
+  "rows": "ul > li",
+  "headings": "ul > :not(li)"
+ },
+ "method": {
+  "css": [
+   "div#recipe-process"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-title h1",
+    "div.cs-page-title h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#recipe-details > div:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*",
+   "drop": "^[\\s-]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe-details > div:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\s*Preparation\\s*",
+   "drop": "^\\s*(minutes)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe-details > div:-soup-contains('Cook time')"
+   ],
+   "strip": "^\\s*Cook time\\s*",
+   "drop": "^\\s*(minutes)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property=\"og:image\"]"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

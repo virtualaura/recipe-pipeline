@@ -1,0 +1,69 @@
+{
+ "domain": "cookinwidkunchi.com",
+ "version": 1,
+ "notes": "Shopify blog (article-template). No JSON-LD. A few pages carry a migrated WPZoom recipe card (div.recipe-card-ingredients, 8 of 113 pages by marker count). Elsewhere ingredients are free-form p or (nested) ul>li lines inside div.article-template__content after an 'Ingredients'/'INGREDIENTS' line or a bold 'For the' line, up to an 'Instructions'/'Directions'/'Method' line; pages without an end line take every following p/li, with lines of 160+ characters skipped as prose. Byline span gives the author on every sampled page. No servings field and no image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients",
+   "div.article-template__content"
+  ],
+  "rows": "li.ingredient-item, div.recipe-card-ingredients > p, :is(:is(p,h2,h3,h4):-soup-contains('Ingredient','INGREDIENT'), p:has(:is(b,strong):-soup-contains('For the'))) ~ p:has(~ :is(p,h2,h3,h4):-soup-contains('Instructions','Directions','Method','INSTRUCTIONS','DIRECTIONS','METHOD')), :is(:is(p,h2,h3,h4):-soup-contains('Ingredient','INGREDIENT'), p:has(:is(b,strong):-soup-contains('For the'))) ~ :is(ul,ol):has(~ :is(p,h2,h3,h4):-soup-contains('Instructions','Directions','Method','INSTRUCTIONS','DIRECTIONS','METHOD')) li:not(:has(li)), div.article-template__content:not(:has(> :is(p,h2,h3,h4):-soup-contains('Instructions','Directions','Method','INSTRUCTIONS','DIRECTIONS','METHOD'))) > :is(p,h2,h3,h4):-soup-contains('Ingredient','INGREDIENT') ~ p, div.article-template__content:not(:has(> :is(p,h2,h3,h4):-soup-contains('Instructions','Directions','Method','INSTRUCTIONS','DIRECTIONS','METHOD'))) > :is(p,h2,h3,h4):-soup-contains('Ingredient','INGREDIENT') ~ :is(ul,ol) li:not(:has(li))",
+  "headings": "strong.ingredient-item-group-title, p:has(> :is(b,strong):-soup-contains('For the'):only-child), :is(:is(p,h2,h3,h4):-soup-contains('Ingredient','INGREDIENT'), p:has(:is(b,strong):-soup-contains('For the'))) ~ :is(h3, h4, p:has(> :is(b,strong):-soup-contains('For the', ':'):only-child)), :is(:is(p,h2,h3,h4):-soup-contains('Ingredient','INGREDIENT'), p:has(:is(b,strong):-soup-contains('For the'))) ~ :is(ul,ol) li:has(li) > :is(b,strong)",
+  "split_br": true,
+  "skip": "^\\s*$|^.{160,}$"
+ },
+ "method": {
+  "css": [
+   "ul.directions-list",
+   ":is(p,h2,h3,h4):-soup-contains('Instructions','Directions','Method','INSTRUCTIONS','DIRECTIONS','METHOD') ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header span.caption-with-letter-spacing:not(.circle-divider) > span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.article-template__content p:-soup-contains('Yields:','Serves:','Servings:')"
+   ],
+   "strip": "^\\s*(?:Yields|Serves|Servings)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.article-template__content p:-soup-contains('Prep time:','Prep Time:')"
+   ],
+   "strip": "^\\s*Prep [Tt]ime\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.article-template__content p:-soup-contains('Cook time:','Cook Time:')"
+   ],
+   "strip": "^\\s*Cook [Tt]ime\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

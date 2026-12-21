@@ -1,0 +1,99 @@
+{
+ "domain": "cookieandkate.com",
+ "version": 2,
+ "notes": "WordPress + Tasty Recipes card (starter pinchofyum.com). Card ingredient body on 237 of 252 pages; group headings are h4 inside the body (66 of 252 pages contain h4). 15 pages are crisps-archive listings with no card and a sharing.jpg og:image. No .tasty-recipes-image on any page; the recipe photo is og:image. Author shown in the card details as Kathryne Taylor.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4, p, div.ERSSectionHead",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions-body",
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "/sharing\\.jpg$"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details li.author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-notes-body :is(p,li):-soup-contains('adapted from','Adapted from','inspired by','Inspired by','based on','Recipe from','recipe from','courtesy of') a"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

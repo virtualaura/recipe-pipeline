@@ -1,0 +1,66 @@
+{
+ "domain": "ziyad.com",
+ "version": 1,
+ "notes": "Avada (fusion builder) pages, no JSON-LD on 114 of 114. Recipe body in div.fusion-content-tb-1: one column wrapper holds div.fusion-title headings (Ingredients, Garnishes, DRY INGREDIENTS) and ul.fusion-checklist lists; directions follow as h4 'Step N'. Time and servings share one p ('15min Servings: 4-6'), no labels for time. 'Recipe by' credit on 13 of 114 pages; no author otherwise. /ingredients/ is a glossary page with no checklist.",
+ "ingredients": {
+  "scope": [
+   "div.fusion-content-tb-1 div.fusion-column-wrapper:has(> ul.fusion-checklist)"
+  ],
+  "rows": "ul.fusion-checklist li.fusion-li-item div.fusion-li-item-content",
+  "headings": "div.fusion-title"
+ },
+ "method": {
+  "css": [
+   "div.fusion-content-tb-1"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*Ziyad( Recipe)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [
+    "div.fusion-content-tb-1 :is(p,h2,h3,h4,h5,h6):-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*Recipe by\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.fusion-content-tb-1 :is(p,h2,h3,h4,h5,h6):-soup-contains('Photos and Recipe by')"
+   ],
+   "strip": "^.*Recipe by\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Servings')"
+   ],
+   "strip": "^.*Servings:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Servings')"
+   ],
+   "strip": "\\s*Servings.*$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

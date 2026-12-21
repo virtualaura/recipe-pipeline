@@ -1,0 +1,90 @@
+{
+ "domain": "sunsweet.com.my",
+ "version": 1,
+ "notes": "WordPress WPBakery recipe pages, JSON-LD on 0 of 90 pages. Two layouts: div.recipe-list rows with b group headings (52 of 90 pages), and h3 Ingredients followed by p with br rows (38 of 90), where headings are matched by heading_regex and stay rows. No Instructions element on 6 of 90 pages; on the two recipes read (almond-prune-energy-bars, prune-protein-plate) it is a line inside the ingredient p. Total Servings on 82 of 90 pages; author line on 10 of 90 pages (h2 Created by, or p Recipe created by). No photo credit, cuisine, source or book seen on the 90 pages by marker count.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_text_column div.wpb_wrapper:has(h1)"
+  ],
+  "rows": "div.recipe-list, h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Instructions') ~ p):not(h3:-soup-contains('Nutritional') ~ p):not(p:-soup-contains('Instructions') ~ p)",
+  "headings": "div.recipe-list:has(> b)",
+  "heading_regex": "^(Cake|Glaze|Crust|Filling|Wet|Dry|Cream Cheese Frosting|Optional Toppings|Dressing)\\s*:?$",
+  "split_br": true,
+  "skip": "^(Instructions|Directions)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "h3:-soup-contains('Instructions') ~ p:not(h3:-soup-contains('Nutritional') ~ p):not(:has(> strong:-soup-contains('Tip')))",
+   "p:-soup-contains('Instructions') ~ p:not(h3:-soup-contains('Nutritional') ~ p):not(:has(> strong:-soup-contains('Tip')))",
+   "div:has(> div > h3:-soup-contains('Instructions')) > p:not(:has(> strong:-soup-contains('Tip')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wpb_text_column h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.thumbnail img.wp-post-image",
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "h2:-soup-contains('Created by')",
+    "p:-soup-contains('Recipe created by')"
+   ],
+   "strip": "^[\\s\\S]*?(?:Recipe created|Created) by\\s+|(?:,\\s+|\\s+of\\s+|\\s*\\.\\s*$)[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li:-soup-contains('Total Servings')",
+    "p:-soup-contains('Total Servings')"
+   ],
+   "strip": "^[\\s\\S]*?Total Servings\\s*|\\s*Serving Size[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wpb_text_column p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^[\\s\\S]*?Prep Time:\\s*|\\s*Cook Time:[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wpb_text_column p:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^[\\s\\S]*?Cook Time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

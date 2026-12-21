@@ -1,0 +1,76 @@
+{
+ "domain": "anacorteshealthandnutrition.com",
+ "version": 1,
+ "notes": "Drupal panels site, no JSON-LD on 110 of 110 pages. Ingredients in div.field-ingredients as ul/li; nested 'such as' sub-lists (detox-broth) split at <br>/source lines into one row each. Group headings as h3 (20 of 110 pages) or p>strong (veggie-lettuce-wraps). Photo is the direct img child of div.field-image (the logo img sits inside an a); 108 of 108 recipe pages. No author or image credit shown on 110 of 110 pages. div.field-recipe-source on 20 pages names a book with authors and publisher; captured as recipe_book. 2 listing pages (e.g. /recipes/vegan) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h2, h3, h4, p:has(> strong)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.pane-node-field-directions",
+   "div.field-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "\\s+by\\s+.*$|\\s*\\(.*$"
+  }
+ }
+}

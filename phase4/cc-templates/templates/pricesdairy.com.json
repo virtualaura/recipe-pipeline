@@ -1,0 +1,67 @@
+{
+ "domain": "pricesdairy.com",
+ "version": 1,
+ "notes": "111 saved pages: 87 /recipes/ pages with div.recipe-info-block (ingredients block under h4 'Ingredients', then a directions block), 24 /products/ pages with no recipe. Ingredients are ul > li on most pages, p with <br> lines on some (breakfast-cobb-2); group labels are p lines ending in ':' (Filling:, Crumble:, Glaze:). Prep time, cook time and serves sit in div.prep-info label/value spans; cook time empty or '0 min' on some pages. No author, image credit, recipe source or book text on 111 of 111 pages (count of 'Recipe by', 'Photo', 'courtesy', 'dapted from', 'Recipe from'). Photo is div.recipe-image img in the title section.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^(?=For the [a-z][^:,]{1,40}:?\\s*$|[A-Z][^:]{0,40}:\\s*$)(.+?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:not(:has(> h4:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2"
+   ],
+   "strip": "\\s+-\\s+Price's™ Dairy$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(span:-soup-contains('Serves')) span:last-child"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(span:-soup-contains('Prep Time')) span:last-child"
+   ],
+   "drop": "^0+\\s*mins?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(span:-soup-contains('Cook Time')) span:last-child"
+   ],
+   "drop": "^0+\\s*mins?$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

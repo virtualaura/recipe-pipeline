@@ -1,0 +1,70 @@
+{
+ "domain": "ritchies.com.au",
+ "version": 1,
+ "notes": "Concrete5 site with the myfoodlink recipe block; no JSON-LD on 118 of 118 pages. Ingredients are li.ingredient[itemprop=recipeIngredient] in div.myfoodlinkRecipe-B__ingredients; group headings are li rows holding only an em or strong (for the marinade, to serve, Ingredients - for the paste). Serves, preparation time and cooking time in div.myfoodlinkRecipe-A__data-1/2/3. Photo is img[itemprop=image]; no author, no image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.myfoodlinkRecipe-B__ingredients"
+  ],
+  "rows": "li.ingredient",
+  "headings": "li.ingredient:has(> em:only-child), li.ingredient:has(> strong:only-child)",
+  "heading_regex": "(?i)^(?:Ingredients?\\s*[-–:]?\\s*)?(for the .+|to serve)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.myfoodlinkRecipe-B__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div[class*='myfoodlinkRecipe-A__data-']:-soup-contains('Preparation time')"
+   ],
+   "strip": "^\\s*Preparation time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div[class*='myfoodlinkRecipe-A__data-']:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.myfoodlink-tags span.myfoodlink-tag"
+   ],
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "domain": "onken.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Each page carries the recipe plus a second div.recipeWrap teaser for the next recipe (2 h1.recipeHero__title on sampled pages); the first match is the page recipe. Ingredients are li rows in div.recipeIngredients ul; group headings are plain li rows ending in ':' (fish-pie). The hero photo div.recipeHero__image carries no img or style in saved HTML; og:image holds the recipe photo URL. No author shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.recipeIngredients"
+  ],
+  "rows": "ul > li",
+  "heading_regex": "^\\s*(.{2,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipeMethod",
+   "li.recipeMethod__step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipeHero__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeMeta__block:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipeMeta__block:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipeHero__course"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

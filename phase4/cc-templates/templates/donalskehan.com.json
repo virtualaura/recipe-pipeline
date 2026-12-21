@@ -1,0 +1,84 @@
+{
+ "domain": "donalskehan.com",
+ "version": 3,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients sit in two tabs (div#us, div#metric); the metric tab is used. One p per row; group headings are p lines ending in a colon.",
+ "ingredients": {
+  "scope": [
+   "div#myTabContent div#metric",
+   "div#myTabContent div.tab-pane"
+  ],
+  "rows": "p:not(:has(> span ~ span ~ span ~ span)), p:has(> span ~ span ~ span ~ span) > span",
+  "split_br": true,
+  "heading_regex": "^\\s*(.{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe.steps div.order-lg-1 ol",
+   "div.recipe.steps ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blueText"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content",
+   "strip": "\\s+\\|.*$"
+  },
+  "servings": {
+   "css": [
+    "ul.list-inline.list-unstyled.mt-5 li:has(img[src*='serving-size']):-soup-contains-own('0','1','2','3','4','5','6','7','8','9')",
+    "div#metric > p:first-of-type:-soup-contains('Makes','Serves')",
+    "ul.list-inline.list-unstyled.mt-5 li:has(img[src*='serving-size'])"
+   ],
+   "strip": "^\\s*Serves\\s*$|:\\s*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "ul.list-inline.list-unstyled.mt-5 li:has(img[src*='cooking-time'])"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.img-fluid.shadow[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.img-fluid.shadow[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "strip": "\\s*\\|\\s*DonalSkehan\\.com.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.dk-content p:-soup-contains('Recipe from','Recipe courtesy','Recipe taken from','Recipe adapted from','Adapted from')",
+    "div.dk-content:-soup-contains('Recipe from','Recipe courtesy','Recipe taken from','Recipe adapted from','Adapted from')"
+   ],
+   "strip": "^[\\s\\S]*?(?-i:Recipe (?:taken |adapted )?from|Recipe courtesy of|Recipe courtesy|Adapted from)\\s*(?:my\\s+(?:new\\s+|latest\\s+)?(?:cook)?book,?\\s+)?|\\s*[.,!]?\\s*(?:[\\u2013\\u2014-]\\s*)?\\b(?:(?:is|are|now)\\s+)?(?:which|available|order|published|out now|buy|you can|in all good)\\b[\\s\\S]*$|(?<=[a-z\\u2019)])[.!]\\s+(?=[A-Z])[\\s\\S]*$|[\\s.!:,]+$",
+   "drop": "^.{90,}$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.dk-content p:-soup-contains('Reprinted from','Extracted from','Excerpted from')"
+   ],
+   "strip": "^[\\s\\S]*?(?:\\u00a9\\s*)?(?-i:Reprinted from|Extracted from|Excerpted from)\\s*(?:the book\\s+)?|\\s+by\\s+[\\s\\S]*$|[.,]?\\s+(?:Copyright|\\u00a9|published)[\\s\\S]*$|[\\s.!:,]+$",
+   "drop": "^.{120,}$",
+   "absent_if_unmatched": true
+  }
+ }
+}

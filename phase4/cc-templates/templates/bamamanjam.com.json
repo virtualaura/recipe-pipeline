@@ -1,0 +1,48 @@
+{
+ "domain": "bamamanjam.com",
+ "version": 1,
+ "notes": "WordPress, no JSON-LD on 157 of 157 pages, no visible author or servings. Two layouts: 67 pages have div.ingredients ul li (new posts); 90 pages are Blogger imports where div.ingredients holds only the 'Sestavine:' header and the ingredients are <br>-separated lines in div.entry-content > p, followed by an image div and method paragraphs; sub-recipe names are bold <p> lines kept as rows. 12 of 150 tried pages have no ingredient list (recipe told in prose, e.g. zajckov-raj). 8 of 157 pages have no div.single-entry-thumbnail.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients:has(li)",
+   "div.entry-content"
+  ],
+  "rows": "li, div.entry-content > p",
+  "split_br": true,
+  "skip": "^.{90,}$|^.*?\\b\\w{3,}(?:amo|emo|imo)\\b.*[.!]\\s*$|^(?:Sestavine|Postopek)\\s*:?\\s*$|^Dober tek",
+  "heading_regex": "^\\s*([A-ZČŠŽ][^\\d:]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.procedure",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-entry-thumbnail img[src]:not([src=''])",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

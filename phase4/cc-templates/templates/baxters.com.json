@@ -1,0 +1,77 @@
+{
+ "domain": "baxters.com",
+ "version": 1,
+ "notes": "Custom CMS, no recipe plugin. Name in h1.infopage-header__title; hero photo is the only img in div.row.pt-4; Difficulty/Time/Serves in div.infopage-header__info-items (Serves absent on sourdough-starter). Ingredients are p elements inside li.no-margin-paragraphs (one li may hold several p, e.g. 9 on jalapeno-bombers) in ul.list-unstyled inside div.col-xl-3.col-lg-4.offset-xl-1; group headings are li without that class holding a strong (Dry Rub, Dry Mix, Batter); method in the next sibling div ('Preparation'). Hero img alt is the file path (dropped). Category is the span in div.pr-lg-5 above the h1. Servings absent on 2 of 116 recipe pages; author, image credit, source and book not printed on any sampled page; recipes/p7 is a listing page with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.col-xl-3.col-lg-4.offset-xl-1 div.col-12.col-md-6.col-lg-12:has(h2:-soup-contains('Ingredients'))",
+   "div.col-xl-3.col-lg-4.offset-xl-1"
+  ],
+  "rows": "ul.list-unstyled > li.no-margin-paragraphs > p, ul.list-unstyled > li.no-margin-paragraphs:not(:has(> p))",
+  "headings": "ul.list-unstyled > li:not(.no-margin-paragraphs)"
+ },
+ "method": {
+  "css": [
+   "div.col-xl-3.col-lg-4.offset-xl-1 + div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.infopage-header__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.row.pt-4 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.row.pt-4 img"
+   ],
+   "take": "attr:alt",
+   "drop": "^/static/|\\.(?:jpe?g|png|webp)$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.infopage-header__info-items > *:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.infopage-header__info-items > *:-soup-contains('Time')"
+   ],
+   "strip": "^\\s*Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.pr-lg-5 > span"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

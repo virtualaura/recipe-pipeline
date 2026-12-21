@@ -1,0 +1,78 @@
+{
+ "domain": "top-recipe.com",
+ "version": 4,
+ "notes": "Custom WordPress theme (iRecept.cz English mirror). Ingredients in div.ingredients.js-ingredients: one ul.ingredients__list per group, rows li label span p, group names as div.ingredients > h2 after an 'Ingredients' h2. Servings in div.ingredients__head ('For 12 portions'). Author link in div.head-info__meta. Main photo figure.recept__gallery__main img. /galerie/ pages repeat the recipe with h2.h1 as title.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients.js-ingredients"
+  ],
+  "rows": "ul.ingredients__list > li, div.ingredients > h2:not(:-soup-contains('Ingredients')):has(+ ul.ingredients__list:not(:has(li)))",
+  "headings": "div.ingredients > h2:not(:-soup-contains('Ingredients')):not(:has(+ ul.ingredients__list:not(:has(li)))), div.ingredients > h3",
+  "row_strip": "^\\s+"
+ },
+ "method": {
+  "css": [
+   "div.recept__instructions",
+   "div.recept__steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recept h1",
+    "h2.h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.head-info__meta a",
+    "div.recept span.recept-tile__author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.ingredients__head"
+   ],
+   "strip": "\\s*-\\s*\\+\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recept div.head-info li:-soup-contains('min')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.recept__gallery__main img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.recept__gallery__main img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

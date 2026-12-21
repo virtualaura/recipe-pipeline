@@ -1,0 +1,85 @@
+{
+ "domain": "1889mag.com",
+ "version": 1,
+ "notes": "WordPress Cooked plugin (cp_recipe). Ingredients in div.cooked-recipe-ingredients, rows div.cooked-ingredient, group headings div.cooked-heading; the same list repeats in the full-screen div.cooked-fsm block, excluded. No visible author byline on sampled pages (site name only in logo/footer). Servings in span.cooked-servings a; times only on some pages (prep/cook/total in span.cooked-*-time). Hero image in div.entry-media; its figcaption is a photo description, not a credit. Recipe source printed in the excerpt as 'recipe courtesy of X' on some pages.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-ingredients:not(.cooked-fsm div.cooked-recipe-ingredients)"
+  ],
+  "rows": "div.cooked-ingredient",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions:not(.cooked-fsm div.cooked-recipe-directions)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings a",
+    "span.cooked-servings"
+   ],
+   "strip": "^Yields\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-media img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category"
+   ],
+   "strip": "^Category\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.cooked-recipe-excerpt:-soup-contains('ourtesy of')"
+   ],
+   "strip": "^.*?[Cc]ourtesy of\\s+(?:the\\s+)?|\\s*[.,;].*$",
+   "many": true
+  }
+ }
+}

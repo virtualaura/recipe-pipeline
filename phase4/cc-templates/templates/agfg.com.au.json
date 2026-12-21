@@ -1,0 +1,71 @@
+{
+ "domain": "agfg.com.au",
+ "version": 2,
+ "notes": "One layout on all 1551 pages: div#recipe-details holds h2 Ingredients then p (literal 'Ingredients</h2><p>' on 1551 of 1551) with <br>-separated lines, then h2 Method. Group headings are lines ending in ':' inside the p (e.g. 'To Pimp it Up:', 'Italian meringue:'). Hero photo is the first img in #recipe-details on 1022 pages, else img.w-100 in #recipe-content div.col-md-8 (529 pages); image_url filled 150 of 150 on try. p.recipe-attrib 'Credits:' is the shown author (131 of 150); a separate p.recipe-attrib 'Photo Credits:' is the photo credit (99 of 150). Servings/prep/cook come from div.recipe-specs; servings 134 of 150.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-details"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ *:not(h2:-soup-contains('Method'), h2:-soup-contains('Method') ~ *, img)",
+  "split_br": true,
+  "skip": "^\\s*[\"“].{80,}|^\\s*Notes?:\\s.{30,}|^(?=.{90,}).*[a-z'’)]\\.\\s+[A-Z]|^\\s*Notes?:\\s*$|^(?=[^0-9]{30,}\\.\\s*$)[A-Z].*\\s(?:is|are|can|will|should|may)\\s",
+  "heading_regex": "^\\s*(?!Notes?:)([^0-9][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#recipe-details h2:-soup-contains('Method') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#recipe-content h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.recipe-attrib:not(:-soup-contains('Photo Credit'))",
+    "#recipe-content h1:-soup-contains(' by ')"
+   ],
+   "strip": "^\\s*(?:Credits:\\s*)?(?:Recipe provided by\\s*)?(?:.*\\sby\\s+)?|\\.\\s*$",
+   "drop": "extract|\\bpublished\\b|RRP|\\$|©|\\bavailable\\b|photograph|^(?:\\S+\\s+){8,}"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-specs div:-soup-contains('Serves')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-specs div:-soup-contains('Prep')"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-specs div:-soup-contains('Cook')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-details > img[src*='/images/recipes/']",
+    "#recipe-content div.col-md-8 > img[src*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-details > img[src*='/images/recipes/']",
+    "#recipe-content div.col-md-8 > img[src*='/images/recipes/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "p.recipe-attrib:-soup-contains('Photo Credit')"
+   ],
+   "strip": "^\\s*Photo Credits?:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

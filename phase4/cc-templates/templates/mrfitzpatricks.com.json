@@ -1,0 +1,71 @@
+{
+ "domain": "mrfitzpatricks.com",
+ "version": 1,
+ "notes": "WordPress custom post type 'recipes', no JSON-LD, no recipe plugin. Ingredients are li in ul.ingredients-list inside section.blog-entry-content-recipes; method is div.main-recipe-content; photo is img.p-post-image. Guest authors appear only in the h1 as 'Title by Name'. No servings, times or image credits shown.",
+ "ingredients": {
+  "scope": [
+   "section.blog-entry-content-recipes ul.ingredients-list"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*(?:For\\s+)?(?:the\\s+)?([A-Za-z][A-Za-z &']{1,40}?)\\s*[:\\-–]\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.blog-entry-content-recipes div.main-recipe-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s+by\\s+[^ ].*$"
+  },
+  "author_name": {
+   "css": [
+    "h1.entry-title:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\s+by\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.p-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.p-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.blog-entry-content-recipes div.larger-text.orange:-soup-contains('Categories') + p"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

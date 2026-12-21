@@ -1,0 +1,68 @@
+{
+ "domain": "healthyfoodfactory.eu",
+ "version": 1,
+ "notes": "Custom Nuxt shop site, 92 pages. 77 single recipes: p rows in div.pd-recipe-attr-ingredients in the sidebar. 5 multi-recipe articles have no sidebar list: ul rows in div.pd-recipe-cnt under dish headings. No rows on 10 pages: 4 listings, 5 product URLs, 1 recipe page with an empty body. Hero photo in div.pd-recipe-image on 82 of 82 pages with a recipe title. Marker 'Servings' and 'Photo:' on 0 of 92 pages. No author in visible text on the 1 page searched; meta author Marker.hr and JSON-LD Galleria Internazionale are not shown. Source credit is a linked name in body text: marker 'YumYum' on 12 pages, 'Foodoris' on 1.",
+ "ingredients": {
+  "scope": [
+   "div.pd-recipe-attr.pd-recipe-attr-ingredients",
+   "div.pd-recipe-cnt"
+  ],
+  "rows": "div.pd-recipe-attr-ingredients p, div.pd-recipe-cnt ul > li",
+  "headings": "div.pd-recipe-cnt h2, div.pd-recipe-cnt h3, div.pd-recipe-cnt h4, div.pd-recipe-cnt h5, div.pd-recipe-cnt p strong:not(:-soup-contains('ngredients')):not(:-soup-contains('nstructions')):not(:-soup-contains('reparation'))",
+  "heading_regex": "^([^\\d:]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.pd-recipe-cnt ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pd-recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pd-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pd-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.pd-recipe-attr-time span.pd-recipe-attr-value"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.pd-recipe-category"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.pd-recipe-cnt p :is(:-soup-contains('YumYum'), :-soup-contains('Foodoris')):not(:has(*))"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

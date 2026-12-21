@@ -1,0 +1,55 @@
+{
+ "domain": "curryanything.com",
+ "version": 1,
+ "notes": "Two layouts. Legacy: div.ingredients (ul > li rows) with div.instructions nested inside it and a related-recipe ul.catkids, 161 of 176 pages; no recipe photo in the article on 5 of 5 probed legacy pages; no servings. WP Ultimate Recipe box: 3 recipe pages (curry-beef), rendered twice (wpurp-responsive-desktop and -mobile), with img.wpurp-recipe-image and a JSON-LD yield. /ingredient/ archive pages (12) repeat a recipe card under an h2 and have no h1.entry-title; scope requires h1.entry-title so they give no rows. No ingredient group headings found. Author is the meta author K. A. Baksh on all pages.",
+ "ingredients": {
+  "scope": [
+   "article:has(h1.entry-title) div.wpurp-responsive-desktop:has(li.wpurp-recipe-ingredient)",
+   "article:has(h1.entry-title) div.ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient, div.ingredients li:not(div.instructions li):not(ul.catkids li)",
+  "headings": "div.wpurp-recipe-ingredient-group-name, span.wpurp-recipe-ingredient-group-name"
+ },
+ "method": {
+  "css": [
+   "li.wpurp-recipe-instruction",
+   "div.instructions > ul:not(.catkids)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wpurp-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpurp-recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

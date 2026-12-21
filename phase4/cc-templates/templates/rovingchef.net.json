@@ -1,0 +1,70 @@
+{
+ "domain": "rovingchef.net",
+ "version": 1,
+ "notes": "Static hand-written HTML, no JSON-LD, no recipe plugin (175 of 175 pages). Recipe card is div#main.recipe: h1 name, optional p with servings and times, h2 Ingredients, ul lists separated by h2/h3 group headings (e.g. 'For the stuffing', 'Topping:'), h2 Method with ol steps. Sidebar div#secondary holds recipe-link lists, not ingredients. A recipe photo (img in div#main, images/photos/) appears on a few pages (3 of 150 in try); no image credit on any page. A nutrition h3 + ul after the method appears on a few pages and is skipped. Author shown only as 'by NAME' in some h1 titles; no byline otherwise.",
+ "ingredients": {
+  "scope": [
+   "div#main.recipe"
+  ],
+  "rows": "div#main > ul > li",
+  "headings": "div#main > h2:not(:-soup-contains('Ingredients')), div#main > h3",
+  "skip_groups": "(?i)^\\s*(nutrition|method)",
+  "heading_regex": "^((?:For|To make) (?:the |a )?[^,.:]{2,40}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#main > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#main.recipe > h1"
+   ],
+   "strip": "\\s+by\\s+.+$"
+  },
+  "author_name": {
+   "css": [
+    "div#main.recipe > h1:-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\s+by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div#main.recipe img[src*='images/photos']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#main.recipe img[src*='images/photos']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#main.recipe > p:-soup-contains('Serves')",
+    "div#main.recipe > p:-soup-contains('people')"
+   ],
+   "strip": "\\.\\s.*$|\\.$"
+  },
+  "prep_time": {
+   "css": [
+    "div#main.recipe > p:-soup-contains('Preparation time')"
+   ],
+   "strip": "^.*Preparation time:?\\s*|\\.?\\s*Cooking time.*$|\\.\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#main.recipe > p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*Cooking time:?\\s*|\\.\\s*$"
+  }
+ }
+}

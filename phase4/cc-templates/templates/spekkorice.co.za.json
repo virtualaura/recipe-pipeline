@@ -1,0 +1,70 @@
+{
+ "domain": "spekkorice.co.za",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 99 of 99 pages. Ingredients sit in div#collapseOne as p elements split at br. Group headings are lines starting For or To, or the words Toppings and Garnishes, usually in strong, sometimes plain (spiced-rice-breakfast-porridge: 'For the Topping'). Method in div#collapseTwo. Photo is img.card-img-top.rounded-4 on 99 of 99 pages. No author, image credit, source or book marker on 99 of 99 pages.",
+ "ingredients": {
+  "scope": [
+   "div#collapseOne div.accordion-body"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?:For|To)\\s[^,\\d]{1,60}?|Toppings?|Garnish(?:es)?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#collapseTwo div.accordion-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.h2.text-primary.text-uppercase"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.card-img-top.rounded-4"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.card-img-top.rounded-4"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-time > div:-soup-contains('people')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-time > div:has(img[alt='watch'])"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-time > div:-soup-contains('prep')"
+   ],
+   "strip": "^\\s*prep\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

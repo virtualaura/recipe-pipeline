@@ -1,0 +1,59 @@
+{
+ "domain": "bellasunluci.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 311 pages. Recipe card: div.recipeOverview (h1.h2 name, p.time 'Total Cook Time', p.serves 'Serves'), div.recipeIngredients > div.ingredientsList (h3 Ingredients, optional p group headings each followed by a ul of li rows), div.directions (method). Main photo in div.featuredImage img with empty alt. No author byline shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipeIngredients div.ingredientsList"
+  ],
+  "rows": "li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.recipeIngredients div.directions",
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeOverview h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featuredImage img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featuredImage img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeOverview p.serves"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipeOverview p.time"
+   ],
+   "strip": "^\\s*Total Cook Time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

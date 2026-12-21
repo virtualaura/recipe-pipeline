@@ -1,0 +1,74 @@
+{
+ "domain": "ncsmokehouse.com",
+ "version": 1,
+ "notes": "Genesis theme, custom recipe fields, no recipe plugin. Card is div.recipe-fields: div.recipe-description, div.recipe-ingredients (h2 'Ingredients', optional p headings, ul > li rows), Cooking Instructions. Author in div.recipe-meta 'DATE by NAME'; times in div.recipe-data div.prep / div.cook. Photo in div.featured-img img. No visible servings on 4 of 4 probed pages (yield in JSON-LD only). 'Adapted from' on 1 of 76 pages; 'Equipment:' row on 1 of 76. /careers/ has no card.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-fields div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "p",
+  "skip": "^\\s*Equipment\\s*:"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta"
+   ],
+   "strip": "^[\\s\\S]*?\\bby\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-data div.prep span"
+   ],
+   "strip": "^\\s*Prep Time:\\s*",
+   "drop": "^(?:N/?A|none|0+|-+)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-data div.cook span"
+   ],
+   "strip": "^\\s*Cook Time:\\s*",
+   "drop": "^(?:N/?A|none|0+|-+)?$"
+  },
+  "image_url": {
+   "css": [
+    "div.featured-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-description p:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from\\s+|\\.\\s*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "domain": "naturaldelights.com",
+ "version": 1,
+ "notes": "HubSpot recipe pages (div.nd-ir-*), no JSON-LD. 208 of 210 pages carry div.nd-ir-ingredients with li rows and itemprop=recipeIngredient; 2 pages (supercharge-your-smoothies) have no recipe card. Group headings are li.nd-ir-i-heading (91 of 210 pages). Times and yield are div.nd-ir-i-item text 'PREP: / COOK: / YIELD:'. Main photo img[itemprop=image] (210 of 210 marker count). Author printed as 'Recipe by X' in the intro (198 of 208 recipe pages filled). No image credit, cuisine or category seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.nd-ir-ingredients"
+  ],
+  "rows": "li",
+  "headings": "li.nd-ir-i-heading:has(+ li:not(.nd-ir-i-heading))"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]"
+   ],
+   "strip": "^YIELD:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.nd-ir-i-item:-soup-contains('PREP:')"
+   ],
+   "strip": "^PREP:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.nd-ir-i-item:-soup-contains('COOK:')"
+   ],
+   "strip": "^COOK:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.nd-ir-i-item:-soup-contains('TOTAL:')"
+   ],
+   "strip": "^TOTAL:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.nd-ir-content-area-4 p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*:?\\s*(?:\\|\\s*)?|\\s*\\.\\s*$",
+   "drop": "^.{80,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

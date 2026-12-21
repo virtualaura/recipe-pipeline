@@ -1,0 +1,56 @@
+{
+ "domain": "britishbrothcompany.com",
+ "version": 1,
+ "notes": "82 saved pages: 60 recipe pages (canonical /recipes/), 22 product pages, no JSON-LD. Layout 1 on 52 recipe pages: WoodMart column with a title-wrapper 'Ingredients', li rows, h1.woodmart-title-container, img.attachment-500x500. Layout 2 on 8 recipe pages: WPBakery text columns inside article with Ingredients as h2/h4/p, group headings as p or h2/h4, an Equipment list, and the method list sometimes in the same column as the last ingredients (ramen). No author, servings or image credit on the 6 inspected recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.vc_column-inner:has(div.title-wrapper:-soup-contains('Ingredients'))",
+   "html:has(link[rel='canonical'][href*='/recipes/']) article:has(:is(h2,h3,h4,p,strong):-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul li:not(:has(li)):not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Method'),:-soup-contains('Instructions')) ~ * li)",
+  "headings": "div.wd-text-block p:not(:has(br)):not(:-soup-contains('Ingredients')), div.wd-text-block h3, div.wd-text-block h4, :is(h2,h3,h4,p):-soup-contains('Ingredients') ~ :is(p,h3,h4,h5):not(:has(br)):not(:-soup-contains('Ingredients')), div.wpb_text_column :is(h2,h4,h5):not(:-soup-contains('Ingredients'))",
+  "skip_groups": "^(?:Equipment|Instructions|Method)"
+ },
+ "method": {
+  "css": [
+   "div.vc_column-inner:has(div.title-wrapper:-soup-contains('Method'))",
+   "div.wpb_text_column:has(h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.woodmart-title-container",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.wd-image img.attachment-500x500",
+    "div.wpb_column img.vc_single_image-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wd-image img.attachment-500x500",
+    "div.wpb_column img.vc_single_image-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

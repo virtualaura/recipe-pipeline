@@ -1,0 +1,61 @@
+{
+ "domain": "pinoycookingrecipes.com",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD on 366 of 366 pages. Each recipe is a list of top-level blocks in div.blog-content; ingredients are ul lists in div.paragraph blocks before the block containing 'Procedure' (Procedure absent on 43 of 366 pages, 37 of them listing pages); group headings are bare text lines ending in ':' (hopia-with-ube-filling, korean-beef-bowl). Related-recipe lists are ul where every li is a link and are excluded. Author is the sidebar 'Author' box (Hi! Janette here) on 146 of 146 recipe pages in try. No servings, times or image credit on sampled pages. 37 pages lack 'Ingredients' and 'Procedure' (recipe.html listings); 4 of 150 in try gave no rows.",
+ "ingredients": {
+  "scope": [
+   "div.blog-post div.blog-content"
+  ],
+  "rows": "div.blog-content > div.paragraph:has(ul):not(:has(ul:not(:has(li:not(:has(a)))):not(:has(> li:only-child)))):not(:-soup-contains('Procedure')):not(div.blog-content > *:-soup-contains('Procedure') ~ *), div.blog-content > *:not(div.paragraph):not(div.blog-content > *:-soup-contains('Procedure') ~ *) div.paragraph:has(ul):not(:has(ul:not(:has(li:not(:has(a)))):not(:has(> li:only-child)))):not(:-soup-contains('Procedure'))",
+  "split_br": true,
+  "heading_regex": "^\\W*([^:]{2,40}):\\W*$",
+  "skip": "^[\\s\\u200b\\ufeff]*$",
+  "skip_groups": "(?i)^\\W*(how to|procedure|direction|instruction|method|note|tip|substitut)"
+ },
+ "method": {
+  "css": [
+   "div.blog-content > *:-soup-contains('Procedure')",
+   "div.blog-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-post h2.blog-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.blog-post div.blog-content div.wsite-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "h2.blog-author-title + *"
+   ],
+   "strip": "^\\W*Hi!?\\s*|\\s+here\\b.*$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

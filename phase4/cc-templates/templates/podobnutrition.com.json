@@ -1,0 +1,77 @@
+{
+ "domain": "podobnutrition.com",
+ "version": 1,
+ "notes": "Astro site, no JSON-LD on 50 of 50 screened pages. Recipe is free text in article.recipe-body: a p/h2/h3 'Ingredients' heading, then group-heading p elements ('For the Vegan Chili:', 'Salad') and ul lists, then a p/h2/h3 'Instructions'/'Directions'/'Steps' heading. Ingredient rows are ul > li between those two headings. Photo is img.featured-image in div.title-block; author in div.author ('By Samantha Podob ...'). Servings and times are printed as 'Servings: 4' lines in a ul or p on some pages. No image credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-body"
+  ],
+  "rows": ":is(p,h2,h3,h4):-soup-contains('Ingredients') ~ ul:not(:is(p,h2,h3,h4):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('Method'),:-soup-contains('Preparation')) ~ ul) > li",
+  "headings": ":is(p,h2,h3,h4):-soup-contains('Ingredients') ~ :is(p,h3,h4):not(:is(p,h2,h3,h4):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('Method'),:-soup-contains('Preparation')) ~ *):not(:is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('Method'),:-soup-contains('Preparation')))"
+ },
+ "method": {
+  "css": [
+   "article.recipe-body > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-body h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.recipe-body div.author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img.featured-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.featured-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe-body > ul > li:-soup-contains('Servings')",
+    "article.recipe-body > p:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*?Servings?\\s*:?\\s*|\\s*(?:Serving\\s+Size|(?:Prep|Cook|Total)\\s+[Tt]ime).*$"
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe-body > ul > li:-soup-contains('Prep')",
+    "article.recipe-body > p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep\\s+[Tt]ime\\s*:?\\s*|\\s*(?:Cook|Total)\\s+[Tt]ime.*$"
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe-body > ul > li:-soup-contains('Cook Time'), article.recipe-body > ul > li:-soup-contains('Cook time')",
+    "article.recipe-body > p:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?Cook\\s+[Tt]ime\\s*:?\\s*|\\s*Total\\s+[Tt]ime.*$",
+   "drop": "^(?:None|0 minutes|N/?A)$"
+  },
+  "total_time": {
+   "css": [
+    "article.recipe-body > ul > li:-soup-contains('Total Time'), article.recipe-body > ul > li:-soup-contains('Total time')",
+    "article.recipe-body > p:-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?Total\\s+[Tt]ime\\s*:?\\s*"
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "domain": "simply-wafa.com",
+ "version": 1,
+ "notes": "Custom Tailwind site. 97 pages in the sample set: 42 /en/recipes/ pages with div.sw-recipe-cols and 55 /articles/ pages (en and fr) without it, which give no rows. Ingredients are li rows in the first section of div.sw-recipe-cols; no group headings on sampled pages. Author prints as 'By Wafa' in the hero. Servings print as 'Serves: N servings' above the list. No image credit wording on 97 of 97 pages (count of 'Credit' and 'Photo by').",
+ "ingredients": {
+  "scope": [
+   "div.sw-recipe-cols > section:nth-of-type(1)"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "div.sw-recipe-cols > section:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.sw-hero-grid h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.sw-hero-grid :-soup-contains-own('By') > *"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.sw-recipe-cols > section:nth-of-type(1) p.mb-4.text-sm.text-foreground"
+   ],
+   "strip": "^Serves\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.sw-hero-grid img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.sw-hero-grid img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.sw-hero-grid dl > div:has(> dt:-soup-contains('Total')) > dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.sw-hero-grid dl > div:has(> dt:-soup-contains('Prep')) > dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.sw-hero-grid dl > div:has(> dt:-soup-contains('Cook')) > dd"
+   ]
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.sw-hero-grid h1:-soup-contains(\"'s \")"
+   ],
+   "strip": "'s\\s.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

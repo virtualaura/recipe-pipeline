@@ -1,0 +1,61 @@
+{
+ "domain": "internationalcollectionoils.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card div.recipeDetail holds div.text.ingredients (h2 + ul/li) and a second div.text with the method. Header div.headerImage holds h1, intro, div.recipeInfo (Time / Servings / Difficulty) and the recipe photo img.hidden. No author or image credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipeDetail div.text.ingredients"
+  ],
+  "rows": "li:not(:has(li)), li:has(> ul) > :not(ul, strong, b), :scope:not(:has(li)) > p",
+  "headings": "h3, h4, p:has(> strong:only-child), li:has(> ul) > strong, li:has(> ul) > b",
+  "skip_groups": "^\\s*Equipment\\s*:?\\s*$",
+  "heading_regex": "^\\s*([A-Z][^:\\d]{1,40}):\\s*$",
+  "continuation": "^\\s*\\((?:eg|e\\.g\\.)"
+ },
+ "method": {
+  "css": [
+   "div.recipeDetail div.text:not(.ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.headerImage h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.headerImage img.hidden"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.headerImage img.hidden"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.headerImage div.recipeInfo div.column:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.headerImage div.recipeInfo div.column:-soup-contains('Time')"
+   ],
+   "strip": "^\\s*Time\\s*"
+  }
+ }
+}

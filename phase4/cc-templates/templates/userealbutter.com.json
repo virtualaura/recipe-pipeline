@@ -1,0 +1,66 @@
+{
+ "domain": "userealbutter.com",
+ "version": 2,
+ "notes": "Classic WordPress blog (theme jenfood), no JSON-LD, no recipe plugin. 560 of 567 pages carry a#recipepdf '[print recipe]' after the recipe-name <b>, either as a direct child of div.entry or inside a <p> with the name; ingredients follow as <br>-separated <p> blocks, then method <p>s, then p.postmetadata. Group headings are a leading <b> inside the ingredient <p> and come through as rows (untagged) except lines ending in ':'. 7 early pages lack the link; one pattern (b + br + i + p) is covered. No author byline, servings only as a 'Makes/Serves' paragraph (few pages), no image credit. 'N nibbles at ...' comment headings trigger amount_after on ~40 pages; not a template cause.",
+ "ingredients": {
+  "scope": [
+   "div.entry:has(a#recipepdf)",
+   "div.entry:has(> b + br + i + p)"
+  ],
+  "rows": "a#recipepdf ~ p:not(.postmetadata), p:has(> a#recipepdf) ~ p:not(.postmetadata), b + br + i ~ p:not(.postmetadata)",
+  "split_br": true,
+  "heading_regex": "^(?:for the\\s+)?([^\\d:]{2,40}):$",
+  "skip": "^(?=.{60,})(?=.*(?-i:[a-z\\)]\\.\\s+[A-Z][a-z]))|^(?=.{80,}).*[a-z]\\.$|^(makes|serves|yields?)\\b|^notes?:\\s"
+ },
+ "method": {
+  "css": [
+   "a#recipepdf ~ p:not(:has(br)):not(.postmetadata)",
+   "p:has(> a#recipepdf) ~ p:not(:has(br)):not(.postmetadata)",
+   "b + br + i ~ p:not(:has(br)):not(.postmetadata)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.entry > b:has(+ br + a#recipepdf)",
+    "div.entry > p > b:has(+ br + a#recipepdf)",
+    "div.entry > b:has(+ br + i + p)",
+    "div.entry > p:first-child > b"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry > center:has(+ br + b + br + a#recipepdf) p:last-of-type img",
+    "div.entry > center:has(+ br + p > a#recipepdf) p:last-of-type img",
+    "div.entry > center:has(+ p > a#recipepdf) p:last-of-type img",
+    "div.entry > p:first-child img.rthumb"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "a#recipepdf ~ i",
+    "b + br + i",
+    "a#recipepdf ~ p:not(.postmetadata)",
+    "p:has(> a#recipepdf) ~ p:not(.postmetadata)"
+   ],
+   "drop": "^(?!\\(?\\s*(makes|serves|yields?)\\b)",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.postmetadata a[rel~='category']"
+   ],
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "domain": "thelovelydish.com",
+ "version": 1,
+ "notes": "thelovelydish.com: Neve WordPress theme, 57 saved pages, all recipes. 44 pages carry a WPRM card with div.wprm-recipe-ingredients-container (groups via .wprm-recipe-group-name, e.g. 'Sauce' on turkey-stir-fry-whole-paleo); 13 older plain posts have no WPRM ingredients and list ingredients in div.entry-content after a label element containing 'Ingredients' (one <p> per line on paleo-cauliflower-soup, one <p> with <br> lines on slow-cooker-lemon-chicken-and-potatoes, <div> lines on slow-cooker-paleo-turkey-chili, a <ul> on slow-cooker-garlic-thyme-chicken-thighs), ending at a 'Directions'/'Instructions' label. WPRM pages also carry an intro <ul> of ingredients outside the card; it is not used. Author: byline span.author-name.fn 'The Lovely Dish' on 57 of 57, author bio box h4.nv-author-bio-name 'Rose Ziemann' on 54 of 57. Servings on 21 of 57 (WPRM only). Image: WPRM card image, else the post thumbnail, else the first content wp-image (slow-cooker-paleo-potato-leek-soup). No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > :not(div, ul, ol):-soup-contains('Ingredients'), div.entry-content > :not(div, ul, ol):-soup-contains('Ingredients') ~ :is(p, div):not(:-soup-contains('Directions'), :-soup-contains('Instructions')):not(:not(div, ul, ol):is(:-soup-contains('Directions'), :-soup-contains('Instructions')) ~ *), div.entry-content > :not(div, ul, ol):-soup-contains('Ingredients') ~ ul:not(:not(div, ul, ol):is(:-soup-contains('Directions'), :-soup-contains('Instructions')) ~ *) > li",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "row_strip": "^Ingredients:?\\s*",
+  "skip": "^\\s*(?:Ingredients:?)?\\s*$|^(?:Directions|Instructions)|^\\d+\\.\\s|^\\["
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > :is(p, h2, h3, h4):is(:-soup-contains('Directions'), :-soup-contains('Instructions')) ~ :is(p, ol, ul, div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name.fn, h4.nv-author-bio-name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.nv-thumb-wrap img.wp-post-image",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.nv-thumb-wrap img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

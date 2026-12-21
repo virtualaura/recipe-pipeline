@@ -1,0 +1,78 @@
+{
+ "domain": "bmstores.co.uk",
+ "version": 1,
+ "notes": "B&M Stores recipe pages, microdata card in div.user-content, no JSON-LD on 158 of 158 pages. Ingredient rows are span[itemprop=recipeIngredient] (157 of 158 pages carry them); group headings are <strong> either inside the first ul.list-unstyled or as direct children of div.user-content between lists. The only author markup is span.sr-only[itemprop=author] 'B&M' (screen-reader only) on 157 pages, so author_name is not captured. No photo credit on sampled pages. recipeYield missing on 15 of 158 pages. Origin printed as 'Recipe credit: X' on 6 pages and 'For the full recipe, visit X.' on 5 pages. /recipes listing and video-only giant-gingerbread-man give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.user-content"
+  ],
+  "rows": "[itemprop=recipeIngredient], ul.list-unstyled > strong, div.user-content > strong",
+  "headings": "ul.list-unstyled > strong, div.user-content > strong"
+ },
+ "method": {
+  "css": [
+   "div.user-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.d-none[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.d-none[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ],
+   "drop": "^Recipe Categories$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.user-content > p:-soup-contains('Recipe credit')",
+    "div.user-content > p:-soup-contains('full recipe, visit')"
+   ],
+   "strip": "^.*?(?:Recipe credit\\s*:|full recipe, visit)\\s*|\\.\\s*$",
+   "many": true
+  }
+ }
+}

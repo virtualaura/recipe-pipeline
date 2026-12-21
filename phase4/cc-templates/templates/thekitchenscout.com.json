@@ -1,0 +1,64 @@
+{
+ "domain": "thekitchenscout.com",
+ "version": 1,
+ "notes": "ZipList/zlrecipe card (div#zlrecipe-container) on 217 of 217 pages; no JSON-LD. Group headings are div.ingredient-label inside ul#zlrecipe-ingredients-list (on 55 of 217 pages); empty li spacers between groups. recipeYield on 106 pages, prepTime on 13, totalTime on 11. No photo inside the card; og:image is the post photo on 217 of 217. Author shown only in the About the Author box (div.author-text). Source/book named in free-text p.summary with varied wording.",
+ "ingredients": {
+  "scope": [
+   "ul#zlrecipe-ingredients-list"
+  ],
+  "rows": "li.ingredient, div.ingredient-label",
+  "headings": "div.ingredient-label",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "#zlrecipe-instructions-list",
+   "#zlrecipe-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#zlrecipe-title",
+    "div.post-heading h2"
+   ],
+   "strip": "\\s*\\|\\s*The Kitchen Scout$"
+  },
+  "author_name": {
+   "css": [
+    "div.author-text > :first-child"
+   ]
+  },
+  "servings": {
+   "css": [
+    "#zlrecipe-container [itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#zlrecipe-container [itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "#zlrecipe-container [itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "#zlrecipe-container [itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "thekitchenscout\\.png$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

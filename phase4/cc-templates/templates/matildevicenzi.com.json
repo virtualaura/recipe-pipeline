@@ -1,0 +1,85 @@
+{
+ "domain": "matildevicenzi.com",
+ "version": 1,
+ "notes": "Oxygen builder pages with fixed element ids, no JSON-LD, 86 pages: 85 recipes and 1 listing (/types/puff-pastry/, no rows). Ingredients are one span of p and br lines in div#text_block-150-40992, with headings as lines ('FOR THE STUFFING', 'For the sponge cake:', 'DECORATION:'); raw-HTML marker 'For the' on 15 of 86 pages and 'FOR THE' on 5 of 86, counts that include method text. Label lines (PREP, COOK, SERVING(S), AUTHOR, LEVEL) share one p in div.informazioni__riceta, so each field strips the other labels. The block is empty or lacks AUTHOR on 6 of 85 pages (christmas-log, tiramisu-dolce-viaggio) and lacks SERVING on 19 of 85 (baci-di-dama, red-berry-crumble). Related-recipe cards repeat the labels in div.recipe__card-text-prep and are not used. Photo is img#image-11-40992 on 85 of 85. No credit, source or book wording: markers 'photo by', 'Recipe from', 'Recipe by', 'Adapted', 'courtesy' on 0 of 86 pages.",
+ "ingredients": {
+  "scope": [
+   "div#text_block-150-40992"
+  ],
+  "rows": "span#span-151-40992",
+  "split_br": true,
+  "heading_regex": "^(FOR\\s[^:]+|[^:]{3,50}(?=:)|[A-Z][A-Z ]{3,}):?$"
+ },
+ "method": {
+  "css": [
+   "div#div_block-145-40992"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#headline-6-40992",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.informazioni__riceta:-soup-contains('AUTHOR')"
+   ],
+   "strip": "(?s)^.*AUTHOR\\s*:\\s*|\\s*(?:LEVEL|PREP|COOK|SERVINGS?)\\s*:.*$|\\s+–\\s+from\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.informazioni__riceta:-soup-contains('SERVING')"
+   ],
+   "strip": "(?s)^.*SERVINGS?\\s*:\\s*|\\s*(?:AUTHOR|LEVEL|PREP|COOK)\\s*:.*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.informazioni__riceta:-soup-contains('PREP')"
+   ],
+   "strip": "(?s)^.*PREP\\s*:\\s*|\\s*(?:AUTHOR|LEVEL|SERVINGS?|COOK)\\s*:.*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.informazioni__riceta:-soup-contains('COOK')"
+   ],
+   "strip": "(?s)^.*COOK\\s*:\\s*|\\s*(?:AUTHOR|LEVEL|SERVINGS?|PREP)\\s*:.*$",
+   "drop": "(?i)^no[- ]co+k",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img#image-11-40992"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img#image-11-40992"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#code_block-65-40992"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "cookingcontestcentral.com",
+ "version": 1,
+ "notes": "Custom WordPress ccc_recipe card in div.single-recipe, no JSON-LD on 419 pages. Group headings are li in ul#recipe_group_name, each followed by its ul#recipe_ingredients list (3 of 3 inspected pages have several groups). Author in span[itemprop=author] after 'Recipe by'. Times in time[itemprop=*Time]; yield in div.recipe-prep-meta. Photo in div.recipe-image img (lazy-loaded).",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe"
+  ],
+  "rows": "ul#recipe_ingredients li",
+  "headings": "ul#recipe_group_name li"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "#recipe-author span[itemprop=author]",
+    "#recipe-author"
+   ],
+   "strip": "^Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-prep-meta div:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "#recipe-meta a[href*='/recipes/category/']"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

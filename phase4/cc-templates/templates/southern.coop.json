@@ -1,0 +1,63 @@
+{
+ "domain": "southern.coop",
+ "version": 1,
+ "notes": "WordPress theme without JSON-LD. Recipe body in div.single-post.the-post: h2 name, intro p, h3 Ingredients, p Serves/Ready in, optional p group headings (plain or strong), ul lists, h3 Method, ol steps. 183 pages, JSON-LD on 0. Some pages put all ingredients in one li separated by source lines (split_br); on philly-cheese-dogs the method sits inside the ingredient li after a 'Method' line (heading_regex + skip_groups). Note paragraphs (*Freezable, Vegetarian) are excluded from headings. No author byline or photo credit seen on sampled pages; servings on 181 of 183.",
+ "ingredients": {
+  "scope": [
+   "div.single-post.the-post"
+  ],
+  "rows": "h3:-soup-contains('Ingredient') ~ ul:not(h3:-soup-contains('Method') ~ ul) > li",
+  "headings": "h3:-soup-contains('Ingredient') ~ p:not(h3:-soup-contains('Method') ~ p):not(:-soup-contains('Serves')):not(:-soup-contains('Ready in')):not(:-soup-contains('Makes:')):not(:-soup-contains('*')):not(:-soup-contains('reez')):not(:-soup-contains('Vegetarian')):not(:-soup-contains('Vegan')):not(:-soup-contains('Suitable'))",
+  "split_br": true,
+  "heading_regex": "^\\s*(Method)\\s*:?\\s*$",
+  "skip_groups": "^Method"
+ },
+ "method": {
+  "css": [
+   "div.single-post.the-post h3:-soup-contains('Method') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-post-content h2.block-title",
+    "div.single-post.the-post h2"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single-post.the-post p:-soup-contains('Serves')",
+    "div.single-post.the-post p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?:Serves|Makes)\\s*:?\\s*|\\s*Ready in.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.single-post.the-post p:-soup-contains('Ready in')"
+   ],
+   "strip": "^.*?Ready in\\s*:?\\s*|\\s*(?:Serves|Makes)\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "domain": "steenbergs.co.uk",
+ "version": 2,
+ "notes": "Custom CMS, no JSON-LD. Recipe card: div.recipe-header (h1.recipe-header__title, photo), div.recipe-ingredients with tables of tr rows (td.recipe-ingredients__weight + td.recipe-ingredients__name) and h3.recipe-ingredients__sub-title group headings; method follows an h2 'Method'.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "tr",
+  "headings": "h3.recipe-ingredients__sub-title"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Method') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-header__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div:has(> h2:-soup-contains('Method')) > article.copy:first-child :is(p, em, strong, span):-soup-contains-own('created by', 'comes from', 'Thanks to', 'thanks to', 'recipe from', 'Recipe from', 'courtesy', 'Courtesy', 'Credit:') > a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div:has(> h2:-soup-contains('Method')) > article.copy:first-child p:-soup-contains('Serves')",
+    "div:has(> h2:-soup-contains('Method')) > article.copy:first-child p:-soup-contains('Makes')",
+    "div:has(> h2:-soup-contains('Method')) > article.copy:first-child p:-soup-contains('servings')",
+    "div:has(> h2:-soup-contains('Method')) > *:first-child"
+   ],
+   "drop": "^(?!((Recipe for|Serves|Makes)\\s+(about\\s+)?\\d|\\d+(\\s*[-–]\\s*\\d+)?\\s+servings\\b))"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-header img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "domain": "sbkliving.com",
+ "version": 1,
+ "notes": "WordPress block-editor posts, no recipe plugin, no JSON-LD recipe (147 of 147 pages). Recipe is flat p.wp-block-paragraph siblings in div.the-post between an h2 'Ingredients' and an h2 'Steps'; equipment list under an h2 'What I Use' sits between them on some pages (4-ingredient-orange-creamsicle-popsicles) and is excluded. Group headings are p with only a strong child ('Salad:', 'Dressing:') or h3-h5 tags; some pages put all ingredients in one p split by br (oatmeal-banana-pancakes). Servings line '(makes 4 servings)' / '{serves 4}' / h4 '{Makes 12}' just under Ingredients, present on 71 of 147 pages (no serves/makes text on 76). Main photo is div.post-topper div.hero-wrap img. No visible author byline (meta author 'admin' and twitter 'Written by' only, not shown) on 147 of 147. No photo credit text on 147 of 147. Category from div.cats links.",
+ "ingredients": {
+  "scope": [
+   "div.the-post"
+  ],
+  "rows": ":is(h2,h3,h4):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4,h5):is(:-soup-contains('Steps'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('What I Use'), :-soup-contains('Equipment'), :-soup-contains('Tools')) ~ p):not(:has(> strong:only-child)), :is(h2,h3,h4):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,h5):is(:-soup-contains('Steps'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('What I Use'), :-soup-contains('Equipment'), :-soup-contains('Tools')) ~ ul) > li",
+  "headings": ":is(h2,h3,h4):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4,h5):is(:-soup-contains('Steps'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('What I Use'), :-soup-contains('Equipment'), :-soup-contains('Tools')) ~ p):has(> strong:only-child), :is(h2,h3,h4):-soup-contains('Ingredients') ~ :is(h3,h4,h5):not(:is(h2,h3,h4,h5):is(:-soup-contains('Steps'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('What I Use'), :-soup-contains('Equipment'), :-soup-contains('Tools')) ~ *):not(:-soup-contains('akes')):not(:-soup-contains('erves')):not(:-soup-contains('ield')):not(:-soup-contains('Steps')):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions'))",
+  "split_br": true,
+  "skip": "^\\s*[\\(\\{]?\\s*(?:makes|serves|yields?)\\b|^\\s*(?:gluten[- ]free|dairy[- ]free|grain[- ]free|vegan|vegetarian|paleo|keto)\\s*$|^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.the-post :is(h2,h3,h4):is(:-soup-contains('Steps'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method')) ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-topper div.hero-wrap img",
+    "div.the-post figure.wp-block-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.the-post figure.wp-block-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.the-post :is(h2,h3,h4):-soup-contains('Ingredients') ~ :is(p,h3,h4,h5,h6):is(:-soup-contains('serves'), :-soup-contains('makes'), :-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('yield'), :-soup-contains('Yield'))"
+   ],
+   "strip": "^\\s*[\\(\\{]\\s*|\\s*[\\)\\}]\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.the-post div.cats span[class]"
+   ],
+   "strip": "\\s*\\\\\\s*$",
+   "drop": "^Recipes$",
+   "many": true
+  }
+ }
+}

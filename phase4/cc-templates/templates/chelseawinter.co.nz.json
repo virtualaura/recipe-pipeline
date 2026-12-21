@@ -1,0 +1,59 @@
+{
+ "domain": "chelseawinter.co.nz",
+ "version": 1,
+ "notes": "WordPress blog, no recipe plugin, no JSON-LD on 53 of 53 pages. Ingredients are p elements inside div.entry-content with one row per <br>; multi-section recipes use one p per section with a <strong> first line as the section name (title case on older posts, upper case on newer ones). Method is plain p elements on older posts, or p elements with <br> headings or <br><br> steps on newer posts; those method lines are dropped by the skip regex (sentence lines), method section names stay as heading rows. The timing paragraph ('Serves 6 / Prep time – 15 minutes / Cooking time – ...') is skipped from rows and feeds servings and times; servings on 40 of 53 pages. Main photo is the featured image in article div.post-thumb; 3 of 53 pages show no recipe photo (div.post-thumb there holds only related-post widgets). Author is span.entry-author 'Written by Chelsea Winter' on 53 of 53. No image credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:has(br)",
+  "heading_regex": "^([A-Z][A-Z &'’/-]{2,}):?$",
+  "split_br": true,
+  "skip": "^(?=.{50,}).*(?:[.!]\\)?\\s*$|[.!]\\s+[A-Z(])|^[A-Z][a-z]+\\s+(?:the|a|an|in|into|on|for|until|to|with|it|them|all|over|together|up|out|off|well)\\s.{10,}[.!]\\)?\\s*$|^(?:Set|Chill|Rest|Soak)(?:ing)?(?: time)?\\s*[–:-]?\\s*\\d|^(?:Prep(?:aration)?(?: time)?|Cook(?:ing)?(?: time)?|Bake(?: time)?)\\s*[–:-]?\\s*\\d|^(?:Serves|Makes)\\s+\\d"
+ },
+ "method": {
+  "css": [
+   "div.entry-content p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author"
+   ],
+   "strip": "^Written by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves'):not(:-soup-contains('. '))",
+    "div.entry-content p:-soup-contains('Makes '):not(:-soup-contains('. '))"
+   ],
+   "strip": "^(?:(?!Serves|Makes )[\\s\\S])+|\\s+(?:Prep|Cook)[\\s\\S]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Prep '):not(:-soup-contains('. '))"
+   ],
+   "strip": "^[\\s\\S]*?Prep(?:aration)?(?: time)?\\s*[–:-]?\\s*|\\s+(?:Cook|Serves|Makes|Bake|Set|Chill)[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Cook '), :-soup-contains('Cooking time')):not(:-soup-contains('. '))"
+   ],
+   "strip": "^[\\s\\S]*?Cook(?:ing)?(?: time)?\\s*[–:-]?\\s*|\\s+(?:Prep|Serves|Makes)[\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "article div.post-thumb img.wp-post-image",
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

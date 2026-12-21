@@ -1,0 +1,68 @@
+{
+ "domain": "nutricia.co.uk",
+ "version": 1,
+ "notes": "Adobe AEM core components. 92 saved pages: 87 give rows, 5 give none (recipes.html listing, keto-chefs-corner, weaning article, nutrison-protein-shot product page, neocate-lcp-pasta-with-beef-and-vegetable-sauce with the recipe body absent from the saved HTML). Ingredients sit in a div.cmp-container whose direct div.title holds h2 'Ingredients**'; following div.text blocks hold p with br lines or ul li. Group headings are lines ending in a colon, in strong or plain. Servings, total time and category are in div.cmp-ct-highlights__item; beef-and-vegetable-dinner-with-neocate-junior prints the placeholders 'number', 'hrs/min' and 'Category:', which are dropped. Hero photo is in div.image.custom-aem-image-original-size; the salmon page has it in a plain div.image. Markers for author, recipe source, book and photo credit counted 0 of 92 pages.",
+ "ingredients": {
+  "scope": [
+   "div.cmp-container:has(> div.title h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.cmp-text p, div.cmp-text li",
+  "split_br": true,
+  "heading_regex": "^(.{2,60}):\\s*$",
+  "skip": "^\\s*\\*"
+ },
+ "method": {
+  "css": [
+   "div.cmp-container:has(> div.title h2:-soup-contains('Method')) div.cmp-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.cmp-title__text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.image.custom-aem-image-original-size img",
+    "div.image:not(.aem-GridColumn) img[src*='/is/image/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image.custom-aem-image-original-size img",
+    "div.image:not(.aem-GridColumn) img[src*='/is/image/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.cmp-ct-highlights__item:has(p.cmp-ct-highlights__item__title:-soup-contains('Servings')) p.cmp-ct-highlights__item__text"
+   ],
+   "drop": "^number$"
+  },
+  "total_time": {
+   "css": [
+    "div.cmp-ct-highlights__item:has(p.cmp-ct-highlights__item__title:-soup-contains('Total cooking time')) p.cmp-ct-highlights__item__text"
+   ],
+   "drop": "^hrs/min$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.cmp-ct-highlights__item:has(p.cmp-ct-highlights__item__title:-soup-contains('Category')) p.cmp-ct-highlights__item__text"
+   ],
+   "drop": "^Category:?$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

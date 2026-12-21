@@ -1,0 +1,59 @@
+{
+ "domain": "drapervalleyfarms.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD. Ingredients in table.ingredients-table, one tr[itemprop=ingredients] per row (amount td + name td). Group headings are single-cell rows such as 'Ingredients for Popovers'. Author div[itemprop=author] 'Draper Valley Farms', yield div[itemprop=recipeYield], cookTime time[itemprop=cookTime] in minutes.",
+ "ingredients": {
+  "scope": [
+   "table.ingredients-table"
+  ],
+  "rows": "tr[itemprop=ingredients]",
+  "heading_regex": "^((?:Ingredients )?for .{2,60}?|[A-Z][\\w'®&-]*(?: (?:[A-Z][\\w'®&-]*|and|&|with|of)){1,4}):?$"
+ },
+ "method": {
+  "css": [
+   "td[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.header"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[itemprop=recipeYield]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "li:has(img[src*='cook.png'])"
+   ],
+   "strip": "^Cook Time:\\s*",
+   "drop": "^(?:0+|N/?A)?\\s*(?:MINS?)?$"
+  },
+  "prep_time": {
+   "css": [
+    "li:has(img[src*='prep.png'])"
+   ],
+   "strip": "^Prep Time:\\s*",
+   "drop": "^(?:0+|N/?A)?\\s*(?:MINS?)?$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/recipe-images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

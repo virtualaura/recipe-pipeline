@@ -1,0 +1,60 @@
+{
+ "domain": "lericettedelcuore.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe post type, no JSON-LD. Ingredients in div.ingredients-list li, one li per section with <br> lines; method in div.directions ol li. Times and servings in div.recipe-meta. Author in div.author-detail. Photos in a carousel div.carousel-inner.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-list"
+  ],
+  "rows": "li",
+  "split_br": true,
+  "heading_regex": "^((?:Per|Ingredienti per)\\s.{2,60}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-title-wrap h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-detail"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta li:-soup-contains('Servizio')"
+   ],
+   "strip": "^\\s*Servizio\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta li:-soup-contains('Preparazione')"
+   ],
+   "strip": "^\\s*Tempo di Preparazione\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta li:-soup-contains('Cucina')"
+   ],
+   "strip": "^\\s*Tempo di Cucina\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.carousel-inner div.item.active img",
+    "div.carousel-inner img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "domain": "fortythieves.co.nz",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD. Ingredients are <p> blocks with <br> lines in the text-editor widget beside the INGREDIENTS heading; group headings are short lines ending in ':' or bold. Method beside the METHOD heading. Prep/Cook/Serves are label+value widget pairs; 'Recipe by: X' text widget is the visible author. og:image is the page hero photo.",
+ "ingredients": {
+  "scope": [
+   "div.e-con:has(> div.elementor-widget-heading:-soup-contains('INGREDIENT')) > div.elementor-widget-text-editor"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?)[A-Za-z][A-Za-z &'/-]{1,40}|[A-Za-z][A-Za-z &'/-]{1,40}(?=:)|[A-Za-z &'-]*(?:Ingredients|Topping|Filling|Base|Dressing|Icing|Glaze|Buttercream|Marinade|Layer|Crust|Frosting)s?):?$",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.e-con:has(> div.elementor-widget-heading:-soup-contains('METHOD')) > div.elementor-widget-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ],
+   "strip": "\\s+\\|\\s+.*$"
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-widget:-soup-contains('Recipe by'):not(:has(div.elementor-widget))"
+   ],
+   "strip": "^\\s*Recipe by\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "div.e-con:not(:has(div.e-con)):has(> div.elementor-widget:-soup-contains('Prep'))"
+   ],
+   "strip": "^\\s*Prep\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.e-con:not(:has(div.e-con)):not(:-soup-contains('Categories')):has(> div.elementor-widget:-soup-contains('Cook'))"
+   ],
+   "strip": "^\\s*Cook\\s*",
+   "drop": "^\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.e-con:not(:has(div.e-con)):has(> div.elementor-widget:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*",
+   "drop": "^\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-category-bubble-background a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

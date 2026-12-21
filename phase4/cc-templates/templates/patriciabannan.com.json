@@ -1,0 +1,111 @@
+{
+ "domain": "patriciabannan.com",
+ "version": 1,
+ "notes": "patriciabannan.com: custom CMS printing WP Recipe Maker (WPRM) markup; 121 pages, JSON-LD on 121, wprm on 121. Name is the page h1 (no .wprm-recipe-name on 5 of 5 probed). Rows li.wprm-recipe-ingredient; group headings h3.wprm-recipe-group-name on some pages (day-of-the-dead-hummus, winter-tabbouleh). Times and servings are span.wprm-recipe-details inside WPRM containers. Recipe photo .wprm-recipe-image img on 3 of 3 probed, fallback div.main-content > img. No byline, no .wprm-recipe-author on 5 of 5 probed; author_name only in the nav menu, so declared absent. Image credit as a 'Photo Credit:' paragraph in div.main-content on a few pages (count 'Photo' 4 of 121). Source as 'Recipe courtesy of' / 'adapted from' inside the method text on about 6 of 121.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.main-content h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-servings-container"
+   ],
+   "strip": "^\\s*Servings:\\s*|\\s*Print\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-custom-time-container"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.main-content > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.main-content > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.main-content p:-soup-contains('Photo Credit')"
+   ],
+   "strip": "^[\\s|]*Photo Credit:[\\s|]*|[\\s|]+$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-instruction-text p:is(:-soup-contains('courtesy of'), :-soup-contains('dapted from'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:[Cc]ourtesy of|[Aa]dapted from)\\s+|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

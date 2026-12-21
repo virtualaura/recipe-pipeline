@@ -1,0 +1,77 @@
+{
+ "domain": "gourmetsafari.com",
+ "version": 1,
+ "notes": "WordPress Cooked plugin on 468 of 468 pages. Rows are div.cooked-single-ingredient.cooked-ingredient span.cooked-ing-name; group headings are div.cooked-heading, taken as rows and tagged by heading_regex because one heading div holds a food (pulled-pork page). The list appears twice (entry-content and div.cooked-fsm on 467 of 468 pages); scope takes the cooked-fsm copy. Featured recipe image src is a lazy data: placeholder, so image_url comes from og:image. Author in span.cooked-author on sampled pages. Prep time on 228 of 468, cook time on 35, total time on 32.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-fsm div.cooked-recipe-ingredients:has(div.cooked-ingredient)",
+   "div.entry-content > div.cooked-recipe-ingredients:has(div.cooked-ingredient)"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient, div.cooked-single-ingredient.cooked-heading",
+  "heading_regex": "^(.{1,40}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.cooked-author"
+   ],
+   "strip": "^Author\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings"
+   ],
+   "strip": "^Yields\\s+|\\s*Servings\\s+Quarter.*$"
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s+"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s+"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s+"
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category"
+   ],
+   "strip": "^Category\\s+"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content",
+   "drop": "logo",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

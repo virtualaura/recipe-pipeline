@@ -1,0 +1,64 @@
+{
+ "domain": "auntruthskitchen.com",
+ "version": 1,
+ "notes": "Static Bootstrap pages, no JSON-LD (188 pages). Ingredients are table rows in section#ingredients; group headings are h2 inside the section besides the 'Ingredients:' h2 (potato-dough-knishes 'Dough:', PumpkinSwirls 'Cake Batter:'); some pages put an extra table in section#directions after a heading element (orange-kiss-me-cake 'Sugar Nut Topping:'). Servings in p.fw-bold, empty on 102 of 188 pages. No author byline on any page (count 'Author', 'Posted by', '>By ' = 0). Recipe photo inside div.col-md-9 on 3 pages only (lasagna, a-template); the header image homepage1.gif sits outside it. section#story names the contributor ('Recipe provided by X of the Y Chapter', 'credited to X'); section#prep 'Source:' names the book A Cook's Tour or Aunt Ruth's Recipe Collection.",
+ "ingredients": {
+  "scope": [
+   "div.col-md-9:has(> section#ingredients)"
+  ],
+  "rows": "section#ingredients tr, section#directions tr",
+  "headings": "section#ingredients h2:not(:-soup-contains('Ingredients:')), section#directions > :has(+ table)"
+ },
+ "method": {
+  "css": [
+   "section#directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mtop"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.fw-bold"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.col-md-9 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.col-md-9 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "section#story:is(:-soup-contains('Recipe provided by'), :-soup-contains('credited to')), section#prep:-soup-contains('Recipe Collection')"
+   ],
+   "strip": "^[\\s\\S]*?(?:Recipe provided by|credited to|Source:)\\s*|(?<=Chapter)[\\s\\S]*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "section#prep:-soup-contains('Cook’s Tour'), section#prep:-soup-contains(\"Cook's Tour\")"
+   ],
+   "strip": "^[\\s\\S]*?Source:\\s*|\\s+by\\s[\\s\\S]*$"
+  }
+ }
+}

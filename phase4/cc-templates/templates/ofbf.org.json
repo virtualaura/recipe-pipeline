@@ -1,0 +1,76 @@
+{
+ "domain": "ofbf.org",
+ "version": 1,
+ "notes": "WordPress custom post type ofbf_recipes, microdata, no JSON-LD on 341 of 341 pages. Ingredients are li[itemprop=ingredient] in ul.ingredients; group headings are rows ending in a colon ('Crust:') or 'For the squash' rows; '----' separator rows on 10 of 341 pages are dropped; plain headings without colon ('Red Coleslaw') stay untagged rows. Servings strong.ofbf-recipes-servings on 133+6+5 of 341 pages. 'Submitted by' author line on 12 of 341 pages, inside the directions. No times, no photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content.rec ul.ingredients"
+  ],
+  "rows": "li[itemprop=ingredient]",
+  "skip": "^[-_=*\\s]+$",
+  "heading_regex": "^(?:For (?:the )?(?=[a-z][a-z ]{0,30}$)|(?=[A-Za-z][^:\\d]{0,40}:$))([^:]+):?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content.rec span[itemprop=instructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.ofbf_recipes h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.ofbf_recipes img[itemprop=photo]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.ofbf_recipes img[itemprop=photo]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content.rec span[itemprop=instructions] p:-soup-contains('Submitted by')"
+   ],
+   "strip": "^.*?Submitted by\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content.rec span[itemprop=yield]",
+    "strong.ofbf-recipes-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section#tags span.tags-links a"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

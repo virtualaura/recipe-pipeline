@@ -1,0 +1,102 @@
+{
+ "domain": "dietsmealplan.com",
+ "version": 1,
+ "notes": "Two layouts. Old theme (107 of 120 pages carry span.theauthor): Mediavine Create card section.mv-create-card, groups div.mv-create-ingredient-group with heading div.mv-create-ingredient-group-header h4, byline span.theauthor in the post header plus a 'Written by:' box div.c-entry-meta on 52 of 120. New theme (13 pages): WPRM card, byline div.dmp-byline with 'Written by' and 'Medically reviewed by' rows. 4 pages have no card: a prose recipe under h2 'Ingredients' with h3 group headings and ul lists up to the next h2. 6 pages have no recipe (articles, food lists). section.dmp-sources lists scientific references, not a recipe origin.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "div.wprm-recipe-ingredients-container",
+   "div:has(> h2:-soup-contains-own('Ingredients'))"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li, li.wprm-recipe-ingredient, h2:-soup-contains-own('Ingredients') ~ ul:not(h2:-soup-contains-own('Ingredients') ~ h2 ~ ul) > li",
+  "headings": "div.mv-create-ingredient-group-header h4, .wprm-recipe-ingredient-group-name, h2:-soup-contains-own('Ingredients') ~ h3:not(h2:-soup-contains-own('Ingredients') ~ h2 ~ h3)"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "div.wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title",
+    "h2.wprm-recipe-name",
+    "h1.single-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single_post > header span.theauthor a, div.c-entry-meta a[href*='/author/']:not(:has(img)), div.dmp-byline span.dmp-byline__row:-soup-contains('Written by') a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card .mv-create-yield",
+    "span.wprm-recipe-servings"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image",
+    "div.wprm-recipe-image img",
+    "div.thecontent:has(h2:-soup-contains-own('Ingredients')) figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image",
+    "div.wprm-recipe-image img",
+    "div.thecontent:has(h2:-soup-contains-own('Ingredients')) figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep .mv-create-time-format",
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active .mv-create-time-format",
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional .mv-create-time-format",
+    "span.wprm-recipe-details.wprm-recipe-custom_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total .mv-create-time-format",
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card .mv-create-cuisine",
+    "span.wprm-recipe-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card .mv-create-category",
+    "span.wprm-recipe-course"
+   ],
+   "strip": "^Category:\\s*"
+  }
+ }
+}

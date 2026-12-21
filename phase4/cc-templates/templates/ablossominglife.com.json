@@ -1,0 +1,103 @@
+{
+ "domain": "ablossominglife.com",
+ "version": 1,
+ "notes": "ablossominglife.com: Kadence theme. WP Recipe Maker (WPRM) card on 106 of 113 English pages; adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient with a leading checkbox glyph (stripped); group headings .wprm-recipe-group-name. The other 7 pages are old posts with no card: 5 have a <strong>Ingredients</strong> label then a plain ul (rows) and an ol (method); 2 (e.g. frozen-hot-chocolate) have one p with a <b>Ingredients:</b> label and <br>-separated lines (split_br; the post title line stays as a row). Old-post photos: wp-image class, or photobucket-hosted img (frozen-hot-chocolate); Amazon ad pixels excluded. Image found on 112 of 113. Author 'Amy' printed in the card. WPRM times print the unit twice ('10 minutes minutes'); the repeated unit is stripped. Cuisine/course print 'none' on some pages (dropped). Equipment list sits outside the ingredient container. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :scope > *:has(strong:-soup-contains('Ingredients')) ~ ul > li, :scope > p:has(> b:-soup-contains('Ingredients'))",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "b.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes$|(?<=minute) minute$|(?<=hours) hours$|(?<=hour) hour$|(?<=mins) mins$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes$|(?<=minute) minute$|(?<=hours) hours$|(?<=hour) hour$|(?<=mins) mins$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes$|(?<=minute) minute$|(?<=hours) hours$|(?<=hour) hour$|(?<=mins) mins$|(?<=days) days$|(?<=day) day$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes$|(?<=minute) minute$|(?<=hours) hours$|(?<=hour) hour$|(?<=mins) mins$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "drop": "^(?i:none)$",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "drop": "^(?i:none)$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image-']",
+    "div.entry-content img:not([src*='amazon-adsystem'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

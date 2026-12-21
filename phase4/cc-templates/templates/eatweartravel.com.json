@@ -1,0 +1,83 @@
+{
+ "domain": "eatweartravel.com",
+ "version": 1,
+ "notes": "WordPress Indie theme with the FoodiePress recipe card; no JSON-LD on 121 pages. Ingredient rows are li inside div.ingredients-container on 118 of 121 pages; 3 pages are /ingredients/ tag listings with no card. Author printed as 'By Elena Sandor' in div.indie_author.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-container"
+  ],
+  "rows": "li",
+  "headings": "ul:has(> li[itemprop]) > li:not([itemprop])"
+ },
+ "method": {
+  "css": [
+   "div.instructions[itemprop=recipeInstructions]",
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title_post_standard"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.indie_author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.col-md-10 > img.wp-post-image",
+    "div.blog-post-single-content img.aligncenter, div.blog-post-single-content img[class*=wp-image-]",
+    "img.recipe-image[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.col-md-10 > img.wp-post-image[alt]:not([alt=''])",
+    "div.blog-post-single-content img.aligncenter[alt]:not([alt=''])",
+    "img.recipe-image[itemprop=image][alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "[itemprop=recipeCuisine]"
+   ]
+  }
+ }
+}

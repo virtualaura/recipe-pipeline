@@ -1,0 +1,102 @@
+{
+ "domain": "ovenspot.com",
+ "version": 1,
+ "notes": "ovenspot.com: WordPress (Kadence) with two recipe card plugins. WP Recipe Maker card (li.wprm-recipe-ingredient) on 123 of 159 pages; Mediavine Create card (div.mv-create-ingredients, ul.mv-create-ingredient-list li) on 23 of 159; 13 pages have neither (product guides, a category listing) and give no rows. Group headings: none seen in sampled cards; .wprm-recipe-group-name and h4 inside .mv-create-ingredient-group are declared. WPRM cards carry no time containers on 5 of 5 probed pages (times only in an article body list); Mediavine cards carry prep/active/total times, Category: and Cuisine: lines. Author: .wprm-recipe-author ('Michelle') on WPRM cards; Mediavine cards print no author, the page header byline span.author.vcard ('Michelle') is the fallback. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.mv-create-ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul.mv-create-ingredient-list > li",
+  "headings": ".wprm-recipe-group-name, .mv-create-ingredient-group h4"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.mv-create-instructions li, div.mv-create-instructions p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    ".mv-create-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "header.entry-header span.author.vcard a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    ".mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container .wprm-recipe-time",
+    ".mv-create-time-prep .mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container .wprm-recipe-time",
+    ".mv-create-time-active .mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".mv-create-time-additional .mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container .wprm-recipe-time",
+    ".mv-create-time-total .mv-create-time-format"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    ".mv-create-category"
+   ],
+   "strip": "^Category:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    ".mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.mv-create-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.mv-create-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

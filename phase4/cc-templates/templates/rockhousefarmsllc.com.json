@@ -1,0 +1,80 @@
+{
+ "domain": "rockhousefarmsllc.com",
+ "version": 1,
+ "notes": "Custom CMS (no recipe plugin). The recipe card is div.blog-post-text > div.recipe-print (a second print copy of the same div exists elsewhere in the page and is excluded). Ingredients are plain p elements, one per line on most pages and one p split by br on others, followed in the same div by the method as long prose paragraphs, sometimes after a '-' or 'Directions:' line. Lines ending in ':' are group headings ('Crumble topping:'); 'Ingredients:' and 'You Will Need:' are dropped. A 'Prep Time: | Cook Time: | Yields:' line outside the card appears on 11 of 54 pages; no 'Total Time' or 'Photo' text on any of the 54 pages. Author is the 'Meet Karah' box; category is the breadcrumb. Main photo is div.blog-post-img img (uploads/posts/cover_N).",
+ "ingredients": {
+  "scope": [
+   "div.blog-post-text > div.recipe-print"
+  ],
+  "rows": ":scope > p, :scope > ul > li, :scope > ol > li, :scope > ul > p, :scope > ol > p",
+  "split_br": true,
+  "row_strip": "^\\s*-\\s*(?=\\S)",
+  "heading_regex": "^(?!(?:Ingredients|You Will Need|For [^:]*You Will Need)\\s*:)([^:]{2,40}):\\s*$",
+  "skip_groups": "^(?:Directions|Instructions|Method)$",
+  "skip": "^\\s*-?\\s*$|^(?:Ingredients|You Will Need|For [^:]*You Will Need)\\s*:?\\s*$|^(?![\\d½¼¾⅓⅔])(?=.{100,})(?=.*[a-z)]\\.\\s+[A-Z]).*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-post-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.meetTheAuthor h2",
+    "section.meetTheAuthor h3",
+    "section.meetTheAuthor h4"
+   ],
+   "strip": "^Meet\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.blog-post-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-post-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.blog-post-title a:not(:first-of-type)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.blog-post-content :-soup-contains('Yields'):not(:has(*))"
+   ],
+   "strip": "^.*?Yields?\\s*:\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-post-content :-soup-contains('Prep Time'):not(:has(*))"
+   ],
+   "strip": "^.*?Prep Time\\s*:\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-post-content :-soup-contains('Cook Time'):not(:has(*))"
+   ],
+   "strip": "^.*?Cook Time\\s*:\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

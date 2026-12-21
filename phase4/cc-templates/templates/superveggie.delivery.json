@@ -1,0 +1,84 @@
+{
+ "domain": "superveggie.delivery",
+ "version": 1,
+ "notes": "Next.js site; 286 of 292 pages share one /recipes/ layout: article h1, p.italic 'From <book title>', div.aspect-video hero img, dl of dt/dd pairs (Prep, Cook, Total, Yield, Category, Cuisine), section with h2 'Ingredients' and ul > li rows (no group headings on sampled pages), a second div of key-ingredient chip links in the same section (excluded), section 'Instructions'. No person author printed; the italic line names a cookbook (recipe_book). 6 /recipes/ pages print no Ingredients section (e.g. ambali). One /blueprint/ page, one how-to page and /meals/ product pages use other layouts and are not covered.",
+ "ingredients": {
+  "scope": [
+   "article section.mb-8:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "section > ul > li"
+ },
+ "method": {
+  "css": [
+   "article section.mb-8:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article > h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article dl > div:has(> dt:-soup-contains('Yield')) > dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "article dl > div:has(> dt:-soup-contains('Prep')) > dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "article dl > div:has(> dt:-soup-contains('Cook')) > dd"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "article dl > div:has(> dt:-soup-contains('Total')) > dd"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "article dl > div:has(> dt:-soup-contains('Category')) > dd"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "article dl > div:has(> dt:-soup-contains('Cuisine')) > dd"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article div.aspect-video img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article div.aspect-video img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "article > p.italic span.font-medium"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

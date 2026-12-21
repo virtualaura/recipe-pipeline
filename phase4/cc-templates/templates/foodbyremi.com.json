@@ -1,0 +1,66 @@
+{
+ "domain": "foodbyremi.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Ingredients sit in nested tabs: Grams/Ounces outer, 1x/2x/3x inner; 6 rich-text lists per page; the first active pane (grams, 1x) is taken. Group headings are p > strong. Author 'Hi, I'm Remi' box on 150 of 150 pages; hero image img.recipe-hero_img on 150 of 150; no servings, image credit, source or book on 150 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients_wrapper div.w-tab-pane.w--tab-active div.w-tab-pane.w--tab-active div.w-richtext"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(> strong), h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   "div[class*=instruction] div.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.about_remi h3"
+   ],
+   "strip": "^Hi,?\\s+I['’]m\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.time-wrap"
+   ],
+   "drop": "^\\s*MINUTES\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-hero_img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-hero_img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

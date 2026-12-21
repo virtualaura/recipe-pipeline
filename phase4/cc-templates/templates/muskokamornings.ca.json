@@ -1,0 +1,91 @@
+{
+ "domain": "muskokamornings.ca",
+ "version": 1,
+ "notes": "Divi WordPress blog, no recipe plugin. Ingredients sit between an INGREDIENTS heading and an INSTRUCTIONS heading: plain entry-content paragraphs split at br, or Divi text modules with p or ul. No author on 20 of 20 sampled pages (p.post-meta prints categories only). Photo by, Photo credit, Photography, Image by and Credit on 0 of 98 pages; the 1 page with Photo: describes the pizza toppings. Recipe by, Recipe from, Adapted from, Reprinted and courtesy on 0 of 98 pages.",
+ "ingredients": {
+  "scope": [
+   "article.et_pb_post div.entry-content"
+  ],
+  "rows": "p:has(br):has(> :is(strong,b):is(:-soup-contains('INGREDIENTS'), :-soup-contains('Ingredients'))), :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('INGREDIENTS'), :-soup-contains('Ingredients')) ~ p:not(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTUCTIONS'))):not(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTUCTIONS')) ~ p), :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('INGREDIENTS'), :-soup-contains('Ingredients')) ~ ul:not(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTUCTIONS')) ~ ul) > li, :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTUCTIONS')) ~ p:has(br):-soup-contains(' mL)'), :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTUCTIONS')) ~ p:has(+ p:has(br):-soup-contains(' mL)'))",
+  "split_br": true,
+  "skip": "^(?:INGREDIENTS|Ingredients)\\s*:?\\s*$",
+  "heading_regex": "^(?:\\*(?=[A-Z][^\\d:]{1,40}:?\\s*$)|(?=[A-Z][^\\d:]{1,40}:\\s*$))((?!INGREDIENTS|Ingredients\\s*:)[A-Z][^\\d:]{1,40}?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTUCTIONS')) ~ ol",
+   "div.entry-content :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTUCTIONS')) ~ p:not(p:-soup-contains('Tip') ~ p):not(:-soup-contains('Tip'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.et_post_meta_wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Makes:')",
+    "div.entry-content p:-soup-contains('Serves:')",
+    "div.entry-content p:-soup-contains('Yield:')",
+    "div.entry-content p:-soup-contains('Makes ')"
+   ],
+   "strip": "^[\\s\\S]*?(?:Makes:?|Serves:|Yield:)\\s*|\\s*Serving Size[\\s\\S]*$",
+   "drop": "^(?:a|an|the|it|for|you|this)\\b"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^[\\s\\S]*?Prep Time:\\s*|\\s*(?:Cook Time|Total Time|Makes)[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^[\\s\\S]*?Cook Time:\\s*|\\s*(?:Total Time|Makes)[\\s\\S]*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Total Time:')"
+   ],
+   "strip": "^[\\s\\S]*?Total Time:\\s*|\\s*(?:Makes|Serves)[\\s\\S]*$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.et_post_meta_wrapper p.post-meta a[rel~='category']"
+   ],
+   "many": true
+  }
+ }
+}

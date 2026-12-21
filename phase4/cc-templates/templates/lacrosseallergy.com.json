@@ -1,0 +1,54 @@
+{
+ "domain": "lacrosseallergy.com",
+ "version": 1,
+ "notes": "Beaver Builder WordPress site, no recipe plugin. Recipe body is hand-written HTML in div.fl-html: h2 Ingredients, ul of li rows, h2 Instructions, ol. Group headings are li rows ending in a colon (INGREDIENTS: marker on 18 of 499 pages). Photo is the first img inside a p in div.fl-html, mostly a main-ingredient photo (2024/05 uploads); 29 of 499 pages show a food-group icon.gif instead, excluded. div.feat-img img is a success-story sidebar photo, not the recipe. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.fl-html:has(> h2:-soup-contains('Ingredient'))"
+  ],
+  "rows": "ul > li",
+  "heading_regex": "^\\s*([A-Za-z][A-Za-z &/,'-]{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.fl-html:has(> h2:-soup-contains('Ingredient')) ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fl-html:has(> h2:-soup-contains('Ingredient')) p img:not([src*='icon'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fl-html:has(> h2:-soup-contains('Ingredient')) p img:not([src*='icon'])[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fl-html em:-soup-contains('Yield')",
+    "div.fl-html em:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*(Yields?|Serves)[:\\s]*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "domain": "eatwholly.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 120 of 120 pages. 104 /recipe/ pages, 16 /product/ pages without a recipe card. Ingredients are li rows in div.ingredients.recipe-col; group headings are p children of that column (GARNISH, OPTIONAL GARNISH). Servings in p.servings, times in p.cook-times spans, photo img.recipe-preview. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients.recipe-col"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.directions.recipe-col"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-overview-col h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.servings"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p.cook-times span.time:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "p.cook-times span:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*Cook Time:\\s*|\\s*Total Time.*$"
+  },
+  "total_time": {
+   "css": [
+    "p.cook-times span.total-time"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-preview"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-preview"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

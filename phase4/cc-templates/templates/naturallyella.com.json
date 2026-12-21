@@ -1,0 +1,112 @@
+{
+ "domain": "naturallyella.com",
+ "version": 3,
+ "notes": "naturallyella.com: Oxygen theme, two recipe-card plugins. Tasty Recipes card on 479 of 694 pages, WP Recipe Maker (WPRM) card on 208 of 694; 7 pages are category listings ('recipe results' h1, og:title '... Archives') with no card. WPRM groups use .wprm-recipe-group-name; Tasty groups are h4 (and loose p) in the ingredients body. Author: Tasty card shows 'Author:' on most Tasty pages; WPRM card shows no author (0 of 3 probed). Image: og:image (post photo) first, because some Tasty card images are a site header graphic (simple-vegetable-egg-bake: header-spring2-150x150.png); the site logo og:image on listings is dropped. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li, p",
+  "headings": ".wprm-recipe-group-name, h4",
+  "heading_regex": "^([A-Za-z][A-Za-z &/-]{1,40}):$",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    ".tasty-recipes-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-author-name",
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container .wprm-recipe-time, .wprm-recipe-prep-time-container .wprm-recipe-time",
+    "span.wprm-recipe-details.wprm-recipe-prep_time",
+    ".tasty-recipes-prep-time"
+   ],
+   "strip": "\\s+(\\w+)(?=\\s+\\1$)",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container .wprm-recipe-time, .wprm-recipe-cook-time-container .wprm-recipe-time",
+    "span.wprm-recipe-details.wprm-recipe-cook_time",
+    ".tasty-recipes-cook-time"
+   ],
+   "strip": "\\s+(\\w+)(?=\\s+\\1$)",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container .wprm-recipe-time, .wprm-recipe-total-time-container .wprm-recipe-time",
+    "span.wprm-recipe-details.wprm-recipe-total_time",
+    ".tasty-recipes-total-time"
+   ],
+   "strip": "\\s+(\\w+)(?=\\s+\\1$)",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    ".tasty-recipes-category",
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    ".tasty-recipes-cuisine",
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".wprm-recipe-image img",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img",
+   "drop": "ne_logo|Ne-logo",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    ".tasty-recipes-image img",
+    ".oxy-stock-content-styles img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

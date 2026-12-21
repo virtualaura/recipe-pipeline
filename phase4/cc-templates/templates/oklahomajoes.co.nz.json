@@ -1,0 +1,77 @@
+{
+ "domain": "oklahomajoes.co.nz",
+ "version": 1,
+ "notes": "ASP.NET site, 104 pages: 103 recipes and 1 listing (/recipes, no rows). Ingredients in div#ctl00_ContentPlaceHolder1_ingredients: h3 group headings on 92 of 104 pages, p > strong headings where the ingredient block opens with strong on 5, br-separated lines in p, sometimes inside blockquote. Equipment and Tools groups are dropped; one row over 300 characters (a prose tip on beef-brisket-patties) is dropped. Method in div#ctl00_ContentPlaceHolder1_method. Main photo is a CSS background on div#ctl00_ContentPlaceHolder1_imagePanel; og:image carries the same file on the 2 pages compared, and the listing's og:image is the site share card, which the selector excludes. No image alt, because the photo is a background. Markers 'Photo by', 'Photo:', 'redit', 'Reprinted', 'ookbook', 'ecipe by', 'Written by' on 0 of 104 pages. inspect on 3 pages finds the site name only in the logo. Servings on 97 of 103 recipes.",
+ "ingredients": {
+  "scope": [
+   "div#ctl00_ContentPlaceHolder1_ingredients"
+  ],
+  "rows": "p:not(:has(> strong:only-child))",
+  "headings": "h3, p > strong:only-child",
+  "split_br": true,
+  "skip": "^.{301,}$",
+  "skip_groups": "^(?:Equipment|Tools(?:\\s*/\\s*Accessories)?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div#ctl00_ContentPlaceHolder1_method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#ctl00_ContentPlaceHolder1_title"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/Images/Recipes/Main/']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "dl:has(> dt:-soup-contains('Servings')) > dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "dl:has(> dt:-soup-contains('Prep')) > dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "dl:has(> dt:-soup-contains('Cook')) > dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#recipe a[href*='/recipes/category/']"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div#recipe-header p:is(:-soup-contains('ourtesy of'), :-soup-contains('recipe from'), :-soup-contains('Tattooed Butcher'))"
+   ],
+   "strip": "^.*?(?:[Cc]ourtesy of|recipe from|(?:Try|Learn) James',)\\s+|’s\\s.*$|\\s+uses\\s.*$|\\s*\\.\\s.*$|\\s*\\.$",
+   "many": true
+  }
+ }
+}

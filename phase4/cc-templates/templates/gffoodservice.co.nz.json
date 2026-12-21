@@ -1,0 +1,79 @@
+{
+ "domain": "gffoodservice.co.nz",
+ "version": 1,
+ "notes": "100 saved pages: 99 recipes, 1 listing (/recipes/breakfast/) with no recipe body. Main list is div.recipe-body__ingredient-group blocks with div.enable-checkboxes rows on 99 of 99 recipes; a titled heading appears on 27 of 99. Sub-recipe lists also sit inside the method: p rows under an underlined heading (swiss-rosti-melt, Basil Pesto) and ul under a plain Ingredients line (turkish-bread-pockets). Serves is a hero line on 22 of 99; a Makes line in the method fills servings on 4 more. Markers Photography, Credit, Adapted, Inspired by and courtesy occur on 0 of 100 pages. Author shows only in a title suffix (Tea Cakes / Sugar Buns By Antony, 1 of 99); the footer company name is not an author credit.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-body__container"
+  ],
+  "rows": "div.enable-checkboxes, div.recipe-body__method p:has(> strong > u) ~ p, div.recipe-body__method p:-soup-contains('Ingredients') + ul li",
+  "headings": "div.recipe-body__ingredient-list-title, div.recipe-body__method p:has(> strong > u), div.recipe-body__method p:-soup-contains('Ingredients'):has(+ ul)",
+  "skip": "^\\s*(?:\\d+\\.\\s|To prepare\\b)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-body__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-hero__title"
+   ],
+   "strip": "\\s+By\\s+[A-Z][a-z]+\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "h1.recipe-hero__title:-soup-contains(' By ')"
+   ],
+   "strip": "^.*\\sBy\\s+"
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-hero img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-hero img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "section.recipe-hero p:has(> strong:-soup-contains('Serves'))",
+    "div.recipe-body__method div.content > p:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*(?:Serves|Makes)\\s*:?\\s*",
+   "drop": ".{40,}"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-hero__duration",
+    "section.recipe-hero p:has(> strong:-soup-contains('Cook'))"
+   ],
+   "strip": "^\\s*Cook [Tt]ime\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.recipe-hero p:has(> strong:-soup-contains('Prep'))"
+   ],
+   "strip": "^\\s*Prep [Tt]ime\\s*:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.breadcrumbs a.breadcrumb-1"
+   ]
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "domain": "impactmagazine.ca",
+ "version": 1,
+ "notes": "No known platform by fingerprint, no recipe plugin, 89 saved pages, 87 with rows. Ingredients sit in div.td-post-content: ul li on 68 of 89 pages; the other recipes use one p per line, p split at br, or wp-block-columns after an INGREDIENTS paragraph. Group headings are p > strong, li > strong, or 'For the X' lines inside a br paragraph. Hero image is div.td-post-featured-image or the full-screen header img.td-backstretch; image_url filled 87 of 87. The iPad issue-cover image is a promo, not a recipe photo. No rows on 2 pages without a recipe: how-to-beat-those-potato-chip-cravings and the-perfect-wine-pairing. Servings filled on 81 of 87. Image credit only in the hero figcaption, 8 of 87. Book notices use 'Excerpted from' or 'Recipe from'.",
+ "ingredients": {
+  "scope": [
+   "div.td-post-content:not(:-soup-contains('The key to a great pairing'))"
+  ],
+  "rows": "ul li, p:-soup-contains('INGREDIENTS') ~ p:-soup-contains('•'), p:-soup-contains('INGREDIENTS') ~ p:not(:is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTIONS'))):not(:is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTIONS')) ~ p), p:-soup-contains('INGREDIENTS') ~ div.wp-block-columns p:not(:is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTIONS'))):not(:is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTIONS')) ~ p)",
+  "headings": "p:has(> strong):not(:has(> br)):not(:-soup-contains('Serves')):not(:-soup-contains('Makes')):not(:-soup-contains('Prep')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('DIRECTIONS')), li:has(> strong:only-child):not(:-soup-contains('INGREDIENTS'))",
+  "split_br": true,
+  "heading_regex": "^(For\\s+(?:the\\s+)?[A-Z][^,\\d]*?):?$",
+  "skip": "^INGREDIENTS$",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "div.td-post-content ol",
+   "div.td-post-content p:-soup-contains('DIRECTIONS') ~ p",
+   "div.td-post-content p:-soup-contains('Directions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.td-post-author-name a",
+    "div.td-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.td-post-content p:-soup-contains('Serves')",
+    "div.td-post-content p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?=\\b(?:Serves|Makes)\\b)|\\s*INGREDIENTS.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.td-post-content p:-soup-contains('Prep Time')",
+    "div.td-post-content p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep [Tt]ime\\s*[–:—-]*\\s*|\\s*(?:(?:Total|Cook|Bake|Baking|Chill|Chilling|Freeze|Refrigeration)\\w* [Tt]imes?|Serves|Makes|INGREDIENTS).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.td-post-content p:-soup-contains('Cook Time')",
+    "div.td-post-content p:-soup-contains('Cook time')"
+   ],
+   "strip": "^.*?Cook [Tt]imes?\\s*[–:—-]*\\s*|\\s*(?:(?:Total|Prep|Bake|Baking|Chill|Chilling|Freeze|Refrigeration)\\w* [Tt]imes?|Serves|Makes|INGREDIENTS).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.td-post-content p:-soup-contains('Total Time')",
+    "div.td-post-content p:-soup-contains('Total time')"
+   ],
+   "strip": "^.*?Total [Tt]ime\\s*[–:—-]*\\s*|\\s*(?:(?:Cook|Prep|Bake|Baking|Chill|Chilling|Freeze|Refrigeration)\\w* [Tt]imes?|Serves|Makes|INGREDIENTS).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.td-post-featured-image img.entry-thumb",
+    "div#td-full-screen-header-image img.td-backstretch",
+    "div.td-post-content figure.wp-block-image img:not([src*='iPad']):not([src*='ipad'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.td-post-featured-image img.entry-thumb"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.td-post-featured-image figcaption:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photos?\\s*(?:by|credit)?\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.td-post-content p:-soup-contains('Excerpted from')",
+    "div.td-post-content p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^.*?(?:Excerpted|Recipe) from\\s+|\\s+by\\s+.*$|\\.\\s*Copyright.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

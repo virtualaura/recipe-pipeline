@@ -1,0 +1,55 @@
+{
+ "domain": "thefishpeopleshop.co.uk",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 65 of 65 pages. Recipe text in div.articleWrap.pageContent: 'Ingredients:' p, then ul/li rows (or one p with <br> rows on arbroath-smokie-fish-cakes), then a 'Method' p and a method ul. Eggs-royale and smoked-salmon-crepes nest sub-lists in li 'For the ...' (sub-heading is a bare text node, not captured). Sour-thai-salad uses one p per ingredient between 'INGREDIENTS' and 'METHOD' and is the only page with 'Serves' (1 of 65). Recipe photo is img /uploads/images/cms/news_large/ on 63 of 63 recipe pages; og:image is a shop product image, not used. No author, image credit or times shown. /blog is a listing with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.articleWrap.pageContent"
+  ],
+  "rows": "div.articleWrap > ul:not(:is(h2,h3,h4,p):-soup-contains('Method') ~ ul) li:not(:has(li)), div.articleWrap > p:-soup-contains('Ingredients') ~ p:has(br):not(:is(h2,h3,h4,p):-soup-contains('Method') ~ p), div.articleWrap > p:-soup-contains('INGREDIENTS') ~ p:not(p:-soup-contains('METHOD') ~ p):not(:-soup-contains('METHOD'))",
+  "headings": "div.articleWrap > p:has(> strong:only-child):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Method')):not(:-soup-contains('METHOD'))",
+  "skip": "^(?:Method|Ingredients):?$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.articleWrap.pageContent"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pageTitle"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.newsArticlePageWrap img[src*='/cms/news_large/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.newsArticlePageWrap img[src*='/cms/news_large/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.articleWrap > p:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

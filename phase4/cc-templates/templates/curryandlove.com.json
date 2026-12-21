@@ -1,0 +1,91 @@
+{
+ "domain": "curryandlove.com",
+ "version": 1,
+ "notes": "Custom (no plugin) site with three recipe layouts. Layout A (47 of 157 pages, ingredients-segment-list): div.ingredients-segment has a heading element ('For the ...') and a list whose child divs alternate amount div / name div (span.ingredient-name); imperial and metric amounts both printed; servings and times in ul.recipe-metadata; method under h2 'instructions'. Layout B (92 pages, div.ingredients-title-section): flat sibling p elements with <br> lines, group headings as p > strong ('For the tofu'), then a div 'Instructions' and method p/ul. Layout C (17 pages, div#lt-recipe): ul.recipe-ingredients li[itemprop=recipeIngredient], visible 'By: Klara Avsenik' (span[itemprop=author]), div.servings/prep-time/cook-time/total-time. Layouts A and B print no author (meta author 'Curryandlove' only). Layout B prints no servings or times ('erving' absent on 91 of 92 B pages). Layout A amount divs are not joined to rows (amounts span several source lines and prefix would keep only the last line), so A rows carry the food name only. Layout B rows split at source newlines inside a p, so amount and food can land on separate rows. 3 article pages (e.g. plant-based-milk-101) and 1 index page (/sl/indeks-receptov/) have no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients",
+   "div#lt-recipe ul.recipe-ingredients",
+   ":has(> div.ingredients-title-section)"
+  ],
+  "rows": "div.ingredients-segment-list > div:has(span.ingredient-name), li[itemprop=recipeIngredient], div.ingredients-title-section ~ p:not(div.ingredients-title-section ~ div:-soup-contains('Instructions') ~ p)",
+  "headings": "div.ingredients-segment > :not(div.ingredients-segment-list), div.ingredients-title-section ~ p:not(:has(br)):has(> strong:only-child:is(:-soup-contains('For '), :-soup-contains('for '))):not(div.ingredients-title-section ~ div:-soup-contains('Instructions') ~ p)",
+  "split_br": true,
+  "continuation": "^\\("
+ },
+ "method": {
+  "css": [
+   "div.section:has(> div > h2:-soup-contains('nstructions'))",
+   "div#lt-recipe div.col-md-7",
+   "div.ingredients-title-section ~ div:-soup-contains('Instructions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title-post",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#lt-recipe p.recipe-author span[itemprop=author]",
+    "div#lt-recipe p.recipe-author"
+   ],
+   "strip": "^By:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.post-preview-container.large picture.preview-image img"
+   ],
+   "take": "attr:alt",
+   "drop": "^$"
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-metadata > li:-soup-contains('serving')",
+    "div#lt-recipe div.servings"
+   ],
+   "strip": "^(?:serving|Servings)\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-metadata > li:-soup-contains('prep time')",
+    "div#lt-recipe div.prep-time"
+   ],
+   "strip": "^(?:prep time|Prep)\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-metadata > li:-soup-contains('cookin')",
+    "div#lt-recipe div.cook-time"
+   ],
+   "strip": "^(?:cookin'? time|Cook)\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-metadata > li:-soup-contains('total')",
+    "div#lt-recipe div.total-time"
+   ],
+   "strip": "^(?:total|Total)\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.categories-grid a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "domain": "mossyoak.com",
+ "version": 1,
+ "notes": "Drupal blog, no JSON-LD on 133 of 133 pages. Recipe is free text in div[property='schema:text'] (18 such divs per page, only the one in div#block-mossyoak-2017-content is the article). Ingredients are ul > li on most pages; group labels are p > strong ('Gravy:'), h3 sub-recipe names followed by a bare 'Ingredients:' label (dove-chorizo-stuffed-jalapenos), or li lines ending in ':' (heading_regex). Zane Dearien / Joe Denomme pages have no ul and one p per ingredient after an 'Ingredients' label (al-pastor-boar-shoulders, fish-sticks-recipe-southern-fried); method rows there are dropped by skip_groups 'Procedure|Process'. Some pages hold all rows in one <br>-split p inside a li (smoked-salmon-spread). Byline is the body's p > em ('Name | Site'); no servings, credits or times as fields. Image: og:image on 101 of 133 pages, else the first non-logo inline image. 4 of 133 sampled pages are non-recipe articles with no rows.",
+ "ingredients": {
+  "scope": [
+   "div#block-mossyoak-2017-content article div[property='schema:text']"
+  ],
+  "rows": "ul > li, div[property='schema:text']:not(:has(ul > li)) > :is(h2,h3,h4,p):-soup-contains('Ingredients') ~ p",
+  "headings": "p:has(> strong):not(:has(a)):not(:-soup-contains('Ingredients'):not(:-soup-contains(' Ingredients'))), h2, h3, h4",
+  "heading_regex": "^([A-Z][A-Za-z' &-]{1,40}):$",
+  "skip_groups": "^(?:Procedure|Process|Directions|Instructions|Method|Preparation|Package Contents)\\b",
+  "skip": "^Serves\\s+\\d",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div#block-mossyoak-2017-content article div[property='schema:text'] > ol, div#block-mossyoak-2017-content article div[property='schema:text'] > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#block-mossyoak-2017-content article div[property='schema:text'] > p > em",
+    "div#block-mossyoak-2017-content article div[property='schema:text'] > p:first-of-type > a:only-child > em:only-child"
+   ],
+   "strip": "^\\s*(?:(?:Recipe|Article|Photos?|Story)\\s+)?(?:provided\\s+)?by\\s+|\\s*[|,].*$",
+   "drop": "^(?:Originally|Published|Reprinted|Photo|Image)\\b|https?://"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div#block-mossyoak-2017-content article div[property='schema:text'] img:not([src*='Logo']):not([src*='logo'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div#block-mossyoak-2017-content article div[property='schema:text'] img:not([src*='Logo']):not([src*='logo'])"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div#block-mossyoak-2017-content article div[property='schema:text'] p:-soup-contains('recipe from')"
+   ],
+   "strip": "^.*?\\brecipe from\\s+|\\s*[.,!;].*$",
+   "many": true
+  }
+ }
+}

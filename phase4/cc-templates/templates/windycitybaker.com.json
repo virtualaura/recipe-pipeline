@@ -1,0 +1,92 @@
+{
+ "domain": "windycitybaker.com",
+ "version": 1,
+ "notes": "windycitybaker.com: WP Recipe Maker card on 84 of 86 pages (wprm-recipe-ingredients-container); /recipes/ is a listing and first-published-pound-cake-recipe-from-1747 has no WPRM card. Ingredient groups .wprm-recipe-group-name inside the ingredients container on most pages. No .wprm-recipe-author on 86 of 86 pages and no post byline; 'Sara Jelinek' only in meta author, so author is declared absent. Recipe photo .wprm-recipe-image img on the 84 card pages. Time containers on 51 of 86 pages. No image credit. recipe_book from WPRM notes 'adapted from ... in BOOK' (e.g. brioche-hamburger-buns, gluten-free-chocolate-cake); the h1 name fallback is limited to pages with a WPRM ingredients container.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "article:has(.wprm-recipe-ingredients-container) h1.entry-title"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    ".wprm-recipe-notes :is(p, span, div, li):-soup-contains-own('dapted from'):-soup-contains-own(' in ')"
+   ],
+   "strip": "^.*?dapted from\\s.*?\\sin\\s+(?:the\\s+(?=[a-z]))?(?:[A-Z][\\w.]+(?:\\s[A-Z][\\w.]+)*[’']s\\s+(?=The\\s))?|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

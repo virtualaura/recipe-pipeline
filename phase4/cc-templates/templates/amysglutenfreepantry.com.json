@@ -1,0 +1,71 @@
+{
+ "domain": "amysglutenfreepantry.com",
+ "version": 1,
+ "notes": "Old custom WordPress theme, no JSON-LD and no recipe plugin (422 of 422 pages). Each recipe is freeform inside div.entry-content: intro p, a meta p (Prep time / Total time / Yield, br-separated; 'YIeld' typo on some pages), ingredient p elements with br-separated lines, then an ol method (sometimes inside a div). Rows are the p elements after the meta p and before the ol; on pages with no ol (pbj-lunch) all p after the meta p. Group headings are 'For the crust:' lines inside the ingredient p (6 pages contain 'For the '). Byline: none shown; the site name appears only in title, og:site_name and the logo image (no alt), so author_name is absent. 65 of 422 pages are /attachment/ image pages and about 21 are non-recipe posts; both give no rows. Photo: the first img directly in div.entry-content, 235 of 235 recipe pages in a 300-page try.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:-soup-contains('ield:', 'time:', 'Time:', 'Serves', 'Makes') ~ p:has(~ ol, ~ div ol), p:-soup-contains('ield:', 'time:', 'Time:', 'Serves', 'Makes') ~ p:not(ol ~ p, div:has(ol) ~ p):not(:has(~ ol, ~ div ol))",
+  "split_br": true,
+  "heading_regex": "^((?:For|To make) (?:the )?[^,.]{2,40}?):?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('ield:')"
+   ],
+   "strip": "(?i)^.*?yield:\\s*|\\s*(special|prep time|total time|cook time)\\b.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('otal time:')"
+   ],
+   "strip": "(?i)^.*?total time:\\s*|\\s*(special|prep time|yield|cook time|serves)\\b.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('rep time:')"
+   ],
+   "strip": "(?i)^.*?prep time:\\s*|\\s*(special|total time|yield|cook time|serves)\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content > img[src*='/wp-content/uploads/']",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content > img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cat-links a"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

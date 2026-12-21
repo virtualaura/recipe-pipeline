@@ -1,0 +1,73 @@
+{
+ "domain": "riolunaorganic.com",
+ "version": 1,
+ "notes": "Rio Luna brand theme, 106 English pages, JSON-LD on 0 of 106. Ingredients in div.medium-4 ul inside section.entry-content, method in div.directions ol.",
+ "ingredients": {
+  "scope": [
+   "section.entry-content div.medium-4"
+  ],
+  "rows": "ul li",
+  "heading_regex": "^([^:]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.entry-content div.directions ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title-container h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.meal-single [style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*url\\(['\"]?|['\"]?\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-notes p:-soup-contains('developed by')"
+   ],
+   "strip": "^.*?developed by\\s+|\\.\\s.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.info p:has(span:-soup-contains('Makes'))"
+   ],
+   "strip": "^Makes:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.info p:has(span:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.info p:has(span:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^Cook Time:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.title-container div.cat a:not([href='/recipes'])"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-notes p:-soup-contains('featured on')"
+   ],
+   "strip": "^.*?featured on\\s+|\\.\\s.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

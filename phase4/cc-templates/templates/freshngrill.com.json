@@ -1,0 +1,69 @@
+{
+ "domain": "freshngrill.com",
+ "version": 1,
+ "notes": "Next.js site; every page renders the recipe twice (mobile div.lg:hidden and desktop aside), so the ingredient scope takes the first copy. Group headings are h3 per group div. No visible byline on 174 of 175 pages (author only in meta and JSON-LD), so author_name is declared absent. No image credit, cuisine or category shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.lg\\:hidden div.space-y-6",
+   "aside div.space-y-6"
+  ],
+  "rows": "ul.space-y-1 > li",
+  "headings": "div.space-y-6 > div > h3"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "header span.flex.items-center:-soup-contains('serving')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header img.object-cover",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "header img.object-cover"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> p:-soup-contains-own('Prep'))"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> p:-soup-contains-own('Cook'))"
+   ],
+   "strip": "^Cook\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div:has(> p:-soup-contains-own('Total'))"
+   ],
+   "strip": "^Total\\s*"
+  }
+ }
+}

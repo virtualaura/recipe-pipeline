@@ -1,0 +1,91 @@
+{
+ "domain": "cicili.tv",
+ "version": 1,
+ "notes": "Two layouts. 63 of 159 pages carry a WPRM card (div.wprm-recipe-container); the rest print the recipe in div.entry-content as <p><strong>Ingredients:</strong><br/>line<br/>...</p> or one <p><strong>For the X:</strong> block per group, followed by an 'Instructions' heading (h2 or p). Older posts print plain <br/> ingredient paragraphs with no heading. Byline 'By CiCi Li' in header.entry-header on all pages; featured photo in div.featured-media-section.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > p:has(> br):not(:has(iframe)):not(:-soup-contains('time:', 'Time:')):has(~ :-soup-contains('Instructions', 'Directions')), div.entry-content:not(:has(> :-soup-contains('Instructions', 'Directions'))) > p:has(> br):not(:has(iframe)):not(:-soup-contains('time:', 'Time:'))",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^(?!Ingredients\\s*:)((?:Ingredients\\s+for\\s+|For\\s+)?[A-Z][^:]{0,40}?)\\s*:\\s*$",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content:not(:has(div.wprm-recipe-container)) > :-soup-contains('Instructions', 'Directions') ~ :not(:-soup-contains('Tips &', 'Tips and', 'Tips:')):not(:-soup-contains('Tips &', 'Tips and', 'Tips:') ~ *)",
+   "div.entry-content:not(:has(div.wprm-recipe-container)):not(:has(> :-soup-contains('Instructions', 'Directions'))) > p:has(> br) ~ p:not(:has(br))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "header.entry-header a[href*='/author/']"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings",
+    "div.entry-content > p:-soup-contains('Serv'):-soup-contains('time')"
+   ],
+   "strip": "^.*?Serv\\w*\\s*:\\s*|\\s*(?:Prep|Cook|Total|Rest|Marinat\\w*)\\s+time.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.featured-media-section img.wp-post-image",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-media-section img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container",
+    "div.entry-content > p:has(> strong:-soup-contains('Prep time'))"
+   ],
+   "strip": "^.*?Prep\\s+time\\s*:\\s*|\\s*(?:Cook|Total|Rest|Marinat\\w*)\\s+time.*$"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container",
+    "div.entry-content > p:has(> strong:-soup-contains('Cook time'))"
+   ],
+   "strip": "^.*?Cook\\s+time\\s*:\\s*|\\s*(?:Prep|Total|Rest|Marinat\\w*)\\s+time.*$"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container"
+   ],
+   "strip": "^\\s*Total\\s+Time\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-course"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

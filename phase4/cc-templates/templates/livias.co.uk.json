@@ -1,0 +1,68 @@
+{
+ "domain": "livias.co.uk",
+ "version": 1,
+ "notes": "Two layouts: Shopify /blogs/recipes/ (212 of 277 pages have div.ingredientHolder; rows in li, often comma-joined or <br>-joined in one li, h3 group headings) and WordPress /recipe/ (59 pages with ul.ingredients-list li.ingredients-name and h4.group-title). Recipe photo is a CSS background-image (Shopify main > div, WordPress div.thumbnail-image). No JSON-LD, no author, no servings field.",
+ "ingredients": {
+  "scope": [
+   "div.ingredientHolder ul",
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4.group-title",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.Method div.methodPoints",
+   "div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1.txtInputColor.text-4xl.text-center",
+    "article header h3.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-post-image div.thumbnail-image[style*='background-image']",
+    "main > div[style*='/cdn/shop/articles']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?(?://(?=https?:))?|['\"]?\\)[^)]*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": []
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.timeHolder p:-soup-contains('Prep:')",
+    "div.prep-cook-wrapper:has(> div.prep-cook-label:-soup-contains('prep')) > div.prep-cook-value"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.timeHolder p:-soup-contains('Cook:')",
+    "div.prep-cook-wrapper:has(> div.prep-cook-label:-soup-contains('cook')) > div.prep-cook-value"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.timeHolder p:-soup-contains('Total:')",
+    "div.total-wrapper div.total-time"
+   ],
+   "strip": "^Total:\\s*"
+  }
+ }
+}

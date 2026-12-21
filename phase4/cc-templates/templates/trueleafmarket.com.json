@@ -1,0 +1,68 @@
+{
+ "domain": "trueleafmarket.com",
+ "version": 1,
+ "notes": "Shopify blog in two layouts: trueleafmarket.com (Hydrogen, div.blog-container) and store.trueleafmarket.com (theme, article.rte). Both share the recipe body: div.intl-shipping.row with column divs holding h2 'Ingredients' (or 'Soup Ingredients' / 'Noodle Ingredients') and ul li rows, h3 sub-headings ('Sauce Ingredients'), and a 'Tools:' column. No JSON-LD on 53 of 53 pages. 6 article pages (oatmeal) carry inline 'Ingredients:' prose and no card. No servings or times shown.",
+ "ingredients": {
+  "scope": [
+   "div.intl-shipping.row:has(> div > :is(h2, h3):-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "h2, h3",
+  "skip_groups": "^(?:Tools|Equipment)"
+ },
+ "method": {
+  "css": [
+   "div.intl-shipping.row:has(> div > :is(h2, h3):-soup-contains('Instructions'))",
+   "div.intl-shipping.row:has(> div > :is(h2, h3):-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title",
+    "div.blog-container h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name",
+    "div.blog-container > div:nth-child(2) p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.blog-container img[src*='/articles/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-container img[src*='/articles/']"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.intl-shipping.row p:has(> strong:-soup-contains('Yield'))"
+   ],
+   "strip": "^Yields?\\s*:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

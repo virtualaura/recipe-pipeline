@@ -1,0 +1,54 @@
+{
+ "domain": "meadowfresh.co.nz",
+ "version": 1,
+ "notes": "Custom CMS. 85 of 87 saved pages are recipes under /recipes/; 2 are /products/ pages with no div.recipe-ingredients and give no rows. Ingredients sit in div.recipe-ingredients div.wysiwyg as ul > li or as p split at br, sometimes mixed on one page. Group headings are h3 (loaded-potato-soup) or h5 (annie-bastows cake), or a strong line inside a row element (p, or li on the layer cake page), matched by heading_regex with an exact list of the heading texts found by probing. No byline or credit marker on any of 87 pages; 'Makes' on 1 of 87 pages, in p.introduction; no 'Serves' or 'serves' on any page.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.wysiwyg"
+  ],
+  "rows": "ul > li, p:not(.section-title)",
+  "headings": "h3, h5",
+  "split_br": true,
+  "skip": "^Ingredients:?$",
+  "heading_regex": "^((?:SPICED CREAM CHEESE ICING|Herby Yoghurt Sauce|Yoghurt Sauce|Pink Raspberry Layer|Original Layer|Basic Porridge|Porridge|Stewed Apple|Toppings?|Icing|Caramalised Banana|Blueberry Compote|Salad|Chicken & Rice|Pastry|Filling|Glaze|Syrup|Cake|Tropical Frozen Yoghurt|Mixed Berry Frozen Yoghurt|Nacho Chips|Optional add-ins)):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method div.wysiwyg"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.split-hero--details h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.split-hero--image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.introduction:-soup-contains('Makes')"
+   ],
+   "strip": "^[\\s\\S]*\\*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.split-hero--time"
+   ]
+  }
+ }
+}

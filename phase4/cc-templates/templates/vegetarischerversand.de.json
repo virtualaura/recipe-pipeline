@@ -1,0 +1,81 @@
+{
+ "domain": "vegetarischerversand.de",
+ "version": 1,
+ "notes": "Magento shop. 98 saved pages: 23 recipe product pages (div.product-shop, div#product_description), 75 category listings with no rows. Ingredients sit in div#product_description div.std before the Zubereitung label, either as ul > li or as one p split at br. Markers Autor, Foto, copyright, Bildquelle, Zubereitungszeit, Kochzeit, Vorbereitung: 0 of 23 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div#product_description div.std"
+  ],
+  "rows": "ul:not(:-soup-contains('Zubereitung') ~ ul) > li, p:has(br):not(li p):not(:-soup-contains('Zubereitung')):not(:-soup-contains('Zubereitung') ~ p), p:has(br):-soup-contains('Zutaten'):-soup-contains('Zubereitung')",
+  "headings": "p:-soup-contains('Zutaten für den', 'Zutaten für die', 'Zutaten für das'):not(:has(br))",
+  "split_br": true,
+  "heading_regex": "^(Dressing|Salate)$",
+  "row_strip": "^\\s*[•·]\\s*",
+  "skip": "^(?:Das Rezept ist für .*|Zutaten(?: für .*)?:?|Zubereitung:?|Dieses Gericht .*mahlzeit)$"
+ },
+ "method": {
+  "css": [
+   "div#product_description div.std :-soup-contains('Zubereitung') ~ :is(ul, p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.product-name h1"
+   ],
+   "strip": "^\\s*Rezept:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.product-img-box img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.product-img-box img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div#product_description div.std strong:-soup-contains('Person', 'Portion')",
+    "div#product_description div.std p:-soup-contains('Personen', 'Portionen')",
+    "div.short-description div.std:-soup-contains('Personen', 'Portionen')"
+   ],
+   "strip": "^.*?für\\s+|\\.?\\s*(?:Zutaten.*)?$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

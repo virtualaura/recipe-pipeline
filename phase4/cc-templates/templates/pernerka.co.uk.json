@@ -1,0 +1,56 @@
+{
+ "domain": "pernerka.co.uk",
+ "version": 1,
+ "notes": "WordPress theme without recipe plugin or JSON-LD. Ingredients in div.recipe-text: h3 'Ingredients', h3 group headings, ul > li rows, then h3 'Tips and tricks' with p or li. Method in div.col-xlg-7 under h3 'Procedure'. Hero photo is a div#front background; og:image carries the same file. div.recipe-meta holds portions, difficulty, minutes.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-text"
+  ],
+  "rows": "li, p",
+  "headings": "h3",
+  "skip_groups": "(?i)tips|trick|note"
+ },
+ "method": {
+  "css": [
+   "section#content div.col-xlg-7"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#front h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta > div:has(> span:-soup-contains('portions'))"
+   ],
+   "strip": "\\s*portions\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta > div:has(> span:-soup-contains('min.'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

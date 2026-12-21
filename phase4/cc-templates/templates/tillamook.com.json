@@ -1,0 +1,69 @@
+{
+ "domain": "tillamook.com",
+ "version": 1,
+ "notes": "Next.js CSS-module site. Recipe card: div[class*=d3EDVW__ingredients] holds group heading p tags (direct children) and li[itemprop=ingredients] rows; fractions split into spans. Author 'By: X' in Hero creators div, absent on Tillamook-own recipes. Servings 'serves N' in d3EDVW__info. Product pages (/products/) have no ingredient card.",
+ "ingredients": {
+  "scope": [
+   "div[class*=d3EDVW__ingredients]"
+  ],
+  "rows": "li[itemprop=ingredients]:not(:has(li))",
+  "headings": "div[class*=d3EDVW__ingredients] > p, li[itemprop=ingredients]:has(li) > p"
+ },
+ "method": {
+  "css": [
+   "li[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[class*=Lockup]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*=lxDNyq__creators] a",
+    "div[class*=lxDNyq__creators]"
+   ],
+   "strip": "^By:\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[class*=d3EDVW__info] span:-soup-contains('serves')"
+   ],
+   "strip": "^serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div[class*=d3EDVW__info] span[class*=d3EDVW__infoText]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[class*=Slideshow][class*=isActive]",
+    "img[class*=Slideshow]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[class*=Slideshow][class*=isActive]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "[class*=Lockup][class*=eyebrow]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

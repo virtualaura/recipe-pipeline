@@ -1,0 +1,49 @@
+{
+ "domain": "oliveoilsfromspain.org",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 404 of 404 pages. Ingredients are li rows in div.receta-single div.ingredientesReceta; group headings are p or h-tags ('For the mojo sauce') on pages with groups (95 of 404 contain 'For the'). Method in div.elaboracionReceta. Title in h1 inside div.categoria-header-recetas. Servings in span.dificultad 'Nº de raciones: N'. One unlabelled duration in span.tiempo, taken as total_time. Hero photo is the og:image file shown in div.col-md-8; older pages show only /sites/default/files images there, og:image still names the recipe photo. No author or photo credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.receta-single div.ingredientesReceta"
+  ],
+  "rows": "li",
+  "headings": "h2, h3, h4, h5, p"
+ },
+ "method": {
+  "css": [
+   "div.receta-single div.elaboracionReceta"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.categoria-header-recetas h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.receta-single span.dificultad:-soup-contains('raciones')"
+   ],
+   "strip": "^.*raciones:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.receta-single div.ingredientesReceta:not(.show-mobile) span.tiempo"
+   ]
+  }
+ }
+}

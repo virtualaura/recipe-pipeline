@@ -1,0 +1,88 @@
+{
+ "domain": "duabaafrofoods.co.uk",
+ "version": 1,
+ "notes": "WP Delicious Recipes plugin (dr- classes). Card list is .dr-ingredients-list li.recipe-ingredient; group headings are h3 inside the list. Method markup (dr-instruction) on 43 of 96 saved pages; JSON-LD recipeInstructions is empty on 52 pages, and on the one such page read (asun-spicy-goat-meat) the card ends at the ingredient list. One product-category listing page gives no rows. dr-byline on 0 of 96 pages; JSON-LD author Alina is not printed on the page read, so author is declared absent. Recipe photo is .dr-summary-holder img, filled on 95 of 95 recipe pages. Servings is the value of the card's number input, filled on 95 of 95. Some rows carry a bullet between amount and food, as in the page source; only a leading bullet is stripped.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li.recipe-ingredient",
+  "headings": "h3, h4",
+  "row_strip": "^\\s*⦁\\s*"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "input.dr-scale-ingredients"
+   ],
+   "take": "attr:value",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".dr-summary-holder img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".dr-summary-holder img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

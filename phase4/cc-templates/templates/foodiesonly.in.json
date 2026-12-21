@@ -1,0 +1,62 @@
+{
+ "domain": "foodiesonly.in",
+ "version": 1,
+ "notes": "Next.js site with CSS-module classes (RecipeDitails-module-scss-module___VXMLG__*). Ingredient table div.containertable > div.sectiontbl > div.rowtbl (span.unittbl amount + span.ingredienttbl food); rowtbl count matches the 'N Ingredients' meta on sampled pages. Group headings are rowtbl rows with an empty unit cell ending in ':' (4-in-1 paratha: 5). No method text in saved HTML on sampled pages. Recipe photo is the img in div.recipebanner. Author in div.authorwrap name element on some pages only. Serves N in the ingredient header dropdown.",
+ "ingredients": {
+  "scope": [
+   "div[class*='__containertable']"
+  ],
+  "rows": "div[class*='__rowtbl']",
+  "heading_regex": "^([^\\d][^:]{0,60}):\\s*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div[class*='__recipedetailstitle'] h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*='__authorwrap'] [class*='name']",
+    "div[class*='__authorwrap'] [class*='Name']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[class*='__recipedetailsingredienttop'] div[class*='__dropdown']"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div[class*='__infoItem']:has(div[class*='__label']:-soup-contains('Cooking Time')) div[class*='__labelparent']"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span[class*='recipebanner'][class*='__midsecmeta']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[class*='recipebanner'] img:not([src*='static'])",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[class*='recipebanner'] img:not([src*='static'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

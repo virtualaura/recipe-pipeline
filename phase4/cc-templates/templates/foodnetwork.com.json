@@ -1,0 +1,118 @@
+{
+ "domain": "foodnetwork.com",
+ "version": 7,
+ "notes": "Recipe card in section.o-Recipe: ingredients are p.o-Ingredients__a-Ingredient in section.o-Ingredients (first row 'Deselect All' is a control), group headings h3.o-Ingredients__a-SubHeadline; method div.o-Method__m-Body; author in span.o-Attribution__a-Name a ('Recipe courtesy of X'); yield and times in div.o-RecipeInfo; no image credit on 3 of 3 sampled recipe pages. Article, listing and package pages have no section.o-Ingredients.",
+ "ingredients": {
+  "scope": [
+   "section.o-Recipe section.o-Ingredients",
+   "section.o-Ingredients"
+  ],
+  "rows": "p.o-Ingredients__a-Ingredient:not(.o-Ingredients__a-Ingredient--SelectAll)",
+  "headings": "h3.o-Ingredients__a-SubHeadline"
+ },
+ "method": {
+  "css": [
+   "div.o-Method__m-Body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.o-Recipe span.o-AssetTitle__a-HeadlineText",
+    "h1.o-AssetTitle__a-Headline",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.o-Recipe span.o-Attribution__a-Name a, section.o-Recipe p.o-Copyright__a-Credit:-soup-contains('Recipe courtesy'), section.o-Recipe p.o-Copyright__a-Credit:-soup-contains('Recipes courtesy'), section.o-Recipe p.o-Copyright__a-Credit:-soup-contains('All Rights Reserved'):not(:-soup-contains('Reprinted'))",
+    "section.o-Recipe span.o-Attribution__a-Name",
+    "ld:author.name"
+   ],
+   "strip": "^(Recipes? )?courtesy( of)?\\s+|,\\s*\\d{4}\\s*$|\\s+for\\s+Food Network.*$|^(©|Copyright)?\\s*\\d{4}\\s+|[,.]?\\s*All Rights Reserved.*$|,\\s*[A-Z][a-z]+(\\s[A-Z][a-z]+)*,\\s*[A-Z]{2}$",
+   "drop": "[\"“”(),:]|\\b(by|from|reprinted|published|copyright|photographs?|books?|cookbook|edition|press|magazine's)\\b",
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "section.o-Recipe span.o-Attribution__a-Name a",
+    "section.o-Recipe span.o-Attribution__a-Name"
+   ],
+   "strip": "^Recipe courtesy of\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "section.o-Recipe p.o-Copyright__a-Credit:-soup-contains('Reprinted')"
+   ],
+   "strip": "^.*?Reprinted (with permission )?from\\s+|,?\\s*(Copyright|©).*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.o-RecipeInfo__m-Yield span.o-RecipeInfo__a-Description"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.m-RecipeInfo__a-Description--Total"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.o-RecipeInfo__m-Time li:has(span.o-RecipeInfo__a-Headline:-soup-contains('Prep')) span.o-RecipeInfo__a-Description"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ul.o-RecipeInfo__m-Time li:has(span.o-RecipeInfo__a-Headline:-soup-contains('Cook')) span.o-RecipeInfo__a-Description",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "additional_time": {
+   "css": [
+    "ul.o-RecipeInfo__m-Time li:has(span.o-RecipeInfo__a-Headline:-soup-contains('Inactive')) span.o-RecipeInfo__a-Description"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-lead img",
+    "section.o-Recipe img.m-MediaBlock__a-Image[src*='/fullset/']",
+    "meta[property=\"og:image\"]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-lead img",
+    "section.recipe-lead img[src*='/fullset/']",
+    "section.o-Recipe img[src*='/fullset/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.o-Capsule__m-TagList a",
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "p.o-PhotoCredit__a-Credit"
+   ],
+   "strip": "^Photo(graph)?s? (by|courtesy of)\\s+",
+   "absent_if_unmatched": true
+  }
+ }
+}

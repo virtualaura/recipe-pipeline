@@ -1,0 +1,89 @@
+{
+ "domain": "alberta.coop",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) on a custom theme; 305 recipe pages, all with li.wpurp-recipe-ingredient. Group headings are span.wpurp-recipe-ingredient-group (e.g. pear-galette: Dough, Filling). Photo is the hero img.wp-post-image, fallback img.wpurp-recipe-image; some pages have neither (all-american-spice-blend, artichoke-parmesan-pasta, basic-white-sauce-bechamel). Author is the byline span.author.vcard. Origin notes sit in div.entry-content p ('Recipe borrowed with permission from www.strongertogether.coop', 'Adapted from Vegan Dad').",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients",
+   "ul.wpurp-recipe-ingredient-container"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions",
+   "ol.wpurp-recipe-instruction-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "span.wpurp-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.byline span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "td:has(> span.wpurp-recipe-servings)",
+    "span.wpurp-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "td:has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "td:has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "td:has(> span.wpurp-recipe-passive-time)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "img.wpurp-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "li.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('borrowed with permission from'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^.*?(?:borrowed with permission from|[Aa]dapted from|[Rr]ecipe from|[Rr]ecipe courtesy of|[Ii]nspired by)\\s*(?:the\\s+)?|[.!]?\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

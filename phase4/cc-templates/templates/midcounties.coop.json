@@ -1,0 +1,52 @@
+{
+ "domain": "midcounties.coop",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 209 of 209 pages. Recipe body in div.mainContent: title h1, a header photo plus (on 115 pages) a traffic-light nutrition image, servings and time in one line ('Serves 2, Ready in 30 minutes', 'Feeds 4 - Ready in approx. 15 minutes'), then two div.col-sm-6.textblock blocks: ingredients (<ul> lists, group headings as sibling <p>/<h3>, or 'For the X:' <li> rows) and method (<ol>). No author or image credit shown on any of 209 pages. try on 209: 204 pass, 3 pages with no recipe, servings 200/206.",
+ "ingredients": {
+  "scope": [
+   "div.mainContent div.col-sm-6.textblock:has(ul)"
+  ],
+  "rows": "ul li",
+  "headings": ":scope > p, :scope > h2, :scope > h3, :scope > h4",
+  "heading_regex": "^((?:[Ff]or|FOR|[Tt]o|TO) [^:]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.mainContent div.col-sm-6.textblock:has(ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.mainContent h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.mainContent :is(h1,h2,h3,p):-soup-contains-own('Serves', 'Feeds', 'Makes', 'serves', 'feeds', 'makes')"
+   ],
+   "strip": "\\s*[,\\-–]?\\s*[Rr]eady in.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.mainContent :is(h1,h2,h3,p):-soup-contains-own('Ready in', 'ready in')"
+   ],
+   "strip": "^.*?[Rr]eady in\\s*(?:approx\\.?\\s*)?"
+  },
+  "image_url": {
+   "css": [
+    "div.mainContent img:not([alt*='traffic' i]):not([src*='traffic' i]):not([alt*='screenshot' i]):not([src*='-tl.' i])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

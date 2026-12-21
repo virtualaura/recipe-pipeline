@@ -1,0 +1,45 @@
+{
+ "domain": "chefstemp.com",
+ "version": 1,
+ "notes": "WordPress/Elementor (WoodMart) blog; 64 pages, no JSON-LD, no recipe card. Ingredients are plain ul lists in div.wd-single-post-content after a heading (h3 'Ingredients', strong 'Ingredients:', 'Rub Recipe:', 'SAUCE INGREDIENTS'); the scope requires such a heading, so the 11 of 64 temperature/equipment articles give no rows. Rows are leaf li (roasted-apple-pork-loin nests ul in li). Headings h2-h6/strong/b are groups; groups named instructions/tips/serving/why/etc. are skipped. Instruction ul lists with no heading between (tenderloin-steak, citrus-maple-soy-brined-salmon 'Cook Day') stay as rows. Beer-can-chicken ingredients are bare text nodes, not captured. No servings or image credit on 64 of 64 pages; author from the /author/ link 'By NAME'; image from og:image.",
+ "ingredients": {
+  "scope": [
+   "div.wd-single-post-content > div.elementor-widget-container:has(> :is(h2,h3,h4,h5,h6,strong,b,p,ul):-soup-contains('Ingredient','INGREDIENT','Recipe:','Recipe'))"
+  ],
+  "rows": ":scope > ul li:not(:has(li))",
+  "headings": ":scope > :is(h2,h3,h4,h5,h6,strong,b,p:has(> strong:only-child),p:has(> b:only-child))",
+  "skip_groups": "(?i)instruction|direction|method|step|tips?\\b|serv(e|ing)|equipment|tools?\\b|notes?\\b|faq|benefit|related|preparation|procedure|\\bwhy\\b"
+ },
+ "method": {
+  "css": [
+   "div.wd-single-post-content > div.elementor-widget-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wd-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a[href*='/author/'] span.elementor-icon-list-text"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

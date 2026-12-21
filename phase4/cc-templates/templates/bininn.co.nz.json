@@ -1,0 +1,54 @@
+{
+ "domain": "bininn.co.nz",
+ "version": 1,
+ "notes": "Custom CMS. Ingredients in div.ckeditor under an h2 INGREDIENTS; rows are li or p split at br; group headings are lines ending in a colon.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2:-soup-contains('INGREDIENTS')) div.ckeditor"
+  ],
+  "rows": "li, p, h3, h4",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d][^:]{0,50}):\\s*$",
+  "skip_groups": "^(?:Instructions|Method|Directions|Hints|Tips)$"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('INSTRUCTIONS')) div.ckeditor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.text-mainRed",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hidden.lg\\:block picture img",
+    "meta[property='og:image']:not([content*='pnglogo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hidden.lg\\:block picture img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

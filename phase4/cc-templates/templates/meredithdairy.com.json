@@ -1,0 +1,62 @@
+{
+ "domain": "meredithdairy.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 139 of 139 pages. Ingredients are span.recipes-single-intro-content__ingredient inside div.recipes-single-intro-content__ingredients, flat list, no group headings found (133 of 139 pages checked by count, try shows 139 of 139 pass). Method is span.recipes-single-intro-content__instruction steps. Servings in div.lead-content__recipe-servings ('Serves 4 people') on 139 of 139. Photo in div.recipes-single-intro-media__image on 139 of 139; product images in the products-used list are not recipe photos. No byline except 'Recipe by Tim Bone' in the intro paragraph on 2 of 139 pages; 'Recipe courtesy of ...' on 2 of 139 pages is the source. No times, no photo credit.",
+ "ingredients": {
+  "scope": [
+   "div.recipes-single-intro-content__ingredients"
+  ],
+  "rows": "span.recipes-single-intro-content__ingredient"
+ },
+ "method": {
+  "css": [
+   "span.recipes-single-intro-content__instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.lead-content__heading h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^[\\s\\S]*Recipe by\\s+|\\.?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.lead-content__recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipes-single-intro-media__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipes-single-intro-media__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('ecipe courtesy of')"
+   ],
+   "strip": "^[\\s\\S]*[Rr]ecipe courtesy of\\s+(?:the\\s+)?|\\.?\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

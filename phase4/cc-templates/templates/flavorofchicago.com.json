@@ -1,0 +1,62 @@
+{
+ "domain": "flavorofchicago.com",
+ "version": 1,
+ "notes": "Scott Pete WordPress theme, 88 English pages, no JSON-LD. Recipe card: div.details with h1.recipe, h4 Ingredients, ul, h4 Directions, method; photo img.beautyshot in div#rcol. Group headings are h5 between the Ingredients and Directions h4. Lists after Directions are method or tips, not ingredients. No author or image credit on sampled pages; products and home pages have no card.",
+ "ingredients": {
+  "scope": [
+   "div.details"
+  ],
+  "rows": "h4:-soup-contains('Ingredients') ~ ul:not(h4:-soup-contains('Directions') ~ ul) li",
+  "headings": "h4:-soup-contains('Ingredients') ~ h5:not(h4:-soup-contains('Directions') ~ h5)"
+ },
+ "method": {
+  "css": [
+   "h4:-soup-contains('Directions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.beautyshot"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.preptime"
+   ],
+   "strip": "\\s*prep time\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.totaltime"
+   ],
+   "strip": "\\s*total time\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.breadcrumb"
+   ],
+   "strip": "^\\s*Home\\s*:\\s*Recipes\\s*:\\s*|\\s*:\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

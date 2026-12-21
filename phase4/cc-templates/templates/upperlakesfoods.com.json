@@ -1,0 +1,56 @@
+{
+ "domain": "upperlakesfoods.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (ulf), no JSON-LD on 264 pages. Ingredients are one table.table-ingredients per page (263 of 264 pages; the other is the /recipes/ listing): columns Ingredient, ULF # (supplier item number), Portion; no group headings or colspan rows on any page. Method is div.div-preparation. Photo is img.img-recipe in the article header. No author, servings field, times or credits printed; 'Serves' appears on 1 page, 'Yield' on 5 pages, only inside text.",
+ "ingredients": {
+  "scope": [
+   "main#main table.table-ingredients"
+  ],
+  "rows": "tr:has(> td.td-ingredient)"
+ },
+ "method": {
+  "css": [
+   "main#main div.div-preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-recipe-single"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.article-recipe-single header img.img-recipe"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.article-recipe-single header img.img-recipe[alt]"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "main#main li:has(> a[href*='/recipe-category/'])"
+   ],
+   "many": true
+  }
+ }
+}

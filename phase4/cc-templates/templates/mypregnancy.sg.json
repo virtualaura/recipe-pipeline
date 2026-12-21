@@ -1,0 +1,67 @@
+{
+ "domain": "mypregnancy.sg",
+ "version": 1,
+ "notes": "Avada/Fusion WordPress pages, no JSON-LD, no recipe plugin (60 of 60 pages). Recipe body is free text in div.fusion-content-tb or div.fusion-text: a bold paragraph or h2 containing 'Ingredients' (any case), p elements with <br>-separated ingredient lines, then a bold 'Instructions'/'Directions'/'PREPARATION'/'Method' heading; fresh-vegetable-stir-fry has no method heading and numbered steps, skipped by regex. Group headings are bold paragraphs such as 'Ingredients for sauce'. Author shown as span.fusion-tb-author 'By juvymendoza'. Recipe photo is a lazy-loaded img in div.fusion-image-element, real URL in data-orig-src; the site logo uses the same element and is excluded. 'Source: <url>' paragraph on 48 of 60 pages, 'Reprinted with permission by' on 1. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.fusion-content-tb:has(:is(h2,h3,h4,p:has(> strong),p:has(> b)):is(:-soup-contains('ngredient'),:-soup-contains('INGREDIENT')))",
+   "div.fusion-text:has(:is(h2,h3,h4,p:has(> strong),p:has(> b)):is(:-soup-contains('ngredient'),:-soup-contains('INGREDIENT')))"
+  ],
+  "rows": ":is(p:has(> strong),p:has(> b)):is(:-soup-contains('ngredient'),:-soup-contains('INGREDIENT')), :is(h2,h3,h4,p:has(> strong),p:has(> b)):is(:-soup-contains('ngredient'),:-soup-contains('INGREDIENT')) ~ :is(p,ul > li,ol > li):not(:is(h2,h3,h4,p:has(> strong),p:has(> b)):is(:-soup-contains('nstruction'),:-soup-contains('NSTRUCTION'),:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('reparation'),:-soup-contains('REPARATION'))):not(:is(h2,h3,h4,p:has(> strong),p:has(> b)):is(:-soup-contains('nstruction'),:-soup-contains('NSTRUCTION'),:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('reparation'),:-soup-contains('REPARATION')) ~ *)",
+  "headings": ":is(h2,h3,h4,p:has(> strong),p:has(> b)):is(:-soup-contains('ngredient'),:-soup-contains('INGREDIENT')) ~ :is(h3,h4,p:has(> strong),p:has(> b)):not(:is(h2,h3,h4,p:has(> strong),p:has(> b)):is(:-soup-contains('nstruction'),:-soup-contains('NSTRUCTION'),:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('reparation'),:-soup-contains('REPARATION'))):not(:is(h2,h3,h4,p:has(> strong),p:has(> b)):is(:-soup-contains('nstruction'),:-soup-contains('NSTRUCTION'),:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('ethod'),:-soup-contains('ETHOD'),:-soup-contains('reparation'),:-soup-contains('REPARATION')) ~ *)",
+  "split_br": true,
+  "skip": "(?i)^\\s*(?:ingredients?\\s*:?|\\d+\\.\\s.*|serves\\b.*|makes\\b.*|reprinted\\b.*|source:.*)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.fusion-content-tb",
+   "div.fusion-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.fusion-tb-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.fusion-image-element img[data-orig-src]:not([data-orig-src*='logo'])"
+   ],
+   "take": "attr:data-orig-src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fusion-image-element img[data-orig-src]:not([data-orig-src*='logo'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fusion-content-tb p:is(:-soup-contains('Makes'),:-soup-contains('Serves'),:-soup-contains('Servings'))",
+    "div.fusion-text p:is(:-soup-contains('Makes'),:-soup-contains('Serves'),:-soup-contains('Servings'))"
+   ],
+   "drop": "^(?!\\s*(?:Makes|Serves|Servings))"
+  },
+  "recipe_source": {
+   "css": [
+    "div.fusion-content-tb p:is(:-soup-contains('Source:'),:-soup-contains('Reprinted with permission'))",
+    "div.fusion-text p:is(:-soup-contains('Source:'),:-soup-contains('Reprinted with permission'))"
+   ],
+   "strip": "^.*Source:\\s*|^.*Reprinted with permission (?:by|from)\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

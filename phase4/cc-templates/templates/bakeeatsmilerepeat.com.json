@@ -1,0 +1,107 @@
+{
+ "domain": "bakeeatsmilerepeat.com",
+ "version": 1,
+ "notes": "bakeeatsmilerepeat.com: WP Recipe Maker card, 97 of 97 pages have the wprm plugin. Rows li.wprm-recipe-ingredient inside div.wprm-recipe-ingredients-container; groups .wprm-recipe-group-name inside it, on 32 of 97 pages. Author span.wprm-recipe-author on 97 of 97. Servings marker absent on 5 of 97 pages. Image div.wprm-recipe-image img on 97 of 97 by marker count; recipe photo alt was empty on 4 of 4 probed pages. No photo credit marker on 97 of 97. recipe_source: h6 'Adapted from X' on 4 of 97 by marker count plus one h6 on the-best-triple-chocolate-cake. recipe_book: one page, pizza-dough, names a book inside a note list item.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-prep_time) span.wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-cook_time) span.wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-custom_time) span.wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-total_time) span.wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.post-thumbnail img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.post-thumbnail img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "h6:-soup-contains('dapted')"
+   ],
+   "strip": "^\\s*[Aa]dapted [Ff]rom\\s+|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "li:-soup-contains('adapted from the pizza dough found in') em"
+   ],
+   "strip": "\\s+by\\s+.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

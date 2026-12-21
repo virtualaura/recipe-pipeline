@@ -1,0 +1,62 @@
+{
+ "domain": "greatitalianchefs.com",
+ "version": 1,
+ "notes": "280 pages: 157 /shopping-list pages (rows in li.text-gray-darker, no method, no servings, no recipe group headings), 27 recipe pages (div#recipe-header, groups as div > :not(ul) before ul.list-none > li.py-1, clock and servings icons), 35 how-to-cook pages (same li.py-1 box, h1.font-stack-title, no author byline on 35 of 35), 61 chef/feature pages with no rows. Hero image is img[src*='whqc'] on all 219 pages with rows. No photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div > ul.list-none > li.py-1)",
+   "div.grid.grid-cols-1:has(li.text-gray-darker.relative.mb-4)"
+  ],
+  "rows": "li.py-1, li.text-gray-darker.relative.mb-4 div.px-3",
+  "headings": "div:has(> ul.list-none > li.py-1) > :not(ul)"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-header h1",
+    "div.font-stack-title.text-page-title-sm",
+    "h1.font-stack-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe-header div.mt-4.text-center a",
+    "div.pb-0.text-center a"
+   ],
+   "strip": "^by\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div:has(> span[class*='gbcicon-serv']), div:has(> span[class*='gbcicon-people']), div:has(> span[class*='gbcicon-user'])"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div:has(> span.gbcicon-clock)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='whqc']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='whqc']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

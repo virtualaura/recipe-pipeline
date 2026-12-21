@@ -1,0 +1,61 @@
+{
+ "domain": "hip2save.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (hip2save-fse). Recipe card is printed twice: once in the post body and once inside the hidden modal div#chefsView; selectors exclude #chefsView. Ingredients in div.ingredients-list (li rows, p.item group headings). Directions in div.directions. Name in div.recipe-title h2. Yield and times in div.recipe-time span.recipe-time-detail after a text label. No photo inside the card; og:image is the post photo. Author in span.author.vcard.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-list:not(#chefsView *)"
+  ],
+  "rows": "li",
+  "headings": "p.item"
+ },
+ "method": {
+  "css": [
+   "div.directions:not(#chefsView *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title:not(#chefsView *) h2",
+    "#chefsView h2",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".recipe-time:not(#chefsView *) :-soup-contains('yield') > span.recipe-time-detail"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".recipe-time:not(#chefsView *) :-soup-contains('prep time') > span.recipe-time-detail"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".recipe-time:not(#chefsView *) :-soup-contains('cook time') > span.recipe-time-detail"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".recipe-time:not(#chefsView *) :-soup-contains('total time') > span.recipe-time-detail"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

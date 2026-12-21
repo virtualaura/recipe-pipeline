@@ -1,0 +1,104 @@
+{
+ "domain": "vegetariat.com",
+ "version": 1,
+ "notes": "EasyRecipe plugin, no JSON-LD. 103 pages: 53 easyrecipe-print pages (no img in the card, no photo), 31 single posts (body.single-post, photo is the first img in div.post-content; 3 posts have no img), 19 category listings (body.archive) that repeat several cards and give no rows. Group headings are plain li.ingredient rows ending in a colon. The author span can carry an origin: (adapted from X), (Gourmet magazine), (From X Cookbook), Originally from X. No recipeYield on 16 of 84 recipe pages. No photo credit marker on 103 of 103 pages.",
+ "ingredients": {
+  "scope": [
+   "body:not(.archive) div.ERSIngredients"
+  ],
+  "rows": "li.ingredient",
+  "heading_regex": "^(.{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "body:not(.archive) div.ERSInstructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:not(.archive) .ERSName"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "body:not(.archive) span[itemprop=author]:not(:-soup-contains('Originally from'))",
+    "body.single-post span.post-author"
+   ],
+   "strip": "^By\\s+|\\s*\\(.*\\)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "body:not(.archive) span[itemprop=recipeYield]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "body:not(.archive) time[itemprop=prepTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "body:not(.archive) time[itemprop=cookTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "body:not(.archive) time[itemprop=totalTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "body:not(.archive) span[itemprop=recipeCuisine]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "body:not(.archive) span[itemprop=recipeCategory]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "body:not(.archive) span[itemprop=author]:-soup-contains('Originally from'):not(:-soup-contains('Cookbook'))",
+    "body:not(.archive) span[itemprop=author]:-soup-contains('('):not(:-soup-contains('(From '))",
+    "body:not(.archive) div.ERSSummary:-soup-contains('based on')"
+   ],
+   "strip": "^Originally from\\s+|^[^(]*\\((?:adapted from\\s+)?(?:recipe by\\s+)?|\\)\\s*$|^.*?based on\\s+|'s recipe.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "body:not(.archive) span[itemprop=author]:-soup-contains('(From ')",
+    "body:not(.archive) span[itemprop=author]:-soup-contains('Originally from'):-soup-contains('Cookbook')"
+   ],
+   "strip": "^[^(]*\\(From\\s+|\\)\\s*$|^Originally from\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "body.single-post div.post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "body.single-post div.post-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

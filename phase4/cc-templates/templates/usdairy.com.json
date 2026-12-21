@@ -1,0 +1,80 @@
+{
+ "domain": "usdairy.com",
+ "version": 1,
+ "notes": "Custom CMS (Kentico /getmedia/). Recipe card is div#recipe-ingredients with one div.recipe-detail-ingredients-list-wrapper per group, h3.recipe-detail-ingredient-list-header as group heading and div.checkbox-input per row. Saved HTML keeps no src on page img elements, so image_url is og:image, taken only when the page has a hero img.recipe-hero-img or img.recipe-detail-image (absent on some pages, e.g. air-fryer-sufganiyot, which has only step photos). Author in JSON-LD only (Undeniably Dairy / Sam Purnell, not printed); a few pages print 'Recipe by X' in div.recipe-detail-instructions-notes. 'Recipe courtesy of X' in notes on 4 pages. Prep, cook and servings in div.recipe-props; no total time shown. news-articles and dairy-nutrition pages have no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients"
+  ],
+  "rows": "div.checkbox-input",
+  "headings": "h3.recipe-detail-ingredient-list-header"
+ },
+ "method": {
+  "css": [
+   "div#recipe-preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "html:has(div#recipe-ingredients) h1.heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(img.recipe-hero-img, img.recipe-detail-image) meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-hero-img",
+    "img.recipe-detail-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    ".recipe-detail-instructions-notes *:-soup-contains('Recipe by'):not(:has(*:-soup-contains('Recipe by')))"
+   ],
+   "strip": "^.*?Recipe by\\s+|,.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".recipe-detail-instructions-notes *:-soup-contains('ourtesy of'):not(:has(*:-soup-contains('ourtesy of')))"
+   ],
+   "strip": "^.*?[Cc]ourtesy of\\s+(?:the\\s+)?|\\.\\s.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-detail-servings"
+   ],
+   "strip": "\\s*Servings?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-detail-prep"
+   ],
+   "strip": "\\s*Prep time\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-detail-cook"
+   ],
+   "strip": "\\s*Cook time\\s*$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

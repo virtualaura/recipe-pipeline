@@ -1,0 +1,80 @@
+{
+ "domain": "casamspice.com",
+ "version": 1,
+ "notes": "Shopify theme with d2- classes. Ingredients are li.d2-ing__item inside div.d2-ing__group blocks; groups are shown either as an h4 per block or as an upper-case li row ('FOR THE ROUX:'). Recipe card div.d2-rcard__stats prints PREP, COOK, TOTAL, SERVES. Author names appear only in JSON-LD (0 visible matches on 3 checked pages), so author is not captured. Hero photo img.d2-rhero__photo; category chips div.d2-rhero__chips.",
+ "ingredients": {
+  "scope": [
+   "div.d2-ing"
+  ],
+  "rows": "li.d2-ing__item",
+  "headings": "div.d2-ing__group > h4:not(:-soup-contains-own('Ingredients'))",
+  "heading_regex": "^((?:FOR|TO)\\s[^a-z0-9:]+|[A-Z][^a-z0-9:]{2,}(?=:))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.d2-method",
+   "section.d2-rbody ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.d2-rhero__title",
+    "h1"
+   ],
+   "strip": "\\s*\\.\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.d2-rcard__stats > :-soup-contains('SERVES')"
+   ],
+   "strip": "^\\s*SERVES\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.d2-rcard__stats > :-soup-contains('PREP')"
+   ],
+   "strip": "^\\s*PREP\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.d2-rcard__stats > :-soup-contains('COOK')"
+   ],
+   "strip": "^\\s*COOK\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.d2-rcard__stats > :-soup-contains('TOTAL')"
+   ],
+   "strip": "^\\s*TOTAL\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.d2-rhero__photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.d2-rhero__photo"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.d2-rhero__chips a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

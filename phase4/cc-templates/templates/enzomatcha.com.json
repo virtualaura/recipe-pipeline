@@ -1,0 +1,124 @@
+{
+ "domain": "enzomatcha.com",
+ "version": 1,
+ "notes": "WordPress reposts in div.single-post-content, no JSON-LD on 100 of 100 pages. Ingredients are ul li on most pages; div.ERSIngredients on EasyRecipe pages (9 of 100 pages carry the ERSIngredients marker); pages without any ul print one paragraph with br lines (green-tea-adzuki-macarons, green-tea-shortbread-sandwiches). 5 of 100 pages give no rows on try (green-tea-sables prints method only). No visible author on most pages: 8 of 95 pages with rows fill author_name. Times, cuisine and recipe_book appear on a few pages only. image_credit is not shown: 'Photo by' is in the raw HTML of 1 of 100 pages (green-tea-walnuts) and the html tool finds no element carrying it there.",
+ "ingredients": {
+  "scope": [
+   "div.ERSIngredients",
+   "div.single-post-content"
+  ],
+  "rows": "ul li, div.single-post-content:not(:has(ul)) p:has(> br + br)",
+  "headings": "h2.ERSSectionHead, div.single-post-content > :is(h2,h3,h4,h5,h6):not(:-soup-contains('ngredient')):not(:-soup-contains('NGREDIENT')):not(:-soup-contains('Formulation')):not(:-soup-contains('Substances')), div.single-post-content > :is(p,div):has(> :is(strong,b,i):only-child):not(:-soup-contains('ngredient')):not(:-soup-contains('NGREDIENT')):not(:-soup-contains('Formulation')):not(:-soup-contains('Substances')), li.ingredient:has(> strong:only-child)",
+  "skip_groups": "(?i)^\\s*(?:recipe\\s+)?(?:directions?|instructions?|method|preparation|notes?|tips?)\\s*:?\\s*$",
+  "skip": "^\\s*This recipe (?:is a|became once|used to be|was)\\b",
+  "split_br": true,
+  "continuation": "^(?:cups?|teaspoons?|tablespoons?|tbsps?|tsps?|ounces?|oz|grams?|ml|pounds?|lbs?|pinch|dash)\\b",
+  "row_strip": "^\\s*\\*\\s*"
+ },
+ "method": {
+  "css": [
+   "div.ERSInstructions",
+   "div.single-post-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.post-title"
+   ],
+   "strip": "(?i)\\s*\\(?\\b(?:serves|makes|\\d+ mins to make)\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.single-post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-post-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "a.entry-author-link",
+    "div.ERSRHSItem em:-soup-contains('Author:')",
+    "div.single-post-content > p:-soup-contains('Author:') > a:first-of-type",
+    "div.ERSHeading:-soup-contains('By:') a"
+   ],
+   "strip": "(?is)^\\s*Author:\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.ERSRHSValue",
+    "h3.ERSName:-soup-contains('Serves')",
+    "div.single-post-content > p:-soup-contains('Serves')",
+    "div.single-post-content > p:-soup-contains('Makes:')"
+   ],
+   "strip": "(?is)^.*\\b(?:serves|makes|yields?)\\s*:?\\s*|\\s*\\|.*$",
+   "drop": "^.{30,}$|^(?:a|an|the|for|with)\\b",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.single-post-content :is(p,em,h3):-soup-contains('Prep time')"
+   ],
+   "strip": "(?is)^.*?prep time\\s*:?\\s*|\\s*(?:\\||cook time|total time|serves).*$",
+   "drop": "^.{20,}$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.single-post-content :is(p,em,h3):-soup-contains('Cook time')"
+   ],
+   "strip": "(?is)^.*?cook time\\s*:?\\s*|\\s*(?:\\||total time|serves).*$",
+   "drop": "^.{20,}$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.single-post-content :is(p,em,h3):-soup-contains('Total time')"
+   ],
+   "strip": "(?is)^.*?total time\\s*:?\\s*|\\s*(?:\\||serves).*$",
+   "drop": "^.{20,}$",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.ERSCuisine"
+   ],
+   "strip": "^\\s*Cuisine:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.post-categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.single-post-content p:is(:-soup-contains('Original Recipe'), :-soup-contains('Original Post'), :-soup-contains('Recipe from'))",
+    "div.ERSNutrionDetails:-soup-contains('Recipe from')"
+   ],
+   "strip": "(?is)^.*?(?:Original (?:Recipe|Post)|Recipe from)\\s*(?:from|@|:)?\\s*|\\s*\\|.*$",
+   "drop": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "small:-soup-contains('Reprinted') em"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

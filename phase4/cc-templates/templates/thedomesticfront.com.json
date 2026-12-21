@@ -1,0 +1,93 @@
+{
+ "domain": "thedomesticfront.com",
+ "version": 1,
+ "notes": "EasyRecipe card (div.easyrecipe) on 69 of 71 pages; 2 pages have no card. No JSON-LD. Ingredients are li.ingredient inside div.ERSIngredients, group headings div.ERSSectionHead. Author from [itemprop=author], servings [itemprop=recipeYield], times as itemprop spans, card photo in div.ERSPhoto. Source notes in div.ERSNotes ('Adapted from ...').",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe div.ERSIngredients"
+  ],
+  "rows": "li.ingredient",
+  "headings": "div.ERSSectionHead"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe div.ERSInstructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.easyrecipe [itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe [itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.easyrecipe div.ERSPhoto img",
+    "div.post-single-content img.aligncenter"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe [itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe [itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe [itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeCuisine]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.easyrecipe div.ERSNotes p:-soup-contains('dapted from')",
+    "div.easyrecipe div.ERSNotes:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:.*?\\s+by\\s+)?|\\.\\s*$"
+  },
+  "recipe_book": {
+   "css": [
+    "div.easyrecipe div.ERSNotes p:-soup-contains('dapted from'):-soup-contains(' by ')",
+    "div.easyrecipe div.ERSNotes:-soup-contains('dapted from'):-soup-contains(' by ')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|\\s+by\\s+.*$"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-single-content img.aligncenter"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

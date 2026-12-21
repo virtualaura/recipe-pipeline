@@ -1,0 +1,63 @@
+{
+ "domain": "arkadiabeverages.com.au",
+ "version": 1,
+ "notes": "Craft CMS, no JSON-LD. Recipe card is div.w-full.md:w-7/12 under div.pt-lg.flex.flex-col: h1 '<name> Recipe', h3/h4 'Ingredients', ul lists with h5 group headings (e.g. 'Garnish'), then h3/h4 'The Perfect Serve' with h5 'Step N' + p. Main photo is the only img in div.pt-lg.flex.flex-col (3 of 3 sampled). No author, servings, times or credit shown on sampled pages. Product pages (/foodservice/...) have no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.pt-lg.flex.flex-col > div.w-full.md\\:w-7\\/12:has(> :is(h3,h4):-soup-contains('Ingredients'))"
+  ],
+  "rows": ":is(h3,h4):-soup-contains('Ingredients') ~ ul:not(:is(h3,h4):-soup-contains('Perfect Serve') ~ ul) li:not(:has(li))",
+  "headings": ":is(h3,h4):-soup-contains('Ingredients') ~ :is(h5,h6,p):not(:is(h3,h4):-soup-contains('Perfect Serve') ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.pt-lg.flex.flex-col > div.w-full.md\\:w-7\\/12 > :is(h3,h4):-soup-contains('Perfect Serve') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pt-lg.flex.flex-col h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "div.pt-lg.flex.flex-col img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pt-lg.flex.flex-col img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

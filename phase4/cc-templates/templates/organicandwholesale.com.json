@@ -1,0 +1,74 @@
+{
+ "domain": "organicandwholesale.com",
+ "version": 1,
+ "notes": "WooCommerce store, 106 pages: 67 recipes posted as products, 39 store products (Country of Origin / Best Before in the description) that give no rows. The recipe sits in div.woocommerce-product-details__short-description with free-form markup: an Ingredients heading in h3/h4/p, or inside a br-split p, then rows as p, h4, br lines or ul/ol li, up to a method heading (Preparation Method, Instructions, Directions, Steps). No JSON-LD on 106 of 106. Author is h2.second-tile (By @handle) where filled, empty on many recipes; one page prints Recipe By in the description. No photo credit: 'Photo' on 0 of 106 pages.",
+ "ingredients": {
+  "scope": [
+   "div.woocommerce-product-details__short-description:not(:-soup-contains('Best Before')):not(:-soup-contains('Country of Origin'))"
+  ],
+  "rows": "p:has(br):is(:-soup-contains('Ingredients'),:-soup-contains('ingredients:')):not(:is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('Instructions'),:-soup-contains('instructions:'),:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('How To'),:-soup-contains('Favorite Toppings')) ~ *), :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredients'),:-soup-contains('ingredients:')) ~ :is(p,h4,h5,h6):not(:is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('Instructions'),:-soup-contains('instructions:'),:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('How To'),:-soup-contains('Favorite Toppings')) ~ *):not(:is(:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('Instructions'),:-soup-contains('instructions:'),:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('How To'),:-soup-contains('Favorite Toppings'))), :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredients'),:-soup-contains('ingredients:')) ~ :is(ul,ol):not(:is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('Instructions'),:-soup-contains('instructions:'),:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('How To'),:-soup-contains('Favorite Toppings')) ~ *) li",
+  "split_br": true,
+  "skip": "^(?:[\\s—–_-]*|Ingredients\\s*(?:\\(.*\\))?\\s*:?\\s*|Servings?\\b.*)$",
+  "row_strip": "^\\d+[.)]\\s*",
+  "heading_regex": "^((?:For [A-Z][^\\d,()]{2,50}|Toppings?|Seasoning|Top Layer|Bottom Layer|Middle Layer|Garnish[^\\d,]*)(?=\\s*:?\\s*$)|[^\\d:]{2,60}?(?=\\s*:\\s*$))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.woocommerce-product-details__short-description :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Method'),:-soup-contains('Instructions'),:-soup-contains('instructions:'),:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('How To')), div.woocommerce-product-details__short-description :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Method'),:-soup-contains('Instructions'),:-soup-contains('instructions:'),:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('How To')) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.product_title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.woocommerce-product-gallery__image img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.woocommerce-product-gallery__image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "h2.second-tile:is(:-soup-contains('By '),:-soup-contains('by '))",
+    "div.woocommerce-product-details__short-description p:-soup-contains('Recipe By')"
+   ],
+   "strip": "^[\\s\\S]*?\\b[Bb]y\\s*:?\\s*|^\\s*@(?=[Bb]y)",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.woocommerce-product-details__short-description :is(h5,h4,p):-soup-contains('Serving Size')",
+    "div.woocommerce-product-details__short-description p:-soup-contains('Servings')",
+    "div.woocommerce-product-details__short-description :is(h3,h4,p):-soup-contains('(serves')"
+   ],
+   "strip": "^[\\s\\S]*?Serving(?:s| Size)?\\s*:\\s*|\\s*Preparation time[\\s\\S]*$|^[\\s\\S]*?\\(serves\\s*|\\)[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.woocommerce-product-details__short-description p:-soup-contains('Preparation time')"
+   ],
+   "strip": "^[\\s\\S]*?Preparation time\\s*:\\s*|\\s*Cooking time[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.woocommerce-product-details__short-description p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^[\\s\\S]*?Cooking time\\s*:\\s*|\\s*Level of difficulty[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

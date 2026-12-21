@@ -1,0 +1,67 @@
+{
+ "domain": "realemon.ca",
+ "version": 1,
+ "notes": "Brand recipe site, no JSON-LD. 58 saved pages: 41 recipe pages (/en/recipes/<slug>), 17 listing pages (/en|fr/recipes/filter/...) with no ingredient rows. Recipe card: h2.recipes__details__title name; ingredients in div.details-col.order-6 first child div as div.row of div.ing-value (amount) + div.ing-name (food) pairs; method in the second child div as p elements; last method p 'Makes ...' is the yield (4 of 4 checked). Prep time in div.prep-time; no cook/total time; no byline, author or photo credit on the page.",
+ "ingredients": {
+  "scope": [
+   "div.details-col.order-6 > div:nth-of-type(1)"
+  ],
+  "rows": "div.ing-value, div.ing-name",
+  "prefix": "div.ing-value",
+  "headings": "p.ing-group-name"
+ },
+ "method": {
+  "css": [
+   "div.details-col.order-6 > div:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipes__details__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipes__details__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipes__details__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.details-col.order-6 > div:nth-of-type(2) p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?\\bMakes\\s+|\\.\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-time"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

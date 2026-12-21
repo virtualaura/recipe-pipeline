@@ -1,0 +1,51 @@
+{
+ "domain": "nutters.com",
+ "version": 1,
+ "notes": "Divi theme; 133 pages; no JSON-LD. Ingredients in the Divi column div.et_pb_column_7_tb_body on 133 of 133 pages (lists on 17, br-separated paragraphs on the rest); method in div.et_pb_column_8_tb_body.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_column_7_tb_body"
+  ],
+  "rows": "li, p",
+  "headings": "h4, h5, strong",
+  "split_br": true,
+  "heading_regex": "^((?:Popcorn )?Recipe #\\d+:.+|[^\\d,()]{2,40}(?=:$)):?$",
+  "skip": "^\\s*Ingredients\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_column_8_tb_body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "cropped-bullet",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('Recipe From:') + p",
+    ":is(p,div,span,strong,em,h3,h4,h5,h6):is(:-soup-contains('ecipe from'), :-soup-contains('ecipe From'), :-soup-contains('dapted from')):not(:has(*:is(:-soup-contains('ecipe from'), :-soup-contains('ecipe From'), :-soup-contains('dapted from')))):not(:-soup-contains('Recipe From:'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe\\s+)?(?:[Aa]dapted\\s+)?[Ff]rom\\s*:?\\s*|\\s*\\.\\s*$",
+   "many": true
+  }
+ }
+}

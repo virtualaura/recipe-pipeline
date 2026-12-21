@@ -1,0 +1,60 @@
+{
+ "domain": "spiritshunters.com",
+ "version": 1,
+ "notes": "WordPress theme sh-optiperf, no JSON-LD, no recipe plugin on 53 of 54 pages. Recipes are free prose in div.item-content: a p/h heading 'Ingredients' (FR 'Ingrédients', ES 'Ingredientes', or 'To make it you will need:') followed by one p or li per ingredient, sometimes one p split by br; 'Method'/'Preparation' headings end the list; multi-recipe articles (3 spritz, Burns Night, limoncello) repeat sections. Author in span.post-author on 38 of 53; photo in div.item-thumbnail img.attachment-post-thumbnail, placeholder defaut-spirit image (no class) on 1 of 53. No servings or times on sampled pages. Unsplash photo credits 'Photo by' in a p on 6 of 54.",
+ "ingredients": {
+  "scope": [
+   "div.post-content div.item-content"
+  ],
+  "rows": ":is(p, h2, h3, h4, h5):is(:-soup-contains('Ingredient'), :-soup-contains('INGREDIENT'), :-soup-contains('ingredient'), :-soup-contains('Ingrédient'), :-soup-contains('you will need')):not(:-soup-contains('.')) ~ :is(p, h2, h3, h4, h5), :is(p, h2, h3, h4, h5):is(:-soup-contains('Ingredient'), :-soup-contains('INGREDIENT'), :-soup-contains('ingredient'), :-soup-contains('Ingrédient'), :-soup-contains('you will need')):not(:-soup-contains('.')) ~ :is(ul, ol) > li, :is(h3, h4):-soup-contains('ecipe') ~ p",
+  "headings": ":is(p, h2, h3, h4, h5):is(:-soup-contains('Ingredient'), :-soup-contains('INGREDIENT'), :-soup-contains('Ingrédient'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION'), :-soup-contains('Préparation'), :-soup-contains('Directions'), :-soup-contains('Instructions')):not(:-soup-contains('.'))",
+  "skip_groups": "(?i)method|preparation|préparation|directions|instructions",
+  "split_br": true,
+  "skip": "(?i)^\\s*(?:preparation|preparación|préparation|method|directions|instructions)\\s*:|^\\s*(?:preparación|préparation)\\s*$|^(?:recipes? via|recipe from|don.t drink and drive|ne buvez pas|no bebas|merci à|cheers|enjoy!|know other recipes|photo by|photo:)|^(?!.*\\d)[^:]{110,}$|^\\d+\\.\\s+[A-Z][a-z]+\\s.{50,}$|^\\*\\s+\\S.{60,}$",
+  "heading_regex": "^\\d\\.\\s+([^.]{3,80})$",
+  "row_strip": "^\\s*[–—-]\\s*"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.item-content > h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-tags span.post-author"
+   ],
+   "strip": "^(?:By|Por|Par)\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.post-content div.item-thumbnail img.attachment-post-thumbnail"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.item-content > p:is(:-soup-contains('Photo by'), :-soup-contains('Photo:'))"
+   ],
+   "strip": "^\\s*Photo(?:\\s+by|\\s*:)\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.item-content > p:is(:-soup-contains('Recipe from'), :-soup-contains('Recipes Via'), :-soup-contains('Merci à'))"
+   ],
+   "strip": "^\\s*(?:Recipes? (?:from|Via)|Merci à)\\s+|(?:’s|'s)?\\s+latest book.*$|\\s+pour la recette\\.?\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.item-content > p:-soup-contains('latest book,')"
+   ],
+   "strip": "^.*latest book,\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

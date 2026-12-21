@@ -1,0 +1,78 @@
+{
+ "domain": "eatwell101.com",
+ "version": 1,
+ "notes": "153 pages, no JSON-LD. Recipe card div.ew-rc2__ingredients div.ingredients-block on 71 pages (count); other recipe pages carry the list as ul after an h2/h3/h4 'Ingredients list ...' or id^='ingredient' heading, sometimes nested one level down inside malformed markup next to a TOC ul (li.toc-level-* excluded). Sub-groups are p>strong before a ul or a second ingredients heading. Image: img.saveurfeaturedimage (new masthead) or #bazaar-image img.bzr (old). Credit span.cred 'Photo credit: © Eatwell101.com' on 131 of 138 recipe pages in try. On try 150: 138 with rows, 12 without (8 no recipe: roundups, listings, advice; 2 old free-form ul pages with no ingredients heading).",
+ "ingredients": {
+  "scope": [
+   "div.ew-rc2__ingredients div.ingredients-block",
+   ":has(> :is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')) ~ ul)",
+   ":has(> :is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')) ~ :not(ul) ul > li:not([class*='toc-level']))"
+  ],
+  "rows": "div.ingredients-block li, :is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')) ~ ul:not(:is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')) ~ :is(h2, h3):not([id^='ingredient']):not(:-soup-contains('Ingredients list')) ~ ul) > li, :is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')) ~ :not(ul):not(:is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')) ~ :is(h2, h3):not([id^='ingredient']):not(:-soup-contains('Ingredients list')) ~ *) ul > li:not([class*='toc-level'])",
+  "headings": "div.ingredients-block :is(h3, h4, p), :is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')) ~ :is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')), :is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')) ~ p:has(+ ul):not(:is(h2, h3, h4):is([id^='ingredient'], :-soup-contains('Ingredients list')) ~ :is(h2, h3):not([id^='ingredient']):not(:-soup-contains('Ingredients list')) ~ p)"
+ },
+ "method": {
+  "css": [
+   "div.ew-rc2__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.ew-recipe-masthead__byline",
+    "div.ew-rc2__byline",
+    "span.author-trigger"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "strong.ew-rc2__servings",
+    "div.ew-recipe-fact:has(> span.ew-recipe-fact__label:-soup-contains('Serves')) span.ew-recipe-fact__value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.ew-recipe-fact:has(> span.ew-recipe-fact__label:-soup-contains('Prep')) span.ew-recipe-fact__value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.ew-recipe-fact:has(> span.ew-recipe-fact__label:-soup-contains('Cook')) span.ew-recipe-fact__value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.ew-recipe-fact:has(> span.ew-recipe-fact__label:-soup-contains('Total')) span.ew-recipe-fact__value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.saveurfeaturedimage",
+    "div#bazaar-image img.bzr"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.saveurfeaturedimage",
+    "div#bazaar-image img.bzr"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "span.cred"
+   ],
+   "strip": "^\\s*Photo credit\\s*:\\s*(?:©\\s*)?"
+  }
+ }
+}

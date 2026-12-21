@@ -1,0 +1,76 @@
+{
+ "domain": "skinnyfit.com",
+ "version": 1,
+ "notes": "WordPress theme skinnyfitblog2020 with a custom div#recipe-box card; no JSON-LD on 82 of 82 pages. Ingredients are li in div.ingredients-section div.left-list; method is the ol in the recipe box. Times and servings are div.recipe-times cells in div.recipe-properties. Author is p.author 'Written by ...'. No recipe photo in the card; the og:image is the feature photo.",
+ "ingredients": {
+  "scope": [
+   "#recipe-box div.ingredients-section"
+  ],
+  "rows": "li",
+  "headings": "h4, h5, li > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "#recipe-box ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author"
+   ],
+   "strip": "^\\s*Written by\\s+"
+  },
+  "servings": {
+   "css": [
+    "#recipe-box div.recipe-times:-soup-contains('Serving Size')"
+   ],
+   "strip": "^\\s*Serving Size:\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "#recipe-box div.recipe-times:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "#recipe-box div.recipe-times:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "#recipe-box div.recipe-times:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

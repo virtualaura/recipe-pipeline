@@ -1,0 +1,80 @@
+{
+ "domain": "thebuddhistchef.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (cuisinedejp), no JSON-LD. Ingredients are rows of table.table-tripped inside div.entry-ingredient; group headings are table rows ending in a colon (e.g. 'Crust:'). Method in div.entry-instruction. Name in breadcrumb li.last-item; h1 is the logo. Author line 'Post by The Buddhist Chef' in p.meta-author. Servings in span.meta-serving (77 of 150 pages; the rest print only level and times, e.g. vegan-lemon-pie). Cook/Prepare/Total in span.meta-time, often empty labels. Main photo is the 'recipe image cover' img.",
+ "ingredients": {
+  "scope": [
+   "div.entry-ingredient table"
+  ],
+  "rows": "tr",
+  "heading_regex": "^\\s*([^\\d][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "ol.ht-breadcrumb li.last-item",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+The Buddhist Chef$"
+  },
+  "author_name": {
+   "css": [
+    "p.entry-meta.meta-author"
+   ],
+   "strip": "^\\s*Post(ed)? by\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.meta-serving"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.meta-time:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "span.meta-time:-soup-contains('Prepare')"
+   ],
+   "strip": "^\\s*Prepare\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "span.meta-time:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img[alt='recipe image cover']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ol.ht-breadcrumb li:nth-last-child(2)"
+   ],
+   "drop": "^(Homepage|Home|Recipes?)$"
+  }
+ }
+}

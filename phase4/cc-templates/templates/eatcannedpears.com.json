@@ -1,0 +1,52 @@
+{
+ "domain": "eatcannedpears.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe body sits in tab panes (Family / Foodservice / K-12 Schools) holding the same recipe at different scales; the first pane is taken. Ingredients are li rows in div.ingredients, or p blocks split at br on some pages. Group headings are plain li rows with no markup (Dough, Filling). Recipe photo is a background-image style on a header div; og:image carries the same file.",
+ "ingredients": {
+  "scope": [
+   "div.tab-pane:first-of-type div.ingredients"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^(?!.*\\b(?:to taste|as needed|cooking spray|for serving|optional|salt and|and pepper)\\b)([A-Z][A-Za-z&' -]{1,40}?):?$"
+ },
+ "method": {
+  "css": [
+   "div.tab-pane:first-of-type div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a#Logo span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.tab-pane:first-of-type div.method:has(> h2:is(:-soup-contains('Servings'), :-soup-contains('Yield')))"
+   ],
+   "strip": "^[\\s\\S]*?\\b(?:Servings|Yield)\\s*:?\\s*(?=(?:Makes|Serves|Yields?|About|Approx|\\d))"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

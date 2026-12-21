@@ -1,0 +1,65 @@
+{
+ "domain": "yoquierobrands.com",
+ "version": 1,
+ "notes": "Custom site, no recipe plugin. Ingredients in div.recipe-ingredients__content as ul>li (most pages) or bare p rows (spicy-loaded-mac-and-cheese); group headings are p>strong ending ':' (avocado-pesto-pasta 'Pesto:', 'Pasta:'). Method in div.recipe-directions__content. Times and servings in the hero div.recipe-times h4 > span; a second div.recipe-times sits in the related-recipe slider, so the hero is scoped. Recipe photo is a CSS background, only og:image carries its URL. No author byline in the page body; og:site_name is 'Yo Quiero Brands'. 3 of 123 pages are /products/ pages without a recipe.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients__content"
+  ],
+  "rows": "li, p:not(:has(> strong:-soup-contains(':')))",
+  "headings": "p:has(> strong:-soup-contains(':'))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-hero h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-hero div.recipe-times h4:-soup-contains('Servings') > span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-hero div.recipe-times h4:-soup-contains('Prep') > span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-hero div.recipe-times h4:-soup-contains('Cook') > span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-hero div.recipe-times h4:-soup-contains('Total') > span"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "YQ-open-graph\\.jpg$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

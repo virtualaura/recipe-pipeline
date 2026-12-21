@@ -1,0 +1,85 @@
+{
+ "domain": "avocadosfrommexico.ca",
+ "version": 1,
+ "notes": "Custom theme. 99 of 101 saved pages are recipes under /recipes/ with li.recipe-ingredients__list-item; 2 /avo-101/ pages give no rows. 1 of 99 has group headings in h3.accordions__title. Credit block on 26 of 99: name in div.recipe-credit__content under title 'Credit' or 'Recipe by'; on chef pages the content is a biography and the name is in h2.recipe-credit__title. Photo credit on 1 of 99, after 'Photo by:' in the same block. Serves line on 92 of 99. JSON-LD prepTime and totalTime are the empty value PTM and no time is shown on 101 of 101 pages. No source or book notice on 99 of 99 pages by marker count.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li.recipe-ingredients__list-item",
+  "headings": "h3.accordions__title"
+ },
+ "method": {
+  "css": [
+   "li.recipe-preparation__list-item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h2.recipe-credit__title:not(:-soup-contains('Credit')):not(:-soup-contains('Recipe by'))",
+    "div.recipe-credit__content"
+   ],
+   "strip": "^Recipe by\\s+|\\s*\\|?\\s*Photo by:.*$|,\\s*(?:[A-Za-z]+\\s+)?Chef\\s*,.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.recipe-servings__text"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-picture__img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-picture__img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-credit__content:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*Photo by:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "li.recipe-terms__item"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "domain": "paisleyfarmfoods.com",
+ "version": 1,
+ "notes": "Boorecipe plugin layout on 124 of 124 pages. Ingredients are div.select-item rows in div.recipe-ingredients with div.ingredient-subsection group headings. No author element; the credit is a sentence in div.recipe-description: 'photography and recipe creation by' on 59 pages, 'photography by' on 19, 'created by' on 7, no credit on 39. Photo is img inside div.recipe-media.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "div.select-item",
+  "headings": "div.ingredient-subsection"
+ },
+ "method": {
+  "css": [
+   "li.recipe-single-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-description:-soup-contains(' by ')"
+   ],
+   "strip": "^[\\s\\S]*?(?:recipe creation|[Rr]ecipe and photography|[Rr]ecipe|created) by\\s+|(?:\\.\\s|,\\s*@| for )[\\s\\S]*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-yields span.subsection-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-description:-soup-contains('hotography')"
+   ],
+   "strip": "^[\\s\\S]*?[Pp]hotography(?: and recipe creation)? by\\s+|(?:\\.\\s|,\\s*@)[\\s\\S]*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-prepTime span.subsection-value"
+   ],
+   "drop": "^(?:00:00|0+)\\s*mins?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-cookTime span.subsection-value"
+   ],
+   "drop": "^(?:00:00|0+)\\s*mins?$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-totalTime span.subsection-value"
+   ],
+   "drop": "^(?:00:00|0+)\\s*mins?$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.taxonomy-recipe_cuisine span.subsection-value"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-recipe_category span.subsection-value"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

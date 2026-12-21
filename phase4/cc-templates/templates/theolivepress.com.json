@@ -1,0 +1,102 @@
+{
+ "domain": "theolivepress.com",
+ "version": 1,
+ "notes": "HubSpot blog layout: 87 saved pages, 86 recipes, 1 listing (/recipes) with no rows; no JSON-LD on 87 of 87. Ingredients in div.ingredients.recipe-header, method in div.preparation.recipe-header. Some ingredient paragraphs hold several lines split by br (sausage-sage-pear-stuffing). Time and servings sit in one header line 'TIME: 45 MINS | 3-4 SERVINGS'; lamb and sliders pages print separate labelled lines. image alt is the literal 'Featured Image' on 86 of 86 recipe pages, so image_alt is not captured. Group headings on 3 of 86 pages found: h5 (steak-and-brie-sliders), p>strong (white-beans-with-herb-oil, cranberry-balsamic-spritz). No servings on 7 of 86 pages (avocado-toast and rack-of-lamb checked). No book or adapted-from marker on 87 of 87 pages; 'ecipe from' matched raw HTML on 1 page (watermelon-basil-feta-salad) and no visible element.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients.recipe-header div.hhs-rich-text"
+  ],
+  "rows": "p, li",
+  "headings": "h2, h3, h4, h5, h6, p:has(> strong:only-child)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.preparation.recipe-header div.hhs-rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blog-post__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.blog-post__header p.blog-post__time-to-cook:-soup-contains('|')",
+    "div.blog-post__header p:-soup-contains('servings:')"
+   ],
+   "strip": "^.*\\|\\s*|^\\s*servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-post__header p:-soup-contains('Prep Time:')",
+    "div.blog-post__header p:-soup-contains('prep time:')"
+   ],
+   "strip": "^\\s*[Pp]rep [Tt]ime:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-post__header p:-soup-contains('Grilling time:')",
+    "div.blog-post__header p:-soup-contains('cook time:')"
+   ],
+   "strip": "^\\s*(?:Grilling|cook) time:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div.blog-post__header p:-soup-contains('Marinating time:')"
+   ],
+   "strip": "^\\s*Marinating time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.blog-post__header p.blog-post__time-to-cook:-soup-contains('TIME:')",
+    "div.blog-post__header p:-soup-contains('total time:')"
+   ],
+   "strip": "^\\s*(?:TIME|total time):\\s*|\\s*\\|.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.blog-header__inner img[alt='Featured Image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.blog-post__tags a"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

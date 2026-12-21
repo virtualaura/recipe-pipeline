@@ -1,0 +1,85 @@
+{
+ "domain": "unerecetteunesaveur.com",
+ "version": 1,
+ "notes": "unerecetteunesaveur.com: French site on WP Recipe Maker (WPRM), adapted from the mydailymoment.com starter. Rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name. The article body also carries intro ingredient lists and substitution lists outside the WPRM card; only the card is used. 13 of 145 pages have no WPRM card: there the scope falls back to div.dynamic-entry-content, rows are the ul lists after an h2-h4 containing 'ngrédients' (not 'Notes'/'substitutions'), until the next h2-h4 that is neither an ingredient heading nor a 'Pour ...'/'Optionnel...' sub-heading; h3/h4 inside that section are groups. Author: byline 'By: lilia' in p.gb-text-7619353b a on 145 of 145. Image: .wprm-recipe-image img on 132 of 145; the 13 no-card pages use the article featured image. Servings only in the WPRM card (133 of 145). No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.dynamic-entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h2,h3,h4):-soup-contains('ngrédients'):not(:-soup-contains('Notes', 'ubstitu')) ~ ul:not(:is(h2,h3,h4):-soup-contains('ngrédients'):not(:-soup-contains('Notes', 'ubstitu')) ~ :is(h2,h3,h4):not(:-soup-contains('Pour ', 'ptionnel'), :is(:-soup-contains('ngrédients'):not(:-soup-contains('Notes', 'ubstitu')))) ~ ul) > li",
+  "headings": ".wprm-recipe-group-name, :is(h2,h3,h4):-soup-contains('ngrédients'):not(:-soup-contains('Notes', 'ubstitu')) ~ :is(h3,h4):not(:is(h2,h3,h4):-soup-contains('ngrédients'):not(:-soup-contains('Notes', 'ubstitu')) ~ :is(h2,h3,h4):not(:-soup-contains('Pour ', 'ptionnel'), :is(:-soup-contains('ngrédients'):not(:-soup-contains('Notes', 'ubstitu')))) ~ *)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.gb-text"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.gb-text-7619353b a",
+    ".wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "article.dynamic-content-template figure.wp-block-post-featured-image img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

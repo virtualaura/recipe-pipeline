@@ -1,0 +1,73 @@
+{
+ "domain": "samanthataffner.com",
+ "version": 1,
+ "notes": "samanthataffner.com: WordPress Vilva theme, no JSON-LD on 191 of 191 pages. Two layouts: WP Delicious Recipes block (.dr-ingredients-list, h4.dr-title group headings) on 78 pages; plain Gutenberg lists under an h2 'Ingredients' with nested li sub-lists as group headings (li > strong / text) on about 107 pages; 6 old Blogger imports put ingredients in a <p> with <br> lines after <strong>Ingredients</strong>. Rows exclude lists after an h2 'Directions'/'Instructions' heading (method lists). The plugin block shows no servings, times or byline; servings printed as 'Yields:' or 'Serves' on 2+2 pages only. Author: theme byline span.byline span.author ('Samantha'). Photo: featured image img.attachment-vilva-sidebar; pages without it had no content image (lime-chicken-tacos, teotihucan-chicken). No image credit seen.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div.entry-content"
+  ],
+  "rows": ".dr-ingredients-list li, div.entry-content > ul:not(:is(h2, h3, h4):is(:-soup-contains('Direction'), :-soup-contains('Instruction'), :-soup-contains('Method'), :-soup-contains('Notes')) ~ ul) li:not(:has(li)), div.entry-content > p:has(> strong:-soup-contains('Ingredients')), div.entry-content > p:has(> strong:-soup-contains('Ingredients')) + p:has(br):not(:-soup-contains('. '))",
+  "split_br": true,
+  "heading_regex": "^(Ingredients|To Finish|For the [^:]{1,40}):?$",
+  "headings": "h3.dr-title:not(.ingredients-title), h4:not(:-soup-contains('Yield')):not(:-soup-contains('Serves')), div.entry-content > h2:not(:-soup-contains('Yield')), div.entry-content > h3:not(:-soup-contains('Yield')), li:has(li) > :not(ul):not(ol)",
+  "skip_groups": "(?i)direction|instruction|method|steps|notes|preparation|equipment"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction",
+   "div.entry-content ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.byline span.author a",
+    "span.byline span.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :-soup-contains('Yields:'):not(:has(*))",
+    "div.entry-content :-soup-contains('Serves'):not(:has(*))"
+   ],
+   "strip": "^(?:Yields|Serves)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.attachment-vilva-sidebar.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.attachment-vilva-sidebar.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

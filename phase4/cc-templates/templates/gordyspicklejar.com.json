@@ -1,0 +1,55 @@
+{
+ "domain": "gordyspicklejar.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe body in div.m_recipe-instructions div.block_2 with two div.block children: header 'Ingredients' with ul li rows, header 'Cooking Instructions' with ul li steps. Title in header.m_page-header h1; photo in figure.m_featured-img; og:image is a site share card. No author, servings or credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.m_recipe-instructions div.block:has(> header:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.m_recipe-instructions div.block:has(> header:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.single:has(div.m_recipe-instructions) header.m_page-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.m_featured-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.m_featured-img img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "aside.m_post-categories li:-soup-contains('Minute')",
+    "aside.m_post-categories li:-soup-contains('Hour')"
+   ]
+  }
+ }
+}

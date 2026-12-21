@@ -1,0 +1,70 @@
+{
+ "domain": "pongcheese.co.uk",
+ "version": 1,
+ "notes": "WordPress theme without recipe plugin or JSON-LD. 221 of 222 saved pages have div.col4_3.ingredients with h2 'Ingredients' then p or ul li rows; some pages put all rows in one p split by br. Group headings are p lines ending with ':' (some wrapped in strong, some in brackets). First line is often 'Serves N' or 'Makes N'. Method in div.col4_5.details. Photo in section.articleimg img (lazy, real URL in data-breeze). No author shown; date and category in p.meta.",
+ "ingredients": {
+  "scope": [
+   "div.col4_3.ingredients"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "(?i)^\\s*(?:serves|makes)\\b[^,]{0,30}$|^\\s*$",
+  "heading_regex": "^\\(?\\s*([^:()]{2,60}?)\\s*:\\s*\\)?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.col4_5.details > ol, div.col4_5.details > ul, div.col4_5.details > p:not(:has(a[href*='/recipes/']))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe section.heading h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.articleimg img"
+   ],
+   "take": "attr:data-breeze",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.articleimg img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.col4_3.ingredients p:-soup-contains('Serves', 'serves', 'Makes', 'makes')"
+   ],
+   "strip": "(?s)(?<=\\d)\\s+(?=\\d+\\s*[A-Za-z]).*$|\\n.*$",
+   "drop": "^.{40,}$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.col4_5.details p:-soup-contains('ecipe courtesy of', 'ecipe from', 'dapted from')"
+   ],
+   "strip": "(?is)^.*?(?:courtesy of|recipe from|adapted from)\\s+(?:the\\s+|an?\\s+)?|(?:['’]s)?\\s+original\\s+recipe.*$|\\s*[,;(].*$|[.!]?\\s*$",
+   "drop": "^.{50,}$",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "article.recipe section.heading p.meta a"
+   ],
+   "many": true
+  }
+ }
+}

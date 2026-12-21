@@ -1,0 +1,83 @@
+{
+ "domain": "teddie.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD. Ingredients are a dl.recipe-details__ingredients-list: dt = amount, dd = food. Method is li.recipe-details__step-list-item. Category in h3.recipe-page__recipe-categories. Author block p.author-block__author-name on some pages only. Main photo is the first figure.wp-block-image in section.recipe-page__main-content.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details__ingredients"
+  ],
+  "rows": "dd:not(:empty)",
+  "prefix": "dt:not(:has(+ dd:empty))",
+  "headings": "dt:has(+ dd:empty)"
+ },
+ "method": {
+  "css": [
+   "li.recipe-details__step-list-item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-page__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author-block__author-name"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.recipe-page__main-content figcaption.wp-element-caption:-soup-contains('Makes')"
+   ],
+   "strip": "^Makes\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-page__main-content .wp-block-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-page__main-content .wp-block-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "h3.recipe-page__recipe-categories"
+   ]
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

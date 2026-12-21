@@ -1,0 +1,41 @@
+{
+ "domain": "towndock.com",
+ "version": 1,
+ "notes": "HubSpot blog, no JSON-LD on 85 pages; recipe is free text inside span#hs_cos_wrapper_post_body. Ingredients are either ul > li or one p per line after an 'Ingredients:' label, ending at a Preparation/Directions/Instructions label or an ol. Sub-recipe labels are p lines ending in ':'. Visible byline in div.blog-post-wrapper matches meta author. No servings, times or image credits as fields.",
+ "ingredients": {
+  "scope": [
+   "span#hs_cos_wrapper_post_body"
+  ],
+  "skip": "^(?![\\d½¼¾⅓⅔⅛]).{90,}$|^\\*+$|^BEFORE YOU BEGIN$",
+  "rows": "ul > li, :is(p, h2, h3, h4, h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ p:not(:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'))):not(:is(p, h2, h3, h4, h5):is(:-soup-contains('Preparation'), :-soup-contains('PREPARATION'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method')) ~ p):not(ol ~ p)",
+  "split_br": true,
+  "row_strip": "^[●•·\\-\\s]+",
+  "heading_regex": "^([^\\d][^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "span#hs_cos_wrapper_post_body ol",
+   "span#hs_cos_wrapper_post_body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1 span#hs_cos_wrapper_name"
+   ],
+   "strip": "^Recipes?:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "merroir.me",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 53 of 53 pages. Title h1.pdfPostTitle; photo img.wp-post-image in p.pdfFeatImage. Ingredients in the wp-block-column holding li.ingredient; h2 'Ingredients' then optional h2 sub-recipe headings (Supreme Sauce) with plain li rows; seafood rows carry a 'Shop' link; a 'Serves:/Yield:' li sits in the same column. 'Recipe provided by' shows only a logo link (bartonseaver.com on 31 of 53 pages), no printed name, so no author or source text.",
+ "ingredients": {
+  "scope": [
+   "div.wp-block-column:has(li.ingredient)"
+  ],
+  "rows": "li",
+  "headings": "h2:not(:-soup-contains('Ingredients'))",
+  "skip": "^(Serves|Yield|Makes)\\b\\s*:?\\s*(\\d|$)",
+  "row_strip": "\\s+Shop$"
+ },
+ "method": {
+  "css": [
+   "div.wp-block-column:has(> h2:-soup-contains('Directions'))",
+   "div.wp-block-column:has(:-soup-contains('Directions')):not(:has(li.ingredient))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pdfPostTitle",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wp-block-column:has(li.ingredient) li:-soup-contains('Serves:')",
+    "div.wp-block-column:has(li.ingredient) li:-soup-contains('Yield:')",
+    "div.wp-block-column:has(li.ingredient) li:-soup-contains('Makes:')",
+    "ul.recipe_details li:-soup-contains('Serves:')",
+    "div.wp-block-column:has(li.ingredient) li:-soup-contains('Serves')"
+   ],
+   "strip": "^(Serves|Yield|Makes)\\s*:?\\s*|\\s*,?\\s*(Main(\\s+Course)?|Appetizers?|Side(\\s+Dish)?)\\s*$",
+   "drop": "^\\D*$"
+  },
+  "image_url": {
+   "css": [
+    "p.pdfFeatImage img.wp-post-image",
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "p.pdfFeatImage img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipes_heading"
+   ],
+   "strip": "\\s+Recipes$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

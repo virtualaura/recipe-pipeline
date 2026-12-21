@@ -1,0 +1,64 @@
+{
+ "domain": "motivation.ie",
+ "version": 1,
+ "notes": "WordPress posts, JSON-LD on 0 of 122 pages. Recipe body is free text in div.content-inner; rows are taken only between an 'Ingredients' heading/paragraph and a Method/Instructions/Directions heading, as ul > li, one p per ingredient ('– ' prefix), or one p split at br ('• ' prefix). Group headings are 'For the ...' rows (9 pages). Serves/Time in a 'Meal Info' box on 95 pages. No photo credit text on 0 of 122 pages ('Photo'). span.meta-category repeats the same site-wide list on most pages, so category is not taken.",
+ "ingredients": {
+  "scope": [
+   "div.content-inner"
+  ],
+  "rows": ":is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredients','NGREDIENTS'), p:-soup-contains-own('Ingredients','INGREDIENTS'), p:has(> :is(strong,b,span):-soup-contains('ngredients','NGREDIENTS'))) ~ ul:not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Method','METHOD','Instructions','INSTRUCTIONS','Directions','DIRECTIONS') ~ ul) > li, :is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredients','NGREDIENTS'), p:-soup-contains-own('Ingredients','INGREDIENTS'), p:has(> :is(strong,b,span):-soup-contains('ngredients','NGREDIENTS'))) ~ p:not(:-soup-contains('Method','METHOD','Instructions','INSTRUCTIONS','Directions','DIRECTIONS')):not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Method','METHOD','Instructions','INSTRUCTIONS','Directions','DIRECTIONS') ~ p)",
+  "split_br": true,
+  "heading_regex": "^\\s*(For the [^.,]{2,40}?)\\s*:?\\s*$",
+  "skip": "^\\s*\\d+\\.\\s+[A-Z]|(?i)^\\s*(click here|download)",
+  "row_strip": "^\\s*[–•\\-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.content-inner ol",
+   "div.content-inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    ":has(> :-soup-contains-own('Serves:'))"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    ":has(> :-soup-contains-own('Time:'))"
+   ],
+   "strip": "^\\s*Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "span.post-featured-img img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "span.post-featured-img img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

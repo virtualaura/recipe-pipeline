@@ -1,0 +1,171 @@
+# recipe-global-database — runtime configuration
+# All components read this file; no constants hardcoded in scripts.
+
+paths:
+  discovery_db: state/discovery.db
+  crawl_db: state/crawl.db
+  staging_dir: staging
+  reports_dir: reports
+  output_dir: output
+  language_packs: input/language_packs.yaml
+  seed_sources: input/seed_sources.csv   # optional; loader skips if absent
+  mirror_dir: mirror
+                         # MUST NOT be inside staging_dir
+                         # empty / unset -> unlink after verified upload
+
+gcs:
+  bucket: "global-recipes"               # S1 provisioned 2026-07-15
+  key_file: secrets/gcs-key.json
+  raw_prefix: raw                        # raw/{domain}/{url_hash}.{html.gz|jpg}
+  state_snapshot_prefix: state-snapshots
+
+politeness:
+  default_crawl_delay_s: 1.0             # per-domain; adaptive (x2 on 429/503, cap 30s)
+  max_crawl_delay_s: 30.0
+  speedup_after_ok: 50                   # consecutive OKs before delay *= 0.75
+  min_crawl_delay_s: 1.0                 # never below robots crawl-delay if declared
+
+fetch:
+  t1_timeout_s: 30                       # read timeout — a slow page is still worth waiting for
+  t1_connect_timeout_s: 15               # Def-32: a dead host must fail fast. A flat 30s applied
+                                         # to connect as well, so every unreachable domain held a
+                                         # worker for 30s; 1,936 ConnectTimeout rows came from that.
+                                         # 21-OCT: 5 -> 15. The limit includes the DNS lookup; at 5 s,
+                                         # 18,047 URLs on reachable hosts failed (a6_fetch DNS_THREADS)
+  t1_write_timeout_s: 10
+  t1_pool_timeout_s: 10                  # waiting for a free connection in the shared pool
+  t2_timeout_s: 45
+  playwright_contexts: 10                # sized for 48 GB RAM
+  screenshot_format: jpeg
+  screenshot_quality: 80
+  js_shell_min_bytes: 2048               # smaller rendered body -> JS-shell suspect
+  t1_only: true                          # Def-19: no T2 render — plain HTTP only (local crawl)
+  chrome_channel: chrome                 # Def-51: installed Google Chrome for logged-in fetch
+  target_concurrency: null               # B27/Def-39: explicit fetch working-set target. When
+                                         # unset, crawl.engine.target_concurrency() falls back to
+                                         # the same FD-capped formula Def-14 already uses for fetch
+                                         # (min(enumerate_concurrency, (ulimit-64)//3)) — deliberately
+                                         # NOT the same knob as enumeration.enumerate_concurrency,
+                                         # which bounds a different phase's resource budget
+
+staging:
+  cap_gb: 20                             # backpressure: fetchers pause above this
+  upload_batch_files: 500
+  upload_workers: 10                     # Def-33: uploads are latency-bound, so they run
+                                         # concurrently. Def-40: GCSBackend holds at most
+                                         # this many storage.Client objects for the process
+                                         # and reuses them. HTTPAdapter pool_maxsize=1.
+                                         # Stay at 10 until standalone upload throughput
+                                         # is measured.
+  hard_stop_free_disk_gb: 10             # monitor halts all fetching below this
+
+qualification:
+  sample_urls_per_domain: 5
+  max_fetches_per_domain: 7
+  cc_noise_floor: 3                      # min CC URL matches to keep a candidate
+  concurrent_domains: 200
+  cdx_max_attempts: 4                    # B5.6: 1 try + exponential-backoff retries
+  cdx_backoff_base_s: 2.0                # sleep 2/4/8 s between CDX attempts
+  cdx_budget_s: 60                       # 19-JUL: max wall-clock a domain waits on the shared CDX bucket
+  sampled_html_dir: staging/qualify_html # B15a: gz'd sampled pages, 'yes' domains only
+
+enumeration:
+  max_path_crawl_depth: 6
+  frontier_ceiling: 5000                 # B26 (was 50,000): a hit now PAUSES the domain for PO
+                                         # review instead of crawling what it gathered. 5,000 is the
+                                         # ~99th percentile of real domains (Def-28); 50,000 let
+                                         # importfood.com reach the fetch queue with the ceiling
+                                         # already fired. Never auto-drop — foodcraft.app holds
+                                         # 54,852 URLs legitimately
+  frontier_sanity_multiplier: 20         # enumerated > 20x estimate -> logged warning only
+                                         # (est_recipe_count is unreliable; D-10). No pause.
+  enumerate_concurrency: 150             # § H.5 engine: CAP on domains enumerated in parallel;
+                                         # the runtime N = min(this, (ulimit -n − 64) // 3) so the
+                                         # single shared client + 2 DB connections stay under the FD
+                                         # limit (Def-12 fix). Each domain stays polite at 1 req/s
+  max_seconds_per_domain: 300            # Def-12: per-domain enumeration wall-clock budget. On
+                                         # hit, crawl what was gathered, flag for an additional
+                                         # crawl — so one slow path-crawler cannot hold a slot
+
+domain_rules:                            # Def-21: per-domain skip patterns, passed to
+                                         # canonicalize.skip(extra_patterns=...) by a5_enumerate.
+                                         # Config not code, so a rule lands as soon as a problem is
+                                         # detected. Regex, matched against the canonical URL.
+  importfood.com:
+    - '/component/yoorecipe/'            # duplicate alias route for /recipes/recipe/<id> — 20,369 URLs
+    - '/recipes/[^/]+/recipe/'           # category cross-product of the same recipe — 70,609 URLs
+  nytimes.com:
+    - "://(www\\.)?nytimes\\.com/"       # PO 11-DEC: news host; recipes are cooking.nytimes.com only
+  hindustantimes.com:
+    - "^(?!.*hindustantimes\\.com/lifestyle/recipe(/|$|\\?)).*$"  # PO 11-DEC: only /lifestyle/recipe/
+
+domain_ceilings:                         # Per-domain override of enumeration.frontier_ceiling.
+                                         # The global 5,000 catches traps on domains nobody has
+                                         # reviewed. Once the PO HAS reviewed a domain and approved
+                                         # it, that cap only returns it to the review queue having
+                                         # gained nothing — every one of these hit 5,000 on R11 and
+                                         # was ruled a genuine recipe site on 17-AUG-2026, several
+                                         # after being scoped to a path prefix. 50,000 was the
+                                         # pre-B26 ceiling: bounded, but room for a real archive
+                                         # (sunset.com alone is ~7k recipes).
+  bonapeti.com: 50000
+  chefpawankitchen.com: 50000
+  foodblogrecipe.com: 50000
+  ghsfood.com: 50000
+  grilling4all.com: 50000
+  herbalgoodnessco.com: 50000
+  mouthsofmums.com.au: 50000
+  searchrecipes.org: 50000
+  spicesbites.com: 50000
+  sunset.com: 50000
+  tasty-food-recipes.com: 50000
+  thedirtygyro.com: 50000
+  westsidefarmersmarket.com: 50000
+  zaiqa.com: 50000
+  # PO 17-SEP: reviewed in reports/paused-domains-17SEP2026.csv and kept.
+  # Each sat at the 5,000 ceiling, which pauses a host for review; the
+  # review happened, so the cap that returns them to the queue is lifted.
+  aguaparatuvida.com.ar: 50000
+  coccidicoccinella.com: 50000
+  cocinarico.es: 50000
+  dein-hsk.de: 50000
+  digicook.fr: 50000
+  enmicocina.com: 50000
+  fantahi.com: 50000
+  foodfam.co: 50000
+  ilgiornaledelcibo.it: 50000
+  iterroir.fr: 50000
+  kina-recipe.com: 50000
+  kochrezepte-platz.de: 50000
+  margeplus.fr: 50000
+  marions-kochbuch.de: 50000
+  pcosmealplanner.com: 50000
+  rezeptelecker.com: 50000
+  tastelist.de: 50000
+  tastelist.mx: 50000
+  tortelliniandco.com: 50000
+  world.food: 50000
+
+common_crawl:
+  index_base_url: https://data.commoncrawl.org/cc-index/table/cc-main/warc
+  snapshots: []                          # filled at B7: 4 most recent crawl labels
+
+llm:
+  # LM Studio local server, OpenAI-compatible API; models already on disk
+  base_url: http://localhost:1234/v1
+  tiebreak_model: qwen3.6-27b            # A4 domain classification tie-break
+  temperature: 0.0
+
+serp:
+  enabled: false                         # flips only if DG-SERP triggers (see SSOT E.2)
+  key_file: secrets/serp-key
+  spend_cap_usd: 50
+
+phase4:
+  # Phase 4 mirror backfill. SSOT: MIRROR-BACKFILL-phase4-SSOT.md
+  join_db: state/legacy-join.db
+  pages_db: state/pages.db
+  recipes_db: state/recipes.db
+  seed_domains: input/seed-domains-po-17SEP2026.txt
+  dev_set_dir: reports/phase4/dev-set
+  dev_set_random_seed: 20260924

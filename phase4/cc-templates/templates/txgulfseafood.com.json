@@ -1,0 +1,57 @@
+{
+ "domain": "txgulfseafood.com",
+ "version": 1,
+ "notes": "WordPress theme 'hahn', no JSON-LD. Recipe body is article.recipe-single div.main-content: intro p, 'Yields' p, h2 Ingredients, ul (optionally h3 group headings each followed by ul), h2 Preparation, ul/h3 steps. 74 of 80 saved pages are /recipe/ pages; 6 are guide/resource pages without div.main-content.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-single div.main-content"
+  ],
+  "rows": "div.main-content > ul:not(h2:-soup-contains('Preparation') ~ ul):not(h3:-soup-contains('Preparation') ~ ul) > li",
+  "headings": "div.main-content > h3:not(h2:-soup-contains('Preparation') ~ h3):not(h3:-soup-contains('Preparation') ~ h3):not(:-soup-contains('Preparation'))"
+ },
+ "method": {
+  "css": [
+   "div.main-content > :is(h2, h3):-soup-contains('Preparation') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-main img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-main img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.main-content > p:-soup-contains('Yield'), div.main-content > p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*(?:Yields?|Serves)\\s*:?\\s*|\\.\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "h4.recipe-category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

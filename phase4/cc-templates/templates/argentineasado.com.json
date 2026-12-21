@@ -1,0 +1,82 @@
+{
+ "domain": "argentineasado.com",
+ "version": 1,
+ "notes": "argentineasado.com: Breakdance theme, 57 sampled pages. 25 carry a WP Recipe Maker card (div.wprm-recipe-ingredients-container); 32 have no card and are articles, some with a free-text ingredient list as ul after an h2/h3 naming ingredients inside div.bde-rich-text. Author shown as a button link to /author/ (Jason Pittock). Hero photo in the h1 section, lazy-loaded via nitro-lazy-src. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container div.wprm-recipe-ingredients-container",
+   "div.wprm-recipe-ingredients-container",
+   "div.bde-rich-text.toc-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h2,h3,h4):-soup-contains('ngredient') + ul > li, :is(h2,h3,h4):-soup-contains('ngredient') + p + ul > li, :is(h2,h3,h4):-soup-contains('ngredient') + p + p + ul > li",
+  "headings": ".wprm-recipe-group-name, :is(h2,h3,h4):-soup-contains('ngredient'):not(.wprm-recipe-header)",
+  "heading_regex": "^\\s*[—–-]{1,3}\\s*(.+?)\\s*[—–-]{1,3}\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container .wprm-recipe-instruction-text",
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "div:has(> a[href*='/author/']) :not(:has(*)):not(:-soup-contains('ABOUT THE AUTHOR')):not(a):not(img):not(span:empty)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container .wprm-recipe-time, .wprm-recipe-prep-time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container .wprm-recipe-time, .wprm-recipe-cook-time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container .wprm-recipe-time, .wprm-recipe-total-time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section:has(h1) img[nitro-lazy-src]"
+   ],
+   "take": "attr:nitro-lazy-src"
+  },
+  "image_alt": {
+   "css": [
+    "section:has(h1) img[nitro-lazy-src]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

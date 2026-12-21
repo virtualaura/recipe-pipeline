@@ -1,0 +1,74 @@
+{
+ "domain": "egusto.co",
+ "version": 1,
+ "notes": "Custom Tailwind site. 123 of 134 saved pages carry table.ingredients and table.instructions; 11 are 'Recipes with N ingredients' listing pages with no table. Each ingredient is tr.step (th amount + td text); group headings are h3 inside a non-step tr of the same table (h3 on 36 pages, 'For the' on 15). Photo is img.object-contain under section.container > div.mx-auto; 23 of 123 recipe pages show /images/placeholder.svg instead (og:image cover.jpg). No image credit, source or book on sampled pages. Author printed as 'Published on DATE by NAME' in div.prose p small. Servings and Ready in are b inside div.grid.grid-cols-2.gap-4; servings prints 'null' on some pages.",
+ "ingredients": {
+  "scope": [
+   "table.ingredients"
+  ],
+  "rows": "tr.step",
+  "headings": "h3",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "table.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.container h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.prose p:-soup-contains('Published on') small:last-child"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.grid.grid-cols-2.gap-4 > div:-soup-contains('Serves') b"
+   ],
+   "drop": "^(?:null|0|)$"
+  },
+  "total_time": {
+   "css": [
+    "div.grid.grid-cols-2.gap-4 > div:-soup-contains('Ready in') b"
+   ],
+   "drop": "^(?:null|0 mins?|)$"
+  },
+  "image_url": {
+   "css": [
+    "section.container > div.mx-auto img.object-contain[src*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.container > div.mx-auto img.object-contain[src*='/images/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "h1 ~ * a[href*='/category/']"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

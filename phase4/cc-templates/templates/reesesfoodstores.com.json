@@ -1,0 +1,62 @@
+{
+ "domain": "reesesfoodstores.com",
+ "version": 1,
+ "notes": "YOOtheme/UIkit store site, no JSON-LD. Ingredients are li.el-item rows in the ul directly after h2 'Ingredients for N Servings' (amount div + name div per row). Method is the ol in the sibling column headed 'Method'. Hero image sits in the h1 grid with alt = recipe name. Prep and cook times in the ul after h2 'Total Time'. No author byline or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.uk-grid.tm-grid-expand.uk-grid-column-large"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') + ul > li.el-item"
+ },
+ "method": {
+  "css": [
+   "div.uk-grid.tm-grid-expand.uk-grid-column-large > div:has(ol) ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.uk-grid.tm-grid-expand.uk-grid-large:has(h1) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.uk-grid.tm-grid-expand.uk-grid-large:has(h1) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h2:-soup-contains('Ingredients') span.uk-text-primary"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "h2:-soup-contains('Total Time') + ul > li:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "h2:-soup-contains('Total Time') + ul > li:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

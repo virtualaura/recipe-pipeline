@@ -1,0 +1,63 @@
+{
+ "domain": "hengstenberg.com",
+ "version": 1,
+ "notes": "98 pages in two URL forms (/en/recipes/recipe/x and /recipes/recipe/x?tpl=print). Ingredients in div.recipes-right-box as p rows or ul li rows. Group headings are plain rows ending in a colon. No 'Author' or 'Recipe by' marker on 98 of 98 pages; JSON-LD author is not shown. No 'Copyright' or 'Photo' text on 2 of 2 probed pages. Servings filled on 94 of 98 pages; 'Persons' text absent on 6 of 98.",
+ "ingredients": {
+  "scope": [
+   "div.recipes-right-box:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "heading_regex": "^(.+):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wn-recPrepStep div.col-11"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/04_Recipes/']:not(div.wn-relRecipes img):not(div.wn-rcpRelRecipes img)",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.list-inline-item:has(i.fa-users)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.wn-headline-tag li.tag-item"
+   ],
+   "strip": "^#",
+   "many": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/04_Recipes/']:not(div.wn-relRecipes img):not(div.wn-rcpRelRecipes img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

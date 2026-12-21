@@ -1,0 +1,74 @@
+{
+ "domain": "giorgiofresh.com",
+ "version": 1,
+ "notes": "Umbraco site, no JSON-LD. Two div.bodyCopy blocks in div.leftColumnContent: the first holds an intro and h3 'What You Need' followed by p or ul li rows; the second holds h3 'What You Do' with the method and a tasty-style 'Author: Mushroom Council' line. Recipe photo in div.displayImg.recipe (204 of 204 pages). 16 of 204 pages hold the list in an embedded div.tasty-recipes-ingredients-body instead. Group headings are 'For the sauce:' rows (10 of 204 pages contain 'For the '). Serves/Prep Time/Cook Time sit in div.spcSection (Serves on 150 of 204). Author line on 184 of 204. No 'Photo by'/'Photo credit'/'Photography' on 204 of 204 pages.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients-body",
+   "div.bodyCopy:has(h3:-soup-contains('What You Need'))"
+  ],
+  "rows": "div.tasty-recipes-ingredients-body li, h3:-soup-contains('What You Need') ~ p, h3:-soup-contains('What You Need') ~ ul > li, h3:-soup-contains('What You Need') ~ ol > li",
+  "skip": "^\\s*$",
+  "heading_regex": "^\\s*((?:For )?[A-Z][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div.bodyCopy:has(h3:-soup-contains('What You Do'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.leftColumnContent h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.displayImg.recipe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span.tasty-recipes-author-name",
+    "div.bodyCopy p:-soup-contains('Author:')"
+   ],
+   "strip": "^\\s*Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.spcSection > *:-soup-contains('Serves:')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.spcSection > *:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.spcSection > *:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.spcSection > *:-soup-contains('Total Time:')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.tagsWrap"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

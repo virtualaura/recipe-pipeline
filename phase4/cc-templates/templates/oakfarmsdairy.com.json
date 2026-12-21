@@ -1,0 +1,60 @@
+{
+ "domain": "oakfarmsdairy.com",
+ "version": 1,
+ "notes": "Custom WordPress theme dfadairybrands; no JSON-LD on 104 of 104 pages. Two div.recipe-info-block per page: h4 Ingredients and h4 How to. Rows are li, p, or br-separated lines in one p (creamy-broccoli-cheese-soup). Group headings are p with only strong, u or b, p directly before ul, or a line ending in a colon or Ingredients. Author and credit not shown: class=author, rel=author and Photo markers on 0 of 104 pages. Prep Time, Cook Time and Serves labels on 104 of 104 pages; Cook Time N/A is dropped.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(> strong:only-child), p:has(> u:only-child), p:has(> b:only-child), p:has(+ ul), h3, h5",
+  "split_br": true,
+  "heading_regex": "^((?:For\\s+)?[^\\d¼½¾⅓⅔⅛⅜⅝⅞,.]{2,50}?(?::|\\s+Ingredients))\\s*$",
+  "skip": "(?i)registered trademark|^©"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block div.title h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|none|-+)$"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep Time')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|none|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook Time')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|none|-+)$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

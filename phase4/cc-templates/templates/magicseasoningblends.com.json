@@ -1,0 +1,52 @@
+{
+ "domain": "magicseasoningblends.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (magic-theme), no JSON-LD on 500 of 500 pages. Recipe card div.recipeCol.leftAlign: h3 Servings + p, h3 Ingredients + one div with rows separated by <br>, h3 How To Prepare + div. Group headings are plain lines ('For the hills:', 'For the' on 5 pages; all-caps 'SHORTCAKES'). Recipe photo is img.wp-post-image as direct child of div.recipeCol on 420 of 500 pages; the other 79 show only the featured-product image (div.relatedProduct), not captured. No author or photo credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipeCol.leftAlign"
+  ],
+  "rows": "div.recipeCol.leftAlign > h3:-soup-contains('Ingredients') + div",
+  "split_br": true,
+  "heading_regex": "^((?:For |To )?[A-Za-z][^:\\d]{0,50}(?=:\\s*$)|[A-Z][A-Z &'-]{2,40}$)"
+ },
+ "method": {
+  "css": [
+   "div.recipeCol.leftAlign > h3:-soup-contains('Prepare') + div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipeTitle"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeCol.leftAlign > h3:-soup-contains('Servings') + p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeCol > img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeCol > img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

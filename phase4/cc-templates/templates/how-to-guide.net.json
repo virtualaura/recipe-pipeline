@@ -1,0 +1,35 @@
+{
+ "domain": "how-to-guide.net",
+ "version": 1,
+ "notes": "WordPress (Jannah theme) article guides, no JSON-LD on 82 of 82 pages. Ingredient lists are plain ul under an 'Ingredients...' h2/h3 or under a p mentioning ingredients, or a table whose first header is 'Ingredients' (with a Quantity column); 41 of 82 pages give rows, the other 41 are prose essays without a list. h3/h4 between an ingredient h2 and the next h2 are group headings. Variety/comparison tables (first header not 'Ingredients', e.g. panforte, yakitori) are excluded. Some pages print the same recipe as a list and again as a table (beef stew, fiori di zucca), so rows repeat.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2, h3, h4):-soup-contains('ngredient') + ul > li, :is(h2, h3, h4):-soup-contains('ngredient') + ol > li, p:-soup-contains('ngredient') + ul > li, div.entry-content > h2:-soup-contains('ngredient'):not(:-soup-contains('?')) ~ ul:not(h2:-soup-contains('ngredient') ~ h2:not(:-soup-contains('ngredient')) ~ ul) > li, p:-soup-contains('You will need') + ul > li, table:has(tr > th:first-child:-soup-contains('ngredient')) tr:has(> td)",
+  "headings": "div.entry-content > h2:-soup-contains('ngredient'):not(:-soup-contains('?')) ~ :is(h3, h4):not(h2:-soup-contains('ngredient') ~ h2:not(:-soup-contains('ngredient')) ~ :is(h3, h4))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author a.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

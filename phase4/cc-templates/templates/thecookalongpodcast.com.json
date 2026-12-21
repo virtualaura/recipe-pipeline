@@ -1,0 +1,63 @@
+{
+ "domain": "thecookalongpodcast.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 179 of 179 pages. 170 pages carry ul#recipe-ingredients with one li.recipe-lineitem holding all ingredients separated by <br>; 5 of these say only 'Listen for details'. Durations in ul#recipe-durations, servings in ul#recipe-servingsize, main photo img.recipe-mainimage. No method text on the page (podcast format). Sources sit in #recipe-notes paragraphs ('Recipe from', 'Recipe adapted from'). 9 pages are blog posts without the recipe block.",
+ "ingredients": {
+  "scope": [
+   "ul#recipe-ingredients"
+  ],
+  "rows": "li.recipe-lineitem",
+  "split_br": true,
+  "skip": "^\\s*Listen for details\\.?\\s*$"
+ },
+ "method": {
+  "css": [
+   "#recipe-notes"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-postname"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul#recipe-servingsize li"
+   ],
+   "drop": "^\\s*Listen for details\\.?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "ul#recipe-durations li"
+   ],
+   "strip": "(?is)^.*?\\btotal(?:\\s+time)?\\s*:?\\s*|^(?!.*\\btotal\\b).*$"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-mainimage"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "#recipe-notes p:is(:-soup-contains('ecipe from'), :-soup-contains('dapted from'), :-soup-contains('ecipe comes from'), :-soup-contains('nspired by'), :-soup-contains('ourtesy of'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe\\s+(?:comes\\s+)?from|[Aa]dapted\\s+from|[Ii]nspired\\s+by|[Cc]ourtesy\\s+of)\\s*|\\.\\s*$",
+   "many": true
+  }
+ }
+}

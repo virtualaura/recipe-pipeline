@@ -1,0 +1,80 @@
+{
+ "domain": "healthicare.com",
+ "version": 1,
+ "notes": "Webflow recipe pages: h1.recipes title, div.recipe-hero-image with the photo as a CSS background-image in the style attribute, author names in h5 inside div.blog-highlight-block (invisible second-author h5 has class w-condition-invisible), Serves pair in div._2024rd_horizontalstacking, div.w-richtext after h3 Ingredients holds rows, div.w-richtext after h3 Directions holds the method. Ingredient layouts on 100 pages: 89 start with ul li; 11 start with p (a group heading p before a ul, or one p of bullet lines split at br). Markers at 0 of 100 pages: Prep Time, Cook Time, Total Time, Cuisine, Category, Photo, Adapted from, Recipe from, courtesy, Reprinted. The photo is a CSS background, so no alt text exists.",
+ "ingredients": {
+  "scope": [
+   "div._2024rd_verticalstacking > h3:-soup-contains('Ingredients') + div.w-richtext"
+  ],
+  "rows": "li, p:not(:has(+ ul))",
+  "headings": "p:has(+ ul)",
+  "split_br": true,
+  "row_strip": "^[\\s\\u200b\\u200d•·\\-]+",
+  "skip": "^[\\s\\u200b\\u200d•·]*$"
+ },
+ "method": {
+  "css": [
+   "div._2024rd_verticalstacking > h3:-soup-contains('Directions') + div.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipes"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-highlight-block > div._2024rd_horizontalstacking > h5:not(.w-condition-invisible)"
+   ],
+   "drop": "^&$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div._2024rd_verticalstacking > div._2024rd_horizontalstacking:has(> h5:-soup-contains('Serves')) > h5:last-of-type"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero-image"
+   ],
+   "take": "attr:style",
+   "strip": "^.*url\\([\"']?|[\"']?\\).*$",
+   "drop": "placeholder"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  }
+ }
+}

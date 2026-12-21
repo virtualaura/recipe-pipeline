@@ -1,0 +1,68 @@
+{
+ "domain": "risoscotti.com",
+ "version": 1,
+ "notes": "WordPress Avada site, no JSON-LD. Two layouts: older pages put ingredients in div.recipe-row2__txt (ul li or p with br) and the method in div.recipe-row3__txt; newer pages put h3 Ingredients, ul li rows and the Procedure paragraphs together in div.recipe-row3__txt. Author in p.recipe-row1__who when shown; photo in div.recipe-banner img.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-row2__txt",
+   "div.recipe-row3__txt:has(> ul)",
+   "div.recipe-row3__txt:has(> p:-soup-contains('Procedure'))"
+  ],
+  "rows": "li:not(:has(li)), div:is(.recipe-row2__txt, .recipe-row3__txt) > p:not(:-soup-contains('Procedure')):not(p:-soup-contains('Procedure') ~ p):not(:is(h2, h3, h4):is(:-soup-contains('Procedure'), :-soup-contains('Preparation'), :-soup-contains('PROCEDURE'), :-soup-contains('PREPARATION')) ~ p)",
+  "split_br": true,
+  "skip_groups": "^(?i:procedure|preparation|method)\\b",
+  "skip": "^(?:(?:TOTAL\\s+)?(?:PREPARATION|COOKING|TOTAL)\\s+TIME\\b.*|(?i:ingredients)\\s*(?:\\(.*\\))?\\s*:?\\s*)$",
+  "row_strip": "^\\s*[•·]\\s*",
+  "heading_regex": "^((?:For|Per)\\b[^:]{0,60}|[A-Z][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-row3__txt"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-row1__tit"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.recipe-row1__who"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.fusion-title:-soup-contains('SERVING')",
+    "div.recipe-row3__txt :is(h3, p, li):-soup-contains('Ingredients (x')",
+    "div.post-content p:-soup-contains('INGREDIENTS (SERVES')"
+   ],
+   "strip": "^.*?FOR\\s+|\\s*SERVINGS?:?\\s*$|^(?i:ingredients)\\s*\\((?:x|SERVES\\s*)?|\\).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-banner img[src^='http']:not([src*='copertina_ricette'])",
+    "html:has(div.recipe-banner img[src*='copertina_ricette']) meta[property='og:image']:not([content*='copertina'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-banner img[src^='http']:not([src*='copertina_ricette'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.recipe-row1__cate"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

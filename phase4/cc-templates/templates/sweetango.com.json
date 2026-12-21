@@ -1,0 +1,51 @@
+{
+ "domain": "sweetango.com",
+ "version": 1,
+ "notes": "WordPress free-text recipe posts, no JSON-LD on 60 of 60 pages. Ingredients sit in div.entry-content between a paragraph containing 'Ingredients' and one containing Directions/Instructions/Preparation/Serves/Yield; layouts are p with br+em lines, one p per ingredient, or ul li (zlrecipe ul on 4 pages). Rows are siblings whose last preceding marker is an Ingredients label (up to 3 Ingredients/Directions alternations). Sub-section headings appear as rows when inside a br paragraph, as headings when a separate strong-only p. Author from 'Author:' / 'Created by:' paragraph on 38 of 59; servings from Serves/Yield/Makes paragraph on 20 of 59; no photo credit found on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > :is(p,h2,h3,h4,h5):-soup-contains('Ingredients'), div.entry-content > p:-soup-contains('Directions','Instructions','Method','Preparation'):not(:-soup-contains('Ingredients')):is(:is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ *):not(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ *) > em:has(br),div.entry-content > :is(p,h2,h3,h4,h5,ul,ol):not(:-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___','Ingredients')):is(:is(:is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ *):not(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ *), :is(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ *):not(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ *), :is(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ *):not(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ *)):is(p,h2,h3,h4,h5,ul,ol):not(ul,ol), div.entry-content > :is(ul,ol):not(:-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___','Ingredients')):is(:is(:is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ *):not(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ *), :is(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ *):not(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ *), :is(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ *):not(:is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,h5):-soup-contains('Directions','Instructions','Method','Preparation','Serves','Yield','___') ~ *)) > li",
+  "headings": "p.ingredient-label, p:not(:has(br)):has(> strong:only-child):not(:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "row_strip": "^\\s*Ingredients\\s*:?\\s*(?:[–-]\\s*)?"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Author:', 'Created by:', 'Created By:')"
+   ],
+   "strip": "^.*?(?:Author|Created [bB]y)\\s*:\\s*|\\s+recipe for .*$"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > p:is(:-soup-contains('Serves'), :-soup-contains('Yield'), :-soup-contains('Makes')):not(:has(br))"
+   ],
+   "strip": "^\\s*(?:Serves|Yields?|Makes)\\s*:?\\s*|\\.\\s*$",
+   "drop": "^.{40,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

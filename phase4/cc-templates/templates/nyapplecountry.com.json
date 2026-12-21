@@ -1,0 +1,74 @@
+{
+ "domain": "nyapplecountry.com",
+ "version": 1,
+ "notes": "Two layouts. Joomla yoorecipe pages (/recipes/recipe/N-slug, 54 of 69): ingredients as li in div.div-ingredients, method in #div-recipe-preparation-single, 'Back to <category>' link, 'Preparation time'/'Cooking time' on 13 and 27 of 54. Only 1 of 54 has a recipe photo (files/images/com_yoorecipe). Legacy table pages (/recipesSLUG, 15 of 69): p.ne7yjatnjduv2eni2 paragraphs in a td, ingredient lines split by br between the INGREDIENTS and DIRECTIONS paragraphs; title is the first paragraph. No JSON-LD on 69 of 69. 'From NYAA Consulting Dietitian Linda Quinn' is a sidebar promo on every yoorecipe page, not a byline; no author shown.",
+ "ingredients": {
+  "scope": [
+   "div.div-ingredients",
+   "td:has(> p:-soup-contains('INGREDIENTS'))"
+  ],
+  "rows": "ul li, p:-soup-contains('INGREDIENTS') ~ p:not(:-soup-contains('DIRECTIONS')):not(p:-soup-contains('DIRECTIONS') ~ p)",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Z &]{2,}[A-Z]):?$"
+ },
+ "method": {
+  "css": [
+   "#div-recipe-preparation-single",
+   "td:has(> p:-soup-contains('DIRECTIONS'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.content h1",
+    "td:has(> p:-soup-contains('INGREDIENTS')) > p:first-of-type"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.content img[src*='com_yoorecipe']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content img[src*='com_yoorecipe']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.div-ingredients p.ne7yjatnjduv2eni2",
+    "p:-soup-contains('DIRECTIONS') ~ p:-soup-contains('Makes')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.content *:-soup-contains('Preparation time'):not(:has(*:-soup-contains('Preparation time')))"
+   ],
+   "strip": "^Preparation time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.content *:-soup-contains('Cooking time'):not(:has(*:-soup-contains('Cooking time')))"
+   ],
+   "strip": "^Cooking time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.content p:-soup-contains('Back to ')"
+   ],
+   "strip": "^Back to\\s+"
+  }
+ }
+}

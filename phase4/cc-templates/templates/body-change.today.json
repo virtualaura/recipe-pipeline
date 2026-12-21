@@ -1,0 +1,81 @@
+{
+ "domain": "body-change.today",
+ "version": 5,
+ "notes": "Mirror of NYT Cooking (Next.js, hashed CSS-module class names). Ingredients are p.ingredient_ingredient__rfjvs inside div.ingredients_ingredients__FLjsC; group headings are h3.ingredientgroup_name__xNtpC (3 groups on milk-bread-pull-apart-rolls). Yield in div.ingredients_recipeYield__DN65p. Hero image img.headermediacarousel_hero__ZuKv6 with credit in figcaption.headermediacarousel_credit__AksCT. Times are dt/dd pairs; some pages show only 'Ready In'.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients_ingredients__FLjsC"
+  ],
+  "rows": "p.ingredient_ingredient__rfjvs",
+  "headings": "h3.ingredientgroup_name__xNtpC"
+ },
+ "method": {
+  "css": [
+   "div.recipebody_prep-block__FegRB ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pantry--title-display"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.byline_byline__om_mu h2.byline_bylinePart__ysgt2 a",
+    "div.byline_byline__om_mu h2.byline_bylinePart__ysgt2"
+   ],
+   "strip": "^By\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredients_recipeYield__DN65p span.pantry--ui"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "dt:-soup-contains('Total Time') + dd",
+    "dt:-soup-contains('Ready In') + dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "dt:-soup-contains('Prep Time') + dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "dt:-soup-contains('Cook Time') + dd",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "image_url": {
+   "css": [
+    "img.headermediacarousel_hero__ZuKv6"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "figcaption.headermediacarousel_credit__AksCT"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "li.tags_tagListItem__wt9ss"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.headermediacarousel_hero__ZuKv6"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

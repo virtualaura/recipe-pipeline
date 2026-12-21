@@ -1,0 +1,50 @@
+{
+ "domain": "almarai.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 199 pages. Ingredients in div.ingredients-desc (one p per row, some pages one p with br lines); method in the column whose div.iconHeadingWrapper reads Instructions. Prep time in div.timeWrap. No author, servings or credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-desc"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^([^\\d½¼¾⅓⅔].{0,45}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.colWrapper div.col:has(div.iconHeadingWrapper:-soup-contains('Instru'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.mainBannerSection h1.heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.bannImgWrapper img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.timeWrap"
+   ],
+   "strip": "^.*?Preparation time\\s*:\\s*|\\s*Ingredients\\s*:.*$"
+  }
+ }
+}

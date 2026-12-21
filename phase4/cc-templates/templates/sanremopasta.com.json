@@ -1,0 +1,65 @@
+{
+ "domain": "sanremopasta.com",
+ "version": 1,
+ "notes": "Custom theme. Card in div.h-recipe; ingredients in div.subsection.ingredients as ul.ingredientsList > li div.p-ingredient; group headings are h3 inside div.s-vert-1-5 (classic-lasagna). Overview ul.recipeOverview holds prep time, cook time, serves (div.p-yield). Photo img.u-photo in div.pageHeader_image. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.subsection.ingredients"
+  ],
+  "rows": "ul.ingredientsList div.p-ingredient",
+  "headings": "div.s-vert-1-5 > h3"
+ },
+ "method": {
+  "css": [
+   "ol.recipeMethod, ul.recipeMethod",
+   "li.recipeMethod_item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pageHeader_title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pageHeader_image img.u-photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pageHeader_image img.u-photo[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.recipeOverview_item:has(.p-yield)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "li.recipeOverview_item:-soup-contains('prep time')"
+   ],
+   "strip": "^prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.recipeOverview_item:-soup-contains('cook time')"
+   ],
+   "strip": "^cook time\\s*"
+  }
+ }
+}

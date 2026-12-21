@@ -1,0 +1,94 @@
+{
+ "domain": "coren.es",
+ "version": 1,
+ "notes": "95 recipe pages of one WordPress theme (section.single-recipe); no listing pages in the sample of 95. Rows are li in ul.ingredients__list on most pages, p on some (free-range-eggs), one bare text ul split at source lines (free-range-egg-muffins-with-vegetables). Group headings are li with strong (meatballs-with-espagnole-sauce, chicken-skewers-with-avocado-vinaigrette). div.title-related-recipe-card holds the byline: 'ELABORADA POR EL EQUIPO COREN' or 'Recipe (made) by Carmen Albo from Guisandome la vida'; the blog name goes to recipe_source. div.recipe__content-tags holds one time, servings and difficulty. No photo credit on 95 of 95 pages (no 'Photo' or 'Foto' marker). No prep, cook, cuisine, category or meal type field seen on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "aside.single-recipe__aside.ingredients"
+  ],
+  "rows": "ul.ingredients__list li, ul.ingredients__list p, ul.ingredients__list > ul:not(:has(li)):not(:has(p))",
+  "headings": "ul.ingredients__list li:has(> strong)",
+  "split_br": true,
+  "row_strip": "^\\s*[-–—]\\s*"
+ },
+ "method": {
+  "css": [
+   "article.single-recipe__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title-single-recipe"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.title-related-recipe-card"
+   ],
+   "strip": "^(?:Recipe (?:made )?by|ELABORADA POR)\\s+|\\s+from\\s+.*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe__content-tags > *:nth-of-type(2)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__content-tags > *:nth-of-type(1)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.recipe-img img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.recipe-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.title-related-recipe-card:-soup-contains(' from ')"
+   ],
+   "strip": "^.*?\\bfrom\\s+",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

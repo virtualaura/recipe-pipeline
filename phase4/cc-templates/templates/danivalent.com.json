@@ -1,0 +1,70 @@
+{
+ "domain": "danivalent.com",
+ "version": 1,
+ "notes": "Avada/Fusion builder, no JSON-LD on 71 of 71 pages. Three layouts: (a) ingredient ul lists or br-split p in div.fusion-one-half columns, group headings as p > span.title-sml-style2 or a p before each ul; (b) older pages with an h3 or p > strong 'Ingredients' label followed by ul or a br-split p, h4/strong group headings, up to an h3 or p 'Method' label; (c) video/interview pages with no ingredient list. Some pages show only a video (no recipe photo); og:image falls back to the site logo, so the image comes from img in div.post-content.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "div.fusion-one-half li, p:-soup-contains('Ingredients') + ul li,div.fusion-one-half div.fusion-text > p:has(> span.title-sml-style2) + p, :is(h2,h3,h4,p:has(> strong:only-child)):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,p:has(> strong:only-child)):-soup-contains('Method') ~ *) li, :is(h2,h3,h4,p:has(> strong:only-child)):-soup-contains('Ingredients') ~ p:not(:has(> strong:only-child)):not(:is(h2,h3,h4,p:has(> strong:only-child)):-soup-contains('Method') ~ *)",
+  "headings": "div.fusion-one-half div.fusion-text > p:has(> span.title-sml-style2), div.fusion-one-half div.fusion-text > p:has(+ ul), :is(h2,h3,h4,p:has(> strong:only-child)):-soup-contains('Ingredients') ~ :is(h4,p:has(> strong:only-child)):not(:-soup-contains('Method')):not(:is(h2,h3,h4,p:has(> strong:only-child)):-soup-contains('Method') ~ *)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.fusion-column-wrapper:has(p:-soup-contains('Method')) ol",
+   ":is(h2,h3,h4,p:has(> strong:only-child)):-soup-contains('Method') ~ :is(ol,p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.post-content :is(p,h3,h4,h5):-soup-contains('Serves')",
+    "div.post-content :is(p,h3,h4,h5):-soup-contains('Makes:')"
+   ],
+   "strip": "^.*?(?:Serves|Makes)\\s*:?\\s*|\\s*Time\\s*:.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.post-content :is(p,h3,h4):-soup-contains('Time:')"
+   ],
+   "strip": "^.*?Time\\s*:\\s*|\\s*Serves\\s*:.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.post-content p:is(:-soup-contains('cookbook'), :-soup-contains('first book'), :-soup-contains('my book')) a[href*='/cookbooks/']"
+   ],
+   "strip": "\\s*\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

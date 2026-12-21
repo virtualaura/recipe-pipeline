@@ -1,0 +1,84 @@
+{
+ "domain": "pittmandavis.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD and no recipe plugin. Ingredients are free content in div.page-content after an 'Ingredients' heading (h3, or p with strong): either ul > li rows or one p per line (some p with br). The method follows a Directions/Instructions/Preparation heading as ol, ul or p. Prep time, cook time and servings sit in div.single-recipe-info, often with empty values. No author byline.",
+ "ingredients": {
+  "scope": [
+   "div.page-content"
+  ],
+  "rows": ":scope > p:has(> :is(strong,b):-soup-contains('Ingredient')), :scope > :is(:is(h2,h3,h4,h5,h6):-soup-contains('Ingredient'), p:has(> :is(strong,b):-soup-contains('Ingredient'))) ~ p:not(:is(:is(h2,h3,h4,h5,h6):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps')), p:has(> :is(strong,b):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps'))))):not(:is(:is(h2,h3,h4,h5,h6):-soup-contains('Ingredient'), p:has(> :is(strong,b):-soup-contains('Ingredient'))) ~ :is(:is(h2,h3,h4,h5,h6):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps')), p:has(> :is(strong,b):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps')))) ~ p), :scope > :is(:is(h2,h3,h4,h5,h6):-soup-contains('Ingredient'), p:has(> :is(strong,b):-soup-contains('Ingredient'))) ~ ul:not(:is(:is(h2,h3,h4,h5,h6):-soup-contains('Ingredient'), p:has(> :is(strong,b):-soup-contains('Ingredient'))) ~ :is(:is(h2,h3,h4,h5,h6):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps')), p:has(> :is(strong,b):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps')))) ~ ul) > li",
+  "headings": ":scope > :is(:is(h2,h3,h4,h5,h6):-soup-contains('Ingredient'), p:has(> :is(strong,b):-soup-contains('Ingredient'))) ~ :is(h3,h4,h5,h6,p:has(> :is(strong,b)):not(:has(br)):not(:-soup-contains('0'),:-soup-contains('1'),:-soup-contains('2'),:-soup-contains('3'),:-soup-contains('4'),:-soup-contains('5'),:-soup-contains('6'),:-soup-contains('7'),:-soup-contains('8'),:-soup-contains('9'),:-soup-contains('½'),:-soup-contains('¼'),:-soup-contains('¾'))):not(:-soup-contains('Ingredient')):not(:is(:is(h2,h3,h4,h5,h6):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps')), p:has(> :is(strong,b):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps')))))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients?\\s*:?\\s*$",
+  "heading_regex": "^(?:For (?:the )?)?([^:]{2,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.page-content > :is(:is(h2,h3,h4,h5,h6):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps')), p:has(> :is(strong,b):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation'),:-soup-contains('Method'),:-soup-contains('How to'),:-soup-contains('Steps')))) ~ *",
+   "div.page-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.single-recipe-content h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single-recipe-info p:-soup-contains('Serves')",
+    "div.page-content > p:-soup-contains('Yields:')",
+    "div.page-content > p:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*?(?:Serves|Yields|Servings)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.single-recipe-info p:-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.single-recipe-info p:-soup-contains('Cook time')"
+   ],
+   "strip": "^\\s*Cook time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post-type-image img.single-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-type-image img.single-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipes-cat-links:not(.tag-links) a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

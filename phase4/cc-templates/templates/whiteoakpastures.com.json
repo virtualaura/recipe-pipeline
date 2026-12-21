@@ -1,0 +1,43 @@
+{
+ "domain": "whiteoakpastures.com",
+ "version": 1,
+ "notes": "HubSpot blog (blog.whiteoakpastures.com/recipes/), no recipe plugin; recipe is free rich text in span#hs_cos_wrapper_post_body. Ingredients follow an 'Ingredients' heading (h1/h2/p) as ul lists on most pages, as one p with br lines (roasted-canoe-marrow-bones), one p per line (iberico-cracklin-cornbread), or a table (italian-style-pork-meatballs one column, tarragon-dijon two columns amount/food). Rows stop at a Method/Directions/Instructions heading. Author is the post-header author link (84 of 84 pages with rows). Photo is og:image, fallback first body img (53 of 84); the pages without og:image probed had no body photo (b-nut-butter-pate). No image credit on 84 of 84.",
+ "ingredients": {
+  "scope": [
+   "span#hs_cos_wrapper_post_body"
+  ],
+  "rows": ":is(h1,h2,h3,h4,h5,h6,p,div,span,strong,b):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ ul:not(:is(h1,h2,h3,h4,h5,h6,p,div):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Preparation'),:-soup-contains('PREPARATION')) ~ ul) > li, :is(h1,h2,h3,h4,h5,h6,p,div):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ p:not(:is(h1,h2,h3,h4,h5,h6,p,div):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Preparation'),:-soup-contains('PREPARATION')) ~ p):not(:is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Preparation'),:-soup-contains('PREPARATION'))), p:has(> :is(strong,b):-soup-contains('Ingredient')):has(br), table td:nth-child(2) p, table tr:not(:has(p, ul, ol))",
+  "headings": ":is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ :is(h2,h3,h4,h5,h6,p):not(:-soup-contains('Ingredient')):has(+ ul)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "span#hs_cos_wrapper_post_body ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1 span#hs_cos_wrapper_name",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-header a[href*='/author/']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "span#hs_cos_wrapper_post_body img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

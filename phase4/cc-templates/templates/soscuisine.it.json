@@ -1,0 +1,72 @@
+{
+ "domain": "soscuisine.it",
+ "version": 1,
+ "notes": "Custom WordPress theme. 161 of 168 saved pages are recipes with one ingredient table (tr.ingredientRow, food name in the 2nd td; quantity cells are JS-filled and read '???' in saved HTML); 7 are 'Recipe Search' listings with no ingredient rows. No group headings in the ingredient table on 4 of 4 inspected pages. Times are spans in div#recipe-details-params ('Preparation : 1 h', 'Cooking : 1 h 30 min'). Servings selector is JS-filled ('...') in saved HTML; recipeYield in JSON-LD on 152 pages. Main photo is a CSS background; og:image carries the same recipe photo. No byline, author meta or photo credit on 4 of 4 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.single-block:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "tr.ingredientRow > td:nth-of-type(2)"
+ },
+ "method": {
+  "css": [
+   "div#method-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/images/recettes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe-details-params span:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\s*Preparation\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe-details-params span:-soup-contains('Cooking :')"
+   ],
+   "strip": "^\\s*Cooking\\s*:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div#recipe-details-params span:not(.cooking-dish):not(:-soup-contains('Preparation')):not(:-soup-contains('Cooking :'))"
+   ]
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

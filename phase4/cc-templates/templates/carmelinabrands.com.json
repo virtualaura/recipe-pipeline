@@ -1,0 +1,64 @@
+{
+ "domain": "carmelinabrands.com",
+ "version": 1,
+ "notes": "Custom theme 'mangia'. Recipe pages: div.content holds div.row blocks (servings row, ingredient table row, method row). Ingredient table is pairs of div.col-first.quantity + div.col-last, with a header pair 'Quantity'/'Ingredients'; group headings are col-last cells after an empty quantity cell. No JSON-LD on 162 pages. 1 blog page (festive-tomato-rolls) has a plain ul of li.wprm-recipe-ingredient without a WPRM card. Product pages (31 of 162) and roundup posts have no recipe. No author, times or photo credit on the 119 recipe pages of a 150-page try.",
+ "ingredients": {
+  "scope": [
+   "div.content > div.row:has(div.quantity)",
+   "ul:has(> li.wprm-recipe-ingredient)"
+  ],
+  "rows": "div.col-last, li.wprm-recipe-ingredient",
+  "prefix": "div.quantity",
+  "headings": "div.quantity:empty + div.col-last",
+  "skip": "^\\s*Ingredients\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.content > div.row:has(div.quantity) ~ div.row",
+   "div.content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article > header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article > header img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article > header img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.content > div.row:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-instruction-text em:-soup-contains('Recipe created by')"
+   ],
+   "strip": "^\\W*Recipe created by\\s+|\\s+on behalf of.*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

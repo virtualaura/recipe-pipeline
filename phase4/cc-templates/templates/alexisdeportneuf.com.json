@@ -1,0 +1,68 @@
+{
+ "domain": "alexisdeportneuf.com",
+ "version": 1,
+ "notes": "Drupal-style cheese brand site, no recipe plugin. Recipe card: div.recipe-intro with h1-less title in breadcrumb, div.recipe-summary (Prep / Total / Serving), photo img in div.recipe-overview; div.ingredients holds h3 'Ingredients', optional p group headings and ul > li rows; div.directions holds the method. Author is the brand (meta author).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-directions-container div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "p, h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-directions-container div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-description h1",
+    "div.recipe-description",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s*\\|\\s*Alexis de Portneuf\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-intro div.recipe-summary li:-soup-contains('Serving')"
+   ],
+   "strip": "^\\s*Servings?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-intro div.recipe-summary li:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-intro div.recipe-summary li:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-intro div.recipe-overview img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-intro div.recipe-overview img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

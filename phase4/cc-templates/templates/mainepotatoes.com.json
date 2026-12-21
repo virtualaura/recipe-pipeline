@@ -1,0 +1,93 @@
+{
+ "domain": "mainepotatoes.com",
+ "version": 1,
+ "notes": "mainepotatoes.com: WP Delicious Recipes plugin (dr- classes), adapted from foodblogrecipe.com. 69 saved pages: 66 recipes, 3 non-recipe pages (all-about-potatoes, recipe search, recipes listing) give no rows. Card rows: div.dr-summary-holder .dr-ingredients-list li. No ingredient group headings on 69 of 69 pages (12 pages have h4, all method step titles). Servings printed in span.dr-yields on 15 of 66 recipes; the scaler input shows a default '1' otherwise and is not used. No visible author (span.dr-byline on 0 of 69 pages; JSON-LD author swmc_access is a site account). Image: card header div.dr-image img.wp-post-image on 66 of 66; div.dr-recipe-fig images are related recipes. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.dr-summary-holder .dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time|^PT0H0M$|^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.dr-recipe-summary-header div.dr-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.dr-recipe-summary-header div.dr-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

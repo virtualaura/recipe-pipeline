@@ -1,0 +1,68 @@
+{
+ "domain": "farmers-snack.de",
+ "version": 1,
+ "notes": "TYPO3 site, no JSON-LD. Ingredients in div.ingredients-wrapper either as <p> blocks split by <br> with <strong> group headings ending in ':' or as a table (name cell, amount cell). Method in div.recipe-wrapper. Quick facts in div.fact-wrapper (clock icon = total time, utensils icon = portions). Hero photo in section.stage div.hero img.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-wrapper"
+  ],
+  "rows": "p:not(table p), tr",
+  "split_br": true,
+  "heading_regex": "^(.{1,80}?)\\s*:\\s*$",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.headline",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fact-wrapper:has(i.fa-utensils) p:not(.headline)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.fact-wrapper:has(i.fa-clock) p:not(.headline)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.stage div.hero img",
+    "div.recipe-wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.stage div.hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

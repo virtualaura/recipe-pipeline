@@ -1,0 +1,64 @@
+{
+ "domain": "astoria.coop",
+ "version": 1,
+ "notes": "WordPress (GeneratePress) pages, no JSON-LD, no recipe plugin; 59 pages. Recipe is free text in div.entry-content: an 'Ingredients' heading (p>strong/b, p>em, or h2 in div#ingredients) followed by p/div blocks split at <br>, ending at a 'Preparation'/'Directions'/'Method' heading. Group headings are p>strong lines ending in ':' or 'X Ingredients' (heading_regex) or p>em/strong-only lines (headings). 1 page (kris-carrs-green-smoothie) has no heading and a ul list; 1 (basic-kale-salad) has one <br> paragraph and no heading. Author is the closing 'Recipe thanks to X' (36 pages) or 'Thanks to X for this recipe' (13), else an opening 'By X'/'From X' line. Photo inside entry-content on 18 of 58 try pages; none on chilaquiles, three-cheese-strata, kale-lasagne, carrot-ginger-soup, bread pudding. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(p, div):is(:has(> strong:-soup-contains('ngredient','NGREDIENT')), :has(> b:-soup-contains('ngredient','NGREDIENT'))), :is(:is(p, div):has(> :is(strong, b):-soup-contains('ngredient','NGREDIENT')), :is(h2, h3, h4):-soup-contains('ngredient','NGREDIENT')) ~ :is(p, div, h2, h3, h4):not(:is(:is(p, div):has(> :is(strong, b):-soup-contains('reparation','REPARATION','irections','IRECTIONS','Method','METHOD','nstructions','NSTRUCTIONS','Procedure','PROCEDURE')), :is(h2, h3, h4):-soup-contains('reparation','REPARATION','irections','IRECTIONS','Method','METHOD','nstructions','NSTRUCTIONS','Procedure','PROCEDURE')) ~ *):not(:is(p, div):has(> :is(strong, b):-soup-contains('reparation','REPARATION','irections','IRECTIONS','Method','METHOD','nstructions','NSTRUCTIONS','Procedure','PROCEDURE'))):not(:is(h2, h3, h4):-soup-contains('reparation','REPARATION','irections','IRECTIONS','Method','METHOD','nstructions','NSTRUCTIONS','Procedure','PROCEDURE')), :is(:is(p, div):has(> :is(strong, b):-soup-contains('ngredient','NGREDIENT')), :is(h2, h3, h4):-soup-contains('ngredient','NGREDIENT')) ~ :is(ul, ol):not(:is(:is(p, div):has(> :is(strong, b):-soup-contains('reparation','REPARATION','irections','IRECTIONS','Method','METHOD','nstructions','NSTRUCTIONS','Procedure','PROCEDURE')), :is(h2, h3, h4):-soup-contains('reparation','REPARATION','irections','IRECTIONS','Method','METHOD','nstructions','NSTRUCTIONS','Procedure','PROCEDURE')) ~ *) > li, :scope:not(:has(:is(strong, b, h2, h3, h4):-soup-contains('ngredient','NGREDIENT'))) > ul > li, :scope:not(:has(:is(strong, b, h2, h3, h4):-soup-contains('ngredient','NGREDIENT'))):not(:has(> ul)) > p:has(br), div#ingredients > p,div#ingredients ~ div:not(:has(:-soup-contains('reparation','irections','nstructions'))):not(:is(div:has(:-soup-contains('reparation','irections','nstructions'))) ~ *)",
+  "headings": "p:not(:has(br)):has(> :is(em, strong, b):only-child):not(:-soup-contains('ngredient','NGREDIENT')):not(:-soup-contains('From the', 'By ', 'reparation','REPARATION','irections','IRECTIONS','Method','METHOD','nstructions','NSTRUCTIONS','Procedure','PROCEDURE')), :is(h2, h3, h4):not(:-soup-contains('ngredient','NGREDIENT','reparation','REPARATION','irections','IRECTIONS','Method','METHOD','nstructions','NSTRUCTIONS','Procedure','PROCEDURE'))",
+  "split_br": true,
+  "skip": "^\\s*(?i:ingredients)\\s*:?\\s*$|^(?:From the|By) [A-Z]",
+  "heading_regex": "^(?!.*\\d)(?!\\W)(?!(?i:ingredients)\\s*:?\\s*$)(.{1,40}?)\\s*(?:(?i:ingredients)\\s*:?|:)\\s*$",
+  "row_strip": "^\\s*[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content a[href*='/wp-content/uploads/']:has(img)",
+    "div.entry-content img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content p:-soup-contains('Recipe thanks to')",
+    "div.entry-content p:-soup-contains('for this recipe')",
+    "div.entry-content > p:first-of-type em:-soup-contains('From the')",
+    "div.entry-content > p:first-of-type:not(:has(br)):is(:-soup-contains('By '), :-soup-contains('From '))"
+   ],
+   "strip": "^.*?(?:Recipe thanks to|Thanks to|By|From(?: Co-op Board President)?(?: the)?)\\s+|\\s+for this recipe.*$|\\s*\\(.*$|,\\s*Astoria Co\\+op.*$|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Serves'), :-soup-contains('servings'), :-soup-contains('Servings'), :-soup-contains('Makes'), :-soup-contains('Yield'))"
+   ],
+   "strip": "^[\\s\\S]*?(?=(?:Serves|Servings|Makes|Yield)\\b)|^[\\s\\S]*?(?=\\d+ servings)",
+   "drop": "^.{60,}$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content :is(p, em):-soup-contains('Source:')",
+    "div.entry-content p:-soup-contains('Based on recipe from')"
+   ],
+   "strip": "^.*?(?:Source:|Based on recipe from)\\s*|\\)\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

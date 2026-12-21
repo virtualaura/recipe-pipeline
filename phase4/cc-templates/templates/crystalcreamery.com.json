@@ -1,0 +1,72 @@
+{
+ "domain": "crystalcreamery.com",
+ "version": 1,
+ "notes": "Custom CMS with schema.org microdata, no JSON-LD (0 of 181 pages). Ingredients are li[itemprop=recipeIngredient] in ul lists inside one div.vList__item; group headings are h3 before each ul (2 on all-american-apple-pie-a-la-mode). Method is [itemprop=recipeInstructions]. Prep, cook and yield are span[itemprop] stats. No author or credit printed on sampled pages; site is a dairy brand.",
+ "ingredients": {
+  "scope": [
+   "div.vList__item:has(li[itemprop=recipeIngredient])"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "[itemprop=prepTime]"
+   ],
+   "drop": "^0\\s*min$"
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ],
+   "drop": "^0\\s*min$"
+  },
+  "total_time": {
+   "css": [
+    "[itemprop=totalTime]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "[itemprop=author]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

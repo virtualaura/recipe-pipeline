@@ -1,0 +1,66 @@
+{
+ "domain": "vegweb.com",
+ "version": 4,
+ "notes": "Drupal user-recipe site. Ingredients are one text field; rows split by <br>; BBCode or 'Name:' lines are group headings. Some pages are not food (household cleaners).",
+ "ingredients": {
+  "scope": [
+   ".field-name-field-recipe-ingredients .field-items"
+  ],
+  "rows": "p, li, div.MsoNormal, .field-item > div",
+  "split_br": true,
+  "skip": "^[·•▪◦§*\\-–]+$",
+  "heading_regex": "^(?:\\[[bu]\\])?([^\\[\\]:]{2,40}?)(?:\\[/[bu]\\])?:$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".field-name-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".field-name-field-recipe-images img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".field-name-field-recipe-images img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "note": "user-uploaded photos carry no credit line"
+  },
+  "author_name": {
+   "css": [
+    ".field-name-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".field-name-field-recipe-servings .field-item"
+   ],
+   "drop": "^(?:n/?a|none|-+|\\?)$|view this recipe|\\.com\\b"
+  },
+  "prep_time": {
+   "css": [
+    ".field-name-field-recipe-preptime .field-item"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".field-name-field-recipe-cooktime .field-item"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".field-name-field-recipe-category a"
+   ],
+   "many": true
+  }
+ }
+}

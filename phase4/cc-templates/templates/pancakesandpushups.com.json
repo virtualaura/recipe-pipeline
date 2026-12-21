@@ -1,0 +1,50 @@
+{
+ "domain": "pancakesandpushups.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, no recipe plugin (50 of 50 pages). Recipe is plain post content in div.entry-content: an 'Ingredients:' paragraph, then <p> blocks with <br>-separated rows (47 pages), a <ul> list (slow-cooker-garlic-honey-chicken), or rows in the same <p> as the heading (blueberry-pound-cake); 'Method:' then <ol>. Group headings are 'Name:' lines (Dressing:, Frosting:); a variant block 'For a sweet version:' sits after the method (roasted-chickpeas). Yield is a 'Serves N' or 'N servings' nutrition line. No byline and no photo credit on 50 of 50 pages; no post-thumbnail or og:image on 4 of 50 pages (e.g. peanut-butter-and-jelly-oats). Footer previews of other recipes sit outside div.entry-content.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:-soup-contains('ngredients', 'NGREDIENTS'), :is(p,h2,h3,h4,h5,div):-soup-contains('ngredients', 'NGREDIENTS') ~ p:not(:is(p,h2,h3,h4,h5,div):-soup-contains('Method', 'METHOD', 'Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS') ~ p), :is(p,h2,h3,h4,h5,div):-soup-contains('ngredients', 'NGREDIENTS') ~ ul:not(:is(p,h2,h3,h4,h5,div):-soup-contains('Method', 'METHOD', 'Directions', 'DIRECTIONS', 'Instructions', 'INSTRUCTIONS') ~ ul) > li, p:-soup-contains('version:', 'Version:')",
+  "split_br": true,
+  "heading_regex": "^(?!(?i:method|directions|instructions|ingredients|notes?)\\s*:)([A-Z][A-Za-z ]{1,40}):\\s*$",
+  "skip": "^\\s*$|^(?i:method|directions|instructions|ingredients)\\s*:?\\s*$|^(?i:serves\\s+\\d.*|makes\\s+\\d+(?:\\s+\\w+)?|\\d+\\s+servings?|\\d+\\s+calories.*|calories\\s*:.*|\\d+(?:\\.\\d+)?g\\s+(?:protein|carbs|fat).*)$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol",
+   "div.entry-content ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves')",
+    "div.entry-content p:-soup-contains('servings')"
+   ],
+   "strip": "^.*?(?=Serves|\\b\\d+\\s+servings)|(?<=Serves \\d)\\s.*$|(?<=Serves \\d\\d)\\s.*$|(?<=servings)\\s.*$"
+  }
+ }
+}

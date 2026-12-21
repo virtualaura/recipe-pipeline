@@ -1,0 +1,94 @@
+{
+ "domain": "kalynskitchen.com",
+ "version": 1,
+ "notes": "Mediavine Create cards on 544 of 609 pages (mv-create-ingredient-list count); groups are div.mv-create-ingredient-group with an h4 heading, empty on single-group pages; card image in div.mv-create-image-container. 65 archived 'printer-friendly' posts have no card: ingredients are div.post-content > ul lists under a heading element (INGREDIENTS / Dressing Ingredients:) before the instructions ol, or one p with br lines starting 'Ingredients:'. Archived posts show no photo (0 img in post-content on 3 of 3 checked) and no servings/times. Author 'Kalyn Denny' is in the visible byline and meta author. No image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "div.post-content:has(> ul ~ ol)",
+   "div.post-content:has(> p:has(br):-soup-contains('Ingredients:'))"
+  ],
+  "rows": "ul:not(ol ~ ul) > li, div.post-content > p:has(br):-soup-contains('Ingredients:')",
+  "split_br": true,
+  "heading_regex": "^\\s*([^0-9]{0,40}Ingredients)\\s*:?\\s*$",
+  "headings": "h4, div.post-content > *:not(div):not(ul):not(ol):has(+ ul)",
+  "skip_groups": "(?i)^\\s*(notes?|instructions?|directions?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "div.post-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title-primary",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.mv-create-author",
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.mv-create-image-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.mv-create-image-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

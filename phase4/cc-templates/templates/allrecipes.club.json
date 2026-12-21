@@ -1,0 +1,72 @@
+{
+ "domain": "allrecipes.club",
+ "version": 1,
+ "notes": "Custom Tailwind site, 273 recipe pages. Ingredients are ul.list-disc li in two div.p-4 columns inside div.md:flex.items-start.justify-center, with h-tag group headings on some pages (Main Ingredients on 12 of 273). The recipe-features block gives prep/cook/total and Portions; it is missing on 9 of 273 pages, and Portions is missing on 8 more. No visible author or image credit on 150 of 150 tried pages. The image is og:image, a strapi upload.",
+ "ingredients": {
+  "scope": [
+   "div.md\\:flex.items-start.justify-center"
+  ],
+  "rows": "ul.list-disc.list-inside > li",
+  "headings": "h2, h3, h4"
+ },
+ "method": {
+  "css": [
+   "section.container.md\\:max-w-5xl.mx-auto"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-features *:-soup-contains('Portions') + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-detail-hero img.w-full.rounded-lg.shadow-lg"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-features > div:first-child > *:-soup-contains('prep')"
+   ],
+   "strip": "^prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-features > div:first-child > *:-soup-contains('cook')"
+   ],
+   "strip": "^cook\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-features > div:first-child > *:not(:-soup-contains('prep')):not(:-soup-contains('cook'))"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.recipe-detail-hero a"
+   ],
+   "strip": "^Recipes for\\s+|(?:\\s+Recipes)?\\s*→\\s*$"
+  }
+ }
+}

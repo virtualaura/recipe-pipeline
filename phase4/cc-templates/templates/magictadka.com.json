@@ -1,0 +1,77 @@
+{
+ "domain": "magictadka.com",
+ "version": 1,
+ "notes": "Custom rcps recipe theme. Ingredients are tr.rcps-ingredient-checkable rows in one or more table.rcps-table-ingredients inside div.rcps-instructions, each table preceded by an h2 ('Ingredients' or a group name such as 'For Batter'). Row cells print name, amount, unit. Method is plain p paragraphs after the tables. Servings/Prep/Cook are div.rcps-details-cell with a label element and a bare text value. Hero photo is img.wp-post-image; author link in div.rcps-author-top. Cuisine and course are links under ul.rcps-details-categories. 212 of 212 pages have the ingredient table and wp-post-image; Servings cell on 195 of 212 (absent on 17).",
+ "ingredients": {
+  "scope": [
+   "div.rcps-instructions"
+  ],
+  "rows": "table.rcps-table-ingredients tr.rcps-ingredient-checkable",
+  "headings": "h2"
+ },
+ "method": {
+  "css": [
+   "div.rcps-instructions > p, div.rcps-instructions > ul, div.rcps-instructions > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rcps-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rcps-author-top a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.rcps-details-cell:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.rcps-details-cell:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.rcps-details-cell:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.rcps-details-categories a[href*='/cuisine/']"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.rcps-details-categories a[href*='/course/']"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

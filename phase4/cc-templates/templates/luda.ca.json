@@ -1,0 +1,71 @@
+{
+ "domain": "luda.ca",
+ "version": 1,
+ "notes": "Saved set: 96 of 100 pages are /recipes/ with div#ingredients ul li rows; 4 of 100 are /product/ pages with no div#ingredients and give no rows. Group headings are plain li rows (For/FOR ..., or ending in a colon). Empty product links (<a href=\"\"></a>) leave rows such as '45 mL (3 tbsp) of' on 18 of 100 pages; the rows are kept. No 'Author', 'Photo by', 'Credit', 'Cuisine' or 'Category' text on 100 of 100 pages. Yield and times are in the div.p-recipe-infos table on 96 of 96 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "ul li",
+  "heading_regex": "^((?:For|FOR)\\s.+?|[^:]+?(?=:$))\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div#preparation > ul, div#preparation > ol, div#preparation > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-description h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-infos div.img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-infos div.img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.p-recipe-infos tr:has(td:-soup-contains('Yield serving')) td:last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.p-recipe-infos tr:has(td:-soup-contains('Preparation time')) td:last-child"
+   ],
+   "drop": "^(?:0+\\s*)?min(?:ute)?s?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.p-recipe-infos tr:has(td:-soup-contains('Cooking time')) td:last-child"
+   ],
+   "drop": "^(?:0+\\s*)?min(?:ute)?s?$"
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

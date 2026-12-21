@@ -1,0 +1,103 @@
+{
+ "domain": "momskitchenhandbook.com",
+ "version": 1,
+ "notes": "momskitchenhandbook.com: WP Recipe Maker (WPRM) card on 167 pages, JSON-LD on 154. Rows li.wprm-recipe-ingredient; group headings .wprm-recipe-group-name on 9 of 167 pages by count. Recipe name from h2.wprm-recipe-name (h1 is the post title and differs on 4 of 6 probed pages). Author span.wprm-recipe-author ('Katie Morford', 'Justin Chapple'). Times are span.wprm-recipe-details inside WPRM time containers. Image .wprm-recipe-image img on 4 of 4 probed recipe pages. figure.wp-caption 'Erin Scott' sits in the sidebar (aside) on every page: not a recipe photo credit; no 'Photo by' text on 167 pages. Sources in post text 'Adapted from ...' (count ~13 pages).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "div.wprm-recipe-servings-container"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container"
+   ],
+   "strip": "^Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container"
+   ],
+   "strip": "^Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-custom-time-container"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container"
+   ],
+   "strip": "^Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.post-thumbnail"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.post-thumbnail"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.post-content p:-soup-contains('dapted from'), div.wprm-recipe-notes-container :is(p,span):-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:(?:an?|the)\\s+)?(?:recipe\\s+(?:by|in|from)\\s+)?|\\s*[.;,](?:\\s.*)?$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

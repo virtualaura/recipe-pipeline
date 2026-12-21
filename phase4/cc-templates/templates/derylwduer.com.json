@@ -1,0 +1,84 @@
+{
+ "domain": "derylwduer.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe card, no JSON-LD on 320 of 320 pages. Ingredients are li[itemprop=ingredients] in ul.recipe-ingredients-list on 320 of 320 pages; group headings are h3 children of div.recipe-ingredients-wrap (fathead-pizza: Crust, Sauce, Topping), the first h3 'Ingredients:' is not a group. Author is printed as 'By: X' in div.recipe-rating; div.recipe-credit 'Credit: X' on 310 pages, sometimes differing from the author (fathead-pizza: By Sara Blackburn, Credit Perfect Keto). Main photo is img in div.module.recipe-img on 320 of 320 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients-wrap"
+  ],
+  "rows": "ul.recipe-ingredients-list li",
+  "headings": "div.recipe-ingredients-wrap > h3:not(:-soup-contains('Ingredients:'))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions-wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.section-title h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-rating:not([itemprop]):-soup-contains('By:')"
+   ],
+   "strip": "^\\s*By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ],
+   "drop": "^(?i:none|n/?a|0|-+)?$"
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ],
+   "drop": "^(?i:none|n/?a|0|-+)?$"
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ],
+   "drop": "^(?i:none|n/?a|0|-+)?$"
+  },
+  "image_url": {
+   "css": [
+    "div.module.recipe-img img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.module.recipe-img img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-rating:-soup-contains('Posted in:')"
+   ],
+   "strip": "^\\s*Posted in:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-credit"
+   ],
+   "strip": "^\\s*Credit:\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

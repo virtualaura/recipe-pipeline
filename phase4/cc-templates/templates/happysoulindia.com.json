@@ -1,0 +1,76 @@
+{
+ "domain": "happysoulindia.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, 51 pages. Ingredients sit in div.prep__time--mb blocks inside div.prep__time__method; one block per section, its h4.prep__time--title is the section name (Ingredients:, Dressing on 4 pages); the time, servings and Method blocks use the same class and are excluded by h4 text. Rows are li or p split at <br>; in-block headings are 'For the X:' lines or h5 (Buddha Bowl 'Drunken Sauce Recipe:'). Author in p.recipe-detail-author on 17 of 51 pages; servings on 15 of 51. Photo is the img in div.featured__section on 51 of 51 (og:image is the site logo). No image credit, source or book marker on 51 of 51 pages (count: 'Photo credit', 'Photo by', 'ourtesy', 'dapted from' all 0). Image alt is the constant 'POST Type', not captured. Category from breadcrumb.",
+ "ingredients": {
+  "scope": [
+   "div.prep__time--mb:not(:has(> h4.prep__time--title:is(:-soup-contains('Method'), :-soup-contains('Prep Time'), :-soup-contains('Cook'), :-soup-contains('Total'), :-soup-contains('Serving'))))"
+  ],
+  "rows": "h4.prep__time--title:not(:-soup-contains('Ingredient')), h3, h5, h6, li, p",
+  "headings": "h4.prep__time--title:not(:-soup-contains('Ingredient')), h3, h5, h6",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For )?(?:the )?[^:\\d]{2,40}):\\s*$",
+  "row_strip": "^\\s*[●•▪\\-–*]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.prep__time--mb:has(> h4.prep__time--title:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.recipe-detail-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.recipe-detail-author"
+   ],
+   "strip": "^Author\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.prep__time--mb:has(> h4.prep__time--title:-soup-contains('Serving')) p.prep__time--description"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.prep__time--mb:has(> h4.prep__time--title:-soup-contains('Prep')) p.prep__time--description"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.prep__time--mb:has(> h4.prep__time--title:-soup-contains('Cook')) p.prep__time--description"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.prep__time--mb:has(> h4.prep__time--title:-soup-contains('Total')) p.prep__time--description"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured__section img"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "div.breadcrumb a:nth-of-type(3)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

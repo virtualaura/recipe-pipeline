@@ -1,0 +1,75 @@
+{
+ "domain": "weekbyweek.ca",
+ "version": 1,
+ "notes": "Osetin recipe theme on WordPress, 61 saved pages (about 31 recipes, http and https copies). Ingredients in table.ingredients-table, one tr per row; group headings are tr rows holding div.ingredient-heading (Dressing / Salad on green-apple-coleslaw). Author h3.author-name 'Brooke' on 60 of 60 recipe pages. Servings li.single-meta-serves ('Serves 4'). Time li.single-meta-cooking-time, one unlabelled time, mapped to total_time. Photo in div.single-main-media on 60 of 60. Photo credit is a prose paragraph in div.single-content-self ('Photo Credit:', 'Photo Source:', 'PhotoCredit:', 'Photo courtesy of'); coleslaw also has 'Photo credits: personal collection' for an inline photo, so the capitalised 'Photo Credit' paragraph is tried first. Sources are 'adapted from' paragraphs in the intro.",
+ "ingredients": {
+  "scope": [
+   "table.ingredients-table",
+   "article.post p:-soup-contains('basic ingredients') + ul"
+  ],
+  "rows": "tr:not(:has(div.ingredient-heading)), li",
+  "headings": "div.ingredient-heading"
+ },
+ "method": {
+  "css": [
+   "div.single-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h3.author-name",
+    "li.social-bottom-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.single-meta-serves"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.single-meta-cooking-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-main-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-main-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.single-content-self p:-soup-contains('Photo Credit')",
+    "div.single-content-self p:-soup-contains('PhotoCredit')",
+    "div.single-content-self p:is(:-soup-contains('Photo Source'), :-soup-contains('Photo source'), :-soup-contains('Photo courtesy'))",
+    "div.single-content-self p:-soup-contains('Photo credit')"
+   ],
+   "strip": "^Photo\\s*(?:[Cc]redits?|[Ss]ource|courtesy)\\s*(?:of\\s+|:\\s*)?|\\s*This recipe was first published.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.single-content-self p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:the\\s+)?|\\s*(?:\\.\\s|\\.$|»).*$",
+   "drop": "^(?:a\\s|original\\b)",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "domain": "paulbecks.com",
+ "version": 1,
+ "notes": "YOOtheme/UIkit grocery site, no JSON-LD on 58 of 58 pages. Ingredients: ul after h2 'Ingredients for <span>N Servings</span>', one li.el-item per row with amount div.el-title and food div.el-meta. Method: ol.uk-list-decimal under h2 'Method'. Times: Total Time panel under h1, Preparation/Cooking Time list under ingredients. Photo: img.el-image.uk-object-cover in a lightbox link. Categories: subnav links to /recipe-type/. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2:-soup-contains('Ingredients for'))"
+  ],
+  "rows": "h2:-soup-contains('Ingredients for') + ul > li.el-item",
+  "heading_regex": "^(?![\\d½¼¾⅓⅔])([^:]+(?=:)|Toppings?|Garnish|Dressing|Filling|Crust|Glaze|Frosting|Icing)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "ol.uk-list-decimal"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.uk-position-relative"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h2:-soup-contains('Ingredients for') > span.uk-text-primary"
+   ],
+   "strip": "\\s*Servings$"
+  },
+  "total_time": {
+   "css": [
+    "div.uk-width-expand:has(> div.el-meta:-soup-contains('Total Time')) > div.el-title"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.uk-list-divider li:has(div.el-title:-soup-contains('Preparation Time')) div.el-meta"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ul.uk-list-divider li:has(div.el-title:-soup-contains('Cooking Time')) div.el-meta"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "a.el-link[uk-toggle] > img.el-image.uk-object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "a.el-link[uk-toggle] > img.el-image.uk-object-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.uk-subnav a[href*='/recipe-type/']"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

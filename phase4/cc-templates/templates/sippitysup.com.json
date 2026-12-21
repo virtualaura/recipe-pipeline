@@ -1,0 +1,68 @@
+{
+ "domain": "sippitysup.com",
+ "version": 1,
+ "notes": "Two layouts. Recipe-card pages (86 of 196) have ul.recipe-ingredients-list with li[itemprop=ingredient], h3.recipe-title, p.byline, em[itemprop=yield], [itemprop=instructions]. Older Drupal-import posts carry a plain ul inside div.article-content-copy (div.item-list on 55, li.ingredient on 39). No JSON-LD on 196 of 196 pages.",
+ "ingredients": {
+  "scope": [
+   "ul.recipe-ingredients-list",
+   "div.article-content-copy div.item-list",
+   "div.article-content-copy ul:has(> li.ingredient)",
+   "div.article-content-copy > ul"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "[itemprop=instructions]",
+   "div.recipe-instructions",
+   "div.article-content-copy"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.recipe-title",
+    "h3.article-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.byline",
+    "span.article-byline"
+   ],
+   "strip": "^.*?By:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "em[itemprop=yield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.recipe-total-time"
+   ],
+   "strip": "^Total time\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.article-content-featured-image img",
+    "img[itemprop=photo]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-content-featured-image img",
+    "img[itemprop=photo]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

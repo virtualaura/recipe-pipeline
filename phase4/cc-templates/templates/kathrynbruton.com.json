@@ -1,0 +1,67 @@
+{
+ "domain": "kathrynbruton.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD (0 of 79 pages). 78 recipe pages plus 1 listing (/skinny-salads/) with no rows. Ingredients are p elements in div.text--copy inside div.col columns; the first column has h3 'Ingredients' and h3.heading--small yield; extra sections sit in their own div.col with an h3.heading--medium name (Greek Salad 'Dressing', ravioli 'Pasta'), or as h2 inside one column (parsnips 'Roasted Parsnips', 'Cauliflower Puree'). The method column has h3 'Method' and is excluded from scope. Recipe photo is a CSS background-image (no img element); og:image is used. Byline 'Posted On <date> By Kathryn' in section.main on 78 of 79 pages. 'Photo Credits: Laura Edwards, Louise Hagger, and Catherine Frawley' is a site-wide div.instagram block on 79 of 79 pages, not a credit of the recipe photo, so image_credit is absent. No prep/cook/total times, cuisine, category, source or book on any page (count over 79).",
+ "ingredients": {
+  "scope": [
+   "div.col:has(> div.text--copy):not(:has(> h3:-soup-contains('Method')))"
+  ],
+  "rows": "div.text--copy p",
+  "headings": "h2, h3.heading--medium:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.col:has(> h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.main *:-soup-contains('Posted On'):not(:has(*))"
+   ],
+   "strip": "^.*?\\bBy\\s+"
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]",
+    "div.col:has(> div.text--copy) > h3.heading--small"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

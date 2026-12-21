@@ -1,0 +1,64 @@
+{
+ "domain": "yostwellnesscenter.com",
+ "version": 1,
+ "notes": "Webflow site, 97 pages, no JSON-LD. The recipe is free text in div.rich-text.left.w-richtext. Most pages: a paragraph 'Ingredients' followed by ul li rows, then 'Directions' with ol li. A few pages use 'What you need:' with one ul, one p per ingredient, or one p split at br. Phase-1-week pages (4) hold several recipes under h3 headings and give no rows. phase-1-quick-and-easy-breakfasts is prose, stuffed-tomato-flowers holds its ingredients in one sentence, black-bean-quesadillas has a spam-damaged list without foods; all three give no rows. Recipe photo on 11 of 97 pages (raw-HTML count of the content image folder, in the visible main-image wrapper or a rich-text figure); the other 86 hold only the site logo and an empty hidden img. Author and image credit are declared absent: raw-HTML counts give 0 of 97 for 'Author', 'Written by', 'Recipe by', 'Photo by', 'Image by', 'credit'. A 'Josh Shields' signature on 2 of 97 pages (quinoa-with-black-beans, stuffed-tomato-flowers) is not taken.",
+ "ingredients": {
+  "scope": [
+   "div.rich-text.left.w-richtext:not(:has(h1, h2, h3, h4, h5, h6))"
+  ],
+  "rows": "p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ ul:not(p:is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method')):not(:-soup-contains('Sprouting')) ~ ul):not(:has(a[href*='cialis'])) > li, p:-soup-contains('What you') + ul > li, div.rich-text.left.w-richtext:not(:has(ul)) > p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')):not(:has(br)) ~ p:not(:is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('In a 12-inch skillet'), :-soup-contains('Roast broccoli'))):not(p:is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('In a 12-inch skillet'), :-soup-contains('Roast broccoli')) ~ p), div.rich-text.left.w-richtext:not(:has(ul)) > p:has(> strong:-soup-contains('Ingredients')):has(br)",
+  "split_br": true,
+  "heading_regex": "^(SALAD|DRESSING)$",
+  "skip": "^\\s*(?:Ingredients|INGREDIENTS)\\s*:?\\s*$",
+  "row_strip": "^[Â\\s\\u200d]+"
+ },
+ "method": {
+  "css": [
+   "div.rich-text.left.w-richtext ol",
+   "div.rich-text.left.w-richtext:not(:has(ul)) > p:is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method')) ~ p",
+   "div.rich-text.left.w-richtext > p:-soup-contains('What you') + ul ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.secondary-hero-heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipes_main-image-wrapper:not(.w-condition-invisible) img",
+    "div.rich-text.left.w-richtext figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rich-text.left.w-richtext > p:is(:-soup-contains('Serves'), :-soup-contains('Serve:'), :-soup-contains('Makes'), :-soup-contains('makes'), :-soup-contains('servings'))"
+   ],
+   "strip": "^.*?\\b(?:Serves?|[Mm]akes)\\s*:?\\s*(?=(?:approx\\s*)?\\d)|^.*?prepare\\s+",
+   "drop": "^\\D*$|^.{41,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.rich-text.left.w-richtext > p:is(:-soup-contains('Prep Time'), :-soup-contains('Prep time'), :-soup-contains('Preparation Time')):not(:-soup-contains('Cook'), :-soup-contains('cook'))"
+   ],
+   "strip": "(?i)^.*?time\\s*:\\s*|\\s*(?:serves?|makes)\\b.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.rich-text.left.w-richtext > p:is(:-soup-contains('Prep Time'), :-soup-contains('Prep time')):is(:-soup-contains('Cook'), :-soup-contains('cook'))"
+   ],
+   "strip": "(?i)^.*?:\\s*|\\s*(?:serves?|makes)\\b.*$"
+  }
+ }
+}

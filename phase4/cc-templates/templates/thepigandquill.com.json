@@ -1,0 +1,83 @@
+{
+ "domain": "thepigandquill.com",
+ "version": 1,
+ "notes": "WordPress (X theme), no JSON-LD. Two layouts: EasyRecipe card div.easyrecipe with li.ingredient rows (44 of 70 pages; group headings are li.ingredient holding only a strong); older posts (24 of 70) with an 'Ingredients:' paragraph followed by a plain ul, sub-recipes as further 'For the ...' paragraph + ul pairs, and a header paragraph 'Name By Author Cook time: ... | Serves: ...'. 2 of 70 pages have no recipe (e.g. pink-mini-vegan-donut-muffins). Intro lists of related posts on EasyRecipe pages are outside the card. Source appears as '(adapted from X)' after the author on 5 pages.",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe",
+   "div.entry-content"
+  ],
+  "rows": "li.ingredient, div.entry-content:has(> p:-soup-contains('Ingredients')) > p + ul > li",
+  "headings": "li.ingredient:has(> strong), div.entry-content:has(> p:-soup-contains('Ingredients')) > p:has(+ ul):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "li.instruction",
+   "div.entry-content:not(:has(div.easyrecipe)) > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.easyrecipe div.ERSName",
+    "h1.entry-title"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe span[itemprop=author]",
+    "div.entry-content > p:-soup-contains('By'):is(:-soup-contains('ime:'), :-soup-contains('Serves'), :-soup-contains('dapted from'))"
+   ],
+   "strip": "^.*?\\b(?-i:By)\\s+|\\s*\\(.*$|\\s+(?:Cook|Cooking|Prep|Total)\\s+time.*$|\\s+Serves.*$"
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeYield]",
+    "div.entry-content > p:-soup-contains('Serves:')"
+   ],
+   "strip": "^.*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "div.entry-content img:not([src*=rofile])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image[alt]",
+    "div.entry-content img[alt]:not([src*=rofile])"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.easyrecipe span[itemprop=author]:-soup-contains('dapted from')",
+    "div.entry-content > p:-soup-contains('By'):-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?dapted from\\s+|\\).*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

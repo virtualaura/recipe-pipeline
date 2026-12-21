@@ -1,0 +1,62 @@
+{
+ "domain": "fribourg.ch",
+ "version": 1,
+ "notes": "WordPress theme understrap-child; no JSON-LD on 107 pages. Ingredients are li in figure.produits (tab 'Ingredients and products'); method is the p_description tab after h2 Preparation. No group headings in the lists. Servings/prep/cook times share one p ('For 4 people<br>Preparation: 20 min<br>Cooking: 30 min') in the figure (106 of 107 pages). Recipe photo is the img in div.col-lg-8 (105 of 107); slider images and related-recipe card images are not recipe photos. No author or photo credit printed on 3 inspected pages; no JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "figure.produits"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div#p_description"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "(?<=[a-z])Preparation$"
+  },
+  "image_url": {
+   "css": [
+    "div.col-12.col-lg-8 img[src*='/uploads/']:not([src*='supprimer'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.poi-column-details figure p:-soup-contains('For ')"
+   ],
+   "strip": "^.*?For\\s+|\\s*(?:Preparation|Cooking|Rest\\w*)\\s*:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.poi-column-details figure p:-soup-contains('Preparation')"
+   ],
+   "strip": "^.*?Preparation\\s*:\\s*|\\s*(?:Cooking|Rest\\w*)\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.poi-column-details figure p:-soup-contains('Cooking')"
+   ],
+   "strip": "^.*?Cooking\\s*:\\s*|\\s*Rest\\w*\\s*:.*$"
+  },
+  "recipe_category": {
+   "css": [
+    "li.breadcrumb-item.recette-category"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

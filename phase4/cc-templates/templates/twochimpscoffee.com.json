@@ -1,0 +1,35 @@
+{
+ "domain": "twochimpscoffee.com",
+ "version": 1,
+ "notes": "WordPress blog posts with no recipe plugin; recipes are free prose in div.single__content (older posts) or in div.grid-container.text-block / image-with-text blocks (newer posts). Ingredient lists are ul > li on most pages, one <p> per line on some (vegan-coffee-recipe-cinnamon-spiced-latte, how-to-make-an-eggnog-latte, frozen-espresso-martini), or '•'-separated lines in one <p> (how-to-make-espresso-jelly). Method lists are ol, excluded. Rows are gated by the preceding heading: groups whose heading is a question, Method, Equipment, storage, related links or an instruction verb are dropped. Author is the 'Posted by X' name in div.single__header (72 of 72 recipe-bearing pages). No visible servings, times or photo credits on sampled pages; image is og:image. 7 of 79 pages give no rows: 5 blog/listing pages plus how-to-make-cold-brew-coffee and how-to-make-salted-caramel-vodka (guides with no ingredient list).",
+ "ingredients": {
+  "scope": [
+   "div.single__content, div.grid-container.text-block div.cell:has(> :is(h2,h3,h4,h5,p):is(:-soup-contains('ngredients'), :-soup-contains('ou will need'), :-soup-contains('ou’ll need')))"
+  ],
+  "rows": "ul > li, p:-soup-contains('•'), :is(h2,h3,h4,h5,p):is(:-soup-contains('ngredients'), :-soup-contains('ou will need'), :-soup-contains('ou’ll need'), :-soup-contains('ou need')) ~ p:not(:is(h2,h3,h4,h5,p,ol):is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('Instructions')) ~ p):not(ol ~ p):not(:has(> strong:only-child)):not(:has(> b:only-child)), :is(ol, :is(h2,h3,h4,h5,p):is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('Instructions'))) ~ :is(:is(h2,h3,h4,h5,p:has(> strong:only-child),p:has(> b:only-child)):-soup-contains('ngredients'), p:-soup-contains('ou will need'), p:-soup-contains('ou’ll need')) ~ p:not(:has(> strong:only-child)):not(:has(> b:only-child))",
+  "split_br": true,
+  "row_strip": "^\\s*[•·–-]\\s*",
+  "headings": "h2, h3, h4, h5, p:has(> strong:only-child), p:has(> b:only-child), p:-soup-contains('For the'), p:-soup-contains('ou will need'), p:-soup-contains('ngredients'), p:-soup-contains('ou’ll need')",
+  "skip_groups": "\\?|[Mm]ethod|[Dd]irections|[Ii]nstructions|[Ee]quipment|[Uu]tensils|^\\s*(?:Steps?|Tips?|Top Tips?|Notes?|Shop|Related|More|Enjoy|Why|What|Where|When|How|Can|Do|Is|Are|Looking|Caught|Variations?|Serving suggestions?|Add|Measure|Put|Pour|Mix|Place|Combine|Stir|Shake|Heat|Now|Then|Once|First(?:ly)?, (?!you)[a-z]+)\\b|[Ff]reez|[Ss]toring|[Ss]torage|[Rr]ead next|[Rr]ead [Mm]ore|^\\s*If you|[Hh]ead over|[Ff]ind more",
+  "skip": "^\\s*(?:Facebook|Twitter|Instagram|Pinterest|WhatsApp|Email)\\s*$|^\\s*$|^\\s*\\d+\\.\\s+[A-Z]|^(?![\\s\\d½¼¾⅓⅔⅛•–-])[^\\n]{60,}[.!?…:]\\s*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.single__header"
+   ],
+   "strip": "^[\\s\\S]*Posted by\\s+|\\s*•[\\s\\S]*$"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "domain": "foodrevealer.com",
+ "version": 1,
+ "notes": "Custom theme. 280 of 282 pages carry div.ingredients-section (recipe card, one flat ul of li.ingredient-item, no group headings on probed pages) followed by div.instructions-section; 2 pages are listing pages (/recipes/page-N/) with neither. Times and servings in div.time-item label/value pairs; category and cuisine in span.rc-tag. Main photo is figure.main-image img. No photo credit, recipe source or book marker on 282 of 282 pages ('Photo by', 'Photo credit', 'Adapted from', 'Recipe from' counted 0). The narrative above the card repeats ingredients in tables and lists; only the card is used.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-section"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "div.instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ],
+   "drop": "^0*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ],
+   "drop": "^0*$"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.rc-tag:-soup-contains('Category')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.rc-tag:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

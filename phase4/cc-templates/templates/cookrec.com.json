@@ -1,0 +1,66 @@
+{
+ "domain": "cookrec.com",
+ "version": 3,
+ "notes": "Custom Tailwind site. Ingredients in a section with h2 'Ingredients', one ul, each li holds a name span then an amount span (rows read 'name amount'). Method in the following section ('Step-by-step'). Servings/prep/cook in a 4-cell stat grid. Hero photo img.aspect-[1200/630] from img.cookrec.com/images/hero. No byline or photo credit: '>By ' on 0 of 1617 pages; only the site logo in the header. Hero photo and 'Ingredients' heading on 1617 of 1617 pages. One ul and no group headings on 16 of 16 probed pages.",
+ "ingredients": {
+  "scope": [
+   "section:has(h2:-soup-contains('Ingredients')):not(:has(section))"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "section:has(h2:-soup-contains('Step'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "nav.mb-8 a[href*='/categories/']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.grid.grid-cols-2.md\\:grid-cols-4 > div:-soup-contains('Servings') :is(span,p,div):not(:-soup-contains('Servings')):not(:-soup-contains('---'))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.grid.grid-cols-2.md\\:grid-cols-4 > div:-soup-contains('Prep Time') :is(span,p,div):not(:-soup-contains('Prep'))"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.grid.grid-cols-2.md\\:grid-cols-4 > div:-soup-contains('Cook Time') :is(span,p,div):not(:-soup-contains('Cook'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/images/hero/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/images/hero/recipes/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

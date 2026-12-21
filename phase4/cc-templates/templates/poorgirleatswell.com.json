@@ -1,0 +1,77 @@
+{
+ "domain": "poorgirleatswell.com",
+ "version": 1,
+ "notes": "Rehub theme with Elementor. 62 of 209 saved pages are a 'One moment, please...' bot check. 130 pages: an Elementor section with h3 'Ingredients', the next section holds an icon list of rows; h3 'Method' section followed by the method section; details icon list has Prepare/Cook/Serving. Some pages put h3 Ingredients + plain ul directly in div.leftbarcalc. 8 pages: a text-editor p starting <strong>Ingredients</strong> with <br> rows, then 'Directions' paragraphs. 7 pages: a p whose <strong> is the recipe title '(Makes N servings; Total cost per serving ...)' followed by <br> rows. Images are lazy-loaded data: gifs; og:image holds the recipe photo. Author name printed in div.post-meta-left.",
+ "ingredients": {
+  "scope": [
+   "section:has(h3:-soup-contains('Ingredients')) + section",
+   "div.leftbarcalc:has(> h3:-soup-contains('Ingredients'))",
+   "div.elementor-text-editor:has(> p > strong:-soup-contains('Ingredients'))",
+   "div.elementor-text-editor:has(> p > strong:-soup-contains('erving'))"
+  ],
+  "rows": "li.elementor-icon-list-item, h3:-soup-contains('Ingredients') ~ ul:not(.elementor-icon-list-items):not(h3:-soup-contains('Method') ~ ul) > li,p:is(:has(> strong:-soup-contains('Ingredients')), :has(> strong:-soup-contains('erving'))), p:is(:has(> strong:-soup-contains('Ingredients')), :has(> strong:-soup-contains('erving'))) ~ p:has(br):not(:has(strong)):not(p:has(> strong:-soup-contains('Directions')) ~ p)",
+  "headings": "p:is(:has(> strong:-soup-contains('Ingredients')), :has(> strong:-soup-contains('erving'))) ~ p:has(> strong):not(:has(br)):not(:has(> strong:-soup-contains('Directions'))):not(p:has(> strong:-soup-contains('Directions')) ~ p)",
+  "split_br": true,
+  "heading_regex": "^\\s*(For (?:the )?[^:]{1,60}|[A-Z][^:\\d,]{1,50}):\\s*$",
+  "row_strip": "^[^\\n]*?\\((?i:makes|serves|yields?)[^)]*\\)\\s*",
+  "skip": "(?i)^\\s*(?:ingredients\\s*:?)?\\s*$"
+ },
+ "method": {
+  "css": [
+   "section:has(h3:-soup-contains('Method')) + section",
+   "div.leftbarcalc > h3:-soup-contains('Method') + *",
+   "div.elementor-text-editor:has(> p > strong:-soup-contains('Ingredients'))",
+   "div.elementor-text-editor:has(> p > strong:-soup-contains('erving'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title_single_area h1",
+    "h1"
+   ],
+   "strip": "^(?:Recipe|Photo Friday)\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.post-meta-left a:not(.redopt-aut-picture)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li:-soup-contains('Serving:')",
+    "div.elementor-text-editor h1:-soup-contains('ervings')",
+    "div.elementor-text-editor p > strong:-soup-contains('ervings')"
+   ],
+   "strip": "^\\s*Serving:\\s*|^.*?\\((?i:makes|serves)\\s*|\\s*[;)].*$"
+  },
+  "prep_time": {
+   "css": [
+    "li:-soup-contains('Prepare:')"
+   ],
+   "strip": "^\\s*Prepare:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "image_alt": {
+   "css": [
+    "figure.top_featured_image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

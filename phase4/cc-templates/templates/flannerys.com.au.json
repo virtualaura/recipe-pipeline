@@ -1,0 +1,66 @@
+{
+ "domain": "flannerys.com.au",
+ "version": 1,
+ "notes": "WordPress theme flannerys-2022, no JSON-LD (0 of 118), no recipe plugin. Recipe is free content in div.recipe-header: h1.post-title, intro p, byline 'Recipe (& Photography) by NAME @handle' (87 of 118; 31 pages print no byline), a 'makes/serves: N | time: X' line (h3 or p; 98 of 118), 'Ingredients' heading, one or more ul lists each preceded by a group heading (p, h3-h6), 'Method' heading, ol. Some lists nest li > ul > li (rows take innermost li). 2 pages list ingredients as one p with br after a p>strong 'Ingredients'; 3 pages put 'Optional:'/'To serve:' lines in a p with br. Hero photo img.recipe-img.wp-post-image on 118 of 118. Image credit only from 'Photography by' (68 of 118).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-header"
+  ],
+  "rows": "ul li:not(:has(li)), p:has(br):is(:-soup-contains('Optional:'), :-soup-contains('To serve:'), :-soup-contains('To Serve:')), p:has(> strong:-soup-contains('Ingredients')) + p:has(br)",
+  "headings": ":is(p, h2, h3, h4, h5, h6):has(+ ul):not(:-soup-contains('Ingredients:')):not(:-soup-contains('INGREDIENTS'))",
+  "split_br": true,
+  "heading_regex": "^((?:Optional|To [Ss]erve)):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-header ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-header :is(p, h3, h4, h5, h6):is(:-soup-contains('Recipe by'), :-soup-contains('Recipe & Photography by'), :-soup-contains('Recipe & photography by'), :-soup-contains('Recipe and Photography by'), :-soup-contains('Recipe and photography by'))"
+   ],
+   "strip": "^.*?\\bby\\s+|(?<=\\S)\\s+@\\S+.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header > :is(p, h3, h4, h5, h6):is(:-soup-contains('makes:'), :-soup-contains('Makes:'), :-soup-contains('serves:'), :-soup-contains('Serves:'))"
+   ],
+   "strip": "^.*?(?:makes|serves)\\s*:\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header > :is(p, h3, h4, h5, h6):is(:-soup-contains('time:'), :-soup-contains('Time:'))"
+   ],
+   "strip": "^.*?time\\s*:\\s*"
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-header :is(p, h3, h4, h5, h6):is(:-soup-contains('Photography by'), :-soup-contains('photography by'), :-soup-contains('Photo by'), :-soup-contains('Photos by'))"
+   ],
+   "strip": "^.*?[Pp]hoto(?:graphy|s)? by\\s+|(?<=\\S)\\s+@\\S+.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

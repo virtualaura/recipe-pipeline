@@ -1,0 +1,72 @@
+{
+ "domain": "porkywhites.co.uk",
+ "version": 1,
+ "notes": "Webflow site, 61 pages, no JSON-LD. Ingredients in div.ingredients.w-richtext (p rows, some lines with leading '- '), method in div.p1.w-richtext; title h1.h1b.short (60/60); photo in div.div-block-81 (60/60). 'Serves N' / 'Makes N' printed in the method column on 7 of 61 pages. 'Recipe created ... by X' credit on 4 of 61 pages. No time, cuisine, category or image credit on recipe pages; '1h 15mins' after the list is a related-recipe card (w-dyn-item) on every page. 1 of 61 pages (italian-style-meatballs) has empty CMS fields and a placeholder image (_PW_Re), no rows.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients.w-richtext"
+  ],
+  "rows": "p, li",
+  "headings": "h1, h2, h3, h4, h5, h6",
+  "split_br": true,
+  "skip": "^[\\s\\u200b\\u200d\\u00a0]*$|^\\s*(?:Serves|Makes)\\s+(?:about\\s+)?\\d",
+  "heading_regex": "^\\s*((?:For |To make )?[^\\d][^:]{0,40}):\\s*$",
+  "row_strip": "^\\s*[-–•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.p1.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.h1b.short"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div:has(> h1.h4.space) :is(p, h2, h3, h4, h5, h6, em):-soup-contains('Recipe created'):not(:has(*:-soup-contains('Recipe created')))"
+   ],
+   "strip": "^.*?Recipe created (?:and \\w+ )?(?:with us )?by\\s+|\\s*\\(.*$|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div:has(> h1.h4.space) :is(p, h2, h3, h4, h5, h6, li):is(:-soup-contains('Serves'), :-soup-contains('Makes')):not(:has(*:-soup-contains('Serves'), *:-soup-contains('Makes')))",
+    "div.ingredients.w-richtext p:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ],
+   "strip": "^\\s*(?:Serves|Makes)\\s*:?\\s*(?:about\\s+)?"
+  },
+  "image_url": {
+   "css": [
+    "div.div-block-81 img"
+   ],
+   "take": "img",
+   "drop": "6655de2cfba250af21e36bd6_PW_Re",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.div-block-81 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

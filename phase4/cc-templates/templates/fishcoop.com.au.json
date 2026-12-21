@@ -1,0 +1,84 @@
+{
+ "domain": "fishcoop.com.au",
+ "version": 1,
+ "notes": "WordPress Cooked plugin (cp_recipe). Rows in div.cooked-single-ingredient.cooked-ingredient, headings in div.cooked-single-ingredient.cooked-heading. Two div.cooked-recipe-ingredients blocks on 3 of 3 pages probed; the scope takes the direct child of div.entry-content (1 block on 12 of 12 pages probed). recipe_source on 1 of 105 pages. image_alt empty on 10 of 10 pages probed. No image credit: 'Photo:' and 'Photo by' on 0 of 105 pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "li.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings a"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s+"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s+"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s+"
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category"
+   ],
+   "strip": "^Category\\s+"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > div.cooked-recipe-directions p:-soup-contains('Recipe courtesy')"
+   ],
+   "strip": "^Recipe courtesy of\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

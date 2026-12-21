@@ -1,0 +1,48 @@
+{
+ "domain": "myfavoriterecipes.net",
+ "version": 1,
+ "notes": "GeneratePress/GenerateBlocks blog posts, no recipe plugin, no JSON-LD on 61 of 61 pages. Ingredients are the ul list(s) after the h2 'Ingredients List' up to the next h2, inside div.dynamic-entry-content; later ul lists (mistakes, tips) are excluded. No h3 group headings under the ingredient h2 on sampled pages. Byline div.gb-headline-8c7820ff 'By Linda'. Hero photo img.gb-image-388a36de on 61 of 61. No servings, times, cuisine or image credit block on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.dynamic-entry-content"
+  ],
+  "rows": "h2:-soup-contains('Ingredient') ~ ul:not(h2:-soup-contains('Ingredient') ~ h2 ~ ul) li",
+  "headings": "h2:-soup-contains('Ingredient') ~ h3:not(h2:-soup-contains('Ingredient') ~ h2 ~ h3)"
+ },
+ "method": {
+  "css": [
+   "div.dynamic-entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.gb-headline-8c7820ff"
+   ],
+   "strip": "^\\s*By\\s+|\\s+Posted on.*$"
+  },
+  "image_url": {
+   "css": [
+    "img.gb-image-388a36de"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.gb-image-388a36de"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "domain": "aihal.net",
+ "version": 1,
+ "notes": "Drupal Olivero site, no JSON-LD on 167 of 167 pages. Recipe body in div.field--name-field-recipe-html; each part is section.ingredients (ul.ingredients li rows) plus section.steps. Multi-part recipes wrap parts in section.group with an h2 heading (Poolish, Centers, Date Puree) on 16 pages counted. Yield is a p 'For 8 cones' inside section.ingredients. Author shown only as the site name Michael Cooper in the site branding and footer. Photo is a field image under /recipes/images/ on a minority of pages (0 of 4 sampled plain pages, present on raised-donuts).",
+ "ingredients": {
+  "scope": [
+   "div.field--name-field-recipe-html"
+  ],
+  "rows": "section.ingredients li",
+  "headings": "h2:not(section.ingredients h2)"
+ },
+ "method": {
+  "css": [
+   "div.field--name-field-recipe-html section.steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".site-branding__name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.ingredients > p:-soup-contains('For ')"
+   ],
+   "strip": "^\\s*For\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/recipes/images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/recipes/images/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.field--name-field-cuisine .field__item"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

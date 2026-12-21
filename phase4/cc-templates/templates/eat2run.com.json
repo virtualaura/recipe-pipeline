@@ -1,0 +1,53 @@
+{
+ "domain": "eat2run.com",
+ "version": 1,
+ "notes": "WordPress X theme, no JSON-LD on 110 of 110 pages. Ingredients are bare ul lists in div.entry-content, each after a p heading ('Ingredients' or a group name); directions in ol. One page wraps a list in a div (curry-bowl), one nests lists in li (cranberry-almond-torte), one has a p row after the last list (hearty-rice-salad). Author signature 'Sarah J Cuff, RHN' on 87 of 109 recipe pages; servings p on 88 of 109; featured image on 109 of 109. bonk-proof-coffee has no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "article.x-portfolio div.entry-content"
+  ],
+  "rows": ":scope > ul li:not(:has(li)), :scope > div > ul > li, :scope > ul + p:not(:has(+ ul)):not(:has(+ div > ul))",
+  "headings": ":scope > p:has(+ ul), :scope > p:has(+ div > ul)",
+  "skip": "^(?:Directions|Method|Instructions|Preparation)\\s*:?\\s*$",
+  "skip_groups": "^Nutrition|^(?![*(]).{90,}"
+ },
+ "method": {
+  "css": [
+   "article.x-portfolio div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content > :is(p,h1,h2,h3,h4):-soup-contains('Cuff, RHN'):not(:has(:is(p,h1,h2,h3,h4)))"
+   ],
+   "strip": "^.*(?=Sarah)",
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-featured img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves')",
+    "div.entry-content p:-soup-contains('Makes')"
+   ],
+   "drop": "^.{60,}$"
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content :is(p,li):-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from\\s+|,.*$"
+  }
+ }
+}

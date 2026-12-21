@@ -1,0 +1,54 @@
+{
+ "domain": "yourteenmag.com",
+ "version": 1,
+ "notes": "WordPress magazine (theme orbit-media), no JSON-LD and no recipe plugin on 50 of 50 sampled pages; recipe is free text in div.content__inner. Ingredients appear in three forms: ul > li (most pages), one p split at <br> (susie-fishbein-pulled-beef-tacos), or one p per line between an INGREDIENTS heading and DIRECTIONS (cole-bowden-bobs-burgers-burger-book, butternut-squash-macaroni-cheese). Group headings are p > strong (Slaw/Tacos on tropical-tacos), h2-h4, or 'Sauce:' lines inside the list (essential-instant-pot). div.inline-cta is a related-recipe teaser and is excluded. Byline div.author__byline on 27 of 48 recipe pages; the rest print no author. Servings from 'Serves/Makes' lines on 31 of 48. 2 listing pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.content__inner"
+  ],
+  "rows": "ul:not(.inline-cta ul) > li, p:has(br), div.content__inner:not(:has(> ul)) > :is(h2, h3, h4, h5, p):-soup-contains('INGREDIENT') ~ p:not(:has(br)):not(*:-soup-contains('DIRECTION') ~ p):not(:-soup-contains('DIRECTION'))",
+  "headings": "h2, h3, h4, p:has(> strong:only-child):not(:has(br))",
+  "split_br": true,
+  "skip": "^\\s*(?:INGREDIENTS|DIRECTIONS|Ingredients|Directions)\\s*:?\\s*$",
+  "heading_regex": "^\\s*(?:For the\\s+)?([A-Z][A-Za-z &/-]{1,40})\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.content__inner ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post__heading h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.content__inner div.author__byline"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.content__inner > :is(p, h3, h4, h5):is(:-soup-contains('Serves '), :-soup-contains('Makes '), :-soup-contains('Yield'), :-soup-contains('SERVES'), :-soup-contains('MAKES'))"
+   ],
+   "strip": "^\\s*(?:Serves|SERVES|Makes|MAKES|Yields?|YIELDS?)\\s*:?\\s*|\\s*[,|.]\\s*(?:Total|Prep|Cook|Active).*$",
+   "drop": "^.{60,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

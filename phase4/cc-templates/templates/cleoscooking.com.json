@@ -1,0 +1,67 @@
+{
+ "domain": "cleoscooking.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe theme (recipe-items post type). Ingredients in div.boxinc.ingredient ul.ingre li[itemprop=recipeIngredient]; method in div.boxinc.instructions. Photo is img[itemprop=image] in div.single-img-box or img.photo in the featured slider. Author span.author[itemprop=author] 'Cleo'. Servings li.servings. Blog posts (e.g. /fruity-granola/) have no recipe card; /recipe-items/cornbread/ prints 'No Ingredients Found'.",
+ "ingredients": {
+  "scope": [
+   "div.boxinc.ingredient"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "heading_regex": "^((?:For|To make|To Make)\\s+(?:the\\s+)?[A-Za-z][^\\d:]{0,40}?|[A-Z][A-Za-z ]{2,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.boxinc.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-recipe h1",
+    "div.df-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single-recipe span.author[itemprop=author]"
+   ],
+   "strip": "\\s*\\|\\s*$"
+  },
+  "servings": {
+   "css": [
+    "li.servings"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe div.single-img-box img[itemprop=image]",
+    "section.slider div.featured-slider img.photo"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe div.single-img-box img[itemprop=image]",
+    "section.slider div.featured-slider img.photo"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

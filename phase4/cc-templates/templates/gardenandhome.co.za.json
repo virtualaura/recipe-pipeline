@@ -1,0 +1,96 @@
+{
+ "domain": "gardenandhome.co.za",
+ "version": 2,
+ "notes": "WordPress magazine (Cubell theme), no JSON-LD, no recipe plugin. Article body span.cb-itemprop holds an INGREDIENTS heading (h3/h4/p>strong) then ul>li or one p per ingredient, then a METHOD heading. Rows are the ul>li / p siblings after the INGREDIENTS heading and not after a METHOD heading; a second INGREDIENTS heading after METHOD (multi-recipe pages) starts a new zone. 1 page in div.recipe-ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients",
+   "span.cb-itemprop"
+  ],
+  "rows": "div.recipe-ingredients li, :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('INGREDIENTS','Ingredients','LL NEED','ll need') ~ ul > li:not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('METHOD','Method','Cooking method','INSTRUCTIONS','Instructions','DIRECTIONS','Directions') ~ ul > li), :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('INGREDIENTS','Ingredients','LL NEED','ll need') ~ p:not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('METHOD','Method','Cooking method','INSTRUCTIONS','Instructions','DIRECTIONS','Directions') ~ p), :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('METHOD','Method','Cooking method','INSTRUCTIONS','Instructions','DIRECTIONS','Directions') ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('INGREDIENTS','Ingredients','LL NEED','ll need') ~ p:not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('METHOD','Method','Cooking method','INSTRUCTIONS','Instructions','DIRECTIONS','Directions') ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('INGREDIENTS','Ingredients','LL NEED','ll need') ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('METHOD','Method','Cooking method','INSTRUCTIONS','Instructions','DIRECTIONS','Directions') ~ p), :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('METHOD','Method','Cooking method','INSTRUCTIONS','Instructions','DIRECTIONS','Directions') ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('INGREDIENTS','Ingredients','LL NEED','ll need') ~ ul > li:not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('METHOD','Method','Cooking method','INSTRUCTIONS','Instructions','DIRECTIONS','Directions') ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('INGREDIENTS','Ingredients','LL NEED','ll need') ~ :is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('METHOD','Method','Cooking method','INSTRUCTIONS','Instructions','DIRECTIONS','Directions') ~ ul > li),:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('INGREDIENTS','Ingredients','LL NEED','ll need') ~ div ul > li:not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b,em))):-soup-contains('METHOD','Method','Cooking method','INSTRUCTIONS','Instructions','DIRECTIONS','Directions') ~ div ul > li)",
+  "headings": ":is(h2,h3,h4,h5,h6):-soup-contains('INGREDIENTS','Ingredients','METHOD','Method','Cooking method','INSTRUCTIONS','Instructions')",
+  "heading_regex": "^(?!(?:INGREDIENTS|METHOD|INSTRUCTIONS|WHAT YOU)\\b)((?:For|To) (?:the )?[^.]{1,40}?|[A-Z][A-Z ,&'’-]{2,40}):?$",
+  "split_br": true,
+  "skip_groups": "method|instruction|directions|steps",
+  "skip": "^\\d+\\s*\\.\\s+[A-Za-z]|^\\(?serves|^makes \\d|^you['’]ll also|^also see|^related|^\\s*$|^METHOD:?$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.cb-byline span.cb-author",
+    "div.saboxplugin-authorname"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.cb-itemprop span.recipe-meta-item:-soup-contains('Serves','SERVES','Makes','MAKES')",
+    "span.cb-itemprop p:-soup-contains('Serves','serves','SERVES','Makes','MAKES','recipe makes')"
+   ],
+   "strip": "(?i)^.*\\b(?:serves|makes)\\b:?\\s*|\\s*[|•(].*$|\\s*[.)]\\s*$",
+   "drop": "^.{40,}$|^up\\b"
+  },
+  "image_url": {
+   "css": [
+    "#cb-featured-image img.wp-post-image",
+    "span.cb-itemprop img[src*='/wp-content/uploads/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "#cb-featured-image img.wp-post-image",
+    "span.cb-itemprop img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "span.cb-itemprop :is(p,em,span):-soup-contains-own('Photograph by')",
+    "span.cb-itemprop :is(p,em,span,strong):-soup-contains-own('Image:')"
+   ],
+   "strip": "^.*?(?:Photograph by|Image:)\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.cb-byline span.cb-category"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.cb-itemprop :is(p,div:not(:has(p, div))):-soup-contains('HANDS-ON TIME','Preparation time')"
+   ],
+   "strip": "^.*\\b(?:hands-on|preparation) time:?\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.cb-itemprop :is(p,div:not(:has(p, div))):-soup-contains('Cooking time','COOKING TIME')"
+   ],
+   "strip": "^.*\\bcooking time:?\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.cb-itemprop :is(p,div:not(:has(p, div))):-soup-contains('TOTAL TIME','Total time')"
+   ],
+   "strip": "^.*\\btotal time:?\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

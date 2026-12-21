@@ -1,0 +1,66 @@
+{
+ "domain": "samstern.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe pages: div.section.primary.recipe with aside.four.columns (h1, ul.badges Feeds/Prep/Cook, div.ingredients) and div.eight.columns (banner img.wp-post-image, article method). Ingredient groups are bare text nodes between ul lists (e.g. mississipi-mud-pie 'Base', 'Filling - brownie'), so div.ingredients is split by source line; colon-ended lines are tagged as headings. 132 of 143 pages have div.ingredients; 11 are recipe-type listings. 2 of 132 have no banner photo (basic-pizza-dough). 'Photograph by' credit on 8 of 143 pages. No author byline on any page (0 of 143 for author/rel=author/Recipe by). Breadcrumbs carry no category.",
+ "ingredients": {
+  "scope": [
+   "div.section.primary.recipe aside"
+  ],
+  "rows": "div.ingredients",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients|Open Conversion Chart)\\s*$",
+  "heading_regex": "^\\s*([A-Za-z][^:\\d]{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.section.primary.recipe div.eight.columns article"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.section.primary.recipe aside h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "aside ul.badges li:-soup-contains('Feeds') > span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "aside ul.badges li:-soup-contains('Prep') > span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "aside ul.badges li:-soup-contains('Cook') > span"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.section.primary.recipe div.eight.columns img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.section.primary.recipe article p:-soup-contains('Photograph by')"
+   ],
+   "strip": "^\\s*Photograph(?:y)? by\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.section.primary.recipe div.eight.columns img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

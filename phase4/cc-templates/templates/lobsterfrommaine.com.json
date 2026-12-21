@@ -1,0 +1,60 @@
+{
+ "domain": "lobsterfrommaine.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (mlmc), no JSON-LD. Title in div.article__hero-title h2; hero photo img.desktop in div.article__hero-image; author in first p of div.byline; ingredients as div.ingredient (strong name + p amount) in div.ingredients-block; method in div.directions; servings and other facts as div.recipe-grid-block with a strong label.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-block"
+  ],
+  "rows": "div.ingredient",
+  "headings": "div.ingredients-block > strong"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article__hero-title div.inner > h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.byline > p:first-child:-soup-contains('By:')"
+   ],
+   "strip": "^\\s*By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-grid-block:has(> strong:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-grid-block:has(> strong:-soup-contains('Total cook time'))"
+   ],
+   "strip": "^\\s*Total cook time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.article__hero-image img.desktop"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article__hero-image img.desktop"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

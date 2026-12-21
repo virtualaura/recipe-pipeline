@@ -1,0 +1,71 @@
+{
+ "domain": "dromonamakesit.com",
+ "version": 1,
+ "notes": "Custom Tailwind site, no JSON-LD on 74 of 74 pages. Ingredients are p elements in div#recipe (tab), method in div#method. The ingredient tab often opens with an equipment line ('You will need ...') and an oven line ('Preheat the oven ...'); these are skipped. Group headings are plain p lines ('For the sponge', 'Ingredients for the burgers:', 'To serve'). Times are in div.lg:flex-row.py-12 blocks labelled Preparation/Cooking/Total time. Servings only as a 'Serves' line in the ingredient tab on 2 of 74 pages. No author byline: the contributor appears only inside the h1 title ('by @BelfastFoodBlogger', 'Darragh's ...'). One non-recipe page (cookie-policy) of 74.",
+ "ingredients": {
+  "scope": [
+   "div#recipe"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "row_strip": "^\\s*[-–•]\\s*",
+  "skip": "^\\s*(?:You will need|You[’']ll need|You need|Preheat (?:the )?oven|Oven temperature|Serves\\b|Makes\\b|Ingredients\\s*:?\\s*$)",
+  "heading_regex": "^\\s*((?:Ingredients for|For (?:the )?|To [Ss]erve|To [Dd]ecorate|To [Gg]arnish)[^0-9]{0,40}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section h1.font-monobold"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#recipe p:-soup-contains('Serves')",
+    "div#recipe p:-soup-contains('serves')"
+   ],
+   "strip": "^\\s*[Ss]erves\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.mx-auto.pb-8 img.object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.mx-auto.pb-8 img.object-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.lg\\:flex-row.py-12 > div:-soup-contains('Preparation') p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.lg\\:flex-row.py-12 > div:-soup-contains('Cooking') p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.lg\\:flex-row.py-12 > div:-soup-contains('Total') p"
+   ]
+  }
+ }
+}

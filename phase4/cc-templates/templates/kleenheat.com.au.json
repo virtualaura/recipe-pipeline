@@ -1,0 +1,69 @@
+{
+ "domain": "kleenheat.com.au",
+ "version": 1,
+ "notes": "WordPress blog posts, no JSON-LD on 82 of 82 pages; recipe is free text in article.post div.content after an 'Ingredients' element (h4 or p). Three list forms: ul/li after Ingredients (most pages), one p per line or p with br after Ingredients and before Method/Steps (lamb-koftas, teriyaki-beef-rice-bowl, charcoal-toasted-peppermint-meringue), and a single p holding 'Ingredients' plus br lines (quick-meal, 4 recipes). Group headings are h3-h6 or a p directly before a ul; Equipment, Method, Steps, Day N and Tips groups are dropped. uls before the Ingredients element (supplier lists, equipment) are not rows. 8 pages have no ingredient list (interviews, guides, preview URLs). Author is the visible Post Author widget, equal to meta author. image_url is og:image; 19 of 74 recipe pages have none and show no recipe photo in content. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "article.post div.content"
+  ],
+  "rows": ":scope:has(> :-soup-contains('Ingredients') ~ ul:not(:-soup-contains('Steps', 'Method') ~ ul)) > :-soup-contains('Ingredients') ~ ul > li, :scope:not(:has(> :-soup-contains('Ingredients') ~ ul:not(:-soup-contains('Steps', 'Method') ~ ul))) > :-soup-contains('Ingredients') ~ p:not(:scope > :-soup-contains('Steps', 'Method') ~ p):not(:-soup-contains('Steps', 'Method')), :scope > p:-soup-contains('Ingredients'):has(br):not(:-soup-contains('Steps', 'Method'))",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "headings": ":scope > :is(h3, h4, h5, h6), :scope > :-soup-contains('Ingredients') ~ p:has(+ ul):not(:-soup-contains('Ingredients', 'Method', 'Steps'))",
+  "skip_groups": "^\\s*(Equipment|Method|Steps|Day \\d|Tips)\\b",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "article.post div.content > ol",
+   "article.post div.content > :-soup-contains('Steps', 'Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.post header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.post div.content > p:-soup-contains('Serves', 'Makes:', 'Serving:')"
+   ],
+   "strip": "^.*?(?:Serves|Makes|Serving):?\\s*|\\s*(?:\\||Difficulty|Prep|Cook).*$"
+  },
+  "prep_time": {
+   "css": [
+    "article.post div.content > p:-soup-contains('Preparation time', 'Preparation:')"
+   ],
+   "strip": "^.*?Preparation(?: time)?:\\s*|\\s*(?:\\||Cook(?:ing)? time|Serves|Makes).*$"
+  },
+  "cook_time": {
+   "css": [
+    "article.post div.content > p:-soup-contains('Cooking time', 'Cook time')"
+   ],
+   "strip": "^.*?Cook(?:ing)? time:?\\s*|\\s*(?:\\||Serves|Makes).*$"
+  },
+  "recipe_book": {
+   "css": [
+    "article.post div.content > p:-soup-contains('s book')"
+   ],
+   "strip": "^.*?\\bbook\\s+|\\.\\s.*$|\\.$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

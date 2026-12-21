@@ -1,0 +1,72 @@
+{
+ "domain": "recipeselected.com",
+ "version": 1,
+ "notes": "One theme layout on 86 of 87 saved pages; https://recipeselected.com/ground-beef/ is a listing with no ingredients table. The screen table in div.single-ingredients.visible-on-mobile matched the print list row count on 16 of 16 compared pages. Group headings are div.ingredient-heading inside that table, on 29 of 86 pages. Main photo is the img in div.single-main-media on 86 of 86 pages. li.single-meta-serves is missing on 2 of 86 pages. Times are not captured: li.single-meta-cooking-time prints a bare number with no unit or label, missing on 3 of 86 pages, and JSON-LD prepTime, cookTime and totalTime gave no value on the 5 recipe pages shown. recipe_category comes from JSON-LD. No source, book or image credit wording found: 'Adapted from', 'courtesy', 'Reprinted from', 'Photo by', 'Photo credit' on 0 of 87 pages; 'recipe from' on 1 page and 'inspired by' on 3 pages, the 2 read being prose about dish origin.",
+ "ingredients": {
+  "scope": [
+   "div.single-ingredients.visible-on-mobile table.ingredients-table"
+  ],
+  "rows": "tr:has(span.ingredient-name)",
+  "headings": "div.ingredient-heading"
+ },
+ "method": {
+  "css": [
+   "div.single-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h3.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.single-meta-serves"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-main-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-main-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.single-recipe-cuisines span.single-recipe-cuisine-label"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

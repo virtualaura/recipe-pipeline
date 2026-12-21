@@ -1,0 +1,57 @@
+{
+ "domain": "ottawaheartalumni.ca",
+ "version": 1,
+ "notes": "107 recipe pages, no JSON-LD. Ingredients sit in the second td.outer of the table.recipe-section-table containing INGREDIENTS, in three layouts: ul/li with bold p headings (strawberry-angel-puff), one p per ingredient with 'Name:' heading lines (carrot-potato-pancakes), and a nested Step/Amount/Ingredients table (butternut-squash..., header row kept as a row). 93 of 107 pages have img.desktop-thumb; the other 14 have an article upload image. No author printed on any page. Servings in intro text on 29 of 107; source link in intro p on some pages; photo credit 'photo courtesy of' on 11 of 107.",
+ "ingredients": {
+  "scope": [
+   "table.recipe-section-table:-soup-contains('INGREDIENTS') td.outer:nth-child(2)"
+  ],
+  "rows": "li, p:not(:has(> b:only-child)):not(:has(> strong:only-child)), tr",
+  "headings": "p:has(> b:only-child), p:has(> strong:only-child)",
+  "heading_regex": "^([A-Z][^:\\d]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "table.recipe-section-table:-soup-contains('DIRECTIONS')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ],
+   "strip": "\\s*Print\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-header img.desktop-thumb",
+    "article img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article :is(p, li):not(table *):is(:-soup-contains('Makes'), :-soup-contains('Yield'), :-soup-contains('ervings'), :-soup-contains('Serves'), :-soup-contains('portions'))"
+   ],
+   "strip": "^.*?(?:Makes|Yield|Servings|Serves)\\s*:?\\s*|\\s*[–-]\\s*Serving Size.*$|\\s*/.*$"
+  },
+  "image_credit": {
+   "css": [
+    "article p:not(table p):-soup-contains('hoto'):-soup-contains('ourtesy')"
+   ],
+   "strip": "^.*?courtesy of\\s*:?\\s*|\\s*\\(adapted.*$|\\s*Preparation Time.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "article p:not(table p):has(a)"
+   ],
+   "strip": "^(?:Source\\s*:\\s*)?(?:the\\s+)?(?:Photo\\s*(?:&|and)\\s*)?(?:Recipe\\s*(?:(?:&|and)\\s*photo\\s*)?)?(?:courtesy\\s*of\\s*:?\\s*)?(?:the\\s+)?|\\s*\\(adapted.*$|\\s*Preparation Time.*$|:\\s[^:]*$",
+   "many": true
+  }
+ }
+}

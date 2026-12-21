@@ -1,0 +1,56 @@
+{
+ "domain": "cocobella.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme. Ingredients in section.w-40-ns (heading h3 'Ingredients'), as ul/li or as one p per row; group headings as p ending ':' or p without amount between lists. Method in section.w-60-ns. Author h2.coco-green in header.",
+ "ingredients": {
+  "scope": [
+   "section.fl.w-100.w-40-ns"
+  ],
+  "rows": "li, p",
+  "skip": "^\\s*(?:Ingredients?:?)?\\s*$",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For )?[A-Za-z][A-Za-z '&-]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.fl.w-100.w-60-ns"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.byline a[rel='author']",
+    "div.byline a[href*='/author/']"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.byline a[href*='/recipes/']"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-details li:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-details li.time-title:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

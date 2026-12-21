@@ -1,0 +1,76 @@
+{
+ "domain": "wineandtravelitaly.com",
+ "version": 1,
+ "notes": "Elementor recipe pages, no JSON-LD on 94 of 94 pages. Ingredients are in widget .elementor-element-9b973c3: li rows on 85 of 94 pages, p lines with star or bullet markers on 9 of 94 pages. Group headings and serving lines are p elements in the same widget. Method is widget .elementor-element-1adcb2be. Cooking time li on 2 of 94 pages, Preparation time li on 1 of 94, Recipe from on 1 of 94, This dish was prepared on 2 of 94. No rel=author, author box, post info or Credit marker on 94 of 94 pages.",
+ "ingredients": {
+  "scope": [
+   ".elementor-element-9b973c3"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(+ ul):not(:-soup-contains('serving')):not(:-soup-contains('people')):not(:-soup-contains('persons')):not(:-soup-contains('Portion')):not(:-soup-contains('Dose')):not(:-soup-contains('slices')):not(:-soup-contains('MOLD')):not(:-soup-contains('Amount')):not(:-soup-contains('requires'))",
+  "split_br": true,
+  "row_strip": "^[\\s*•–-]+",
+  "continuation": "^(?:\\((?!\\d)|and\\s|,)",
+  "skip": "^[\\s*•…—–.-]*(?:\\d+(?:-\\d+)?\\s+servings:?(?:\\s+if\\s.*)?|\\d+\\s+slices|(?:Ingredients\\s+)?for\\s+\\d+\\s+(?:people|persons):?|Ingredients:?|Dose for \\d+ people|Portions?:\\s*.*|The recipe for \\d+ people requires:|FOR A \\d+ CM MOLD|Amount:\\s*\\d+.*)?$",
+  "heading_regex": "^([^\\d:;,]{3,40}(?=:$)|Gnocchi|Arugula sauce|Pecorino Crotonese DOP mixture|Ingredients for the sauce)[:;]?$"
+ },
+ "method": {
+  "css": [
+   ".elementor-element-1adcb2be"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".elementor-element-353ad0d8 h1",
+    ".elementor-element-7df541bb h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.swiper-slide-image"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".elementor-element-9b973c3 p:is(:-soup-contains('serving'), :-soup-contains('people'), :-soup-contains('persons'), :-soup-contains('Portion'), :-soup-contains('Dose for'))",
+    ".elementor-element-9b973c3 p:first-child:-soup-contains('slices')"
+   ],
+   "strip": "^(?:The recipe for|Ingredients for|Dose for|For|Portions?:|Amount:\\s*\\S+\\s+\\S+\\s*–)\\s*|\\s*requires:?$|:$"
+  },
+  "prep_time": {
+   "css": [
+    "li:-soup-contains('Preparation time:')"
+   ],
+   "strip": "^Preparation time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li:-soup-contains('Cooking time:')"
+   ],
+   "strip": "^Cooking time:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "p:is(:-soup-contains('Recipe from'), :-soup-contains('This dish was prepared'))"
+   ],
+   "strip": "^.*?(?:Recipe from|featuring)\\s+",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "safinstantgulf.com",
+ "version": 1,
+ "notes": "WordPress Cooked plugin. Ingredient and direction blocks appear twice, in the article and in the full-screen div.cooked-fsm, on all probed pages except one; the article block is used first. tortilla-stype-chicken-wraps has one block, outside .entry-content, and no author, servings or times, so the scope falls back to it. Photo is the CSS background of div.ct-subheader-bg (image_url filled on 100 of 100 pages). No image credit marker ('Photo by', 'Photo credit', 'Image credit') on 100 of 100 pages.",
+ "ingredients": {
+  "scope": [
+   ".entry-content > div.cooked-recipe-ingredients",
+   "div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-ingredient-checkbox",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   ".entry-content > div.cooked-recipe-directions",
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title-lg"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.cooked-author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings"
+   ],
+   "strip": "^Yields\\s+|\\s*Servings\\s+Quarter.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.ct-subheader-bg"
+   ],
+   "take": "attr:style",
+   "strip": "^background-image:\\s*url\\(|\\)\\s*;?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "domain": "schlotterbeck-foss.com",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "h3:not(:-soup-contains('Ingredients')), h4, h5",
+  "split_br": true,
+  "skip_groups": "(?i)^\\s*equipment"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe > h1",
+    "article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-overview"
+   ],
+   "strip": "^.*?Serves\\s*|\\s*(?:Active|Prep|Cook|Total) Time.*$",
+   "drop": "^$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-overview"
+   ],
+   "strip": "^.*?(?:Active|Prep) Time:\\s*|\\s*(?:Cook|Total) Time.*$",
+   "drop": "^Serves.*$|^$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-overview"
+   ],
+   "strip": "^.*?Total Time:\\s*",
+   "drop": "^Serves.*$|^.*Active Time.*$|^$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "domain": "yodersmokers.com",
+ "version": 1,
+ "notes": "Custom yoder_theme blog layout; no JSON-LD on 154 of 154 pages. Recipe card is div.newblog-display-desktop (a mobile duplicate follows). Ingredients sit under h2 INGREDIENTS in a grey box, one li per row; method under h2 INSTRUCTIONS. Hero photo is the img in div.col-md-6.dontdisplayinpdf. No visible byline; meta author only.",
+ "ingredients": {
+  "scope": [
+   "div.newblog-display-desktop div:has(> h2:-soup-contains('INGREDIENTS'))"
+  ],
+  "rows": "li",
+  "headings": "ul > strong, ul > b, ul > p, ul > h3, ul > h4, li:has(> strong:only-child):not(:has(ul))"
+ },
+ "method": {
+  "css": [
+   "div.newblog-display-desktop div:has(> h2:-soup-contains('INSTRUCTIONS'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.newblog-display-desktop h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.newblog-display-desktop div.dontdisplayinpdf > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.newblog-display-desktop div.text-center.text-md-left > p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^[\\s\\S]*?Recipe from\\s*|(?<=\\S)\\s+(?:Watch|Instagram|Facebook|YouTube|Website|Follow|Check|Visit|Find|https?://|www\\.)[\\s\\S]*$",
+   "many": true
+  }
+ }
+}

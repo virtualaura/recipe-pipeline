@@ -1,0 +1,62 @@
+{
+ "domain": "lovethatfood.com",
+ "version": 1,
+ "notes": "Hand-built static HTML, no JSON-LD, 524 recipe pages, 0 listings. Ingredients are li in div#ingredients; on 6 of 524 pages the first group sits in div#ingred-with-img-N (4 pages have only that container). Group headings are li with a span (147 pages), div (73) or strong (1) child. div#rec-info holds Yield and Cook Time divs (523 of 524 pages); no prep or total time on 524 pages. Photo in div#rec-img on 518 pages, -lg. image fallback for 6. No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.content:has(div#ingredients, [id^='ingred-with-img'])"
+  ],
+  "rows": ":is(div#ingredients, [id^='ingred-with-img']) li:not(:has(> span, > div, > strong))",
+  "headings": ":is(div#ingredients, [id^='ingred-with-img']) li:has(> span, > div, > strong)"
+ },
+ "method": {
+  "css": [
+   "div#directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#page-name h1",
+    "div#page-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#rec-info div:has(> span:-soup-contains('Yield'))"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#rec-info div:has(> span:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time:\\s*",
+   "drop": "^\\s*(None\\.?|N/A)\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div#rec-img img",
+    "div.content img[src*='-lg.']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#rec-img img",
+    "div.content img[src*='-lg.']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "domain": "natureshealthla.com",
+ "version": 1,
+ "notes": "Drupal panels site, no JSON-LD on 109 pages. Ingredients are li under div.field-ingredients; some li hold a nested ul of options (a heading line such as 'such as' or 'optional ingredients:'). Title in div.pane-node-title h1; photo in div.pane-node-field-image img; prep time, yield and recipe source in div.field-* panes.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li",
+  "headings": "div.field-ingredients > :not(ul):not(ol)",
+  "split_br": true,
+  "heading_regex": "^(.*(?:such as|:))\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.field-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-node-field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-node-field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ],
+   "strip": "\\s*prep time\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "\\s+by\\s+.*$|\\s*\\(.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains(' by ')",
+    "div.pane-original-address"
+   ],
+   "strip": "^.*originally appeared on\\s*|^.*?\\s+by\\s+|,?\\s*\\(.*$",
+   "many": true
+  }
+ }
+}

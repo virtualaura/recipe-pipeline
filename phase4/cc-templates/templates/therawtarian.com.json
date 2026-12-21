@@ -1,0 +1,58 @@
+{
+ "domain": "therawtarian.com",
+ "version": 1,
+ "notes": "Drupal community recipe pages (/community/recipe/), no JSON-LD. Ingredients are one p inside div.rawt-recipe-ingreds-list, lines split at br; uppercase lines are group headings. Method in div.rawt-recipe-directions. Author in span.rawt-author ('By x'). Yield in div.recipe-yield. Photo in div.recipe-imageboard-small on some pages only.",
+ "ingredients": {
+  "scope": [
+   "div.rawt-recipe-ingreds-list"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Z &/'-]{2,}[A-Z]):?$"
+ },
+ "method": {
+  "css": [
+   "div.rawt-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rawt-comrecipe-subtitle"
+   ],
+   "strip": "^A Community Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-yield"
+   ],
+   "strip": "^Yield\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-imageboard-small img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.categories a"
+   ],
+   "many": true
+  }
+ }
+}

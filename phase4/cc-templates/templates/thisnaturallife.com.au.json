@@ -1,0 +1,65 @@
+{
+ "domain": "thisnaturallife.com.au",
+ "version": 1,
+ "notes": "Shopify blog (Dawn theme), no JSON-LD on 63 of 63 pages. Recipe body is free-form rich text in div.article-template__content: ingredients as ul/li on 57 of 60 recipe pages, as p after an h4 'Ingredients' on 2 pages (collagen-chocolate-mouse, shortbread-raspberry-jam-drop-collagen-cookies), bare text with br on 1 page (creamy-guacamole-with-biltong, not captured). Group headings are p>strong/b or h2-h4; the method follows a 'What to do' or 'Method' heading and is dropped by skip_groups. 3 /blogs/articles/ pages are not recipes; scope requires a /blogs/recipes/ canonical link. Servings and times are inline 'Serves: 1 Prep time: 5 minutes' text in one p. No author or photo credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "html:has(link[rel='canonical'][href*='/blogs/recipes/']) div.article-template__content"
+  ],
+  "rows": "li, div.article-template__content > :is(h2, h3, h4):-soup-contains('Ingredients'):not(:has(+ ul)) ~ p",
+  "headings": "p:has(> strong:only-child), p:has(> b:only-child), h2, h3, h4, h5",
+  "skip_groups": "(?i)^\\s*(method|what to do|directions|instructions|steps|how to|benefits|why|key benefits|nutrition|recipe notes|notes?)\\b|\\bbenefits?\\b"
+ },
+ "method": {
+  "css": [
+   "div.article-template__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article-template__content p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*|\\s*(?:Prep|Cook|Dietary|Ingredients|Makes|Total|Time)\\b.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article-template__content p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep time\\s*:?\\s*|\\s*(?:Cook|Dietary|Ingredients|Serves|Makes|Total)\\b.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.article-template__content p:-soup-contains('Cook time')"
+   ],
+   "strip": "^.*?Cook time\\s*:?\\s*|\\s*(?:Prep|Dietary|Ingredients|Serves|Makes|Total)\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

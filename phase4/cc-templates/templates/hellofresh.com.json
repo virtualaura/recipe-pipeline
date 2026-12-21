@@ -1,0 +1,57 @@
+{
+ "domain": "hellofresh.com",
+ "version": 1,
+ "notes": "Recipe pages carry div[data-test-id='ingredients-list'] with shipped and not-shipped (pantry) rows, both kept in page order (1759 of 2647 pages). No group headings seen. 18 pages have JSON-LD recipeIngredient but no visible ingredient list (e.g. chicken-tostadas-54b6dddd...): no rows. Listings, /stories/ articles, plan and legal pages have no ingredients-list: no rows (49 of 150 on try). Servings is the pressed serving-size button (default 2). Author from #content-author-details. No image credit shown on 20 of 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "[data-test-id='ingredients-list']"
+  ],
+  "rows": "[data-test-id^='ingredient-item']"
+ },
+ "method": {
+  "css": [
+   "[data-test-id='instructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "[data-test-id='recipe-detail-header'] h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "#content-author-details a span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "[data-test-id='ingredients-list'] button[aria-pressed='true']"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div:has(> span:-soup-contains-own('Total')) > span:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[data-test-id='recipe-hero-image'] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "[data-test-id='recipe-hero-image'] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

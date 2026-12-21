@@ -1,0 +1,62 @@
+{
+ "domain": "grillaholics.com",
+ "version": 1,
+ "notes": "Shopify blog articles; no JSON-LD on 71 pages. Ingredients are ul li inside div.rte (mpprecipe, wprm-styled or plain lists; ol li are method steps), or dash lines separated by br on 3 pages. mpprecipe group labels are h2.ingredient-label. Author printed as 'Posted by NAME on DATE' in the article header. Recipe photo is a.article__featured-image img.",
+ "ingredients": {
+  "scope": [
+   "div.rte"
+  ],
+  "rows": "ul li, div.rte:not(:has(ul li)) > div:-soup-contains('- ')",
+  "headings": "h2.ingredient-label, h3:has(+ ul), h4:has(+ ul)",
+  "split_br": true,
+  "skip": "^(?:Step \\d+\\b.*|(?![\\d½¼¾⅓⅔]|Optional)(?:\\S+\\s+){9,}\\S*[.!?]\\)?|.*[!?])$",
+  "row_strip": "^\\s*-\\s*"
+ },
+ "method": {
+  "css": [
+   "div.rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.section-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.section-header__left p:-soup-contains('Posted by')"
+   ],
+   "strip": "^\\s*Posted by\\s+|\\s+on\\s+\\w+ \\d{1,2}, \\d{4}\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.rte strong:-soup-contains('Serves')",
+    "div.rte h4:-soup-contains('Serves')",
+    "div.rte p:-soup-contains('Serves')",
+    "div.rte div:-soup-contains('Serves'):not(:has(div))"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*",
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "a.article__featured-image img",
+    "div.rte img[src*='/files/']:not([src*='Rectangle']):not([src*='Banner']):not([src*='banner'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "a.article__featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

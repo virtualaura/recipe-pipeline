@@ -1,0 +1,60 @@
+{
+ "domain": "soscuisine.be",
+ "version": 1,
+ "notes": "One ingredient table per recipe in div#recipe: tr.ingredientRow, food name in the 2nd td; amount and unit cells are '???' placeholders in saved HTML (JS-filled) on 132 of 132 recipe pages, so rows carry the food only. No group headings: the only other table rows are the nutrition thead. Servings placeholder '...' and no visible author or photo credit on sampled pages (author SOSCuisine appears only in the newsletter-popup address). Recipe photo from og:image under media.soscuisine.com/images/recettes/. 18 of 150 tried pages are /recettes/ and /recette listing or search pages with no rows.",
+ "ingredients": {
+  "scope": [
+   "div#recipe"
+  ],
+  "rows": "tr.ingredientRow td:nth-of-type(2)"
+ },
+ "method": {
+  "css": [
+   "div#recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/images/recettes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "drop": "^(?:PT0+M|PT0+H|P|PT|0+)$"
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT0+M|PT0+H|P|PT|0+)$"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ],
+   "drop": "^(?:PT0+M|PT0+H|P|PT|0+)$"
+  }
+ }
+}

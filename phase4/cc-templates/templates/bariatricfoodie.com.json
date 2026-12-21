@@ -1,0 +1,66 @@
+{
+ "domain": "bariatricfoodie.com",
+ "version": 1,
+ "notes": "WordPress (TieLabs theme). Two layouts: WP Ultimate Recipe card (li.wpurp-recipe-ingredient, amount in a separate span.wpurp-box joined by prefix; 33 of 147 pages) and old blog posts with free text in div.entry (p with <br>, one div per line, or ul) after an 'Ingredients' marker and before a 'Directions'/'Instructions'/'Method'/'Equipment'/'Preparation' marker; a second Ingredients block after a Directions marker is also taken (two-recipe posts). No visible author byline on 147 of 147 pages ('post-meta-author', 'Posted by', 'author-box', 'wpurp-recipe-author' all absent; meta author only). No image credit seen. Servings, prep/cook time and course only in the WPURP card. try: 30 of 147 pages give no rows, 10 of them no recipe (collections, essays).",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients",
+   "div.entry"
+  ],
+  "prefix": "li.wpurp-recipe-ingredient > span.wpurp-box:not(:has(> span.wpurp-recipe-ingredient-name))",
+  "skip": "^\\W*(?:[Ii]ngredients|INGREDIENTS|[Ii]nstructions|[Dd]irections)\\W*$",
+  "rows": "li.wpurp-recipe-ingredient > span.wpurp-box:has(> span.wpurp-recipe-ingredient-name), div.entry > p:-soup-contains('Ingredients'):has(br), div.entry > div:-soup-contains('Ingredients') + div > ul > li,div.entry > :is(p,h2,h3,h4,div):-soup-contains('Ingredients') ~ ul:not(div.entry > :is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation')) ~ ul) > li, div.entry > :is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation')) ~ :is(p,h2,h3,h4,div):-soup-contains('Ingredients') ~ ul:not(div.entry > :is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation')) ~ :is(p,h2,h3,h4,div):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation')) ~ ul) > li, div.entry > :is(p,h2,h3,h4,div):-soup-contains('Ingredients') ~ :is(p,div:not(:has(ul,img))):not(div.entry > :is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation')) ~ :is(p,div)):not(:is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation'),:-soup-contains('Ingredients'))):not(:has(> :is(em,strong,u,b):only-child)), div.entry > :is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation')) ~ :is(p,h2,h3,h4,div):-soup-contains('Ingredients') ~ :is(p,div:not(:has(ul,img))):not(div.entry > :is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation')) ~ :is(p,h2,h3,h4,div):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation')) ~ :is(p,div)):not(:is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation'),:-soup-contains('Ingredients'))):not(:has(> :is(em,strong,u,b):only-child))",
+  "headings": "div.wpurp-recipe-ingredient-group, div.entry > :is(p,h2,h3,h4,div):-soup-contains('Ingredients') ~ :is(p,div:not(:has(ul,img))):not(div.entry > :is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation')) ~ :is(p,div)):not(:is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Equipment'),:-soup-contains('Preparation'),:-soup-contains('Ingredients'))):has(> :is(em,strong,u,b):only-child)",
+  "split_br": true,
+  "heading_regex": "^((?:For|FOR) [^:\\d]{2,40}):$",
+  "continuation": "^[^(]*\\)$",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions",
+   "div.entry"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry img:not(.wpurp-recipe-image):not([src*='assoc-amazon']):not([width='1'])"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "span.wpurp-recipe-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wpurp-recipe-cook-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "li.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

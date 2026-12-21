@@ -1,0 +1,107 @@
+{
+ "domain": "pureflourfromeurope.us",
+ "version": 1,
+ "notes": "Custom WordPress theme (telemaco), no JSON-LD on 117 of 117 pages. section.recipe-intro holds h1 and the tag_recipes 'Recipe type' link; section.recipe-body div.col-lg-4 holds div.recipe-instruction time/serves boxes, h4 Ingredients and the list as <p> split by <br> (strong first line = group) or, on video recipes, <p><strong> headings followed by <ul><li>; div.col-lg-8 holds Method. No hero photo: pages with photos show them in a [class*=gallery] block (4 of 7 probed), others show none. Chef recipes end 'Enjoy to <chef>!' and/or an h4 chef bio with img.alignright; other pages print no author.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-body div.col-lg-4"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(> strong):not(:has(br)):not(:-soup-contains('Makes'))",
+  "split_br": true,
+  "heading_regex": "^((?:[Ff]or|FOR|[Tt]o|TO)\\s+(?:[Tt]he\\s+|THE\\s+)?\\D{2,60}?|(?:[Ii]ngredients|INGREDIENTS)\\b\\D*|[A-Z][A-Z0-9 ,&'’\\-]{4,})\\s*:?$",
+  "skip": "^Makes\\s+\\d"
+ },
+ "method": {
+  "css": [
+   "section.recipe-body div.col-lg-8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-intro h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.recipe-body div.col-lg-8 p:-soup-contains('Enjoy to')",
+    "section.recipe-body div.col-lg-8 h4:has(+ p img.alignright)"
+   ],
+   "strip": "^.*?Enjoy to\\s+(?:Chef\\s+)?|\\s*!+\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-instruction:has(> b:-soup-contains('Serves'))",
+    "div.recipe-instruction:has(> b:-soup-contains('Makes'))",
+    "section.recipe-body div.col-lg-4 p > strong:only-child:-soup-contains('Makes')"
+   ],
+   "strip": "^(?:Serves|Makes)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-instruction:has(> b:-soup-contains('Preparation'))"
+   ],
+   "strip": "^Preparation time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-instruction:has(> b:-soup-contains('Cooking'))"
+   ],
+   "strip": "^Cooking time\\s*:?\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-instruction:has(> b:-soup-contains('Resting'))"
+   ],
+   "strip": "^Resting time\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-instruction:has(> b:-soup-contains('Total'))"
+   ],
+   "strip": "^Total time\\s*:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.recipe-intro a[href*='/tag_recipes/'] b"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[class*='gallery'] img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "[class*='gallery'] img[src*='/wp-content/uploads/'][alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

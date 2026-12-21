@@ -1,0 +1,71 @@
+{
+ "domain": "luzianne.com",
+ "version": 1,
+ "notes": "Custom WordPress theme. Recipe card div.recipe-detail: h1 span[itemprop=name], div.recipe-detail-stats (Prep/Cook/Brew Time, Yield), div.recipe-ingredients with h3 group headings and ul li rows, div.recipe-directions, hero photo in div.bar-underlay (lazyload). No byline on the page; 'Luzianne Tea' only in the nav logo screen-reader text.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-columns",
+   "div.recipe-ingredients"
+  ],
+  "rows": "div.recipe-ingredients li, div.recipe-directions :is(h3, h4):not(:-soup-contains('Directions')) ~ ul li, div.recipe-directions strong:not(:-soup-contains('Tip')) + ul li",
+  "headings": "div.recipe-ingredients :is(h3, h4), div.recipe-directions :is(h3, h4):not(:-soup-contains('Directions')), div.recipe-directions strong:not(:-soup-contains('Tip')):has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title h1 span[itemprop='name']",
+    "div.recipe-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop='recipeYield']"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-detail-stats span.detail:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-detail-stats span.detail:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*Cook Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.bar-underlay img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.bar-underlay img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-detail-tags ul.tag-links a:not([href*='tea-type'])"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

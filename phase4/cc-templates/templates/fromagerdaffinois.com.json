@@ -1,0 +1,103 @@
+{
+ "domain": "fromagerdaffinois.com",
+ "version": 1,
+ "notes": "Custom theme, no JSON-LD on 101 of 101 pages. Ingredients in div.recipe__section with h2 Ingredients, li rows; group headings are p between lists or a parent li with a nested ul. Author printed in the h1 ('by Chef X') and/or a 'Recipe (made) by @x' line: 42 of 101 pages carry the line. 3 of 101 pages print 'Recipe from @x' (recipe_source). 5 of 101 pages have no recipe__infos__item__text; some others show servings but no time; servings filled 96 of 101. No credit text in the HTML of the 2 pages checked for 'Photo' (26 of 101 pages have that string in raw HTML). The checks reported no category text on any of the 88 level 1-2-3 pages. image_alt is 'Image de la recette' on the 13 pages checked.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__section:has(> h2.recipe__section__title:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.recipe__section__text li:not(:has(ul))",
+  "headings": "div.recipe__section__text > p, div.recipe__section__text > h3, div.recipe__section__text > h4, div.recipe__section__text li:has(> ul) > :not(ul)",
+  "skip": "^\\s*Yield\\s*:"
+ },
+ "method": {
+  "css": [
+   "div.recipe__section:has(> h2.recipe__section__title:-soup-contains('Directions')) div.recipe__section__text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe__image",
+    "picture.recipe__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe__image",
+    "picture.recipe__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "h1.recipe__title:-soup-contains(' by '), h1.recipe__title:-soup-contains(' By '), div.recipe__section__text p:-soup-contains('ecipe made by'), div.recipe__section__text p:-soup-contains('ecipe by')"
+   ],
+   "strip": "^.*?\\b[Bb]y\\s+(?:@\\s+)?|\\s*[–-]\\s*Go on .*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe__infos__item:-soup-contains('people')",
+    "div.recipe__infos__item:-soup-contains('person')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__infos__item:-soup-contains('minute')",
+    "div.recipe__infos__item:-soup-contains('hour')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe__section__text p:-soup-contains('ecipe from')"
+   ],
+   "strip": "^.*?\\bfrom\\s+(?:@\\s+)?|\\s*\\.\\s*$",
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

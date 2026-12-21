@@ -1,0 +1,96 @@
+{
+ "domain": "mariamarlowe.com",
+ "version": 1,
+ "notes": "mariamarlowe.com: WP Recipe Maker card on 195 of 195 pages, adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient; group headings .wprm-recipe-group-name on 108 of 195 pages. No .wprm-recipe-author on 195 of 195; the page shows the site name in the header (p.site-title 'The Acne Nutritionist Maria Marlowe'), taken as author. Servings: empty div.hbm-serving-unit-con on 14 of 195 (e.g. chocolate-covered-grapes). Times: the WPRM time span prints its unit twice ('20 minutes minutes'); the duplicate unit is stripped. No course/cuisine spans on 195 of 195; category taken from the heading line 'RECIPES – SOUPS, VEGAN'. Image: .wprm-recipe-image on 189 of 195; the other 6 (e.g. deviled-potatoes) show recipe photos only in the post body, used as fallback. No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.site-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "strip": "\\s*\\*+\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time"
+   ],
+   "strip": "(?:(?<=minutes)|(?<=minute)|(?<=hours)|(?<=hour)|(?<=mins)|(?<=min)|(?<=days)|(?<=day))\\s+(?:minutes|minute|hours|hour|mins|min|days|day)\\b",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time"
+   ],
+   "strip": "(?:(?<=minutes)|(?<=minute)|(?<=hours)|(?<=hour)|(?<=mins)|(?<=min)|(?<=days)|(?<=day))\\s+(?:minutes|minute|hours|hour|mins|min|days|day)\\b",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time"
+   ],
+   "strip": "(?:(?<=minutes)|(?<=minute)|(?<=hours)|(?<=hour)|(?<=mins)|(?<=min)|(?<=days)|(?<=day))\\s+(?:minutes|minute|hours|hour|mins|min|days|day)\\b",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time"
+   ],
+   "strip": "(?:(?<=minutes)|(?<=minute)|(?<=hours)|(?<=hour)|(?<=mins)|(?<=min)|(?<=days)|(?<=day))\\s+(?:minutes|minute|hours|hour|mins|min|days|day)\\b",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.blog-heading p"
+   ],
+   "strip": "^RECIPES\\s*[–-]\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.blog-content-area img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.blog-content-area img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

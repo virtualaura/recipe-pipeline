@@ -1,0 +1,46 @@
+{
+ "domain": "dariousdatecookie.shop",
+ "version": 1,
+ "notes": "WordPress (bloghash theme) long-form articles, no JSON-LD and no recipe card on 77 of 77 pages. The recipe list is a plain ul inside div.entry-content; it is the ul with at least two measured items (cup, tablespoon, teaspoon, tsp, oz), lists after a FAQ heading excluded (marmalade FAQ repeats ingredients). Where no measured list exists (dolmas, flautas, marshmallows), the descriptive ul right after a 'Gather Your Ingredients' / 'Ingredients You Need' heading is taken. 47 of 77 pages give rows; 30 give none ('Is X vegan?', delivery and restaurant articles, the /foods/ listing, multi-recipe roundups). Author is the site name in span.author-name on every page. Image is og:image (in-content images are lazy-load placeholders). No servings, times or image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content ul:not(div.ez-toc-container ul):has(> li:-soup-contains(' cup ', ' cups', 'tablespoon', 'teaspoon', ' tbsp', ' tsp', 'Tbsp', 'ounce', ' oz') ~ li:-soup-contains(' cup ', ' cups', 'tablespoon', 'teaspoon', ' tbsp', ' tsp', 'Tbsp', 'ounce', ' oz')):not(:is(h2,h3,h4):-soup-contains('requently', 'Faq', 'FAQ') ~ ul):not(:is(h2,h3,h4):-soup-contains('requently', 'Faq', 'FAQ') ~ * ul)",
+   ":is(h2,h3,h4):-soup-contains('Gather Your Ingredients', 'Ingredients You') + ul, :is(h2,h3,h4):-soup-contains('Gather Your Ingredients', 'Ingredients You') + p + ul"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name[itemprop='name']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img.kimage_class"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-category a"
+   ]
+  }
+ }
+}

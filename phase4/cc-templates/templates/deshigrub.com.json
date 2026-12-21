@@ -1,0 +1,60 @@
+{
+ "domain": "deshigrub.com",
+ "version": 1,
+ "notes": "Old WordPress blog, no JSON-LD, no recipe plugin. Recipe text is plain p elements in div.post: an 'Ingredients:' paragraph, ingredient paragraphs, then a 'How to:' paragraph and numbered steps. Rows are p or plain div (Word paste, e.g. begun-bharta). Some pages have two recipe versions (tandoori-chicken: Ingredients/How to twice). No photo in the post on 33 of 150 pages tried. Servings only inside the 'Ingredients: (Serves N)' line, 81 of 150. Credit line 'Recipe & image by X' or 'Recipe & image submitted by X' on 71 of 150; 'submitted by' names a guest contributor besides the shown author Sabina Huq.",
+ "ingredients": {
+  "scope": [
+   "div.post"
+  ],
+  "rows": "div.post > :is(p, div:not(.links)):-soup-contains('Ingredients'):not(:-soup-contains('How to')), div.post > :is(p, div):-soup-contains('Ingredients') ~ :is(p, div:not(.links)):not(:is(p, div):-soup-contains('How to') ~ *):not(:-soup-contains('How to')), div.post > :is(p, div):-soup-contains('How to') ~ :is(p, div):-soup-contains('Ingredients') ~ :is(p, div:not(.links)):not(:is(p, div):-soup-contains('How to') ~ :is(p, div):-soup-contains('How to') ~ *):not(:-soup-contains('How to'))",
+  "split_br": true,
+  "skip": "^\\*\\s*[A-Z][^*]{40,}$|^(?i:Ingredients\\s*:?\\s*(?:\\(?\\s*(?:serves|makes)\\b.*|\\([^)]*\\)\\.?)?)\\s*$",
+  "heading_regex": "^(?!Ingredients)([A-Z][^:,\\d]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "p:-soup-contains('How to') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post h1"
+   ],
+   "strip": "\\s*\\|\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post > :is(p, div):-soup-contains('Ingredients')"
+   ],
+   "drop": "(?i)^(?!.*\\b(?:serves|makes)\\b)",
+   "strip": "(?is)^.*?\\b(?=(?:serves|makes)\\b)|\\s*(?:[.,;)(]|\\s\\|).*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.post > :is(p, div):is(:-soup-contains('image by'), :-soup-contains('image submitted by'))"
+   ],
+   "strip": "^.*?\\bimage (?:submitted )?by\\s+|\\s*\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.post > :is(p, div):-soup-contains('submitted by')"
+   ],
+   "strip": "^.*?\\bsubmitted by\\s+|\\s*\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [
+    "div.post div.links"
+   ],
+   "strip": "^Author:\\s*|\\s*(?:No|\\d+)\\s+Comments?\\s*»?\\s*$"
+  }
+ }
+}

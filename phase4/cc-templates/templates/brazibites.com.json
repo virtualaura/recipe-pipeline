@@ -1,0 +1,70 @@
+{
+ "domain": "brazibites.com",
+ "version": 1,
+ "notes": "Custom brand site (Brazi Bites cheese bread); 131 recipe pages. Ingredients in ul.ingredient-list li; method in the ol next to it; hero header holds h1, category line, and Prep Time / Cook Time / Serves stats. No author shown.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredient-list"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*((?:For the )?[A-Za-z][A-Za-z &-]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.mid-tablet\\:ml-13 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.banner__heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.hero div.image--flexible img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "header.hero div.image--flexible img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.hero-content span:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*\\|?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.hero-content span:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*\\|?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.hero-content span:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*\\|?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "header.hero div.sh5 a"
+   ],
+   "many": true
+  }
+ }
+}

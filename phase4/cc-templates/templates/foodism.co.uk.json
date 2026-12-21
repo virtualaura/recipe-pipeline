@@ -1,0 +1,82 @@
+{
+ "domain": "foodism.co.uk",
+ "version": 1,
+ "notes": "Recipe card: div.recipe-details h3 lines (Serves N / Preparation time / Cooking time); ingredients in div.article-ingredients-body as li rows with p group headings ('For the pickled carrot salad'); method in div.article-method-body. Older posts (2 of 508 pages lack article-ingredients-body) put '·'-bulleted p rows in div.article-body under h4 headings. Author byline div.author-meta ('by Andy Beynon'), empty on most pages. Main-photo credit div.content-image-wrapper div.credit-inner on 94 of 508 pages. Hero image in div.content-image-wrapper (486 of 508) or a gallery (div.gallery-medias).",
+ "ingredients": {
+  "scope": [
+   "div.article-ingredients-body",
+   "div.article-body:has(p:-soup-contains('·'))"
+  ],
+  "rows": "li, p:has(br), p:-soup-contains('·')",
+  "headings": "div.article-ingredients-body p:not(:has(br)), div.article-body > h4",
+  "split_br": true,
+  "row_strip": "^\\s*[·•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.article-method-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-meta h3.byline",
+    "div.author-meta"
+   ],
+   "strip": "^\\s*by\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details h3:-soup-contains('Serves')",
+    "div.recipe-details h3:-soup-contains('Makes')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details h3:-soup-contains('Preparation time')"
+   ],
+   "strip": "^Preparation time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details h3:-soup-contains('Cooking time')"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.content-image-wrapper img",
+    "div.gallery-medias div.media.active img",
+    "meta[property='og:image']:not([content*='social-placeholder'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content-image-wrapper img",
+    "div.gallery-medias div.media.active img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.content-image-wrapper div.credit-inner"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.article-tags a"
+   ],
+   "many": true
+  }
+ }
+}

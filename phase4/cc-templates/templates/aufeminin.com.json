@@ -1,0 +1,68 @@
+{
+ "domain": "aufeminin.com",
+ "version": 1,
+ "notes": "Editorial magazine (French), no JSON-LD on 157 of 157 pages. Recipes sit inside div.content-article as free text: an ingredient heading (h2/h3 or a <strong> paragraph containing 'ngrédient' or 'Pour N personnes') followed by a <ul> or by a <p> with <br> lines. Lists without a heading are taken when a <li> carries a unit marker (g, cl, ml, cuillère, tasse, pincée, sachet). Source HTML wraps lines mid-row; continuation re-joins lowercase / %) wraps. recettes.aufeminin.com index pages and articles without a list give no rows (63 of 150 on try). Main photo article > figure.thumbnail img on 87 of 87 pages with rows; credit span.copyright on 1 of 87. Author in div.infos-article__author-infos-name on 87 of 87. Servings only inside free text ('Pour 8 personnes'), not captured.",
+ "ingredients": {
+  "scope": [
+   "div.content-article"
+  ],
+  "rows": "ul:not(.cnt-summary-content ul):has(> li:-soup-contains('0 g', '5 g', '0g', '5g', '1 g', '2 g', ' cl ', ' ml', 'cuillère', 'c. à', 'cuil', 'tasse', 'pincée', ' kg', 'sachet')) > li, :is(h2,h3,h4):-soup-contains('ngrédient') + p + p:has(br), p:has(> :is(strong,b):-soup-contains('ngrédient')) + p:has(br), p:has(> :is(strong,b):-soup-contains('Pour ')):has(br):-soup-contains('0 g', '5 g', '0g', '5g', ' cl', ' ml', 'cuillère', 'c. à', 'cuil', 'tasse', 'pincée', ' kg', 'sachet'),:is(p,h3,h4):-soup-contains('Pour la', 'Pour le', 'Pour les') + ul > li, :is(h2,h3,h4):-soup-contains('ngrédient') + p:has(br),:is(h2,h3,h4):-soup-contains('ngrédient') + ul > li, :is(h2,h3,h4):-soup-contains('ngrédient') + p + ul > li, :is(h2,h3,h4):-soup-contains('ngrédient') + p + p + ul > li, p:has(> :is(strong,b):-soup-contains('ngrédient')):has(br), p:has(> :is(strong,b):-soup-contains('ngrédient')) + ul > li, p:has(> :is(strong,b):-soup-contains('ngrédient')) + p + ul > li, p:has(> :is(strong,b):-soup-contains('ngrédient')) + p + p + ul > li, p:has(> :is(strong,b):first-child:-soup-contains('Pour ')):has(br)",
+  "split_br": true,
+  "skip": "^\\s*>",
+  "continuation": "^\\s*[%)]|^(?!(?:un|une|de|du|des|d’|d'|quelques|sel|poivre|huile|le|la|les|l’|l'|zeste|jus|beurre\\s+(?:doux|demi))\\b)[a-zàâçéèêëîïôûù]"
+ },
+ "method": {
+  "css": [
+   "div.content-article"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title.article",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.infos-article__author-infos-name"
+   ],
+   "strip": "^\\s*Par\\s+"
+  },
+  "servings": {
+   "css": []
+  },
+  "image_url": {
+   "css": [
+    "article > figure.thumbnail img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article > figure.thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "article > figure.thumbnail span.copyright"
+   ],
+   "strip": "^\\s*©\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": []
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

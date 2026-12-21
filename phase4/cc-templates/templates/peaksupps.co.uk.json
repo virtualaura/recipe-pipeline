@@ -1,0 +1,68 @@
+{
+ "domain": "peaksupps.co.uk",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD, no recipe plugin on 182 of 184 pages. 105 of 184 pages are /tagged/ listings with no div.article-content. Articles are free-form rich text in div.article-content: ingredients as li or td, labelled by a p/strong/h3 line (Ingredients, Measurements, What you need); method lists follow a Method/How to make label.",
+ "ingredients": {
+  "scope": [
+   "div.article-body div.article-content"
+  ],
+  "rows": "li, td, p:has(> br):has(> span:first-child:-soup-contains('- '))",
+  "split_br": true,
+  "row_strip": "^\\s*-\\s*",
+  "heading_regex": "^\\s*((?:Ingredients|Method|Instructions|Directions)\\s*:?)\\s*$",
+  "headings": ":is(h2, h3, h4, h5, strong, b):not(li *, td *, :is(h2, h3, h4, h5, strong, b) *)",
+  "skip_groups": "(?i)^\\W*(method|how to|instructions|directions|benefits|steps?\\b|recipe( by| credit|:)|nutrition|macros|tips|why |what is|share|enjoy|resources|references|sources)",
+  "skip": "(?i)^\\s*(share your experience|$)"
+ },
+ "method": {
+  "css": [
+   "div.article-body div.article-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article-header h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article-header span.info-item.author"
+   ],
+   "strip": "^by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.article-body div.article-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-body div.article-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article-content p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.article-content p:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe:'), :-soup-contains('Recipe credit'))"
+   ],
+   "strip": "^.*?Recipe(?: credit goes to(?: our)?(?: sponsored)? creator,?| by| credit)?\\s*:?\\s*|[^\\w.]+$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

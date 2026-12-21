@@ -1,0 +1,64 @@
+{
+ "domain": "ukshallot.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 193 of 193 pages. Ingredients sit in div.ingredients-text-block (rich text) as p rows on some pages and li rows on others; group headings are upper-case p lines such as 'FOR THE CRISPYSHALLOTS'. The recipe photo is an inline background-image, the only one outside the related-recipe cards (div.recipe-item). Author is div.recipe-by-title.name ('This is a recipe by'). Category, preparation and cooking time are labelled summary blocks. No servings label on 189 of 193 pages (Serves on 1, Makes on 2 in body text).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-text-block"
+  ],
+  "rows": "p, li",
+  "heading_regex": "^((?:FOR |TO )[A-Z0-9 ,&'()/-]+|[A-Z][A-Z ,&'()/-]{3,}|(?:For|To) (?:the |serve|garnish|decorate)[^:\\d]{0,40}?):?\\s*$",
+  "skip": "^[\\s\\u200b\\u200c\\u200d\\ufeff]*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-column-right"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-header-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-by-title.name"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary-item-block:has(.description:-soup-contains('Preparation')) div.recipe-summary-title:not(.description)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-summary-item-block:has(.description:-soup-contains('Cooking')) div.recipe-summary-title:not(.description)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-summary-item-block:has(.description:-soup-contains('Category')) div.recipe-summary-title:not(.description)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[style*='background-image']:not(div.recipe-item *)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "domain": "health.vic.gov.au",
+ "version": 1,
+ "notes": "Healthy Eating Advisory Service (heas.health.vic.gov.au), custom WordPress theme, no JSON-LD on 367 of 367 pages. Ingredients are repeated once per serving size in div.c-ingreds__block (one per option of select#js-serves-toggle); only the active block (default serving) is taken, 365 of 367 pages carry div.c-ingreds__block.active. Each row is div.c-ingreds__item ('<strong>food</strong> - amount (note)'); no group headings found (0 non-item children in sampled blocks). Hero photo in div.b-setting-header__image on 365 of 367 pages, absent on 2. No author or photo credit shown. Category is span.b-setting-header__tagging-cats children, with the 'Modification available' flag dropped. /download/ pages are print versions of the same recipes.",
+ "ingredients": {
+  "scope": [
+   "div.c-ingreds__block.active"
+  ],
+  "rows": "div.c-ingreds__item"
+ },
+ "method": {
+  "css": [
+   "div.b-recipe-cont__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.b-setting-header__content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.b-setting-header__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.b-setting-header__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "select#js-serves-toggle option[selected]",
+    "select#js-serves-toggle option",
+    "div.c-ingreds__header"
+   ],
+   "strip": "^\\s*Serves\\s+|\\s+people\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "span.b-setting-header__tagging-cats > *"
+   ],
+   "drop": "^Modification available$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

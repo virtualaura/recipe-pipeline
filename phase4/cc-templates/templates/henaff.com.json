@@ -1,0 +1,59 @@
+{
+ "domain": "henaff.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 65 of 65 pages. Recipe card: div.fiche-recette with two div.block-info; the one whose h2 reads 'Ingredients' holds ul li rows, the other holds the method. Header div.right-block holds h1.big-title-blue and three p: servings, difficulty, time. Photo in div.img-block img. Author shown as span.author 'Recipe from X' on some pages.",
+ "ingredients": {
+  "scope": [
+   "div.fiche-recette div.block-info:has(h2:-soup-contains('Ingredients')) div.contenu"
+  ],
+  "rows": "li, p",
+  "headings": "p:-soup-contains(':')"
+ },
+ "method": {
+  "css": [
+   "div.fiche-recette div.block-info:not(:has(h2:-soup-contains('Ingredients'))) div.contenu"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.big-title-blue",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author"
+   ],
+   "strip": "^Recipe\\s+(?:from|by)\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.right-block div p:nth-of-type(1)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.right-block div p:nth-of-type(3)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.img-block img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.img-block img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "domain": "thecolorsofindiancooking.com",
+ "version": 1,
+ "notes": "Blogger posts with no recipe markup; JSON-LD on 0 of 93 pages. Ingredient lines are loose text or plain divs in div.post-body, so the whole body is split into lines. h2.date-header sets a first group that skip_groups drops, which removes the intro prose. Lines such as Here's What You Need open a section; Here's What To Do and How to lines close it. The opening and closing lines stay as rows. No servings line in the 8 post bodies read; 'Serves' on 0 of 93 pages. No image credit seen in those posts.",
+ "ingredients": {
+  "scope": [
+   "div.date-outer"
+  ],
+  "rows": "div.post-body",
+  "headings": "h2.date-header",
+  "split_br": true,
+  "heading_regex": "(?i)^(?=(?:here.{0,7}s\\s+)?what\\s+you.{0,6}\\s*need\\b|here.{0,7}s\\s+what.{0,7}s\\s+in\\s+it\\b|here.{0,7}s\\s+the\\s+\\w+(?:\\s+\\w+){0,2}\\s*:\\s*$|(?:here.{0,7}s\\s+)?(?:what\\s+(?:to|you)\\s+do\\b|how\\s+to\\b))(?:(?:here.{0,7}s\\s+)?what\\s+you.{0,6}\\s*need\\b(?:\\s+to\\s+make\\b.{0,30}?)?\\s*|here.{0,7}s\\s+what.{0,7}s\\s+in\\s+it\\b\\s*|here.{0,7}s\\s+the\\s+)?((?:for\\b.{1,40}?|(?<=the )\\w+(?:\\s+\\w+){0,2}|(?:here.{0,7}s\\s+)?(?:what\\s+(?:to|you)\\s+do\\b|how\\s+to\\b).{0,30}?)?)\\s*:?\\s*$",
+  "skip_groups": "^(?:\\w+day, |here.{0,7}s\\s|what\\s+(?:to|you)\\s+do|how\\s+to)",
+  "skip": "^(?:Ingredients\\s*:?|:)$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post-body h2",
+    "h3.post-title"
+   ],
+   "strip": "\\s*:\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-body img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span.post-author"
+   ],
+   "strip": "^Posted by\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

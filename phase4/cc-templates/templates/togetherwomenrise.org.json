@@ -1,0 +1,83 @@
+{
+ "domain": "togetherwomenrise.org",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. div.article-main holds div.pageTitle, the recipe img, then bold labels b 'Serves', b 'Ingredients', b 'Directions', b 'Country:', b 'Notes and Instructions' with the content as following siblings (ul > li, or p with br-separated lines). 298 of 300 pages have the Ingredients label; 2 are articles.",
+ "ingredients": {
+  "scope": [
+   "div.article-main"
+  ],
+  "rows": ":is(:is(b:-soup-contains('Ingredients') ~ p, b:-soup-contains('Ingredients') ~ div, b:-soup-contains('Ingredients') ~ ul > li, b:-soup-contains('Ingredients') ~ ol > li, b:-soup-contains('Ingredients') ~ h3, b:-soup-contains('Ingredients') ~ h4):not(b:-soup-contains('Directions') ~ *, b:-soup-contains('Directions') ~ * > li), b:-soup-contains('Directions') ~ p:has(> strong:-soup-contains('Ingredients')) ~ p):not(b:-soup-contains('Country:') ~ *, b:-soup-contains('Country:') ~ * > li, b:-soup-contains('Notes and Instructions') ~ *, b:-soup-contains('Notes and Instructions') ~ * > li, p:has(> strong:only-child):not(:-soup-contains('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '½', '¼', '¾', '⅓', '⅔')))",
+  "headings": ":is(b:-soup-contains('Ingredients') ~ p:has(> strong:only-child):not(b:-soup-contains('Directions') ~ *), b:-soup-contains('Directions') ~ p:has(> strong:only-child):is(:has(+ p:has(> strong:-soup-contains('Makes'))), :has(+ p:has(> strong:-soup-contains('Ingredients')))),b:-soup-contains('Directions') ~ p:has(> strong:-soup-contains('Ingredients')) ~ p:has(> strong:only-child)):not(:-soup-contains('Ingredients'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Makes'), :-soup-contains('Serves'), :-soup-contains('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '½', '¼', '¾', '⅓', '⅔'), b:-soup-contains('Country:') ~ *)",
+  "skip_groups": "^(?:Equipment|Special equipment|Tools)\\b",
+  "split_br": true,
+  "heading_regex": "^(?:For )?(?:the |To )?([^\\d½¼¾⅓⅔].{1,45}):$",
+  "skip": "^(?:Ingredients:?|\\s*)$|^View (?:this )?[Rr]ecipe\\b|^(?:Recipes? (?:and photo credit|credit|contribution|submitted by|by)|Photo credit)\\b|^(?![\\d½¼¾⅓⅔⅛]|One |Two |Three |Four |Half ).{160,}$"
+ },
+ "method": {
+  "css": [
+   "div.article-main b:-soup-contains('Directions') ~ :is(ul, ol, p):not(b:-soup-contains('Country:') ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article-main div.pageTitle"
+   ],
+   "strip": "\\s*\\((?:Tested|tested)\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.article-main > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.article-main p:is(:-soup-contains('ecipe contribution'), :-soup-contains('ecipe submitted by'), :-soup-contains('ecipe credit'), :-soup-contains('ecipe and photo credit'), :-soup-contains('ecipes and photo credit'))"
+   ],
+   "strip": "^[\\s\\S]*?[Rr]ecipes? (?:contribution(?: and photo credit)?(?: from)?|submitted by|credit|and photo credit)\\s*[:;]?\\s*|\\s*,?\\s*adapted from[\\s\\S]*$|\\s*,\\s*(?:[Rr]ecipe|used|with)\\b[\\s\\S]*$|\\s*Photo credit[\\s\\S]*$|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.article-main:has(> b:-soup-contains('Serves'))"
+   ],
+   "strip": "^[\\s\\S]*?Serves\\s*|\\s*Ingredients[\\s\\S]*$",
+   "drop": "^[\\s\\S]{40,}$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.article-main:has(> b:-soup-contains('Country:'))"
+   ],
+   "strip": "^[\\s\\S]*?Country:\\s*|\\s*Notes and Instructions[\\s\\S]*$",
+   "drop": "^[\\s\\S]{60,}$"
+  },
+  "image_credit": {
+   "css": [
+    "div.article-main p:-soup-contains('hoto credit')"
+   ],
+   "strip": "^[\\s\\S]*?[Pp]hoto credit(?:\\s+with permission(?: from)?)?\\s*[:;]?\\s*|\\s*,?\\s*Creative Commons[\\s\\S]*$|\\s+[–-]\\s+originally[\\s\\S]*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.article-main p:is(:-soup-contains('dapted from'), :-soup-contains('ourtesy of'), :-soup-contains('Recipe by ')):not(:-soup-contains('dapted from “'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:[Aa]dapted from(?: and photo credit with permission from)?|courtesy of|Recipe by)\\s*[:;]?\\s*|\\s*[.,]\\s+[A-Z][\\s\\S]*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.article-main p:-soup-contains('dapted from “')"
+   ],
+   "strip": "^[\\s\\S]*?dapted from “|,?”[\\s\\S]*$"
+  },
+  "image_alt": {
+   "css": [
+    "div.article-main > img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "domain": "homebumpmeals.com",
+ "version": 1,
+ "notes": "Custom Elementor recipe card article#recipe-card. Ingredients are classless div rows in the first div.recipe-full-section (heading '🥫 Ingredients') > div.recipe-full-list; group headings are plain div rows ending in ':' (e.g. 'For the Green Chutney (makes about ¾ cup):'). Stats in div.recipe-full-stats spans (Prep/Cook/Total/Yield). Author shown as span.recipe-top-author 'By Maya Hart'. Photo is a lazy-loaded img in article#recipe-card.",
+ "ingredients": {
+  "scope": [
+   "article#recipe-card div.recipe-full-section:has(> :-soup-contains('Ingredients')) div.recipe-full-list"
+  ],
+  "rows": "div.recipe-full-list > div",
+  "heading_regex": "^([^\\d½¼¾⅓⅔⅛:][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "article#recipe-card div.recipe-full-section:has(> :-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-full-title",
+    "h2.recipe-top-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-top-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-full-stats span:-soup-contains('Yield')"
+   ],
+   "strip": "^\\W*Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-full-stats span:-soup-contains('Prep')"
+   ],
+   "strip": "^\\W*Prep:\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-full-stats span:-soup-contains('Cook')"
+   ],
+   "strip": "^\\W*Cook:\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-full-stats span:-soup-contains('Total')"
+   ],
+   "strip": "^\\W*Total:\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "image_url": {
+   "css": [
+    "article#recipe-card img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article#recipe-card img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

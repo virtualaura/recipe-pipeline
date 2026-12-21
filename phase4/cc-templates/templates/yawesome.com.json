@@ -1,0 +1,66 @@
+{
+ "domain": "yawesome.com",
+ "version": 1,
+ "notes": "WordPress Bimber theme with a custom recipe block. 165 pages; recipe pages are /recipe/ (19 of 150 sampled in try), the rest are /recipe_ingredients/ archive listings that give no rows (131 of 150). Ingredients in div.recipe-ingredients ul.ingredient-list li; each li holds two icon spans (+, x) then a span with amount, weight and name; rows take that inner span. Group headings are h4 (Optional Toppings, For Poached Chicken, For Brine); the h3 is the card title. Servings from the Adjust Servings input value (19 of 19). Cuisine in div.cuisine-meta, total time in div.time-meta. No image credit on 19 of 19 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul.ingredient-list > li > span:not(.ingredient-icon)",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author[itemprop=author] strong[itemprop=name]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.ingredient-serves input",
+    "div.ingredient-serves"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "article img.wp-post-image[itemprop=contentUrl]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img.wp-post-image[itemprop=contentUrl]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.cuisine-meta"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.time-meta"
+   ],
+   "strip": "^Recipe Time:\\s*|\\s*\\(.*$"
+  }
+ }
+}

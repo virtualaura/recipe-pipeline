@@ -1,0 +1,63 @@
+{
+ "domain": "bupa.com.au",
+ "version": 1,
+ "notes": "Blua (Bupa) Sitecore/MUI recipe pages. Ingredients in a div.rds-rich-text-content block whose inner div starts with h3 'Ingredients'; rows are li, group headings are strong. Method in the sibling block with h3 'Method'. Prep/cook/serves in div[data-testid=recipe-prep-item] (h3 label + p value). Author in section#author-bio-section strong. Recipe photo is the img directly in div[data-testid=recipe].",
+ "ingredients": {
+  "scope": [
+   "div.rds-rich-text-content > div:has(> h3:-soup-contains('Ingredients'))",
+   "div.rds-rich-text-content:has(:is(h2,h3,h4):-soup-contains('Ingredients')):not(:has(:is(h2,h3,h4):-soup-contains('Method')))"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child))",
+  "headings": "strong"
+ },
+ "method": {
+  "css": [
+   "div.rds-rich-text-content > div:has(> h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section#author-bio-section strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "[data-testid=recipe-prep-item]:has(h3:-soup-contains('Serves')) p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "[data-testid=recipe-prep-item]:has(h3:-soup-contains('Prep')) p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "[data-testid=recipe-prep-item]:has(h3:-soup-contains('Cook')) p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[data-testid=recipe] > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[data-testid=recipe] > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "domain": "courtneysworld.co",
+ "version": 1,
+ "notes": "Astra WordPress blog posts, no recipe card and no JSON-LD on 267 of 267 pages (mv-create plugin script only). Ingredients are a plain ul after a heading or p naming ingredients ('Ingredients', 'What You’ll Need', 'you’ll need'), or after 'For the X:' sub-headings (bangers-mashed), or nested li groups (sloppy-joe-casserole8746651). 'Tools You’ll Need' equipment lists are dropped by skip_groups. 17 of 150 tried pages give no rows: ingredients only in prose (air-fryer-asparagus, air-fryer-okra-with-smoked-paprika). Servings/times are 'Servings: 4' li lines on 188 of 267 pages. No photo credit on 267 of 267 pages ('Photo by' count 0).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(:is(h2,h3,h4,h5):is(:-soup-contains('Ingredient'), :-soup-contains('ingredient'), :-soup-contains('What You'), :-soup-contains('You’ll Need'), :-soup-contains('You Need'), :-soup-contains('For the')) + :is(ul,ol), p:is(:-soup-contains('Ingredient'), :-soup-contains('ingredient'), :-soup-contains('What You'), :-soup-contains('You’ll Need'), :-soup-contains('you’ll need'), :-soup-contains('For the')) + ul) li:not(:has(ul))",
+  "headings": ":is(h3,h4,h5,p):has(+ ul):not(:-soup-contains('Ingredient')):not(:-soup-contains('ingredient')):not(:-soup-contains('What You')):not(:-soup-contains('You’ll Need')):not(:-soup-contains('you’ll need')), li:has(> ul) > :not(ul), :is(h2,h3,h4,h5,p):has(+ ul):is(:-soup-contains('Tools'), :-soup-contains('Equipment'), :-soup-contains('Utensil'), :-soup-contains('Supplies'))",
+  "skip_groups": "(?i)equipment|tools|utensil|supplies"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.posted-by span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content li:-soup-contains('Servings:'):not(:has(li))"
+   ],
+   "strip": "^.*?Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content li:-soup-contains('Prep Time:'):not(:has(li))"
+   ],
+   "strip": "^.*?Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content li:-soup-contains('Cook Time:'):not(:has(li))"
+   ],
+   "strip": "^.*?Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content li:-soup-contains('Total Time:'):not(:has(li))"
+   ],
+   "strip": "^.*?Total Time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

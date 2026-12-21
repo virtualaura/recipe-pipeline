@@ -1,0 +1,65 @@
+{
+ "domain": "arla.com.cy",
+ "version": 1,
+ "notes": "61 pages, 60 recipes plus 1 listing (101-cheese-sandwiches, no div.article-content, no rows). No JSON-LD. Free-form CMS body in div.article-content: 56 pages put ingredients in ul > li under p > strong or h2 group headings; method lists (ul or ol) follow an Instructions/Method/Directions/Preparation heading and are excluded (cannelloni, quesadillas repeat group names in the method ul). 2 pages put ingredients in one p with br after a bold INGREDIENTS (havarti omelette, havarti sandwich); 2 pages use p rows after an h2 Ingredients with no li (homemade-ice-cream, stuffed-peppers). Title in section.generic-deck h2; hero photo in the deck background on 60 of 60 recipes. No author, byline, '©' or 'Photo' credit on 61 of 61 pages. Servings printed on 20 of 60.",
+ "ingredients": {
+  "scope": [
+   "div.article-content"
+  ],
+  "rows": "ul:not(:is(h2, h3, h4, p:has(> b, > strong)):is(:-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Preparation')):not(:-soup-contains('Time'), :-soup-contains('time')) ~ ul) > li, p:has(> strong:-soup-contains('INGREDIENTS'), > b:-soup-contains('INGREDIENTS')):has(> br), div.article-content:not(:has(li)) > h2:-soup-contains('ngredients') ~ p:not(h2:is(:-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Preparation')) ~ p)",
+  "headings": "h2, h3, h4, p:not(:has(> br)) > strong, p:not(:has(> br)) > b, p:not(:has(> br)) > em > strong, p:not(:has(> br)) > strong > em",
+  "skip_groups": "(?i)^\\s*(instructions?|method|preparation|directions|steps?)\\s*:?\\s*$",
+  "split_br": true,
+  "skip": "(?i)^\\s*ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article-content ol",
+   "div.article-content p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.generic-deck h2",
+    "title"
+   ],
+   "strip": "\\s*\\|\\s*Arla\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "section.generic-deck div.deck-background img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h2.c-recipe__ingredients-title:-soup-contains('(')",
+    "div.article-content p:has(strong:-soup-contains('Serves'), strong:-soup-contains('Makes'))",
+    "div.article-content h2:-soup-contains('Serves') + p"
+   ],
+   "strip": "^.*?\\(|\\)\\s*$|^.*(Serves|Makes)\\s*:?\\s*|\\s+(Prep|Preparation|Cook|Cooking)\\b.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article-content p:has(> strong:-soup-contains('Preparation Time'))"
+   ],
+   "strip": "^\\s*Preparation Time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.article-content p:has(> strong:-soup-contains('Cooking Time'))"
+   ],
+   "strip": "^\\s*Cooking Time\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

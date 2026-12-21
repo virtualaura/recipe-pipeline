@@ -1,0 +1,59 @@
+{
+ "domain": "startsat60.com",
+ "version": 1,
+ "notes": "No JSON-LD on 89 of 89 pages. Article text sits in div.Typography blocks split by ads: Typography + ad + Typography inside a wrapper, and two adjacent div.css-1datcrq blocks, so an ingredient list can continue in the next block. Rows follow an Ingredients or You'll need marker up to a Method marker. Multi-recipe pages use h3 recipe titles as groups. image_credit comes from the caption div.css-mwagbb under the main photo. No figcaption on 4 of 4 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.Typography"
+  ],
+  "rows": "p:-soup-contains('Ingredients','INGREDIENTS'):has(br),:is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')) ~ p:not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD'))):not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ p), :is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ :is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')) ~ p:not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD'))):not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ :is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')) ~ :is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ p), :is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')) ~ ul:not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ ul) > li, :is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ :is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')) ~ ul:not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ :is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')) ~ :is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ ul) > li, div.Typography:has(> :is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')):not(:has(~ :is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD'))))) + * + div.Typography > p:not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD'))):not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ p), div.Typography:has(> :is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')):not(:has(~ :is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD'))))) + * + div.Typography > ul:not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ ul) > li, div.css-1datcrq:has(div.Typography:not(:has(~ div.Typography)):has(> :is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')):not(:has(~ :is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')))))) + div.css-1datcrq div.Typography:first-child > p:not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD'))):not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ p), div.css-1datcrq:has(div.Typography:not(:has(~ div.Typography)):has(> :is(p:-soup-contains('Ingredients','INGREDIENTS','You’ll need'),:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS','You’ll need')):not(:has(~ :is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')))))) + div.css-1datcrq div.Typography:first-child > ul:not(:is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ ul) > li",
+  "headings": "h3:not(:-soup-contains('Ingredients','INGREDIENTS','You’ll need','Method','METHOD'))",
+  "skip": "^(?:Ingredients|INGREDIENTS|You’ll need)\\s*:?$|^(?:Servings?|Serves|Makes)\\s*:?\\s*[\\d–-]+\\s*$",
+  "heading_regex": "^(?:Ingredients\\s*[–—-]\\s*|For\\s+(?:the\\s+)?)([^:\\d]{2,40}):?$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ":is(p:-soup-contains('Method','METHOD'),:is(h2,h3,h4):-soup-contains('Method','METHOD')) ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.css-xv7zdx img.Image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.StoryByline a:not(:has(img))"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.Typography p:is(:-soup-contains('Servings'),:-soup-contains('Serves'))"
+   ],
+   "strip": "^.*?\\b(?:Servings?|Serves)\\s*:?\\s*(?=\\d)",
+   "drop": "^.{21,}$"
+  },
+  "image_credit": {
+   "css": [
+    "div.css-xv7zdx + div.css-mwagbb:-soup-contains('Getty','Photography by','Photo','Image:','Source:','Shutterstock','Supplied','Credit')"
+   ],
+   "strip": "^.*?(?:Photography by|Photo(?:graph)?\\s*(?:by)?\\s*:?|Image\\s*:|Source\\s*:|Credit\\s*:)\\s*|^.*[.–-]\\s+(?=Getty)"
+  },
+  "recipe_book": {
+   "css": [
+    "div.Typography p:-soup-contains('book “')"
+   ],
+   "strip": "^.*?book\\s*“|”.*$"
+  }
+ }
+}

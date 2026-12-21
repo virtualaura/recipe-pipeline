@@ -1,0 +1,64 @@
+{
+ "domain": "sorghumcheckoff.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, 209 saved pages: 202 recipe pages, 7 listing pages (/recipes/ and pages) with no div.recipe-ingredients__copy. Ingredients are li.ingredient in div.recipe-ingredients__copy; group headings h3.recipe-section-heading on 58 pages (same class is also used in the method). 14 foodservice pages print 'See above table for scaled ingredient requirements' in the list and give the ingredients in a table (header row 'Ingredients 25 servings 50 servings ...'); that table is the first scope and each tr after the header is one row, food name plus scaled amounts. Main photo is div.recipe-intro__img img on 201 of 202 recipe pages; the page without it (spicy-asian-kale-and-sorghum-pearls) shows only related-recipe images. Author only as 'Recipe developed by: X' / 'Recipe Developed by the X' in div.recipe-intro__copy (45 of 202 pages). Yield, Prep Time and Make Time are in div.recipe-intro__grid. No image credit on any sampled page (no 'Photo' text on 208 of 209 pages; the one match, holiday-bundt-cake, has no visible element containing 'Photo').",
+ "ingredients": {
+  "scope": [
+   "table:has(tr:first-child td:-soup-contains('ervings'))",
+   "div.recipe-ingredients__copy"
+  ],
+  "rows": "li.ingredient, h3.recipe-section-heading, tr:nth-child(n+2)",
+  "headings": "h3.recipe-section-heading"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-intro__img img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-intro__img img.wp-post-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-intro__copy p:-soup-contains('eveloped by')"
+   ],
+   "strip": "^.*?[Dd]eveloped by\\s*:?\\s*(?:the\\s+)?"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-intro__yield p.recipe-intro__grid-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-intro__prep-time p.recipe-intro__grid-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-intro__make-time p.recipe-intro__grid-value"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

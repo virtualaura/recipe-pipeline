@@ -1,0 +1,58 @@
+{
+ "domain": "mygreatness.com",
+ "version": 1,
+ "notes": "WordPress custom theme 'muscles', 73 saved pages (English under /en/recipes/, Swedish under /recept/), no JSON-LD. Rows are p.items inside div#ingredientBlock. p.items.heading is the fixed label 'Ingredients' on 14 of 14 probed pages, once per page, so it is not a group heading. p.items.sub-heading carries the portions. Method is a numbered wp-block-list. 7 pages have an empty ingredient block and 1 is a listing: no rows. 3 pages have no photo in the article. Author and credit markers (Author, Författare, Foto, Photo) on 0 of 73 pages. Time words (minuter 8 pages, minutes 3 pages) were seen only inside method list items on the 2 pages opened.",
+ "ingredients": {
+  "scope": [
+   "div#ingredientBlock"
+  ],
+  "rows": "p.items:not(.heading):not(.sub-heading)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ul.is-style-list-content-numbered"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#ingredientBlock p.items.sub-heading"
+   ],
+   "strip": "^\\s*(?:Portions|Portioner)\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "p#breadcrumbs a[href*='categor']",
+    "p#breadcrumbs a[href*='kategori']"
+   ],
+   "drop": "^(?:Okategoriserat|Uncategori[sz]ed)$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "domain": "anncoojournal.com",
+ "version": 1,
+ "notes": "anncoojournal.com, 168 pages, three layouts. WPRM card on 116 (114 WPRM only, 2 with both WPRM and a Chinese EasyRecipe card: WPRM scope is tried first); group headings .wprm-recipe-group-name on 39. EasyRecipe card (div.easyrecipe, li.ingredient, no ERSSeparator headings) on 33 older posts. No recipe card on 19 old Blogger-import posts: ingredients as plain div lines between 'Ingredients:' and 'Method:' are captured by the third scope on 4 of them (heading lines ending ':' tagged by heading_regex); the other 15 mix ul and div blocks and give no rows. Author: card author, else the byline span.entry-author-name ('Ann Low' on 153 of 153 pages with rows). Image: WPRM card image, EasyRecipe itemprop image, else og:image (the first post photo). Times: WPRM time text with the trailing unit abbreviation stripped ('15 minutes mins'). No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.easyrecipe div.ERSIngredients",
+   "div.entry-content:has(> div:-soup-contains('ngredients')):has(> div:-soup-contains('Method'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient, div.entry-content > div:-soup-contains('ngredients') ~ div:not(:-soup-contains('Method')):not(div:-soup-contains('Method') ~ div)",
+  "headings": ".wprm-recipe-group-name, .ERSSeparator",
+  "heading_regex": "^([A-Z][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.easyrecipe li.instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "div.easyrecipe [itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "div.easyrecipe span[itemprop=author]",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.easyrecipe span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time",
+    "div.easyrecipe time[itemprop=prepTime]"
+   ],
+   "strip": "(?:\\s+(?:mins?|hrs?|days?))+$"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time",
+    "div.easyrecipe time[itemprop=cookTime]"
+   ],
+   "strip": "(?:\\s+(?:mins?|hrs?|days?))+$"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time",
+    "div.easyrecipe time[itemprop=totalTime]"
+   ],
+   "strip": "(?:\\s+(?:mins?|hrs?|days?))+$"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.easyrecipe img[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

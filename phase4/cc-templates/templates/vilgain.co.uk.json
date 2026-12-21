@@ -1,0 +1,59 @@
+{
+ "domain": "vilgain.co.uk",
+ "version": 1,
+ "notes": "959 pages: 645 recipe pages carry h1.article-detail__title and div#snippet--snIngredients; 314 listing pages (/recipes/...) and shop category pages do not and give no rows. The og:image is recipe-cover/cover-desktop on 645 of 645 recipe pages and /static-upload/ share.png on the sampled listing pages. Printed photo credit phrases ('Photo:', 'Photo by', 'Photo credit') occur on 0 of 959 pages; 'Adapted from', 'Recipe from', 'Recipe by', 'courtesy', 'Reprinted' occur on 0 of 959. The hero image alt is empty on 3 of 3 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#snippet--snIngredients"
+  ],
+  "rows": "ul.article-ingredients li",
+  "headings": "div.article-ingredients-title"
+ },
+ "method": {
+  "css": [
+   "ol.article-step__list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-detail__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article-detail__author div.author__name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div#snippet--snIngredients h2.article-ingredients-header"
+   ],
+   "strip": "^(?:Per|For)\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "div.article-detail-actions__item--preparation"
+   ],
+   "strip": "^Preparation time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "/static-upload/"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.article-categories a:not([href*='/recipes/tags/']):not([href*='/recipes/ingredients/'])"
+   ],
+   "many": true
+  }
+ }
+}

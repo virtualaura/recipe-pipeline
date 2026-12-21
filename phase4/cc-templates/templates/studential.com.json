@@ -1,0 +1,54 @@
+{
+ "domain": "studential.com",
+ "version": 1,
+ "notes": "Drupal page, no JSON-LD, no images in div.field-name-body on 69 of 69 pages. Body holds a 'Serves: / Time:' paragraph, an Ingredients label, then either a ul list or br-separated lines in the same paragraph, then numbered method paragraphs.",
+ "ingredients": {
+  "scope": [
+   "div.field-name-body div.field-item"
+  ],
+  "rows": "ul li, p:has(strong:-soup-contains('Ingredients'))",
+  "headings": "p:has(+ ul):not(:has(strong:-soup-contains('Ingredients')))",
+  "split_br": true,
+  "skip": "^\\s*(?:Serves|Time|Ingredients)\\b"
+ },
+ "method": {
+  "css": [
+   "div.field-name-body div.field-item > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#page-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.field-name-body div.field-item p:-soup-contains('Serves:')"
+   ],
+   "strip": "^.*?Serves:\\s*|\\s*Time:.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.field-name-body div.field-item p:-soup-contains('Time:')"
+   ],
+   "strip": "^.*?Time:\\s*|\\s*Ingredients.*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

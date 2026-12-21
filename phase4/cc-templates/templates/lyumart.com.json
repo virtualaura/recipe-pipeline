@@ -1,0 +1,84 @@
+{
+ "domain": "lyumart.com",
+ "version": 1,
+ "notes": "Custom theme, 410 pages. Recipe card section#recipe-card holds ungrouped li.ingredient-item rows, instructions, div.recipe-timing (prep, cook, servings) and span.rc-tag (category, cuisine). The card drops later sections (gravy, frosting) on grouped recipes; there the narrative list in div.recipe-narrative, grouped under p.ing-title headings with 'Why this?' notes in <small>, is complete and is used. Ungrouped narrative lists are not used: some are ingredient deep-dive prose lists (easy-brownies-from-scratch). Author in div.recipe-meta link; hero photo in figure.main-image on 300 of 300 tried pages; no photo credit shown; no total time shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-narrative:has(p.ing-title:-soup-contains('For ') + ul li small:-soup-contains('Why this?'))",
+   "section#recipe-card"
+  ],
+  "rows": "p.ing-title:-soup-contains('For ') + ul > li, p.ing-title:has(+ ul li small:-soup-contains('Why this?')) + ul > li, li.ingredient-item",
+  "headings": "p.ing-title:-soup-contains('For '), p.ing-title:has(+ ul li small:-soup-contains('Why this?'))",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card [class*='instruction']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a",
+    "meta[property='article:author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Total')) span.time-value"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.rc-tag:-soup-contains('Category:')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.rc-tag:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

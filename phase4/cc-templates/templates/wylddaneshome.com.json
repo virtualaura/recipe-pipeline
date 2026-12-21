@@ -1,0 +1,70 @@
+{
+ "domain": "wylddaneshome.com",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD, no recipe plugin. 80 pages: 31 'Blog Archives' listings and recipes.html (several div.blog-post each, no #commentArea) give no rows; 48 single posts (#commentArea present). Each post is free text in div.blog-content div.paragraph: intro prose, then an ingredient section, then the method. Three layouts: (a) <br>-separated lines (split_br, prose lines of 15+ words and numbered steps skipped); (b) <strong> heading directly followed by <ul> (li rows, strong headings), unless the strong is a method word; (c) <ul> with no <br> in the paragraph (ul li rows only, the ol method dropped). Group and method headings are recognised from the text (heading_regex); rows after Directions/Instructions/Steps/Next/How to are dropped (skip_groups). Hidden 'SAVE $' spans are stripped from rows. No author name on any page read: the sidebar 'Author' block holds a bio sentence only. Image credit '(Image/Picture Copyright …)' under div.wsite-image or '(Photo courtesy of …)' in gallery captions, on 12 of 45 posts with rows. No servings or times markup on the sampled posts; stone-ground-wheat-bread prints times as free text.",
+ "ingredients": {
+  "scope": [
+   "body:has(#commentArea) div.blog-post div.blog-content"
+  ],
+  "rows": "div.paragraph:not(:has(> strong:not(:-soup-contains('Step'), :-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('Method'), :-soup-contains('Next'), :-soup-contains('Preparation')) + ul), :has(> ul):not(:has(br))), div.paragraph:has(> ul):not(:has(br)) > ul li, div.paragraph:has(> strong:not(:-soup-contains('Step'), :-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('Method'), :-soup-contains('Next'), :-soup-contains('Preparation')) + ul) > strong, div.paragraph:has(> strong:not(:-soup-contains('Step'), :-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('Method'), :-soup-contains('Next'), :-soup-contains('Preparation')) + ul) > ul li, div.paragraph:has(> strong:not(:-soup-contains('Step'), :-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('Method'), :-soup-contains('Next'), :-soup-contains('Preparation')) + ul) > ol li",
+  "row_strip": "\\s*SAVE(?:\\s*\\$)?\\s*$",
+  "split_br": true,
+  "heading_regex": "^[\\s\\u200b\\ufeff]*((?:Ingredients?|Directions?|Instructions?|Method|Preparation|Next|Steps?)(?: [^.:\\d]{1,40}?)?|For (?:the )?[^.:\\d]{1,40}?|[A-Z][^.:\\d]{1,40}?(?=\\s*(?:[:–]|\\s-)\\s*$))\\s*[-:–]?\\s*$",
+  "skip_groups": "^(?:Directions?|Instructions?|Method|Preparation|Next|Steps?|How to|To (?:make|prepare|assemble|bake|cook))\\b",
+  "skip": "^[\\s\\u200b]*$|^\\d+\\.\\s|(?:\\S+\\s+){14,}\\S"
+ },
+ "method": {
+  "css": [
+   "body:has(#commentArea) div.blog-post div.blog-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(#commentArea) h2.blog-title"
+   ],
+   "strip": "[\\ufeff\\u200b]+"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "body:has(#commentArea) div.blog-content div.wsite-image img",
+    "body:has(#commentArea) div.blog-content img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "body:has(#commentArea) div.blog-content div.wsite-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "body:has(#commentArea) div.blog-content div.wsite-image > div:is(:-soup-contains('opyright'), :-soup-contains('ourtesy'))",
+    "body:has(#commentArea) div.blog-content .galleryCaptionInnerText:is(:-soup-contains('opyright'), :-soup-contains('ourtesy'))"
+   ],
+   "strip": "^.*?\\(\\s*(?:Photo|Picture|Image)\\s+(?:Copyright|courtesy of)\\s*(?:©\\s*)?|\\)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "body:has(#commentArea) div.blog-post div.blog-category-list a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

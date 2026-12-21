@@ -1,0 +1,73 @@
+{
+ "domain": "saskatchewanchicken.ca",
+ "version": 1,
+ "notes": "WordPress custom recipe post type, no JSON-LD on 205 pages. Ingredients in div.ingredients-wrapper: first group as direct li.ingredient-item, later groups in div.ingredient-column with h5 heading (ingredient-column on 41 of 205 pages). Method in div.contain-extra-narrow > ol. Prep/Cook/Serves in div.recipe-grid-single. Featured image img.wp-post-image in header (absent on 4 of 205 pages). No author, source or photo credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-wrapper"
+  ],
+  "rows": "li.ingredient-item",
+  "headings": "div.ingredient-column > h5"
+ },
+ "method": {
+  "css": [
+   "ol.instructions-list",
+   "div.contain-extra-narrow > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.entry-header img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header.entry-header img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-grid-single:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-grid-single:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-grid-single:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

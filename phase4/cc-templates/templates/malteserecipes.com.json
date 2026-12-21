@@ -1,0 +1,66 @@
+{
+ "domain": "malteserecipes.com",
+ "version": 1,
+ "notes": "Static site, 64 recipe pages, no plugin. Ingredients are li in div.recipe-ingredients; group headings are li holding only a strong (e.g. qassatat-tal-pizelli: Pastry, Filling). Servings, prep and cook times are spans in div.recipe-meta on 64 of 64 pages. Author is the site name in header.site-header h1 (flag emoji stripped). Recipe photo is an img in div.recipe-content outside the step list on 1 of 64 pages (bigilla); kapunata has step photos only; og:image is the site header on every page. No image credit on 64 of 64 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li:not(:has(> strong:only-child))",
+  "headings": "li:has(> strong:only-child), h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-single h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.site-header h1 a"
+   ],
+   "strip": "^\\W+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta span:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta span:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta span:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.recipe-single img:not(li img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.recipe-single img:not(li img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "domain": "foodwishes.blogspot.com",
+ "version": 1,
+ "notes": "Blogger post; 2 saved pages, no JSON-LD on 2 of 2. Ingredients are plain div.MsoNormal lines in div.post-body after an 'Ingredients for ...' line (1 of 2 pages); the 2022 page has no ingredients (sent to YouTube). Author shown as 'Posted by Chef John' in span.post-author.",
+ "ingredients": {
+  "scope": [
+   "div.post-body.entry-content"
+  ],
+  "rows": "div.MsoNormal:-soup-contains('Ingredients for') ~ div.MsoNormal",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.post-body.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.post-title.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.post-author.vcard"
+   ],
+   "strip": "^\\s*Posted by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.post-body div.MsoNormal:-soup-contains('Ingredients for')"
+   ],
+   "strip": "^\\s*Ingredients for\\s+|:\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.post-body img[src*='blogger.googleusercontent.com']",
+    "div.post-body img[src*='bp.blogspot.com']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

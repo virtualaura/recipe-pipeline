@@ -1,0 +1,84 @@
+{
+ "domain": "clove.kitchen",
+ "version": 3,
+ "notes": "React Native Web layout. The ingredient section is the div with child h2 'Ingredients'; rows are span.text-body-lg.flex-1; group headings are div.py-s. The main photo is img alt 'recipe image 0'; og:image is a different share image. Servings show as 'N serves' or '1 serve' (150 of 150 in try). Prep on 1148 of 1159 pages, Cook on 1016, Rest on 277. Photo credit text on 0 of 1159 pages. 2 listing pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "span.text-body-lg.flex-1",
+  "headings": "div.py-s"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a.flex.flex-row.items-center span.text-body-lg.text-black-500"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div:has(> h2:-soup-contains('Ingredients')) :-soup-contains('serve', 'makes'):not(:has(*))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> span:-soup-contains('Prep')):not(:has(div))"
+   ],
+   "strip": "\\s*Prep$"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> span:-soup-contains('Cook')):not(:has(div))"
+   ],
+   "strip": "\\s*Cook$"
+  },
+  "additional_time": {
+   "css": [
+    "div:has(> span:-soup-contains('Rest')):not(:has(div))"
+   ],
+   "strip": "\\s*Rest$"
+  },
+  "image_url": {
+   "css": [
+    "img[alt^='recipe image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[alt^='recipe image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

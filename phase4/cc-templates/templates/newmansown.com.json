@@ -1,0 +1,75 @@
+{
+ "domain": "newmansown.com",
+ "version": 1,
+ "notes": "WordPress theme, no recipe plugin. 114 of 150 tried pages are recipes (English and /es/); 36 are product, listing or home pages with no div.ingredientsContent and give no rows. Ingredients in div.ingredientsContent div.ingredient as ul li, or as p with br lines (sesame-salad-jars). Group headings are plain rows ending in a colon (buffalo-ranch-chicken-bowl, 'For the chicken:'). Serves/Sirve and times in div.recipeContent div.info (servings 102 of 114 with English labels only). No author or photo credit printed on the page; JSON-LD author fp-admin only. Image is the post thumbnail on 114 of 114.",
+ "ingredients": {
+  "scope": [
+   "div.ingredientsContent div.ingredient"
+  ],
+  "rows": "li, p",
+  "headings": "h3, h4, h5, p > strong:only-child",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Z][^:\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeContent h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeContent div.post-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeContent div.post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeContent div.info > :-soup-contains('Serves')",
+    "div.recipeContent div.info > :-soup-contains('Sirve')"
+   ],
+   "strip": "^\\s*(?:Serves|Sirve)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipeContent div.info > :-soup-contains('Prep Time')",
+    "div.recipeContent div.info > :-soup-contains('preparaci')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipeContent div.info > :-soup-contains('Cook Time')",
+    "div.recipeContent div.info > :-soup-contains('cocci')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipeContent div.info > :-soup-contains('Total Time')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

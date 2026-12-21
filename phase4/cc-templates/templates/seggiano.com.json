@@ -1,0 +1,63 @@
+{
+ "domain": "seggiano.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin. Ingredients are label.leading-snug rows in div.flex.flex-wrap.mb-10 under the Ingredients h3; no group heading elements (section names are printed inside rows, e.g. 'Topping:'). Method is the divs after h3 'Method'. Serves in div.flex.items-center.mb-4 (missing on 5 of 83 pages). Main photo in picture img.object-contain (82 of 83). Author shown only as 'Recipe by X' in the intro (6 of 83) or 'by X' in the h1; meta author is not shown on the page. No image credit on 83 of 83 pages.",
+ "ingredients": {
+  "scope": [
+   "section.w-full.text-primary-500 div.flex.flex-wrap.mb-10"
+  ],
+  "rows": "label.leading-snug"
+ },
+ "method": {
+  "css": [
+   "h3:-soup-contains('Method') ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.w-full.text-primary-500 h1",
+    "h1"
+   ],
+   "strip": "\\s+by\\s+.*$|\\s*\\(\\s*Recipe created in collaboration with[^)]*\\)\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "section.w-full.text-primary-500 div.wysiwyg p:-soup-contains('Recipe by')",
+    "section.w-full.text-primary-500 h1:-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s*\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.flex.items-center.mb-4:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.flex.items-center:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "picture img.object-contain"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "section.w-full.text-primary-500 h1:-soup-contains('in collaboration with')",
+    "section.w-full.text-primary-500 div.wysiwyg p:-soup-contains('in collaboration with')"
+   ],
+   "strip": "^.*?in collaboration with\\s+(?:the\\s+)?|[\\s.)]*$|[,.;].*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

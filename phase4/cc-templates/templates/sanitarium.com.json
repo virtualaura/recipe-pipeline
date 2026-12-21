@@ -1,0 +1,80 @@
+{
+ "domain": "sanitarium.com",
+ "version": 5,
+ "notes": "Contentstack/Svelte site, no WPRM on 2640 of 2642 pages. Ingredients sit in the first tab panel ([role=tabpanel][aria-labelledby='0'] div.rich-text-renderer, ul > li); method in panel '1'. Page content is rendered twice (desktop and mobile), so the first matching scope is used. Group headings appear as p, span or h5 between the lists (one bare text node seen, vegetable-moussaka). Meta strip shows Prep, Cook, Serves, Skill; no author or image credit on 147 of 147 try pages. 2 of 150 try pages hold all ingredients in one p without br (no rows).",
+ "ingredients": {
+  "scope": [
+   "[role=tabpanel][aria-labelledby='0'] div.rich-text-renderer"
+  ],
+  "rows": "li, div.rich-text-renderer > ul ~ p:not(:has(strong, b, u, em))",
+  "headings": "div.rich-text-renderer > :not(ul):not(ol):not(div):not(ul ~ p:not(:has(strong, b, u, em))), div.rich-text-renderer > div > :not(ul):not(ol):not(div)",
+  "heading_regex": "^([^\\d,]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "[role=tabpanel][aria-labelledby='1'] div.rich-text-renderer"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main img[fetchpriority]",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main img[fetchpriority]"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "div.mt-8.flex.flex-wrap.gap-2 a[href*='meal_type__']"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('Serves'))",
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('Makes'))",
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('服務'))",
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('서브'))"
+   ],
+   "strip": "^(服務|서브)\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('Prep'))",
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('準備'))",
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('예습'))"
+   ],
+   "strip": "^(Prep|準備|예습)\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('Cook'))",
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('廚師'))",
+    "div.flex-row.flex-wrap.gap-6 > *:has(p:-soup-contains-own('요리하다'))",
+    "ld:cookTime"
+   ],
+   "strip": "^(Cook|廚師|요리하다)\\s*",
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "domain": "dherbs.com",
+ "version": 1,
+ "notes": "WordPress with the Simmer recipe plugin; no JSON-LD on 90 of 90 pages. Rows are li.simmer-ingredient inside div.simmer-recipe-ingredients; group headings are h4 between ul.simmer-ingredients lists; h3 is the fixed word Ingredients. Photo is in div.simmer-recipe-single-thumb.",
+ "ingredients": {
+  "scope": [
+   "div.simmer-recipe-ingredients"
+  ],
+  "rows": "li.simmer-ingredient",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.g5blog__single-title",
+    "h1.page-main-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.meta-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "ul.simmer-recipe-extras li:is(:-soup-contains('Serves'), :-soup-contains('Yield'))"
+   ],
+   "strip": "^(?:Serves|Yield)\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.simmer-recipe-single-thumb img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.simmer-recipe-single-thumb img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.simmer-recipe-description p:-soup-contains('Photo Credit')"
+   ],
+   "strip": "^Photo Credit\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  }
+ }
+}

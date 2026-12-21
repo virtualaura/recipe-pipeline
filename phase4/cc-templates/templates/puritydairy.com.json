@@ -1,0 +1,61 @@
+{
+ "domain": "puritydairy.com",
+ "version": 1,
+ "notes": "WordPress theme dfadairybrands, no JSON-LD and no recipe plugin. Title in div.recipe-title-block h2; prep, cook and serves in div.prep-info cells; photo in div.recipe-image.print-only img; ingredients in div.recipe-info-block with h4 'Ingredients' (ul li rows, p group labels such as 'Filling:'); method in the second recipe-info-block ('How to').",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^\\s*(?:For (?:the )?)?([^:\\d]{1,40}):\\s*$",
+  "skip": "(?i)registered trademark|^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:not(:has(> h4:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+Purity™ Dairy$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "drop": "^(?:N/?A|none|0+|-+)$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "domain": "chitrasfoodbook.com",
+ "version": 1,
+ "notes": "Two card layouts: an old microdata card div[itemtype=schema.org/Recipe] with span[itemprop=ingredients] (87 of 167 pages) or span[itemprop=recipeIngredient] (57 of 167) inside ul li, group headings as strong; and a WPRM card (23 of 167). One listing page has no card. Byline author 'Chitra' on every page; the card's itemprop=author 'Chitra Ganapathy' is display:none.",
+ "ingredients": {
+  "scope": [
+   ".wprm-recipe-ingredients-container",
+   "[itemtype*='schema.org/Recipe']:has([itemprop=ingredients], [itemprop=recipeIngredient])",
+   ":is(div, td):has(> ul > li [itemprop=ingredients], > ul > li [itemprop=recipeIngredient])"
+  ],
+  "rows": ".wprm-recipe-ingredient, li:has([itemprop=ingredients], [itemprop=recipeIngredient]), [itemtype*='schema.org/Recipe'] ul > li:not([itemprop=recipeInstructions])",
+  "headings": ".wprm-recipe-group-name, :is(p, td, div) > strong, :is(p, td, div) > b",
+  "skip_groups": "(?i)^\\s*(notes?|tips?|method|directions|instructions|preparation|how to)\\b"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instructions",
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "[itemtype*='schema.org/Recipe'] [itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "span.posted-by span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings-with-unit",
+    "[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time",
+    "[itemtype*='schema.org/Recipe'] [itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time",
+    "[itemtype*='schema.org/Recipe'] [itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time",
+    "[itemtype*='schema.org/Recipe'] [itemprop=totalTime]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-cuisine",
+    "[itemtype*='schema.org/Recipe'] [itemprop=recipeCuisine]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-course",
+    "[itemtype*='schema.org/Recipe'] [itemprop=recipeCategory]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "[itemtype*='schema.org/Recipe'] img[itemprop=image]",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "[itemtype*='schema.org/Recipe'] img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

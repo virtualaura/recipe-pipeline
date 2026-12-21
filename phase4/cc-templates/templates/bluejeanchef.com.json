@@ -1,0 +1,77 @@
+{
+ "domain": "bluejeanchef.com",
+ "version": 3,
+ "notes": "Custom WPRM theme. Ingredients in div.wprm-recipe-custom-ingredients-container, one div.wprm-recipe-ingredient-group per group, group name in h5 (Burger Sauce: on smash-burger, Sesame Ginger Dressing: on sesame-chicken-tortellini-salad), rows ul.recipe-ingredients > li. Method ol.recipe-instructions. Servings span.wprm-recipe-servings plus unit. Times in ul.recipe-info-summary. Main photo img.pinterest-data-source. No visible byline (author only in JSON-LD) and no photo credit (only a copyright notice). 29 of 799 pages are /recipes/collection/ listings with no ingredient container.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-custom-ingredients-container"
+  ],
+  "rows": "ul.recipe-ingredients > li",
+  "headings": "div.wprm-recipe-ingredient-group > h5"
+ },
+ "method": {
+  "css": [
+   "ol.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-page-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-info-summary li:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-info-summary li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-info-summary li:-soup-contains('Cook Time')",
+    "ld:cookTime"
+   ],
+   "strip": "^\\s*Cook Time:\\s*",
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-info-summary li:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.recipe-page-title ul.category li"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "img.pinterest-data-source"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.pinterest-data-source"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

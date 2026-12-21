@@ -1,0 +1,89 @@
+{
+ "domain": "nathanhollows.com",
+ "version": 1,
+ "notes": "Hugo markdown site, no JSON-LD on 95 of 95 pages. Ingredients sit between h2#ingredients and the next h2 in div.post-content: ul on 93 pages, ol on roasted-broccoli-soy, table on chocolate-ganache. No extra h2 section on 95 of 95 pages. Group headings are p>strong, or plain p on butterscotch-self-saucing-pudding and kumara-gnocchi; p lines with 'Makes' or 'Parts =' in the region are not headings (5 pages). No byline, image credit, source or book markers: 'Adapted', 'Recipe from', 'courtesy', 'Reprinted', 'Photo', 'Author' counted 0 of 95; 'Original Recipe' is a bare link text naming no origin. Reading time in div.post-meta ('1 min') is not a recipe time. Photo is a hotlinked or local image in a p before h2#ingredients on 57 of 95 pages; 38 pages show no photo.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "h2#ingredients ~ ul:not(h2#ingredients ~ h2 ~ ul) li, h2#ingredients ~ ol:not(h2#ingredients ~ h2 ~ ol) li, h2#ingredients ~ table:not(h2#ingredients ~ h2 ~ table) tr",
+  "headings": "h2#ingredients ~ p:not(h2#ingredients ~ h2 ~ p):not(:-soup-contains('Makes')):not(:-soup-contains('Parts ='))"
+ },
+ "method": {
+  "css": [
+   "h2:is(#directions, #method) ~ :is(ol, ul, p):not(h2:is(#directions, #method) ~ h2 ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-content > p:not(h2#ingredients ~ p) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-content > p:not(h2#ingredients ~ p) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-content > p:is(:-soup-contains('Serves'), :-soup-contains('Makes')):not(h2:is(#directions, #method) ~ p:not(h2:is(#directions, #method) ~ h2 ~ p))",
+    "h2:is(#directions, #method) ~ ol > li:first-child:-soup-contains('Makes ')"
+   ],
+   "strip": "^.*?(?=(?:Serves|Makes)\\s)|(?<=jars)\\)|\\s+-\\s+\\d.*$|\\.\\s.*$|\\.\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.post-content > p:-soup-contains('Prep:')",
+    "div.post-content > p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep(?::| time)\\s*|\\..*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.post-content > p:-soup-contains('Cook:')",
+    "div.post-content > p:-soup-contains('Cook time')"
+   ],
+   "strip": "^.*?Cook(?::| time)\\s*|\\..*$"
+  },
+  "total_time": {
+   "css": [
+    "div.post-content > p:is(:-soup-contains('Serves'), :-soup-contains('Makes')):not(h2:is(#directions, #method) ~ p:not(h2:is(#directions, #method) ~ h2 ~ p))"
+   ],
+   "strip": "^.*?\\s-\\s(?=\\d)|^.*?\\.\\s*Approx\\s+|\\.\\s*Serves.*$",
+   "drop": "^(?!\\d)"
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-meta"
+   ],
+   "strip": "^.*·\\s*",
+   "drop": "^\\d+ min"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

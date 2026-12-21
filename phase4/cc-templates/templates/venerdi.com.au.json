@@ -1,0 +1,60 @@
+{
+ "domain": "venerdi.com.au",
+ "version": 1,
+ "notes": "WordPress, no recipe plugin, no JSON-LD on 63 of 63 pages; same layout as venerdi.co.nz. 59 recipe pages, 4 product pages (no rows). Ingredients sit in the first section.editor-box div.text as p or ul/li, with h4/h5 group headings on some pages; the method follows after a Method/INSTRUCTIONS heading or in a second div.text. image_url is the section.recipe-banner background-image (59 of 59 recipe pages, per-recipe file; div.content > div.img img exists on only 54 of 59). Instagram byline on 1 of 59; no photo credit on 63 of 63.",
+ "ingredients": {
+  "scope": [
+   "section.editor-box div.text"
+  ],
+  "rows": "li:not(:is(h3,h4,h5,h6,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')) ~ * li), p:not(:is(h3,h4,h5,h6,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')) ~ p):not(:-soup-contains('Method')):not(:-soup-contains('METHOD')):not(:-soup-contains('Instructions')):not(:-soup-contains('INSTRUCTIONS'))",
+  "headings": ":is(h4,h5,h6):not(:-soup-contains('Ingredient')):not(:-soup-contains('INGREDIENT')):not(:-soup-contains('Method')):not(:-soup-contains('METHOD')):not(:-soup-contains('Instructions')):not(:-soup-contains('INSTRUCTIONS')):not(:-soup-contains('Directions')):not(:-soup-contains('DIRECTIONS'))",
+  "split_br": true,
+  "heading_regex": "^([^\\d•][^:]{1,40}):$",
+  "row_strip": "^[•\\-\\*]\\s*",
+  "skip": "^(?:(?:Ingredients?|INGREDIENTS?|You’ll need|You'll need)\\s*:?$|Tip\\s*:|Photo credit|By @)"
+ },
+ "method": {
+  "css": [
+   "section.editor-box div.text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-banner h1",
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.recipe-banner p:is(:-soup-contains('Serves'),:-soup-contains('Makes'))"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "author_name": {
+   "css": [
+    "section.editor-box div.text p:has(a[href*='instagram'])"
+   ],
+   "strip": "^By\\s+|\\s+on Instagram\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-banner [style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$"
+  },
+  "image_alt": {
+   "css": [
+    "div.content > div.img img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

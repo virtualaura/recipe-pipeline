@@ -1,0 +1,50 @@
+{
+ "domain": "online-cookbook.com",
+ "version": 3,
+ "notes": "online-cookbook.com: 1990s table layout, no JSON-LD, no platform. 'Recipe Information' table: dl with dt 'Source:' + dd (the submitter, taken as author), p 'Serves/Makes:', dl with dt 'Ingredients' + dd ul li (rows), dt 'Preparation' + dd ul li (method), dt 'Comments'. Name in font[size] above the table. No recipe photo on any of 20 sampled pages (only /images/ site graphics); image and credit declared absent. 'Serves/Makes:' sits in a p or directly in the td (then the td text is cut at 'Ingredients'). Pages without the Source: or Serves/Makes: label: field absent.",
+ "ingredients": {
+  "scope": [
+   "dl:has(> dt:-soup-contains('Ingredients'))"
+  ],
+  "rows": "dt:-soup-contains('Ingredients') + dd li",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Za-z][^\\d:()]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "dt:-soup-contains('Preparation') + dd li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "font[size]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "dt:-soup-contains('Source:') + dd"
+   ],
+   "strip": "\\s+-\\s+(I|I'm|my|we|this|it)\\b.*$|\\s*\\((recipe\\s+|adapted\\s+)?from\\b.*$|\\s+recipe\\s+from\\b.*$|\\s*\\(?\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b\\)?",
+   "drop": "^(\\S+\\s+){8,}\\S|^.{81,}$|^\\W*$|^\\W*(i|my|me|we|unknown|n/?a|none)\\b",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:has(> b:-soup-contains('Serves/Makes'))",
+    "td:has(> b:-soup-contains('Serves/Makes'))"
+   ],
+   "strip": "^.*?Serves/Makes:\\s*|\\s*Ingredients\\b.*$",
+   "drop": "^\\W*$|^\\W*(varies|various|n/?a|unknown|depends\\b.*|none|not sure|\\?+)\\W*$|^(?!.*(\\d|[¼½¾⅓⅔⅛]|\\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|half)\\b)).*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "domain": "mellowmasala.com",
+ "version": 1,
+ "notes": "mellowmasala.com: WP Delicious Recipes plugin (dr- classes), JSON-LD on 82 of 82 pages. Card list is .dr-ingredients-list li.recipe-ingredient. Servings in span.wpdelicious-meta.dr-yields; cuisine span.dr-cuisine; course span.dr-category (span.dr-recipe-keys excluded); author span.dr-byline. Image: figure.dr-feature-image img.wp-post-image. Group headings are h3 in .dr-ingredients-list (60 of 82 pages carry <h4 markup somewhere); the first group's title replaces 'Ingredients' in .dr-ingrd-title-wrap .dr-title (crispy-bang-bang-broccoli). No dr-yields on 5 of 82 pages (servings absent there). No image credit on 82 of 82 pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, .dr-ingrd-title-wrap .dr-title:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wpdelicious-meta.dr-yields",
+    "span.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time:not(.dr-sim-metaa)"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time|^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time:not(.dr-sim-metaa)"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time:not(.dr-sim-metaa)"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "domain": "australianonions.com.au",
+ "version": 1,
+ "notes": "Cooked plugin (WordPress Divi), 125 recipe pages. The card is printed twice (div.cooked-panel copy holds a second div.cooked-recipe-ingredients); scope is div.whiteRecipeBKG, one copy. Rows div.cooked-ingredient, group headings div.cooked-heading (e.g. Dip / Onion Chips). Author from the method credit line 'Recipe created by NAME for Australian Onions' (44 pages) or 'Recipe by NAME' (7 pages), else from the title suffix 'by NAME' / 'x NAME'; 62 of 125 pages print no author. No image credit text on 125 of 125 pages (count of 'Photo by', 'Photography', 'Photo credit' = 0). No total time element on 125 of 125 pages.",
+ "ingredients": {
+  "scope": [
+   "div.whiteRecipeBKG div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-ingredient",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.whiteRecipeBKG div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipeTitle"
+   ],
+   "strip": "\\s+(?:by|x)\\s+[A-Z][a-z]+(?:\\s+[A-Z][A-Za-z']+)+\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "div.whiteRecipeBKG div.cooked-recipe-directions :is(:-soup-contains('created by'),:-soup-contains('Created by'),:-soup-contains('Recipe by')):not(:has(:is(:-soup-contains('created by'),:-soup-contains('Created by'),:-soup-contains('Recipe by'))))",
+    "h1.recipeTitle:is(:-soup-contains(' by '),:-soup-contains(' x '))"
+   ],
+   "strip": "^.*?(?:[Cc]reated by|Recipe by|\\sby|\\sx)\\s+|\\s+for Australian Onions.*$|\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings"
+   ],
+   "strip": "^Yields\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category"
+   ],
+   "strip": "^Category\\s*"
+  }
+ }
+}

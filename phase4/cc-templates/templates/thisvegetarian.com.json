@@ -1,0 +1,64 @@
+{
+ "domain": "thisvegetarian.com",
+ "version": 2,
+ "notes": "Custom CMS (Chef de Cuisine family), no JSON-LD. Ingredients are one li in div.recipe__ingredients split by br; group headings are lines ending in ':' ('For filling:'). Method in div.recipe__preparation. Main image figure.recipe__image--main is a ChefdeCuisine logo placeholder on pages without a photo; real photos are /recettes/admin/uploads/M_recipe_N.jpg.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "li",
+  "split_br": true,
+  "heading_regex": "^\\s*(.{1,60}?)\\s*(?::|(?<=[Ii]ngredients))\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe__preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe__author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe__yield"
+   ],
+   "strip": "^\\s*Serves:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.recipe__image--main img[src*='M_recipe_']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe__blurb, div.recipe__preparation li"
+   ],
+   "many": true,
+   "strip": "^(?![\\s\\S]*?(?:adapted from|recipe from|courtesy|source\\s*:))[\\s\\S]*$|^[\\s\\S]*?\\b(?:source\\s*:\\s*(?:adapted from\\s+)?|adapted from\\s+|recipe from\\s+|courtesy(?:\\s+of)?\\s+)|\\)[\\s\\S]*$|\\.(?:\\s[\\s\\S]*)?$|(?-i:,?\\s+in\\s+[A-Z])[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe__blurb, div.recipe__preparation li"
+   ],
+   "strip": "^(?![\\s\\S]*?(?:excerpted|reprinted) from)[\\s\\S]*$|^[\\s\\S]*?\\b(?:excerpted|reprinted) from\\s+(?:the\\s+(?:cook)?book\\s+)?|\\s*,[\\s\\S]*$|\\.(?:\\s[\\s\\S]*)?$",
+   "absent_if_unmatched": true
+  }
+ }
+}

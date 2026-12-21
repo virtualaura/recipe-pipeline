@@ -1,0 +1,58 @@
+{
+ "domain": "apricotlanefarms.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (printable-recipe), no JSON-LD on 57 of 57 pages. 56 recipe pages, 1 listing (/recipes) with no ingredient list. Ingredients are li.printable-recipe__ingredient-list-item, each with a desktop span and a duplicate mobile label; only span.printable-recipe__ingredient is taken. Group headings are plain all-caps rows with no own markup (VINAIGRETTE, SALAD). Main photo is the lazy img that is a direct child of div.printable-recipe__featured-image; the other imgs there are theme icons. Servings and time in quick-info list items (salver, clock). No author byline, no image credit, no recipe source marker on 57 of 57 pages (count).",
+ "ingredients": {
+  "scope": [
+   "div.printable-recipe ul.printable-recipe__ingredient-list"
+  ],
+  "rows": "li.printable-recipe__ingredient-list-item > span.printable-recipe__ingredient",
+  "heading_regex": "^([A-Z][A-Z0-9 &/,'()\\-–]+?):?$"
+ },
+ "method": {
+  "css": [
+   "div.printable-recipe li.printable-recipe__instruction-list-item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.printable-recipe__title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.printable-recipe__featured-image > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.printable-recipe__featured-image > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.printable-recipe__quick-info-list-item--salver"
+   ],
+   "strip": "^(?:Serves|Servings|Makes|Yield)\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.printable-recipe__quick-info-list-item--clock"
+   ]
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "angelbay.com",
+ "version": 1,
+ "notes": "HubSpot recipe pages. Ingredients in div.hs_ingredients div.list_item: first ul holds the Angel Bay product row (amount + link), following ul lists; group headings are p>strong between the lists (Extra Ingredients, Diane Sauce, Avocado-Tomato Salsa). Standard pages have a banner (div.content-wrapper) with h1.pwr-hero__title, div.hs_making SERVES/PREP TIME/COOK TIME spans and div.right_section img hero photo. A second layout has no banner: empty h1, no servings or photo shown; name from <title>. Product pages (/products/) and /recipes listing have no ingredient list. No author shown on the page (the h3 'ANGEL BAY' is a product promo box).",
+ "ingredients": {
+  "scope": [
+   "div.hs_ingredients div.list_item"
+  ],
+  "rows": "li",
+  "headings": "p:has(strong)",
+  "skip": "^\\s*\\d*\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.hs_method div.method_inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pwr-hero__title",
+    "title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.hs_making div.hs_item:has(> span:-soup-contains('SERVES')) > span:nth-of-type(2)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.hs_making div.hs_item:has(> span:-soup-contains('PREP TIME')) > span:nth-of-type(2)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.hs_making div.hs_item:has(> span:-soup-contains('COOK TIME')) > span:nth-of-type(2)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.content-wrapper div.right_section div.img_inner img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content-wrapper div.right_section div.img_inner img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

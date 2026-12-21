@@ -1,0 +1,60 @@
+{
+ "domain": "oleoestepa.com",
+ "version": 1,
+ "notes": "WordPress custom theme, 86 saved pages, all /receta/ URLs, Spanish text, no JSON-LD. Ingredients in div.ingredientes on 86 of 86 pages, as li, li > p, or direct p split at br. Group headings are a p holding only strong, or a line ending in a colon. Meta row under the intro has 6 unlabelled icon cells; prep and cook are read from positions 1 and 4 by inference (cook is 0 on vinagreta-griega and ensalada-tropical). No 'Autor' marker, rel=author or class=author on 86 of 86 pages, so author_name is declared absent. No 'Foto' marker on 86 of 86 pages, so image_credit is declared absent.",
+ "ingredients": {
+  "scope": [
+   "div.ingredientes"
+  ],
+  "rows": "div.ingredientes li, div.ingredientes > p:not(:has(> strong:only-child)), div.ingredientes > div",
+  "headings": "div.ingredientes > p:has(> strong:only-child), div.ingredientes h2, div.ingredientes h3, div.ingredientes h4, div.ingredientes h5, div.ingredientes h6",
+  "split_br": true,
+  "heading_regex": "^(.{2,70}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.cuerpo-receta > div.row.mt-3 ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.cuerpo-receta div.row.mt-3 > div:nth-of-type(3)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.cuerpo-receta div.row.mt-3 > div:nth-of-type(1)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.cuerpo-receta div.row.mt-3 > div:nth-of-type(4)"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.cuerpo-receta div.row.mt-3 > div:nth-of-type(5)"
+   ]
+  }
+ }
+}

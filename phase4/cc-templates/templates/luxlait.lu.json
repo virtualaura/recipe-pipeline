@@ -1,0 +1,69 @@
+{
+ "domain": "luxlait.lu",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in div.recipe-ingredients: per section a div.content-title heading, Luxlait product links (a > span.recipe-product-quantity + span.recipe-product-title), then div.others > div.others-item rows. Hero: h1.recipe-title, span.recipe-category-badge, div.recipe-meta-info (persons, times), img.wp-post-image in div.recipe-hero-image. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "a:has(span.recipe-product-title), div.others-item",
+  "headings": "div.content-title"
+ },
+ "method": {
+  "css": [
+   "div.recipe-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.recipe-hero div.recipe-categories span.recipe-category-badge"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-info div.meta-item:has(> i[data-lucide='users']) > span"
+   ],
+   "drop": "^\\s*0*\\s*(persons?)?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta-info div.meta-item:has(> i[data-lucide='clock']) > span"
+   ],
+   "drop": "^\\s*0*\\s*(min\\.?)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-info div.meta-item:has(> i[data-lucide='microwave']) > span"
+   ],
+   "drop": "^\\s*0*\\s*(min\\.?)?\\s*$"
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-meta-info div.meta-item:has(> i[data-lucide='snowflake']) > span"
+   ],
+   "drop": "^\\s*0*\\s*(min\\.?)?\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

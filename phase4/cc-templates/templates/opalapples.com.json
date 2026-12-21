@@ -1,0 +1,66 @@
+{
+ "domain": "opalapples.com",
+ "version": 1,
+ "notes": "Custom ASP.NET site, no JSON-LD on 75 of 75 pages. Recipe card div.recipeDetail on 74 of 75 pages; /recipes/ is a listing. div.content holds h4 Ingredients, ul lists, h4 Directions, then method p (or ul). Group headings are p or div.ERSSectionHead between the Ingredients h4 and the lists. Photo div.right div.imgWrap img; servings and times in div.timeWrap li spans. Credit line 'This recipe was developed by X' on 20 of 75 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipeDetail div.content"
+  ],
+  "rows": ":scope > ul:not(h4:-soup-contains('Direction') ~ ul) > li, :scope > h4:-soup-contains('Ingredient') ~ p:not(h4:-soup-contains('Direction') ~ p):not(:has(~ ul))",
+  "headings": ":scope > :is(p, div, h5, h3, h6):not(h4:-soup-contains('Direction') ~ *):has(~ ul)"
+ },
+ "method": {
+  "css": [
+   "div.recipeDetail div.content > h4:-soup-contains('Direction') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeDetail h1"
+   ],
+   "strip": "Â"
+  },
+  "image_url": {
+   "css": [
+    "div.recipeDetail div.right div.imgWrap img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeDetail div.right div.imgWrap img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.recipeDetail div.content p:is(:-soup-contains('developed by'), :-soup-contains('Recipe by')) a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.timeWrap li:-soup-contains('Serves') span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.timeWrap li:-soup-contains('Prep Time') span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.timeWrap li:-soup-contains('Cook Time') span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.timeWrap li:-soup-contains('Total Time') span"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

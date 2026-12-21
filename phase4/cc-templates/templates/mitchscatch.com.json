@@ -1,0 +1,50 @@
+{
+ "domain": "mitchscatch.com",
+ "version": 1,
+ "notes": "WordPress Salient/WPBakery, no JSON-LD. Ingredients in the column whose h3 reads INGREDIENTS/Ingredients; rows are li > h5; group headings are h5 > strong outside li. 55 of 55 pages have rows. No servings or times on 55 of 55 pages. Recipe photos are img.img-with-animation in the content columns; og:image is not shown on the page; tuna-shrimp-chip-nachos has one image with empty src (no photo). Image credit 'Shot by ...' on 3 of 55 pages. Author is span.meta-author ('By ahoy'/'By achao').",
+ "ingredients": {
+  "scope": [
+   "div.wpb_wrapper:has(> div.wpb_text_column h3:is(:-soup-contains('INGREDIENT'), :-soup-contains('Ingredient')))"
+  ],
+  "rows": "li",
+  "headings": "div.wpb_text_column h5:not(li h5):has(strong), div.wpb_text_column p:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.wpb_wrapper:has(> div.wpb_text_column h3:is(:-soup-contains('HOW'), :-soup-contains('How'), :-soup-contains('DIRECTION'), :-soup-contains('Direction'), :-soup-contains('METHOD'), :-soup-contains('Method'), :-soup-contains('INSTRUCTION'), :-soup-contains('Instruction')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.main-content img.img-with-animation",
+    "img.img-with-animation"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.wpb_text_column h5:-soup-contains('Shot by')"
+   ],
+   "strip": "^Shot by (?:the talented )?|\\.\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "span.meta-category a"
+   ],
+   "many": true
+  }
+ }
+}

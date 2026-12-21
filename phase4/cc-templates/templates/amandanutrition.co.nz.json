@@ -1,0 +1,59 @@
+{
+ "domain": "amandanutrition.co.nz",
+ "version": 1,
+ "notes": "Wix site, no JSON-LD on 85 of 85 pages. Ingredients in rich-text div#comp-m4duls76 as li items or plain p lines; method in div#comp-m4dumdh5; recipe photo in wow-image#img_comp-m4esuxrw. Servings value in the rich-text div after the 'Servings' label div#comp-m4epsop0 (85 of 85 pages carry the label). No author byline in visible text (only the logo alt 'Amanda Nutrition' and og:site_name); no times on 3 sampled pages; tags list mixes diet and meal tags.",
+ "ingredients": {
+  "scope": [
+   "div#comp-m4duls76"
+  ],
+  "rows": ":is(li, p:not(li p))",
+  "skip": "^\\s*$",
+  "heading_regex": "^\\s*((?:For the|For)\\s+[^:]{1,40}|[A-Z][A-Za-z &-]{1,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#comp-m4dumdh5"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#comp-m4dce8434 h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#comp-m4epsop0 + div[data-testid=richTextElement]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "wow-image#img_comp-m4esuxrw img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "wow-image#img_comp-m4esuxrw img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "label[data-testid=tags-list-tag]"
+   ],
+   "many": true
+  }
+ }
+}

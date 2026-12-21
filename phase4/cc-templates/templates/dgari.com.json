@@ -1,0 +1,78 @@
+{
+ "domain": "dgari.com",
+ "version": 1,
+ "notes": "101 saved pages: 92 recipe pages, 9 /categoria/ listings with no rows. No JSON-LD and no recipe plugin on 101 of 101. The ingredient list is the li rows in the wpb_wrapper holding h5 Ingredientes. Group headings are p labels, with or without a colon. A p label Ingredientes is not a group. Rows under Utensilios are equipment and are dropped; the marker Utensilio occurs on 8 of 101 pages. Photo, author and servings filled on 92 of 92 recipe pages. Times are iwt-text labels. No photo credit markers (Foto:, Fotografía, Crédito) on 101 of 101 pages.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_wrapper:has(> h5:-soup-contains('Ingredientes'))"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "p:not(:-soup-contains('Ingredientes'))",
+  "skip_groups": "^Utensilios"
+ },
+ "method": {
+  "css": [
+   "div.wpb_wrapper:has(> h5:-soup-contains('Procedimiento'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.heading-title h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.heading-title span.meta-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "*:-soup-contains-own('Porciones')"
+   ],
+   "strip": "^Porciones\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "body:has(h5:-soup-contains('Ingredientes')) span.post-featured-img img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "body:has(h5:-soup-contains('Ingredientes')) span.post-featured-img img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "*:-soup-contains-own('Tiempo de preparación')"
+   ],
+   "strip": "^Tiempo de preparación\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "*:-soup-contains-own('Tiempo de cocción')",
+    "*:-soup-contains-own('Tiempo de horneado')"
+   ],
+   "strip": "^Tiempo de (?:cocción|horneado)\\s*:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "*:-soup-contains-own('Tiempo de refrigeración')"
+   ],
+   "strip": "^Tiempo de refrigeración\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.heading-title span.meta-category a"
+   ],
+   "many": true
+  }
+ }
+}

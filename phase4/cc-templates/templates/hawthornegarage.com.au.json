@@ -1,0 +1,87 @@
+{
+ "domain": "hawthornegarage.com.au",
+ "version": 1,
+ "notes": "WordPress posts, 98 pages, JSON-LD on 0. Two layouts: div.col.ingredients column, and flat lists in div.entry-content.single-page. A <ul> without attributes is on 97 of 98 pages; christmas-glace-fruit-choc-dipped-biscotti and the winter-berry-lemon-curd-tarte garnish use p with br. Later ingredient lists can follow a Method heading (pulled-pork-mango-sliders, Mango Slaw), so rows are not cut at Method. No byline markup: entry-meta, byline, rel=author and '>By ' on 0 of 98 pages; the only author shown is the 'Chef Nelly' signature on 14 of 98 pages. No photo credit: 'Photo by' and 'Photography' on 0 of 98 pages.",
+ "ingredients": {
+  "scope": [
+   "div.col.ingredients",
+   "div.entry-content.single-page"
+  ],
+  "rows": "ul li, :is(p, h3, h4, h5):-soup-contains('ngredients') ~ p:has(br):not(:has(strong)):not(:-soup-contains('Chef Nelly'))",
+  "headings": "p:has(strong):not(:has(br)):not(:-soup-contains('Serves')), h3, h4:not(:-soup-contains('Serves')), h5, h6",
+  "skip_groups": "(?i)^\\s*(?:methods?|directions?|instructions?|preparation)\\b|\\btips?\\b",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content.single-page ol",
+   "div.entry-content.single-page"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "h6.entry-category"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.article-inner h4:-soup-contains('Serves')",
+    "div.article-inner p:-soup-contains('Serves')",
+    "div.article-inner p:-soup-contains('Makes')"
+   ],
+   "strip": "(?s)^.*?(?:Serves|Makes):?\\s*|\\s*(?:\\||Cooking time|Preparation Time|Difficulty).*$",
+   "drop": "^(?:\\D.*|.{31,})$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article-inner p:-soup-contains('Preparation Time')"
+   ],
+   "strip": "(?s)^.*?Preparation Time:?\\s*|\\s*(?:Difficulty|Attributes).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.article-inner h4:-soup-contains('Cooking time')",
+    "div.article-inner p:-soup-contains('Cooking time')"
+   ],
+   "strip": "(?s)^.*?Cooking time:?\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content.single-page p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^Recipe by\\s+(?:the talented\\s+)?",
+   "many": true
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content.single-page p:-soup-contains('Chef Nelly')"
+   ],
+   "strip": "(?s)^.*?(?=Chef Nelly)|(?<=Chef Nelly).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

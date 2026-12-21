@@ -1,0 +1,70 @@
+{
+ "domain": "grabthisrecipe.com",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD on 125 of 125 pages; 121 pages have no recipe plugin, 2 mv-create cards (rows in the same div.entry-content). Recipe is free text in div.entry-content: an 'Ingredients' heading (strong paragraph, h3, or first line of a <br> paragraph), rows as li (sometimes nested in div/section), one p per row, or <br> lines, then 'Directions'/'Instructions'/'Method'. Group headings are lines like 'Lemon Sauce:' or 'Sauce: Ingredients'. Rows are taken only after the first element naming Ingredients; lines under Directions/Nutrition/Source/Yield headings are dropped. Servings shown on about 40 of 125 pages as 'Yield:'/'Serves:'. Author 'Cheryl' (post author block) on 125 of 125; featured image on 125 of 125; no photo credit on 20 of 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:-soup-contains('Ingredient', 'INGREDIENT'), :is(h2, h3, h4, h5):-soup-contains('Ingredient', 'INGREDIENT', 'Direction', 'DIRECTION', 'Instruction', 'INSTRUCTION'), :-soup-contains('Ingredient', 'INGREDIENT') ~ p, :-soup-contains('Ingredient', 'INGREDIENT') ~ * :is(p, li), :-soup-contains('Ingredient', 'INGREDIENT') ~ :is(h2, h3, h4, h5)",
+  "split_br": true,
+  "heading_regex": "(?i)^\\s*((?:[A-Za-z][A-Za-z '’&()/:-]{0,40}?)?\\b(?:Ingredients?|Directions?|Instructions?|Method|Preparation|Nutrition(?: Facts| Information)?|Source|Yield|Notes?|Tips?)|[A-Za-z][A-Za-z '’&()/-]{1,40}(?=:))\\s*[:–-]?\\s*$",
+  "skip_groups": "Direction|Instruction|Method|Preparation|Nutrition|Source|Yield|Notes?$|Tips?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.wp-block-post-author__name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(p, li):-soup-contains('Yield', 'Serves', 'Servings:')"
+   ],
+   "strip": "^(?:Yield|Serves|Servings)\\s*[:–-]?\\s*",
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-category a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content :is(p, li):-soup-contains('Source:', 'Source –', 'Source -')"
+   ],
+   "strip": "^Source\\s*[:–-]\\s*",
+   "drop": "^.{80,}$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

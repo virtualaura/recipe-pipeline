@@ -1,0 +1,60 @@
+{
+ "domain": "seward.coop",
+ "version": 1,
+ "notes": "WordPress theme without recipe plugin or JSON-LD. Ingredients in div.ingredients_list as one p split by br, one p per row, or ul li; group headings are lines ending in a colon (strong). Method in div.preparation. Title in hero h1; hero photo is the first img in ul.slides.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients_list"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^([^\\d½¼¾⅓⅔].{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.hero ul.slides h1",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "image_url": {
+   "css": [
+    "section.hero ul.slides img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.ingredients div.small p:-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.preparation p:-soup-contains('Serves')",
+    "div.preparation p:-soup-contains('Makes')"
+   ],
+   "strip": "(?s)^.*?(?=\\b(?:Serves|Makes)\\b)|(?s)\\s*\\b(?:Recipe|Adapted|Source|Inspired)\\b.*$",
+   "drop": "^.{40,}$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.preparation p:is(:-soup-contains('ecipe provided by'), :-soup-contains('ourtesy of'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "(?s)^.*?(?:[Rr]ecipe provided by|[Rr]ecipe courtesy of|[Cc]ourtesy of|[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by)\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

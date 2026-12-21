@@ -1,0 +1,72 @@
+{
+ "domain": "stork.co.za",
+ "version": 1,
+ "notes": "WordPress inspiry_recipes theme, no JSON-LD on 336 of 336 pages. Ingredients sit in div.recipe-single__content div.col-md-3 as <p> blocks split by <br>, with h3.h5 group headings; the column is empty on many pages (animal-farm-cake, brussel-sprouts, halloween-spider-cake). Method sits in div.recipe__steps ol, present on few pages. No hero photo in the page body; only images are the logo, related-recipe thumbnails and photos inside div.recipe__steps. Meta items li.recipe-meta__item carry Portions, Prep Time, Cooking Time, Temperature. No author byline.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-single__content div.col-md-3"
+  ],
+  "rows": "p, li",
+  "headings": "h3",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe__steps ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-single__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.recipe-meta__item:has(strong:-soup-contains('Portions'))",
+    "li.recipe-meta__item:has(strong:-soup-contains('Serves'))",
+    "li.recipe-meta__item:has(strong:-soup-contains('Makes'))"
+   ],
+   "strip": "^\\s*(Portions|Serves|Makes)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.recipe-meta__item:has(strong:-soup-contains('Prep'))"
+   ],
+   "strip": "^\\s*Prep\\w*\\s*Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.recipe-meta__item:has(strong:-soup-contains('Cooking'))",
+    "li.recipe-meta__item:has(strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook\\w*\\s*Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__steps img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe__steps img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "domain": "montsia.es",
+ "version": 1,
+ "notes": "Custom site of a rice cooperative. Recipe pages under /en/recipe/ have h1 'Recipe of X', a hero img.responsive in div.header-recipe, ingredients as ul.ingredients li inside div.ingredients-container, method in div.single-recipe ol, servings and cooking time in ul.list-inline li. No author, no image credit, no group headings seen. Product pages (/rices/) and recipe listing pages (recetas-*) have no ul.ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-container ul.ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.seccion-recetas h1.title"
+   ],
+   "strip": "^Recipe of\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.header-recipe img.responsive"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.list-inline li:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.list-inline li:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time\\s*"
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "domain": "westernmontanaagingservices.org",
+ "version": 1,
+ "notes": "Hand-typed WordPress posts, no JSON-LD on 79 of 79 pages. Rows are p/div children of div.entry-content between an 'Ingredients' label and a 'Directions'/'Instructions' label (p, div, h4 or inline child); sub-recipes after the method sit under h4 (teriyaki green beans). Pasted blocks: wprm ul, div.structured-ingredients, div.ingredients-list. Pages without a method label rely on the verb-led skip regex. /recipes/recipe-corner/ is a multi-recipe feed post, excluded by canonical. Image in entry-content on 1 of 70 recipe pages; no servings, times or image credit on 70 of 70.",
+ "ingredients": {
+  "scope": [
+   "html:not(:has(link[rel='canonical'][href$='/recipes/recipe-corner/'])) div.entry-content"
+  ],
+  "rows": ":is(p,div,h4,h5):is(:-soup-contains-own('Ingredients', 'INGREDIENTS', 'Ingredients;'), :has(> :is(strong,b,span,em):-soup-contains-own('Ingredients', 'INGREDIENTS'))) ~ :is(p,div,h5):not(:has(li)):not(:is(p,div,h4):is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'))) ~ *):not(:is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS')))), :is(p,div,h4,h5):is(:-soup-contains-own('Ingredients', 'INGREDIENTS', 'Ingredients;'), :has(> :is(strong,b,span,em):-soup-contains-own('Ingredients', 'INGREDIENTS'))) ~ :is(ul,ol):not(:is(p,div,h4):is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'))) ~ *) > li, :is(p,div,h4):is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'))) ~ h4:not(:-soup-contains('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS', 'Notes', 'NOTES')) ~ :is(p,div,h5):not(:has(li)):not(:is(p,div,h4):is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'))) ~ h4 ~ :is(p,div,h4):is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'))) ~ *):not(:is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS')))), :is(p,div,h4):is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'))) ~ h4:not(:-soup-contains('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS', 'Notes', 'NOTES')) ~ :is(ul,ol):not(:is(p,div,h4):is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'))) ~ h4 ~ :is(p,div,h4):is(:-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'), :has(> :is(strong,b,span,em):-soup-contains-own('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS'))) ~ *) > li, div.ingredients-list li, ul.wprm-recipe-ingredients > li, div.structured-ingredients > p, div.structured-ingredients li, :scope:not(:has(:-soup-contains-own('Ingredients', 'INGREDIENTS'))):not(:has(div.structured-ingredients)) > ul:first-of-type > li",
+  "headings": "h4:not(:-soup-contains('Directions', 'Instructions', 'DIRECTIONS', 'INSTRUCTIONS', 'Ingredients', 'INGREDIENTS', 'Notes', 'NOTES'))",
+  "heading_regex": "^([A-Z][^0-9½¼¾⅓⅔]{2,40}):\\s*$",
+  "skip": "^\\s*(?:$|(?:Directions|Instructions|Method|Preparation|Steps)\\s*[:;.]?\\s*$|(?:Add|Mix|Combine|Preheat|Pre-heat|Heat|Bake|Cook|Place|Stir|Serve|Melt|Remove|Pour|Beat|Bring|Drain|Grease|Whisk|Spread|Sprinkle|Cover|Let|Transfer|Fold|Simmer|Boil|Toss|Spoon|Refrigerate|Chill|Put|Using|In a|In large|First|Next|Then|Return|Allow|Garnish|Arrange|Layer|Fill|Turn|Make|Prepare|Blend|Puree|Saute|Sauté|Enjoy|Store|Repeat|Once|When|While|After|Meanwhile|Lightly|Gently|Carefully|Continue|Reduce|Increase|Divide|Shape|Press|Knead|Dissolve|Wash|Rinse|Microwave|Set|Insert|Check|Lower|Flip|Drizzle|Squeeze|Mash|Process|Wrap|Brush|Unwrap|Can be|You can|This|It|If|I )\\b.{12,}|For\\b[^:]{0,40}, .{12,})",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ],
+   "strip": "^Recipe (?:Cupboard|Corner)\\s*[–-]\\s*"
+  },
+  "author_name": {
+   "css": [
+    "span.author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:not(:has(link[rel='canonical'][href$='/recipes/recipe-corner/'])) div.entry-content img:not([src*='fbcdn']):not([src*='emoji'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img:not([src*='fbcdn']):not([src*='emoji'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.category a:not(:-soup-contains-own('Recipes'))"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

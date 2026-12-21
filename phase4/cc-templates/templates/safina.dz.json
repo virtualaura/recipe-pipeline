@@ -1,0 +1,56 @@
+{
+ "domain": "safina.dz",
+ "version": 1,
+ "notes": "French pages. Saved set of 96: 75 pages carry no recipe body and no ingredient marker, 21 pages at Recettes_Astuces/Recettes_Astuces/p/N hold the bodies. Of those 21, 12 give ingredient rows, 4 are tips without an ingredient list (p/1, p/3, p/4, p/5) and 5 are empty shells with a blank h2 (p/13, p/15, p/16, p/17, p/21). Ingredients are ul lists after an h3, h4 or p label on 10 pages and br-split text in a p on 2 pages (p/18, p/19). The img src is relative to a base href that the applier does not use, so image_url takes og:image, which is the small size. No author, credit or time seen on the 12 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div#content_recette"
+  ],
+  "rows": "div > ul:not(:is(h3, h4, p):-soup-contains('Prépar') ~ ul):not(h3:-soup-contains('astuces') ~ ul) > li, div > p:-soup-contains('Ingrédients') + p",
+  "headings": "div > :is(h3, h4, h5):not(:-soup-contains('Ingr')):not(:-soup-contains('Prépar')):not(:-soup-contains('Remarque')):not(:-soup-contains('astuces')):not(:is(h3, h4, p):-soup-contains('Prépar') ~ *)",
+  "split_br": true,
+  "skip": "^(?:Préparations?\\s*:?|\\d+\\s*-.*)$"
+ },
+ "method": {
+  "css": [
+   "div#content_recette > div:last-child"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recette h2"
+   ],
+   "strip": "[\\s\\ufffd]+$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "(?:/recettes/small/|/logo\\.png)$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.col_3 img.bordered[src*='recettes/big/']"
+   ],
+   "take": "attr:alt",
+   "strip": "[\\s\\ufffd]+$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#content_recette h4:-soup-contains('Ingr') + p:-soup-contains('personnes')"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

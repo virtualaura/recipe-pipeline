@@ -1,0 +1,65 @@
+{
+ "domain": "plannerperfectmeals.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe plugin (wpurp) on 59 of 59 pages. The recipe box div.wpurp-container holds a desktop and a mobile copy of the card; the template reads div.wpurp-responsive-desktop only. Ingredients li.wpurp-recipe-ingredient; group headings are the non-container ingredient-group elements (deep-dish-apple-pie: crust, filling). Servings number is the value of the servings-changer input; the unit word comes from JSON-LD recipeYield where present. No visible author byline in the card or header.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "[class*=ingredient-group]:not(.wpurp-recipe-ingredient-group-container)"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-container ol.wpurp-recipe-instruction-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield",
+    "div.wpurp-responsive-desktop span.wpurp-recipe-servings-changer input"
+   ],
+   "take": "attr:value"
+  },
+  "prep_time": {
+   "css": [
+    "div.wpurp-responsive-desktop :has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wpurp-responsive-desktop :has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wpurp-responsive-desktop img.wpurp-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpurp-container div.wpurp-recipe-notes p:-soup-contains('dapted from')",
+    "div.wpurp-container div.wpurp-recipe-notes:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|\\.\\s*$",
+   "many": true
+  }
+ }
+}

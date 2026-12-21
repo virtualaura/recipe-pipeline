@@ -1,0 +1,55 @@
+{
+ "domain": "mossopshoney.co.nz",
+ "version": 1,
+ "notes": "WordPress (edgtf theme) free-form posts, no JSON-LD on 60 of 60 pages. Ingredients are <p> blocks with <br> lines after a bold 'Ingredients:' paragraph and before a bold 'Method:' paragraph; group headings are bold-only paragraphs. Photo in div.edgtf-post-image. Author in span.edgtf-post-info-author-link. Servings in a blockquote after the method.",
+ "ingredients": {
+  "scope": [
+   "div.edgtf-post-text-main"
+  ],
+  "rows": "p:-soup-contains('Ingredients','INGREDIENTS','ingredients') ~ p:not(:has(> strong:only-child, > b:only-child)):not(:-soup-contains('Method','METHOD','Directions','DIRECTIONS','Instructions','INSTRUCTIONS') ~ *):not(:-soup-contains('Method','METHOD','Directions','DIRECTIONS','Instructions','INSTRUCTIONS')), p:-soup-contains('Ingredients','INGREDIENTS','ingredients') ~ ul:not(:-soup-contains('Method','METHOD','Directions','DIRECTIONS','Instructions','INSTRUCTIONS') ~ *) > li",
+  "headings": "p:-soup-contains('Ingredients','INGREDIENTS','ingredients') ~ p:has(> strong:only-child, > b:only-child):not(:-soup-contains('Method','METHOD','Directions','DIRECTIONS','Instructions','INSTRUCTIONS') ~ *):not(:-soup-contains('Method','METHOD','Directions','DIRECTIONS','Instructions','INSTRUCTIONS'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.edgtf-post-text-main ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.edgtf-post-info-author-link"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.edgtf-post-text-main blockquote p:-soup-contains('Serves','Makes','serves','makes')"
+   ],
+   "drop": "^(?![Ss]erves|[Mm]akes)"
+  },
+  "image_url": {
+   "css": [
+    "div.edgtf-post-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.edgtf-post-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

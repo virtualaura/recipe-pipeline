@@ -1,0 +1,62 @@
+{
+ "domain": "frylight.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe card in div.ingredients-directions-container: div.ingredients (h3 'Ingredients' + ul li) and div.directions. Title h2.headline in div.recipe-intro; photo img in div.recipe-overview. Prep time and serves in div.recipe-summary.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-directions-container div.ingredients"
+  ],
+  "rows": "li, h3:not(:-soup-contains('Ingredients')), h4, p strong",
+  "headings": "h3:not(:-soup-contains('Ingredients')), h4, p strong"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-directions-container div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-intro h2.headline",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s*\\|\\s*Frylight$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-overview img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-overview img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-summary li:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "domain": "canyonranch.com",
+ "version": 1,
+ "notes": "Next.js rich-text recipe pages (81 of 82; 1 post /well-stated/post/glp-1-... gives no rows). Ingredients are the p or ul>li siblings after an 'Ingredients'/'INGREDIENTS' heading (h2 or p) and before the first ol (instructions); some pages put all ingredients in one p with <br> (turkey-chili, agua-fresca-sports-drink), split with split_br. Group headings are p 'Ingredients for X' (mole-coloradito-braised-short-ribs). Servings and total time come from p.styles_details__3iErO ('Time: ... ・ Difficulty: ... ・ Serves: ...'). No printed author, photo credit or source on 82 of 82 pages (count). Category = tag links, generic 'Recipes' dropped.",
+ "ingredients": {
+  "scope": [
+   "div.styles_section__HuxF_ div.richTextStyles_paragraph__R0Fm_"
+  ],
+  "rows": ":scope > :is(h2, h3, h4, p):-soup-contains('ngredients', 'NGREDIENTS') ~ p:not(ol ~ p), :scope > :is(h2, h3, h4, p):-soup-contains('ngredients', 'NGREDIENTS') ~ ul:not(ol ~ ul) > li",
+  "headings": ":scope > p:-soup-contains('ngredients for', 'NGREDIENTS FOR', 'ngredients For')",
+  "split_br": true,
+  "skip": "^\\s*(?:DIRECTIONS|INSTRUCTIONS|PREPARATION|METHOD|Directions|Instructions|Preparation|Method)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.styles_section__HuxF_ div.richTextStyles_paragraph__R0Fm_ > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p.styles_details__3iErO"
+   ],
+   "strip": "^(?:(?!Serves:).)*$|^.*Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "p.styles_details__3iErO"
+   ],
+   "strip": "^(?:(?!Time:).)*$|^.*?Time:\\s*|\\s*・.*$"
+  },
+  "image_url": {
+   "css": [
+    "img.styles_imageDesktop__kOYJj"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.styles_imageDesktop__kOYJj"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.styles_tags__SlZBJ a"
+   ],
+   "drop": "^\\s*Recipes\\s*$",
+   "many": true
+  }
+ }
+}

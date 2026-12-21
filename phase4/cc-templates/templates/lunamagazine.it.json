@@ -1,0 +1,57 @@
+{
+ "domain": "lunamagazine.it",
+ "version": 1,
+ "notes": "WordPress magazine (bdaia theme), JSON-LD on 0 of 144 pages. Ingredients are a plain ul after an h2 containing 'ngredienti' inside div.bdaia-post-content; some pages wrap it in an outer ul/li (pizza-rustica, linguine-pesto), so rows take leaf li only. No ingredient group headings found in the 150-page try. Servings only as '(dosi per N persone)' on the first row, 87 of 140 pages. Author is meta author 'Luna' on 140 of 140. No photo credit on 144 pages (16 pages have wp-caption-text, product or step captions only). 4 pages are articles without a recipe and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.bdaia-post-content"
+  ],
+  "rows": "h2:-soup-contains('ngredienti') ~ ul li:not(:has(li))"
+ },
+ "method": {
+  "css": [
+   "div.bdaia-post-content > h2:-soup-contains('ngredienti') ~ :is(p, ol, h3)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.bdaia-post-content > h2:-soup-contains('ngredienti') ~ ul li:not(:has(li)):-soup-contains('per '):is(:-soup-contains('(dos'), :-soup-contains('(Dos'))"
+   ],
+   "strip": "^.*\\((?:[Dd]os[ei])\\s+per\\s+|\\).*$"
+  },
+  "image_alt": {
+   "css": [
+    "div.bdaia-post-featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.bdaia-category a"
+   ],
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "foodnerd.kitchen",
+ "version": 1,
+ "notes": "Custom CMS (adaptocms media). Ingredients in div.ingredients-equipment-grid > div:first-of-type (div.article-info, h3 'Ingredients'); second div is Equipment. Group headings are p elements (often strong, ending ':') between ul lists; some single ingredients are also p. Byline p.article-byline 'By Elia' on all pages; servings in p.recipe-meta 'Mar 9, 2026 · 4 servings'; prep/cook times in div.stat-block (no total time on 256 of 256 pages); hero photo img.article-hero-img; no photo credit found.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-equipment-grid > div:first-of-type div.article-info",
+   "div.ingredients-equipment-grid > div:first-of-type"
+  ],
+  "rows": "li, p",
+  "heading_regex": "^\\s*(.{1,60}?)\\s*:\\s*$",
+  "skip": "^[\\s\\u200b-\\u200d\\ufeff]*$"
+ },
+ "method": {
+  "css": [
+   "article.article-content > div.article-info"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-hero__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.article-byline"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "p.recipe-meta"
+   ],
+   "strip": "^.*·\\s*",
+   "drop": "^\\D*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.stat-block:has(:-soup-contains('Prep time')) p:first-of-type"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.stat-block:has(:-soup-contains('Cook time')) p:first-of-type"
+   ]
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.article-hero-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.article-hero-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.hero-category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

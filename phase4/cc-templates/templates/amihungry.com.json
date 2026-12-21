@@ -1,0 +1,67 @@
+{
+ "domain": "amihungry.com",
+ "version": 1,
+ "notes": "Elementor pages, no JSON-LD and no recipe plugin on 55 of 55 pages. Ingredients sit in text-editor widget elementor-element-439bd6b and the method in elementor-element-e18581b on 55 of 55 pages (count). Ingredients are <p> blocks split at <br> (one page, roasted-butternut-squash-soup, uses a bare <div>); group headings are <h4> (winter-vegetable-korma) or a <p> holding only <strong> (spicy-asian-noodles); a <strong> first line inside an ingredient <p> (grilled-rustic-pizza) stays an untagged row. Author is the h4 in widget 452fa427 on 55 of 55 pages; '(with credit to X)' on puerto-penasco-chilaquiles goes to recipe_source. 'Serves N' appears on 4 of 55 pages. Recipe photo is an elementor image widget on 13 of 55 pages; logo and avatar images are excluded. No image credit on 55 of 55 pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-439bd6b"
+  ],
+  "rows": "h1, h2, h3, h4, h5, h6, p, li, div.elementor-widget-container > div",
+  "headings": "h1, h2, h3, h4, h5, h6, p:has(> strong:only-child):not(:has(br))",
+  "split_br": true,
+  "skip": "^\\s*Serves\\s+\\d+\\s*$",
+  "heading_regex": "^([A-Z][^\\d½¼¾⅓⅔]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-e18581b"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1"
+   ],
+   "strip": "\\s+-\\s+Am I Hungry\\??$"
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-element-452fa427 h4"
+   ],
+   "strip": "^\\s*by\\s+|\\s*\\(with credit to[^)]*\\)\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-element-452fa427 h4:-soup-contains('with credit to')"
+   ],
+   "strip": "^.*\\(with credit to\\s*|!?\\)\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-2b2beb0 p:-soup-contains('Serves')",
+    "div.elementor-element-439bd6b p:-soup-contains('Serves 1'), div.elementor-element-439bd6b p:-soup-contains('Serves 2'), div.elementor-element-439bd6b p:-soup-contains('Serves 4'), div.elementor-element-439bd6b p:-soup-contains('Serves 6'), div.elementor-element-439bd6b p:-soup-contains('Serves 8')"
+   ],
+   "strip": "^.*?\\bServes\\s+|(?<=\\d)\\s.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-image img:not([src*='logo']):not([src*='avatars'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-image img:not([src*='logo']):not([src*='avatars'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

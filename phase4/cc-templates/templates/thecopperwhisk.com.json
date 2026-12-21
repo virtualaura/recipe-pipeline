@@ -1,0 +1,73 @@
+{
+ "domain": "thecopperwhisk.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 425 pages. Ingredients in div.article__content div.rte: ul li lists on 340 pages, or one p with '•' bullet lines split by br on 85 pages. Group headings are p elements directly before a ul ('Dressing:'). Author in span.article__author ('By Ashley Rowton'). Hero photo img.article__image. No servings or times shown.",
+ "ingredients": {
+  "scope": [
+   "div.article__content div.rte"
+  ],
+  "rows": "ul li, p:-soup-contains('•')",
+  "headings": "p:has(+ ul)",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*",
+  "heading_regex": "^([^•]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article__content div.rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.article__author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.article__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "li.article__tags-item"
+   ],
+   "many": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

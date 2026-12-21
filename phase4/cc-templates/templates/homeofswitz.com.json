@@ -1,0 +1,48 @@
+{
+ "domain": "homeofswitz.com",
+ "version": 1,
+ "notes": "WordPress Cooked plugin. Ingredient list in div.cooked-recipe-ingredients; a second copy sits in the full-screen mode div.cooked-fsm and is excluded. Group headings are div.cooked-heading. Author and yield exist only in JSON-LD (regex on visible HTML of the baked-apple-pies page found no author name; inspect found no visible author or yield on 3 of 3 digest pages), so author_name and servings are declared absent. Image from og:image, skipping the Switz_Logo.png og:image that 9 of 59 pages list first; the next og:image equals the recipe header background image (checked on 2 pages); no image credit on page. Total time in div.ct-recipe-meta-item.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-ingredients:not(div.cooked-fsm *)"
+  ],
+  "rows": "span.cooked-ing-name",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions:not(div.cooked-fsm *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title-lg"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.ct-recipe-meta-item:-soup-contains('Total Time') div.ct-recipe-meta-body"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='Switz_Logo'])"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

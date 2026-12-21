@@ -1,0 +1,55 @@
+{
+ "domain": "gracefultouch.org",
+ "version": 1,
+ "notes": "Elementor + Gutenberg pages, no recipe plugin. Ingredients sit in a wp-block-column whose first child is an 'Ingredients' heading, followed by a paragraph split at <br>; the sibling column holds 'Instructions'/'Directions'. 63 of 67 pages give rows; the 4 others are massage-oil articles with no recipe. No ingredient group headings found ('For the', 'Crust:', 'Filling', 'Sauce:' absent from ingredient columns on 67 of 67 pages). No servings line ('Serves', 'Servings', 'Makes' on 0 of 67 pages; 'Yield' only inside Directions). No visible author (JSON-LD author is a site account email only). Photo credits not printed. Title from the elementor h2 heading, image from og:image.",
+ "ingredients": {
+  "scope": [
+   "div.wp-block-column:has(> :is(h1,h2,h3,h4,h5,h6,p,strong):-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wp-block-column:has(> :is(h1,h2,h3,h4,h5,h6,p,strong):-soup-contains('Instructions'))",
+   "div.wp-block-column:has(> :is(h1,h2,h3,h4,h5,h6,p,strong):-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.elementor-element-9fd084d h2.elementor-heading-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Graceful Touch Massage Therapy$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

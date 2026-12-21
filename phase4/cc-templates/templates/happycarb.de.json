@@ -1,0 +1,67 @@
+{
+ "domain": "happycarb.de",
+ "version": 1,
+ "notes": "Custom WordPress theme (marypoppins), no recipe plugin; 45 of 54 saved pages are recipes, 9 are category listings, book pages or the A-Z index and give no rows. The recipe is free text in article.post > div: h2 teaser, underlined servings p, then one p per ingredient group with a strong heading line and rows split at <br>, then method p's without <br>. One page (pancakes) puts its last ingredient in its own p without <br> right after an ingredient p; that adjacent p is taken and method sentences of 50+ chars ending in punctuation are skipped. Nutrition table (div.recipenutrtable) and book notice (div.pagebookinfo) are excluded. No visible author byline on any of 54 pages (name only in meta author); no image credit on 45 of 45 recipes. Image from og:image (45 of 45). Times from JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "article.post > div:has(> p > br)"
+  ],
+  "rows": "p:has(br):not(.print-no):not(div.recipenutrtable p):not(div.pagebookinfo p), p:has(br):not(.print-no):not(div.recipenutrtable p):not(div.pagebookinfo p) + p:not(:has(br)):not(:has(> strong:first-child)):not(.print-no)",
+  "skip": "^(?=.{50,}$)[A-ZÄÖÜ]\\S*\\s+\\S+.*[.!:)]\\s*$",
+  "split_br": true,
+  "heading_regex": "^(?!\\d)([^\\d].{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.post > div > p:not(:has(br))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article.post > div > p:has(span[style*='underline'] strong)",
+    "ld:recipeYield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.entry-categories"
+   ]
+  }
+ }
+}

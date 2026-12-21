@@ -1,0 +1,91 @@
+{
+ "domain": "deliciousliving.com",
+ "version": 1,
+ "notes": "deliciousliving.com: Soledad theme, 420 pages. WPRM ingredient rows on 395 of 420; 8 older imported pages carry the recipe as plain HTML in div.inner-post-entry (h3 'Ingredients:' then ul), handled by a second scope; about 17 article/listing pages (e.g. /recipes/colombia-fresca/) give no rows; 2 older pages list ingredients as bare p lines and are not captured. No .wprm-recipe-name on 5 of 5 probed pages, so the name is h1.post-title. Author shown as span.author-post 'By NAME' on 418 of 420. Group headings .wprm-recipe-group-name on 87 of 420. No WPRM times on 420 of 420 (marker count). No course/cuisine shown on 5 of 5 probed pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.inner-post-entry:not(:has(.wprm-recipe))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, h3:-soup-contains('Ingredients') ~ ul > li",
+  "headings": ".wprm-recipe-group-name",
+  "heading_regex": "^(FOR [A-Z ,&'-]+):$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.inner-post-entry p.rteindent1"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-post"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.inner-post-entry:not(:has(.wprm-recipe)):has(> h3:-soup-contains('Ingredients')) > p:-soup-contains('Serves')"
+   ],
+   "strip": "\\s*/.*$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time",
+    "div.inner-post-entry:not(:has(.wprm-recipe)):has(> h3:-soup-contains('Ingredients')) > p:-soup-contains('Total Time:')"
+   ],
+   "strip": "^Total Time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

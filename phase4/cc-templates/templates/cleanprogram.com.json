@@ -1,0 +1,72 @@
+{
+ "domain": "cleanprogram.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 104 of 104 pages. Recipe sits in article prose under div.content-post after an Ingredients heading; rows are sibling p, leaf div (also nested one div down), ul/ol li, or br-split lines inside the Ingredients p. Rows stop at a Directions, Instructions, Step-by-Step or Written by element. Servings filled on 34 of 99 pages with rows; image_credit on 76 of 99. Credit line 'Recipe and photo(s/graphy) by X' fills both recipe_source and image_credit.",
+ "ingredients": {
+  "scope": [
+   "div.content-post"
+  ],
+  "rows": "p:-soup-contains('Ingredients'):not(:-soup-contains('spotlight')):has(br), :is(p, h2, h3, h4, h5, div:not(:has(p, div, ul, ol, h2, h3, h4, h5))):-soup-contains('Ingredients'):not(:-soup-contains('spotlight')) ~ :is(ul, ol):not(:-soup-contains('Directions') ~ *):not(:-soup-contains('Instructions') ~ *):not(:-soup-contains('Written by') ~ *):not(:-soup-contains('Step-by-Step') ~ *) > li, :is(p, h2, h3, h4, h5, div:not(:has(p, div, ul, ol, h2, h3, h4, h5))):-soup-contains('Ingredients'):not(:-soup-contains('spotlight')) ~ :is(p, div:not(:has(p, div, ul, ol, h2, h3, h4, h5, img))):not(:-soup-contains('Directions') ~ *):not(:-soup-contains('Instructions') ~ *):not(:-soup-contains('Written by') ~ *):not(:-soup-contains('Step-by-Step') ~ *):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions')):not(:-soup-contains('Step-by-Step')), :is(p, h2, h3, h4, h5, div:not(:has(p, div, ul, ol, h2, h3, h4, h5))):-soup-contains('Ingredients'):not(:-soup-contains('spotlight')) ~ div:not(:-soup-contains('Directions') ~ *):not(:-soup-contains('Instructions') ~ *):not(:-soup-contains('Written by') ~ *):not(:-soup-contains('Step-by-Step') ~ *):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions')):not(:-soup-contains('Step-by-Step')) :is(p, div:not(:has(p, div, ul, ol, h2, h3, h4, h5, img)))",
+  "split_br": true,
+  "heading_regex": "^(.{2,40}):$",
+  "skip": "^Ingredients\\s*:?\\s*$|^(?:Serves|Yield|Makes|Prep time|Cook time|Total time|Recipe and photo\\w*|Recipe by|Photos? by|Photography|If you (?:like|enjoyed)|Written by|Calories|Nutrition)\\b|^(?:Prepare|Add|Combine|Blend|Mix|Make|Place|Serve|When|Wash|Preheat|Heat|Using|Pour|Stir|Bake|Cook|Toss|Transfer|Toast|Cube|Remove|In a)\\b.*\\.(?:\\s|$)"
+ },
+ "method": {
+  "css": [
+   "div.content-post :-soup-contains('Directions') ~ ol",
+   "div.content-post :-soup-contains('Instructions') ~ ol",
+   "div.content-post :-soup-contains('Directions') ~ *",
+   "div.content-post :-soup-contains('Instructions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.article-author[itemprop=author]"
+   ],
+   "strip": "^BY\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.content-post p:-soup-contains('Serves')",
+    "div.content-post p:-soup-contains('Makes')"
+   ],
+   "strip": "^(?:Serves|Makes)\\s*:?\\s*",
+   "drop": ".{30,}"
+  },
+  "prep_time": {
+   "css": [
+    "div.content-post p:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time\\s*:?\\s*",
+   "drop": ".{30,}"
+  },
+  "image_credit": {
+   "css": [
+    "div.content-post :-soup-contains-own('Recipe and photo')",
+    "div.content-post p:-soup-contains('Photography by')",
+    "div.content-post :-soup-contains-own('Photo by')"
+   ],
+   "strip": "(?s)^.*?(?:Recipe and photo\\w*|Photography|Photo) by\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.content-post :-soup-contains-own('Recipe and photo')",
+    "div.content-post :-soup-contains-own('Recipe by')"
+   ],
+   "strip": "(?s)^.*?Recipe(?: and photo\\w*)? by\\s*|\\s*/\\s*Photo by.*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "domain": "recipeuncle.com",
+ "version": 1,
+ "notes": "Next.js site. Recipe card section.space-y-5 holds the Serves/Time line, a 'By <author>' line, the ingredient ul (li: name span then amount span, no group headings) and the method ol. header.space-y-4 holds h1 and a 'Goals/Cuisine/Meal' line. On some pages the card is in a streamed fragment outside <main>, so selectors carry no main prefix. Category pages (/recipes/<cuisine|diet|meal>, 50 of 109) are client-rendered listings with no section.space-y-5 and give no rows.",
+ "ingredients": {
+  "scope": [
+   "section.space-y-5"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "section.space-y-5 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.space-y-4 h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.aspect-\\[3\\/2\\].object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.aspect-\\[3\\/2\\].object-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "section.space-y-5 > *:-soup-contains('By '):not(:has(ul)):not(:has(ol))"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "section.space-y-5 > div:first-child > *:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.space-y-5 > div:first-child > *:-soup-contains('Time:'):-soup-contains('prep')"
+   ],
+   "strip": "^Time:\\s*|\\s*prep\\b.*$"
+  },
+  "cook_time": {
+   "css": [
+    "section.space-y-5 > div:first-child > *:-soup-contains('Time:'):-soup-contains('cook')"
+   ],
+   "strip": "^Time:\\s*(?:.*?prep\\s*·\\s*)?|\\s*cook\\b.*$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "header.space-y-4 > div > *:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "header.space-y-4 > div > *:-soup-contains('Meal:')"
+   ],
+   "strip": "^Meal:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

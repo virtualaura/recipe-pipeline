@@ -1,0 +1,71 @@
+{
+ "domain": "stashcook.com",
+ "version": 2,
+ "notes": "Stashcook recipe aggregator (Tailwind, no recipe plugin). 572 /recipe/ pages, 24 /recipes/profiles/ listing pages (no ingredient rows). Ingredients are flat div.flex.items-center.gap-x-2 rows in div.flex-1.mr-4 div.flex.flex-col, no group heading elements on 6 of 6 probed multi-part pages. h1 appends ' Recipe'. Header shows an external source link (original site name) used as author on 134 of 142 recipe pages on try. No visible servings, times or photo credit (yield only in JSON-LD; 'Serves' 0 and 'servings' 3 of 596 pages in raw HTML).",
+ "ingredients": {
+  "scope": [
+   "div.flex-1.mr-4 div.flex.flex-col"
+  ],
+  "rows": "div.flex.items-center.gap-x-2"
+ },
+ "method": {
+  "css": [
+   "div:has(> h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "header a[href^='http']:not([href*='stashcook.com'])"
+   ],
+   "strip": "\\s+[-|–]\\s+.*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.object-cover[src*='resources.stashcook.com/images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.object-cover[src*='resources.stashcook.com/images/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

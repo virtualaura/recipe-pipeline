@@ -1,0 +1,79 @@
+{
+ "domain": "freshbox.com.au",
+ "version": 1,
+ "notes": "Shopify blog, free-form article body in div.article__content. Ingredients follow a p or heading containing Ingredients and end at a p or heading containing Instructions, Method or Directions. Rows are ul li on most recipe pages, ol li or plain p on the rest. 99 pages: 91 with a recipe, 8 without (3 products, 3 newsletters, 2 articles). Every author line: byline above the body on 91 of 91 recipe pages, By: line in the body on some. image_credit is a Photo Credit, Photo credit, Photo Source or Image Source line (38 of 91). A plain Source: line cites a health article, not the recipe.",
+ "ingredients": {
+  "scope": [
+   "div.article__content"
+  ],
+  "rows": ":is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ ul:not(:is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')):not(:-soup-contains('Ingredients')) ~ ul) > li, :is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) + ol > li, div.article__content:not(:has(ul)):not(:has(:is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) + ol)) :is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ p:not(:is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')):not(:-soup-contains('Ingredients')) ~ p):not(:is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'))), div.article__content:not(:has(ul)) p:is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')):has(br), div.article__content li:not(ul > li):not(ol > li)",
+  "headings": ":is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ :is(p,h2,h3,h4,h5,h6):has(+ ul):not(:is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')):not(:-soup-contains('Ingredients')) ~ *):not(:is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'))), :is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ p:has(> :is(b,strong)):not(:is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')):not(:-soup-contains('Ingredients')) ~ *):not(:is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')))",
+  "heading_regex": "^([A-Z][A-Z0-9 ½()]{3,})$",
+  "row_strip": "^(?:\\*\\s*|Ingredients\\s+(?=\\d))",
+  "skip": "^(?:Ingredients|INGREDIENTS)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   ":is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')):not(:-soup-contains('Ingredients')) ~ *",
+   "div.article__content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article__title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.text-theme-light.reading-width, div.article__content > p:-soup-contains('By:')"
+   ],
+   "strip": "^By:?\\s+|\\s*•[\\s\\S]*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.article__content > p:-soup-contains('Servings:'), div.article__content > p:-soup-contains('Serves ')"
+   ],
+   "strip": "^Servings:\\s*|^Serves\\s+|\\s*\\|.*$|\\s*Ready in.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article__content > p:-soup-contains('Prep time:')"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.article__content > p:-soup-contains('Cook time:')"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.article__image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article__image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.article__content > p:is(:-soup-contains('Photo Credit'),:-soup-contains('Photo credit'),:-soup-contains('Photo Source'),:-soup-contains('Image Source'))"
+   ],
+   "strip": "^.*?(?:Photo|Image)\\s+(?:Credit|credit|Source)\\s*[:,]?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.article__content > p:is(:-soup-contains('Adapted from'),:-soup-contains('Inspired by'))"
+   ],
+   "strip": "^.*?(?:Adapted from|Inspired by)\\s+(?:.*?\\bat\\s+)?|\\s*\\|.*$|\\s+and by\\s.*$|'s recipe\\.?\\s*$",
+   "many": true
+  }
+ }
+}

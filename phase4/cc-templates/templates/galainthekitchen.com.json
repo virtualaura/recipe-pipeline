@@ -1,0 +1,48 @@
+{
+ "domain": "galainthekitchen.com",
+ "version": 1,
+ "notes": "Enfold page builder, no JSON-LD, no recipe plugin on 178 of 178 pages. Ingredient rows are p/li after an h2/h3 containing 'Ingredient' (in an av-special-heading or av_promobox), either in the same flex_column or in the following columns; groups after any other heading (Cooking Direction, prose headings, comments) are dropped. 56 of 178 pages give rows; the rest are articles, garnish guides and category pages. No byline on recipe pages; og:image is wrong on some pages (RADISH.jpg on crapes-1), so the first content image is used. Servings only in an 'Ingredients For N People' heading (1 of 56).",
+ "ingredients": {
+  "scope": [
+   "main"
+  ],
+  "rows": ":is(div.av-special-heading, div.av_promobox):has(:is(h2, h3, h4):-soup-contains('ngredient')) ~ * :is(p, li), div.flex_column:has(> :is(div.av-special-heading, div.av_promobox) :is(h2, h3, h4):-soup-contains('ngredient')) ~ div.flex_column :is(p, li)",
+  "headings": "div.entry-content-wrapper :is(h2, h3, h4)",
+  "skip_groups": "(?i)^(?!.*ingredient)(?!\\s*for\\b).*$|equipment|browse|^\\s*\\d+\\.",
+  "skip": "^(?:Recommended\\s*⇒|Share on |Link to |⇓)"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.av-special-heading-tag"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content-wrapper div.avia_textblock img[src*='/wp-content/uploads/'], div.entry-content-wrapper div.avia_textblock img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content-wrapper div.avia_textblock img[src*='/wp-content/uploads/'], div.entry-content-wrapper div.avia_textblock img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content-wrapper :is(h2, h3):-soup-contains('Ingredients For')"
+   ],
+   "strip": "^.*?Ingredients For\\s*|:\\s*$",
+   "drop": "^(?!\\d)"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

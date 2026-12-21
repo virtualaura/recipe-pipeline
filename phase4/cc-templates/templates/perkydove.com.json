@@ -1,0 +1,102 @@
+{
+ "domain": "perkydove.com",
+ "version": 1,
+ "notes": "perkydove.com: WP Delicious Recipes plugin (dr- classes); 60 saved pages, 58 recipes, 1 consent page, 1 /recipes/ listing. 47 of 58 recipes have a card list (.dr-ingredients-list); 11 have only a body list in div.dr-entry-content between an 'Ingredients' paragraph/heading and an 'Instructions' one, sometimes split by h4 group headings (easy-lemon-cake). Card group titles are h3 and can hold an ingredient ('2 cups brown sugar' on simple-weeknight-chicken-wings), so h3/h4 are kept as rows and only lines ending in ':' are tagged as groups. Servings: div.dr-ingredients-scale data-serving-value, plugin default '1' on 8 of 9 probed cards, so '1' and negatives are dropped. Author span.dr-byline on 58 of 58. Image figure.dr-feature-image on 57 of 58; green-detox-vegetable-soup has none. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div.dr-entry-content:not(:has(.dr-ingredients-list))"
+  ],
+  "rows": ".dr-ingredients-list :is(h3, h4, li), div.dr-entry-content > :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ :is(h3, h4):not(:is(p, h2, h3, h4):-soup-contains('Instructions') ~ *), div.dr-entry-content > :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ ul:not(:is(p, h2, h3, h4):-soup-contains('Instructions') ~ *) > li",
+  "heading_regex": "^([^0-9½¼¾⅓⅔].{1,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction",
+   "div.dr-entry-content :is(p, h2, h3, h4):-soup-contains('Instructions') ~ :is(ul, ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.dr-ingredients-scale[data-serving-value]"
+   ],
+   "take": "attr:data-serving-value",
+   "drop": "^(?:-.*|0|1)$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time|^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "domain": "1883.com",
+ "version": 1,
+ "notes": "1883 Maison Routin syrup brand drink recipes, no JSON-LD. Ingredients sit in div.recipe-how-to first column under h2 'Ingredients': one p per row, or one p with <br> lines and bullet prefixes. Method in second column ol li. Hero photo in div.recipe-visu. A standalone 'Garnish' line heads the garnish rows on smoothie pages. 13 of 172 pages show the placeholder empty_recipe.jpg (no photo). 2 of 172 pages have no div.recipe-how-to (experience/listing pages). No author, servings or image credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-how-to > div:has(> h2:-soup-contains('ngr'))",
+   "div.recipe-how-to > div:first-child"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-–]\\s*",
+  "skip": "^\\s*$",
+  "heading_regex": "^(Garnish(?:es)?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-how-to > div:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-details h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-visu img:not([src*='empty_recipe'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

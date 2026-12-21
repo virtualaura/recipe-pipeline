@@ -1,0 +1,86 @@
+{
+ "domain": "liferunsweet.com",
+ "version": 1,
+ "notes": "Custom recipe card div#printthis.sp-recipe on 54 of 54 pages: div.recipe-ingredients ul li (group headings are plain all-caps li rows such as 'BROWNIES'), div.recipe-method, div.recipe-meta with span.recipe-meta-item category and 'Serves:' / 'Prep Time:' / 'Cooking Time:' / 'Total Time:' spans, div.recipe-image img. No visible author: h6.author holds commenter names; 'Written by' appears only in meta tags. No image credit, source or book seen.",
+ "ingredients": {
+  "scope": [
+   "div.sp-recipe div.recipe-ingredients",
+   "div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^([A-Z][A-Z0-9 &'/,()-]+?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+Life Run Sweet$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta span:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta span:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*|\\s*[–-]\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta span:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time:\\s*|\\s*[–-]\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta span:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*|\\s*[–-]\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-meta-item:not(:-soup-contains(':'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

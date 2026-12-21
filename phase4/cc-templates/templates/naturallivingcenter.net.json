@@ -1,0 +1,82 @@
+{
+ "domain": "naturallivingcenter.net",
+ "version": 1,
+ "notes": "Drupal panels layout, no JSON-LD on 110 of 110 pages. Ingredients in div.field-ingredients as ul > li; group headings are h3 inside an li that wraps a nested ul (springtime-salad, spiced-maca tea); an li with a text parent and nested ul (detox-broth, ginger-thermos-tea) is kept as one row. Recipe Source field (20 of 110 pages) is a book citation 'Title by Author ($price, Publisher, year)', split into recipe_book and recipe_source. No author byline and no photo credit field (count over 110 pages). Servings in div.field-yield on 103 of 108 recipe pages. 2 pages are category listings.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(> h3))",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.field-instructions",
+   "div.field-directions",
+   "div.pane-node-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^\\s*From\\s+|\\s*,?\\s+by\\s+.*$|\\s*\\(.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^(?!.*\\sby\\s).*$|^.*?\\sby\\s+|\\s*,?\\s*\\(.*$",
+   "many": true
+  }
+ }
+}

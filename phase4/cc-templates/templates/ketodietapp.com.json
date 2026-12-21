@@ -1,0 +1,65 @@
+{
+ "domain": "ketodietapp.com",
+ "version": 1,
+ "notes": "Custom ASP.NET blog, no JSON-LD. Recipe card ul.kdRecipeCardIngredients holds li.kd-card-ingredient rows and li > h4 group headings (2 headings on world-s-best-keto-chocolate-cake). Main photo is p#kdImageToShare img. Author block div.authorName. Servings and times in div.kdRecipeCardSummary and time[itemprop].",
+ "ingredients": {
+  "scope": [
+   "ul.kdRecipeCardIngredients"
+  ],
+  "rows": "li.kd-card-ingredient",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "ol:has(> li[itemprop=recipeInstructions])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.authorName"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.kdRecipeCardSummaryLeft:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.kdRecipeCardSummaryRight:-soup-contains('Overall')"
+   ],
+   "strip": "^\\s*Overall\\s*"
+  },
+  "image_url": {
+   "css": [
+    "p#kdImageToShare img",
+    "span.kdLargeImageToShare img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "p#kdImageToShare img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "domain": "tastedrecipes.com",
+ "version": 3,
+ "notes": "Custom WordPress theme. Ingredients are li rows in div#recipe-ingredients ul.ingredients-list; group headings are li.ingredient-title; last row is 'Estimated Calories : N' (skipped). Method in div#recipe-steps / stepwise photos. Author, times, servings, cuisine, category in ul.single-nutritions sidebar ('By Chef X', 'Servings: 4-5'). Featured photo img.featured-image.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "li.ingredient-title",
+  "skip": "^\\s*Estimated Calories"
+ },
+ "method": {
+  "css": [
+   "div#recipe-steps",
+   "[id='recipe-stepwise-photos']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ul.single-nutritions li.recipe-avatar"
+   ],
+   "strip": "^\\s*By\\s+(Chef\\s+)?"
+  },
+  "servings": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Servings')",
+    "ul.single-nutritions li:-soup-contains('Yield:')"
+   ],
+   "strip": "^\\s*(Servings|Yield):\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Category:')"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.featured-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.featured-image",
+    "ul.post-slider img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

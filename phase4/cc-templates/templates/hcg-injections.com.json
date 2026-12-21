@@ -1,0 +1,48 @@
+{
+ "domain": "hcg-injections.com",
+ "version": 1,
+ "notes": "WordPress blog theme, no JSON-LD, no recipe plugin on 71 of 71 pages. Recipe body is free paragraphs in div.blog-detail-content: an 'Ingredients:' / 'What You Need:' line, then p or ul/ol rows, then a 'Directions'/'Cooking Method'/'Instructions' line and method. Rows are the siblings between those markers; 2 pages pack ingredients (and on one the method) into one <br> paragraph, split by split_br, method dropped by skip_groups. Group headings are 'For X:' lines. Author from div.meta-author on 70 of 70. No servings, yield or photo credit on 70 of 70 recipe pages. 1 page is a shop page (buy/hcg-shots) with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.blog-detail-content"
+  ],
+  "rows": "div.blog-detail-content > :is(p, h1, h2, h3, h4, ul, ol):is(:-soup-contains('Ingredients'), :-soup-contains('ingredients'), :-soup-contains('What You Need'), :-soup-contains('What you need')) ~ :is(p, h2, h3, h4):not(div.blog-detail-content > :is(p, h2, h3, h4):is(:-soup-contains('Direction'), :-soup-contains('Method'), :-soup-contains('Instruction'), :-soup-contains('Preparation'), :-soup-contains('DIRECTION'), :-soup-contains('INSTRUCTION'), :-soup-contains('Procedure')) ~ *), div.blog-detail-content > :is(p, h1, h2, h3, h4):is(:-soup-contains('Ingredients'), :-soup-contains('What You Need')) ~ :is(ul, ol):not(div.blog-detail-content > :is(p, h2, h3, h4):is(:-soup-contains('Direction'), :-soup-contains('Method'), :-soup-contains('Instruction'), :-soup-contains('Preparation'), :-soup-contains('DIRECTION'), :-soup-contains('INSTRUCTION'), :-soup-contains('Procedure')) ~ *) > li, div.blog-detail-content > p:has(br):is(:-soup-contains('Ingredients:'), :-soup-contains('Ingredients :'))",
+  "split_br": true,
+  "heading_regex": "^(?:For\\s+(?:the\\s+)?)?([A-Z][^:.?\\d]{0,30})(?:\\?|:|\\?:)$",
+  "skip_groups": "^(?:Cooking Method|Method|Directions?|Instructions?|Preparation|How to Prepare\\??|Procedure)$",
+  "row_strip": "^[·•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.blog-detail-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-detail-heding-section h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.meta-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-cover img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

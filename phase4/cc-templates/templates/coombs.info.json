@@ -1,0 +1,68 @@
+{
+ "domain": "coombs.info",
+ "version": 1,
+ "notes": "WordPress (Kadence) baking blog, 56 saved pages, 53 with a section.recipe card and 3 without (class/article pages, no rows). Card: h2 name, div.recipe-meta (p.recipe-yield, or an unclassed p with 'Yield:' on some pages), h3 group headings followed by ul > li ingredients, ol method, a 'Recipe Notes' h3 whose ul tips are skipped via skip_groups. Author 'Jeff' in span.author.vcard on 53/53. Hero photo img.post-top-featured on 53/53. p.recipe-source carries 'Adapted from ...' on some pages. No image credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section.recipe"
+  ],
+  "rows": "ul > li",
+  "headings": "h3",
+  "skip_groups": "(?i)notes|equipment|tips"
+ },
+ "method": {
+  "css": [
+   "section.recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe h2",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.recipe p.recipe-yield",
+    "section.recipe div.recipe-meta p:-soup-contains('Yield')"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.post-top-featured"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.post-top-featured"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header.post-title span.category-links a"
+   ],
+   "drop": "^Recipe$",
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "section.recipe p.recipe-source"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by|[Bb]ased on)\\s*|\\s*\\(opens [^)]*\\)|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

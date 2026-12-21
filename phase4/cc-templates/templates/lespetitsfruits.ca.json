@@ -1,0 +1,48 @@
+{
+ "domain": "lespetitsfruits.ca",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) card on all 76 saved pages; the card is printed twice (second copy inside a table), so scope excludes the table copy. 17 English /ingredient/ pages carry 'Archive for:' h1.main-title and are ingredient archive listings; French /fr/ingredient/ archives use the same h1.main-title; scope excludes pages with h1.main-title. Group headings are .wpurp-recipe-ingredient-group (e.g. Gateau / Glacage). No wpurp servings or time elements on 3 of 3 probed recipe pages; servings only as 'Servings: 4' in recipe notes on some pages. Author printed as 'by admin'. Recipe photo img.wpurp-recipe-image, empty alt.",
+ "ingredients": {
+  "scope": [
+   "body:not(:has(h1.main-title)) div.wpurp-recipe-ingredients:not(table div.wpurp-recipe-ingredients)"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": ".wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "body:not(:has(h1.main-title)) div.wpurp-recipe-instructions:not(table div.wpurp-recipe-instructions)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:not(:has(h1.main-title)) h1.wpurp-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "body:not(:has(h1.main-title)) span.entry-author-link"
+   ]
+  },
+  "servings": {
+   "css": [
+    "body:not(:has(h1.main-title)) div.wpurp-recipe-notes p:-soup-contains('Servings')",
+    "body:not(:has(h1.main-title)) div.wpurp-recipe-notes:-soup-contains('Servings')"
+   ],
+   "strip": "^.*?Servings\\s*:\\s*|\\s*$",
+   "drop": "^$"
+  },
+  "image_url": {
+   "css": [
+    "body:not(:has(h1.main-title)) img.wpurp-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

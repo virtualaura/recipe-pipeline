@@ -1,0 +1,66 @@
+{
+ "domain": "bluecrystalsukiri.co.bw",
+ "version": 1,
+ "notes": "93 pages, all recipe pages with no JSON-LD. Ingredients are li rows in div.recipeSection.recipeIngredients with h4 group headings (the h4 is empty on some pages, such as strawberry-and-kiwi-cassata). Meta h4 rows in div.recipeMeta carry SERVES, PREP TIME and COOK TIME; SERVES on 92 of 93 pages. Hero photo is the img in div.col.large-8 on 93 of 93 pages. No author, image credit, source or book markers: 'Recipe by', 'Recipe from', 'dapted from', 'courtesy', 'nspired by', 'Photo', 'Credit', 'Reprinted' on 0 of 93 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipeSection.recipeIngredients"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.recipeSection.recipeMethod"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipeHeader h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipeContent div.col.large-8 > img",
+    "div.col.large-8 > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeMeta h4:has(> span:-soup-contains('SERVES'))"
+   ],
+   "strip": "^SERVES\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipeMeta h4:has(> span:-soup-contains('PREP TIME'))"
+   ],
+   "strip": "^PREP TIME\\s*",
+   "drop": "^(?:none|n/?a|0+|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipeMeta h4:has(> span:-soup-contains('COOK TIME'))"
+   ],
+   "strip": "^COOK TIME\\s*",
+   "drop": "^(?:none|n/?a|0+|-+)$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipeBreadcrumbs a:not(:first-child)"
+   ],
+   "drop": "^\\s*$"
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "domain": "foraged.com",
+ "version": 1,
+ "notes": "106 saved pages. Mantine (Next.js) layout on 102 pages: 'INGREDIENTS:' h4 stack, one label line then rows in div.mantine-167ooe4 prefixed '- ', steps under div[id^=step-]. WPRM card on 2 pages (ramp-and-burrata-toast and one other). Plain Elementor on 1 page (black-trumpet-risotto): 'Ingredients' h2 followed by a text-editor widget with one p per ingredient. 1 listing page (/recipes/) gives no rows. Author label shown on Mantine pages only; meta author on WPRM pages is not printed in the page text. Image credit only on black-trumpet-risotto (1 of 106). No recipe source notice found: 'Adapted' 0, 'Recipe by' 0, 'Reprinted' 0 of 106. Book notice for The Joy of Pawpaw Cookbook on 4 pawpaw pages only.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.mantine-Stack-root:has(> h4:-soup-contains('INGREDIENTS'))",
+   "div.elementor-widget-heading:has(h2:-soup-contains('Ingredients')) + div.elementor-widget-text-editor"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.mantine-167ooe4, div.elementor-text-editor > p",
+  "headings": "div.wprm-recipe-ingredient-group > h4",
+  "row_strip": "^-\\s*"
+ },
+ "method": {
+  "css": [
+   "div.mantine-1fod3h5:has(> div[id^='step-'])",
+   "ul.wprm-recipe-instructions",
+   "div.elementor-widget-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1",
+    "h2.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.mantine-bzztgu:has(> div:-soup-contains('Author')) > div.mantine-nkof3n"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "div.mantine-1fod3h5:has(> div.mantine-167ooe4:-soup-contains('Yields')) > div.mantine-1qkqfz4"
+   ]
+  },
+  "image_credit": {
+   "css": [
+    "figure.wp-caption > figcaption"
+   ],
+   "strip": "^Image Courtesy of\\s+",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-time-label:-soup-contains('Prep Time')) span.wprm-recipe-time",
+    "div.mantine-1fod3h5:has(> div.mantine-167ooe4:-soup-contains('Prep Time')) > div.mantine-1qkqfz4"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-time-label:-soup-contains('Active Time')) span.wprm-recipe-time",
+    "div.mantine-1fod3h5:has(> div.mantine-167ooe4:-soup-contains('Active Time')) > div.mantine-1qkqfz4"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-time-label:-soup-contains('Total Time')) span.wprm-recipe-time",
+    "div.mantine-1fod3h5:has(> div.mantine-167ooe4:-soup-contains('Total Time')) > div.mantine-1qkqfz4"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    "div.mantine-1fod3h5:has(> div.mantine-167ooe4:-soup-contains('Cuisine')) > div.mantine-1qkqfz4"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "div.mantine-1fod3h5:has(> div.mantine-167ooe4:-soup-contains('Course')) > div.mantine-1qkqfz4"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "p a[href*='joy-of-pawpaw']:-soup-contains('Joy of Pawpaw'):not(:-soup-contains('Order')):not(:-soup-contains('Learn'))",
+    "div.mantine-167ooe4:-soup-contains('recipe featured in')"
+   ],
+   "strip": "^.*featured in\\s+",
+   "absent_if_unmatched": true
+  }
+ }
+}

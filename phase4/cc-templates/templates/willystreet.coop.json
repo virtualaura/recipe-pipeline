@@ -1,0 +1,82 @@
+{
+ "domain": "willystreet.coop",
+ "version": 4,
+ "notes": "WordPress custom theme, no JSON-LD, no recipe plugin. Recipe body is div.entry-content div.col-lg-9: featured-image-wrap, 'By:' paragraph, labelled Time/Servings paragraphs, h2 Ingredients + ul, h2 Preparation + ol or p. '<h2>Ingredients</h2>' on 790 of 991 pages, '<h2><strong>Ingredients' on most others.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content div.col-lg-9"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Preparation') ~ ul) li:not(:has(ul))",
+  "headings": "h2:-soup-contains('Ingredients') ~ :is(h3, h4, p):not(h2:-soup-contains('Preparation') ~ *), h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Preparation') ~ ul) li:has(> ul) > :is(h3, h4, h5, h6)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content div.col-lg-9 h2:-soup-contains('Preparation') ~ :is(ol, p, ul):not(h2:-soup-contains('Preparation') ~ h2 ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content div.col-lg-9 > p:-soup-contains('By:')"
+   ],
+   "strip": "^\\s*By:\\s*(?:recipe\\s+)?(?:adapted|reprinted|excerpted)\\b.*?\\bby\\s+|^\\s*By:\\s*(?:recipe\\s+by|recipe\\s+courtesy\\s+of|courtesy\\s+of|(?:recipe\\s+)?adapted\\s+from|(?:recipe\\s+)?reprinted\\s+(?:with\\s+permission\\s+)?from|recipe\\s+from|from)?\\s*|\\s*(?:[,•(©]|:\\s|\\s+at\\s+|\\s+for\\s+co-?op\\b|\\s+submitted\\s+|\\s+and\\s+(?:reprinted|adapted|excerpted)\\b).*$|[.\\s]+$",
+   "drop": "^(?:By:\\s*)?(?:https?:|www\\.)",
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content div.col-lg-9 > p:-soup-contains('By:')"
+   ],
+   "strip": "^.*?\\b(?:adapted\\s+from|recipe\\s+courtesy\\s+of|courtesy\\s+of|recipe\\s+from|reprinted\\s+(?:with\\s+permission\\s+)?from(?=\\s+(?:https?:|www\\.)))\\s+|\\s*(?:[,(©]|:\\s|\\s+by\\s+).*$|[.\\s]+$",
+   "drop": "^By\\b",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content div.col-lg-9 > p:-soup-contains('By:')"
+   ],
+   "strip": "^.*?\\b(?:reprinted|excerpted)\\s+(?:with\\s+permission\\s+)?from\\s+|\\s*(?:[,(©]|\\s+by\\s+|\\s+copyright\\b).*$|[.\\s]+$",
+   "drop": "^By:|https?:|www\\."
+  },
+  "servings": {
+   "css": [
+    "div.entry-content div.col-lg-9 > p:has(> strong:-soup-contains('Serving'))"
+   ],
+   "strip": "^\\s*Servings?:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content div.col-lg-9 > p:has(> strong:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-categories"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image-wrap img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image-wrap img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

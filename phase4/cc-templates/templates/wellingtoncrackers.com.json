@@ -1,0 +1,75 @@
+{
+ "domain": "wellingtoncrackers.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 179 of 179 pages. 178 recipe pages have div.recipeDetail with h2 'Ingredients:' followed by div.textC; 1 page (home-delivery) is not a recipe. Ingredient rows are li on most pages, p on 3 pages (chicken-pot-pie-soup), bare ol without li on candy-corn-bark, direct a children on halloween-cheese-balls-board. Group headings as direct strong children (halloween-cheese-balls-board), h3 (lemon-blueberry-cracker-crumble-bars, 3 pages) or 'For the x:' li rows (beef-and-eggplant-fatteh). span.time holds prep and optional cook ('20 min prep ~ 50 min cook'). No author, image credit, source or book text shown on 178 of 178 recipe pages (no 'Recipe by'/'Photo by' visible text). servings absent on 9 of 178 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipeDetail div.text h2:-soup-contains('Ingredient') + div.textC",
+   "div.recipeDetail div.text div.textC:has(ul)"
+  ],
+  "rows": "li, :scope > a, ol:not(:has(li)), ul:not(:has(li)), p:not(li p):not(:has(> strong:only-child)):not(:has(> b:only-child))",
+  "headings": "h3, h4, :scope > strong, :scope > b, p > strong:only-child, p > b:only-child",
+  "heading_regex": "^(?:For )?(?:the )?([A-Z][^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipeDetail div.text h2:-soup-contains('Direction') + div.textC"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeDetail h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeDetail div.images img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeDetail div.images img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeDetail span.servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipeDetail span.time"
+   ],
+   "strip": "\\s*prep\\b.*$",
+   "drop": "^.*cook.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipeDetail span.time"
+   ],
+   "strip": "^.*~\\s*|\\s*cook\\s*$",
+   "drop": "^.*prep.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

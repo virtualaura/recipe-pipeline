@@ -1,0 +1,78 @@
+{
+ "domain": "jjvirgin.com",
+ "version": 1,
+ "notes": "Cooked plugin card (div#cooked-plugin-page) on 503 of 506 pages; 3 pages are plain blog posts with no card. Ingredients are p.product-entry.ingredient span.name inside div#tab-ingredients; group headings are ingredient rows whose span.name holds only a bold element (about 73 of 506 pages). Times and yield in div.timing li ('Prep:', 'Cook:', 'Yields:'); no 'Total:' on any page. Categories in p.terms-list. Visible byline 'By JJ Virgin' in div.single_in on about 400 pages.",
+ "ingredients": {
+  "scope": [
+   "div#tab-ingredients"
+  ],
+  "rows": "p.product-entry.ingredient",
+  "headings": "p.product-entry.ingredient:has(> span.name > strong:only-child, > span.name > b:only-child)"
+ },
+ "method": {
+  "css": [
+   "div#tab-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#cooked-plugin-page h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single_in p:-soup-contains-own('By ')"
+   ],
+   "strip": "^\\s*By\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.timing li:-soup-contains('Yields')"
+   ],
+   "strip": "^\\s*Yields:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.timing li:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.timing li:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-main-img img.photo",
+    "img.print-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-main-img img.photo"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "#cooked-plugin-page p.terms-list"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

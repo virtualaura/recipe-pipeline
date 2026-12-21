@@ -1,0 +1,70 @@
+{
+ "domain": "meyernaturalpork.com",
+ "version": 1,
+ "notes": "Custom site, no plugin. Recipe card in div.recipe-details; ingredients are li in div.ingredient-list with span.ingredient-quantity/unit/name/note. Group headings are li whose only text is an uppercase name ending in ':' (e.g. 'MEATBALLS:'). Method in div.preparation-container. Servings and times are p elements in div.detail-image-container ('Servings: 6', 'Prep Time: 10 Minutes'). No author byline in the recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details div.ingredient-list ul"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*([^a-z]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-details div.preparation-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-details-header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.detail-image-container img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.detail-image-container img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.detail-image-container p:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-image-container p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-image-container p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.detail-image-container p:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

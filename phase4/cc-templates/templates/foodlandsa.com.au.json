@@ -1,0 +1,68 @@
+{
+ "domain": "foodlandsa.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme (kwpx), no JSON-LD on 291 of 291 pages. Ingredients in div.recipe__ingredients__group blocks, rows span.recipe-checkbox__text, group headings h3.recipe__ingredients__group-name on 166 of 291 pages. Hero photo img in div.hero__inner__singular on 291 of 291 pages, empty alt. ul.recipe-meta__time outside related cards holds total time (li 1) and servings (li 2). No author, image credit or book printed on 3 of 3 inspected pages; 1 of 291 pages names a source in the intro ('recipe from Hi Fresh').",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "li.recipe__ingredients__list span.recipe-checkbox__text",
+  "headings": "h3.recipe__ingredients__group-name"
+ },
+ "method": {
+  "css": [
+   "div.recipe__instructions",
+   "ul:has(> li.recipe__instructions__list)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__title",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+Foodland$"
+  },
+  "image_url": {
+   "css": [
+    "div.hero__inner__singular img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-meta__time:not(article *) li:nth-of-type(2)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-meta__time:not(article *) li:nth-of-type(1)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "header.recipe__header p:-soup-contains('recipe from')",
+    "section.recipe__content p:-soup-contains('recipe from')"
+   ],
+   "strip": "^.*?recipe from\\s+|\\s+for\\s.*$|[.!]\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "dupagefamilywellness.com",
+ "version": 1,
+ "notes": "Joomla blog, no JSON-LD. Recipe is free text in div[itemprop=articleBody]: ingredients as ul > li with the preceding p/h as group heading, or (no ul) one p per ingredient after an 'Ingredients' p up to a 'Directions' p. Author only in meta author, no byline on 6 of 6 probed pages. Servings printed on 16 of 69 recipe pages. No rows on 5 of 74 (link roundups, nutrition articles).",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=articleBody]"
+  ],
+  "rows": "ul > li, div[itemprop=articleBody]:not(:has(ul > li)) > p:-soup-contains('ngredients:', 'ngredients for', 'Ingredients') ~ p:not(:-soup-contains('ngredients:', 'ngredients for', 'Ingredients')):not(p:-soup-contains('irections', 'nstructions', 'What to do') ~ p):not(:-soup-contains('irections', 'nstructions', 'What to do'))",
+  "headings": ":is(p,h2,h3,h4,h5,h6):has(+ ul), div[itemprop=articleBody]:not(:has(ul > li)) > p:-soup-contains('ngredients:', 'ngredients for', 'Ingredients')"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=articleBody] ol",
+   "div[itemprop=articleBody]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.item-page h2[itemprop=name]",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+DuPage Family Wellness$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[itemprop=articleBody] :is(p,li):-soup-contains('Serves')",
+    "div[itemprop=articleBody] :is(p,li):-soup-contains('Yield:')",
+    "div[itemprop=articleBody] :is(p,li):-soup-contains('Makes'):-soup-contains('serving')"
+   ],
+   "strip": "^.*?(?:Serves|Yield|Makes)\\s*:?\\s*|\\)?\\s*[.!]?\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div[itemprop=articleBody] :-soup-contains-own('dapted from')"
+   ],
+   "strip": "^.*?dapted from\\s*(?:[\"“][^\"”]+[\"”]\\s*)?(?:by\\s+)?|\\s*[.)]?\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div[itemprop=articleBody] :-soup-contains-own('dapted from')"
+   ],
+   "strip": "^[^\"“”]*[\"“”]|[\"“”].*$",
+   "drop": "dapted from",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div[itemprop=articleBody] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[itemprop=articleBody] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

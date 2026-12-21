@@ -1,0 +1,75 @@
+{
+ "domain": "thetomatotart.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD and no recipe plugin on 80 of 80 pages. Hand-written div.ingredients on 76 of 80 pages; the other 4 hold the lists directly in div.entry-content, and the cornmeal pancakes page has lists in both places, so the scope is div.entry-content. Group headings are li > h2/h3, bare li lines with INGREDIENTS or INSTRUCTIONS in capitals, div.ingredients > h3, or p lines before a list. Method steps often sit in ul rows under an Instructions heading, so they are dropped by group and by sentence shape. skip_groups matches case-insensitively, so an uppercase FOR heading is excluded in the rows selector (1 of 80 pages), not in skip_groups. Servings printed on 2 of 80 pages. Image credit printed in the post body on 1 of 80 pages by the marker counts for 'Photo by', 'Photo credit', 'Photograph' and 'photo credit'; the other marker hits are in comments. The 'Photo' marker alone hit 8 pages, and only the hits of those four narrower markers were read.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul:not(:has(> li > h2:-soup-contains-own('FOR '):not(:-soup-contains-own('INGREDIENTS')))) li:not([class^='share-']):not(:has(> h1, > h2, > h3, > h4, > h5, > h6)):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('INSTRUCTIONS'))",
+  "headings": "li:has(> h1, > h2, > h3, > h4, > h5, > h6), li:-soup-contains('INGREDIENTS'), li:-soup-contains('INSTRUCTIONS'), div.entry-content > p:-soup-contains-own('INGREDIENTS'), div.entry-content > p:-soup-contains-own('INSTRUCTIONS'), div.ingredients > h2, div.ingredients > h3, div.ingredients > h4",
+  "skip_groups": "instructions?\\b|directions?\\b|\\bmethod\\b|share this",
+  "skip": "^I believe |^When squashes |^\\(.*adapted from |^\\d\\.\\s+(?:stuffing|turkey|curry powder)$|^(?=.{40,})[A-Z(].*[.!]\\)?\\s*$|^(?:Preheat|Add|Mix(?! of)|Combine|Whisk|Stir|Bake|Heat|Place|Pour|Serve|Remove|Reduce|Toss|Bring|Simmer|Fold|Beat|Layer|Slice(?! of)|Spread|Let|Cover|Refrigerate|Chill|Line|Grease|Strain|Put|Transfer|Cool|Sift|Saute|Sauté|Melt|Puree|Purée|Garnish)\\b\\s+\\S+\\s+\\S+"
+ },
+ "method": {
+  "css": [
+   "div.entry-content div.ingredients, div.entry-content > ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image']:not(div[style*='display:none'] img):not(div[style*='visibility: hidden'] img)",
+    "div.entry-content img:not(div[style*='display:none'] img):not(div[style*='visibility: hidden'] img)"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']:not(div[style*='display:none'] img):not(div[style*='visibility: hidden'] img)",
+    "div.entry-content img:not(div[style*='display:none'] img):not(div[style*='visibility: hidden'] img)"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-categories a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content div.ingredients p:-soup-contains-own('Makes ')",
+    "div.entry-content > p:-soup-contains-own('Makes 4 tacos')",
+    "div.ingredients li:-soup-contains('INGREDIENTS'):-soup-contains('serves ')"
+   ],
+   "strip": "^INGREDIENTS\\W+",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content li:-soup-contains-own('dapted from')",
+    "h1.entry-title:-soup-contains-own('inspired by')"
+   ],
+   "strip": "^.*?(?:adapted from|inspired by)\\s+|\\)\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:-soup-contains('All photo credits on this page belong to')"
+   ],
+   "strip": "^.*?All photo credits on this page belong to\\s+|\\s+and I\\b.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "domain": "slowcookersociety.com",
+ "version": 1,
+ "notes": "slowcookersociety.com, 84 saved pages, Thrive theme. Two recipe cards: WP Recipe Maker on 45 pages (rows li.wprm-recipe-ingredient) and EasyRecipe on 12 pages (rows li.ingredient inside div.ERSIngredients; li.ERSIngredientImage photo rows are excluded). 27 pages have no recipe card (video posts, freezer-meal articles, multi-page posts whose recipe is on page 2) and give no rows. No ingredient group headings: .wprm-recipe-group-name occurs on 8 pages but only inside the instructions. Author: WPRM .wprm-recipe-author on 30 of 45 WPRM pages; the other 15 show only an empty avatar link to /author/puna-g/, so author is absent there. EasyRecipe author span prints 'Via X' on some cards; 'Via' is stripped and X is also kept as recipe_source. Image: card photo (.wprm-recipe-image img or EasyRecipe img[itemprop=image]) on 57 of 57 recipe pages. No image credit on any sampled page. Multi-card EasyRecipe pages (6-slow-cooker-chicken-freezer-meals-60-dollars has 3 cards) give all cards' rows in order and the first card's name.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.easyrecipe div.ERSIngredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.easyrecipe .ERSInstructions li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "div.easyrecipe .ERSName",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "div.easyrecipe .ERSAuthor span[itemprop=author]"
+   ],
+   "strip": "^Via\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.easyrecipe .ERSAuthor span[itemprop=author]:-soup-contains('Via ')"
+   ],
+   "strip": "^\\s*Via\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.easyrecipe span[itemprop=recipeYield]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time",
+    "div.easyrecipe time[itemprop=prepTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time",
+    "div.easyrecipe time[itemprop=cookTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time",
+    "div.easyrecipe time[itemprop=totalTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "div.easyrecipe span[itemprop=recipeCategory]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    "div.easyrecipe span[itemprop=recipeCuisine]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.easyrecipe img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.easyrecipe img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

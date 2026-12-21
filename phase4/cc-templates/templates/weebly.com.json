@@ -1,0 +1,34 @@
+{
+ "domain": "weebly.com",
+ "version": 1,
+ "notes": "One Weebly blog (annacooks.weebly.com), 134 saved pages, no JSON-LD. 92 single posts carry div#commentArea; 42 archive/previous/index listings do not and give no rows (archive 02-2013 repeats a full post). Recipes are free text in div.blog-content div.paragraph, lines split at <br>: 'Ingredients:' then rows then 'Instructions:' then method; some posts hold 2-3 recipes across paragraphs (an-ode-to-ztejas-restaurant, grown-up-kid-food). Groups come from 'FOR THE X' and 'X ingredients:' lines. Long first-person prose lines not starting with an amount are skipped. Image is the first post image; 9 of 92 posts have none.",
+ "ingredients": {
+  "scope": [
+   "body:has(div#commentArea) div.blog-content"
+  ],
+  "rows": "div.paragraph:is(:-soup-contains('Ingredients'), :-soup-contains('Instructions'), :-soup-contains('ingredient list'), :-soup-contains('ingredients:'))",
+  "split_br": true,
+  "heading_regex": "^\\s*(Ingredients|Instructions|Directions|Method|Preparation|(?i:for the) [^:]{1,40}|[A-Z][A-Za-z' ]{1,40} ingredients)\\s*(?::.*)?$",
+  "skip": "^(?![\\d½¼¾⅓⅔⅛])(?=.{80,})(?=.*\\b(?:I|you|we|my|our)\\b).*[.!?]\\s*$",
+  "skip_groups": "^(Instructions|Directions|Method|Preparation)$"
+ },
+ "method": {
+  "css": [
+   "body:has(div#commentArea) div.blog-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(div#commentArea) h2.blog-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "body:has(div#commentArea) div.blog-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

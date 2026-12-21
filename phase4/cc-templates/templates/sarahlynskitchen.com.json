@@ -1,0 +1,53 @@
+{
+ "domain": "sarahlynskitchen.com",
+ "version": 1,
+ "notes": "WordPress Artisteer theme, no recipe plugin, no JSON-LD on 79 of 79 pages. Recipe is free text in div.pf-content: an 'Ingredients:' p or h5 (split 'I' + 'ngredients:' on 1 page), one p per ingredient (br-separated lines on 1 jelly shots page, ul > li on 1 smoothie page, two table cells on 1 harissa lamb page, no label on 1 power food salad page), optional 'Name:' group lines, then 'Method:' ('Procedure:' on 1 page) and numbered steps. No author shown (header shows only 'Published <date>'), no servings marker ('Serves' on 0 of 79 pages), no photo credit.",
+ "ingredients": {
+  "scope": [
+   "div.pf-content table:has(td > p:-soup-contains('Ingredients'))",
+   "div.pf-content"
+  ],
+  "rows": ":is(:scope > :-soup-contains('Ingredients', 'ngredients:') ~ *, :scope:not(:has(> :-soup-contains('Ingredients', 'ngredients:'))) > *, :scope > tbody > tr > td > *):is(p, h3, h4, h5, h6):not(:scope > :is(:-soup-contains('Method'), :-soup-contains('Procedure')) ~ *):not(:-soup-contains('Method'), :-soup-contains('Procedure')), :is(:scope > :-soup-contains('Ingredients', 'ngredients:') ~ *, :scope:not(:has(> :-soup-contains('Ingredients', 'ngredients:'))) > *):is(ul, ol):not(:scope > :is(:-soup-contains('Method'), :-soup-contains('Procedure')) ~ *) > li",
+  "skip": "^\\s*(?:Ingredients\\s*:?)?\\s*$",
+  "split_br": true,
+  "heading_regex": "^\\s*(?!Ingredients)([A-Za-z][^:]{0,40}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.pf-content > :-soup-contains('Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.art-postheader"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pf-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pf-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

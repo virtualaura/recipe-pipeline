@@ -1,0 +1,86 @@
+{
+ "domain": "msmodify.com",
+ "version": 1,
+ "notes": "msmodify.com: two layouts. 38 of 57 pages carry a WP Recipe Maker card (div.wprm-recipe-ingredients-container); 18 of 57 are older posts with an h3 'Ingredients:' followed by ul lists (or a p 'Ingredients:' then ul, 1 page) in div.entry-content, group headings as p lines such as 'For the Bread:' kept as tagged rows via heading_regex, and an h3 'Instructions:'; 2 older posts hold ingredients in <br>-separated p blocks and come out as one row per block (split_br would split every WPRM li at its source lines, so it is not set); 1 of 57 is a roundup with no recipe. Author: the byline 'by msmodify' (span.byline a.fn) on every sampled page. Image: WPRM card image when present, else the first wp-image in the post body. Times use the older WPRM markup (time containers with 'Prep Time 10 minutes' text). No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content:has(> h3:-soup-contains('Ingredients'), > p:-soup-contains('Ingredients:'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h3:-soup-contains('Ingredients'), p:-soup-contains('Ingredients:')) ~ ul:not(:is(h3:-soup-contains('Instruction'), h3:-soup-contains('Direction'), p:-soup-contains('Instructions:'), p:-soup-contains('Directions:')) ~ ul) > li, h3:-soup-contains('Ingredients') ~ p:not(:is(h3:-soup-contains('Instruction'), h3:-soup-contains('Direction'), p:-soup-contains('Instructions:'), p:-soup-contains('Directions:')) ~ p)",
+  "headings": ".wprm-recipe-group-name",
+  "heading_regex": "^([^\\d½¼¾⅓⅔]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > h3:-soup-contains('Instruction') ~ ol > li",
+   "div.entry-content > h3:-soup-contains('Instruction') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.byline a.fn"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

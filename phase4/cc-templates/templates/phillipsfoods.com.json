@@ -1,0 +1,65 @@
+{
+ "domain": "phillipsfoods.com",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD on 161 of 161 pages. Ingredients are <p> blocks with <br> lines in div.wysiwyg.recipe before the h5 'Cooking Instructions'; group headings are <strong> lines ending in ':' (crab-macaroni-cheese-bake, virgin-mary-crab-salad, lobster-pot-pies). Method is ul > li. Prep/Cook/Serve in section#header div.step. No visible author or photo credit on any page ('Recipe by' only in <title> on 15 pages). One page names a source in the header intro (crab-crusted-seared-ahi). 4 of 161 pages are listings/product pages with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.wysiwyg.recipe"
+  ],
+  "rows": "div.wysiwyg.recipe > p:not(h5:-soup-contains(Instruction) ~ p)",
+  "split_br": true,
+  "heading_regex": "^([^:]{2,40}):\\s*$",
+  "skip": "^Please click through"
+ },
+ "method": {
+  "css": [
+   "div.wysiwyg.recipe ul > li, div.wysiwyg.recipe ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "section#header div.instructions div.step:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "section#header div.instructions div.step:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "section#header p:-soup-contains-own('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from (?:a recipe developed by )?|,\\s*this\\b.*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section#header div.instructions div.step:-soup-contains('Serve')"
+   ],
+   "strip": "^Serve\\s*"
+  }
+ }
+}

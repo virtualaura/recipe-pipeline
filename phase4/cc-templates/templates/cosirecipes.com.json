@@ -1,0 +1,74 @@
+{
+ "domain": "cosirecipes.com",
+ "version": 1,
+ "notes": "Custom theme. Recipe card is section#recipe-card; ingredient rows are li.ingredient-item, method is the instructions block in the card. The narrative above the card repeats ingredients in ul/table form and is not used. Times, servings, category and cuisine sit in div.time-item / span.rc-tag inside the card. Author is printed in div.recipe-meta (By NAME).",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card [class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info span a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "section#recipe-card div.time-item:-soup-contains('Servings') span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe-card div.time-item:-soup-contains('Preparation') span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe-card div.time-item:-soup-contains('Cooking') span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Category')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

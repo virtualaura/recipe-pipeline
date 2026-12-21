@@ -1,0 +1,57 @@
+{
+ "domain": "mcdemarco.net",
+ "version": 1,
+ "notes": "Static site, no JSON-LD. Recipe in main subsection: h1 name, h2 Ingredients with ul lists and h3 group headings (some pages: h3 Equipment, skipped), h2 Directions. Author from the visible header 'm. c. de marco: The New Kitchen Cookbook'. No photo credit on 301 of 301 pages ('Photo by', 'credit', '©' absent). Recipe photo is an img inside main subsection on 76 of 299 tried pages. Servings from a 'Serves'/'Makes' paragraph on 131 of 299. Source notes are prose ('This recipe is adapted from ...'), not captured.",
+ "ingredients": {
+  "scope": [
+   "main subsection"
+  ],
+  "rows": "h2:-soup-contains('ngredient') ~ ul:not(h2:-soup-contains('Direction') ~ ul) > li, h2:-soup-contains('ngredient') ~ ol:not(h2:-soup-contains('Direction') ~ ol) > li",
+  "headings": "h2:-soup-contains('ngredient') ~ h3:not(h2:-soup-contains('Direction') ~ h3)",
+  "skip_groups": "(?i)^equipment"
+ },
+ "method": {
+  "css": [
+   "main subsection h2:-soup-contains('Direction') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main subsection h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.header h1"
+   ],
+   "strip": "\\s*:.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main subsection p:-soup-contains('Serves')",
+    "main subsection p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?\\b(?:Serves|Makes):?\\s*|\\.\\s*$",
+   "drop": "^.{60,}$|^about the quantity"
+  },
+  "image_url": {
+   "css": [
+    "main subsection img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main subsection img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

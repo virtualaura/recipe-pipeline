@@ -1,0 +1,76 @@
+{
+ "domain": "donamaria.com.mx",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 111 of 111 pages. Ingredients are one <p> split by <br> inside div.spliter with h3 'Ingredientes' (111 of 111); groups are lines ending in ':' ('Para la salsa:', 'Decoración:'); 'Para la' or 'Para el' appears on 5 of 111 pages, method text included. Method is div.spliter with h3 'Procedimiento' (111 of 111). Servings in span.porciones label.number. Hero photo is img.imagen with alt 'background image'; product category in span.categoriaName. No author, times, credit or source shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.spliter:has(> h3:-soup-contains('Ingredientes')) div.info"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d][^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.spliter:has(> h3:-soup-contains('Procedimiento')) div.info"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s*\\|\\s*DM$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.porciones label.number"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section img.imagen[alt='background image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.categoriaName"
+   ]
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

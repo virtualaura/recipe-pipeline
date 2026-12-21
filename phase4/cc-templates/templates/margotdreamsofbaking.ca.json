@@ -1,0 +1,94 @@
+{
+ "domain": "margotdreamsofbaking.ca",
+ "version": 1,
+ "notes": "Blossom Recipe plugin (article.blossom-recipe). 87 of 89 saved pages carry div.br-ingredients-list-wrap; 2 of 89 are recipe-tag listing pages with no card. Group headings span.br_ingredients_heading on 49 of 89 pages.",
+ "ingredients": {
+  "scope": [
+   "article.blossom-recipe div.br-ingredients-list-wrap"
+  ],
+  "rows": "li label.single_ingredient",
+  "headings": "span.br_ingredients_heading"
+ },
+ "method": {
+  "css": [
+   "div.br-instructions-list-wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.br-author-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.recipe_servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.feat-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.feat-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.recipe_prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.recipe_cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.recipe_total_time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.br-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.br-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ased on'), :-soup-contains('Recipe Credit'), :-soup-contains('Recipe credit'), :-soup-contains('Recipe Source'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:adapted from|recipe from|recipe credit:|recipe source:|based on the [^.]*?\\b(?:from|by)\\b|(?-i:Based on))\\s*|\\s*\\.(?:\\s[\\s\\S]*)?$",
+   "drop": "^[\\s\\S]{80,}$|\\bbased on\\b",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('Cookbook')",
+    "div.entry-content p:-soup-contains('based on a recipe from') > *"
+   ],
+   "strip": "^[\\s\\S]*?\\bFrom the\\s+|\\s*\\.(?:\\s[\\s\\S]*)?$"
+  }
+ }
+}

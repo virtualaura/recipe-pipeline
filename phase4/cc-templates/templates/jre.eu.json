@@ -1,0 +1,56 @@
+{
+ "domain": "jre.eu",
+ "version": 1,
+ "notes": "Sitecore/Next.js site, no JSON-LD on 123 pages. Each recipe section is a div.grid holding a div.recipe-section__container (h1.recipe-section__title + method) and a table.recipe-section__items with tr.recipe-item__row (amount td + td.ingredient__item). Section name is in the h1, or in the element after an empty h1 (hibiscus-dessert). Chef, Persons and Category are label/value blocks in section.recipe-core-data.",
+ "ingredients": {
+  "scope": [
+   "main",
+   "body"
+  ],
+  "rows": "table.recipe-section__items tr.recipe-item__row",
+  "headings": "h1.recipe-section__title:not(:-soup-contains('PREPARATION')):not(:-soup-contains('Preparation')), h1.recipe-section__title:empty + * strong:first-child"
+ },
+ "method": {
+  "css": [
+   "div.recipe-section__container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-main > :first-child"
+   ],
+   "strip": "^\\s*Chef\\s*",
+   "drop": "^\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.servings-info"
+   ],
+   "strip": "^\\s*Persons\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.field-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.field-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.category-info"
+   ],
+   "strip": "^\\s*Category\\s*"
+  }
+ }
+}

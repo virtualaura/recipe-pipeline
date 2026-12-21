@@ -1,0 +1,64 @@
+{
+ "domain": "ayambrand.com.my",
+ "version": 1,
+ "notes": "Joomla site; recipes under /index.php/recipes/, product pages (hikashop) carry no recipe. Recipe card is div#recipe-detail: div.recipe-icons (pax, minutes), div.recipe-ingredients > div.col-6 with h3 group headings and ul lists, then div.recipe-steps (Preparation) inside the same col-6. Main photo is img under /main-pix/. No JSON-LD, no author, no image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-detail div.recipe-ingredients"
+  ],
+  "rows": "div.col-6 > ul > li",
+  "headings": "div.col-6 > h3"
+ },
+ "method": {
+  "css": [
+   "div#recipe-detail div.recipe-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.item-page h2[itemprop='name']",
+    "div#recipe-detail > h3"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/main-pix/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/main-pix/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-icons span:-soup-contains('pax')"
+   ],
+   "strip": "\\s*\\|\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-icons img[src*='time'] + span",
+    "div.recipe-icons span:-soup-contains('min')"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipes-page-category"
+   ]
+  }
+ }
+}

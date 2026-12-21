@@ -1,0 +1,64 @@
+{
+ "domain": "whitneymiller.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD on 120 of 120 pages. 100 of 120 pages carry a div.sp-recipe card with div.recipe-ingredients (h3 'Ingredients' + ul li span[itemprop=recipeIngredient]), div.recipe-method and div.recipe-meta ('Serves:', sometimes 'Cooking Time:'). 20 of 120 older posts have no card: ingredients are direct ul children of div.post-entry (sometimes several ul with a p heading before each) or plain p lines. Author box div.post-author links 'Whitney' on every sampled page. No ingredient group headings in the card on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.sp-recipe div.recipe-ingredients",
+   "div.post-entry"
+  ],
+  "rows": ":scope > ul > li",
+  "headings": ":scope > p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.sp-recipe div.recipe-method",
+   "div.post-entry > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.sp-recipe span[itemprop=recipeYield]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta > *:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta > *:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep(?:aration)? Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

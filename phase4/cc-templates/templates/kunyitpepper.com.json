@@ -1,0 +1,87 @@
+{
+ "domain": "kunyitpepper.com",
+ "version": 1,
+ "notes": "Elementor theme with a WPZOOM recipe card (div.wp-block-wpzoom-recipe-card-block-recipe-card). Ingredients are li.ingredient-item in ul.ingredients-list; group headings are li.ingredient-item-group (3 of 3 inspected pages had or lacked them). Detail items carry label text (Servings, Prep time, Cooking time, Baking Time, Total time); 'Total Estimated Calories' shares the 'Total' prefix. Some pages embed a second div.recipe-card (related recipe) outside the WPZOOM block.",
+ "ingredients": {
+  "scope": [
+   "div.wp-block-wpzoom-recipe-card-block-recipe-card ul.ingredients-list"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group) p.ingredient-item-name",
+  "headings": "li.ingredient-item-group strong.ingredient-item-group-title"
+ },
+ "method": {
+  "css": [
+   "div.wp-block-wpzoom-recipe-card-block-recipe-card div.recipe-card-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h2.recipe-card-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.elementor-heading-title:-soup-contains('By ') a",
+    "span.recipe-card-author a"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.wp-block-wpzoom-recipe-card-block-recipe-card div.detail-item:has(> .detail-item-label:-soup-contains('Servings'))",
+    "div.wp-block-wpzoom-recipe-card-block-recipe-card div.detail-item:has(> .detail-item-label:-soup-contains('Yield'))"
+   ],
+   "strip": "^(?:Servings|Yield)\\s*(?:Adjust servings\\s*\\+\\s*[–-]\\s*)?"
+  },
+  "prep_time": {
+   "css": [
+    "div.wp-block-wpzoom-recipe-card-block-recipe-card div.detail-item:has(> .detail-item-label:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep\\s*time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.wp-block-wpzoom-recipe-card-block-recipe-card div.detail-item:has(> .detail-item-label:-soup-contains('Cook'))"
+   ],
+   "strip": "^Cook(?:ing)?\\s*time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.wp-block-wpzoom-recipe-card-block-recipe-card div.detail-item:has(> .detail-item-label:-soup-contains('Total time'))"
+   ],
+   "strip": "^Total\\s*time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.wp-block-wpzoom-recipe-card-block-recipe-card div.recipe-card-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wp-block-wpzoom-recipe-card-block-recipe-card div.recipe-card-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wp-block-wpzoom-recipe-card-block-recipe-card span.recipe-card-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.wp-block-wpzoom-recipe-card-block-recipe-card span.recipe-card-course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

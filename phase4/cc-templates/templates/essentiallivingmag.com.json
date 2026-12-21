@@ -1,0 +1,65 @@
+{
+ "domain": "essentiallivingmag.com",
+ "version": 1,
+ "notes": "WordPress Salient theme, hand-written recipe text in div.wpb_text_column blocks; no JSON-LD, no recipe plugin. Ingredients follow an 'Ingredients:' heading (h3 or p) as ul/li, or as one p split at <br>, or as one p per line; some pages pasted from Pages keep div.layoutArea > div.column blocks where each column holds more ingredient lines. Directions follow a 'Directions:' heading in the same block or in a separate column. Group headings are h3 'Ingredients (Cake)', a p holding only one strong/i element, or 'FOR THE X' / 'X INGREDIENTS' lines. Prep/cook/yield lines on 10 of 69 recipe pages; no photo credit on 71 of 71 pages ('Photo' marker absent).",
+ "ingredients": {
+  "scope": [
+   "div.layoutArea:has(> div.column > :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS'))",
+   "div:has(> :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS'))"
+  ],
+  "rows": ":is(:is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') ~ p, :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') ~ :is(ul,ol) > li, div.column:has(> :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS')) ~ div.column:not(:has(p, li, ul))):not(:is(h2,h3,h4,h5,h6,p,div.column):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Method','METHOD','Preparation','PREPARATION') ~ *, :is(h2,h3,h4,h5,h6,p,div.column):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Method','METHOD','Preparation','PREPARATION') ~ * *)",
+  "headings": ":is(h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients ('), :-soup-contains('INGREDIENTS (')), p:has(> :is(i,em,strong,b):only-child):not(:has(br))",
+  "split_br": true,
+  "skip": "^(?:\\d+\\s*\\.\\s+)?(?:Toast|In a|In the|To serve|Preheat|Pre-heat|Heat|Place|Add|Combine|Whisk|Mix|Stir|Bake|Remove|Serve|Pour|Cook|Bring|Line|Using|Once|While|Meanwhile|Transfer|Spread|Top|Let|Cut|Slice|Season|Blend|Fill|Cover|Refrigerate|Garnish|Melt|Spray|Grease|Roll|Beat|Fold|Arrange)\\b.{25,}[.!]\\s*$|^(?:INSTRUCTIONS|Instructions|DIRECTIONS|Directions|METHOD|Method|PREPARATION|Preparation)\\s*:?\\s*$",
+  "heading_regex": "^((?:FOR|For) (?:THE|the) [^,]{1,40}?|[A-Z][A-Z ]{2,30} INGREDIENTS)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.wpb_text_column:has(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-section span.fn"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.hidden-social-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Yield:', 'Serves:')"
+   ],
+   "strip": "^[\\s\\S]*(?:Yield|Serves):\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Prep Time:', 'Prep time:')"
+   ],
+   "strip": "^[\\s\\S]*?Prep [Tt]ime:\\s*|\\s*(?:\\||Cook [Tt]ime|Serves|Yield)[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "p:-soup-contains('Cook Time:', 'Cook time:')"
+   ],
+   "strip": "^[\\s\\S]*?Cook [Tt]ime:\\s*|\\s*(?:\\||Serves|Yield)[\\s\\S]*$"
+  },
+  "image_alt": {
+   "css": [
+    "img.hidden-social-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

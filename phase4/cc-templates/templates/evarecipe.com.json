@@ -1,0 +1,87 @@
+{
+ "domain": "evarecipe.com",
+ "version": 1,
+ "notes": "WP Delicious Recipes card (div.dr-summary-holder). Ingredient rows are li.recipe-ingredient inside div.dr-ingredients-list; group headings are ordinary li.recipe-ingredient rows ending in a colon (steak-avocado-corn-bowl). The article body has a separate intro ingredient list (div.dr-entry-content ul li strong), not used. Author in span.dr-byline a.fn; photo is figure.dr-feature-image img.wp-post-image with empty alt on 5 of 5 checked pages. Card shows no servings and no cuisine label on 5 of 5 checked pages. Rest Time on 338 of 420 pages.",
+ "ingredients": {
+  "scope": [
+   "div.dr-ingredients-list"
+  ],
+  "rows": "li.recipe-ingredient",
+  "heading_regex": "^\\s*((?:For\\b|To\\b)[^:]{0,60}|[A-Z][^:\\d]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.dr-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline a.fn",
+    "span.dr-byline"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.dr-summary-holder span.dr-prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.dr-summary-holder span.dr-cook-time:not(.dr-sim-metaa)"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div.dr-summary-holder span.dr-Rest-time"
+   ],
+   "strip": "^\\s*Rest Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.dr-summary-holder span.dr-total-time"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.dr-summary-holder span.dr-category"
+   ],
+   "strip": "^\\s*Courses?\\s*:?\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

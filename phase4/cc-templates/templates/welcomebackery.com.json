@@ -1,0 +1,59 @@
+{
+ "domain": "welcomebackery.com",
+ "version": 1,
+ "notes": "Custom cmsmasters 'project' recipe layout, Italian and English (?lang=en) pages, no JSON-LD (0 of 145). Ingredients in table.cmsmasters_project_ingredients (145 of 145), one td[itemprop=recipeIngredient] per row; group headings are plain rows ('Per la frolla', 'per decorare:'), tagged by heading_regex. Method in table.cmsmasters_project_instructions. Author span.cmsmasters_project_author ('by Daria'). Yield in div.project_features_item ('Porzioni 4', 'Pezzi circa 20'); the same box also holds pan sizes ('Diametro teglia 24 cm'), excluded from servings. Feature box missing on 19 of 145 pages.",
+ "ingredients": {
+  "scope": [
+   "table.cmsmasters_project_ingredients"
+  ],
+  "rows": "td[itemprop=recipeIngredient]",
+  "heading_regex": "^(?=(?:[Pp]er|[Ff]or)\\s|[^\\d,]{1,40}:\\s*$)([^\\d,]{1,40}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "table.cmsmasters_project_instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.cmsmasters_project_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.cmsmasters_project_author"
+   ],
+   "strip": "^\\s*(?:by|di|da)\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.project_features_item:not(:-soup-contains('cm')):not(:-soup-contains('Diametro')):not(:-soup-contains('Dimensioni')):not(:-soup-contains('Stampo')):not(:-soup-contains('stampo')):not(:-soup-contains('Teglia')):not(:-soup-contains('teglia'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.cmsmasters_img_wrap img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.cmsmasters_img_wrap img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cmsmasters_project_category a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

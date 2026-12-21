@@ -1,0 +1,96 @@
+{
+ "domain": "pinchmysalt.com",
+ "version": 1,
+ "notes": "Genesis WordPress blog, three recipe layouts over 157 pages: Mediavine Create card (div.mv-create-ingredients, 36 pages), MealPlannerPro card (span#mpprecipe-ingredients-list with div.ingredient-label group headings, 25 pages), and plain posts (83 pages) where ingredients sit in div.entry-content > p with <br> lines and numbered method steps sit in the same kind of p (dropped by skip). 13 pages are 'One moment, please...' bot checks with no rows. Servings, times, category and cuisine only exist on the cards (servings 45 of 137 recipe pages on try). No image credit on 20 of 20 sampled pages. Recipe source and book appear only as free prose in varied forms ('Adapted from', 'Recipe source:', 'This recipe is adapted from') and are not captured.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "span#mpprecipe-ingredients-list",
+   "div.entry-content"
+  ],
+  "rows": "div.mv-create-ingredients li, p.ingredient, div.ingredient-label, div.entry-content > p:has(br)",
+  "headings": "div.mv-create-ingredients h3, div.mv-create-ingredients h4, div.ingredient-label",
+  "split_br": true,
+  "skip": "^\\d{1,2}[.)]\\s",
+  "heading_regex": "^([A-Za-z][A-Za-z ,&'-]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "#mpprecipe-instructions-list",
+   "div.entry-content:not(:has(div.mv-create-ingredients, #mpprecipe-ingredients-list)) > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title-primary, h1.mv-create-title-primary",
+    "[id^=mpprecipe-title]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.mv-create-time-yield span.mv-create-time-format",
+    "[id*=mpprecipe-yield]",
+    "[itemprop=recipeYield]"
+   ],
+   "strip": "^Yields?:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "domain": "liptonkitchens.com",
+ "version": 1,
+ "notes": "Custom Unilever layout. Ingredients are li in div.ingredients ol; method in div.recipe-directions-wrapper. Recipe photo img[itemprop=image] in div.featured-image-wrapper on 16 of 403 pages; the rest show no photo (og:image is the same site placeholder 118445717.png on 386 pages). Group headings are li rows ending in ':' on 3 pages. 3 recipe pages are empty shells (no rows, no yield) and recipes.html is a listing. No author, credit, cuisine or category shown; JSON-LD author empty. Servings in span.yield_value_display, prep/cook in span.preparationTime_value / span.cookingTime_value.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-description div.ingredients"
+  ],
+  "rows": "ol li",
+  "heading_regex": "^([^:]{3,60}):$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image-wrapper img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image-wrapper img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-short span.yield_value_display"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-short span.preparationTime_value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-short span.cookingTime_value"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

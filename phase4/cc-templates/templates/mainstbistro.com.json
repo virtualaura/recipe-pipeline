@@ -1,0 +1,96 @@
+{
+ "domain": "mainstbistro.com",
+ "version": 1,
+ "notes": "Mediavine Create card (section.mv-create-card) on 138 of 160 saved pages; the other 22 are /product/ pages with no card and give no rows. Ingredient groups are h3 inside div.mv-create-ingredient-group. No visible author byline; the card notes sometimes credit a chef ('By Chef Daniel', 'Created by Chef Matt A.').",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li",
+  "headings": "div.mv-create-ingredient-group h3"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mv-create-title",
+    "h2.mv-create-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.mv-create-notes-content p:is(:-soup-contains('By '), :-soup-contains('by '), :-soup-contains('by:'), :-soup-contains('By:'))"
+   ],
+   "strip": "^.*?\\b[Bb]y:?\\s+|\\.\\s*$",
+   "drop": ".{45,}",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

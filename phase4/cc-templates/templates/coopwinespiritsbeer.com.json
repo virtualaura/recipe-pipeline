@@ -1,0 +1,84 @@
+{
+ "domain": "coopwinespiritsbeer.com",
+ "version": 1,
+ "notes": "WordPress theme calgarycoop, no recipe plugin; 73 pages, all with div.recipe-ingredients-section and div.recipe-details. The ingredient list is printed twice (div.mobile-ingredients and div.desktop-ingredients); the template reads the mobile copy only. Group headings are h4 inside each div.recipe-ingredients-section (e.g. 'Syrup' on dragon-city-sour); single-section pages carry an empty h4. On 2 of 73 pages (no div.recipe-instructions) the method sits in a second div.recipe-ingredients-section, so on those pages rows come from the first section only. Recipe photo is div.image-container img.wp-post-image; no author, credit or source printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "body:has(div.recipe-instructions) div.mobile-ingredients div.recipe-ingredients",
+   "div.mobile-ingredients div.recipe-ingredients-section:first-of-type"
+  ],
+  "rows": "li",
+  "headings": "div.recipe-ingredients-section > h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions",
+   "div.mobile-ingredients div.recipe-ingredients-section:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hero-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.image-container img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image-container img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details div.detail:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details div.detail:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details div.detail:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details div.detail:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

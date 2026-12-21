@@ -1,0 +1,88 @@
+{
+ "domain": "cook-bloom.de",
+ "version": 1,
+ "notes": "cook-bloom.de: 68 saved pages; 31 WPRM recipe posts, 37 /ingredient/ taxonomy archive listings (no card, no rows). Posts can embed other WPRM cards (roundup/related) before the main card, so every card field is scoped to div.wprm-recipe-container (unscoped .wprm-recipe-name matched 'Rote-Grütze-Torteletts' on the Erdbeer-Schoko page). Rows carry a checkbox glyph, stripped by row_strip. Group headings .wprm-recipe-group-name on the gnocchi page (2 groups). Card author equals the post byline on 4 of 4 checked pages ('Karsten (DELi)', 'Restaurant Lina'). Card image on 31 of 31. Times: WPRM spans split hours/minutes with unit spans, so prep/cook/total come from JSON-LD; a custom time (e.g. 'Kühlen') on 6 pages goes to additional_time. No image credit on any page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container .wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-servings-with-unit",
+    "div.wprm-recipe-container span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|PT0M|PT0H)$"
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|PT0M|PT0H)$"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|PT0M|PT0H)$"
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-time:has(.wprm-recipe-custom_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

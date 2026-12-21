@@ -1,0 +1,64 @@
+{
+ "domain": "mb-1830.com",
+ "version": 1,
+ "notes": "WordPress theme maison-bremond, no JSON-LD on 61 of 61 pages. div.ingredients-section holds a product list (ul.recipe-ingredients with b.qty links), an 'Others ingredients' p, a plain ul.recipe-ingredients, then the method ol. Group headings in caps (GIOCONDA BISCUIT, DRESSING) on some pages. Hero photo is div.banner img.wp-post-image (61 of 61). Author and photo credit only in a 'Recipe by ... - Photo credit ...' p on 2 of 61 pages. No servings marker on 61 of 61 pages. div.recipe-infos shows 'Preparation: X - Cooking: Y' or a bare time and a difficulty.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-section"
+  ],
+  "rows": "ul.recipe-ingredients > li",
+  "headings": "h2:not(:-soup-contains('Ingredients')), h3, h4, h5, h6, strong"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-section ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.banner img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.ingredients-section p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*©?\\s*|\\s*-\\s*Photo credit.*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.ingredients-section p:-soup-contains('Photo credit')"
+   ],
+   "strip": "^.*?Photo credit\\s*©?\\s*"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-infos > :-soup-contains('Preparation')"
+   ],
+   "strip": "^.*?Preparation\\s*:\\s*|\\s*-\\s*Cooking.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-infos > :-soup-contains('Cooking')"
+   ],
+   "strip": "^.*?Cooking\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-infos > :first-child:not(:-soup-contains('Preparation'))"
+   ],
+   "drop": "^(?!.*(?:minute|min|hour|h\\b)).*$"
+  }
+ }
+}

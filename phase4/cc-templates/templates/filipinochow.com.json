@@ -1,0 +1,77 @@
+{
+ "domain": "filipinochow.com",
+ "version": 1,
+ "notes": "WordPress Astra custom post type 'recipes', no JSON-LD and no recipe plugin. Ingredients are ul > li.ingredient inside div.recipes-custom-fields (192 of 200 pages); some pages also mark method li in ol.instructions with class ingredient. Group headings are p children of the fields div (6 of 200 pages). Hero photo is img.wp-post-image in div.recipes-featured-image. Author byline span.posted-by span.author-name. Times and yield printed on 5 of 200 pages in one p with em/strong labels; absent elsewhere.",
+ "ingredients": {
+  "scope": [
+   "div.recipes-custom-fields"
+  ],
+  "rows": "ul > li.ingredient",
+  "headings": "div.recipes-custom-fields > p"
+ },
+ "method": {
+  "css": [
+   "div.recipes-custom-fields ol.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.type-recipes h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.type-recipes span.posted-by span.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipes-featured-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipes-featured-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:has(> :is(em, strong):-soup-contains('Yield:'))"
+   ],
+   "strip": "^[\\s\\S]*Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:has(> :is(em, strong):-soup-contains('Prep Time:'))"
+   ],
+   "strip": "^[\\s\\S]*?Prep Time:\\s*|\\s*(?:Chill|Rest|Cook|Total) Time:[\\s\\S]*$|\\s*Yield:[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:has(> :is(em, strong):-soup-contains('Cook Time:'))"
+   ],
+   "strip": "^[\\s\\S]*?Cook Time:\\s*|\\s*(?:Chill|Rest|Total) Time:[\\s\\S]*$|\\s*Yield:[\\s\\S]*$"
+  },
+  "additional_time": {
+   "css": [
+    "div.entry-content p:has(> :is(em, strong):is(:-soup-contains('Chill Time:'), :-soup-contains('Rest Time:')))"
+   ],
+   "strip": "^[\\s\\S]*?(?:Chill|Rest) Time:\\s*|\\s*(?:Cook|Total) Time:[\\s\\S]*$|\\s*Yield:[\\s\\S]*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content p:has(> :is(em, strong):-soup-contains('Total Time:'))"
+   ],
+   "strip": "^[\\s\\S]*?Total Time:\\s*|\\s*Yield:[\\s\\S]*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

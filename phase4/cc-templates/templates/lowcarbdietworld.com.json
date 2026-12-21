@@ -1,0 +1,98 @@
+{
+ "domain": "lowcarbdietworld.com",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD on 52 of 52 pages. Five layouts: wprm card (6), mv-create card (2), Easy Recipe ERSIngredients (1), section.recipe with div#recipe-ingredients (2), free-form entry-content with an 'Ingredients' h2 followed by h3 groups and ul lists. 23 pages carry the same theme placeholder list (ul.td-arrow-list '2 cups half and half', limoncello, challah) under div.td-recipe-time on unrelated titles; it is not the page's recipe and gives no rows. Author only in meta twitter:data1 (not shown on the page). Featured image img.wp-post-image on 1 of 52 pages; other pages have only the site logo.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container",
+   "div.mv-create-ingredients",
+   "div.ERSIngredients",
+   "div#recipe-ingredients",
+   "div.entry-content:has(> :is(h1, h2, h3):-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.mv-create-ingredients li, li.ingredient, span.recipe__interact-list-content, div.entry-content > :is(h1, h2, h3):-soup-contains('Ingredients') ~ ul:not(.td-arrow-list):not(:is(h1, h2, h3):-soup-contains('Ingredients') ~ :is(h1, h2, h3, h4):-soup-contains('Instructions', 'Directions', 'Method', 'How to', 'Steps', 'Nut Info', 'Notes', 'Tips', 'Variations', 'Storage', 'Serving', 'Nutrition', 'Equipment', 'FAQ') ~ ul) > li",
+  "headings": ".wprm-recipe-group-name, div.mv-create-ingredients h4, div.ERSSectionHead, div.entry-content > :is(h1, h2, h3):-soup-contains('Ingredients') ~ :is(h2, h3, h4):not(:is(h1, h2, h3):-soup-contains('Ingredients') ~ :is(h1, h2, h3, h4):-soup-contains('Instructions', 'Directions', 'Method', 'How to', 'Steps', 'Nut Info', 'Notes', 'Tips', 'Variations', 'Storage', 'Serving', 'Nutrition', 'Equipment', 'FAQ') ~ *):not(:-soup-contains('Instructions', 'Directions', 'Method', 'How to', 'Steps', 'Nut Info', 'Notes', 'Tips', 'Variations', 'Storage', 'Serving', 'Nutrition', 'Equipment', 'FAQ'))"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.mv-create-instructions",
+   "div.ERSInstructions",
+   "section.recipe ol",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".mv-create-time-yield .mv-create-time-format",
+    "section.recipe span.recipe__highlight[title^='Total amount']",
+    "div.entry-content li:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".mv-create-time-prep .mv-create-time-format",
+    "section.recipe div.recipe__times-item:has(strong:-soup-contains('Preparation')) span.recipe__highlight",
+    "div.entry-content li:-soup-contains('Prep time:', 'Prep Time:')"
+   ],
+   "strip": "^\\s*Prep [Tt]ime:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".mv-create-time-active .mv-create-time-format",
+    "section.recipe div.recipe__times-item:has(strong:-soup-contains('Cooking')) span.recipe__highlight",
+    "div.entry-content li:-soup-contains('Cook time:', 'Cook Time:')"
+   ],
+   "strip": "^\\s*Cook [Tt]ime:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    ".mv-create-time-additional .mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".mv-create-time-total .mv-create-time-format",
+    "section.recipe div.recipe__times-item:has(strong:-soup-contains('Overall')) span.recipe__highlight",
+    "div.entry-content li:-soup-contains('Total:', 'Total Time:', 'Total time:')"
+   ],
+   "strip": "^\\s*Total( [Tt]ime)?:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-category a"
+   ],
+   "many": true
+  }
+ }
+}

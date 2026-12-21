@@ -1,0 +1,60 @@
+{
+ "domain": "warburtons.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme. Ingredients in div.ingredients-box (255 of 255 pages) as p or li rows under h3 'You will need'; a second h3 'Make with' holds a product card and is skipped. Group headings are inline p rows ('Ingredients for patties:', 'For the white chocolate ganache'). Method in div.make-it, whose first p is 'N mins | Serves N' (time and servings); the end check flags that line as amount_after on 169 of 255 pages. Hero photo is a CSS background on div.banner_image (242 of 255 pages). Visible author 'Recipe by X' on 3 of 255 pages; no photo credit on 255 of 255 pages. 4 pages give no rows, including a test page '1 Mark Test Recipe GF'.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-box"
+  ],
+  "rows": "p, li",
+  "headings": "h3:not(:-soup-contains('You will need')), h4",
+  "skip_groups": "^\\s*Make with\\s*$",
+  "skip": "(?i)^[\\s\\u200b\\u00a0]*(?:[-–]|you will need|ingredients)?[\\s\\u200b\\u00a0:]*$",
+  "heading_regex": "^[\\s\\u200b]*((?:For the|Ingredients for|Optional)\\b[^:\\d]{0,60}?|[A-Z][^:\\d]{1,40}?(?=:))[\\s\\u200b:]*$"
+ },
+ "method": {
+  "css": [
+   "div.make-it"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.banner_image[style*='url(']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*|\\s*\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.make-it p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*Serves\\s*",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.make-it p:-soup-contains('Serves')"
+   ],
+   "strip": "\\s*\\|.*$",
+   "drop": "(?i)^\\s*(?:time)?\\s*$"
+  }
+ }
+}

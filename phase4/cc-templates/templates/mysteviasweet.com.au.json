@@ -1,0 +1,69 @@
+{
+ "domain": "mysteviasweet.com.au",
+ "version": 1,
+ "notes": "WordPress with custom ss_recipe theme; no JSON-LD on 92 of 92 pages. Ingredients are tables inside div.ss_recipe-ingredients on 92 of 92 pages; group headings are p elements between the tables. Some group headings are table rows ending in a colon ('Sauce:'). Servings are in the h2 title on 88 of 92 pages ('Ingredients for N portions' on 86, another form on 2, e.g. 'Ingredients makes approx. 50 pieces'); 4 have a bare 'Ingredients' title, 3 of those print 'Serves:' in the method, and 1 prints no servings. Method column comes before the ingredient column in page order. No author, image credit, recipe source or book markers on 92 of 92 pages by raw-HTML count.",
+ "ingredients": {
+  "scope": [
+   "div.ss_recipe-ingredients"
+  ],
+  "rows": "tr",
+  "headings": "div.ss_recipe-ingredients > p",
+  "heading_regex": "^([A-Z][^:\\d]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.ss_recipe-preparation > :not(h2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ss_recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.ss_recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.ss_recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ss_recipe-preparation > :-soup-contains('Serves:')",
+    "h2.ss_recipe-ingredients__title"
+   ],
+   "strip": "^(?:Ingredients(?:\\s+for)?\\s*|Serves:\\s*)",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.ss_recipe-icon--time"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

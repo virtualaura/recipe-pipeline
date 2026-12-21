@@ -1,0 +1,53 @@
+{
+ "domain": "kitchen.bakandamiya.com",
+ "version": 1,
+ "notes": "WordPress Neve theme, no recipe plugin, no JSON-LD. Recipe is plain block content in div.nv-content-wrap: an Ingredients heading, optional h3 group headings, ul lists, then a Procedure heading with an ol or ul. Pages without ul.wp-block-list (Hausa yadda-ake pages, Nigerian meat pie) put one ingredient per p between the ingredients heading and the Equipment / Procedure / 'Yadda ake yi' heading.",
+ "ingredients": {
+  "scope": [
+   "div.nv-content-wrap"
+  ],
+  "rows": "div.nv-content-wrap > :is(h1,h2,h3,h4):-soup-contains('Ingredient') ~ ul:not(:is(h1,h2,h3,h4):-soup-contains('Procedure', 'Method', 'Instructions', 'Directions', 'Equipment') ~ ul) > li, div.nv-content-wrap:has(> :is(h1,h2,h3,h4):-soup-contains('Procedure', 'Method', 'Instructions', 'Directions')) > :is(h1,h2,h3,h4):-soup-contains('Ingredients') ~ ol:not(:is(h1,h2,h3,h4):-soup-contains('Procedure', 'Method', 'Instructions', 'Directions', 'Equipment') ~ ol) > li, div.nv-content-wrap:not(:has(> :is(h1,h2,h3,h4):-soup-contains('Ingredients', 'Abubuwan') ~ :is(ul,ol):not(:is(h1,h2,h3,h4):-soup-contains('Procedure', 'Method', 'Instructions', 'Directions', 'Equipment', 'Yadda ake') ~ *))) > :is(h1,h2,h3,h4):-soup-contains('Ingredients', 'Abubuwan') ~ p:not(:is(h1,h2,h3,h4):-soup-contains('Procedure', 'Method', 'Instructions', 'Directions', 'Equipment', 'Yadda ake') ~ p), div.nv-content-wrap:not(:has(ul.wp-block-list)) > p:-soup-contains('filling Ingredients') ~ p:-soup-contains('•'):not(p:-soup-contains('filling Ingredients') ~ p:not(:-soup-contains('•')) ~ p)",
+  "headings": "div.nv-content-wrap > :is(h3,h4):not(:is(h1,h2,h3,h4):-soup-contains('Procedure', 'Method', 'Instructions', 'Directions') ~ *), div.nv-content-wrap:not(:has(ul.wp-block-list)) > :is(h1,h2,h3,h4,p):is(:-soup-contains('Ingredients for'), :-soup-contains('filling Ingredients'))",
+  "row_strip": "^\\s*(?:•|\\d{1,2}\\s*-\\s+)\\s*"
+ },
+ "method": {
+  "css": [
+   "div.nv-content-wrap > :is(h1,h2,h3,h4):-soup-contains('Procedure', 'Method', 'Instructions', 'Directions', 'Yadda ake') ~ :is(ol,ul,p)",
+   "div.nv-content-wrap > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.meta.author.vcard span.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.nv-thumb-wrap img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.nv-thumb-wrap img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "domain": "ilovecheese.be",
+ "version": 1,
+ "notes": "WordPress theme 'ilovecheese', no JSON-LD on 84 of 84 pages. Ingredients are li[itemprop=recipeIngredient] in section.ingredients-list; group headings are li without itemprop in the same ul. A hidden div.microdata.d-none repeats name, author, image and ingredients; the author there is not shown on the page. Visible author is a 'Recette par @handle' line in div.recipe-content on 4 of 84 pages. Photo is img in div.print-item-header-image.",
+ "ingredients": {
+  "scope": [
+   "section.ingredients-list"
+  ],
+  "rows": "li[itemprop=recipeIngredient]"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-content > *:-soup-contains('Recette par')"
+   ],
+   "strip": "^\\s*Recette par\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-counter"
+   ],
+   "drop": "^\\s*pers\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.print-item-header-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.ingredients-list ul.recipe-meta-list li:-soup-contains('Préparation')"
+   ],
+   "strip": "^\\s*Préparation\\s*:\\s*",
+   "drop": "^0\\s*min$"
+  },
+  "cook_time": {
+   "css": [
+    "section.ingredients-list ul.recipe-meta-list li:-soup-contains('Cuisson')"
+   ],
+   "strip": "^\\s*Cuisson\\s*:\\s*",
+   "drop": "^0\\s*min$"
+  },
+  "recipe_category": {
+   "css": [
+    "section.ingredients-list ul.recipe-meta-list li:-soup-contains('Moment fromage')"
+   ],
+   "strip": "^\\s*Moment fromage\\s*:\\s*"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

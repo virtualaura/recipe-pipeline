@@ -1,0 +1,107 @@
+{
+ "domain": "heathercarey.com",
+ "version": 1,
+ "notes": "WordPress + Tasty Recipes card (starter pinchofyum.com). 72 of 73 pages carry the card; the ingredient body has no li: one ingredient per source line, partly wrapped in nutrifox spans, so rows split at lines. No group headings found in sampled card bodies. 6 of 73 pages show only the Tasty plugin placeholder image in the card; dropped as no photo. Pickles page (pickling-brining-fermenting) has no card, recipe in post prose: no rows.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "div.tasty-recipes-ingredients-body",
+  "split_br": true,
+  "heading_regex": "^(?:For the\\s+)?([A-Za-z][^\\d:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h2.post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img:not([src*='/plugins/'])",
+    "div.entry-image img:not([src*='/plugins/'])"
+   ],
+   "take": "img",
+   "drop": "/plugins/",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img:not([src*='/plugins/'])",
+    "div.entry-image img:not([src*='/plugins/'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details li.author a.tasty-recipes-author-name",
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

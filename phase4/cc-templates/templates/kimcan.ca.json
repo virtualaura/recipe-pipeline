@@ -1,0 +1,56 @@
+{
+ "domain": "kimcan.ca",
+ "version": 1,
+ "notes": "61 pages, all 'Recipe of the Month' posts in section.col-lg-12; no JSON-LD on 61 of 61. Free-form WYSIWYG text: an 'Ingredients'/'INGREDIENTS' label (p, h3, div, or inside a br-split p) followed by p/div/ul rows until a Directions/Instructions/Method/Preparation label; 6 pages have no Ingredients label and take all section children, with numbered steps skipped and text under method headings dropped via heading_regex + skip_groups. Pasted plugin markup on 4 pages: wprm (1), cookbook-ingredient (1), BBC recipe-ingredients__list-item with h3 group headings (1), li[itemprop=ingredients] (1). Name in h2.blog-main-title (61 of 61); photo /downloads/recipe-N-original-L.jpg (61 of 61). No author, servings or image credit printed on 61 of 61 sampled pages; 'Courtesy of NAME' on 11 pages goes to recipe_source. 2 pages (pork tenderloin, gingerbread snowflakes) print ingredients as comma-joined text in one p.notegrey; kept as printed.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.recipe-ingredients-wrapper",
+   "section.col-lg-12"
+  ],
+  "headings": "h3.recipe-ingredients__sub-heading",
+  "rows": "li.wprm-recipe-ingredient, li.cookbook-ingredient, li.recipe-ingredients__list-item, li[itemprop='ingredients'], :scope > p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')):has(br), :is(p, h3, h4, div, strong, b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ :is(p, div, h3, h4):not(.cookbook-ingredients-list, .clear, :-soup-contains('Recipe Home'), :is(p, h3, h4, div):is(:-soup-contains('Direction'), :-soup-contains('DIRECTION'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION')), :is(p, h3, h4, div):is(:-soup-contains('Direction'), :-soup-contains('DIRECTION'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION')) ~ *), :is(p, h3, h4, div, strong, b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ :is(ul, ol):not(.cookbook-ingredients-list, :is(p, h3, h4, div):is(:-soup-contains('Direction'), :-soup-contains('DIRECTION'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('PREPARATION')) ~ *) > li, :is(p, h3, h4, div):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ blockquote :is(ul, ol):not(:-soup-contains('Direction'), :-soup-contains('DIRECTION')) > li, :scope:not(:has(:is(p, h3, h4, div, strong, b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) > :is(p, div, h3, h4):not(.blog-body, .clear, :-soup-contains('Recipe Home')), :scope:not(:has(:is(p, h3, h4, div, strong, b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) > :is(ul, ol) > li",
+  "split_br": true,
+  "heading_regex": "^((?:FOR|For) (?:THE |the )?[A-Za-z' &-]{2,40}|[A-Z][A-Z' &-]{2,40}(?=\\s*:\\s*$)|[A-Z][a-z]+(?: [A-Za-z]+)?(?=\\s*:\\s*$)|(?:Recipe\\s+)?(?:Method|METHOD|Directions?|DIRECTIONS?|Instructions|INSTRUCTIONS|Preparation|PREPARATION)|(?:For the |FOR THE )?[A-Za-z' &]{0,40}?(?:Filling|FILLING|Icing|ICING|Frosting|FROSTING|Sauce|SAUCE|Glaze|GLAZE|Topping|TOPPING|Dough|DOUGH|Crust|CRUST|Streusel|STREUSEL|Dressing|DRESSING))\\s*:?\\s*$",
+  "skip_groups": "(?i)method|direction|instruction|preparation",
+  "skip": "^\\s*$|^\\s*\\d{1,2}\\.\\s*[A-Z][a-z]|^\\s*US Customary\\b|^\\s*Courtesy of\\b|^\\s*Read more at\\b|^\\s*Recipe Home\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.col-lg-12"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.blog-main-title"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "section.col-lg-12 :-soup-contains-own('Courtesy of')"
+   ],
+   "strip": "^\\s*Courtesy of\\s*|\\s*[.!]\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "section.col-lg-12 img[src*='/downloads/recipe-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

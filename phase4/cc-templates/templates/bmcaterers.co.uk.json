@@ -1,0 +1,59 @@
+{
+ "domain": "bmcaterers.co.uk",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD on 232 of 232 pages. Current layout: flat main#main with an Ingredients h3 or p, ul.block-list > li.liz rows, group headings as p or h3 directly before each ul, method in ol.list-decimal. Old layout (7 pages): div.non-block-content with plain ul lists; the ul right after a Method h3 is the method. Some pages mix both (block-list first, further sections in div.non-block-content). Servings and times are label/value pairs (h3 or p label, next p value); Serves on 40 of 232 pages. No author or photo credit shown; image from og:image.",
+ "ingredients": {
+  "scope": [
+   "main#main"
+  ],
+  "rows": ":is(h3, p):-soup-contains('Ingredients') ~ ul.block-list:not(:is(h3, p):-soup-contains('Method') ~ ul) > li,div.non-block-content ul:not(h3:-soup-contains('Method') + ul) > li",
+  "continuation": "^\\(.*\\)$|^(?:chopped|minced|grated|sliced|diced|peeled)$",
+  "skip": "^1\\.\\s+[A-Z].{100,}",
+  "headings": "h3:-soup-contains('Ingredients') ~ p.block-paragraph:has(+ ul.block-list), h3:-soup-contains('Ingredients') ~ h3:has(+ ul.block-list), div.non-block-content h3:not(:-soup-contains('Method'))"
+ },
+ "method": {
+  "css": [
+   "main#main ol.list-decimal",
+   "main#main div.non-block-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main#main h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main#main h3:-soup-contains('Serves') + p.block-paragraph",
+    "main#main p.block-paragraph:-soup-contains('Serves') + p.block-paragraph:not(:-soup-contains('time')):not(:-soup-contains('Time'))",
+    "main#main p.block-paragraph:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*[:\\-–]?\\s*|\\s+Prep time.*$|\\s+Cook time.*$"
+  },
+  "prep_time": {
+   "css": [
+    "main#main :is(p, h3):is(:-soup-contains('Prep time'), :-soup-contains('Prep Time')) + p.block-paragraph"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "main#main :is(p, h3):is(:-soup-contains('Cook time'), :-soup-contains('Cook Time')) + p.block-paragraph"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

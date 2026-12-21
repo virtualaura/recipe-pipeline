@@ -1,0 +1,83 @@
+{
+ "domain": "lovemacadamia.org",
+ "version": 1,
+ "notes": "88 of 89 saved pages carry article.recipe with one div.ingredients holding one p, rows split at br, first line the word Ingredients; the other page (macadamia-nuts-nutrition-health-benefits-dietitians) is an article with no rows. Group headings are plain lines in the same bold run: some end in a colon, others (Sauce, Base, The Salmon) are listed by name after a review of all no-digit lines on 88 pages. Meta values are p.sans with a b label; a dash means no value. Cookbook pages hold a data: placeholder in the thumbnail img src, so og:image is the fallback there (6 of 6 sampled file names match the recipe). The author name is in meta author only, not visible on 8 of 8 sampled pages. No photo credit, book notice or recipe category in article.recipe; marker counts 0 of 89 and probes 0 of 8.",
+ "ingredients": {
+  "scope": [
+   "article.recipe div.ingredients"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^\\s*Ingredients:?\\s*$",
+  "heading_regex": "^\\s*(.{2,60}:|Sauce|Nutballs|BASE|Base|Salad dressing|Cauliflower and Macadamias|Salad|Sun-Dried Tomato Dressing \\(makes a cup\\)|Filling|Smoothie|Optional toppings|The Salmon|The Wasabi Mayo|Fresh Herb \\+ Macadamia Topping|Fresh Herb \\+ Macadamia Topping dressing|Lemon Custard Icing|Topping)\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.recipe div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.recipe div.post-thumbnail img:not([src^='data:'])",
+    "html:has(article.recipe) meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.recipe div.post-thumbnail img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe div.entry-meta p.sans:has(b:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*",
+   "drop": "^-*$"
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe div.entry-meta p.sans:has(b:-soup-contains('Prep time'))"
+   ],
+   "strip": "^\\s*Prep time\\s*",
+   "drop": "^-*$"
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe div.entry-meta p.sans:has(b:-soup-contains('Cook time'))"
+   ],
+   "strip": "^\\s*Cook time\\s*",
+   "drop": "^-*$"
+  },
+  "recipe_source": {
+   "css": [
+    "article.recipe div.instructions li p:-soup-contains('Recipe courtesy of')"
+   ],
+   "strip": "^\\s*Recipe courtesy of\\s*|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

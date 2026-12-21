@@ -1,0 +1,59 @@
+{
+ "domain": "rodellekitchen.com",
+ "version": 2,
+ "notes": "Custom WordPress theme, 519 recipe pages, all with section.ingredients--mobile (a duplicate section.ingredients is the desktop copy). Inside: h5 'Ingredients', p group headings each followed by ul or ol lists, then h5 'Uses' and h5 'Occasions' lists (product links and tags, skipped by skip_groups). Some pages put ingredients in p with br lines ('For the dough:' first line, babka, chai donuts) or li with br (bahn mi); a p not followed by a list is a row (carrot-cake-baked-oatmeal last line). Meta list ul.flex.space-x-3 shows difficulty, total minutes and servings (servings on 516 of 519). No visible author byline on 517 of 519 pages (no 'By', no author class); no photo credit on 519 of 519.",
+ "ingredients": {
+  "scope": [
+   "section.ingredients--mobile"
+  ],
+  "rows": "ul li, ol li, p:has(br), p:not(:has(+ ul, + ol))",
+  "split_br": true,
+  "heading_regex": "^([A-Za-z][^\\d]{1,40}):$",
+  "headings": "h5, h2, h3, h4, h6, p:not(:has(br)):has(+ ul, + ol)",
+  "skip_groups": "^\\s*(Uses|Occasions)\\s*$"
+ },
+ "method": {
+  "css": [
+   "section[class*='direction']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.featured--image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.featured--image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.flex.space-x-3.items-center li:-soup-contains('serving')"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "ul.flex.space-x-3.items-center li:-soup-contains('min')"
+   ]
+  }
+ }
+}

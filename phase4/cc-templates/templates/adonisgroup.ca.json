@@ -1,0 +1,51 @@
+{
+ "domain": "adonisgroup.ca",
+ "version": 1,
+ "notes": "Marché Adonis custom CMS, no JSON-LD on 138 of 138 pages. Title h1 in div.rd__description--title; ingredients li.list-group-item in div.rd__information--ingredients; method in div.rd__informationn--preparation (double n). Servings in the second p of div.rd__information--intro. The img src is the placeholder generique.jpg; the real photo is in the data-src-image JSON (desktop key). No author, credit, times or category printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.rd__information--ingredients"
+  ],
+  "rows": "li.list-group-item",
+  "heading_regex": "^((?:For|Pour)\\b[^:|]{1,50}|[A-Z][^:|]{1,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.rd__informationn--preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.rd__description--title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rd__image img[data-src-image*='desktop']"
+   ],
+   "take": "attr:data-src-image",
+   "strip": "^.*\"desktop\"\\s*:\\s*\"|\".*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rd__information--intro > p:not(.lead)"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

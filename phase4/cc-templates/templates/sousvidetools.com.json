@@ -1,0 +1,72 @@
+{
+ "domain": "sousvidetools.com",
+ "version": 1,
+ "notes": "WordPress Tool Shed pages behind a Magento shell; no JSON-LD. Recipe card div.singrec: ingredients in div.recbox.ingred as li[itemprop=recipeIngredient], group headings as p/strong between the lists; method in div.recbox.method; photo img.wp-post-image; yield, prep and cook time in span.cusit itemprops.",
+ "ingredients": {
+  "scope": [
+   "div.recbox.ingred",
+   "h2:-soup-contains('Ingredients') ~ ul"
+  ],
+  "rows": "li, p:not(:has(strong)):not(:has(b))",
+  "headings": "p:has(strong), p:has(b), h3, h4",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recbox.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ],
+   "strip": "\\s*\\|\\s*(Recipe by.*|The Tool Shed)$"
+  },
+  "author_name": {
+   "css": [
+    "div#author-description a"
+   ],
+   "strip": "^Post by\\s+"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.hide[itemprop=recipeCategory]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

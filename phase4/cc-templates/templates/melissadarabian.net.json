@@ -1,0 +1,66 @@
+{
+ "domain": "melissadarabian.net",
+ "version": 1,
+ "notes": "Custom WordPress theme, 105 saved pages: 104 recipes (article.mda_recipe) and 1 listing (/recipes) with no rows. No JSON-LD on 105 of 105 pages. Ingredients are plain lines split by br directly in div.ingredients, with no ul, li, p or strong on 12 of 12 probed pages, so group headings are plain lines. No byline: marker 'by Melissa' on 0 of 105 pages, and the article header text on the 1 page printed holds only 'Print Recipe' and the title. No photo credit: 'Photo by' and 'Photo credit' on 0 of 105 pages. 13 recipe pages and the listing carry the default fb-melissa og:image; the 13 recipe pages give no image_url. Full-size photo comes from og:image; div.recipe-image shows a 150px thumbnail of the same file.",
+ "ingredients": {
+  "scope": [
+   "article.mda_recipe div.recipe"
+  ],
+  "rows": "div.ingredients",
+  "split_br": true,
+  "heading_regex": "^(For (?:the|each) [^:\\d]{1,50}|To (?:serve|garnish|finish)|[A-Z][^:\\d]{1,50}(?=:$)):?$"
+ },
+ "method": {
+  "css": [
+   "article.mda_recipe div.recipe div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.mda_recipe h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(article.mda_recipe div.recipe div.recipe-image img) meta[property='og:image']",
+    "article.mda_recipe div.recipe div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.mda_recipe div.recipe-meta.yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "article.mda_recipe div.recipe-meta.prep_time"
+   ],
+   "strip": "^Prep & Cooking Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "article.mda_recipe div.recipe-meta.course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "article.mda_recipe div.instructions p:-soup-contains('dapted from')"
+   ],
+   "strip": "^\\(?\\s*Recipe adapted from\\s+|\\)\\s*$|\\.\\s*\\)?\\s*$",
+   "many": true
+  }
+ }
+}

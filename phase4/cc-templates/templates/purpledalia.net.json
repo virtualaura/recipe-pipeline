@@ -1,0 +1,101 @@
+{
+ "domain": "purpledalia.net",
+ "version": 1,
+ "notes": "purpledalia.net: two recipe cards. WP Recipe Maker (WPRM) on newer posts: rows li.wprm-recipe-ingredient, groups h4.wprm-recipe-group-name, photo .wprm-recipe-image img, servings span.wprm-recipe-servings + unit, times span.wprm-recipe-details (prep_time/cook_time/total_time). Yumprint on older posts: rows li.blog-yumprint-ingredient-item in div.blog-yumprint-ingredient-section, one div.blog-yumprint-ingredient-section per group, each with a div.blog-yumprint-subheader ('Ingredients' when ungrouped, not tagged as a group; 'For the fish' etc. tagged), no photo in the card or post body on 3 of 3 checked Yumprint pages (15 Yumprint pages of 51), 2 of 51 pages are prose posts with no ingredient list, servings div.blog-yumprint-serves 'Serves 4', times [itemprop] infobar. No author on the page (meta author 'catpel' only); author declared absent. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.blog-yumprint-ingredient-section"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.blog-yumprint-ingredient-item",
+  "headings": ".wprm-recipe-group-name, .blog-yumprint-subheader:not(:-soup-contains-own('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   ".blog-yumprint-method-item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    ".blog-yumprint-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-servings-container",
+    ".blog-yumprint-serves"
+   ],
+   "strip": "^(?:Serves|Servings)\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container",
+    ".blog-yumprint-infobar-section-data[itemprop=prepTime]"
+   ],
+   "strip": "^Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container",
+    ".blog-yumprint-infobar-section-data[itemprop=cookTime]"
+   ],
+   "strip": "^Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container",
+    ".blog-yumprint-infobar-section-data[itemprop=totalTime]"
+   ],
+   "strip": "^Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

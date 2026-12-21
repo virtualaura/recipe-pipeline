@@ -1,0 +1,76 @@
+{
+ "domain": "haighschocolates.com.au",
+ "version": 1,
+ "notes": "Magento pagebuilder recipe pages; no JSON-LD. Ingredients are ul/li in the div.pagebuilder-column holding the 'Ingredients' heading inside div.pb-block-recipe-container; method li sit in a separate column. Group headings are p/h elements between lists. Servings and times share one line 'LEVEL n SERVES x PREP y COOKING'. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.pb-block-recipe-container div.pagebuilder-column:has(:-soup-contains-own('Ingredients')):not(:has(:-soup-contains-own('Method')))",
+   "div.pb-block-recipe-container div.pagebuilder-column:has(:-soup-contains-own('Ingredients'))",
+   "div.pb-block-recipe-container div.pagebuilder-column:has(li):not(:has(:-soup-contains-own('Method')))"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "continuation": "^\\s*(?:finely|roughly|thinly|coarsely|lightly|chopped|diced|sliced|melted|softened|at room|to serve|for )",
+  "skip_groups": "^\\s*(?:Servingware|Equipment)",
+  "heading_regex": "^\\s*(?!Ingredients\\b)([A-Z][a-z]+(?: (?:[A-Z][a-z]+|and|&))*)\\s*:?\\s*$",
+  "headings": ":is(h2,h3,h4,h5,h6):not(:-soup-contains('Ingredients')), p:has(> strong:only-child):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.pb-block-recipe-container div.pagebuilder-column:has(:-soup-contains-own('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title span.base"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.pb-block-recipe-container p:-soup-contains('RECIPE BY')"
+   ],
+   "strip": "^.*RECIPE BY\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.pb-block-recipe-container p:-soup-contains('SERVES')"
+   ],
+   "strip": "^\\D*?(?=\\d)|\\s*\\|?\\s*SERVES.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.pb-block-recipe-container p:-soup-contains('SERVES'):is(:-soup-contains('PREP'), :-soup-contains('PRP'))"
+   ],
+   "strip": "^.*SERVES\\s*\\|?\\s*|\\s*\\|?\\s*PR?E?P\\b.*$",
+   "drop": "^\\D*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.pb-block-recipe-container p:-soup-contains('SERVES'):-soup-contains('COOK')"
+   ],
+   "strip": "^.*(?:PR?E?P(?:\\s*\\+\\s*[A-Z ]+?)?|SERVES)\\s*\\|?\\s*(?=\\d)|\\s*\\|?\\s*COOK.*$",
+   "drop": "^\\D*$"
+  },
+  "image_url": {
+   "css": [
+    "div.pb-block-recipe-container figure img.pagebuilder-mobile-hidden",
+    "div.pb-block-recipe-container figure img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.item.post-categories a"
+   ],
+   "many": true
+  }
+ }
+}

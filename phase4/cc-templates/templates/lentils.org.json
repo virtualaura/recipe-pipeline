@@ -1,0 +1,84 @@
+{
+ "domain": "lentils.org",
+ "version": 1,
+ "notes": "Custom WordPress recipe layout, no JSON-LD on 315 of 315 pages. Ingredients are li.product-entry.ingredient span.name[itemprop=ingredients] inside div#ingredients; method is div#directions; author is printed as 'Recipe by X' in div.author-details; hero photo is img.size-large-recipe in div.recipe-hero; servings h3[itemprop=recipeYield]; prep and total time in div.prep-time and div.cook-time (labelled Total Time).",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "li.ingredient",
+  "heading_regex": "^\\s*((?:for|to make) (?:the )?[A-Za-z][A-Za-z &'-]{1,40}?|[A-Za-z][A-Za-z &'()-]{1,40}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-hero div.author-details"
+   ],
+   "strip": "^\\s*Recipe by\\s+|\\s*View All\\s*$"
+  },
+  "servings": {
+   "css": [
+    "h3[itemprop=recipeYield]"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-time"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.cook-time:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero img.size-large-recipe"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-hero img.size-large-recipe[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "section.recipe-detail :is(p,span,div,small,em,strong):-soup-contains('Photo'):not(:has(*:-soup-contains('Photo')))"
+   ],
+   "strip": "^.*?Photo[^:]*:\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "section.recipe-detail :is(p,span,em,strong):-soup-contains('dapted from'):not(:has(*:-soup-contains('dapted from')))",
+    "section.recipe-detail :is(p,span,div,small,em,strong):-soup-contains('Recipe & Photo'):not(:has(*:-soup-contains('Recipe & Photo')))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|Recipe & Photo[^:]*:)\\s*(?:.*?,\\s*by\\s+)?(?:(?:an?|the)\\s+)?(?:recipe\\s+(?:from|by)\\s+)?|\\)?\\.?\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "section.recipe-detail :is(p,span,em,strong):-soup-contains('dapted from'):-soup-contains(', by '):not(:has(*:-soup-contains('dapted from')))"
+   ],
+   "strip": "^.*?[Aa]dapted from .*? in\\s+|,\\s*by\\s+.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

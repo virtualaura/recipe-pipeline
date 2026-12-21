@@ -1,0 +1,81 @@
+{
+ "domain": "americastestkitchen.com",
+ "version": 3,
+ "notes": "Next.js CSS-module layout; selectors use class substrings. Ingredients from the print card div[class*='recipePrintBody_ingredientList']: one div per group, the group name is the non-ingredient first child. Photo credit in span[class*='PhotoCredit_creditText'] under the header image (107 of 136 try pages). The print list is on 858 of 918 pages; 60 non-recipe pages (equipment reviews, classes) have none. The ingredient list is repeated in main-page copies after the print card, so the end check reports amount_after on 133 of 136. Category and cuisine from the recipe tags (div[data-testid=recipe-tags]): course links /recipes/main-courses|side-dishes|desserts|appetizers (the four JSON-LD recipeCategory values), cuisine links carry search_cuisine_list.",
+ "ingredients": {
+  "scope": [
+   "div[class*='recipePrintBody_ingredientList']"
+  ],
+  "rows": "span[class*='recipePrintBody_ingredient__']",
+  "headings": "div[class*='recipePrintBody_ingredientList'] > div > :not(span[class*='recipePrintBody_ingredient__'])"
+ },
+ "method": {
+  "css": [
+   "div[class*='recipePrintBody_instruction']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[class*='RecipeHeader_headingH1']",
+    "div[class*='recipePrintHeader_recipeDetails'] h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*='RecipeDocumentByline'] div[class*='documentByline-module_text']"
+   ],
+   "strip": "^\\s*By\\s+|\\s*Published on .*$"
+  },
+  "servings": {
+   "css": [
+    "div[class*='TimeAndYield_card']:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*Yield\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div[class*='TimeAndYield_card']:-soup-contains('Time')"
+   ],
+   "strip": "^\\s*Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img[class*='RecipeHeaderMediaComponent_image']",
+    "img[class*='recipePrintHeader_recipeImage']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div[class*='RecipeHeaderMediaComponent'] span[class*='PhotoCredit_creditText']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div[data-testid='recipe-tags'] a[href*='/recipes/main-courses'], div[data-testid='recipe-tags'] a[href*='/recipes/side-dishes'], div[data-testid='recipe-tags'] a[href*='/recipes/desserts'], div[data-testid='recipe-tags'] a[href*='/recipes/appetizers']"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div[data-testid='recipe-tags'] a[href*='search_cuisine_list']"
+   ],
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "p:-soup-contains('excerpted from') em"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[class*='RecipeHeaderMediaComponent_image']"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

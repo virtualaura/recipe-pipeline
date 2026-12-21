@@ -1,0 +1,86 @@
+{
+ "domain": "cloverleaf.ca",
+ "version": 1,
+ "notes": "No JSON-LD on 166 of 166 pages. Ingredients sit in div.rc-col (h2 'Ingredients' then one p split at <br>); group headings are lines ending in ':' ('Orange Dressing:'). Method is an ol in the sibling cell. div.recipe-specs holds Serves/Makes, Prep Time, cook Time, chill Time, Time to Table. Recipe photo is img.no-lazy-load in div.print-recipe-image. No author, credit, cuisine or source shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.rc-col"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d\\s][^:]{0,59}?)(?:\\s*:|\\s+[Ii]ngredients)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.cell:-soup-contains('INSTRUCTIONS'):has(ol):not(:has(div.cell ol))",
+   "ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.product-details h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.print-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.print-recipe-image img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-specs > div:has(> span:is(:-soup-contains('Serves'), :-soup-contains('Makes')))"
+   ],
+   "strip": "^\\s*(?:Serves|Makes)\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-specs > div:has(> span:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-specs > div:has(> span:is(:-soup-contains('cook Time'), :-soup-contains('Cook Time')))"
+   ],
+   "strip": "^\\s*[Cc]ook Time\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-specs > div:has(> span:is(:-soup-contains('chill Time'), :-soup-contains('Chill Time')))"
+   ],
+   "strip": "^\\s*[Cc]hill Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-specs > div:has(> span:-soup-contains('Time to Table'))"
+   ],
+   "strip": "^\\s*Time to Table\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

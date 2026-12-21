@@ -1,0 +1,61 @@
+{
+ "domain": "prego123.com.my",
+ "version": 1,
+ "notes": "73 pages, one custom layout, no JSON-LD. Ingredients are li in ul.you-need (69 of 73 pages); group headings are li with <strong> ('For coating', 'For dressing'), on 9 of 73 pages. Method is ul.made-it. Photo is img src /img/recipe/ in the page. div.recipe-details holds 'Total ...' and 'Serv ...' li; on 16 pages the Serv slot holds a time ('Serv 10 minutes'), dropped. No author or photo credit shown on any page. No rows: 2 /sauces/ product pages, /sauces/instant-pasta and /recipes/roti-canai (empty WHAT YOU'll NEED and HOW TO MAKE IT lists).",
+ "ingredients": {
+  "scope": [
+   "ul.you-need"
+  ],
+  "rows": "li",
+  "headings": "li:has(strong)"
+ },
+ "method": {
+  "css": [
+   "ul.made-it"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-top h1",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/img/recipe/']:not([src$='/img/recipe/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details li:-soup-contains('Serv')"
+   ],
+   "strip": "^\\s*Serv(?:es|ings?)?\\s*:?\\s*",
+   "drop": "^(?:[^0-9]*|.*\\bmin.*)$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details li:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-box h4"
+   ],
+   "strip": "^POSTED IN:\\s*|\\s*%C2%A0\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

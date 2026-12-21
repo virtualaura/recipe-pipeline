@@ -1,0 +1,62 @@
+{
+ "domain": "splendaenfrancais.ca",
+ "version": 1,
+ "notes": "Custom Splenda theme, French text. 259 of 270 pages have main#recipe-single with div.ingredients div.list; 11 are made-with-recipes / recipes listings without it. Ingredient rows are p inside div.list; group headings are p > strong (e.g. 'Pour la vinaigrette', 24 pages with 'Pour la'). Servings and times are label/value pairs in div.gen-info; the yield is the first pair, labelled Donne (236), Makes (10) or Faires (13). No cook time label on any page. No JSON-LD, no author shown, no image credit (0 of 259). The recipe photo is not an img in the saved HTML; each recipe page has two og:image metas, the recipe photo and a Splenda-Brand image, which is excluded. A nutrition panel (grams) follows the list on 258 pages.",
+ "ingredients": {
+  "scope": [
+   "main#recipe-single div.ingredients div.list"
+  ],
+  "rows": "p",
+  "headings": "p:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "main#recipe-single section#info ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main#recipe-single section#recipe-info h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.gen-info > :first-child:not(:-soup-contains('Calories')):not(:-soup-contains('Temps')):not(:-soup-contains('Durée'))"
+   ],
+   "strip": "^\\s*(?:Donne|Makes|Faires|Rendement|Yields?)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.gen-info > :-soup-contains('Temps de pr')"
+   ],
+   "strip": "^\\s*Temps de préparation\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.gen-info > :-soup-contains('Temps de cuisson')"
+   ],
+   "strip": "^\\s*Temps de cuisson\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.gen-info > :-soup-contains('Durée totale')"
+   ],
+   "strip": "^\\s*Durée totale\\s*"
+  },
+  "image_url": {
+   "css": [
+    "html:has(main#recipe-single) meta[property='og:image']:not([content*='Splenda-Brand'])"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

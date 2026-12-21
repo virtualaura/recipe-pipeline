@@ -1,0 +1,87 @@
+{
+ "domain": "miketruchon.com",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD on 161 of 161 pages. Three recipe layouts inside div.entry-content: (1) h2 'Ingredients' then ul.wp-block-list (group headings as p>strong), h2 'Preparation' then ol, h2 'Notes' ul; (2) Jetpack card div.jetpack-recipe with servings/prep/cook meta; (3) plain paragraphs, ingredients as one p split by br before the p>span#more-N marker, steps as numbered p. No author byline on sampled pages. Featured photo in figure.wp-block-post-featured-image, absent on some old posts (baked-ziti).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.jetpack-recipe-ingredients li, h2:-soup-contains('Ingredient') ~ ul:not(h2:not(:-soup-contains('Ingredient')) ~ ul) > li, p:has(br):is(p:has(> strong:-soup-contains('ngredients')), p:has(> strong:-soup-contains('ngredients')) ~ p):not(p:has(> strong:-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'))):not(p:has(> strong:-soup-contains('Preparation', 'Directions', 'Instructions', 'Method')) ~ p):not(h2 ~ p):not(div.jetpack-recipe p), p:has(> strong:-soup-contains('ngredients')):not(:has(br)) + p:not(:has(br)):not(:has(strong)), div.entry-content:not(:has(p > strong:-soup-contains('ngredients'))):not(:has(h2)):not(:has(div.jetpack-recipe)) p:has(br):not(p:has(span[id^='more-']) ~ p):not(:-soup-contains('Preparation', 'Directions', 'Instructions')):not(p:-soup-contains('Preparation', 'Directions', 'Instructions') ~ p)",
+  "headings": "h2:-soup-contains('Ingredient') ~ p:has(> strong:only-child):not(h2:not(:-soup-contains('Ingredient')) ~ p)",
+  "heading_regex": "^([A-Z][A-Z &'/-]{2,}):?$",
+  "skip": "^\\s*(?:Ingredients\\s*:?\\s*$|Source\\s*:|Serving Size\\s*:|Preparation Time\\s*:)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.jetpack-recipe-directions",
+   "h2:-soup-contains('Preparation') ~ ol",
+   "h2:-soup-contains('Directions') ~ ol",
+   "h2:-soup-contains('Instructions') ~ ol",
+   "p:has(span[id^='more-']) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.jetpack-recipe-servings"
+   ],
+   "strip": "^\\s*Servings:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li.jetpack-recipe-preptime span.preptime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "li.jetpack-recipe-cooktime span.cooktime"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-category a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('Source:')"
+   ],
+   "strip": "^\\s*Source:\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

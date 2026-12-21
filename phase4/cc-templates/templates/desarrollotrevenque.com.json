@@ -1,0 +1,69 @@
+{
+ "domain": "desarrollotrevenque.com",
+ "version": 1,
+ "notes": "Carolina Rice mirror (carolinarice.ebrowebs.desarrollotrevenque.com), custom theme, 390 recipe pages. Ingredients: one flat li list in div.recipe-ingredients ul.ingredients-list on 390 of 390 pages, no group headings (no ':</li>' and no second list on 390 pages). Method in div.recipe-content after a tab nav '1 Ingredients 2 Instructions'. div.recipe-info holds servings (comensales icon) and time (tiempo_cocina icon); icons are lazy-loaded (data-lazy-src). Author is og:site_name 'Carolina® Rice'. No photo credit seen. ul.recipe-tags mixes dish type, cuisine and a minutes bucket.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients ul.ingredients-list",
+   "div.recipe-ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content ul:not(:-soup-contains('1 Ingredients'))",
+   "div.recipe-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info > div:not(:-soup-contains('min')):not(:-soup-contains('hour')):not(:-soup-contains('hr'))"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info > div:-soup-contains('min')",
+    "div.recipe-info > div:-soup-contains('hour')",
+    "div.recipe-info > div:-soup-contains('hr')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-carousel img:not(.wp-post-image)",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-carousel img:not(.wp-post-image)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.recipe-tags li"
+   ],
+   "many": true,
+   "drop": "(?i)minutes|^under\\b|hours?$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

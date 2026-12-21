@@ -1,0 +1,56 @@
+{
+ "domain": "amalocal.com.au",
+ "version": 1,
+ "notes": "Avada (fusion builder) pages, no JSON-LD on 125 of 125 pages. Recipe card is a fusion-column-wrapper holding the photo (span.imageframe-1), div.fusion-title section titles (INGREDIENTS / INGREDIENTS PASTRY / THE MARINADE, then GUIDE / INSTRUCTIONS, NOTES) and ul.fusion-checklist lists; ingredient lists are the element right after a non-GUIDE/INSTRUCTIONS/METHOD/NOTES title (sections can interleave: INGREDIENTS, GUIDE, LENTIL SAUCE, GUIDE). One page (beef-bourguignon-2) has a plain fusion-text layout with an INGREDIENTS paragraph and <br> lines. Servings only in prose ('Serves 4') on 33 of 125 pages. No author, times or image credit on 125 of 125 pages; no JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "div.fusion-column-wrapper:has(> div.fusion-title):has(> ul.fusion-checklist)",
+   "div.fusion-text:has(> p:-soup-contains-own('INGREDIENTS'))"
+  ],
+  "rows": "div.fusion-column-wrapper > div.fusion-title:not(:is(:-soup-contains('GUIDE'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD'), :-soup-contains('Method'), :-soup-contains('NOTES'))) + * li, div.fusion-text > p:-soup-contains-own('INGREDIENTS') + p",
+  "split_br": true,
+  "skip": "^Serves\\s*\\d[\\d\\s–\\-to]*$",
+  "headings": "div.fusion-column-wrapper > div.fusion-title:not(:-soup-contains('Full Recipe in Details')):not(:is(:-soup-contains('GUIDE'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD'), :-soup-contains('NOTES')))"
+ },
+ "method": {
+  "css": [
+   "div.fusion-column-wrapper > div.fusion-title:is(:-soup-contains('GUIDE'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD')) + *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fusion-column-wrapper:has(> div.fusion-title) span.fusion-imageframe img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fusion-column-wrapper:has(> div.fusion-title) span.fusion-imageframe img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-content :is(p, li):-soup-contains-own('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?(?=Serves\\s*\\d)|(?<=\\d)(?!\\s*(?:–|-|to)\\s*\\d)\\D[\\s\\S]*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

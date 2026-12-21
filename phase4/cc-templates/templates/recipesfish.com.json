@@ -1,0 +1,99 @@
+{
+ "domain": "recipesfish.com",
+ "version": 1,
+ "notes": "WordPress (GeneratePress) + Tasty Recipes card. Card author is 'Noura' on 3 of 3 inspected pages. Post prose repeats ingredients in em-wrapped lists; the card list is used. Tasty card on 58 of 68 pages; 10 cardless pages are articles or multi-recipe roundups (no rows). Group headings are loose p in the ingredient body ('FOR THE SALMON' on baked-salmon-with-lemon-butter-cream-sauce); no h4 in any card. One card (chicken-salad-chick-broccoli-salad) lists ingredients as spans separated by br instead of li.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li, .tasty-recipes-ingredients-body > span, .tasty-recipes-ingredients-body > p:has(span)",
+  "heading_regex": "^(For the [^:]{2,60}|[A-Z][^:]{2,60}):$",
+  "headings": "h4, p:not(:has(span, li))",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    ".tasty-recipes-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ],
+   "drop": "^(?:None|0 hours|0 minutes)$"
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ],
+   "drop": "^(?:None|0 hours|0 minutes)$"
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ],
+   "drop": "^(?:None|0 hours|0 minutes)$"
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ],
+   "drop": "^(?:None|0 hours|0 minutes)$"
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

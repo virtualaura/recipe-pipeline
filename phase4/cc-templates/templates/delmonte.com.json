@@ -1,0 +1,63 @@
+{
+ "domain": "delmonte.com",
+ "version": 1,
+ "notes": "Drupal site, no recipe plugin. Recipe card is section.recipe-data: div.times (Serves / Prep time / Cook time), div.ingredientList with one p per ingredient (on 3 of 32 recipe pages one p holds all lines split by br), then a Directions h3 and an ol. Name in h1[itemprop=name]; photo in section.banner img. No 'Serves' on 15 of 32 recipe pages (Sides in 5 recipes). No group headings on 32 of 32 recipe pages. Category, collection, product and policy pages (22 of 54) have no div.ingredientList and give no rows. No author byline on the recipe card; the 'Del Monte' strong sits in a header banner block, not captured.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-data div.ingredientList"
+  ],
+  "rows": "p",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "section.recipe-data ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.banner img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.banner img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.times > span:-soup-contains('Serves') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.times > :-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.times > :-soup-contains('Cook time')"
+   ],
+   "strip": "^\\s*Cook time\\s*"
+  }
+ }
+}

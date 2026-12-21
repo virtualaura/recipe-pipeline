@@ -1,0 +1,67 @@
+{
+ "domain": "slenderberry.com",
+ "version": 1,
+ "notes": "Custom theme, no JSON-LD on 250 of 250 pages. Ingredient rows are div.video-recipe-item.ingredient inside div.video-recipe on 250 of 250 pages; group headings are the same div holding a <strong> (4 of 250 pages, e.g. ultimate-immunity-boosting-smoothie). Recipe photo: inline img in div.article-pic-wrap on 227 of 250 pages; the other 23 show it only as a background-image div whose URL equals og:image, so og:image is taken only when that div exists. Two pages (dijon-fish-fillets, skinny-french-toast-2) print amount-only ingredient rows with the food missing from the HTML (site omission). No author byline, no image credit, no source or book notice found.",
+ "ingredients": {
+  "scope": [
+   "div.video-recipe"
+  ],
+  "rows": "div.video-recipe-item.ingredient:not(:has(strong))",
+  "headings": "div.video-recipe-item.ingredient:has(strong)"
+ },
+ "method": {
+  "css": [
+   "div.video-recipe-item.direction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.video-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.vrm-srv-no[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.vrm-srv-no[itemprop=totalTime]"
+   ],
+   "drop": "^0*$"
+  },
+  "image_url": {
+   "css": [
+    "div.article-pic-wrap img[src*='/wp-content/uploads/']",
+    "html:has(div[style*=background-image][style*='/wp-content/uploads/']) meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-pic-wrap img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

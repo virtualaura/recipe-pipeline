@@ -1,0 +1,86 @@
+{
+ "domain": "digest.nakedfoods.com.au",
+ "version": 1,
+ "notes": "Three layouts on 164 pages: WPRM card on 81 (rows li.wprm-recipe-ingredient), Easy Recipe ERS markup on 16 (.ERSIngredients, headings .ERSSectionHead), plain post text on 67 (p>strong 'Ingredients' then ul lists inside div.uncode_text_column). Plain and ERS pages share the scope div.uncode_text_column:has(ul li); headings are p with strong/b; rows under Method headings are dropped. Author: 'Recipe by X' line (45 WPRM pages, 17 plain), 'Author: X' line (plain/ERS), .ERSAuthor p. No .wprm-recipe-image on any page; the recipe photo is the featured image a.inactive-link img (og:image).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.uncode_text_column:has(ul li)"
+  ],
+  "rows": "ul > li",
+  "headings": ".wprm-recipe-group-name, .ERSSectionHead, p:has(> strong), p:has(> b), p:has(+ ul)",
+  "skip_groups": "(?i)^\\s*(method|directions|instructions|steps|to make|equipment)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   ".ERSInstructions",
+   "div.uncode_text_column:has(ul li) ol",
+   "div.uncode_text_column:has(ul li)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "div.uncode_text_column h1",
+    "div.uncode_text_column h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('Recipe by')",
+    ".ERSAuthor p",
+    "div.uncode_text_column p:-soup-contains('Author:')"
+   ],
+   "strip": "^.*?(?:Recipe by|Author:)\\s*|\\s*[–-]\\s*@\\S+.*$"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.uncode_text_column p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves:?\\s*|\\.\\s.*$|\\.$|\\s+(?:Prep|Cook|Makes|Total|Time).*$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "a.inactive-link img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

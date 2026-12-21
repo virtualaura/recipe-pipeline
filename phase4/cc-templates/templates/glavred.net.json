@@ -1,0 +1,76 @@
+{
+ "domain": "glavred.net",
+ "version": 1,
+ "notes": "Ukrainian news site; recipes are articles in div.article__content with ingredients as a plain ul after a lead-in line (h2 'що знадобиться', p 'Вам потрібно:'). 143 saved pages: 63 give rows; the other 80 are news, horoscope, lifehack and section pages. Scope is gated on div.cooking-block__item or an article tag containing 'рецепт' (cleaning lifehacks also use 'Що знадобиться' lists). Multi-group pages use one h2 per ul (tefteli: mince, sauce). Related-article lists (li with a single link) are excluded. Cooking block (prep, cook time, cuisine, servings) on about 40 of 63 recipe pages. Image is og:image; image credit is the figcaption text after the first '/ ' of figure.first-image (4 of 4 checked).",
+ "ingredients": {
+  "scope": [
+   "div.infinite-item:has(div.cooking-block__item) div.article__content",
+   "div.infinite-item:has(div.article__tags :-soup-contains('рецепт', 'Рецепт')) div.article__content",
+   "div.infinite-item:has(div.article__tags:-soup-contains('рецепт', 'Рецепт')) div.article__content"
+  ],
+  "rows": "div.article__content > ul > li:not(:has(> a:only-child))",
+  "headings": "div.article__content > h2:has(+ ul), div.article__content > h3:has(+ ul), div.article__content > h4:has(+ ul), div.article__content > p:has(+ ul):has(> strong)",
+  "skip_groups": "(?i)користь|корисн|властивост|як приготувати|спосіб приготування|покроков"
+ },
+ "method": {
+  "css": [
+   "div.article__content > ol, div.article__content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article__author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article__content figure.first-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.article__content figure.first-image figcaption"
+   ],
+   "strip": "^.*?/\\s+",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.cooking-block__item:-soup-contains('Час на підготовку')"
+   ],
+   "strip": "^.*?:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.cooking-block__item:-soup-contains('Час приготування')"
+   ],
+   "strip": "^.*?:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.cooking-block__item:-soup-contains('Кухня')"
+   ],
+   "strip": "^\\s*Кухня\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.cooking-block__item:-soup-contains('Порції')"
+   ],
+   "strip": "^\\s*Порції\\s*"
+  }
+ }
+}

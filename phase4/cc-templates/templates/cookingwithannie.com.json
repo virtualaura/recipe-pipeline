@@ -1,0 +1,99 @@
+{
+ "domain": "cookingwithannie.com",
+ "version": 1,
+ "notes": "WP Delicious Recipes plugin (dr- classes). 114 of 207 saved pages are the recipe page (.dr-ingredients-list), 93 are the ?print_recipe=true print view (ul of li with span.ingredient_quantity, no dr-ingredients-list class). Both carry an article intro 'KEY INGREDIENTS' ul with strong food names, which is not the card list. Group headings are li rows ending in ':' ('For the Yum Yum Sauce:'). Some rows carry a leading '- ' (stripped). No servings element on any sampled page (servings absent). Print view has no byline; author from span.dr-byline on recipe pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div:has(> ul > li span.ingredient_quantity)"
+  ],
+  "rows": "li",
+  "heading_regex": "^(?:For )?(?:the )?([A-Z][^:]{1,60}):$",
+  "row_strip": "^-\\s+"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction",
+   ".dr-print-instructions li, .dr-print-instructions p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1#dr-print-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time",
+    "div.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)",
+    "div.dr-cook-time"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time",
+    "div.dr-rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time",
+    "div.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category",
+    "div.dr-recipe-info-box div.dr-ingredient-meta:-soup-contains('Course')"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-print-img img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-print-img img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

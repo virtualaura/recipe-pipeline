@@ -1,0 +1,68 @@
+{
+ "domain": "grainfieldchickens.co.za",
+ "version": 1,
+ "notes": "Joomla article pages (65 saved). Ingredients are ul > li inside div.com-content-article__body under an 'Ingredients' heading, sub-groups as h2/h3/strong headings (e.g. 'Stuffing'); on 10 of 65 pages rows are p elements with a '●' bullet. On some pages the method is a ul under a 'Method' heading, dropped by skip_groups. Servings/times in one h2 or p ('Serves 4 EASY Prepping time: 15 minutes Cooking time: 45 minutes'); servings filled on 33 of 64 recipe pages. Author: no visible byline, 'Jaco Heymans'/'external' only in meta author (0 of 65 pages show it in the body). Image credit: none seen. 1 of 65 pages (back-to-school snack box) has an 'Ingredients:' heading with no list.",
+ "ingredients": {
+  "scope": [
+   "div.com-content-article__body"
+  ],
+  "rows": "ul > li, p:-soup-contains('●')",
+  "row_strip": "^\\s*[●•]\\s*",
+  "headings": "h2, h3, h4, p > strong",
+  "skip_groups": "^\\s*(?:Method|Instructions|Directions|Preparation)\\b"
+ },
+ "method": {
+  "css": [
+   "div.com-content-article__body ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.com-content-article.item-page div.page-header h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.com-content-article__body h2:-soup-contains('Serves')",
+    "div.com-content-article__body p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves:?\\s*|\\s+(?:EASY|MEDIUM|HARD|Easy|Medium|Hard|Prepping|Cooking|Prep)\\b.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.com-content-article__body :is(h2,p):-soup-contains('Prepping')"
+   ],
+   "strip": "^.*?Prepping\\s+time:?\\s*|\\s+(?:Cooking|Serves|EASY|MEDIUM|HARD)\\b.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.com-content-article__body :is(h2,p):-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*?Cooking time:?\\s*|\\s+(?:Prepping|Serves|EASY|MEDIUM|HARD)\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "figure.item-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.item-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

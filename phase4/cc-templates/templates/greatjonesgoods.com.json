@@ -1,0 +1,81 @@
+{
+ "domain": "greatjonesgoods.com",
+ "version": 1,
+ "notes": "Shopify blog (blogs/recipes), no JSON-LD on 107 of 107 pages. Ingredients sit in div.article-recipe__instructions on 107 of 107 pages as li rows; group headings are p, b or strong placed between the li elements (triple-cs, guava-glazed-chocolate-mallorcas). Hero card div.blog-hero__copy holds title (div.blog-hero__heading), tag (category) and caption p lines 'Recipe by:' / 'Recipe Author:' and 'Cook Time:' / 'Prep & Cook Time:'. Servings in div.article-recipe__servings. Photo credit div.article__credit 'Photos by X' on a subset. Method in div.article__content.",
+ "ingredients": {
+  "scope": [
+   "div.article-recipe:has(> div.article-recipe__instructions)"
+  ],
+  "rows": "div.article-recipe__instructions",
+  "split_br": true,
+  "heading_regex": "^\\s*(?:For (?:the )?)?([A-Z][^0-9½¼¾⅓⅔⅛]{1,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-hero__heading",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-hero__caption p:-soup-contains('Recipe by'), div.blog-hero__caption p:-soup-contains('Recipe Author')"
+   ],
+   "strip": "^\\s*Recipe (?:by|Author)\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.article-recipe__servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[class*=blog-hero] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "[class*=blog-hero] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.article__credit"
+   ],
+   "strip": "^\\s*Photos? (?:by|credit)\\s*:?\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-hero__caption p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*(?:Prep\\s*&\\s*)?Cook Time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.blog-hero__tag"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-hero__caption p:-soup-contains('Prep Time:')",
+    "p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

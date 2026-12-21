@@ -1,0 +1,59 @@
+{
+ "domain": "1mal1japan.de",
+ "version": 1,
+ "notes": "Hand-built Gutenberg recipe card, no plugin. Ingredient list follows h3 'Ingredients (...)' (some pages German 'Zutaten (...)') as one or more p children of the same column, lines split by br; group headings are lines ending in a colon ('For the rice:'). Author 'Elisa' is JSON-LD only, not shown on the page (0 visible on 3 checked pages).",
+ "ingredients": {
+  "scope": [
+   "*:has(> h3:-soup-contains('Ingredients ('))",
+   "*:has(> h3:-soup-contains('Zutaten ('))",
+   "*:has(> h3[id^='h-zutaten'])"
+  ],
+  "rows": ":scope > p",
+  "split_br": true,
+  "heading_regex": "^([^\\d].{0,80}?):\\s*$",
+  "skip": "^\\*?\\s*(Add ingredients to basket|Zutaten in den Warenkorb)|^\\*$|^\\(im Shop ansehen\\)\\s*\\*?$",
+  "skip_groups": "(?i)tools|equipment|utensil|Utensilien|Küchenhelfer"
+ },
+ "method": {
+  "css": [
+   "*:has(> h3:-soup-contains('Preparation ('))",
+   "*:has(> h3:-soup-contains('Method ('))",
+   "*:has(> h3:-soup-contains('Zubereitung ('))",
+   "*:has(> h3:-soup-contains('Ingredients (')) ~ *",
+   "*:has(> h3:-soup-contains('Zutaten (')) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('minutes'):-soup-contains('|'):not(:has(br))"
+   ],
+   "strip": "(?i)^\\s*serves\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "p:-soup-contains('minutes'):-soup-contains('|'):not(:has(br))"
+   ],
+   "strip": "^[^|]*\\|\\s*|\\s*\\|.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

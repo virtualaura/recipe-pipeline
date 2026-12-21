@@ -1,0 +1,49 @@
+{
+ "domain": "moosemeatandmarmalade.com",
+ "version": 1,
+ "notes": "131 pages, 130 under /portfolio-item/ with div.recipe-info; no JSON-LD. Ingredients are p (one or more lines split at br, bullet prefix) or ul > li after the INGREDIENTS h3; the method is div.instruction-sec on most pages or ol/p after a second h3. Group headings are lines ending in ':' (e.g. 'The BBQ Sauce:'). Author is the chef named in the 'More Recipes from Art/DAN' h2 on 130 of 130. Servings printed on 1 of 130 in the ingredient block. No image credit or times on sampled pages. surf-turf-with-razor-clams-sika-deer (non-portfolio duplicate) has no recipe-info and gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info"
+  ],
+  "rows": "p:not(div.instruction-sec p, h3 ~ h3 ~ p), li:not(div.instruction-sec li, h3 ~ h3 ~ * li, ol li)",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-–]\\s*",
+  "heading_regex": "^([^•\\d½¼¾⅓].{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info div.instruction-sec",
+   "div.recipe-info h3 ~ h3 ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.qodef-portfolio-project-info img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "h2:-soup-contains('More Recipes from')"
+   ],
+   "strip": "^\\s*More Recipes from\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info :is(p, li):-soup-contains('Serves'):not(div.instruction-sec *, h3 ~ h3 ~ *, h3 ~ h3 ~ * *)"
+   ],
+   "drop": "^(?!\\s*Serves\\s+\\d).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

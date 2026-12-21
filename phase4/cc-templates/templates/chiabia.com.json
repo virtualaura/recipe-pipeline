@@ -1,0 +1,76 @@
+{
+ "domain": "chiabia.com",
+ "version": 1,
+ "notes": "WordPress Konte theme, no recipe plugin, no JSON-LD Recipe. Recipe is free text in div.entry-content: ingredients mostly in ul > li, method mostly in ol > li; group headings as h2-h4 or bold paragraphs.",
+ "ingredients": {
+  "scope": [
+   "article div.entry-content"
+  ],
+  "rows": "ul > li, p:not(:has(> b)):not(:has(> strong)), p:has(> br)",
+  "headings": "h2, h3, h4, h5, p:has(> b):not(:has(> br)), p:has(> strong):not(:has(> br))",
+  "split_br": true,
+  "heading_regex": "(?i)^\\s*((?:ingredients|method|directions|instructions|for the [^:]{1,40}|to serve)\\s*[:–-]?)\\s*$",
+  "skip_groups": "(?i)^\\s*(method|directions|instructions|steps|how to|nutrition)",
+  "skip": "^\\s*$|^\\d{1,2}\\.\\s+[A-Z][a-z]+\\s+[a-z]|^(?=.{90,})[^\\n]*[.!?:)]\\s*$|^(?i:this recipe|the below recipe|preparation time|prep time|cooking time|cook time|servings|serves|makes)\\b"
+ },
+ "method": {
+  "css": [
+   "article div.entry-content ol",
+   "article div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "p.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.entry-header img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header.entry-header img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Servings')"
+   ],
+   "strip": "^.*?Servings\\s*[–:-]\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^.*?Preparation Time\\s*[–:-]\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^.*?Cooking Time\\s*[–:-]\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header .cat-links a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

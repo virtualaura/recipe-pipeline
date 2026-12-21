@@ -1,0 +1,88 @@
+{
+ "domain": "flintandflame.co.uk",
+ "version": 1,
+ "notes": "Classic WordPress content in div.content: h1 'Name by Author', optional photo or YouTube iframe, h2/h3 Ingredients, ul lists preceded by p or h2/h3 group headings, h2 Method, ol steps. No JSON-LD on 92 of 92 pages. Photo credit on 3 of 92 pages; book notice on 3 of 92 pages; recipe_source markers (Recipe from, adapted from, courtesy) on 0 of 92 pages.",
+ "ingredients": {
+  "scope": [
+   "div.classic-content-wrapper div.content"
+  ],
+  "rows": "ul > li",
+  "skip_groups": "^(?:Cook.s )?(?:Notes?|Tips?)\\b",
+  "headings": "p:has(+ ul):not(:-soup-contains('.')), h3:has(+ ul):not(:-soup-contains('Ingredients')), h2:has(+ ul):not(:-soup-contains('Ingredients')), h2:has(+ ul):-soup-contains('Ingredients –'):not(:-soup-contains('Serves')):not(:-soup-contains('Makes'))"
+ },
+ "method": {
+  "css": [
+   "div.classic-content-wrapper div.content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.classic-content-wrapper div.content > h1"
+   ],
+   "strip": "\\s+[Bb]y\\s+.*$"
+  },
+  "author_name": {
+   "css": [
+    "div.classic-content-wrapper div.content > h1:-soup-contains(' by ')",
+    "#breadcrumb-container a:nth-last-of-type(2)"
+   ],
+   "strip": "^.*\\s[Bb]y\\s+",
+   "drop": "^Recipes$"
+  },
+  "servings": {
+   "css": [
+    "div.classic-content-wrapper div.content > :is(h2, h3):is(:-soup-contains('Serves'), :-soup-contains('serves'), :-soup-contains('Makes'))",
+    "div.classic-content-wrapper div.content > p:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ],
+   "strip": "^.*?(?:[Ss]erves|Makes)\\s*|\\).*$|\\s+Preparation time.*$",
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.classic-content-wrapper div.content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.classic-content-wrapper div.content img"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.classic-content-wrapper div.content p:-soup-contains('Photography by')"
+   ],
+   "strip": "^.*Photography by\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.classic-content-wrapper div.content > p:-soup-contains('Preparation time')"
+   ],
+   "strip": "^.*Preparation time:?\\s*|\\s*Cooking time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.classic-content-wrapper div.content > p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*Cooking time:?\\s*"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.classic-content-wrapper div.content p:-soup-contains('Extracted from') i",
+    "div.classic-content-wrapper div.content p:-soup-contains('latest book')"
+   ],
+   "strip": "^.*latest book\\s+‘|’\\s+from.*$"
+  }
+ }
+}

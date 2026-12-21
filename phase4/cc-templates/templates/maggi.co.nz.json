@@ -1,0 +1,67 @@
+{
+ "domain": "maggi.co.nz",
+ "version": 1,
+ "notes": "90 of 90 saved pages are recipe pages with one div.cx-ingredients__table (no rows 0 on try). Each row holds name, then amount; a.related-ingredients prints 'Tip' inside the name cell on 6 of 90 pages (count of related-ingredients marker), removed by row_strip. No group headings: p.separator is hidden on 90 of 90. Author 'Richard' is JSON-LD only, not shown on the page, so author_name is declared absent. The photo is the img in .cx-recipe-trailer, src is a lazy-load gif and the URL is in data-src. p.recipe-text-preparation is missing on 10 of 90 pages, for example best-ever-burgers. Meal type and category come from the a.mg-tag list, which mixes meals, nutrition claims and cuisine words such as 'Mexican'. The Utensils list after the ingredients holds the word 'can' and is not in the rows.",
+ "ingredients": {
+  "scope": [
+   "div.cx-ingredients__table"
+  ],
+  "rows": "div[role='row']",
+  "row_strip": "\\bTip\\b"
+ },
+ "method": {
+  "css": [
+   "div.steps_title_description__description"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.cx-recipe-trailer-info-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".cx-recipe-trailer img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".cx-recipe-trailer img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.cx-ingredients__controls"
+   ],
+   "strip": "^\\s*-\\s*|\\s*\\+\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "p.recipe-text-preparation"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "a.mg-tag:is([title='Breakfast'], [title='Brunch'], [title='Lunch'], [title='Dinner'], [title='Snack'], [title='Snacks'], [title='Dessert'])"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "a.mg-tag"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

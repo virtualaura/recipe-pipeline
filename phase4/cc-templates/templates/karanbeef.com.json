@@ -1,0 +1,72 @@
+{
+ "domain": "karanbeef.com",
+ "version": 1,
+ "notes": "Recipe card in aside.sidebar div.ingredients-holder, one ul per group; group headings are li whose text ends in a colon. Recipe overview (Prep, Cooking, Ready in, Serves) in aside.sidebar. Hero photo is a CSS background-image in section.intro-section. Author only as meta author 'Karan Beef'.",
+ "ingredients": {
+  "scope": [
+   "aside.sidebar div.ingredients-holder"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*([^:]{2,60}?)\\s*:+\\s*$"
+ },
+ "method": {
+  "css": [
+   "div:has(> ol) ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.intro-section h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "section.intro-section [style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|\\?.*$|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "aside.sidebar *:-soup-contains('Serves'):not(:has(*:-soup-contains('Serves')))"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "aside.sidebar *:-soup-contains('Prep:'):not(:has(*:-soup-contains('Prep:')))"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "aside.sidebar *:-soup-contains('Cooking:'):not(:has(*:-soup-contains('Cooking:')))"
+   ],
+   "strip": "^\\s*Cooking:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "aside.sidebar *:-soup-contains('Ready in'):not(:has(*:-soup-contains('Ready in')))"
+   ],
+   "strip": "^\\s*Ready in\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.intro-section strong.category"
+   ]
+  }
+ }
+}

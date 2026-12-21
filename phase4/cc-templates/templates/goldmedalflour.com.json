@@ -1,0 +1,66 @@
+{
+ "domain": "goldmedalflour.com",
+ "version": 1,
+ "notes": "General Mills Next.js recipe page. Ingredients in div.Recipe_recipeIngredients__uZYUW: h3.Recipe_recipeListHeading__amz9P group headings followed by ul.Recipe_recipeIngredientsList__M5u_L lists. Method steps in div.Recipe_recipeDirections__7B025 > ol; the sibling > ul holds Tips (variations naming extra foods such as milk), excluded from the method. Times in span.Recipe_recipeInfoItemText__y5RwO ('35 Minutes Prep', '2 Hours 10 Minutes Total'); servings in div.NutritionTable_nutritionServingPc__2AHDJ (307 of 321 pages), else the hero li '12 Servings' (14 pages without nutrition table). Group headings on 125 of 321 pages. No visible author byline on sampled pages (General Mills only in footer copyright).",
+ "ingredients": {
+  "scope": [
+   "div.Recipe_recipeIngredients__uZYUW"
+  ],
+  "rows": "ul.Recipe_recipeIngredientsList__M5u_L > li",
+  "headings": "h3.Recipe_recipeListHeading__amz9P"
+ },
+ "method": {
+  "css": [
+   "div.Recipe_recipeDirections__7B025 > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.Recipe_recipeTitle__zu3DG",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.NutritionTable_nutritionServingPc__2AHDJ",
+    "li.Recipe_recipeInfoItem__nV3AR:-soup-contains('Serving')"
+   ],
+   "strip": "^Servings\\s*:\\s*|\\s*Servings?$"
+  },
+  "prep_time": {
+   "css": [
+    "span.Recipe_recipeInfoItemText__y5RwO:-soup-contains('Prep')"
+   ],
+   "strip": "\\s*Prep$"
+  },
+  "total_time": {
+   "css": [
+    "span.Recipe_recipeInfoItemText__y5RwO:-soup-contains('Total')"
+   ],
+   "strip": "\\s*Total$"
+  },
+  "image_url": {
+   "css": [
+    "img.Recipe_recipeHeroImage__YNUbz",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.Recipe_recipeHeroImage__YNUbz"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

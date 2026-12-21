@@ -1,0 +1,90 @@
+{
+ "domain": "consumerqueen.com",
+ "version": 2,
+ "notes": "Mediavine Create card (section.mv-create-card) on 523 of 555 pages; 32 pages have no card (roundups such as 4-freezer-meals) and give no rows. Group headings are plain li rows ('Muffins:', 'Cream Cheese Frosting (Double Batch)'), tagged by heading_regex when they end in a colon. Author: post byline (.entry-meta .author) on 198 pages, else card copyright line ('© Consumer Queen'); Snickers Salad shows neither. Card image falls back to og:image when the card has no photo. Yield, times, cuisine and category appear only on part of the cards; try 150: servings 74/140. No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^(?:For (?:the )?)?([A-Z][^0-9]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h1.mv-create-title",
+    "section.mv-create-card h2.mv-create-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.single-entry .entry-meta .author",
+    "section.mv-create-card div.mv-create-copy"
+   ],
+   "strip": "^(?:©\\s*)+|\\.?\\s*Content and photographs.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card .mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-prep .mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-active .mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-additional .mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-total .mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card .mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card .mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "div.entry-content img[class*=wp-image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "jeffsgardenfoods.com",
+ "version": 1,
+ "notes": "WordPress pages, no JSON-LD. h1.entry-title; hero img in div.entry-thumbnail.glamShotBig; div.entry-content holds a 'Prep Time | Total Time | Serves' p, h2 Ingredients, ul lists with p>strong group headings, then div.ezcol columns with Directions and Related Products.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > ul > li, div.entry-content > p:has(+ ul):not(:-soup-contains('Prep Time')):not(:-soup-contains('Serves')), div.entry-content:not(:has(> ul)) > p:has(> strong):has(br):not(:-soup-contains('Prep Time'))",
+  "heading_regex": "^([A-Z][^\\d:]{2,40}):$",
+  "headings": "div.entry-content > p:has(+ ul):not(:-soup-contains('Prep Time')):not(:-soup-contains('Serves'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content div.ezcol-one-half:not(.ezcol-last)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-thumbnail img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-thumbnail img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*:?\\s*|\\s*(?:\\||Total Time|Serves).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time\\s*:?\\s*|\\s*(?:\\||Serves).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

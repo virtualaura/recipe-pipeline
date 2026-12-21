@@ -1,0 +1,83 @@
+{
+ "domain": "onlyrecipes.app",
+ "version": 4,
+ "notes": "Next.js recipe aggregator, no recipe plugin. Ingredients are li.py-3 rows in ul.divide-y.divide-border; many rows render as name, note, then amount, so amounts trail the food (7 of 150 try pages flagged amount_after for this). Group headings ('For the crust') are li rows with the same markup as ingredients, so they are tagged by heading_regex; 'For the ' occurs on 190 of 818 pages. 66 /recipes/restaurants/ listing pages, 2 /recipes/pets/ pages and /recipes/import have no ingredient list and give no rows (10 of 150 on try). Photo is the hotlinked source image in img.w-24.h-24.rounded-xl. Author shown only as site name Only Recipes (meta author). Servings on 82 of 140 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "ul.divide-y.divide-border:has(> li.py-3)"
+  ],
+  "rows": "li.py-3",
+  "heading_regex": "^(For (?:the )?[^\\d]{2,40}?):?$"
+ },
+ "method": {
+  "css": [
+   "ol:has(> li p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.text-3xl"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.flex-1.flex.flex-col div.gap-4.text-sm > :not(button) span.font-medium"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.flex-1.flex.flex-col div.gap-4.text-sm > button span.font-medium:-soup-contains(' min')",
+    "div.flex-1.flex.flex-col div.gap-4.text-sm > button span.font-medium:-soup-contains(' hr')"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "nav ol li:has(> a[href='/categories/cuisine']) ~ li a"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "nav ol li:has(> a[href='/categories/course']) ~ li a"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "nav ol li:has(> a[href*='meal']) ~ li a"
+   ]
+  },
+  "image_credit": {
+   "css": [
+    ":-soup-contains-own('Photo by'), :-soup-contains-own('Photo credit'), :-soup-contains-own('Photography by')"
+   ],
+   "strip": "^.*\\bPhoto(?:graphy)?(?: credit)?(?: by)?:?\\s+|\\.\\s.*$|\\.$",
+   "drop": "^.{70,}$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.w-24.h-24.rounded-xl"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.w-24.h-24.rounded-xl"
+   ],
+   "take": "attr:alt"
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "domain": "saskgermancouncil.org",
+ "version": 1,
+ "notes": "WordPress theme saskgermancouncil2021, no JSON-LD on 96 of 96 pages. Ingredients are plain paragraphs split by br, after the paragraph holding Ingredients and before a later strong heading (Instructions, Preparation, Directions, Method, Time, Notes, Credit). Prep Time can precede Ingredients, so the end marker is anchored after Ingredients. Photo in img.wp-post-image on 45 of 93 pages; the rest show none.",
+ "ingredients": {
+  "scope": [
+   "div.content__content"
+  ],
+  "rows": "p:-soup-contains('Ingredients') ~ p:not(p:-soup-contains('Ingredients') ~ p:has(strong:-soup-contains('Instructions','Preparation','Directions','Method','Time:','Notes','Credit')) ~ p):not(:has(strong:-soup-contains('Instructions','Preparation','Directions','Method','Time:','Notes','Credit')))",
+  "headings": "p:-soup-contains('Ingredients') ~ p strong:not(:-soup-contains('Ingredients','Instructions','Preparation','Directions','Method','Time:','Notes','Credit'))",
+  "skip": "\\.\\s*\\*\\s+\\w",
+  "heading_regex": "^([A-Z][A-Za-z ]{2,30}(?=:$)|Icing):?$",
+  "row_strip": "^•\\s*",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.content__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.content__content p:has(strong:-soup-contains('Credit'))"
+   ],
+   "strip": "^.*?\\bby\\s+|^Credits?\\s*(\\([^)]*\\))?\\s*:\\s*|,\\s*[A-Z][a-z]+\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.content__content p:-soup-contains('Picture ©')",
+    "div.content__content p:has(strong:-soup-contains('Credit')):-soup-contains('Photo')"
+   ],
+   "strip": "^.*?\\bby\\s+|^Picture\\s*©\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.content__content p:has(strong:-soup-contains('Credit')):-soup-contains('Photo') em"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.content__content p strong:-soup-contains('Ingredients for')",
+    "div.content__content p:-soup-contains('Makes about')"
+   ],
+   "strip": "^Ingredients for\\s+|\\s*:\\s*$|^Makes about\\s+|\\.\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.content__content p:has(strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.content__content p:has(strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^Cook Time\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.cats-and-tags a[href*='recipe-category']"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.cats-and-tags a[href*='recipe-tag']"
+   ],
+   "many": true
+  }
+ }
+}

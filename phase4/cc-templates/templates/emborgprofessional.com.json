@@ -1,0 +1,49 @@
+{
+ "domain": "emborgprofessional.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 98 of 98 pages. Ingredients are li in div.recipe-details__content--shopping-list; some pages also hold rows and group headings ending in a colon in direct child p (rasberry-mousse-cake, pumpernickel-tart). h3 is a group heading. Method in div.recipe-details__text. Hero photo is img.recipe-details__banner on 98 of 98 pages. No visible author (article:author meta only). sandwich-variations has no ingredient list (1 of 98).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details__content--shopping-list"
+  ],
+  "rows": "li, div.recipe-details__content--shopping-list > p",
+  "headings": "h3",
+  "split_br": true,
+  "heading_regex": "^([^:]{2,60}):$",
+  "skip": "(?i)^\\(?serves\\b|\\byield\\b|^\\(\\d+ (cakes|servings)\\)$|^see (individual|sales)\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipe-details__text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-details__heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-details__banner"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details__content--shopping-list p:-soup-contains('Serves')",
+    "div.recipe-details__content--shopping-list > p:-soup-contains('servings')",
+    "div.recipe-details__content--shopping-list > p:-soup-contains('Yield'):not(h3 ~ p):not(p:-soup-contains(':') ~ p)"
+   ],
+   "strip": "^\\(|\\)$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

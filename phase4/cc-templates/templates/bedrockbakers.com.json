@@ -1,0 +1,89 @@
+{
+ "domain": "bedrockbakers.com",
+ "version": 1,
+ "notes": "Shopify blog; 96 pages, JSON-LD 0, no listing pages. Ingredients are ul lists under h2 'Ingredients:' in div.content_original; 32 of 96 pages have h2 'Directions:' after them, as ol or as ul (avo-rose-on-toasted-everything-pagel, raspberry-pagel-frech-toast), so lists after Directions are excluded. p.article_img_wrapper img is a lazy placeholder (200x200.jpg), so image_url reads og:image (cdn/shop/articles on 96 of 96). No visible author on 96 of 96; meta author is the site account and is not shown. 'Photo by' on 18 of 96; 'Makes' on 1 of 96; prep, cook, total time, cuisine, source and book markers on 0 of 96.",
+ "ingredients": {
+  "scope": [
+   "div.content_original"
+  ],
+  "rows": "ul:not(h2:-soup-contains('Directions') ~ ul) li",
+  "heading_regex": "^(Toppings?):$"
+ },
+ "method": {
+  "css": [
+   "div.content_original h2:-soup-contains('Directions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article_name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "p.article_img_wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.content_original :is(p, li, h2, h3, div):-soup-contains('Makes')"
+   ],
+   "strip": "^\\(|\\)$"
+  },
+  "image_credit": {
+   "css": [
+    "div.content_original p:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*?Photo by\\s*"
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

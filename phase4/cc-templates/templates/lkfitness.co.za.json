@@ -1,0 +1,58 @@
+{
+ "domain": "lkfitness.co.za",
+ "version": 1,
+ "notes": "Divi WordPress, no JSON-LD on 52 of 52 pages. Recipe text is free-form Gutenberg inside div.et_pb_post_content_0_tb_body: h5 'Ingredients' then ul/li, one p per line, or one p split at <br>; sub-sections are further h5 headings (lasagne 'Vegetable sauce', red velvet 'Cream Cheese Frosting'). Several pages hold 2-7 recipes, each with its own Ingredients heading. Promo/testimonial blocks follow the recipe under varying headings; dropped by skip_groups and a prose-row skip (80+ chars, no leading quantity). No visible author byline on 52 of 52 pages (meta author only). No servings on 11 of 52 pages.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_post_content_0_tb_body"
+  ],
+  "rows": "div.et_pb_post_content_0_tb_body > :is(h3,h4,h5,h6):-soup-contains('ngredient') ~ p, div.et_pb_post_content_0_tb_body > :is(h3,h4,h5,h6):-soup-contains('ngredient') ~ :is(ul,div) li, div.et_pb_post_content_0_tb_body > :is(h3,h4,h5,h6):-soup-contains('ngredient') ~ div p",
+  "headings": ":is(h3,h4,h5,h6)",
+  "skip_groups": "(?i)^\\s*(serving|serves|direction|method|instruction|preparation|to make|tip|note|nutrition|source|variation|how to|step|make someone|looking for|want more|try the|join|download|follow|share|related|you may also|get your|for more|hike|testimon|wild coast|gift|booking|lose weight|on the lk|.*\\bapp\\b|.*fitness|.*meal plan|.*waiting list|walking tour|r\\d+|.*\\boff\\b)",
+  "skip": "^\\W*$|(?i)click here|LK Fitness|first 7 days|you can choose between|^\\s*[”“\"]|^(?![\\d½¼¾⅓⅔⅛])(?=.{80,}).*[.!?]\\s*$|^(?![\\d½¼¾⅓⅔⅛])(?=.{80,}).*[a-z][.!?]\\s+[A-Z]|^Linda x+$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.et_pb_post_content_0_tb_body > :is(h3,h4,h5,h6):is(:-soup-contains('Method'),:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Preparation')) ~ :is(p,ol,ul,div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*Adventures with Linda Kriel\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_post_content_0_tb_body :is(h4,h5,h6):-soup-contains('Serving') ~ p:-soup-contains('Serve')",
+    "div.et_pb_post_content_0_tb_body :is(h4,h5,h6):-soup-contains('Serving') + p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_post_content_0_tb_body figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.et_pb_post_content_0_tb_body p:-soup-contains('Source:')",
+    "div.et_pb_post_content_0_tb_body p:-soup-contains('recipe originates from') a"
+   ],
+   "strip": "^\\s*Source:\\s*",
+   "many": true
+  }
+ }
+}

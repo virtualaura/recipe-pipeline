@@ -1,0 +1,76 @@
+{
+ "domain": "bellandevans.com",
+ "version": 1,
+ "notes": "WordPress theme with microdata, no JSON-LD. Recipe card: h2.title[itemprop=name], div.recipe-quick-info (serves, prep, cook, total), div.col-ingredients with h4 group headings and ul.ingredient-list li[itemprop=recipeIngredient], ol[itemprop=recipeInstructions]. Photo is the first img in div#recipe-photo-carousel or a video poster; the header img is a generic category banner.",
+ "ingredients": {
+  "scope": [
+   "div.col-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "[itemprop='recipeInstructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.title[itemprop='name']"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.serves"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-time"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.cook-time"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.total-time"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-photo-carousel img[itemprop='image']",
+    "img.video-poster[itemprop='image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-photo-carousel img[itemprop='image']:not(.video-poster)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#featured-image-copy h1"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

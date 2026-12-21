@@ -1,0 +1,81 @@
+{
+ "domain": "nadhealth.org",
+ "version": 1,
+ "notes": "Avada/Fusion builder pages, no JSON-LD; 71 pages. Title h1 and 'By ...' h5 in div.fusion-text-1 (71/71). Ingredients are h6.content-box-heading items in div.fusion-content-boxes grids in the first (2/3) column; each grid follows an 'Ingredients' h1, and a group name h1 (e.g. 'Crust', fruit-tart) precedes it on multi-group pages. Method in the last column after an 'Instructions' heading. Recipe photo in span.fusion-imageframe under /uploads/formidable/ (71/71). A Prep/Cook/Total/Servings table appears on 13 of 71 pages, always in that column order; 'Adapted from <site>' on 4 pages. No photo credit on any page.",
+ "ingredients": {
+  "scope": [
+   "div.fusion-layout-column.fusion-column-first:has(div.fusion-content-boxes)"
+  ],
+  "rows": "div.fusion-content-boxes h6.content-box-heading",
+  "headings": "div.fusion-text h1:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.fusion-layout-column.fusion-column-last:-soup-contains('Instructions')",
+   "div.fusion-layout-column.fusion-column-last:-soup-contains('Directions')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.fusion-text-1 h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.fusion-text-1 > :is(h2,h3,h4,h5,h6,p):-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "span.fusion-imageframe img[src*='/uploads/formidable/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "span.fusion-imageframe img[src*='/uploads/formidable/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "table:has(th:-soup-contains('Prep Time')) tbody tr td:nth-of-type(1)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "table:has(th:-soup-contains('Cook Time')) tbody tr td:nth-of-type(2)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "table:has(th:-soup-contains('Total Time')) tbody tr td:nth-of-type(3)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "table:has(th:-soup-contains('Servings')) tbody tr td:nth-of-type(4)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ":is(p,h5,h6,em,li):-soup-contains('Adapted from'):not(:has(:-soup-contains('Adapted from')))"
+   ],
+   "strip": "^.*?Adapted from\\s*|\\.\\s*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "domain": "cobbonline.co.za",
+ "version": 1,
+ "notes": "Page-builder layout; JSON-LD on 0 of 95 pages. Recipe columns sit under div#content: ul li for ingredients, ol li for directions. Main photo is div.banner-bg img.bg, or the first non-icon div.img-inner img when the page has no banner photo; icon images are lazy-loaded with an SVG src and alts such as Boiling. Excluding headings that contain li elements took no-row pages from 2 to 0 of 95. Template fills author on 8 of 95 pages and servings on 75 of 95. Image credit marker strings (Photo by, Photography, Photo credit, Image credit, Image:) occur on 0 of 95 pages.",
+ "ingredients": {
+  "scope": [
+   "div#content"
+  ],
+  "rows": "ul li",
+  "headings": ":is(h2, h3, h4, h5, h6):not(:has(li))",
+  "skip": "^Mix (?:together )?(?:all )?the (?:above )?ingredients"
+ },
+ "method": {
+  "css": [
+   "div#content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.text-box-content h3",
+    "div.text-box-content h1",
+    "div.text-box-content h2"
+   ],
+   "strip": "\\s+[Bb]y\\s+[A-Z].*$"
+  },
+  "image_url": {
+   "css": [
+    "div.banner-bg img.bg",
+    "div#content div.img-inner img[src*='/uploads/']:not([src*='ICONS'])",
+    "div#content div.img-inner img"
+   ],
+   "take": "img",
+   "drop": "ICONS"
+  },
+  "image_alt": {
+   "css": [
+    "div.banner-bg img.bg",
+    "div#content div.img-inner img[src*='/uploads/']:not([src*='ICONS'])"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.text-box-content :not(h3):-soup-contains('by '):not(:has(*))"
+   ],
+   "strip": "^\\s*[Bb]y\\s+",
+   "drop": ".{41,}"
+  },
+  "servings": {
+   "css": [
+    "div#content :not(li):-soup-contains('Serves'):not(:has(*))",
+    "div#content :not(li):-soup-contains('Servings'):not(:has(*))",
+    "div#content :not(li):-soup-contains('Makes'):not(:has(*))"
+   ],
+   "strip": "^(?:Serves|Servings)\\s*:?\\s*",
+   "drop": ".{41,}"
+  },
+  "prep_time": {
+   "css": [
+    "div#content :not(li):-soup-contains('Prep Time'):not(:has(*))",
+    "div#content :not(li):has(> :-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "drop": ".{41,}"
+  },
+  "cook_time": {
+   "css": [
+    "div#content :not(li):-soup-contains('Cooking Time'):not(:has(*))",
+    "div#content :not(li):-soup-contains('Cooking time'):not(:has(*))"
+   ],
+   "strip": "^Cooking [Tt]ime:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div#content :not(li):-soup-contains('Total Time'):not(:has(*))",
+    "div#content :not(li):has(> :-soup-contains('Total Time'))"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "drop": ".{41,}"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

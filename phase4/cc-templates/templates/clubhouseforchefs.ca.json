@@ -1,0 +1,62 @@
+{
+ "domain": "clubhouseforchefs.ca",
+ "version": 1,
+ "notes": "78 saved pages, 59 with a recipe card (div.recipe div.ingredients), 19 listing/policy/empty pages give no rows. Ingredients are li rows; group headings are li h5 carrying 'Name | Serves N' (heading text kept as printed). No JSON-LD on 78 of 78. meta author 'McCormick' is not shown on the page; a visible chef credit ('This recipe was created for Club House for Chefs by ...') appears on 3 of 59 recipe pages. Photo from og:image; /en/ mirror pages show a default_640_640 placeholder and empty og:image. No image credit and no times on 78 of 78 (count 'Photo', 'Prep Time', 'Cook Time').",
+ "ingredients": {
+  "scope": [
+   "div.recipe div.ingredients"
+  ],
+  "rows": "li:not(:has(h5))",
+  "headings": "li h5"
+ },
+ "method": {
+  "css": [
+   "div.recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#header div.header-info h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p strong:-soup-contains('created for')"
+   ],
+   "strip": "^.*?\\bby:?\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredients li h5:-soup-contains('Serve')"
+   ],
+   "strip": "^.*\\|\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/media/']",
+    "img.recipe-square:not([src*='default_'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-square:not([src*='default_'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Recipe type')"
+   ],
+   "strip": "^Recipe[ _]type:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "domain": "barcombenurseries.co.uk",
+ "version": 1,
+ "notes": "MUI (Growing Good) shop site, no JSON-LD on 120 of 120 pages. Recipe body: div.mui-1serysv > span blocks, an 'Ingredients' h2/h3 heading followed by one or more p elements whose lines are split by <br>; group headings are <strong> lines ('For the meringues'). A 'Method' span follows. One page (courgette-gratin) puts intro, ingredients and method in one free-text p; it gives no rows. Hero photo is img[alt^='Image of'].",
+ "ingredients": {
+  "scope": [
+   "div.mui-1serysv > span:has(> :is(h2,h3,h4):-soup-contains('Ingredients'))"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?:For|To) (?:the )?[^\\d,]{2,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.mui-1serysv > span:has(> :is(h2,h3,h4):-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.MuiContainer-root > p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*|\\s*[.,].*$"
+  },
+  "servings": {
+   "css": [
+    "div:has(> h2:-soup-contains('Serves')) > h5"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> h2:-soup-contains('Cooking Time')) > h5"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

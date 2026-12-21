@@ -1,0 +1,82 @@
+{
+ "domain": "littlegannets.co.uk",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 121 pages. Ingredients in div.rich-text.ingredients, printed twice (tabs and mobile copy); scope is the div.tabs-content copy. Rows are li, group headings are p (e.g. 'For the Onions:'). Serves/Makes, Prep, Cooking Time, Ready In are p lines in the rich-text block under the name. Recipe photo img.image in div.mobile-image-wrap. No author byline on the recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.tabs-content div.rich-text.ingredients",
+   "div.rich-text.ingredients"
+  ],
+  "rows": "li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.tabs-content div.rich-text.method",
+   "div.rich-text.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-name-wrap h1.section-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.mobile-image-wrap img.image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.mobile-image-wrap img.image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-name-wrap div.rich-text.w-richtext:not(.brief-intro) p:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ],
+   "strip": "^\\s*(?:Serves|Makes)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-name-wrap div.rich-text.w-richtext:not(.brief-intro) p:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep(?: Time)?\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-name-wrap div.rich-text.w-richtext:not(.brief-intro) p:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-name-wrap div.rich-text.w-richtext:not(.brief-intro) p:-soup-contains('Ready In')"
+   ],
+   "strip": "^\\s*Ready In\\s*:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

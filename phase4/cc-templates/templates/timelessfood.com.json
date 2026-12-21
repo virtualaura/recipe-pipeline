@@ -1,0 +1,73 @@
+{
+ "domain": "timelessfood.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe card (div.wpurp-container) on 62 of 62 pages, no JSON-LD. The card prints the ingredient list twice (table.wpurp-columns and a second div.wpurp-rows copy); the template reads the table copy only. Group headings are non-ingredient children of ul.wpurp-recipe-ingredients with a group class (pumpkin-tamalitos: 'For the Masa', 'Toppings/Filling'). No author element on the card (author named only in description prose on messer-wot), so author_name is declared absent. Card image on 28 of 62 pages; the rest show only site banners and logos. 'Photo credit:' notes on 4 of 62 pages give image_credit; other notes ('Adapted from ...', 'From ... via ...', 'first published by ...') give recipe_source. amount_after on 24 pages is the yield line ('4-6 Servings', '3-4 Dozen'), not an ingredient.",
+ "ingredients": {
+  "scope": [
+   "table.wpurp-columns ul.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "[class*=group]:not(.wpurp-recipe-ingredient)"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-container li.wpurp-recipe-instruction"
+  ],
+  "many": true
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "table.wpurp-columns span.wpurp-recipe-title",
+    "span.wpurp-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "table.wpurp-columns span.wpurp-recipe-servings",
+    "span.wpurp-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wpurp-recipe-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wpurp-recipe-cook-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wpurp-container img.wpurp-recipe-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "table.wpurp-columns ul.wpurp-recipe-tags li:has(span.recipe-tag-name:-soup-contains('Course')) span.recipe-tags",
+    "ul.wpurp-recipe-tags li:has(span.recipe-tag-name:-soup-contains('Course')) span.recipe-tags"
+   ]
+  },
+  "image_credit": {
+   "css": [
+    "div.wpurp-container div.wpurp-recipe-notes:-soup-contains('Photo credit')"
+   ],
+   "strip": "^.*?Photo credit\\s*:\\s*|\\s*\\(?https?://.*$|,\\s*used with permission.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpurp-container div.wpurp-recipe-notes:not(:-soup-contains('Photo credit')):is(:-soup-contains('dapted from'), :-soup-contains('From '), :-soup-contains('published by'), :-soup-contains('ecipe from'), :-soup-contains('courtesy of'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|published by|[Rr]ecipe from|courtesy of)\\s+(?:the\\s+)?|^From\\s+|\\s+in\\s+[A-Z][^.]*\\.?\\s*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

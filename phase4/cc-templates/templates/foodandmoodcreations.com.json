@@ -1,0 +1,87 @@
+{
+ "domain": "foodandmoodcreations.com",
+ "version": 1,
+ "notes": "WPZoom recipe card on all recipe pages (wpzoom-recipe-card-image on 158 of 161 pages by count); 3 pages without a card (9-ways-to-elevate-mashed-potatoes and 2 others by count) give no rows. Group headings are li.ingredient-item-group (33 of 161 pages by count). Time labels vary in case (Prep time / Prep Time); arugula-pesto prints Cooking Time 0, dropped. No photo credit and no 'Recipe from' / 'Adapted from' / 'Photo by' text on any of 161 pages by count. try: 148 of 150 pages pass, 2 no-recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients",
+   "ul.ingredients-list"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group)",
+  "headings": "li.ingredient-item-group"
+ },
+ "method": {
+  "css": [
+   "div.recipe-card-directions",
+   "ul.directions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-card-author"
+   ],
+   "strip": "^Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.details-items > div:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings:?\\s*(?:[\\d./]+\\s*1/2x\\s+1x\\s+2x\\s*)?"
+  },
+  "prep_time": {
+   "css": [
+    "div.details-items > div:is(:-soup-contains('Prep time'), :-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep [Tt]ime\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.details-items > div:is(:-soup-contains('Cooking time'), :-soup-contains('Cooking Time'), :-soup-contains('Cook time'), :-soup-contains('Cook Time'))"
+   ],
+   "strip": "^Cook(?:ing)? [Tt]ime\\s*",
+   "drop": "^0+(?:\\s*minutes?)?$"
+  },
+  "total_time": {
+   "css": [
+    "div.details-items > div:is(:-soup-contains('Total time'), :-soup-contains('Total Time'))"
+   ],
+   "strip": "^Total [Tt]ime\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-card-course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.recipe-card-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

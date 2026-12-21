@@ -1,0 +1,74 @@
+{
+ "domain": "mycaptainoats.com",
+ "version": 1,
+ "notes": "WPZoom recipe card on Elementor pages; 72 recipe pages, no listings in the saved set. Ingredients in ul.ingredients-list > li.ingredient-item; group headings are li.ingredient-item-group (e.g. '[A]', 'Topping') on 38 of 72 pages. Method in ul.directions-list. Author shown only in meta/JSON-LD ('admin'), not on the page. Servings, prep and cook time in div.recipe-card-details (3 detail items on 72 of 72 pages). No course, cuisine or photo credit in the card.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients",
+   "div.wpzoom-recipe-card-block-ingredients",
+   "ul.ingredients-list"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group)",
+  "headings": "li.ingredient-item-group"
+ },
+ "method": {
+  "css": [
+   "ul.directions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Servings')) .detail-item-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Prep'))"
+   ],
+   "strip": "^\\s*Prep\\w*\\s+Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Cook'))"
+   ],
+   "strip": "^\\s*Cook\\w*\\s+Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-card-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-card-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

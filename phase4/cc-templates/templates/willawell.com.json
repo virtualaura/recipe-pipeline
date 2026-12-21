@@ -1,0 +1,85 @@
+{
+ "domain": "willawell.com",
+ "version": 1,
+ "notes": "Two layouts. 23 of 63 pages carry a WPRM card (li.wprm-recipe-ingredient, group headings h4.wprm-recipe-group-name on 11). 40 older pages hold the recipe in plain paragraphs: one p starting 'Ingredients:' with one ingredient per <br> line, then a 'Directions:' p. Author printed in the author box as 'About <name>'. Servings, cuisine and course only on WPRM pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p:has(br):-soup-contains('Ingredients'), p:-soup-contains('Ingredients') ~ p:has(br):not(:-soup-contains('Instructions')):not(:-soup-contains('Directions')):not(p:-soup-contains('Instructions') ~ p):not(p:-soup-contains('Directions') ~ p)",
+  "headings": "h4.wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^(?!Ingredients)([A-Za-z][^:\\d]{2,60}):\\s*$",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h2.wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "b.entry-author-name"
+   ],
+   "strip": "^About\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container span.wprm-recipe-time",
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

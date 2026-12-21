@@ -1,0 +1,93 @@
+{
+ "domain": "howtocookmeat.com",
+ "version": 1,
+ "notes": "Custom WordPress theme 'meat'. Ingredient list is div#ingredients li.recipe-ingredients-item in main#content (a duplicate sits in the sidebar). Swedish meatballs (2 URLs) add a 'Lingonberry sauce recipe' block (h2 + div.ingredients). Header ul in div.page-meta: servings, total time, cuisine, course, diet. Sidebar div.recipe-time lists Prep/Cook/Total. Author h4 in div.page-author.",
+ "ingredients": {
+  "scope": [
+   "main#content"
+  ],
+  "rows": "div#ingredients li, div.ingredients li",
+  "headings": "div:has(> div.ingredients) > h2"
+ },
+ "method": {
+  "css": [
+   "main#content div.recipe-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.page-author h4"
+   ],
+   "strip": "^Chef\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.page-meta li:nth-of-type(1)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-time li:-soup-contains('Total')",
+    "div.page-meta li:nth-of-type(2)"
+   ],
+   "strip": "^Total:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-time li:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-time li:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.page-meta li:nth-of-type(3)"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.page-meta li:nth-of-type(4)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "p.article-category"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main#content img.featured-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "main#content img.featured-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

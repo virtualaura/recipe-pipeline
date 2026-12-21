@@ -1,0 +1,61 @@
+{
+ "domain": "themeatmen.sg",
+ "version": 1,
+ "notes": "Elementor + JetEngine/JetFormBuilder. 971 of 982 pages carry the ingredient form (select#units_conversions); each ingredient row is printed twice (unchecked copy with a 'hide' conditional on check_NN, checked copy with 'show'), so rows take the 'hide' copy only. Quantities are JS-calculated and saved as '0.00' with the unit printed twice; unit errors are tolerated. Group headings are h3 in the form. Method steps are a second JetFormBuilder form. 11 pages have no form; their ingredients are free text in the post-content widget (div.elementor-element-7fb8bc42 ul li). No author or image credit shown on the sampled pages; 'Prep Time:' on 0 of 982 pages. try (150): 149 pages with rows, image_url 149/149, servings 136/149.",
+ "ingredients": {
+  "scope": [
+   "form.jet-form-builder:has(select#units_conversions)",
+   "div.elementor-element-7fb8bc42:has(ul li)"
+  ],
+  "rows": "div.jet-form-builder__conditional[data-jfb-conditional*='not_empty'][data-jfb-conditional*='check_'][data-jfb-func*='hide'], ul li",
+  "headings": "h3, p:-soup-contains('Ingredients')"
+ },
+ "method": {
+  "css": [
+   "form.jet-form-builder:not(:has(select#units_conversions))",
+   "div.elementor-element-7fb8bc42 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-image img:not(.jet-listing-grid img):not([src*='themeatmenl'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget:has(h2:-soup-contains('Servings:')) + div"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget:has(h2:-soup-contains('Cook Time:')) + div"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.elementor-widget-wrap:has(> div.elementor-element-41a0a9b0) > div[data-ha-element-link*='recipes-categories']"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

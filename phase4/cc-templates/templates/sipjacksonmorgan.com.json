@@ -1,0 +1,73 @@
+{
+ "domain": "sipjacksonmorgan.com",
+ "version": 1,
+ "notes": "Elementor brand site, no JSON-LD on 53 of 53 pages. 45 /recipe/ pages hold the recipe in text-editor widget dd2bfb8 (some also nest widget 103ece3c): an intro p, a p 'Ingredients:', the rows as sibling p, p inside a div, ul li, or bare divs, then a p 'Directions:'. Rows are taken only between those two labels. 8 /flavor/ pages are product pages with no recipe and give no rows. Group headings are plain rows; only ones ending in ':' or '-' (Cupcakes:, Frosting-) are tagged; unmarked headings (Pumpkin Cold Foam, Martini) stay untagged rows. No byline, photo credit, source or book on 53 of 53 pages; servings and times only on banana-daiquiri (1 of 53).",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-dd2bfb8",
+   "div.elementor-element-103ece3c"
+  ],
+  "rows": "p:-soup-contains('Ingredients') ~ p:not(:-soup-contains('Directions') ~ p):not(:-soup-contains('Directions')), p:-soup-contains('Ingredients') ~ div:not(:-soup-contains('Directions') ~ div) p:not(:-soup-contains('Directions') ~ p):not(:-soup-contains('Directions')), p:-soup-contains('Ingredients') ~ ul:not(:-soup-contains('Directions') ~ ul) li, p:-soup-contains('Ingredients') ~ div:not(:has(p, li)):not(:-soup-contains('Directions') ~ div):not(:-soup-contains('Directions'))",
+  "heading_regex": "^([A-Z][^\\d:]{1,40}?)\\s*[:\\-–]\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-dd2bfb8",
+   "div.elementor-element-103ece3c"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Serves:')"
+   ],
+   "strip": "^.*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Prep time:')"
+   ],
+   "strip": "^.*?Prep time:\\s*|\\s*Cook time:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "p:-soup-contains('Cook time:')"
+   ],
+   "strip": "^.*?Cook time:\\s*|\\s*Ready in:.*$"
+  },
+  "total_time": {
+   "css": [
+    "p:-soup-contains('Ready in:')"
+   ],
+   "strip": "^.*?Ready in:\\s*|\\s*Serves:.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

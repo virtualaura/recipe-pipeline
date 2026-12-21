@@ -1,0 +1,62 @@
+{
+ "domain": "popcornshed.com",
+ "version": 1,
+ "notes": "Shopify blog articles, free-form rich text in div.rte[itemprop=articleBody] (50 of 51 pages; 1 old-theme page with div.rte and h1.section-header__title). No JSON-LD recipe on 51 of 51. Ingredients follow an 'Ingredients' header paragraph as separate p, ul>li or <br>-split lines, up to a Method/Instructions/Directions header; 1 page embeds a WPRM card. Author in li[itemprop=author] on 50 of 51 (old-theme page shows none). Servings in a 'Makes ...' line on 20 of 50 pages with rows. No photo credit on any sampled page. 2 pages put ingredient lines as bare text nodes in the article div (fluffy-popcorn-pancakes, exploding-pecan-popcorn-cake ganache); CSS cannot reach them.",
+ "ingredients": {
+  "scope": [
+   "div.rte[itemprop='articleBody']",
+   "div.rte"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(p,div):has(> :is(strong,b,span):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS'))):has(br), :is(p,div,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')):not(:-soup-contains('. ')):has(br):has(~ :is(p,div,h2,h3,h4):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')):is(:not(:-soup-contains('. ')),:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'))))), :is(p,div,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')):not(:-soup-contains('. ')) ~ :is(p,div,h2,h3,h4):has(~ :is(p,div,h2,h3,h4):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')):is(:not(:-soup-contains('. ')),:has(> :is(strong,b):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'))))), :is(p,div,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')):not(:-soup-contains('. ')) ~ ul:not(:is(p,div,h2,h3,h4):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')) ~ ul) > li, :is(p,div,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')):not(:-soup-contains('. ')) ~ :is(p,div):has(br):not(:is(p,div,h2,h3,h4):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')) ~ *):not(:is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')))",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^(Equipment|Method|METHOD|Instructions|INSTRUCTIONS|Directions|DIRECTIONS|[A-Z][^:.]{0,40}(?=\\s*:\\s*$))\\s*:?\\s*$",
+  "skip_groups": "^(Equipment|Method|METHOD|Instructions|INSTRUCTIONS|Directions|DIRECTIONS)$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.rte[itemprop='articleBody'] ol",
+   "div.rte[itemprop='articleBody'] :is(p,div,h2,h3,h4):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS')) ~ :is(p,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop='headline']",
+    "h1.section-header__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li[itemprop='author']"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.rte :is(p,em,strong,span):-soup-contains('Makes','makes'):not(:-soup-contains('. ')):not(:has(:-soup-contains('Makes','makes')))"
+   ],
+   "strip": "^.*?[Mm]akes\\s*\\|?\\s*|,\\s*but\\b.*$|\\)\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "picture[itemprop='image'] img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "picture[itemprop='image'] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

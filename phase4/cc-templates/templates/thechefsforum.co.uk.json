@@ -1,0 +1,51 @@
+{
+ "domain": "thechefsforum.co.uk",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 139 of 139 pages. Ingredients sit in tab div#ingredients as ul/li or as p blocks with bullet lines split by br; group names are uppercase lines or strong text inside those p blocks; method in div#method. Servings as 'Serves N'/'Makes' p on 67 of 139 pages. No byline on 136 of 139 pages (chef named only in the title); no times, no photo credit. og:image is the post photo; on some 2020 knife-promotion posts it is a chef portrait.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "h4, h5, h6",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-–\\*]\\s*",
+  "heading_regex": "^([A-Z][A-Z0-9 &',/()-]{2,}):?$",
+  "skip": "^(?:Serves|Makes|Ingredients:?$)"
+ },
+ "method": {
+  "css": [
+   "div#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span.breadcrumb_last",
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#ingredients p:-soup-contains('Serves')",
+    "div#ingredients p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?=(Serves|Makes))"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

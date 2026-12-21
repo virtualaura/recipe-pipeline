@@ -1,0 +1,54 @@
+{
+ "domain": "yum-o.org",
+ "version": 1,
+ "notes": "WordPress custom theme 'yumo', no JSON-LD, no recipe plugin. Recipe card is div.recipe-details: h1, div.featured-image img, div.serving-size, div.ingredients (li rows, or p rows only on 3 of 25 probed pages; group headings are p ending in ':'), div.directions. On some pages div.ingredients sits outside div.recipe-details, so div.single-recipe is the fallback scope. Photo in div.featured-image on 21 of 212 recipe pages. p.serving-size and later div.post-tag-block are related-recipe teasers. No author byline or photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details div.ingredients",
+   "div.single-recipe div.ingredients"
+  ],
+  "rows": "li, p",
+  "heading_regex": "^(.{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-details div.directions",
+   "div.single-recipe div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-details h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-details div.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-details div.featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details div.serving-size"
+   ],
+   "drop": "^Serves\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "domain": "easyninjarecipes.com",
+ "version": 1,
+ "notes": "WordPress food-recipes theme, no JSON-LD on 107 of 107 pages. The recipe body is free text in div.info-left.instructions span[itemprop=description]: either <br>/paragraph lines with an 'Ingredients' line and a 'Directions'/'Instructions'/'Method' line (rows split at <br>, heading lines tagged by heading_regex, directions groups skipped), or ul/ol <li> lists with 'Ingredients', 'Method', 'Step N' headings (li/p/div leaves taken as rows). Author is the contributor name in div.cook-info h5.fn (mcox, MaryD, Pam, ...). Recipe photo in div.single-img-box on 52 of 107 pages; the rest show no photo. Servings in li.servings on 31 of 107 pages. Times show 'Xm' with '0m' when unset. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.info-left.instructions"
+  ],
+  "rows": "span[itemprop=description]:not(:has(li)), span[itemprop=description]:has(li) :is(p, li, h2, h3, h4, div):not(:has(p, li, div))",
+  "split_br": true,
+  "heading_regex": "(?i)^\\s*((?:ingredients|directions|instructions|method|preparation|step\\s*\\d+)\\b[^\\n]{0,60}?)\\s*:?\\s*$",
+  "skip_groups": "(?i)^\\s*(directions|instructions|method|preparation|step)",
+  "skip": "^\\s*(?:Submitted )?By:\\s|^\\d+\\.\\s+[A-Z][a-z]+\\s.{30,}|^No Ingredients Found"
+ },
+ "method": {
+  "css": [
+   "div.info-left.instructions span[itemprop=description]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title.fn"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.cook-info.author h5.fn"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.servings"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-img-box img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-img-box img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li.prep-time"
+   ],
+   "strip": "^Prep Time\\s*:\\s*",
+   "drop": "^0+\\s*m?$"
+  },
+  "cook_time": {
+   "css": [
+    "li.cook-time"
+   ],
+   "strip": "^Cook Time\\s*:\\s*",
+   "drop": "^0+\\s*m?$"
+  },
+  "total_time": {
+   "css": [
+    "li.ready-in"
+   ],
+   "strip": "^Ready In\\s*:\\s*",
+   "drop": "^0+\\s*m?$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.recipe-cat-info li:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine\\s*:\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "ul.recipe-cat-info li:-soup-contains('Course')"
+   ],
+   "strip": "^Course\\s*:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "span[itemprop=description] p:is(:-soup-contains('dapted from'), :-soup-contains('Recipe from'), :-soup-contains('ecipe courtesy'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|Recipe from|[Rr]ecipe courtesy of)\\s*(?:the\\s+)?|\\s+here\\s+https?://\\S+\\s*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "domain": "soulfirekitchen.com",
+ "version": 1,
+ "notes": "Weebly blog. Each post has a two-column table: Dutch card (td 1, 'recept'), English card (td 2, 'recipe', 'Ingredients:'). Ingredients are ul li in the English column; group headings are bare spans ('For the brownie') between the lists. Prep, cook time and portions sit in one br-separated block above 'Ingredients:'. Listing pages (blog index, /previous/, /archives/) carry 10 full posts each and are excluded by requiring a single div.blog-post. No JSON-LD on 62 of 62 pages. Author 'Caro' in h2.blog-author-title.",
+ "ingredients": {
+  "scope": [
+   "div.blog-post:not(div.blog-post ~ div.blog-post):not(:has(~ div.blog-post)) td.wsite-multicol-col:-soup-contains('Ingredients')"
+  ],
+  "rows": "ul li",
+  "headings": "div.paragraph > span:not(:has(li)):not(:-soup-contains(':'))"
+ },
+ "method": {
+  "css": [
+   "div.blog-post:not(div.blog-post ~ div.blog-post):not(:has(~ div.blog-post)) td.wsite-multicol-col:-soup-contains('Ingredients') ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-post:not(div.blog-post ~ div.blog-post):not(:has(~ div.blog-post)) h2.blog-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "h2.blog-author-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "td.wsite-multicol-col:-soup-contains('Ingredients') :-soup-contains('Portions:'):not(:has(:-soup-contains('Portions:')))"
+   ],
+   "strip": "(?s)^.*?Portions:\\s*|\\s*Ingredients.*$"
+  },
+  "prep_time": {
+   "css": [
+    "td.wsite-multicol-col:-soup-contains('Ingredients') :-soup-contains('Preparation:'):not(:has(:-soup-contains('Preparation:')))"
+   ],
+   "strip": "(?s)^.*?Preparation:\\s*|\\s*(?:Cooking|Portions|Ingredients).*$"
+  },
+  "cook_time": {
+   "css": [
+    "td.wsite-multicol-col:-soup-contains('Ingredients') :-soup-contains('ooking time:', 'ooking-time:', 'ooking Time:'):not(:has(:-soup-contains('ooking time:', 'ooking-time:', 'ooking Time:')))"
+   ],
+   "strip": "(?s)^.*?Cooking[- ]time:\\s*|\\s*(?:Portions|Ingredients).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

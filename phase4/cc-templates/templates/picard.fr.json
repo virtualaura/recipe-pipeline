@@ -1,0 +1,58 @@
+{
+ "domain": "picard.fr",
+ "version": 1,
+ "notes": "Picard (Demandware) recipe sheets, no JSON-LD on 77 of 77 pages. Ingredients in div.pi-InspirationSheet-ingredientsCard blocks under one parent, h3 'Chez Picard' / 'Chez l'épicier' headings, li[itemprop=recipeIngredient] rows. Method in [itemprop=recipeInstructions]. Servings, prep and cook time in ul.pi-InspirationSheet-attributes-bloc li. No author block or photo credit on sampled pages; guest recipes name the author in the h1 ('... par Olivia Préseau @livionna02'). 6 of 77 pages are listings with no rows.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div.pi-InspirationSheet-ingredientsCard)"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "headings": "h3.pi-IngredientsCard-needed-title"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pi-InspirationSheet-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "h1.pi-InspirationSheet-title:-soup-contains(' par ')"
+   ],
+   "strip": "^.*\\s+par\\s+|\\s*@\\S+.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.pi-InspirationSheet-attributes-bloc li:-soup-contains('personne')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.pi-InspirationSheet-attributes-bloc li:-soup-contains('Préparation')"
+   ],
+   "strip": "^Préparation\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.pi-InspirationSheet-attributes-bloc li:-soup-contains('Cuisson')"
+   ],
+   "strip": "^Cuisson\\s*:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

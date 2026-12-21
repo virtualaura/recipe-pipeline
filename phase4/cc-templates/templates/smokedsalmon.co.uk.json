@@ -1,0 +1,97 @@
+{
+ "domain": "smokedsalmon.co.uk",
+ "version": 1,
+ "notes": "Shopify blog, two recipe layouts. Layout A (section.recipe-dynamic, 83 of 139 pages): aside.recipe-dynamic__ingredients ul li, group headings as li.recipe-dynamic__ingredient-heading, dl.recipe-dynamic__facts for times and Serves, img.recipe-dynamic__image, eyebrow 'Inverawe recipe' (author 'Inverawe'); 42 layout A pages have header.recipe-dynamic__hero--no-image (no photo). Layout B (Recipe Kit div.rk_card, 59 pages): div#recipe-ingredients ul.recipe-ingredients-group li, group headings h4.rk_group_heading, div.rk_grid rk_meta/p pairs, photo div.rk_header div.rk_image img (absent on some pages, e.g. beetroot-rosti). 7 pages have neither card (collections page, empty articles). No author shown in layout B; no image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "aside.recipe-dynamic__ingredients",
+   "div.rk_ingredients div#recipe-ingredients"
+  ],
+  "rows": "li:not(.recipe-dynamic__ingredient-heading)",
+  "headings": "li.recipe-dynamic__ingredient-heading, h4.rk_group_heading"
+ },
+ "method": {
+  "css": [
+   "div.recipe-dynamic__method",
+   "div.rk_body > div:has(> h3:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-dynamic__intro h1",
+    "div.rk_header h1.rk_heading",
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-dynamic__intro p.recipe-dynamic__eyebrow"
+   ],
+   "strip": "\\s*recipe$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "dl.recipe-dynamic__facts div:has(> dt:-soup-contains('Serves')) dd",
+    "div.rk_header div.rk_column:has(> div.rk_meta:-soup-contains('Servings')) p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "dl.recipe-dynamic__facts div:has(> dt:-soup-contains('Prep time')) dd",
+    "div.rk_header div.rk_column:has(> div.rk_meta:-soup-contains('Prep Time')) p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "dl.recipe-dynamic__facts div:has(> dt:-soup-contains('Cook time')) dd",
+    "div.rk_header div.rk_column:has(> div.rk_meta:-soup-contains('Cook Time')) p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "dl.recipe-dynamic__facts div:has(> dt:-soup-contains('Total time')) dd",
+    "div.rk_header div.rk_column:has(> div.rk_meta:-soup-contains('Total Time')) p"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_header div.rk_column:has(> div.rk_meta:-soup-contains('Category')) p"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-dynamic__image",
+    "div.rk_header div.rk_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-dynamic__image",
+    "div.rk_header div.rk_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "domain": "egyptian-cuisine-recipes.com",
+ "version": 1,
+ "notes": "Drupal 6-style site, no JSON-LD on 84 of 84 pages. Recipe pages (73 of 84) are article.view-mode-full; 11 category listings (view-mode-teaser or none) render several full recipe bodies and are excluded by scope. Body is a run of <p>: Notes, Servings:, Preparation Time:, 'Ingredients', ingredient <p> split at <br>, 'Cooking Instructions', method. No recipe photo on any page (only header logo, 84 of 84). Author is the 'date by NAME' submitted line.",
+ "ingredients": {
+  "scope": [
+   "article.view-mode-full div.field-name-body div.field-item"
+  ],
+  "rows": "p:-soup-contains('Ingredients') ~ p:has(~ p:-soup-contains('Cooking Instructions'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "article.view-mode-full div.field-name-body p:-soup-contains('Cooking Instructions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.view-mode-full .submitted"
+   ],
+   "strip": "^.*?\\bby\\s+"
+  },
+  "servings": {
+   "css": [
+    "article.view-mode-full div.field-name-body p:-soup-contains('Servings')"
+   ],
+   "strip": "^.*?Servings\\s*:\\s*|\\s*Preparation Time.*$"
+  },
+  "prep_time": {
+   "css": [
+    "article.view-mode-full div.field-name-body p:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^.*?Preparation Time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "article.view-mode-full div.field-name-taxonomyextra a"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

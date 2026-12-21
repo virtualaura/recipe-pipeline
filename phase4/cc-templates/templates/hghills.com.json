@@ -1,0 +1,61 @@
+{
+ "domain": "hghills.com",
+ "version": 1,
+ "notes": "YOOtheme/UIkit retail-store recipe pages, no JSON-LD on 58 of 58 pages. Ingredients are the li items of the ul right after h2 'Ingredients for N Servings' (amount div + name div per li); no group headings in the list on 58 of 58 pages. Method is the ol inside div.uk-flex-first@m; the wider div also holds related-recipe titles, so it is not used. Recipe photo is the hero img (alt = recipe name) in the h1 grid; og:image fallback. No author or photo credit element on the 7 pages inspected (site name only in the title); not counted across all 58. Prep and cook times in the 'Total Time' divider list.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2.uk-h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h2.uk-h4:-soup-contains('Ingredients') + ul > li"
+ },
+ "method": {
+  "css": [
+   "div.uk-flex-first\\@m ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "h2.uk-h4:-soup-contains('Ingredients') span.uk-text-primary"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.uk-list-divider li:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.uk-list-divider li:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.uk-grid.tm-grid-expand.uk-grid-large img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.uk-grid.tm-grid-expand.uk-grid-large img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

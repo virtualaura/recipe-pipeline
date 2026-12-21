@@ -1,0 +1,67 @@
+{
+ "domain": "emomrecipes.com",
+ "version": 3,
+ "notes": "Recipe wiki. 531 of 1063 saved pages are recipe pages (/recipe/N, div.recipe_display with h1[itemprop=name]); 532 are history/pictures pages with no recipe. 442 recipe pages mark rows li[itemprop=recipeIngredient]; on pages with an h1 'Instructions:' the method lists also use that itemprop, so rows stop at that heading. Group headings are h3 between h1 'Ingredients:' and h1 'Instructions:'. No visible author. Servings and total time only appear in a 'Summary Stats:' block on a few pages. 89 recipe pages have no li list (no content, method only, or a prose blob) and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_display div.recipe_content"
+  ],
+  "rows": "ul:has(> li[itemprop=recipeIngredient]):not(:is(h1,h2,h3,h4):-soup-contains('Instructions','instructions','Steps:','Procedure','Directions','directions','Method') ~ ul):not(:is(h1,h2,h3,h4):-soup-contains('Instructions','instructions','Steps:','Procedure','Directions','directions','Method') ~ * ul):not(div:has(> :is(h1,h2,h3,h4):-soup-contains('Instructions','instructions','Steps:','Procedure','Directions','directions','Method')) ~ ul):not(:is(h1,h2,h3,h4):-soup-contains('Relevant recipes') ~ ul) > li",
+  "headings": "h1:-soup-contains('Ingredients') ~ h3:not(h1:-soup-contains('Instructions') ~ h3):not(h1:-soup-contains('Steps:') ~ h3):not(h1:-soup-contains('Procedure') ~ h3):not(h1:-soup-contains('Directions') ~ h3):not(h1:-soup-contains('Method') ~ h3)",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe_display div.recipe_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe_display h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe_display a[href*='/photos/']"
+   ],
+   "take": "attr:href",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_content > h1:-soup-contains('Summary Stats') ~ p:-soup-contains('Serves')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_content > h1:-soup-contains('Summary Stats') ~ p:-soup-contains('Total time')"
+   ],
+   "strip": "^\\s*Total time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe_display ul.recipe_tags[itemprop=keywords] a"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe_display a[href*='/photos/'] img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

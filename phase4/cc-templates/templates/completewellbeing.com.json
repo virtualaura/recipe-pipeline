@@ -1,0 +1,85 @@
+{
+ "domain": "completewellbeing.com",
+ "version": 1,
+ "notes": "tagDiv WordPress theme, no JSON-LD on 88 of 88 pages. Ingredient lists are direct ul children of div.td-post-content after an h-tag heading containing 'ngredient'; lists before that heading are benefit or tip lists (healthy-and-tasty-tofu-tricks, mint-coriander-chutney). 4 of 88 pages have no ingredient ul and hold rows in p elements, one per row or split at br, between the ingredient heading and the method heading. Hero image is lazy-loaded with the real URL in data-wpfc-original-src; 2 of 88 pages have no hero and use the first body image. Pages with two or more ingredient headings are roundups, and their h-tag recipe titles become the groups. Serves and Makes lines are short p elements with em or strong, and fill servings on 34 of 88 pages. No Adapted from, Recipe from, Recipe courtesy, Excerpted, Reprinted or photo credit text on 88 of 88 pages.",
+ "ingredients": {
+  "scope": [
+   "div.td-post-content"
+  ],
+  "rows": "div.td-post-content > :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ ul:not(div.td-post-content:not(:has(> :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ :is(h2,h3,h4,h5):-soup-contains('ngredient'))) > :is(h2,h3,h4,h5):is(:-soup-contains('Method'),:-soup-contains('Preparation'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ ul) > li, div.td-post-content > :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ ul + p:not(:has(> strong)):not(:is(h2,h3,h4,h5):is(:-soup-contains('Method'),:-soup-contains('Preparation'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ p), div.td-post-content:not(:has(> :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ :is(h2,h3,h4,h5):-soup-contains('ngredient'))) > :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ :is(h2,h3,h4,h5):not(:-soup-contains('ngredient')):not(:-soup-contains('Method')):not(:-soup-contains('Preparation')):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions')) + p:not(:has(> strong)):not(:is(h2,h3,h4,h5):is(:-soup-contains('Method'),:-soup-contains('Preparation'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ p), div.td-post-content:not(:has(> :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ ul)) > :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ p:not(:is(h2,h3,h4,h5):is(:-soup-contains('Method'),:-soup-contains('Preparation'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ p)",
+  "headings": "div.td-post-content:has(> :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ :is(h2,h3,h4,h5):-soup-contains('ngredient')) > :is(h2,h3,h4,h5):not(:-soup-contains('Ingredients')), div.td-post-content > :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ :is(h2,h3,h4,h5):not(:-soup-contains('Ingredients')), div.td-post-content > :is(h2,h3,h4,h5):-soup-contains('ngredient') ~ p > strong",
+  "skip_groups": "(?i)^(preparation|method|directions|instructions)",
+  "skip": "^\\s*(Serves|Makes|Cooking time|Preparation time|Prep time)\\b",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.td-post-content > ol",
+   "div.td-post-content > :is(h2,h3,h4,h5):is(:-soup-contains('Method'),:-soup-contains('Preparation'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.td-author-name.vcard.author",
+    "div.td-post-author-name a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.td-post-featured-image img.entry-thumb",
+    "div.td-post-content img[data-wpfc-original-src]:not(div.typo img)"
+   ],
+   "take": "attr:data-wpfc-original-src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.td-post-featured-image img.entry-thumb",
+    "div.td-post-content img[data-wpfc-original-src]:not(div.typo img)"
+   ],
+   "take": "attr:alt",
+   "drop": "^blank$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.td-post-content > p:has(> :is(em,strong):-soup-contains('Serves'))",
+    "div.td-post-content > p:has(> :is(em,strong):-soup-contains('Makes'))"
+   ],
+   "strip": "^\\s*(?:Serves|Makes)\\s*:?\\s*",
+   "drop": "^.{40,}$"
+  },
+  "cook_time": {
+   "css": [
+    "div.td-post-content > p:has(> :is(em,strong):-soup-contains('Cooking time'))"
+   ],
+   "strip": "^\\s*Cooking time\\s*:?\\s*",
+   "drop": "^.{40,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.td-post-content > p:has(> :is(em,strong):-soup-contains('Preparation time'))"
+   ],
+   "strip": "^\\s*Preparation time\\s*:?\\s*",
+   "drop": "^.{40,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

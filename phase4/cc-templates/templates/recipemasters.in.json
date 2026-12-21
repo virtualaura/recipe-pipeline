@@ -1,0 +1,70 @@
+{
+ "domain": "recipemasters.in",
+ "version": 1,
+ "notes": "Two WordPress recipe layouts: 456 of 489 pages use the newer next-recipe sheet (ul.next-recipe-ingredients-list, li[itemprop=recipeIngredient]); 31 use the older post-page-content layout (div[itemprop=recipeIngredient] ul li). No JSON-LD on 489 of 489. Author shown as 'By NAME' / 'Chef: NAME' in span[itemprop=author]. Main photo in div.next-recipe-media (new) or img[itemprop=image] (old). No image credit shown.",
+ "ingredients": {
+  "scope": [
+   "ul.next-recipe-ingredients-list",
+   "div[itemprop=recipeIngredient]"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "div.recipe_background_single h2[itemprop=name]",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+By .*$"
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=servingSize]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ],
+   "drop": "^0 mins$"
+  },
+  "image_url": {
+   "css": [
+    "div.next-recipe-media img",
+    "img[itemprop=image]",
+    "div.post-page-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.next-recipe-media img",
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.categories-links",
+    "div.cat-tags a[rel~=category]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

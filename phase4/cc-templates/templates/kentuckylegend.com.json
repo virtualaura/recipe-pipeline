@@ -1,0 +1,67 @@
+{
+ "domain": "kentuckylegend.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin. All 163 pages have div.recipe_desc inside section#recipe_details.left_side: an intro p, h3 INGREDIENTS, ul.wp-block-list, h3 DIRECTIONS, ol. Recipe photo in div.right_side (2 copies, alt = recipe name). Markers 'Serves', 'Servings', 'Prep Time', 'Cook Time', 'Yield', 'Recipe by', 'Photo' are absent on 163 of 163 pages; JSON-LD author 'jphilapy' is not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_desc"
+  ],
+  "rows": "ul:not(h3:-soup-contains('DIRECTIONS') ~ ul):not(h3:-soup-contains('DIRECTIONS') ~ * ul) li",
+  "headings": "h3:-soup-contains('INGREDIENTS') ~ :is(p, h4, h5):not(h3:-soup-contains('DIRECTIONS') ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.recipe_desc ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.left_side h2",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+Kentucky Legend$"
+  },
+  "image_url": {
+   "css": [
+    "div.right_side img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.right_side img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.breadcrump li:nth-of-type(2)"
+   ]
+  }
+ }
+}

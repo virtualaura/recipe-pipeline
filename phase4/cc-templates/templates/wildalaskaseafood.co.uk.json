@@ -1,0 +1,95 @@
+{
+ "domain": "wildalaskaseafood.co.uk",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD on 241 of 241 pages. Ingredients are one p.ingredients inside div.ingredients-w (241 of 241 pages), lines split at <br>, often prefixed with a bullet. Group headings are lines ending in ':' (e.g. 'Fish Cakes:'). Method is div.col-lg-8.text-lh. Serves / Prep Time / Cook time sit in div.recipe-info as label-param + label-value pairs on about 90 of 241 pages. No visible author byline; chef names appear only inside the h1 ('... by Dale Pinnock'). Hero photo is img.h-img.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-w p.ingredients",
+   "div.ingredients-w"
+  ],
+  "rows": "p.ingredients",
+  "split_br": true,
+  "row_strip": "^[\\s•·\\-\\*]+",
+  "heading_regex": "^\\s*[•·]?\\s*(?:For the\\s+)?([A-Za-z][^:]{1,45}?)\\s*:\\s*$",
+  "skip": "^[\\s•·]*$"
+ },
+ "method": {
+  "css": [
+   "div.col-lg-8.text-lh"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-post-w h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single-post-w h1:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info div.label-param:-soup-contains('Serves') + div.label-value",
+    "div.recipe-info div.label-param:-soup-contains('Makes') + div.label-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info div.label-param:-soup-contains('Prep') + div.label-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info div.label-param:-soup-contains('Cook') + div.label-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info div.label-param:-soup-contains('Total') + div.label-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.h-img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "meta[property='og:image:alt']"
+   ],
+   "take": "content"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

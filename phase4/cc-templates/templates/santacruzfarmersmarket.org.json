@@ -1,0 +1,70 @@
+{
+ "domain": "santacruzfarmersmarket.org",
+ "version": 1,
+ "notes": "WordPress custom post type 'recipe'; no JSON-LD. h1.title is the constant 'Recipes'; recipe title is in the breadcrumb/title. Ingredients in div#recipe_ingredients ul li; method in div#recipe_directions; servings in p#recipe_serving; photo in div.recipe_thumb img.wp-post-image.",
+ "ingredients": {
+  "scope": [
+   "div#recipe_ingredients"
+  ],
+  "rows": "li",
+  "headings": "strong:not(li strong), b:not(li b), div:not(:has(li)), p:not(:has(li))"
+ },
+ "method": {
+  "css": [
+   "div#recipe_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "title"
+   ],
+   "strip": "\\s*\\|\\s*Santa Cruz.*$"
+  },
+  "author_name": {
+   "css": [
+    "p#recipe_contributor"
+   ],
+   "strip": "^\\s*Contributed by\\s*:\\s*|,\\s*(?:From the Book\\b.*|[^,]*Cookbook.*)$",
+   "drop": "^\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "p#recipe_source"
+   ],
+   "strip": "^\\s*Source\\s*:\\s*(?:Recipe\\s+)?(?:adapted from\\s+|from\\s+)?",
+   "drop": "^\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "p#recipe_contributor:-soup-contains('From the Book')",
+    "p#recipe_contributor:-soup-contains('Cookbook')"
+   ],
+   "strip": "^.*?,\\s*(?:From the Book,\\s*)?['\"‘“]?|['\"’”]\\s*$"
+  },
+  "servings": {
+   "css": [
+    "p#recipe_serving"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe_thumb img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe_thumb img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

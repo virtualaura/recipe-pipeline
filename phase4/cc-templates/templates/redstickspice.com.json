@@ -1,0 +1,79 @@
+{
+ "domain": "redstickspice.com",
+ "version": 4,
+ "notes": "WPZoom premium recipe card (div#wpzoom-premium-recipe-card) on 853 of 853 pages. Ingredient groups as li.ingredient-item-group on 51 of 853 pages; one page (red-velvet-mini-trifles) has headings as plain li.ingredient-item rows. Author name only in JSON-LD (not visible on 2 of 2 checked pages). No image credit, cuisine or course shown in the card. Card photo missing on 2 of 853 pages (shrimp-corn-macque-choux); the post-content coblocks gallery photo is the fallback. Prep time on 1 and cook time on 1 of 853 pages; total time otherwise.",
+ "ingredients": {
+  "scope": [
+   "div#wpzoom-premium-recipe-card ul.ingredients-list"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group):not(:-soup-contains('For the '))",
+  "headings": "li.ingredient-item-group, li.ingredient-item:not(.ingredient-item-group):-soup-contains('For the ')"
+ },
+ "method": {
+  "css": [
+   "div#wpzoom-premium-recipe-card ul.directions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#wpzoom-premium-recipe-card h2.recipe-card-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Servings')) .detail-item-value",
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Yield'))",
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Makes'))"
+   ],
+   "strip": "^Yield\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Cook'))",
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Baking'))",
+    "ld:cookTime"
+   ],
+   "strip": "^(Cook(ing)?|Baking) time\\s*",
+   "absent_if_unmatched": true,
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Total'))"
+   ],
+   "strip": "^Total time\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div#wpzoom-premium-recipe-card div.recipe-card-image img",
+    "figure.coblocks-gallery--figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#wpzoom-premium-recipe-card div.recipe-card-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

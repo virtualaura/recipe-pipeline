@@ -1,0 +1,61 @@
+{
+ "domain": "gracefoods.com",
+ "version": 1,
+ "notes": "Joomla YooRecipe layout, no JSON-LD. Ingredients in div.div-ingredients as h4 group headings plus ul > li > span.ingredient. Method in #div-recipe-preparation-single. Prep and cook times both carry itemprop=prepTime, so times are read by their label row. Photo is img.photo[itemprop=image]; pages without a photo show cropped-img-not-available.png. No author or image credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.div-ingredients"
+  ],
+  "rows": "span.ingredient",
+  "headings": "h4:not(:-soup-contains-own('Recipe')):not(:-soup-contains-own('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "#div-recipe-preparation-single"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.photo[itemprop=image]:not([src*='img-not-available'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.photo[itemprop=image]:not([src*='img-not-available'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-information div.row-fluid:has(> span.recipe-info-title:-soup-contains('Preparation time')) span.recipe-info-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-information div.row-fluid:has(> span.recipe-info-title:-soup-contains('Cooking time')) span.recipe-info-value"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "domain": "atdadstable.com",
+ "version": 1,
+ "notes": "86 pages: 85 recipe pages and 1 listing (food-type/date-night-food, no div#ingredients). Ingredients in div#ingredients > ul > li with h3 group headings; the h3 is empty on most pages. Photo is a CSS background on div.recipe-image; meta og:image carries the same file; spicy-salmon-stir-fry has neither. No author, image credit, source or book markers in the count over 86 pages.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "ul > li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div#steps > ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.overview-container div.title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-overview p.serving-size"
+   ],
+   "strip": "^Serving Size:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-overview p.prep-time"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-overview p.cook-time"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-overview p:-soup-contains('Ready in:')"
+   ],
+   "strip": "^Ready in:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-overview a[href*='food-type']"
+   ],
+   "many": true
+  }
+ }
+}

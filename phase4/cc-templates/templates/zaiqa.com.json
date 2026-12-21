@@ -1,0 +1,47 @@
+{
+ "domain": "zaiqa.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe body is div.recipebox: intro text, h2 'Ingredients:', optional h3 'For X:' group headings each followed by a ul, then h2 'Method:' and an ol (newer pages) or ul (older pages such as /recipe/699/). Rows are taken only from lists before the Method h2. No recipe photo is shown in the page body: the only recipe image is og:image (share card); body images are related-recipe thumbnails of other recipes. Author is the user link in div.recipe_author. No servings or times on sampled pages. Listing pages (/recipes/english/N/, /recipes/ramadan/) have no div.recipebox.",
+ "ingredients": {
+  "scope": [
+   "div.recipebox"
+  ],
+  "rows": "ul:not(h2:-soup-contains('Method') ~ *) > li",
+  "headings": "h3:not(h2:-soup-contains('Method') ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.recipebox h2:-soup-contains('Method') ~ ol",
+   "div.recipebox h2:-soup-contains('Method') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.btm_green"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe_author div.authinfo a"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

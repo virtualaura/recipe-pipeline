@@ -1,0 +1,64 @@
+{
+ "domain": "lagazzettaitaliana.com",
+ "version": 1,
+ "notes": "Joomla K2 article pages, no JSON-LD on 102 of 102 pages. Ingredients are <br>-separated lines inside p elements of div.itemFullText after an Ingredients label, or one p per line (8020 risotto). Method follows under Preparation, Directions or Instructions, or with no label; further ingredient sections can follow the method (8027 Basket Cheese Pesto, 7961 Whipped Mascarpone). Recipe photo in div.itemImageBlock on 47 of 102 pages; the other 55 show no recipe photo, only a sidebar background thumbnail in a div.k2ItemsBlock element. Servings text (Serves, Makes, Yields) on 24 of 102 pages. No itemImageCredits on 102 of 102 pages.",
+ "ingredients": {
+  "scope": [
+   "div.itemFullText"
+  ],
+  "rows": ":is(p:-soup-contains('Ingredients'), p:-soup-contains('INGREDIENTS'), p:-soup-contains('Ingredients') ~ p, p:-soup-contains('INGREDIENTS') ~ p)",
+  "split_br": true,
+  "skip": "^(?:(?:Serves|Makes|Yields)\\b.*|Enjoy!?|>|â\\W*|[^\\d¼½¾].{80,}\\.\\s*|.{160,}|(?:Preheat|Serve|Bake|Mix|Place|Combine|Heat|Stir|Add|Cook|Chill|Remove|Cover|Let|Whip|Dip|Drop|Melt|Pour|Beat|Whisk|Sprinkle|In a)\\b.*)$",
+  "skip_groups": "^(?:Preparation|Directions|Instructions|Method|Procedure)\\s*:?\\s*$",
+  "heading_regex": "^([A-Z][A-Z &]{3,}|The [A-Z][a-z]+|Whipped [A-Za-z]+|For the .+|.*Ingredients|Preparation|Directions|Instructions|Method|Procedure|.{3,40}:|(?:[A-Z][\\w’'-]+ ){0,3}(?:Pesto|Sauce|Filling|Dough|Crust|Frosting|Topping|Dressing|Glaze|Garnish|Marinade|Aioli|Syrup|Stuffing|Batter|Icing|Vinaigrette|Salad))\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.itemFullText"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.itemTitle"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.itemAuthor"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.itemImageBlock img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.itemImageBlock img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.itemCategory"
+   ],
+   "strip": "^Recipes\\s*>\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.itemFullText p:-soup-contains('Serves')",
+    "div.itemFullText p:-soup-contains('Makes')",
+    "div.itemFullText p:-soup-contains('Yields')"
+   ],
+   "drop": "^.{40,}$"
+  }
+ }
+}

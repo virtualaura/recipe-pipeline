@@ -1,0 +1,51 @@
+{
+ "domain": "vegandiet.amsterdam",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 70 of 70 pages. 69 recipe pages, 1 article page (no rows). Ingredients are li in div.recipe-ingredients__list; the first li is the label 'Ingredients' (skipped); no group headings found. Method in the outermost div[class*=method]. Recipe photo in div.recipe-wrapper__right img on 69 of 69 recipe pages. Servings in div.recipe-includes__serves on 68 of 69. No author or photo credit printed on 69 of 69 ('author' marker absent on all recipe pages). Category tags in div.recipe-meta.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients__list"
+  ],
+  "rows": "li",
+  "skip": "^Ingredients:?$"
+ },
+ "method": {
+  "css": [
+   "div[class*=method]:not([class*=method] *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-intro h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-includes__serves"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-wrapper__right img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta a"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

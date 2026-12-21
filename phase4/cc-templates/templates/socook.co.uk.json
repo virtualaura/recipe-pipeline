@@ -1,0 +1,66 @@
+{
+ "domain": "socook.co.uk",
+ "version": 1,
+ "notes": "Custom site. Ingredients in section#ingredients-section: p group headings followed by ul > li rows (3 of 3 inspected pages have groups). Method in section.step blocks. Header shows h1 (suffix ' Recipe'), div.cook-time, div.serves 'Serves: N', main photo img.img-fluid in div.recipe-header. No author or image credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section#ingredients-section"
+  ],
+  "rows": "ul > li",
+  "headings": "section#ingredients-section > p"
+ },
+ "method": {
+  "css": [
+   "section.step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-header img.img-fluid"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-header img.img-fluid"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header div.serves"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header div.cook-time"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

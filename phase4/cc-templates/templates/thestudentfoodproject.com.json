@@ -1,0 +1,57 @@
+{
+ "domain": "thestudentfoodproject.com",
+ "version": 1,
+ "notes": "Webflow CMS, no recipe JSON-LD ingredients. Ingredients are p elements in div.recipe-ingrediens.w-richtext (73 of 73 pages). div.recipe-detailswrapper holds four div.recipe-details: servings, time, difficulty, author; the author div is w-condition-invisible (hidden) on 42 of 73 pages and visible on 31. Recipe photo img.recipe-image on 73 of 73 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingrediens"
+  ],
+  "rows": "p:not(:has(> strong)), li",
+  "headings": "p:has(> strong)",
+  "skip": "^[\\s\\u200b\\u200d\\u00a0]*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-detailswrapper > div.recipe-details:nth-of-type(4):not(.w-condition-invisible)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-detailswrapper > div.recipe-details:nth-of-type(1):not(.w-dyn-bind-empty)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-detailswrapper > div.recipe-details:nth-of-type(2):not(.w-dyn-bind-empty)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

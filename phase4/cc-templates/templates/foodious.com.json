@@ -1,0 +1,57 @@
+{
+ "domain": "foodious.com",
+ "version": 5,
+ "notes": "Custom platform. Ingredient table div#fIngs, one div.frIng[ingrecipeidx] per ingredient with amount (div.frIngAmount), measure (div.frIngMeasure) and name+note (div#fIngDisplay, class frIngIngredientFull or frIngIngredient when a Substitutions column is shown); hidden helper divs inside each row are skipped. No ingredient group headings. try: rows on 150 of 150 pages. Method in div.frStepText; method section headings on 555 of 1211 pages. Recipe photo is a CSS background (no img element) and equals meta og:image; og:image on 1211 of 1211 pages. Author 'Foodious Spider' only in head meta, not shown on the page; no image credit.",
+ "ingredients": {
+  "scope": [
+   "div#fIngs"
+  ],
+  "rows": "div.frIng[isrecipeing='1']",
+  "row_strip": "^.*?\\b[0-9a-f]{4,8}-[0-9a-f]{4,8} (?:.*? )??(?=[0-9½¼¾⅓⅔⅛⅜⅝⅞])|^.*\\? | \\+ -(?= )"
+ },
+ "method": {
+  "css": [
+   "div.frStepText"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.frTitleHeaderText"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.frTitleHeaderIcon a"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.frYields"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.frPrepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

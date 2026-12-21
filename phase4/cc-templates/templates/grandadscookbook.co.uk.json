@@ -1,0 +1,103 @@
+{
+ "domain": "grandadscookbook.co.uk",
+ "version": 1,
+ "notes": "grandadscookbook.co.uk: WP Recipe Maker card (template chic-gcb-6) on 157 of 157 pages; adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient inside div.wprm-recipe-ingredients-container; group headings .wprm-recipe-group-name on 6 of 8 probed pages. Author span.wprm-recipe-author in the card on 8 of 8 probed pages: often the original writer (BBC Good Food Team, Cassie Best, Liz Babbs), else Richard; a parenthesised note '(modified from a Jamie Oliver recipe)' is stripped from the author and captured as recipe_source. Times are WPRM block containers with label prefixes, a custom 'Chilling Time' on some pages. Card image .wprm-recipe-image img on 4 of 4 probed pages. Image credits appear only in figcaptions of article photos, not on the card image.",
+ "ingredients": {
+  "scope": [
+   ".wprm-recipe-container div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-container .wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-author"
+   ],
+   "strip": "\\s*\\([^)]*\\)\\s*$|^(?:Adapted|Modified) from an? (?:original )?recipe by\\s+"
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-author:is(:-soup-contains('dapted from'), :-soup-contains('odified from'))",
+    ".wprm-recipe-container .wprm-recipe-notes :is(p,span,div,li):-soup-contains-own('dapted from')"
+   ],
+   "strip": "^.*?(?:modified|adapted|Modified|Adapted)\\s+from\\s+(?:an?\\s+|the\\s+)?(?:original\\s+)?(?:recipe\\s+(?:from|by)\\s+(?:the\\s+)?)?|(?:'s)?\\s+recipe\\s*\\)?\\s*$|\\)\\s*$|\\s+which\\b.*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-servings-with-unit",
+    ".wprm-recipe-container span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-times-container .wprm-recipe-block-container:has(.wprm-recipe-prep_time)"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-times-container .wprm-recipe-block-container:has(.wprm-recipe-cook_time)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-times-container .wprm-recipe-block-container:has(.wprm-recipe-custom_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-times-container .wprm-recipe-block-container:has(.wprm-recipe-total_time)"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-cuisine"
+   ],
+   "strip": "^[\\U0001F1E6-\\U0001F1FF]+\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

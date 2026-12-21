@@ -1,0 +1,60 @@
+{
+ "domain": "lundberg.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 147 of 147 pages. Ingredients are li.ingredient-row in div#recipeIngredients; Lundberg product rows carry a 'suggested substitutions' toggle text. Photo in header#recipeHeader img. Servings in div.servings, total time in div.time. No author byline on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#recipeIngredients"
+  ],
+  "rows": "li.ingredient-row > div.quantity, li.ingredient-row:not(.lundberg-product) > div.ingredient, li.lundberg-product div.ingredient > a:not(:-soup-contains('suggested substitutions'))",
+  "prefix": "div.quantity",
+  "skip": "^\\s*$",
+  "heading_regex": "^(?:For (?:the )?)?([A-Z][A-Za-z &/-]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "#recipeInstructions",
+   "div[id*=nstruction]",
+   "div[id*=irection]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header#recipeHeader img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info div.servings"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info div.time"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "main :-soup-contains-own('ecipe courtesy of')"
+   ],
+   "strip": "^.*?[Rr]ecipe courtesy of\\s*(?:the\\s+)?|\\s*(?:@|https?://|\\().*$|[.\\s]+$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

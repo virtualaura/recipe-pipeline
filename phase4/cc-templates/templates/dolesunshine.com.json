@@ -1,0 +1,71 @@
+{
+ "domain": "dolesunshine.com",
+ "version": 1,
+ "notes": "Custom WordPress theme. 212 of 315 saved pages carry li.ingredient_item (recipe pages); 103 product/category/news pages have none and give no rows. Rows are div.ingredient_content (amount span + description span or product link); no group heading elements on any page (ingredient_group/ingredient_heading 0 of 315), sub-recipe labels such as 'pineapple topping' appear as plain rows. Hero photo picture.post_header_image img, alt empty on sampled pages. Times and Serves in div.recipe_summary_item with h3 label; 'Cook Time' on 0 of 315 pages. No author or photo credit printed on recipe pages (author_name 0/111 in try).",
+ "ingredients": {
+  "scope": [
+   "div.recipe_ingredients"
+  ],
+  "rows": "li.ingredient_item div.ingredient_content",
+  "headings": "h3, h4, li.ingredient_heading",
+  "row_strip": "\\s*Buy Now.*$"
+ },
+ "method": {
+  "css": [
+   "li.step_item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe_header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "picture.post_header_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "picture.post_header_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_summary_item:has(> h3:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe_summary_item:has(> h3:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe_summary_item:has(> h3:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_summary_item:has(> h3:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

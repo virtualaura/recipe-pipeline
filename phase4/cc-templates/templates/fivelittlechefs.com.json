@@ -1,0 +1,79 @@
+{
+ "domain": "fivelittlechefs.com",
+ "version": 1,
+ "notes": "WordPress cookbook theme, no JSON-LD. Five card layouts in div.single-content over 290 pages: EasyRecipe div.ERSIngredients (62, group headings as 'Name:' rows), Ziplist #zlrecipe-ingredients-list (2), kv-ingred-list ul with h3 group headings after the list (60), div.RecipeDetailIngredient (2), plain ul or br-separated p (rest). 30 pages hold only an unrendered [amd-zlrecipe-recipe:N] shortcode and give no rows. Plain-ul pages with an hRecipe h1.fn take only lists after h1.fn (kids' quote lists precede it). Author box h3 (headchef/Kimberly) plus the kv card div.author; no author box on 21 of 129 try pages. No image credit on 129 of 129 try pages. Servings on 14 of 129.",
+ "ingredients": {
+  "scope": [
+   "div.ERSIngredients",
+   "#zlrecipe-ingredients-list",
+   "div.single-content:has(div.RecipeDetailIngredient)",
+   "div.single-content:has(ul[class*='kv-ingred-list'])",
+   "div.single-content:has(h1.fn ~ ul li)",
+   "div.single-content"
+  ],
+  "rows": ":is(div.ERSIngredients, #zlrecipe-ingredients-list, ul[class*='kv-ingred-list'], h1.fn ~ ul, div.single-content:not(:has(ul[class*='kv-ingred-list'], h1.fn ~ ul li)) ul) li, div.RecipeDetailIngredient, div.single-content:not(:has(ul li, div.RecipeDetailIngredient)) > p:has(br), div.paper-text > p:has(br)",
+  "headings": "ul[class*='kv-ingred-list'] ~ :is(h2, h3, h4)",
+  "split_br": true,
+  "skip": "^\\s*[“\"]|^\\d+\\.\\s+[A-Z]|^Five Little Chefs\\b|^(?![\\d½¼¾⅓⅔⅛])(?=.{50,}$).*\\b(?:I|we|We|she|She|he|He|my|My|our|Our|was|were|you|You)\\b",
+  "heading_regex": "^([^:]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ERSInstructions",
+   "#zlrecipe-instructions-list",
+   "div.single-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".ERSName",
+    "#zlrecipe-title",
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single-content div.author, div.boxy.author h3"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    ".ERSServes",
+    "[itemprop=recipeYield]",
+    "#zlrecipe-yield"
+   ],
+   "strip": "^(?:Serves|Yield)\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-content img:not([src*='PinExt']):not([src*='gravatar']):not([src*='assoc-amazon'])"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]",
+    "#zlrecipe-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]",
+    "#zlrecipe-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]",
+    "#zlrecipe-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ul.post-tag-cloud"
+   ]
+  }
+ }
+}

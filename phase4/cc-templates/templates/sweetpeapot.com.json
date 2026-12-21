@@ -1,0 +1,46 @@
+{
+ "domain": "sweetpeapot.com",
+ "version": 1,
+ "notes": "Wix blog, Korean text. Post body is a flat run of div[data-breakout] wrappers, each holding one p; the list sits at the end of the post between the bold heading '필요한 재료들' and the bold heading '만드는 방법' or '만들기'. Checked by probe: 1 ingredient heading on 81 of 81 probed single-section pages. 3soybean-noodles has 3 ingredient headings and no method heading. swiss-chard-with-pine-nut-vegan uses unbolded 'Ingredients:' and 'Instructions:'. pressure-cooker-rice has no ingredient heading. Group headings are plain rows such as '드레싱'. Servings appear only inside the ingredient heading ('*2인분'). No JSON-LD on 87 of 87 pages; author byline elements 0 of 3 probed pages.",
+ "ingredients": {
+  "scope": [
+   "section[data-hook=post-description]"
+  ],
+  "rows": "div[data-breakout]:has(strong:is(:-soup-contains('필요한 재료'),:-soup-contains('필요한재료')), p:-soup-contains('Ingredients:')) ~ div[data-breakout]:has(p):not(:has(strong:is(:-soup-contains('만드는 방법'),:-soup-contains('만들기')), p:-soup-contains('Instructions:'))):not(div[data-breakout]:has(strong:is(:-soup-contains('필요한 재료'),:-soup-contains('필요한재료')), p:-soup-contains('Ingredients:')) ~ div[data-breakout]:has(strong:is(:-soup-contains('만드는 방법'),:-soup-contains('만들기')), p:-soup-contains('Instructions:')) ~ div)",
+  "heading_regex": "^((?:[가-힣]+\\s+)*[가-힣]*(?:드레싱|소스|양념|토핑|고명|속재료|가니쉬|반죽|고물)(?:\\s*재료)?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "section[data-hook=post-description] div[data-breakout]:has(strong:is(:-soup-contains('필요한 재료'),:-soup-contains('필요한재료')), p:-soup-contains('Ingredients:')) ~ div[data-breakout]:has(strong:is(:-soup-contains('만드는 방법'),:-soup-contains('만들기')), p:-soup-contains('Instructions:')) ~ div[data-breakout]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "^[\\x00-\\x1f]+"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "section[data-hook=post-description] p:has(strong:is(:-soup-contains('필요한 재료'),:-soup-contains('필요한재료'))):is(:-soup-contains('인분'),:-soup-contains('분량'))"
+   ],
+   "strip": "^[^*]*\\*\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

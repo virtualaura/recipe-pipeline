@@ -1,0 +1,66 @@
+{
+ "domain": "womensbeanproject.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 59 of 59 pages. 47 /recipes/ pages carry the ingredient list as li in div.ingredients ul, the method as div.middle ol li, and servings/prep/cook/passive times as label + value in div.timing. 12 /product/ pages are shop pages with no div.ingredients, no method and no timing (0 rows). No author shown on 3 of 3 inspected recipe pages (og:site_name only, meta). No group headings seen. The body has no <img> of the dish: the 3 background-image divs are a testimonial portrait, a promoted other recipe and a banner (espresso-breakfast-bark promotes Cornbread Stuffing); the dish photo is only og:image (blog-recipes-*.webp / recipe_header_*.png), taken on recipe pages only.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "div.middle ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.lower_view h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(div.ingredients) meta[property='og:image']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.timing > * > *:-soup-contains-own('Servings') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.timing > * > *:-soup-contains-own('Prep Time') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.timing > * > *:-soup-contains-own('Cook Time') + *"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.timing > * > *:-soup-contains-own('Passive Time') + *"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.middle :-soup-contains-own('ecipe by')"
+   ],
+   "strip": "^.*?[Rr]ecipe by\\s+|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

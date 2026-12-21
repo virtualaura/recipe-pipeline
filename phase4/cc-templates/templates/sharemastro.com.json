@@ -1,0 +1,45 @@
+{
+ "domain": "sharemastro.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 134 of 134 pages. Recipe card is div.product_right_text: h2 name, p INGREDIENTS, first ul = ingredients, Directions label, second ul = method. Group headings are li rows ending in ':' (':</li>' on 10 of 134 pages). Hero photo in div.single_recipe_images. No author, servings, times or image credit in the sampled card.",
+ "ingredients": {
+  "scope": [
+   "div.product_right_text > ul:first-of-type"
+  ],
+  "rows": "li",
+  "heading_regex": "^([^\\d:][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.product_right_text > ul:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.product_right_text > h2",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single_recipe_images img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "domain": "crosbys.com",
+ "version": 1,
+ "notes": "WordPress (Elated theme) + Tasty Recipes card on 145 of 153 pages; the rest carry the recipe as a ul list in post prose. Group headings are p ('Crust:', 'Filling:') in the card ingredient body; a trailing p can be a note. The only visible author is the card Author line; 'By Peter Davis' bylines sit only in related-post blocks (3 of 3 pages probed). Hero photo is img.wp-post-image in div.eltdf-post-image.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients",
+   "body.single-post div.eltdf-post-text:not(:has(.tasty-recipes))"
+  ],
+  "rows": "ul li",
+  "headings": ".tasty-recipes-ingredients h4, .tasty-recipes-ingredients p",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions",
+   "body.single-post div.eltdf-post-text:not(:has(.tasty-recipes))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ],
+   "strip": "\\s*\\(\\+\\s*video\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "body.single-post div.eltdf-post-image img.wp-post-image",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "body.single-post div.eltdf-post-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

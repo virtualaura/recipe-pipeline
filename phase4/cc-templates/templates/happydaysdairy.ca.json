@@ -1,0 +1,74 @@
+{
+ "domain": "happydaysdairy.ca",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 66 of 66 pages. Recipe card is one elementor-widget-wrap column: a widget headed 'Ingredients' or 'Ingredient' (10 pages singular; on creamy-pear-salad the heading is its own widget), then one or more text-editor widgets with ul > li rows; group headings are p/strong or h2 inside the text-editor (beef-kebabs: Tzatziki, Kebabs; cheddar-apple-muffins: Dry, Wet, Add-ins). Instructions/Notes/'To prepare' lists in the same column are dropped by skip_groups (cheesecake-tarts, cheddar-apple-muffins). image-173.png is a site-wide image on 66 of 66 pages and is excluded by limiting image_url to the recipe section; 5 recipe pages have no recipe photo (e.g. crispy-goat-cheese-sticks, cheese-dip-with-fresh-herbs). Author printed as 'Author: X', 'by X, ...' or 'Recipe by X' on 57 of 64 recipe pages. 2 product pages (/goat-cheese/, /milk-and-fermented/) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-wrap:has(> div.elementor-widget:-soup-contains('Ingredient')):has(> div.elementor-widget-text-editor li)"
+  ],
+  "rows": "div.elementor-widget-text-editor ul > li",
+  "skip_groups": "^\\s*(?:Instructions|Directions|Method|Notes?|Tips?|To (?:prepare|make|assemble|serve))\\b",
+  "headings": "div.elementor-widget-heading h2, div.elementor-widget-text-editor p, div.elementor-widget-text-editor h2, div.elementor-widget-text-editor h3, div.elementor-widget-text-editor h4"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget:is(:-soup-contains-own('Instructions'), :-soup-contains('Instructions'), :-soup-contains('Directions')):not(:has(ul)) ~ div.elementor-widget-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*-\\s*Happy Days Goat Dairy\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-widget-text-editor :is(p,span,li,div,strong,b):-soup-contains-own('Author:')",
+    "div.elementor-widget-text-editor p:-soup-contains('Recipe by')",
+    "div.elementor-widget-text-editor :is(p,span,div,strong,em,h2,h3,h4):is(:-soup-contains-own('by '), :-soup-contains-own('By '))"
+   ],
+   "strip": "^.*?(?:Author\\s*:|\\b[Bb]y)\\s+|,.*$"
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-text-editor :is(p,span,li,div,strong,b):-soup-contains-own('Serves')",
+    "div.elementor-widget-text-editor p:-soup-contains('Servings')"
+   ],
+   "strip": "^.*?Serv(?:es|ings)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-widget-text-editor :is(p,span,li,div,strong,b):-soup-contains-own('Prep time')"
+   ],
+   "strip": "^.*?Prep time\\s*:?\\s*|\\s*Cook time.*$|\\s*Total time.*$|\\s*Serves.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget-text-editor :is(p,span,li,div,strong,b):-soup-contains-own('Cook time')"
+   ],
+   "strip": "^.*?Cook time\\s*:?\\s*|\\s*Total time.*$|\\s*Serves.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.elementor-widget-text-editor :is(p,span,li,div,strong,b):-soup-contains-own('Total time')"
+   ],
+   "strip": "^.*?Total time\\s*:?\\s*|\\s*Serves.*$"
+  },
+  "image_url": {
+   "css": [
+    "section.elementor-top-section:has(div.elementor-widget-text-editor li) div.elementor-widget-image img[class*='wp-image-']:not([src$='.svg'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.elementor-top-section:has(div.elementor-widget-text-editor li) div.elementor-widget-image img[class*='wp-image-']:not([src$='.svg'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "domain": "isigny-ste-mere.com",
+ "version": 1,
+ "notes": "WordPress custom theme (isigny-theme-h5), no JSON-LD; microdata itemprop. Ingredients in div.ingredients li[itemprop=recipeIngredient], inner markup varies: several p, one p split by br, or a nested ul li.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients > div.shape-top"
+  ],
+  "rows": "li[itemprop=recipeIngredient] p, li[itemprop=recipeIngredient] li",
+  "headings": "li.hide-before:not([itemprop]) span.font-bold",
+  "split_br": true,
+  "heading_regex": "^([^\\d][^:]{1,50}):\\s*$",
+  "row_strip": "^\\s*[–\\-•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hero-cover h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero-cover img.absolute[src*='/uploads/']",
+    "img[itemprop=image][src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image][src*='/uploads/']"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:Logo de l'entreprise.*|Image de cov.*)$"
+  },
+  "servings": {
+   "css": [
+    "meta[itemprop=recipeYield]"
+   ],
+   "take": "content"
+  },
+  "prep_time": {
+   "css": [
+    "meta[itemprop=prepTime]"
+   ],
+   "take": "content"
+  },
+  "cook_time": {
+   "css": [
+    "meta[itemprop=cookTime]"
+   ],
+   "take": "content"
+  },
+  "total_time": {
+   "css": [
+    "meta[itemprop=totalTime]"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [
+    "div.hero-cover h1:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

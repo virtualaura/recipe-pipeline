@@ -1,0 +1,55 @@
+{
+ "domain": "picklepackersinternational.org",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD. Recipe text sits in div.elementor-element-3532f84: h4 'Serves N', h3 Ingredients, p rows, h3 Instructions, p steps. One lazy-loaded photo img[data-src*='.jpg'] per page (alt describes the photo).",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-3532f84 div.elementor-widget-container"
+  ],
+  "rows": ":is(h3, h5):-soup-contains('Ingredients') ~ :is(p, h4):not(:is(h3, h5):-soup-contains('Instructions') ~ *)",
+  "headings": "h4:not(:-soup-contains('Serves'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-3532f84 :is(h3, h5):-soup-contains('Instructions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-3532f84 h4:-soup-contains('Serves')",
+    "div.elementor-element-3532f84 h4:-soup-contains('Makes')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[data-src*='.jpg']",
+    "img[data-src*='.jpeg']"
+   ],
+   "take": "attr:data-src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[data-src*='.jpg']",
+    "img[data-src*='.jpeg']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

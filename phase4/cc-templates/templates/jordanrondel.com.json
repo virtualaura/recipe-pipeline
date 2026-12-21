@@ -1,0 +1,57 @@
+{
+ "domain": "jordanrondel.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Recipe card is section.recipe: h1 in div.recipe-info, ingredients as p elements in div.ingreds-wrap div.w-richtext, group headings as p > strong ('For the cakes:'), yield as a 'Makes 15' line at the end of the list, method in div.method-wrap. The recipe photo is a CSS background-image on a div inside section.recipe; og:image carries the same photo. No author byline, credits or times printed.",
+ "ingredients": {
+  "scope": [
+   "div.ingreds-wrap div.w-richtext"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "(?i)^[\\s\\u200d]*((?:For|To)\\b[^:\\d]{1,60}?)\\s*:?\\s*$",
+  "skip": "^(?:Makes|Serves)\\b.*$|^[\\s\\u200d]*$"
+ },
+ "method": {
+  "css": [
+   "div.method-wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.ingreds-wrap p:-soup-contains('Makes')",
+    "div.ingreds-wrap p:-soup-contains('Serves')",
+    "div.recipe-info p:-soup-contains('Makes')",
+    "div.recipe-info p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?(?=\\b(?:Makes|Serves)\\s+(?:about\\s+|approx\\.?\\s+)?\\d)|\\s*x\\s+Jordan\\s*$",
+   "drop": "^.{60,}$"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-info p:-soup-contains('x Jordan')"
+   ],
+   "strip": "^.*\\bx\\s+(?=Jordan)",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

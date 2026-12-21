@@ -1,0 +1,54 @@
+{
+ "domain": "kansasfarmfoodconnection.org",
+ "version": 1,
+ "notes": "Drupal site, no JSON-LD, 140 of 140 pages are recipes. Recipe body is one flat section: h2 Ingredients, group headings as h3 or as p ('For the pork filling:'), ul lists, then h2 Directions with ol. mixed-fruit-overnight-oats wraps its ul in a div. Notes in p between lists ('* Or use...', 'Get creative...') are not headings. Servings is a p 'Serves/Makes/Yields' usually after the directions. Recipe photo in div.field-name-field-header (121 pages) or div.field-name-field-image (17 pages); tom-turkey-bread-centerpiece has neither. No visible author or photo credit; meta author is the site name.",
+ "ingredients": {
+  "scope": [
+   "section:has(> h2.label-above)"
+  ],
+  "rows": "h2.label-above:-soup-contains('Ingredients') ~ ul:not(h2.label-above:-soup-contains('Directions') ~ ul) > li, h2.label-above:-soup-contains('Ingredients') ~ div:not(h2.label-above:-soup-contains('Directions') ~ div) > ul > li",
+  "headings": "h2.label-above:-soup-contains('Ingredients') ~ h3:not(h2.label-above:-soup-contains('Directions') ~ h3), h2.label-above:-soup-contains('Ingredients') ~ p:is(:-soup-contains('For '), :-soup-contains(':')):not(:-soup-contains('*'), :-soup-contains('Makes'), :-soup-contains('Serves'), :-soup-contains('Yield'), :-soup-contains('tip'), :-soup-contains('Tip')):not(h2.label-above:-soup-contains('Directions') ~ p)"
+ },
+ "method": {
+  "css": [
+   "section:has(> h2.label-above) > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section:has(> h2.label-above) > p:is(:-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('Yield'))"
+   ],
+   "strip": "^.*?(?=(?:Serves|Makes|Yield))"
+  },
+  "image_url": {
+   "css": [
+    "div.field-name-field-header img",
+    "div.field-name-field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-name-field-header img",
+    "div.field-name-field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

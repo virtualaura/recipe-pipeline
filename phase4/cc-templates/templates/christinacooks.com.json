@@ -1,0 +1,55 @@
+{
+ "domain": "christinacooks.com",
+ "version": 2,
+ "notes": "Kadence WordPress, no JSON-LD and no recipe plugin (631 of 631 pages). The recipe sits in div#recipe div.kb-dynamic-html: intro paragraphs, a 'Makes N servings' paragraph or li, h2 'Ingredient List:', ul lists with optional p>strong group headings (Dough/Filling/Glaze), sometimes a group given as one p with br lines, then h2 'Step By Step Instructions:'. 'Ingredient List' and 'Step By Step' on 626 of 631 pages; 2 pages have no method heading; 3 pages have neither (non-recipe). Pages without the ingredient h2 (green-papaya-salad) use the ul fallback. No author shown in the recipe column (only a date) on 2 of 2 probed pages and 0 of 149 try pages; no image credit; hero image in div#recipe figure on 149 of 149.",
+ "ingredients": {
+  "scope": [
+   "div#recipe div.kb-dynamic-html"
+  ],
+  "rows": "h2:-soup-contains('Ingredient') ~ ul:not(h2:-soup-contains('Step') ~ ul) > li, h2:-soup-contains('Ingredient') ~ p:not(h2:-soup-contains('Step') ~ p):is(:has(~ ul), :has(~ h2:-soup-contains('Step'))):not(:has(> strong:only-child)):not(:has(> b:only-child)),div.kb-dynamic-html:not(:has(> h2:-soup-contains('Ingredient'))) > ul > li",
+  "headings": "div.kb-dynamic-html:not(:has(> h2:-soup-contains('Ingredient'))) > p > strong:only-child,h2:-soup-contains('Ingredient') ~ p:not(h2:-soup-contains('Step') ~ p) > strong:only-child, h2:-soup-contains('Ingredient') ~ p:not(h2:-soup-contains('Step') ~ p) > b:only-child, h2:-soup-contains('Ingredient') ~ h3:not(h2:-soup-contains('Step') ~ h3)",
+  "split_br": true,
+  "skip": "^\\s*(Makes|Serves|Yield)\\b"
+ },
+ "method": {
+  "css": [
+   "div#recipe div.kb-dynamic-html"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#recipe div.kb-dynamic-html > :is(p,ul,ol):not(h2:-soup-contains('Ingredient') ~ *) :is(p,li):-soup-contains('Makes'), div#recipe div.kb-dynamic-html > p:not(h2:-soup-contains('Ingredient') ~ p):is(:-soup-contains('Makes'),:-soup-contains('MAKES'),:-soup-contains('Serves'),:-soup-contains('SERVES'),:-soup-contains('servings'),:-soup-contains('Yield'))",
+    "div#recipe div.kb-dynamic-html li:-soup-contains('servings')",
+    "div#recipe div.kb-dynamic-html li:-soup-contains('Makes')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

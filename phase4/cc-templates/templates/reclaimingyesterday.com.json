@@ -1,0 +1,90 @@
+{
+ "domain": "reclaimingyesterday.com",
+ "version": 1,
+ "notes": "Two recipe plugins. Zip Recipes card (div.zrdn-block-wrap.zrdn-ingredients) on about 124 of 148 pages by count: ingredients are li, group headings h4.zrdn-subtitle, author span.zrdn-element_author, yield a bare number in div.zrdn-element_yield. Older 2014 posts use Yumprint (div.blog-yumprint-recipe, li.blog-yumprint-ingredient-item, headings div.blog-yumprint-subheader inside div.blog-yumprint-ingredient-section, author 'By Reclaiming Yesterday', 'Serves 2') on 16 pages. 8 posts have no card: ingredients are a plain unclassed ul in the post body, name only in the title tag. Neither card has a photo; the recipe photo is og:image, else the first wp-image in the post body. Author and yield blocks are missing on some Zip Recipes cards.",
+ "ingredients": {
+  "scope": [
+   "div.zrdn-block-wrap.zrdn-ingredients",
+   "div.blog-yumprint-recipe",
+   "article.category-recipes:not(:has(div.blog-yumprint-recipe, div.zrdn-ingredients))"
+  ],
+  "rows": "ul.zrdn-ingredients-list > li, li.blog-yumprint-ingredient-item, ul:not([class]) > li:not([class]), h4.zrdn-subtitle, div.blog-yumprint-ingredient-section div.blog-yumprint-subheader",
+  "headings": "h4.zrdn-subtitle, div.blog-yumprint-ingredient-section div.blog-yumprint-subheader"
+ },
+ "method": {
+  "css": [
+   "div.zrdn-block-wrap.zrdn-instructions",
+   "div.blog-yumprint-recipe [class*='yumprint-method']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.zrdn-element_recipe_title",
+    "div.blog-yumprint-recipe-title",
+    "head > title"
+   ],
+   "strip": "\\s+-\\s+Reclaiming Yesterday$"
+  },
+  "author_name": {
+   "css": [
+    "span.zrdn-element_author",
+    "div.blog-yumprint-author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.zrdn-element_yield",
+    "div.blog-yumprint-serves"
+   ],
+   "strip": "^\\s*Serves\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "div.zrdn-element_prep_time",
+    "div.blog-yumprint-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.zrdn-element_cook_time",
+    "div.blog-yumprint-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.zrdn-element_total_time",
+    "div.blog-yumprint-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "article p img[class*='wp-image-']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article p img[class*='wp-image-']",
+    "p img[class*='wp-image-']"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.zrdn-element_category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.zrdn-element_cuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

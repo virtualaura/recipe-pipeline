@@ -1,0 +1,92 @@
+{
+ "domain": "saltysidedish.com",
+ "version": 1,
+ "notes": "saltysidedish.com: WPRM card (adapted from the mydailymoment.com starter) on 149 of 158 pages; the other 9 are roundup/listing pages with no card and give no rows. Rows li.wprm-recipe-ingredient carry a leading checkbox glyph, removed by row_strip. Ingredient group headings on banana-split-pie-cups (Layers, Toppings) and blueberry-french-toast-casserole (Blueberry Sauce); banana-pancakes has group names only in the instructions. Times are .wprm-recipe-time-container with a label, stripped; a custom time (Rest) on bake-macaroni-cheese goes to additional_time. Author 'Trisha Haas – Salty Side Dish' printed in the card on 142 of 142 tried recipe pages. Card image on 142 of 142. Course on 6 of 158 pages; cuisine on none in sampled probes. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-time-container:has(.wprm-recipe-prep_time)"
+   ],
+   "strip": "^\\s*Prep\\s*(Time)?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-time-container:has(.wprm-recipe-cook_time)"
+   ],
+   "strip": "^\\s*Cook\\s*(Time)?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-time-container:has(.wprm-recipe-total_time)"
+   ],
+   "strip": "^\\s*Total\\s*(Time)?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-time-container:has(.wprm-recipe-custom_time)"
+   ],
+   "strip": "^[^\\d½¼¾]*?(?=[\\d½¼¾])",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

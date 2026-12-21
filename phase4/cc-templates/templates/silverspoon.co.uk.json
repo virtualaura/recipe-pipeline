@@ -1,0 +1,71 @@
+{
+ "domain": "silverspoon.co.uk",
+ "version": 1,
+ "notes": "Next.js site, no JSON-LD; microdata itemprop recipeIngredient rows in ul.RecipeIngredients_list with h3.IngredientGroup_groupTitle headings. 113 of 119 pages are recipes; 6 are /recipes/categories/ listings with no rows. Visible 'Author:' line on 15 of 119 pages; the hidden itemprop=author content (e.g. 'Silver Spoon') is not shown and is not captured. Servings from itemprop=recipeYield; christmas-pudding-cake-balls prints 'Serves 0' without itemprop. No photo credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "ul[class*='RecipeIngredients_list']"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "headings": "h3[class*='IngredientGroup_groupTitle']"
+ },
+ "method": {
+  "css": [
+   "li[itemprop=recipeInstructions] div[itemprop=text]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*='RecipeOverview_datesRow'] span:-soup-contains('Author:'):not(:has(span))"
+   ],
+   "strip": "^\\s*Author:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ],
+   "drop": "^Serves 0$"
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[class*='RecipeLayout_gallery'] img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[class*='RecipeLayout_gallery'] img[itemprop=image]",
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

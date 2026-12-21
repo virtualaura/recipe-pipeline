@@ -1,0 +1,84 @@
+{
+ "domain": "hillstreetgrocer.com",
+ "version": 2,
+ "notes": "MyFoodLink recipe card (div.myfoodlinkRecipe), no JSON-LD. Name in div.recipeTitle h2; h1 is the category. Ingredients are li.ingredient in div.recipeIngredients; group headings are bare <p> siblings of the <ul> lists. Photo in div.recipePhoto img; class myfoodlinkRecipeHasPhoto on 1347 of 1347 pages. Single total time in div.recipePreparation (missing on 6 of 1347), serves in div.recipeServes (missing on 12 of 1347). No author or photo credit on 1347 of 1347 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipeIngredients"
+  ],
+  "rows": "li.ingredient, div.recipeIngredients:not(:has(li)) > p",
+  "headings": "div.recipeIngredients:has(li) > p"
+ },
+ "method": {
+  "css": [
+   "div.recipeMethod"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeTitle h2",
+    "div.recipeTitle",
+    "title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipePhoto img",
+    "div.myfoodlinkRecipe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipeMethod > :not(ol):not(ul):not(h4):-soup-contains(\"Recipe by\")"
+   ],
+   "strip": "^\\s*Recipe by\\s+|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipeMethod > :not(ol):not(ul):not(h4):-soup-contains(\"Recipe from\"), div.recipeMethod > :not(ol):not(ul):not(h4):-soup-contains(\"Recipe courtesy\"), div.recipeMethod > :not(ol):not(ul):not(h4):-soup-contains(\"Recipe provided by\")"
+   ],
+   "strip": "^\\s*Recipe (from|courtesy of|provided by)\\s+|\\s+from (their|her|his) book.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipeMethod > :not(ol):not(ul):not(h4):-soup-contains(\"from their book\")"
+   ],
+   "strip": "^.*from (their|her|his) book,?\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipeMethod > :not(ol):not(ul):not(h4):-soup-contains(\"Photography by\")"
+   ],
+   "strip": "^\\s*(Video & )?Photography by\\s+|\\s*[–-]\\s*www\\..*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeServes"
+   ],
+   "strip": "^\\s*What.s the serving size\\?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipePreparation"
+   ],
+   "strip": "^\\s*How long will it take\\?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipePhoto img"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

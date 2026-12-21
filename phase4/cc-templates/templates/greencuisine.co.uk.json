@@ -1,0 +1,68 @@
+{
+ "domain": "greencuisine.co.uk",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 156 of 156 pages. Recipe in div#ajaxDiv: h1.title, a times table (Serves / Makes, Preparation Time, Cooking Time), then div.block.clear_both with two div.inline_block columns headed div.subtitle 'Ingredients' and 'Herbs & Spices' (156 of 156), rows split at <br>, then div.top_pad_10_px 'Cooking Instructions'. No recipe photo on 156 of 156 pages (only banner spices-1920.jpg and site images). Author only in meta author 'Julien Pike', not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div#ajaxDiv div.block.clear_both.full_width:not(.top_pad_10_px)"
+  ],
+  "rows": "div.inline_block",
+  "split_br": true,
+  "heading_regex": "^(Ingredients|Herbs & Spices|[A-Z][A-Za-z &'-]{1,40}(?=:$))"
+ },
+ "method": {
+  "css": [
+   "div#ajaxDiv div.block.clear_both.full_width.top_pad_10_px"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#ajaxDiv h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#ajaxDiv table tr:has(> td:-soup-contains('Serves')) > td:nth-of-type(2)",
+    "div#ajaxDiv table tr:has(> td:-soup-contains('Makes')) > td:nth-of-type(2)"
+   ],
+   "strip": "^\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#ajaxDiv table tr:has(> td:-soup-contains('Preparation Time')) > td:nth-of-type(2)"
+   ],
+   "strip": "^\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#ajaxDiv table tr:has(> td:-soup-contains('Cooking Time')) > td:nth-of-type(2)"
+   ],
+   "strip": "^\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "domain": "kathmandupost.com",
+ "version": 1,
+ "notes": "News site; 16 of 65 saved pages are /recipes/ articles, the rest are section listings and news. No JSON-LD on 65 of 65. The recipe is free prose in section.story-section: a bold paragraph 'Ingredients' followed by plain paragraphs, a <br>-split paragraph or ul > li > p rows, then a bold 'Directions'/'Instructions' paragraph. Some pages hold several recipes, each with its own Ingredients and Directions markers; bold 'For the ...' paragraphs are group headings.",
+ "ingredients": {
+  "scope": [
+   "section.story-section"
+  ],
+  "rows": ":is(p:has(> b:-soup-contains('ngredient'), > strong:-soup-contains('ngredient')), p[role='presentation']:-soup-contains-own('Ingredients')) ~ p, :is(p:has(> b:-soup-contains('ngredient'), > strong:-soup-contains('ngredient')), p[role='presentation']:-soup-contains-own('Ingredients')) ~ ul > li",
+  "headings": "p:has(> b:not(:has(br)), > strong:not(:has(br))), p[role='presentation']:-soup-contains-own('Ingredients')",
+  "skip_groups": "^(?!.*ngredient)(?!\\s*For\\b)",
+  "split_br": true,
+  "skip": "^\\(?\\s*Serves\\b"
+ },
+ "method": {
+  "css": [
+   "section.story-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.col-sm-8 > h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author a",
+    "h5.text-capitalize a",
+    "div.author a"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.col-sm-8 > img.lazy"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.col-sm-8 > img.lazy"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.col-sm-8 > img.lazy + figcaption"
+   ],
+   "strip": "^Photo\\s+Courtesy\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.col-sm-8 > h4.title--line__red"
+   ]
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "summerfieldcustomwellness.com",
+ "version": 1,
+ "notes": "WordPress posts, no recipe plugin markup (wprm-recipe-ingredient and tasty-recipes-ingredients on 0 of 247 pages), no JSON-LD recipe. Ingredients are ul lists in div.pf-content after a p heading 'Ingredients'; directions are an ol. Further ul lists follow p headings: real groups ('For the sauce', 'For the serving/toppings') and non-ingredient lists ('Swaps' on 162 of 247 pages, 'Tips', 'To make it a Plate Method meal', 'Combinations we love', 'Any of the below alternatives'), the latter dropped by skip_groups. No visible author or byline on sampled pages (meta author only, sometimes an email). Image is the featured image in div.post_figure_and_info, 244 of 244 recipe pages. Servings as 'Serves N' paragraph on 226 of 244. 3 listing pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.pf-content"
+  ],
+  "rows": "ul:not(ol ul) > li",
+  "headings": "p:has(+ ul), h2:has(+ ul), h3:has(+ ul), h4:has(+ ul)",
+  "skip_groups": "^\\s*(?:Swaps?|Substitutions?|Equipment|Tips?|Notes?|Directions?|Instructions?|Method|To make (?:it|this) a|Make it a|Plate Method|For more|Combinations|Any of the below|Variations?|Alternatives?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.pf-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post_title"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post_figure_and_info img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post_figure_and_info img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.pf-content p:-soup-contains('Serves')"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.post_info.post_categories"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

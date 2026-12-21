@@ -1,0 +1,96 @@
+{
+ "domain": "shikhalamode.com",
+ "version": 1,
+ "notes": "Genesis WordPress blog, no JSON-LD. Count over 120 pages: 84 Simmer recipe cards (div.simmer-recipe-ingredients, h4 group headings), 14 EasyRecipe cards (div.easyrecipe li.ingredient), 21 older posts with a literal unrendered '[ingredients]' shortcode and no ingredient list, 1 other. /recipes/recipe/ pages are standalone Simmer cards without a post photo.",
+ "ingredients": {
+  "scope": [
+   "div.simmer-recipe-ingredients",
+   "div.easyrecipe"
+  ],
+  "rows": "li.simmer-ingredient, li.ingredient",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.simmer-recipe-instructions",
+   "div.easyrecipe .instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "^(?:Recipe|RECIPE)\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "p.simmer-recipe-byline span[itemprop=author]",
+    "div.easyrecipe span.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ul.simmer-recipe-extras li:has(> strong:-soup-contains('Serves')) span[itemprop=recipeYield]",
+    "ul.simmer-recipe-extras li:has(> strong:-soup-contains('Yield')) span[itemprop=recipeYield]",
+    "div.easyrecipe span.yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:has(> strong:-soup-contains('Prep'))",
+    "div.easyrecipe div.ERHead:-soup-contains('Prep time') time"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:has(> strong:-soup-contains('Cook'))",
+    "div.easyrecipe div.ERHead:-soup-contains('Cook time') time"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:has(> strong:-soup-contains('Total'))",
+    "div.easyrecipe div.ERHead:-soup-contains('Total time') time"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe span.type"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe span.cuisine"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.simmer-recipe-source"
+   ],
+   "strip": "^Source:\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

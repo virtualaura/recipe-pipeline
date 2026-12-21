@@ -1,0 +1,98 @@
+{
+ "domain": "penelopebourbon.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 86 of 86 pages. Recipe block is div.details: image in div.img, name, ingredients and preparation in div.entry. Ingredients are ul lists after h3 INGREDIENTS, or one p split at br. Method lists under h3 INSTRUCTIONS are also ul, and are excluded. Lemonade pages carry a syrup sub-recipe with its own ul. Hot Toddy keeps its ul inside div.directions. The Flying Penny page shows a video and no photo (1 of 86). No author, image credit, category or times on any of 86 pages by the markers counted; servings on 2 of 86.",
+ "ingredients": {
+  "scope": [
+   "div.details div.entry"
+  ],
+  "rows": "ul:not(h3:is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('PREPARATION'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ ul):not(p:has(> b:-soup-contains('TIPS')) ~ ul) > li, h3:-soup-contains('INGREDIENTS') + p, div.ingredients > div.ingredients > p:not(:has(> strong:only-child))",
+  "headings": "div.ingredients p > strong:only-child, p > b:-soup-contains('SYRUP')",
+  "heading_regex": "^([A-Z][a-z]+):$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.details div.entry div.directions:has(p)",
+   "div.details div.entry h3:is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('PREPARATION'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ *",
+   "div.details div.entry ul ~ div.ingredients p",
+   "div.details div.entry ul ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.details div.entry h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.details div.img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.details div.img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.details div.entry div.directions p:-soup-contains('Yields')"
+   ],
+   "strip": "^\\(?Yields\\s+|\\)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.details div.entry p:is(:-soup-contains('created by'), :-soup-contains('provided by'))"
+   ],
+   "strip": "^.*?(?:created by|provided by(?: our friend,)?)\\s+|\\s+and is featured at.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

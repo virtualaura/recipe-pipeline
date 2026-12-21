@@ -1,0 +1,86 @@
+{
+ "domain": "bensfarmshop.co.uk",
+ "version": 1,
+ "notes": "WordPress Cooked plugin on 158 of 158 pages (div.cooked-recipe-ingredients); group headings are div.cooked-heading inside the ingredient list. Info block span.cooked-author on 147 of 158 pages; 5 older pages print the author as h2 'Recipe By ...' and 6 print no author. Featured photo div.cooked-post-featured-image on 147 of 158 pages, lazyloaded (src is a data URI, real URL in data-src). Times only on 19 of 158 pages. No image credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-ingredients:not(.cooked-fsm div)"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions:not(.cooked-fsm div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.cooked-author a",
+    "div.entry-content h2:-soup-contains('Recipe By')"
+   ],
+   "strip": "^\\s*Recipe By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings > a"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains-own('dapted from a recipe on the')"
+   ],
+   "strip": "^.*?adapted from a recipe on the\\s+|\\s+website.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

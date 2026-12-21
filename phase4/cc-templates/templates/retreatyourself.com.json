@@ -1,0 +1,44 @@
+{
+ "domain": "retreatyourself.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD. Two layouts: div.main-article__body (63 of 64 pages) and div.ech-article__body (1 of 64). Most pages list ingredients as ul > li with a p group heading before each ul; some pages print them as p lines split by br between an 'Ingredients' p and a method p.",
+ "ingredients": {
+  "scope": [
+   "div.main-article__body",
+   "div.ech-article__body"
+  ],
+  "rows": "li:not(ol > li), :is(div.main-article__body, div.ech-article__body):not(:has(li:not(ol > li))) > p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'),p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'), :-soup-contains('Yield'), :-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('You will need'), :-soup-contains('You’ll need')) ~ p:not(p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('How to make'), :-soup-contains('Directions'), :-soup-contains('Instructions')) ~ p))",
+  "skip": "^\\s*(?:-{3,}|(?:Method|METHOD|How to make|Directions|Instructions)\\W*)\\s*$",
+  "headings": "p:has(+ ul), p:has(+ meta + ul)",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Za-z][^:\\d]{0,40}):\\s*$",
+  "row_strip": "^\\s*(?:[-–•]|Ingredients\\s*:(?=\\s*\\S))\\s*"
+ },
+ "method": {
+  "css": [
+   "div.main-article__body ol",
+   "div.ech-article__body ol",
+   "div.main-article__body p:-soup-contains('ethod') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.main-article__title",
+    "h1.ech-header__title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "p.ech-author-card__name"
+   ]
+  }
+ }
+}

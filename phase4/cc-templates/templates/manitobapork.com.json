@@ -1,0 +1,60 @@
+{
+ "domain": "manitobapork.com",
+ "version": 1,
+ "notes": "No JSON-LD on 216 pages. Ingredients are p elements split at <br> inside div.recipe__ingredients, with h3 group headings on some pages. Method in div.recipe__directions. Prep, cook and servings in div.recipe__features span.feature. Hero photo in picture.recipe__image.aspect-ratio--16x9; related cards use 4x3. No author byline or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "p, li, div.text:not(:has(p, li))",
+  "headings": "h3",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Z][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe__directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hero__title",
+    "h1.aside__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "picture.recipe__image.aspect-ratio--16x9 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe__features > *:-soup-contains('servings')"
+   ],
+   "strip": "^\\s*Number of servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__features > *:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__features > *:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  }
+ }
+}

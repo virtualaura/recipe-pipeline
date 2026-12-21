@@ -1,0 +1,75 @@
+{
+ "domain": "bentocalorie.com",
+ "version": 1,
+ "notes": "Two page types. Food pages (/japan/foods/CAT/SLUG, 101 of 108 by count) carry a calorie panel plus a 'How to Make X' section: h3 '材料 (...分)' followed by one ul of ingredient li, an ol of steps, and a separate tips ul ('💡'); hero photo in div.public-detail-image-shell, replaced by '📸 Image coming soon' text on some pages (abura-soba, cream-puff). Recipe subpages (/recipes/healthy-..., 7 of 108) have an article with section h2 '材料' and ul.grid li buttons whose span.min-w-0 holds the row (a letter avatar precedes it); header shows '35 分（合計）' and '2 人分'; only step photos (/api/food-recipe-step/), no hero photo on 3 of 3 sampled. kusa-mochi-jp has no recipe section. No visible author or photo credit on sampled pages (author only in JSON-LD). No group headings seen.",
+ "ingredients": {
+  "scope": [
+   "section:has(h2:-soup-contains('How to Make'))",
+   "article section:has(ul.grid button)"
+  ],
+  "rows": "h3:-soup-contains('材料') ~ ul > li, ul.grid > li span.min-w-0"
+ },
+ "method": {
+  "css": [
+   "section:has(h2:-soup-contains('How to Make')) ol",
+   "article section:has(h2:-soup-contains('作り方'))",
+   "article ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.public-detail-image-shell img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.public-detail-image-shell img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section:has(h2:-soup-contains('How to Make')) span:-soup-contains('人分'):not(:has(span))",
+    "header.mb-10 div > *:-soup-contains('人分')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section:has(h2:-soup-contains('How to Make')) span:-soup-contains('準備'):not(:has(span))"
+   ],
+   "strip": "^準備\\s*[:：]\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "section:has(h2:-soup-contains('How to Make')) span:-soup-contains('調理'):not(:has(span))"
+   ],
+   "strip": "^調理\\s*[:：]\\s*"
+  },
+  "total_time": {
+   "css": [
+    "header.mb-10 div > *:-soup-contains('合計')"
+   ],
+   "strip": "\\s*（合計）$"
+  },
+  "recipe_category": {
+   "css": []
+  }
+ }
+}

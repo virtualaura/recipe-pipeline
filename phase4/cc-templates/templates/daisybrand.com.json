@@ -1,0 +1,83 @@
+{
+ "domain": "daisybrand.com",
+ "version": 4,
+ "notes": "WordPress/Uncode recipe pages. All 986 pages have div.ingredients-direction-item.left-item and img.recipe-carousel-main-image. The ingredient list appears twice: a print copy in div.ingredients-print, then the visible copy in the left-item; the visible copy is scoped. A 'Tips' heading with Cooking/Serving Tip rows follows the list on 204 of 986 pages and is dropped. No in-list group headings on 12 of 12 probed pages. The end check matches rows against the print copy first and then reads the visible copy, so it reports amount_after on 115 of 150 try pages. No visible author or photo credit on inspected pages. Times and servings from div.recipe-times-item on 150 of 150. Category from the a.recipe-tag links whose href facet is fwp_recipe_category or fwp_occasion (e.g. Main Dishes, Desserts); meal_type from the fwp_meal_type facet (e.g. Mexican, Kid Friendly).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-direction-item.left-item",
+   "div.ingredients-print"
+  ],
+  "rows": "li",
+  "headings": "h1, h2, h3, h4, h5, h6",
+  "skip_groups": "^\\s*(Tips|[\\w ]*Tip:|Tasty Twist:?)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-direction-item:not(.left-item)",
+   "ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.first-recipe-row h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-times-item:has(p.recipe-times-headline:-soup-contains('Servings')) p.recipe-times-time"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-times-item:has(p.recipe-times-headline:-soup-contains('Prep')) p.recipe-times-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-times-item:has(p.recipe-times-headline:-soup-contains('Time to Table')) p.recipe-times-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-carousel-main-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-tags-wrapper a.recipe-tag[href*='fwp_recipe_category=']",
+    "div.recipe-tags-wrapper a.recipe-tag[href*='fwp_occasion=']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "div.recipe-tags-wrapper a.recipe-tag[href*='fwp_meal_type=']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-carousel-main-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

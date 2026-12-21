@@ -1,0 +1,73 @@
+{
+ "domain": "marcuslink.com",
+ "version": 1,
+ "notes": "Hand-built static site (My Favorite Dinner Party), 66 pages, no JSON-LD, no author or image credit on 66 of 66. Three layouts: div.hmy-border-content-right div.hmy-content (54 pages), div.main-content div.content (10), div.hmy-content-rounded (2). Recipe photo on 32 of 66; logos sit under assets/ and are excluded; a person photo in a table (berno-rolls) is not taken. Servings printed on 12 of 66. Ingredients are ul li on most pages; some pages hold them in one p split by <br>, after an 'Ingredients' line. Method follows a 'Directions' heading or line; p rows after it are excluded. Group headings are p > strong ('For the Crust') or li lines ending ':'.",
+ "ingredients": {
+  "scope": [
+   "div.hmy-border-content-right div.hmy-content.hmy-left",
+   "div.main-content div.content",
+   "div.hmy-content-rounded div.hmy-content.hmy-left"
+  ],
+  "rows": "ul li, p:has(br):is(:-soup-contains('Ingredients'), :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ *):not(:is(p, h3, h4):-soup-contains('Directions', 'Method', 'Preparation', 'Instructions') ~ *), div:not(:has(ul li)) > p:has(br):not(p:has(br) ~ *):not(:-soup-contains('ecipe from')):not(:is(p, h3, h4):-soup-contains('Directions', 'Method', 'Preparation', 'Instructions') ~ *)",
+  "headings": "p:has(> strong):not(:has(br)):not(:is(p, h3, h4):-soup-contains('Directions', 'Method', 'Preparation', 'Instructions') ~ *), h3, h4",
+  "split_br": true,
+  "heading_regex": "^((?:Ingredients|Directions|Method|Preparation|Instructions)\\b.*|[A-Z][^\\d:]{1,40}(?=:$))",
+  "skip_groups": "^(?:Directions|Method|Preparation|Instructions)\\b",
+  "row_strip": "^[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.hmy-border-content-right div.hmy-content.hmy-left",
+   "div.main-content div.content",
+   "div.hmy-content-rounded div.hmy-content.hmy-left"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hmy-border-content-right h1",
+    "div.main-content div.content h1",
+    "div.hmy-content-rounded h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hmy-content img:not(.z-logo):not(.footer-logo):not([src*='assets/'])",
+    "div.content img.fancy:not([src*='assets/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hmy-content img:not(.z-logo):not(.footer-logo):not([src*='assets/'])",
+    "div.content img.fancy:not([src*='assets/'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ":is(p, li, h3, h4):-soup-contains('Serves'):not(:has(:-soup-contains('Serves')))",
+    ":is(p, h3, h4):-soup-contains('servings'):not(:has(:-soup-contains('servings')))"
+   ],
+   "strip": "^.*?(?=Serves)|^Ingredients\\s*\\(|\\)\\s*$|\\.\\s*$",
+   "drop": "^.{40,}$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'))"
+   ],
+   "strip": "^.*?(?:adapted from|recipe from)\\s+|(?:'s)?\\s+(?:from|series)\\b.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "domain": "egglifefoods.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD, 230 saved pages. Ingredients are p rows in div.t-rich-text.ingredients with h3 group headings; amounts wrapped in literal [.feature] markers (kept). 'Serves N' line inside the ingredient block on about 21 of 230 pages; no servings elsewhere. Method in a second t-rich-text block. Author in div.c-author-txt (one copy hidden with w-condition-invisible). Hero photo in div.o-row.recipes-single-hero from the CMS asset folder 88c1. recipes-hub is a listing that repeats ingredient blocks; scope requires the recipe hero row so it gives no rows.",
+ "ingredients": {
+  "scope": [
+   "body:has(div.o-row.recipes-single-hero) div.t-rich-text.ingredients"
+  ],
+  "rows": "p, li",
+  "headings": "h2, h3, h4, h5, h6",
+  "split_br": true,
+  "skip": "^[\\s\\u200d]*$|^Serves\\s+\\d"
+ },
+ "method": {
+  "css": [
+   "div.t-rich-text:not(.ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.c-recipes-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.c-author-txt:not(.w-condition-invisible)"
+   ],
+   "strip": "^by\\s+|\\s+@\\S+$"
+  },
+  "servings": {
+   "css": [
+    "div.t-rich-text.ingredients :-soup-contains-own('Serves')"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.o-row.recipes-single-hero img[src*='88c1']",
+    "meta[property='og:image'][content*='88c1']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

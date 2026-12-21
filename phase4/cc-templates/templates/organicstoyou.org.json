@@ -1,0 +1,66 @@
+{
+ "domain": "organicstoyou.org",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe pages (/kitchen/recipe/...) hold one li.recipe.single; tag listing pages (/kitchen/recipes/tags/...) print several full recipes in li.recipe without .single and give no rows. Ingredients are ul.ingredients > li inside div.content, sub-groups as h5.ingredients (3 groups on lime-tofu). Serves and Preparation time are p in div.notes on 7 of 7 sampled recipe pages. The only image in the recipe is a generic background img.backgroundImage shared by all recipes (no recipe photo on 7 of 7). Contributor named in div.thanks / div.attribution ('Thanks to our customer X for ...') on 2 of 8 recipes; no other author shown.",
+ "ingredients": {
+  "scope": [
+   "li.recipe.single div.content"
+  ],
+  "rows": "ul.ingredients > li",
+  "headings": "h5.ingredients"
+ },
+ "method": {
+  "css": [
+   "li.recipe.single div.content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.mainContent > h1"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.recipe.single div.notes p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.recipe.single div.notes p:-soup-contains('Preparation time')"
+   ],
+   "strip": "^\\s*Preparation time\\s*:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "li.recipe.single div.taxonomyGroup.tags a, div.taxonomyGroup.tags.singleRecipe a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "li.recipe.single div.thanks",
+    "li.recipe.single div.attribution"
+   ],
+   "strip": "^\\s*Thanks to our (?:customer|member|friend)s?\\s+|\\s+for\\s+(?:sharing|this)\\b.*$",
+   "many": true
+  }
+ }
+}

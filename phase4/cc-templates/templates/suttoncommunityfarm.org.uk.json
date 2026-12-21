@@ -1,0 +1,62 @@
+{
+ "domain": "suttoncommunityfarm.org.uk",
+ "version": 1,
+ "notes": "MUI site, no JSON-LD on 64 of 64 pages. Content is a run of div.mui-1v8bj74 section wrappers; an h2 'Ingredients' wrapper is followed by list wrappers, and an h2 'Instructions' wrapper holds the ol method; an h2 'Shop ingredients for this recipe' block follows the method. 2 of 64 pages have no 'Ingredients' h2 and use h2 group headings ('Dry ingredients', 'Wet ingredients') in the list wrappers. 3 pages print the list as one p split by br. Some pages carry h2 'From the cupboard' groups. 'Recipe by' on 50 pages, 'Recipe adapted by' on 7; author name is the first child element of that p (one page puts 'by' in its own element). Servings from h2 'Serves' on 36 of 64; cook time from h2 'Cooking Time'. 'Photo' credit text on 0 of 64 pages.",
+ "ingredients": {
+  "scope": [
+   "body"
+  ],
+  "rows": "div.mui-1v8bj74:is(div.mui-1v8bj74:has(h2:-soup-contains('ngredients')) ~ div, :has(h2:-soup-contains('ngredients'))):not(:has(h2:-soup-contains('Instructions'))):not(:has(h2:-soup-contains('Shop'))):not(div.mui-1v8bj74:has(h2:-soup-contains('Instructions')) ~ div) :is(ul > li, *:not(:has(li)) > p)",
+  "headings": "div.mui-1v8bj74:is(div.mui-1v8bj74:has(h2:-soup-contains('ngredients')) ~ div, :has(h2:-soup-contains('ngredients'))):not(:has(h2:-soup-contains('Instructions'))):not(:has(h2:-soup-contains('Shop'))):not(div.mui-1v8bj74:has(h2:-soup-contains('Instructions')) ~ div) :is(h2:not(:-soup-contains('Ingredients')), h3)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.mui-1v8bj74:has(h2:-soup-contains('Instructions')) ol",
+   "div.mui-1v8bj74:has(h2:-soup-contains('Instructions')) ~ div.mui-1v8bj74:not(:has(h2:-soup-contains('Shop')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('Recipe by') > :first-child:-soup-contains-own('by'):not(:-soup-contains-own('Recipe')) + *",
+    "p:is(:-soup-contains('Recipe by'), :-soup-contains('ecipe adapted by')) > :first-child",
+    "p:-soup-contains('Recipe by'):not(:has(> *))"
+   ],
+   "strip": "^\\s*Recipe (?:adapted )?by\\s*|\\s*[!.]+\\s*$"
+  },
+  "servings": {
+   "css": [
+    "h2:-soup-contains('Serves') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "h2:-soup-contains('Cooking Time') + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "span.mui-ldreqo img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "span.mui-ldreqo img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

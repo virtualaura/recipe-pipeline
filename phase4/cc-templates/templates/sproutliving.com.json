@@ -1,0 +1,54 @@
+{
+ "domain": "sproutliving.com",
+ "version": 1,
+ "notes": "Shopify blog; recipe card in div.recipe-body with div.recipe-ingredients (ul li) and div.recipe-directions; hero photo in div.article-hero-container; author in span.author.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "p:not(:has(li)), h3, h4, strong",
+  "skip": "^\\.\\.\\.\\s*and much more!?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-body :is(p, li, span):-soup-contains(\"Serves\"):not(:has(p, li, span))"
+   ],
+   "strip": "^.*?Serves\\s*|\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.article-hero-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-hero-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

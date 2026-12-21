@@ -1,0 +1,62 @@
+{
+ "domain": "forkandsalt.com",
+ "version": 2,
+ "notes": "Custom site, no JSON-LD; microdata on 943 of 943 pages. Ingredients are li[itemprop=recipeIngredient] in div#Ingredients on 942 of 943 pages, no group headings (no h3 in div#Ingredients on 3 of 3 probed). 1 page (curried-chicken-salad) shows a Python error instead of ingredients. Author name in [itemprop=author] [itemprop=name]. Main photo img#TopImage. Servings in span[itemprop=recipeYield]; no image credit shown. 1 page (tortellini-in-brodo) nests lists: a wrapping li holds the group label and a ul of rows; rows exclude li that contain a ul.",
+ "ingredients": {
+  "scope": [
+   "div#Ingredients"
+  ],
+  "rows": "li[itemprop=recipeIngredient]:not(:has(ul))"
+ },
+ "method": {
+  "css": [
+   "div#Instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "[itemprop=author] [itemprop=name]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img#TopImage"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img#TopImage"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

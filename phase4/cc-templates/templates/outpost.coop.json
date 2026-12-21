@@ -1,0 +1,49 @@
+{
+ "domain": "outpost.coop",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe card div#description: photo img, intro, strong yield, h3 Ingredients, span.offset with one p per ingredient. Some pages put all ingredients in one p split by br. Method in div#directions ol. Recipe photo on 33 of 374 tried pages; no author or image credit shown on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div#description span.offset",
+   "div#description"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?:For|To make) [^:]{2,60}):?$"
+ },
+ "method": {
+  "css": [
+   "div#directions ol",
+   "div#directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#page_header h1"
+   ],
+   "strip": "\\s+·\\s+[^·]+$"
+  },
+  "servings": {
+   "css": [
+    "div#description > strong"
+   ],
+   "drop": "^(?![^.]*\\b(?:serves|makes|yields?|servings?)\\b)"
+  },
+  "image_url": {
+   "css": [
+    "div#description img[src*='/userimages/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

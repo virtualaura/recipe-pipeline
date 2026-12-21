@@ -1,0 +1,52 @@
+{
+ "domain": "coyo.com",
+ "version": 1,
+ "notes": "WordPress with SiteOrigin page builder, no JSON-LD on 80 of 80 pages. Ingredients sit in div.so-panel.widget_text panels whose h3.widget-title contains 'ingredients' (INGREDIENTS on 54+9+3, Ingredients on 13, 'base ingredients'/'filling ingredients' on vanilla-bean-cheesecake); lines are <p> or <br>-separated, sub-groups as lines like 'Vanilla layer:' or 'Wet Ingredients'. Hero image in div.single-hero-image img[data-original]. Author only as 'RECIPE BY ...' in div.excerpt on about 10 of 80 pages.",
+ "ingredients": {
+  "scope": [
+   "div#single-post > article:nth-of-type(1) div.panel-layout"
+  ],
+  "rows": "div.so-panel.widget_text:has(> h3.widget-title:is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT'))) > div.textwidget",
+  "headings": "h3.widget-title:is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT'))",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d:]{0,40}?(?:[Ii]ngredients|INGREDIENTS)|[^\\d:]{2,40}?(?=\\s*:\\s*$))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.so-panel.widget_text:has(> h3.widget-title:is(:-soup-contains('irection'), :-soup-contains('IRECTION'), :-soup-contains('ethod'), :-soup-contains('ETHOD'))) > div.textwidget"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.header-info h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-hero-image img[data-original]"
+   ],
+   "take": "attr:data-original"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.header-info div.excerpt p:is(:-soup-contains('RECIPE BY'), :-soup-contains('Recipe by'))"
+   ],
+   "strip": "^.*?(?:RECIPE BY|Recipe by)\\s+|\\s+(?:INSTAGRAM|WWW\\.|www\\.|Vegan Youtuber|\\d+\\s*SERVE|MAKES|SERVES|Makes|Serves)\\b.*$"
+  },
+  "servings": {
+   "css": [
+    "div.header-info div.excerpt p:is(:-soup-contains('SERVE'), :-soup-contains('Serve'), :-soup-contains('MAKES'), :-soup-contains('Makes'))"
+   ],
+   "strip": "^.*?(?=(?:\\d+\\s*)?(?:MAKES|SERVES?|Makes|Serves?)\\b)"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

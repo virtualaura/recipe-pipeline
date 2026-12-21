@@ -1,0 +1,66 @@
+{
+ "domain": "egginfo.co.uk",
+ "version": 1,
+ "notes": "Drupal site. Older layout (about 333 of 341 pages): article.recipe.full div.panel-primary div.panel-body ul li, group headings as li rows ending in ':' ('For the cakes:'); method in div.field--name-field-method; Serves/Prep/Cook in ul.text-primary li b. Newer how-to layout (about 8 pages): div.field-ingredients ul li, method in paragraph sections. Main photo in div.field--name-field-recipe-picture picture img; related teasers use the same field class inside a link.",
+ "ingredients": {
+  "scope": [
+   "article.recipe.full div.panel-primary div.panel-body",
+   "article.recipe.full div.field-ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*((?:For )?[^,\\d]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.recipe.full div.field--name-field-method",
+   "article.recipe.full div.field--name-field-primary-sections"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-header"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.recipe.full div.field--name-field-recipe-picture picture img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.recipe.full div.field--name-field-recipe-picture picture img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe.full ul.text-primary li:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe.full ul.text-primary li:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe.full ul.text-primary li:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

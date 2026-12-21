@@ -1,0 +1,78 @@
+{
+ "domain": "zestbyronbay.com.au",
+ "version": 1,
+ "notes": "WordPress Storefront posts, no JSON-LD on 74 of 74 pages. div.entry-content direct children: p 'Serves..' line, an 'Ingredients' heading (h4, or a bare p on some pages), ingredient p blocks split by <br>, optional sub-heading h3/h4 ('To Serve', a sub-recipe name), h4 'Method', method p or ol. Some pages hold several sub-recipes each with its own Ingredients/Method. Author: span.post-author 'by zest' plus div.chef-description 'Created by: NAME' on chef-collection pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > p",
+  "headings": "div.entry-content > h2, div.entry-content > h3, div.entry-content > h4, div.entry-content > h5",
+  "skip_groups": "(?i)^\\s*(?:method|directions|instructions|some other combinations|notes?)\\b",
+  "skip": "(?i)^\\s*(?:ingredients?\\s*:?|serves\\b.*|makes\\b.*|(?:prep|cook|cool|total|chill|rest)(?:ing)?\\s+time\\b.*|created by:.*|.*\\b(?:collection|kitchen recipes)\\s*)\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content > h4:-soup-contains('ethod') ~ p, div.entry-content > h4:-soup-contains('ethod') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s+Recipe\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "span.post-author, div.chef-description"
+   ],
+   "strip": "^.*?(?:Created by:|\\bby\\b)\\s*|\\s*,.*$|\\s+Zest Byron Bay\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves:?\\s*|\\s*(?:Prep|Cook)\\s+Time.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time:?\\s*|\\s*(?:Cook|Cool) Time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content > p img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content > p img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

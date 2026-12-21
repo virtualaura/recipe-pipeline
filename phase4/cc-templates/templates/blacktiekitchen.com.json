@@ -1,0 +1,100 @@
+{
+ "domain": "blacktiekitchen.com",
+ "version": 1,
+ "notes": "76 pages, all recipes. Two layouts: mv-create card on 37 pages (ingredient groups in div.mv-create-ingredient-group; 'Hardware' group is equipment, skipped); plain WordPress post on 39 pages, where an INGREDIENTS / 'Ingredients:' heading (h2-h6 or p) is followed by ul lists, br-separated p, one p per ingredient, or a pre code block (roast-broccoli), and the region ends at a HARDWARE / DIRECTIONS / PREP heading. Sub-group headings are h4/p before a ul ('For whipped cream:') or an all-caps li ('GRAVY'). Author 'Dennis' (li.meta-author) on 76 of 76; featured image div.thumbnail img on 76 of 76; servings and times only in the mv-create card (37 of 76). No image credit, recipe source or book seen.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li, div.entry-content > :is(h2,h3,h4,h5,h6):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ ul:not(div.entry-content > :is(h2,h3,h4,h5,h6):is(:-soup-contains('HARDWARE'),:-soup-contains('Hardware'),:-soup-contains('DIRECTIONS'),:-soup-contains('Directions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Instructions'),:-soup-contains('EQUIPMENT'),:-soup-contains('Equipment'),:-soup-contains('PREP')) ~ ul):not(div.entry-content > p:is(:-soup-contains('HARDWARE'),:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('EQUIPMENT'),:-soup-contains('PREP')) ~ ul) > li, div.entry-content > :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') + p, div.entry-content > p:-soup-contains('Ingredients:'):has(br), div.entry-content > :is(h2,h3,h4,h5,h6,p):-soup-contains('INGREDIENTS') ~ :is(p,pre):not(:has(+ ul)):not(div.entry-content > :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('HARDWARE'),:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('EQUIPMENT'),:-soup-contains('PREP'))):not(div.entry-content > :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('HARDWARE'),:-soup-contains('Hardware'),:-soup-contains('DIRECTIONS'),:-soup-contains('Directions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Instructions'),:-soup-contains('EQUIPMENT'),:-soup-contains('Equipment'),:-soup-contains('PREP')) ~ :is(p,pre))",
+  "headings": "div.mv-create-ingredient-group-header > :not(button), div.entry-content > :is(h2,h3,h4,h5,h6):is(:-soup-contains('INGREDIENTS'),:-soup-contains('Ingredients')) ~ :is(h3,h4,h5,h6,p):has(+ ul):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Ingredients')):not(:is(:-soup-contains('HARDWARE'),:-soup-contains('Hardware'),:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('EQUIPMENT'),:-soup-contains('PREP'))):not(div.entry-content > :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('HARDWARE'),:-soup-contains('Hardware'),:-soup-contains('DIRECTIONS'),:-soup-contains('Directions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Instructions'),:-soup-contains('EQUIPMENT'),:-soup-contains('Equipment'),:-soup-contains('PREP')) ~ *)",
+  "skip_groups": "(?i)^\\s*(Hardware|Equipment|Tools|Prep|Directions)",
+  "split_br": true,
+  "skip": "^\\s*Ingredients:?\\s*$",
+  "heading_regex": "^\\s*([A-Z][A-Z &]{2,}):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.meta-author a[itemprop='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article div.thumbnail img",
+    "section.mv-create-card img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article div.thumbnail img"
+   ],
+   "take": "attr:alt",
+   "strip": "^You are currently viewing\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

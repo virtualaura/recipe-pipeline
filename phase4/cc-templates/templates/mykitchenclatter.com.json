@@ -1,0 +1,102 @@
+{
+ "domain": "mykitchenclatter.com",
+ "version": 1,
+ "notes": "Three recipe layouts on 125 pages: EasyRecipe card div.easyrecipe (87 pages, li.ingredient rows, sub-sections as 'Crust:' rows), Ryelle recipe block div.wp-block-ryelle-recipe (32 pages, li rows, h3 group headings such as 'To Serve (optional)'), WPRM (3 posts plus 3 wprm_print pages). No JSON-LD recipe on sampled pages. Recipe photo sits in the post body, not the card; og:image missing on 38 of 125 pages, no upload image on apple-cake and pumpkin-leather. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.easyrecipe ul.ingredients",
+   "div.wp-block-ryelle-recipe-ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient, li",
+  "headings": "h3:not(:-soup-contains('Ingredients')), h4, .wprm-recipe-group-name",
+  "heading_regex": "^([^\\d][^:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.easyrecipe .instructions",
+   "div.wp-block-ryelle-recipe-instructions",
+   "div.wp-block-ryelle-recipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h2.wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe span.author",
+    "span.wprm-recipe-author",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe span.yield",
+    "div.rmb-recipe__meta-item-serving div.rmb-recipe__meta-item-value",
+    "span.wprm-recipe-servings-with-unit"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.entry-content img[src*='wp-content/uploads']",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[src*='wp-content/uploads']",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=prepTime]",
+    "div.wprm-recipe-prep-time-container span.wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=cookTime]",
+    "div.wprm-recipe-cook-time-container span.wprm-recipe-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-custom-time-container span.wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=totalTime]",
+    "div.rmb-recipe__meta-item-time div.rmb-recipe__meta-item-value",
+    "div.wprm-recipe-total-time-container span.wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "div.easyrecipe span.type"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    "div.easyrecipe span.cuisine"
+   ]
+  }
+ }
+}

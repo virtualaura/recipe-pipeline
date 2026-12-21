@@ -1,0 +1,48 @@
+{
+ "domain": "corewellhealth.org",
+ "version": 1,
+ "notes": "Contentstack site, no JSON-LD, no platform plugin (200 of 200 pages). Ingredients are p elements in the rich-text editor of the first column of the two-col block, headed by an 'Ingredients' title; the first line 'Yield: N servings' (strong) is the servings and is skipped as a row. Sub-group headings are a p holding only a strong ('Sauce:'); older pages use h4 headings, br-separated rows in one p and an h3 'Instructions' in the same editor (rosemary-salmon). Second column is nutrition facts; the method is a numbered rich-text in the following single-col block. No recipe photo, author or image credit on the sampled pages (image_url 0 of 150, only the Corewell logo).",
+ "ingredients": {
+  "scope": [
+   "div[data-testid=two-col-block] div.first-col div.rich-text-editor"
+  ],
+  "rows": "p, ul li",
+  "headings": "p:has(> strong:only-child):not(:-soup-contains('Yield')), h3, h4",
+  "skip_groups": "^\\s*(?:Instructions|Directions|Method|Preparation)\\b",
+  "split_br": true,
+  "skip": "^\\s*(?:Yields?|Makes|Servings?)\\b\\s*:?\\s*\\d",
+  "continuation": "^\\s*\\("
+ },
+ "method": {
+  "css": [
+   "div.single-col-block div.rich-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title",
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=two-col-block] div.first-col div.rich-text-editor strong:-soup-contains('Yield')",
+    "div[data-testid=two-col-block] div.first-col div.rich-text-editor > :-soup-contains('Yield')"
+   ],
+   "strip": "^Yields?:?\\s*"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

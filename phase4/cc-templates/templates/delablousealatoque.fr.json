@@ -1,0 +1,66 @@
+{
+ "domain": "delablousealatoque.fr",
+ "version": 1,
+ "notes": "98 of 100 saved pages have a recipe card inside div.dynamic-entry-content: div.nb-ingredient with the servings in its input value, then two div.liste-ingredient blocks, the first under h2 Ingrédients and the second under h2 Ustensiles (equipment, also div.ingredient rows, excluded). 2 of 100 pages are prose articles with no card and give no rows. No group headings in the 3 lists checked by probe. div.info-temps and div.info-temps-cuisson carry no text label; their values equal JSON-LD prepTime and cookTime on 2 of 2 pages compared. No figcaption, 'Crédit' or 'Photo' marker on 100 of 100 pages, so image_credit is declared absent.",
+ "ingredients": {
+  "scope": [
+   "div.dynamic-entry-content"
+  ],
+  "rows": "div.liste-ingredient:not(h2:-soup-contains('Ustensiles') ~ div.liste-ingredient) div.ingredient"
+ },
+ "method": {
+  "css": [
+   "div.dynamic-entry-content > h2:-soup-contains('Préparation') ~ p:not(div.astuce ~ p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".abh_name a",
+    "div.gb-element-d31869f7"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.nb-ingredient input"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "img.gb-media-ebbaefeb"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.gb-media-ebbaefeb"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "div.info-temps"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.info-temps-cuisson"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.gb-element-383d7110 a[rel='tag']"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

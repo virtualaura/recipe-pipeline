@@ -1,0 +1,69 @@
+{
+ "domain": "poptarts.com",
+ "version": 1,
+ "notes": "Kellogg AEM site, no JSON-LD. 18 of 50 saved pages are /recipes/ pages with div.recipe-ingredients li[itemprop=recipeIngredient]; 32 are /products/ pages without div.recipe-ingredients, giving no rows. Recipe photo img[itemprop=image] in div.recipe-slider-aspect-ratio. Prep time, total time and servings in div.recipe-highlights. No author, no image credit, no cook time on sampled recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li[itemprop=recipeIngredient]"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail-overview h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-slider-aspect-ratio img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-slider-aspect-ratio img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-highlight--yield"
+   ],
+   "strip": "^\\s*SERVINGS\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-highlight--preptime"
+   ],
+   "strip": "^\\s*PREP TIME \\(MIN\\):\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-highlight--totaltime"
+   ],
+   "strip": "^\\s*TOTAL TIME \\(MIN\\):\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-highlight--cooktime"
+   ],
+   "strip": "^\\s*COOK TIME \\(MIN\\):\\s*"
+  }
+ }
+}

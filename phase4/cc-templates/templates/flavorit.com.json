@@ -1,0 +1,72 @@
+{
+ "domain": "flavorit.com",
+ "version": 1,
+ "notes": "Custom theme (nk_recipe_*). Ingredients in div.nk_recipe_ingredient: one section.ingredients-group per group with h4.ingredients-group-title, rows li.nk_ingred_flex (name + qty). Servings in h3.nk_ingred_title ('Ingredients for 4 servings:'). Single time in div.nk_recipe_cooking_time. Breadcrumb holds category and cuisine. Main photo in div.nk_recipe_thumbnail.",
+ "ingredients": {
+  "scope": [
+   "div.nk_recipe_ingredient"
+  ],
+  "rows": "li.nk_ingred_flex",
+  "headings": "h4.ingredients-group-title"
+ },
+ "method": {
+  "css": [
+   "div.nk_recipe_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.nk_recipe_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author-inline-block a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "a#show_recalc_menu"
+   ],
+   "strip": "^for\\s+",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.nk_recipe_cooking_time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.nk_recipe_thumbnail img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.nk_recipe_thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.nk_recipe_breadcrumb a:not(:-soup-contains('cuisine'))"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.nk_recipe_breadcrumb a:-soup-contains('cuisine')"
+   ],
+   "strip": "\\s+cuisine$"
+  }
+ }
+}

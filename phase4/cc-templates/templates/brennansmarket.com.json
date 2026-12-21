@@ -1,0 +1,55 @@
+{
+ "domain": "brennansmarket.com",
+ "version": 2,
+ "notes": "Shopify blog articles; no JSON-LD, no recipe plugin; recipe text is free-form inside div.rte. Two ingredient layouts: one <p> per row after the bold 'Ingredients' paragraph (most pages), or bare text lines split by <br> directly in div.rte (e.g. deviled-ham, 50-50-burger); a few pages put rows in one <p> with <br>. Rows end at a bold Adapted From / Description / Preparation / Directions / Instructions paragraph. Group headings are bold-only paragraphs (brats-with-cheese-sauce). Servings in a bold 'Serving Size:' paragraph on 124 of 145 tried recipe pages. Author line 'by ...' under the h1 on every page. Some pages show the photo as an img inside div.rte (champagne-fondue); else the article image is in og:image (cdn/shop/articles/, 89 of 793 pages); the rest carry only the site share card (social_media_share_wb.png), no recipe photo: image_url absent there, image_credit absent. Bare-text and mixed layouts (no <p> right after the Ingredients paragraph, or rows inside it) use the whole-div scope: the by-line block (div.article-title) starts a skipped group, the 'Ingredients' line resets it, a 'Description'/'Directions'/'Instructions'/'Method' line starts a skipped group.",
+ "ingredients": {
+  "scope": [
+   "div#shopify-section-article-template div.rte:not(:has(p:has(strong:-soup-contains('Ingredients')):has(br))):has(p:has(strong:-soup-contains('Ingredients')) + p)",
+   "div#shopify-section-article-template:has(div.rte > p strong:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p:has(strong:-soup-contains('Ingredients')) ~ p:not(:has(strong:-soup-contains('Adapted', 'dapted', 'Description', 'Preparation', 'Directions', 'Instructions', 'Method'))):not(p:has(strong:-soup-contains('Ingredients')) ~ p:has(strong:-soup-contains('Adapted', 'dapted', 'Description', 'Preparation', 'Directions', 'Instructions', 'Method')) ~ p), div.rte",
+  "headings": "p:has(strong:-soup-contains('Ingredients')) ~ p:has(strong, b, u):not(:-soup-contains-own('a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z','0','1','2','3','4','5','6','7','8','9','½','¼','¾')):not(:has(br)):not(:has(strong:-soup-contains('Adapted', 'dapted', 'Description', 'Preparation', 'Directions', 'Instructions', 'Method'))):not(p:has(strong:-soup-contains('Ingredients')) ~ p:has(strong:-soup-contains('Adapted', 'dapted', 'Description', 'Preparation', 'Directions', 'Instructions', 'Method')) ~ p), div.article-title",
+  "split_br": true,
+  "heading_regex": "^((?i:Description|Ingredients|Directions|Instructions|Method))\\s*:?$",
+  "skip_groups": "^(Description|Preparation|Directions|Instructions|Method)$|\\bby\\b",
+  "skip": "^(A ?dapted from|Description|Preparation|Directions|Instructions|Method|Serving Size|Ingredients|Tags)\\b|[a-z]{4,}\\.\\s+[A-Z][a-z]"
+ },
+ "method": {
+  "css": [
+   "div.rte p:has(strong:-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'))",
+   "div.rte p:has(strong:-soup-contains('Preparation', 'Directions', 'Instructions', 'Method')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-title__heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article-title p.article-title__text:-soup-contains('by ')"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.rte p:has(> strong:-soup-contains('Serving Size'))",
+    "div.rte > p > em:-soup-contains('Serves', 'Makes'):not(:-soup-contains('.'))"
+   ],
+   "strip": "^.*?Serving Size:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.rte img",
+    "meta[property=\"og:image\"][content*=\"/cdn/shop/articles/\"]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

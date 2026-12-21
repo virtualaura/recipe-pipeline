@@ -1,0 +1,60 @@
+{
+ "domain": "breyers.com",
+ "version": 1,
+ "notes": "Adobe AEM site. Ingredients are p elements in div.nonLoggedIn under h2 Ingredients, in a cmp-container with the nutrition accordion; Directions in a later block. Rows on 107 of 111 pages (3 listings, 1 brand page give none). No group headings on 0 of 111. No visible author on 111 of 111 (JSON-LD and nav only). Servings shown on 103 of 107. Nutrition table pushes Directions past the end-check window: end check unconfirmed on 107.",
+ "ingredients": {
+  "scope": [
+   "div.cmp-container:has(> div.text h2:-soup-contains('Ingredient')):has(> div.accordion)"
+  ],
+  "rows": "div.nonLoggedIn:has(> h2:-soup-contains('Ingredient')) p, div.nonLoggedIn:has(> h2:-soup-contains('Ingredient')) li",
+  "headings": "h3, h4, strong"
+ },
+ "method": {
+  "css": [
+   "div.nonLoggedIn:has(> h2:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.validServingSizes"
+   ],
+   "strip": "^\\s*Makes\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.prepTime"
+   ],
+   "strip": "^\\s*Prep time\\s*",
+   "drop": "^0+\\s*min$"
+  },
+  "cook_time": {
+   "css": [
+    "li.cookTime"
+   ],
+   "strip": "^\\s*Cook time\\s*",
+   "drop": "^0+\\s*min$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "/131398552\\.png$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

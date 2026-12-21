@@ -1,0 +1,88 @@
+{
+ "domain": "myheart.org.sg",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD. Recipe body is flat inside div.postdetailcontent: p 'Serves: ... <br> Time: ...' (or Prep time / Cooking time), optional p 'Recipe reproduced from ... with permission by Health Promotion Board, Singapore', p 'Ingredients' (some pages upper case), ul lists with p sub-headings between them, p 'Method', ol, then nutrients. 6 pages hold all ingredients in one p split at <br>. Author is the 'contributed by' line (112 of 148 try pages); no photo credit on any page ('Photo' credit text absent across 152 pages).",
+ "ingredients": {
+  "scope": [
+   "div.postdetailcontent"
+  ],
+  "rows": ":is(p, h2, h3, h4, h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ ul:not(:is(p, h2, h3, h4, h5):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ ul) > li, p:has(> strong:-soup-contains('Ingredients')):has(> br)",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients|INGREDIENTS)\\s*:?\\s*$",
+  "headings": ":is(p, h2, h3, h4, h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ :is(p, h2, h3, h4, h5):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Method')):not(:-soup-contains('METHOD')):not(:is(p, h2, h3, h4, h5):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ *), p:has(strong:-soup-contains('Ingredients')) span[style*='underline']"
+ },
+ "method": {
+  "css": [
+   "div.postdetailcontent ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pagetitle"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.postdetailcontent p:is(:-soup-contains('contributed by'), :-soup-contains('Contributed by'))"
+   ],
+   "strip": "^[\\s\\S]*?ontributed by\\s*|\\s*,[\\s\\S]*$|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.postdetailcontent p:-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?Serves\\s*:?\\s*|\\s*(?:\\||Time|Prep|Cook|Preparation)[\\s\\S]*$"
+  },
+  "total_time": {
+   "css": [
+    "div.postdetailcontent p:-soup-contains('Time:')"
+   ],
+   "strip": "^[\\s\\S]*?Time\\s*:\\s*|\\s*\\|[\\s\\S]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.postdetailcontent p:-soup-contains('Prep time')"
+   ],
+   "strip": "^[\\s\\S]*?Prep time\\s*:?\\s*|\\s*(?:\\||Cooking|Serves)[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.postdetailcontent p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^[\\s\\S]*?Cooking time\\s*:?\\s*|\\s*(?:\\||Recipe|Serves)[\\s\\S]*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.postdetailcontent p:is(:-soup-contains('with permission by'), :-soup-contains('courtesy of'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:with permission by|courtesy of)\\s*(?:the\\s+)?|,?\\s*\\d{4}\\s*\\.?\\s*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.postdetailcontent p:-soup-contains('Recipe Book')"
+   ],
+   "strip": "^[\\s\\S]*?reproduced from\\s*[“\"]?|[”\"]?\\s*Recipe Book[\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "div.gallerybox img",
+    "div.postdetailcontent img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.gallerybox img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

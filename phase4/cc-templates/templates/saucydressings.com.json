@@ -1,0 +1,61 @@
+{
+ "domain": "saucydressings.com",
+ "version": 2,
+ "notes": "WordPress custom theme, no JSON-LD, no recipe plugin (594 pages). Two layouts: div.recipe-block__container (h3 Ingredients, ul, optional p group heading, h3 Instructions, ol or ul) on 134 of 594 pages; else free post body (h2 'Recipe for ...', p Serves, h4 Ingredients, ul or bullet p with br, h4 Method, ol). 44 of 594 pages use '•' bullet paragraphs. Multi-recipe posts (crab apples) repeat ul blocks after a Method ol. No image credit on any page (count 'Photo'/'credit' 13 of 594, none a photo credit). Author from div.single-post__author 'By Clare'.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-block__container",
+   "div.article-body"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p):-soup-contains('ecipe','ngredients') ~ ul:not(:is(h3,h4,h5,p):-soup-contains('Method','Instructions','METHOD') + ul):not(:is(h3,h4):-soup-contains('Instructions') ~ ul) > li, :is(h2,h3,h4,h5,p):-soup-contains('ecipe','ngredients') ~ p:-soup-contains('•'):not(:is(h3,h4,h5,p):-soup-contains('Method','Instructions','METHOD') + p), div.recipe-block__container h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Instructions','Method') ~ p):not(:-soup-contains('•'))",
+  "headings": ":is(h2,h3,h4,h5,p):-soup-contains('ecipe','ngredients') ~ :is(p,h4,h5,h6):not(:-soup-contains('•','Method','Instructions','METHOD','Serves','Ingredients','INGREDIENTS')):has(+ ul, + p:-soup-contains('•'))",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recipe-block__container ol",
+   "div.article-body ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-post__header"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single-post__author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-block__serves",
+    "div.recipe-block__description:-soup-contains('Serves','Makes')",
+    "div.article-body > p:-soup-contains('Serves')",
+    "div.article-body p:-soup-contains('Serves')",
+    "div.article-body p:-soup-contains('Makes')"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "div.single-post__thumbnail img[alt]:not([alt=''])",
+    "div.article-body img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_url": {
+   "css": [
+    "div.single-post__thumbnail img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

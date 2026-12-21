@@ -1,0 +1,103 @@
+{
+ "domain": "loveandoliveoil.com",
+ "version": 1,
+ "notes": "loveandoliveoil.com: two card layouts on 69 saved pages. WP Recipe Maker card (div.wprm-recipe-ingredients-container, li.wprm-recipe-ingredient, groups .wprm-recipe-group-name) on 27 pages; older custom card div#recipe with div.ingredients holding li.ingredient rows (31 pages) or one <p> split at <br> (10 pages), group headings h3/h4 in the old card. 1 page (2009 cupcake event post) has no recipe card. Name: h2.wprm-recipe-name, else div.recipe-body h2[itemprop=name]. Author: the post byline 'by Lindsay Landis' (div.post-meta > a) on all article pages. Image credit: div.source 'All images and text (c) Lindsay Landis' on 68 of 68 recipe pages. Servings: WPRM yield custom field, old card header yield span, else the old card summary line 'Makes ...'. Source: WPRM custom field key-source, or the old summary link after 'Recipe from'/'adapted from'.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div#recipe div.ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li, p",
+  "headings": ".wprm-recipe-group-name, h3, h4",
+  "split_br": true,
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div#recipe div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "div.recipe-body h2[itemprop='name']",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article div.post-meta:has(> em:-soup-contains('by')) > a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-custom-field-key-yield",
+    "span.wprm-recipe-servings-with-unit",
+    "div.recipe-header div.post-meta-block span",
+    "div.recipe-body div.summary p:is(:-soup-contains('Makes'), :-soup-contains('Serves'), :-soup-contains('servings'))"
+   ],
+   "strip": "\\s*(?:Recipe|Adapted|Inspired)\\b.*$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time",
+    "div.recipe-body div.time p"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-custom-field-key-source a",
+    "div.recipe-body div.summary p:is(:-soup-contains('ecipe from'), :-soup-contains('dapted from')) a"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.recipe-header-image",
+    "div.recipe-body img[itemprop='image']",
+    "div.header-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.recipe-header-image",
+    "div.recipe-body img[itemprop='image']",
+    "div.header-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.source .wprm-recipe-author",
+    "div.source a[rel='author']"
+   ]
+  }
+ }
+}

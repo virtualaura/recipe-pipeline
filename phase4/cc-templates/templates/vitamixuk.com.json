@@ -1,0 +1,69 @@
+{
+ "domain": "vitamixuk.com",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD and no recipe plugin. Ingredients are p elements with <br> lines between h4 INGREDIENTS and h4 DIRECTIONS inside div.col-md-7.pr-xl-6. Title in h1, photo is img.wp-post-image.",
+ "ingredients": {
+  "scope": [
+   "div.col-md-7.pr-xl-6:has(> h4:-soup-contains('INGREDIENTS'))"
+  ],
+  "rows": "h4:-soup-contains('INGREDIENTS') ~ :is(p, ul, ol, h5, h6, h3):not(h4:-soup-contains('DIRECTIONS') ~ *), h4:-soup-contains('DIRECTIONS') ~ p:-soup-contains('Ingredients'):not(:-soup-contains('1.')), h4:-soup-contains('DIRECTIONS') ~ p:-soup-contains('Ingredients') + p:not(:-soup-contains('Directions')):not(:-soup-contains('1.'))",
+  "headings": "h4:-soup-contains('DIRECTIONS') ~ p:has(+ p:-soup-contains('Ingredients'):not(:-soup-contains('1.')))",
+  "skip": "^Ingredients:?$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.col-md-7.pr-xl-6 h4:-soup-contains('DIRECTIONS') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.container h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ":-soup-contains-own('Yield:') + *"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ":-soup-contains-own('Total Time:') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ":-soup-contains-own('Prep Time:') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ":-soup-contains-own('Cook Time:') + *"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

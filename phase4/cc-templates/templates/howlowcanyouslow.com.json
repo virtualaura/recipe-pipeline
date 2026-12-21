@@ -1,0 +1,67 @@
+{
+ "domain": "howlowcanyouslow.com",
+ "version": 1,
+ "notes": "BeTheme (mfn) page builder; no WPRM card rendered on 53 of 54 pages, no JSON-LD recipe. Ingredients are li in ul.list_check inside a div.column_attr (headed 'Ingredients' or 'What you will need'); group headings are h5 inside the ul or bare text between li. One page (maple-honey-habanero-wings) uses a plain ul under an 'Ingredients' span. No h1; name from og:title. Author from the 'Published by' byline.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe:has(li.wprm-recipe-ingredient)",
+   "div.mcb-section:has(ul.list_check)",
+   "div.column_attr:has(> p span:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.column_attr:has(ul.list_check) ul > li, div.column_attr:has(> p span:-soup-contains('Ingredients')) ul > li",
+  "headings": ".wprm-recipe-group-name, div.column_attr:has(ul.list_check) ul :is(h3, h4, h5, h6)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.column_attr:has(ol)",
+   "div.column_attr:has(p:-soup-contains('1.'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [
+    "span.vcard.author.post-author"
+   ],
+   "strip": "^Published by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.mcb-section div.image_wrapper img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.mcb-section div.image_wrapper img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

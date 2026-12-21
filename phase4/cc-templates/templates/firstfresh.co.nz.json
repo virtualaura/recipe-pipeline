@@ -1,0 +1,67 @@
+{
+ "domain": "firstfresh.co.nz",
+ "version": 1,
+ "notes": "57 pages, all recipes, no JSON-LD. Two layouts: multi-block (div.recipe-content-block per section with its own h2: Ingredients, extra group blocks such as Dressing, then Directions/Method; 49 pages) and single-block (one block whose h2 is the recipe title, ingredients as p rows split at br, then a p>strong 'Method' line; 8 pages). Rows stop at the Method block or the Method strong line. Group headings inside p>strong ('Orange syrup', 'Dressing') stay as untagged rows. No author element on the inspected pages; only the recipe source line is printed (author_name absent); div.recipe-source 'Recipe sourced from X' gives recipe_source; image is og:image 500x500 recipe photo, 57/57; no image credit.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content-col-inner"
+  ],
+  "rows": "div.recipe-content-block:not(:has(> h2:is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions')))) div.text-block-content > :is(p, ul > li, ol > li):not(:has(> strong:-soup-contains('Method'))):not(p:has(> strong:-soup-contains('Method')) ~ *):not(:-soup-contains('Variations:'))",
+  "headings": "div.recipe-content-block ~ div.recipe-content-block > h2:not(:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content-block:has(> h2:is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions'))) div.text-block-content",
+   "div.text-block-content > p:has(> strong:-soup-contains('Method')) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.page-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-info-list li:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-info-list li:-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-info-list li:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-source"
+   ],
+   "strip": "^\\s*Recipe sourced from\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

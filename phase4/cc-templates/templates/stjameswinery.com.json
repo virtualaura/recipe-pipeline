@@ -1,0 +1,60 @@
+{
+ "domain": "stjameswinery.com",
+ "version": 1,
+ "notes": "Elementor post content, no JSON-LD. Ingredient lines sit between an Ingredients heading and an Instructions or Directions heading, as ul li, one p per line, or one p with br. Headings are h3-h5, p strong, or plain p.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content > div.elementor-widget-container"
+  ],
+  "rows": ":is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ :is(ul,ol) > li:not(:is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Direction'),:-soup-contains('DIRECTION')) ~ :is(ul,ol) > li), :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ p:not(:is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Direction'),:-soup-contains('DIRECTION')) ~ p):not(:is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Direction'),:-soup-contains('DIRECTION'))), :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ div div:not(:has(div,h5,p))",
+  "headings": ":is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content > div.elementor-widget-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-aee0089 img",
+    "div.elementor-widget-theme-post-content > div.elementor-widget-container > p:first-child img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:-soup-contains('ecipe created by')"
+   ],
+   "strip": "^.*ecipe created by\\s+(?:mixologist\\s+)?",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:-soup-contains('servings'):-soup-contains('Makes')"
+   ],
+   "strip": "\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:-soup-contains('ecipe courtesy of')"
+   ],
+   "strip": "^.*ecipe courtesy of\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "domain": "jillhough.com",
+ "version": 1,
+ "notes": "WordPress theme attitude, no JSON-LD; microdata recipe card in div.entry-content: ul.ingredients > li.ingredient[itemprop=ingredients], p.yield[itemprop=recipeYield], h2.entry-title[itemprop=name]. 160 of 164 pages carry ul.ingredients; 4 are classes/contact/listing pages. Group headings are plain li.ingredient rows in capitals ('FOR THE CRUST') on 7 pages. No author element; site shown as Jill Silverman Hough in og:site_name.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul.ingredients > li.ingredient, [itemprop='recipeInstructions'] > p:-soup-contains('Makes', 'Serves') + p:has(br)",
+  "headings": "[itemprop='recipeInstructions'] > p:has(+ p:-soup-contains('Makes', 'Serves')):has(br) > :first-child",
+  "split_br": true,
+  "heading_regex": "^((?:FOR )?[A-Z][A-Z ,&'-]{2,}):?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content [itemprop='recipeInstructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.entry-title[itemprop='name']",
+    "h2.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h1#site-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p.yield[itemprop='recipeYield']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:-soup-contains('Photo courtesy of')"
+   ],
+   "strip": "^.*?Photo courtesy of\\s+(?:the\\s+)?|\\.?\\)?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('Adapted from'):-soup-contains('“')"
+   ],
+   "strip": "^[^“]*“\\s*|\\s*”.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "domain": "scotsburnmilk.ca",
+ "version": 1,
+ "notes": "Custom CMS (Saputo brand site). Ingredients in div.ingredients as ul > li, group headings as p/strong siblings of the ul. Prep, Total and Serving in div.recipe-intro div.recipe-summary li. Recipe photo in div.recipe-overview img (saputo.canto.com). Author shown only in JSON-LD/meta.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-intro div.ingredients",
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "headings": ":is(p,h3,h4,h5):not(:has(li))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-intro div.directions",
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.headline",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-intro div.recipe-summary li:-soup-contains('Serving')",
+    "div.recipe-summary li:-soup-contains('Serving')"
+   ],
+   "strip": "^\\s*Servings?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-intro div.recipe-summary li:-soup-contains('Prep')",
+    "div.recipe-summary li:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-intro div.recipe-summary li:-soup-contains('Total')",
+    "div.recipe-summary li:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-overview > img",
+    "div.recipe-overview img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-overview > img",
+    "div.recipe-overview img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

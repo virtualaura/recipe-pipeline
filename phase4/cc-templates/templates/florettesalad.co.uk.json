@@ -1,0 +1,61 @@
+{
+ "domain": "florettesalad.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in div.ingredients as p rows, ul li rows, or one ul of bullet text split at br. Group headings are p > strong. Photo is the background-image of div.banner > div.inner (248 of 248 pages). No author byline and no photo credit: no 'Recipe by', author class or credit marker on 245 of 248 pages; 'Poppy Cooks' appears only in meta description and body copy.",
+ "ingredients": {
+  "scope": [
+   "div.recipeMain div.ingredients"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child)), ul:not(:has(li))",
+  "headings": "p:has(> strong:only-child)",
+  "split_br": true,
+  "row_strip": "^[\\s•·\\-–*]+",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipeMain div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.banner h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.banner > div.inner[style*='url(']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.statCol p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.statCol p:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.statCol p:-soup-contains('Cooking')"
+   ],
+   "strip": "^\\s*Cooking\\s*"
+  }
+ }
+}

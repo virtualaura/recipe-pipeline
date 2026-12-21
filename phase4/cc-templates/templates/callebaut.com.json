@@ -1,0 +1,54 @@
+{
+ "domain": "callebaut.com",
+ "version": 1,
+ "notes": "Callebaut productdb recipe pages: each recipe has 1-6 parts (h3.productdb-recipe-part__title), each with an ingredients zone (h4 'Ingredients: <part>') of li > div.recipe-ingredient (quantity + product) and a directions zone. No listing pages in 150 tried. Banner photo img.recipe-page-banner__image on 144/150; the rest show no photo and no og:image. Author block (div.recipe-page-intro__author-block) on 113/150; servings under the 'Makes' info item on 59/150. Some rows have an empty div.recipe-ingredient-product (site omits the product name, e.g. 4 of 21 rows on hot-cross-muffin). Method names part preparations (ganache, caramel, custard) that are not ingredient rows. No image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.productdb-recipe-parts",
+   "main"
+  ],
+  "rows": "div.productdb-recipe-part-zone--ingredients div.recipe-ingredient",
+  "headings": "div.productdb-recipe-part-zone--ingredients h4.productdb-recipe-part-zone__title"
+ },
+ "method": {
+  "css": [
+   "div.productdb-recipe-part-zone--directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-page-intro__header-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-page-intro__author-block div.author-micro-teaser__name"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-page-intro__info-item:has(dt:-soup-contains('Makes')) div.recipe-page-intro__info-item-text"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-page-banner__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-page-banner__image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

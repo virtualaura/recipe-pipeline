@@ -1,0 +1,90 @@
+{
+ "domain": "dailydelish.us",
+ "version": 2,
+ "notes": "dailydelish.us: Astra WordPress posts, 848 pages, two layouts. 195 pages carry a WP Recipe Maker card (div.wprm-recipe-ingredients-container, groups .wprm-recipe-group-name on 64); the other 653 are legacy posts whose ingredients are div.entry-content > ul lists under p headings ('Ingredients:', 'Filling:'), method as p after the 'Directions:' p. Scope tries the WPRM container first, then entry-content. Author: span.posted-by span.author-name on 848 of 848. Photo: header img.wp-post-image on 847 of 848; one page has only an in-body photo. Servings, times, course and cuisine only in the WPRM card. No image credit on the page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > ul:not(p:-soup-contains('Directions:', 'Instructions:', 'Method:') ~ p:-soup-contains('. ') + ul):not(p:-soup-contains('Equipment') + ul) > li",
+  "headings": ".wprm-recipe-group-name, div.entry-content > p:has(+ ul):not(p:-soup-contains('Directions:', 'Instructions:', 'Method:') ~ p:-soup-contains('. ')):not(:-soup-contains('Equipment'))"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > p:-soup-contains('Directions') ~ p, div.entry-content > p:-soup-contains('Directions') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.posted-by span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "header.entry-header img.wp-post-image",
+    ".wprm-recipe-image img",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header.entry-header img.wp-post-image",
+    ".wprm-recipe-image img",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

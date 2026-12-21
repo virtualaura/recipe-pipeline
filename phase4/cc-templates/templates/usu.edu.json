@@ -1,0 +1,53 @@
+{
+ "domain": "usu.edu",
+ "version": 1,
+ "notes": "extension.usu.edu/nutrition: 52 saved pages, 43 recipe pages with a div.card holding h2 'Ingredients' and ul lists; optional groups as h3 (Toppings on mahi-mahi-tacos, Toppings (optional) on three-bean-and-beef-chili). Directions follow the card as siblings. 9 pages (8 nutrition/research articles, 1 news page) have no card and give no rows; research/hidden-vegetables holds 6 inline recipes with no card and is left at no rows. No visible byline on recipe pages (meta author 'Utah State University' only; the Carrie Durward box on mahi-mahi-tacos is a contact sidebar). No photo credits. Servings as 'Serves', 'Yield:' or 'Makes' on 33 of 43 pages; source as 'Adapted from'.",
+ "ingredients": {
+  "scope": [
+   "div.card div:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, p > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div.card:has(h2) ~ :is(ol, ul, p, h3)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.col-lg-9:has(div.card h2) :is(p,li,span):-soup-contains('Serves'):not(:has(:-soup-contains('Serves')))",
+    "div.col-lg-9:has(div.card h2) :is(p,li,span):-soup-contains('Yield:'):not(:has(:-soup-contains('Yield:')))",
+    "div.col-lg-9:has(div.card h2) :is(p,li,span):-soup-contains('Makes'):not(:has(:-soup-contains('Makes')))"
+   ],
+   "strip": "^.*?(?:Serves|Yield:|Makes)\\s*|\\s+(?:A|An|The|This|These)\\s.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.col-lg-9:has(div.card h2) p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|\\)?\\s*\\.?\\s*$",
+   "many": true
+  }
+ }
+}

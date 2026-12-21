@@ -1,0 +1,78 @@
+{
+ "domain": "greenlife-cookware.com",
+ "version": 1,
+ "notes": "Shopify blog, 90 pages, no JSON-LD. Ingredient column div.leftside: h2 then p blocks with one ingredient per br line, some bullet-prefixed. Group headings are colon-ended lines marked up as p > b, p > em or plain text in a br list, so heading_regex is used; the heading stays a row, tagged. Method in div.rightside. Times and servings in div.prep_info p. Servings on 85 of 90 pages. 'Written by', 'Posted by', class author, 'Photo by' and 'Photo:' count 0 of 90 pages. Featured image tag gives a 180px URL; meta og:image gives the article photo at full size. One page has 'Adapted from this recipe: URL'.",
+ "ingredients": {
+  "scope": [
+   "div.leftside"
+  ],
+  "rows": "p, li",
+  "heading_regex": "^([^\\d•].{0,60}):\\s*$",
+  "split_br": true,
+  "row_strip": "^\\s*[•·*-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.rightside"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/cdn/shop/articles/']",
+    "img.featured-image"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep_info p:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "img.featured-image"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep_info p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep_info p:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.prep_info p:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.rightside p:-soup-contains('Adapted from')"
+   ],
+   "strip": "^\\s*Adapted from(?:\\s+this recipe)?\\s*:?\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

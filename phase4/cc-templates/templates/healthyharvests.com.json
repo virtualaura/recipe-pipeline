@@ -1,0 +1,77 @@
+{
+ "domain": "healthyharvests.com",
+ "version": 1,
+ "notes": "Shopify blog. Three layouts: EasyRecipe card (div.easyrecipe or li.ingredient) inside div.rte[itemprop=articleBody]; plain article body with ul ingredient lists under an Ingredients heading, followed by Instructions, notes, tips and FAQ lists; PageFly pages (pf- classes, no articleBody).",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe",
+   "div.rte[itemprop=articleBody]",
+   "div.pf-c:has(ul):not(:has(div.pf-c ul))"
+  ],
+  "rows": "li.ingredient, :is(h2,h3,h4,h5,p:has(strong)):-soup-contains('Ingredient','INGREDIENT') + ul > li,ul:is(:is(h2,h3,h4,h5,p:has(strong)):-soup-contains('Ingredient','INGREDIENT') ~ ul):not(:is(h2,h3,h4,h5,p:has(strong)):-soup-contains('Ingredient','INGREDIENT') ~ :is(h2,h3,h4,h5,p:has(strong)):-soup-contains('Note','Instruction','Direction','How to','How To','Method','Tips','FAQ','Serving','Variation','Pairing','Swap','Substitut','Storage','Make Ahead','Why ','Preparation','Step') ~ ul) > li, p:has(br):is(:is(h2,h3,h4,h5):-soup-contains('Ingredient','INGREDIENT') ~ p):not(:is(h2,h3,h4,h5):-soup-contains('Ingredient','INGREDIENT') ~ :is(h2,h3,h4,h5):-soup-contains('Note','Instruction','Direction','How to','How To','Method','Tips','FAQ','Serving','Variation','Pairing','Swap','Substitut','Storage','Make Ahead','Why ','Preparation','Step') ~ p), div.rte:not(:has(:is(h2,h3,h4,h5,p:has(strong)):-soup-contains('Ingredient','INGREDIENT'))) ul > li, div.pf-c ul > li",
+  "headings": ":is(h2,h3,h4,h5,p:has(> strong)):has(+ ul):not(:-soup-contains('Ingredient','INGREDIENT','How to','How To')), :is(h2,h3,h4,h5,p:has(> strong)):has(+ ul):-soup-contains(' Ingredients'), .ERSSectionHead, li.ingredient-header",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe .ERSInstructions",
+   "div.rte[itemprop=articleBody] ol",
+   "div.pf-c ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.article__author"
+   ],
+   "strip": "^by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.rte[itemprop=articleBody] img",
+    "div.pf-c img[src*='/files/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rte[itemprop=articleBody] img",
+    "div.pf-c img[src*='/files/']"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe .ERSServes",
+    "div.easyrecipe [itemprop=recipeYield]"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=totalTime]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

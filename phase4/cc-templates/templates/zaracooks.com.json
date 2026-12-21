@@ -1,0 +1,78 @@
+{
+ "domain": "zaracooks.com",
+ "version": 1,
+ "notes": "Divi theme, no JSON-LD. Recipe is one text module div.et_pb_text_0 on body.single-recipes pages (281 of 291): intro paragraphs, an 'Ingredients'/'INGREDIENTS' heading (bold p or h2-h5), ul lists with optional bold 'For the ...:' group paragraphs (some nested as li > p + ul), or one p with br lines (some with the bold heading inside the same p), a 'Directions'/'Instructions' heading with ol, then Serving Information / Nutrition lists. First image in the module is a small title banner; the photo follows. 9 recipe_categories archive pages repeat recipe content and are excluded by body.single; /recipe/vegan/ has no recipe.",
+ "ingredients": {
+  "scope": [
+   "body.single div.et_pb_text_0 div.et_pb_text_inner"
+  ],
+  "rows": ":is(p:has(:is(strong,b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))), :is(h2,h3,h4,h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ ul:not(:is(p:has(:is(strong,b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))), :is(h2,h3,h4,h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ :is(p:has(:is(strong,b):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'))), :is(h2,h3,h4,h5):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'))) ~ ul) li:not(:has(ul)), :is(p:has(:is(strong,b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))), :is(h2,h3,h4,h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ p:has(br):not(:is(p:has(:is(strong,b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))), :is(h2,h3,h4,h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ :is(p:has(:is(strong,b):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'))), :is(h2,h3,h4,h5):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'))) ~ p), p:has(> :is(strong,b):first-child:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))):has(br)",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients|INGREDIENTS)\\s*:?\\s*$",
+  "heading_regex": "^\\s*((?:Ingredients )?[Ff]or (?:the )?[^:]{1,50}):\\s*$",
+  "row_strip": "^\\s*[•·]\\s*",
+  "headings": ":is(p:has(:is(strong,b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))), :is(h2,h3,h4,h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ :is(p,h3,h4,h5):has(strong):not(:has(br)):not(:is(p:has(:is(strong,b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))), :is(h2,h3,h4,h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ :is(p:has(:is(strong,b):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'))), :is(h2,h3,h4,h5):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'))) ~ *), :is(p:has(:is(strong,b):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))), :is(h2,h3,h4,h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ ul li > p:has(strong)"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_text_0 div.et_pb_text_inner > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.post-meta span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_text_0 li:-soup-contains('Servings')",
+    "div.et_pb_text_0 :is(p,h4,h5):has(> strong:is(:-soup-contains('Servings'), :-soup-contains('Yield')))"
+   ],
+   "strip": "^.*?(?:Servings|Yields?)\\s*:\\s*|\\s+(?:[A-Z][a-z]+ )?(?:Time|Cooking|Baking)\\s*:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.et_pb_text_0 li:-soup-contains('Prep Time')",
+    "div.et_pb_text_0 :is(p,h4,h5):has(> strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^.*?Prep Time\\s*:\\s*|\\s+(?:[A-Z][a-z]+ )?(?:Time|Cooking|Baking|Servings|Yields?)\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.et_pb_text_0 li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook(ing)? Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.et_pb_text_0 li:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_text_0 p:has(img) ~ p img",
+    "div.et_pb_text_0 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_pb_text_0 p:has(img) ~ p img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

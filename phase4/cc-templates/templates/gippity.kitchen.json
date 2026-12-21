@@ -1,0 +1,94 @@
+{
+ "domain": "gippity.kitchen",
+ "version": 1,
+ "notes": "Hugo blog, no JSON-LD; microdata recipe card section.recipe-card. Ingredients are li in section.instructions ul (span[itemprop=recipeIngredient] on most pages, plain li on some); group headings are h3/h4 in the ingredients part. Byline div.authors 'By Gippity Kitchen & Stephen Young'. Overview spans: prep/cook/total time, servings, cuisine, course.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-card"
+  ],
+  "rows": "section.instructions ul:not(ol ~ ul) li:not(:has(ul))",
+  "headings": "article:has(section.recipe-card ~ section.recipe-card) section.recipe-card h2.recipe-name, section.instructions h4, section.instructions li:has(> ul) > strong",
+  "skip_groups": "^\\s*(Tips?|Notes?|Cooking Tips|Serving Suggestions?|Variations?)\\b"
+ },
+ "method": {
+  "css": [
+   "section.recipe-card section.instructions ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=headline]",
+    "h2.recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header#greeting div.authors span[itemprop=name]",
+    "header#greeting address.author span[itemprop=name]"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.servings span.value[itemprop=recipeYield]",
+    "span.value[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.prep-time"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cook-time"
+   ],
+   "strip": "^Cook\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.total-time"
+   ],
+   "strip": "^Total\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.value[itemprop=recipeCuisine]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.value[itemprop=recipeCategory]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='final-full']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "*:has(> picture img[src*='final-full']) ~ *:-soup-contains-own('Photo by')"
+   ],
+   "strip": "^\\s*Photo by\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

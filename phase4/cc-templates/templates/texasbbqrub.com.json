@@ -1,0 +1,55 @@
+{
+ "domain": "texasbbqrub.com",
+ "version": 1,
+ "notes": "Custom Next.js site, 51 saved pages, 50 recipes plus 1 non-recipe page (/secrets-revealed). Ingredients are li in ul.recipe-ingredients-list inside div.recipe-ingredients; no group headings on 51 of 51 pages. On some pages (classic-bbq-coleslaw) one li holds three ingredients run together in the source text; kept as printed. Hero p.hero-overlay-text holds 'time · servings' (27 pages), time only or servings only (6 pages); 1 page has p.recipe-output ('Makes approximately 4 quarts'); 17 pages show no yield. No recipe photo: the only img elements are rub product bottles in div.product-callout, and og:image is a per-rub brand card; hero has no img on 51 of 51. No visible byline on 51 of 51 pages (only meta author 'TexasBBQRub'), so author is absent.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-detail div.recipe-ingredients"
+  ],
+  "rows": "ul.recipe-ingredients-list li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions",
+   "section.recipe-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-detail h1.hero-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe-detail p.hero-overlay-text",
+    "article.recipe-detail p.recipe-output"
+   ],
+   "strip": "^.*·\\s*",
+   "drop": "^[\\d\\s\\-–.+/]+(?:hours?|hrs?|minutes?|mins?)\\b.*$"
+  },
+  "total_time": {
+   "css": [
+    "article.recipe-detail p.hero-overlay-text"
+   ],
+   "strip": "\\s*·.*$",
+   "drop": "^(?!.*\\b(?:hours?|hrs?|hr|minutes?|mins?)\\b).*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

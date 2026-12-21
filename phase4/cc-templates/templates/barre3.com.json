@@ -1,0 +1,84 @@
+{
+ "domain": "barre3.com",
+ "version": 1,
+ "notes": "WordPress theme without JSON-LD (0 of 221 pages). Recipe card is aside.column-right: title div.text-title--small.visible-print, photo div.image-box img (default-recipe.jpg placeholder on part of the pages), ingredients p elements in div.ingredients-box, method div.instuructions-box (site spelling). Servings and time are span.time-display blocks 'MAKES n SERVINGS' and 'TAKES n MINUTES'. Origin printed in the intro as 'Recipe courtesy of ...' (142 of 221 pages). No author byline.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-box"
+  ],
+  "rows": "p"
+ },
+ "method": {
+  "css": [
+   "div.instuructions-box"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "aside.column-right div.text-title--small.visible-print",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+barre3$"
+  },
+  "image_url": {
+   "css": [
+    "aside.column-right div.image-box img:not([src*='default-recipe'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "aside.column-right div.image-box img:not([src*='default-recipe'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "*:has(> span.time-display):-soup-contains('SERV') > span.time-display",
+    "*:has(> span.time-display):-soup-contains('MAKES') > span.time-display"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "*:has(> span.time-display):-soup-contains('TAKES')"
+   ],
+   "strip": "^TAKES\\s+"
+  },
+  "meal_type": {
+   "css": [
+    "div.post-meta-mobile"
+   ],
+   "strip": "^.*?MEAL TYPE:\\s*|\\s*(?:SEASON|DIETARY RESTRICTION):.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "aside.column-right p.b3_recipe_body:-soup-contains('courtesy of')"
+   ],
+   "strip": "^[\\s\\S]*?courtesy of\\s+(?:chef\\s+)?|\\s*,[\\s\\S]*$|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "aside.column-right p.b3_recipe_body:-soup-contains('photo courtesy of')"
+   ],
+   "strip": "^[\\s\\S]*?photo courtesy of\\s+|\\s*,[\\s\\S]*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "aside.column-right p.b3_recipe_body:-soup-contains('from the book')"
+   ],
+   "strip": "^[\\s\\S]*?from the book\\s+|\\s+by\\s[\\s\\S]*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

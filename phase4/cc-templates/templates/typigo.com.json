@@ -1,0 +1,50 @@
+{
+ "domain": "typigo.com",
+ "version": 1,
+ "notes": "YOOtheme site, Italian and /en/ pages, no Recipe JSON-LD in the HTML body. Recipe text in div.uk-panel.uk-margin under main#tm-main. The ingredient list is the ul right after a heading containing 'ngredient': h3 on 35 of 50 sampled pages, h2 on about 11 (emoji-styled newer pages, after a 'Recipe' h2), p>strong 'Ingredients:' on 3, h3 inside a pasted div.markdown block on 1, h1 'Ingredients' + h3 'Serves 1' + bullet paragraphs on 1. Later uls (variants, related links, 'Key ingredient' summary lists) are not taken. No author, no image credit shown on 50 of 50 sampled pages; servings only inside the ingredient heading.",
+ "ingredients": {
+  "scope": [
+   "main#tm-main"
+  ],
+  "rows": ":is(h1, h2, h3, h4, p:has(> strong)):-soup-contains('ngredient') + ul > li, h1:-soup-contains('ngredient') + h3 + ul > li, h1:-soup-contains('ngredient') + h3 ~ p:-soup-contains('•'):not(h1:-soup-contains('ngredient') ~ h1 ~ p)",
+  "split_br": true,
+  "continuation": "^\\((?!Optional)",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "main#tm-main div.uk-panel.uk-margin"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.uk-margin-remove-bottom"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "picture img.el-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.uk-panel.uk-margin li:is(:-soup-contains('Serves:'), :-soup-contains('Servings:'))",
+    "div.uk-panel.uk-margin :is(h2, h3):is(:-soup-contains('Ingredients'), :-soup-contains('Ingredienti'))",
+    "div.uk-panel.uk-margin h3:-soup-contains('Serves')"
+   ],
+   "strip": "^\\W*(?:Ingredient[ie]?s?|Serves|Servings)\\s*:?\\s*",
+   "drop": "^$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

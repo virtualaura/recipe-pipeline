@@ -1,0 +1,64 @@
+{
+ "domain": "evakitchen.pk",
+ "version": 1,
+ "notes": "Airkit WordPress recipe theme, no JSON-LD. Ingredients are span.recipe-ing-text in div#recipe-ingredients-english ul.recipe-checklist; related-recipe cards carry hidden span[itemprop=recipeIngredient] outside it. Recipe photo is lazy-loaded: src is lazy-placeholder, real URL in data-original of div.featured-image img. Author byline span.author-name shows 'manager'.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients-english"
+  ],
+  "rows": "span.recipe-ing-text"
+ },
+ "method": {
+  "css": [
+   "div.recipe-step-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-recipe-title"
+   ],
+   "strip": "^\\d+\\s*-\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-info li.entry-meta-author span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info span.count-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img[data-original]"
+   ],
+   "take": "attr:data-original",
+   "drop": "lazy-placeholder",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img[data-original]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-addons time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-info ul.recipe-categories a[itemprop=recipeCategory]"
+   ],
+   "many": true
+  }
+ }
+}

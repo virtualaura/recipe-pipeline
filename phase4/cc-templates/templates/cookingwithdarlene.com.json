@@ -1,0 +1,73 @@
+{
+ "domain": "cookingwithdarlene.com",
+ "version": 1,
+ "notes": "Custom site, no recipe plugin. Recipe card is section#recipe: div.ingredient-group blocks with an h4 group heading and ul.ingredients-list li span.ingredient-text rows; the article body also has an intro ingredient explainer list (ul#paragraph-5) that is not taken. Info grid div.info-grid shows Prep/Cook/Total/Servings. Author in div.recipe-meta (Darlene Bennett on 4 of 4 inspected pages). Hero photo is the first figure.pin-wrapper img in article.article.",
+ "ingredients": {
+  "scope": [
+   "section#recipe div.ingredients-compact"
+  ],
+  "rows": "li.ingredient-item span.ingredient-text",
+  "headings": "div.ingredient-group > h4"
+ },
+ "method": {
+  "css": [
+   "section#recipe [class*=step]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.landing__title",
+    "h2.recipe-compact__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta__author-date a.recipe-meta__link"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.info-grid > *:has(> :-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.info-grid > *:has(> :-soup-contains('Prep'))"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.info-grid > *:has(> :-soup-contains('Cook'))"
+   ],
+   "strip": "^\\s*Cook\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.info-grid > *:has(> :-soup-contains('Total'))"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-avatar img"
+   ],
+   "take": "attr:src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.article > figure.pin-wrapper img",
+    "div.recipe-avatar img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

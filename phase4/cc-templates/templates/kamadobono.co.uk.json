@@ -1,0 +1,56 @@
+{
+ "domain": "kamadobono.co.uk",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD. Recipe card section.recipe-content; ingredients in div.ingridients div.content as li or p rows, group headings as p, li>strong or lines ending in ':'; some li hold several lines split by <br>; method in the second div.content. div.recipe-info items: time, servings, difficulty. No author or image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-content div.ingridients"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^(?:Ingredients\\s+)?(.{2,60}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.recipe-content div.ingridients ~ div div.content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-content img[src*='/uploads/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-content img[src*='/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "section.recipe-content div.recipe-info div.item:nth-of-type(2)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.recipe-content div.recipe-info div.item.time"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

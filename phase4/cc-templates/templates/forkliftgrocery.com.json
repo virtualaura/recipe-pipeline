@@ -1,0 +1,62 @@
+{
+ "domain": "forkliftgrocery.com",
+ "version": 1,
+ "notes": "Nugget Markets recipe pages with microdata, no JSON-LD. Each li[itemprop=recipeIngredient] repeats the row in three unit spans; span.by-volume is taken. Group headings are h4 between ul lists. img[itemprop=image] absent on 2 recipe pages (whole-wheat-levain) and 3 category listings of 741. No author or photo credit shown (itemprop=author on 0 of 741 pages). Times carry an ISO suffix (PT...) that is stripped.",
+ "ingredients": {
+  "scope": [
+   "section#main div:has(> ul > li[itemprop=recipeIngredient])"
+  ],
+  "rows": "li[itemprop=recipeIngredient] span.by-volume",
+  "headings": "h4, h5, ul > li:not([itemprop])"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "dd[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "dt:-soup-contains('Prep time') + dd"
+   ],
+   "strip": "\\s*PT\\S*$"
+  },
+  "cook_time": {
+   "css": [
+    "dt:-soup-contains('Cook time') + dd"
+   ],
+   "strip": "\\s*PT\\S*$"
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

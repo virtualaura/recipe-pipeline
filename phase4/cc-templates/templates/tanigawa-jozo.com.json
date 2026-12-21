@@ -1,0 +1,55 @@
+{
+ "domain": "tanigawa-jozo.com",
+ "version": 1,
+ "notes": "Japanese maker site, 103 saved pages, 102 recipe pages and the /recipes/ listing. No JSON-LD. Ingredients are tables on 84 pages (name and amount cells; recipe-f51 holds name and amount in one cell, two per table row; recipe-f118 uses figure.wp-block-table outside div.pad_20 and an ol method), and br-separated lines in div.pad_20 on 18 pages (marker counts on 103 pages). split_br splits table rows at source lines, continuation rejoins amount cells. Letter markers A and B in front of a row are removed. Markers 監修, 協力, 撮影 and 調理時間 have 0 hits on 103 pages. No author byline was seen on the sampled pages; the meta author tag is not shown on the page. Servings are absent on 24 of 102 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.the-content div.pad_20 table",
+   "div.the-content"
+  ],
+  "rows": "tr, div.pad_20",
+  "split_br": true,
+  "continuation": "^(?!.*[。])(?:[0-9０-９½¼¾]|約|各|大さじ|小さじ|カップ|少々|少量|少し|適量|適宜|たっぷり|半分|ひとかけ|ひとつまみ|ひとつかみ|ひとにぎり|お好み)",
+  "heading_regex": "^(?:[●■◆◎○]\\s*|【)(.+?)】?$",
+  "skip": "。\\s*$|(?:し|れ|り|き|け|せ|え|み|め|ぎ|ち|て)ます\\s*$|^※|^[A-DＡ-Ｄ][.．]?$",
+  "row_strip": "^[A-DＡ-Ｄ](?![A-Za-z])[\\s.．]*"
+ },
+ "method": {
+  "css": [
+   "div.the-content ul.cooking",
+   "div.the-content ol:not([itemscope])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.the-content div.breadcrumb li:last-child span"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.the-content img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.the-content h3 span[style*='font-size']",
+    "div.the-content h3:-soup-contains('人分')"
+   ],
+   "strip": "^.*[（(]\\s*|\\s*[）)].*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

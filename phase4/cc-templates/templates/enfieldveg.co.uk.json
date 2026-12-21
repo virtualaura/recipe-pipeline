@@ -1,0 +1,60 @@
+{
+ "domain": "enfieldveg.co.uk",
+ "version": 1,
+ "notes": "MUI site, no JSON-LD on 156 of 156 pages. Two div.mui-1serysv boxes per page: the first grid column holds intro prose plus ingredients (br lines inside a p, or a ul after 'Ingredients:'), the second holds the method. Group headings are 'For the x:' lines. Recipe photo is img[alt^='Image of'] on 139 of 156 pages; the rest show only logos and /images/placeholder.jpg. Serves/Cooking Time blocks (h2 + h5) on 125 of 156 pages. No byline or photo credit on the page; sources are named only in intro prose.",
+ "ingredients": {
+  "scope": [
+   "div.MuiGrid-grid-md-6:first-child div.mui-1serysv"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "^(?:main\\s+|the\\s+)?ingredients\\s*:?\\s*(?:\\([^)]*\\))?\\s*$|^(?=.{60,})(?![\\d½¼¾⅓⅔·•*\\-])(?:.*[.!?]\\s+[A-Z(‘'\"]|.*\\b(?:i|we|you|recipe|this|it's|is|are|was)\\b.*[.!?]\\W*$)|^(?![\\d½¼¾⅓⅔·•*\\-])(?=.{25,}).*\\b(?:recipe|we|i)\\b.*[.!]\\s*$",
+  "heading_regex": "^(?![Ii]ngredients\\b)(?![^:]*\\b[Ii]ngredients\\s*:)([A-Za-z][^:.]{0,40}):\\s*(?:\\([^)]*\\))?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.MuiGrid-grid-md-6:last-child div.mui-1serysv"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "attr:src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div:has(> h2:-soup-contains('Serves')) > h5"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> h2:-soup-contains('Cooking Time')) > h5"
+   ],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

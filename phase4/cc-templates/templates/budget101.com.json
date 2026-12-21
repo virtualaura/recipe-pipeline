@@ -1,0 +1,92 @@
+{
+ "domain": "budget101.com",
+ "version": 4,
+ "notes": "1022 pages, GeneratePress posts. WPRM card on 176 pages (count of wprm-recipe-ingredient); 846 pages are free text in div.entry-content: ingredient lists are <p> blocks split by <br>, usually after a 'You'll Need:' line, often several groups under h2/h3; 80 pages repeat the recipe in div.print-only (preferred scope). Single-line <p> ingredients outside <br> blocks are not captured. Featured photo div.featured-image on most pages; 32 of 149 tried pages show no recipe photo. Author: meta author Melissa Burnell, shown in the author box on every page. Servings and times only in WPRM cards. No photo credits.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.print-only",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p:has(br):not(div.b101-embed-box p), ul:not(.wp-show-posts *) > li",
+  "headings": "div.wprm-recipe-group-name, h2, h3, h4",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Z][^:.\\d]{1,40}?)\\s*:\\s*$",
+  "row_strip": "^\\s*▢\\s*",
+  "skip": "^(Copy the code above|Recipe by |💚|©|This post may contain)"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.print-only",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ld:author.name",
+    "span.byline span.author-name",
+    ".author-box p strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.entry-content p:-soup-contains-own('Makes ')",
+    "div.entry-content p:-soup-contains-own('Yield')"
+   ],
+   "drop": "^(?!\\(?\\s*(?:Makes|Yield)\\b|\\d).*|^.{70,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe span.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe span.wprm-recipe-cook_time"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2}|0 minutes)$"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe span.wprm-recipe-total_time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img[itemprop=image]",
+    "div.entry-content p img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img[itemprop=image]",
+    "div.b101-embed-box img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

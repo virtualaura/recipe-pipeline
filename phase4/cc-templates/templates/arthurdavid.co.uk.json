@@ -1,0 +1,76 @@
+{
+ "domain": "arthurdavid.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme arthurdavid-v2, no JSON-LD on 111 pages. Recipe body in div.recipe-col__large: ingredients as <p> with <br> lines or ul > li, method as ol > li or <p> after a 'Method:' heading. Group headings are h1-h6 inside the column (Jaconde Ingredients:, Method:) or bold 'Cake:' lines inside the <p> (heading_regex). Prep/cook time and Serves in div.recipe-col__small; Serves on 71 of 110 recipe pages. No author or image credit shown (count: no author/Photo markers on 111 pages). 'Recipe by <site>' on 2 pages is captured as recipe_source. 1 product page (our-products/cheese-fine-dairy) gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-col__large"
+  ],
+  "rows": ":is(p, ul > li)",
+  "headings": ":is(h1, h2, h3, h4, h5, h6)",
+  "skip_groups": "(?i)^\\s*(?:method|instructions|directions|to assemble|step\\s*\\d+)\\b",
+  "skip": "(?i)^\\s*(?:method|instructions|directions|ingredients)\\s*:?\\s*$",
+  "split_br": true,
+  "heading_regex": "^(?:For (?:the )?)?([A-Z][^\\d:]{1,40})\\s*:$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-col__large ol",
+   "div.recipe-col__large"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main:has(section.recipe-single) section.page-hero h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-single__image-hero img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-single__image-hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-col__small :-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-col__small :-soup-contains('Preparation time')"
+   ],
+   "strip": "^Preparation time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-col__small :-soup-contains('Cooking time')"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    ":is(p, li, span, div, h1, h2, h3, h4, h5):-soup-contains('Recipe by'):not(:has(:-soup-contains('Recipe by')))"
+   ],
+   "strip": "^.*?Recipe by\\s*",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

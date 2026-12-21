@@ -1,0 +1,78 @@
+{
+ "domain": "therustikoven.com",
+ "version": 1,
+ "notes": "Drupal recipe nodes, no JSON-LD on 90 of 90 pages. Ingredient list is div.field--name-field-ingredients ul li. h1 is the constant 'Recipes'; the recipe name is in div.color-block h2. No author, credit, source or book on 90 of 90 pages by marker count.",
+ "ingredients": {
+  "scope": [
+   "div.col.ingredients div.field--name-field-ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.col.directions div.field"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail div.color-block h2 span"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-detail img[src*='/sites/default/files/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-detail img[src*='/sites/default/files/']"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:&lt;empty&gt;|<empty>)$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field--name-field-servings .field__item"
+   ],
+   "drop": "^-\\d+$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-detail div:has(> div.field--name-field-prep-time)"
+   ],
+   "strip": "^\\|?\\s*Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-detail div:has(> div.field--name-field-total-time)"
+   ],
+   "strip": "^\\|?\\s*Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

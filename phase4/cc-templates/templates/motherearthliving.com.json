@@ -1,0 +1,58 @@
+{
+ "domain": "motherearthliving.com",
+ "version": 1,
+ "notes": "281 saved pages, no JSON-LD. Two layouts: 145 pages carry div#ingredient_list (li rows, h3 group headings, div.photo_credit); 125 pages are prose inside article#article_content with an Ingredients h2/h3/h4 (or p>strong) followed by ul, group headings as p>strong, h3 or h4, sub-recipes as h2 + h3 'Ingredients'; 11 pages have no 'Ingredients' word (h2 recipe name + ul, e.g. frozen-vegan-ice-cream). Byline span 'By <a href=/contributors/...>' on 145 of 272 recipe pages. Servings only as prose p 'Yield/Serves/Makes' (69 of 272). No JSON-LD times, cuisine or category.",
+ "ingredients": {
+  "scope": [
+   "div#ingredient_list",
+   "article#article_content"
+  ],
+  "rows": "div#ingredient_list li:not(:has(li)),article > ul:is(:is(h2,h3,h4,p:has(> strong:-soup-contains('Ingredients'))):is([id^='ingredients'],:-soup-contains('Ingredients')) + ul, :is(h2,h3,h4,p:has(> strong:-soup-contains('Ingredients'))):is([id^='ingredients'],:-soup-contains('Ingredients')) ~ :is(h3,h4,p:has(> strong:only-child)):not(:-soup-contains('irections'),:-soup-contains('nstructions'),:-soup-contains('Equipment'),:-soup-contains('Method')) + ul) > li, article > p:is(:is(h2,h3,h4,p:has(> strong:-soup-contains('Ingredients'))):is([id^='ingredients'],:-soup-contains('Ingredients')) + p):-soup-contains('•'), article:not(:has(:-soup-contains('Ingredients'))) > h2 + ul:not(:has(a)) > li",
+  "headings": "article > :is(h3,h4,p:has(> strong:only-child)):is(:is(h2,h3,h4,p):is([id^='ingredients'],:-soup-contains('Ingredients')) ~ *):not([id^='ingredients'],:-soup-contains('Ingredients'),:-soup-contains('irections'),:-soup-contains('nstructions'),:-soup-contains('Equipment'),:-soup-contains('Method')):has(+ ul), article > :is(h2,h3):is(:is(h2,h3,h4):is([id^='ingredients'],:-soup-contains('Ingredients')) ~ *):has(+ :is(h3,h4):is([id^='ingredients'],:-soup-contains('Ingredients'))), article:not(:has(:-soup-contains('Ingredients'))) > h2:has(+ ul:not(:has(a))), div#ingredient_list h3",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "article :is(h2,h3,h4,p):is([id^='directions'],[id^='instructions'],:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ :is(ol,p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "div.single_article_image_wide img",
+    "div.slideshow_container img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [
+    "div.photo_credit",
+    "article#article_content > p:-soup-contains('Photo'):has(~ :is(h2,h3)[id^='ingredients'])"
+   ],
+   "strip": "^\\s*(?:Photos?\\s*(?:by|courtesy of|:)|by)\\s*:?\\s*",
+   "drop": "^.{80,}$"
+  },
+  "author_name": {
+   "css": [
+    "div.left-break-after span:-soup-contains('By ') > a[href*='/contributors/']"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "article > p:-soup-contains('Yield')",
+    "article > p:-soup-contains('Serves')",
+    "article > p:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*(?:Yields?\\s*:?|Serves|Makes)\\s*|\\.\\s*$",
+   "drop": "^.{40,}$"
+  }
+ }
+}

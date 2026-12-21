@@ -1,0 +1,90 @@
+{
+ "domain": "4viralart.com",
+ "version": 1,
+ "notes": "4viralart.com: Elementor post body plus a WP Recipe Maker card on 60 of 64 pages; 4 pages have no card, only the post body (h2 'Ingredients' then ul, or h3 group headings with one ul each, e.g. hamburger-steaks with 3 groups). Card rows li.wprm-recipe-ingredient are used before the body list; no WPRM group names on any page. Name: .wprm-recipe-name, fallback og:title without the trailing ' -'. Image: card image (150x150 thumb, take img gives the full PNG), fallback the post hero div.elementor-element-963acdf img (64 of 64 filled). Author 'Janet Miller' in the card on 60 of 64; the 4 no-card pages print her only in a sidebar bio, so author and servings are unmatched there. No image credit, source or book seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.elementor-widget-theme-post-content:has(> h2:-soup-contains('Ingredients') ~ ul)"
+  ],
+  "rows": "li.wprm-recipe-ingredient, h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Ingredients') ~ h2 ~ ul) > li",
+  "headings": ".wprm-recipe-group-name, h2:-soup-contains('Ingredients') ~ h3:not(h2:-soup-contains('Ingredients') ~ h2 ~ h3)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.elementor-widget-theme-post-content h2:-soup-contains('Instructions') + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-name",
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s*$"
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-servings-with-unit",
+    ".wprm-recipe-container span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-container .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-container .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-container .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img",
+    "div.elementor-element-963acdf img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

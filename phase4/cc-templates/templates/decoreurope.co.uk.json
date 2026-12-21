@@ -1,0 +1,63 @@
+{
+ "domain": "decoreurope.co.uk",
+ "version": 1,
+ "notes": "Shopify blog; recipe text in div.wysiwyg--article. Most pages: ingredient ul lists with group labels as p/h4 directly before each ul, method in ol. A few pages have no ul li and list ingredients as p lines (some with bullet characters) after an 'Ingredients' label, method after a 'Method'/'Recipe' label or an ol. No JSON-LD; no author shown. Photos are cdn.accentuate.cloud img inside the article; og:image is a broken relative URL.",
+ "ingredients": {
+  "scope": [
+   "div.wysiwyg--article"
+  ],
+  "rows": "div.wysiwyg--article:has(ul > li) ul > li, div.wysiwyg--article:not(:has(ul > li)) > p:-soup-contains('Ingredients'), div.wysiwyg--article:not(:has(ul > li)) > p:is(:-soup-contains('•'), :-soup-contains('●')), div.wysiwyg--article:not(:has(ul > li)) > :is(p,h2,h3,h4,h5):-soup-contains('Ingredients') ~ p:not(:is(p,h2,h3,h4,h5):is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p, :is(h2,h3,h4,h5):-soup-contains('Recipe') ~ p, ol ~ p)",
+  "headings": "div.wysiwyg--article:has(ul > li) > :is(p,h3,h4,h5):has(+ ul), div.wysiwyg--article:not(:has(ul > li)) > :is(h3,h4,h5)",
+  "skip": "^\\s*(?:Ingredients|Method|Instructions|Directions|Servings?|Serves|Makes|Cooking time|Prep(?:aration)? time)\\b.*$",
+  "row_strip": "^\\s*[•●·]\\s*",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.wysiwyg--article ol",
+   "div.wysiwyg--article"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s*\\|\\s*D[ée]cor UK\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.wysiwyg--article img[src*='accentuate']",
+    "div.wysiwyg--article img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wysiwyg--article > p:-soup-contains('Servings')",
+    "div.wysiwyg--article > p:-soup-contains('Serves')",
+    "div.wysiwyg--article > p:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*(?:Servings|Serves|Serving|Makes)\\s*:?\\s*|\\s*Ingredients\\b.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.wysiwyg--article > p:-soup-contains('ooking time')"
+   ],
+   "strip": "^\\s*Cooking time\\s*:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

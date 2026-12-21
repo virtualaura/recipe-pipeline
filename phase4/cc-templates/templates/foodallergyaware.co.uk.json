@@ -1,0 +1,61 @@
+{
+ "domain": "foodallergyaware.co.uk",
+ "version": 1,
+ "notes": "Elementor posts, 62 pages, no JSON-LD. Ingredients sit in the content widget div.elementor-element-0d87039: ul > li lists on 55 pages, '·'-prefixed p lines on 1, plain p lines on 2 (peach salad, buffalo cauliflower); WPRM ingredient card on 6 pages (toad-in-the-hole puts all lines in one li split at br). Group headings are bold p's ('Ingredients – Serves 2', 'Cake') or WPRM h4. Some method steps are ul lists inside numbered sections (cod-tacos, trout) and are captured as rows. Allergen tick-box table follows the method; dropped via skip_groups. No author byline or image credit on 62 of 62 pages; 'Serves' on 7 of 62. Contributor sentence ('supplied by', 'has provided this recipe') goes to recipe_source. og:image on 50 of 62; fallback is the first non-logo content image.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.elementor-element-0d87039 div.elementor-widget-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul > li, p:-soup-contains('·'), div.elementor-widget-container:not(:has(ul > li, p:-soup-contains('·'), li.wprm-recipe-ingredient)) p:not(:has(> strong, > b))",
+  "skip_groups": "^\\s*(?:Method|Instructions|Directions|Celery|Molluscs|Sesame|[☐☒])",
+  "heading_regex": "^([^:]{2,40}):\\s*$",
+  "skip": "(?i)^[☐☒\\s]+$|\\b(?:has provided this recipe|has been (?:supplied|provided) by)\\b|^(?:Facebook|Twitter|Instagram)\\s*:",
+  "headings": "h4.wprm-recipe-group-name, p:not(:-soup-contains('·')):has(> strong, > b, > span strong, > span b), h2, h3, h4",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.elementor-element-0d87039 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-element-0d87039 p:is(:-soup-contains('supplied by'), :-soup-contains('recipe comes from'), :-soup-contains('provided by'), :-soup-contains('has provided this recipe'), :-soup-contains('recipe from'), :-soup-contains('recipe is by'))"
+   ],
+   "strip": "^.*?\\b(?:supplied by|comes from|provided by|recipe from|recipe is by)\\s+(?:the\\s+)?|\\s*(?:[,.(“\"!]|\\s–\\s).*$|\\s+(?:has|author|known|aimed|for|who|which|and is|at)\\b.*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.elementor-element-0d87039 :is(p,h2,h3,h4,strong):-soup-contains('Ingredients'):-soup-contains('Serves')"
+   ],
+   "strip": "^.*?\\bServes\\s*[:\\-–]?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.elementor-element-0d87039 img:not([src*='logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

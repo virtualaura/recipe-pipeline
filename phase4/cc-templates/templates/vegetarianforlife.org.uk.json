@@ -1,0 +1,53 @@
+{
+ "domain": "vegetarianforlife.org.uk",
+ "version": 1,
+ "notes": "Microdata recipe pages, no JSON-LD. Ingredients are li[itemprop=ingredients] in several ul lists inside one div after h2 'Ingredients'; group headings are h4 in that div (trifle: 3). Method in [itemprop=recipeInstructions]. Photo img[itemprop=image] under /images/. Servings in span[itemprop=recipeYield] prefixed 'Serves:' (absent on 10 of 353 pages). Recipe photo absent on 129 of 353 pages. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div:has(> ul > [itemprop=ingredients])"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mb-half"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image][alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ],
+   "strip": "^\\s*Serves:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

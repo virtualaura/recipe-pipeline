@@ -1,0 +1,60 @@
+{
+ "domain": "taylorkitchen.net",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD, no recipe plugin. The recipe is a free-text div.paragraph inside div.blog-content: older posts put each ingredient and method line in a <strong> separated by <br>; newer posts put ingredients in ul > li and steps in ol > li under bold 'Ingredients' / 'Instructions'. Section titles are <u> or <font size=4>. No byline on posts. Listing pages (recipes.html, archives, categories) hold several div.blog-post and give no rows (10 of 150 in try). Freeform cards lose group tags unless the heading line ends in ':'; equipment lists ('You'll need:') are skipped by regex. Image alt is 'Picture' everywhere, so image_alt is declared absent.",
+ "ingredients": {
+  "scope": [
+   "body:not(:has(div.blog-post ~ div.blog-post)) div.blog-content"
+  ],
+  "rows": "div.paragraph:has(ul > li):is(:-soup-contains('Ingredients'), :has(font[size='4']), :has(strong:-soup-contains('tablespoon', 'teaspoon', ' cup', 'ounce', 'pound'))) :is(ul > li, strong:not(li strong):not(u strong)), div.paragraph:not(:has(ul > li)):is(:-soup-contains('Serves', 'Makes', 'makes a', 'Yield', 'Ingredients', 'INGREDIENTS'), :has(strong:-soup-contains('tablespoon', 'teaspoon', ' cup', 'ounce', 'pound'))), div.paragraph:not(:has(ul > li)):has(u font[size='4'], font[size='4'] u)",
+  "headings": "div.paragraph:has(ul > li):is(:-soup-contains('Ingredients'), :has(font[size='4'])) :is(strong, u, h2, h3):not(li *):not(:-soup-contains('Ingredients')):not(:-soup-contains('Instructions')):not(:-soup-contains('Serves')):not(:-soup-contains('Makes')):not(:-soup-contains('need')):not(:-soup-contains('quipment')):is(:-soup-contains('For '), :-soup-contains(':')), div.paragraph:has(ul > li) :is(u, font[size='4']):not(li *):not(u *):not(:-soup-contains('Ingredients')):not(:-soup-contains('Instructions'))",
+  "heading_regex": "^(?!(?:[Ii]ngredients|INGREDIENTS|[Dd]irections|DIRECTIONS|[Ii]nstructions|INSTRUCTIONS|Method|Serves|Makes|Notes?|Tips?|You.ll need|Equipment|Tools)\\b)((?:[Ff]or\\s+)?(?:the\\s+)?[A-Za-z][A-Za-z '’&-]{1,40}):\\s*$",
+  "split_br": true,
+  "skip": "^(?:Serves|Makes|Yields?|Ingredients|Instructions|Directions|Method)\\b.{0,40}$|^\\(?makes\\b.{0,40}$|^(?![\\d½¼¾⅓⅔⅛]).{70,}$|^(?:Preheat|Heat|Place|Add|Combine|In a|In the|Mix|Stir|Bake|Roast|Using|Top|Finally|Beat|Spray|Pour|Let|Remove|Serve|Transfer|Cook|Whisk|Bring|Season|Line|Cover|Meanwhile|Once|Return|Repeat|Drain|Toss|Garnish|Simmer|Sprinkle|Spread|Divide|Fold|Allow|Refrigerate|Chill|Blend|Puree|Fill|Brush|Arrange|When|While|Then|After|Note|Enjoy|Gently|Carefully|Continue|Turn|Melt|Saute|Sauté|Fry|Grill|Boil|Microwave|Store|Freeze|Shape|Form|Roll|Make|Prepare|Lightly|Slowly|Keep|Assemble|Layer|Squeeze|Pat|Rinse|Wash|Scoop|Dip|Flip|Reduce|Increase|Lower|Set|Wrap|Insert|Slice|Cut|Chop|Peel|Dice|Mince|Grease|Watch|Check)\\b.{12,}$|^[A-Z][a-z]+ly\\s.{8,}$|^In an?\\b|[!?]\\s*$|^(?!.*\\d)(?:\\S+\\s+){5,}\\S+\\.$|^\\*|affiliate|amzn\\.to|^\\W+$|^(?:You.ll need|Equipment|Tools)\\b.{0,20}$|^(?:\\d+\\s*(?:inch|x)\\b|[^\\d½¼¾⅓⅔⅛]).{0,40}\\b(?:[Gg]rater|[Mm]andolin|[Bb]oard|[Bb]owls?|[Tt]ongs|[Kk]nife [Ss]et|[Kk]nives|[Ss]heet|[Ss]killet|[Pp]an|[Ss]aucepan|[Bb]lender|[Pp]rocessor|[Mm]ixer|[Pp]archment [Pp]aper|[Ss]patula|[Tt]in|[Rr]amekins?|[Tt]hermometer|[Ll]id|[Ff]ryer|[Dd]ish)(?:\\s*\\(optional\\))?\\.?$"
+ },
+ "method": {
+  "css": [
+   "body:not(:has(div.blog-post ~ div.blog-post)) div.blog-content div.paragraph:-soup-contains('Serves', 'Makes', 'makes a', 'Yield', 'Ingredients', 'INGREDIENTS', 'Instructions', 'Preheat', 'Heat oven')",
+   "body:not(:has(div.blog-post ~ div.blog-post)) div.blog-content div.paragraph:has(ul > li):has(font[size='4'])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:not(:has(div.blog-post ~ div.blog-post)) div.blog-post h2.blog-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.blog-content div.paragraph strong:-soup-contains('Serves')",
+    "div.blog-content div.paragraph strong:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?=(?:Serves|Makes)\\b)|\\s*$",
+   "drop": ".{60,}|^(?!.*\\d)"
+  },
+  "image_url": {
+   "css": [
+    "body:not(:has(div.blog-post ~ div.blog-post)) div.blog-content div.wsite-image img",
+    "body:not(:has(div.blog-post ~ div.blog-post)) div.blog-content img.wsite-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

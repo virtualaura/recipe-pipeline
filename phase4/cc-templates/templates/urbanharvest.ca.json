@@ -1,0 +1,65 @@
+{
+ "domain": "urbanharvest.ca",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 493 of 493 pages. div#content holds h1 recipe name, h3 'Recipe for Category <a>', a 'Contributed by' p, h4 Ingredients then p elements with <br>-separated rows, h4 Instructions then p method. Only images are the site logo and a CSS background (recipe_pic.jpg), no recipe photo on 6 of 6 inspected pages. No servings or times shown.",
+ "ingredients": {
+  "scope": [
+   "div#content"
+  ],
+  "rows": "h4:-soup-contains('Ingredients') ~ p:not(h4:-soup-contains('Instructions') ~ p)",
+  "split_br": true,
+  "skip": "^\\s*n/?a\\.?\\s*$",
+  "heading_regex": "^\\s*((?:For the |For )[^:]{1,40}|(?:Salad|Dressing|Topping|Sauce|Filling|Crust|Glaze|Marinade|Frosting|Icing)s?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#content h4:-soup-contains('Instructions') ~ p:not(:has(a[href='/recipes/']))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#content > h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#content > p:has(> strong:-soup-contains('Contributed by'))"
+   ],
+   "strip": "^\\s*Contributed by:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div#content > h3 > a"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

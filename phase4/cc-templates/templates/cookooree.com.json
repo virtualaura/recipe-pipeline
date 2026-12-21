@@ -1,0 +1,64 @@
+{
+ "domain": "cookooree.com",
+ "version": 1,
+ "notes": "User-recipe site, no JSON-LD. Ingredients are li[itemprop=ingredients] in div.ingredients ul.ingredients-list; group headings are plain li rows in capitals (WET INGREDIENTS). Method in div.directions. Author is the screen name in div.recipe-owner. Photo img.photo[itemprop=image]; pages without a photo have none (chili verde). Servings div.yield, time div.cooking-time.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients ul.ingredients-list"
+  ],
+  "rows": "li",
+  "heading_regex": "^([A-Z][A-Z &/,'()-]{2,}[A-Z]|[^\\d:]{2,60}(?=:$)):?$"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-owner div.screen-name a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.yield"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.cooking-time div.time",
+    "div.cooking-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-photo img.photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-photo img.photo"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.tags li.tag div.tag-name"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "domain": "janesfoods.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD. English and /fr/ recipe pages. Ingredients in div.recipe-list > first column (h4 Ingredients + ul li); directions in second column (ol li). Times and servings in div.recipe-details (span.label + span.det). Recipe photo in div.recipe-media img; some pages show only a video. Product pages (/products/) carry no recipe list.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-list div.pure-u-md-3-8"
+  ],
+  "rows": "li",
+  "headings": "h5, h6, p strong, li > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div.recipe-list div.pure-u-md-5-8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pure-box h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details div:has(> span.label:is(:-soup-contains('Serves'), :-soup-contains('Portions'), :-soup-contains('Makes'), :-soup-contains('Donne'))) span.det",
+    "div.recipe-container > p:has(> strong:is(:-soup-contains('Serves'), :-soup-contains('Portions')))"
+   ],
+   "strip": "^\\s*(?:Serves|Portions)\\s*:\\s*|[\\s|]*(?:Makes|Donne)\\b.*$|[\\s|]+$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details div:has(> span.label:is(:-soup-contains('Prep'), :-soup-contains('PRÉPARATION'), :-soup-contains('Préparation'))) span.det"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details div:has(> span.label:is(:-soup-contains('Cook'), :-soup-contains('Cuisson'))) span.det"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details div:has(> span.label:is(:-soup-contains('Total'))) span.det"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

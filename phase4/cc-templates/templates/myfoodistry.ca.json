@@ -1,0 +1,66 @@
+{
+ "domain": "myfoodistry.ca",
+ "version": 1,
+ "notes": "WordPress theme without a recipe plugin; recipe is plain post content in div.entry-content: h2 Ingredients, optional p group headings, ul lists, then h2 Instructions with ol steps. Servings and cooking time in a blockquote; cuisine in a 'Cuisine: X | Region: Y' paragraph. Author shown as h3.author-name 'by myfoodistry'.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Instructions') ~ ul) > li",
+  "headings": "h2:-soup-contains('Ingredients') ~ p:not(h2:-soup-contains('Instructions') ~ p)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h3.author-name"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > blockquote"
+   ],
+   "strip": "^.*?(?:Serves|Yields|Makes)\\s*:?\\s*|\\s*(?:Cooking time|Preparation time|Prep time|You will need|You need).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content > blockquote:-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*?Cooking time\\s*:?\\s*|\\s*(?:You will need|You need|Notes?:).*$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^.*?Cuisine:\\s*|\\s*\\|?\\s*Region:.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

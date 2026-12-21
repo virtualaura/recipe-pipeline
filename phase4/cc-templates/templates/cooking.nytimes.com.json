@@ -1,0 +1,98 @@
+{
+ "domain": "cooking.nytimes.com",
+ "version": 1,
+ "notes": "Next.js NYT Cooking layout, 11 saved English pages, all recipes with JSON-LD. Ingredients are p.ingredient_ingredient__rfjvs in div.ingredients_ingredients__FLjsC; no group headings on 11 of 11 pages. Recipe photo in div.recipeintro_image-block__FFKL4 on 2 of 11 pages, credit in figcaption.headermediacarousel_credit__AksCT; og:image is the default logo on all pages. Byline h2 parts: 'By X', or 'Recipe from S' plus 'Adapted by X' (2 of 11); the second part is the author, 'Recipe from' names the source. Credits section 'Adapted from S' on 2 of 11. Only Total Time shown in the stats table.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients_ingredients__FLjsC"
+  ],
+  "rows": "p.ingredient_ingredient__rfjvs",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.recipebody_body-container__GfPut ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pantry--title-display",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h2.byline_bylinePart__ysgt2:not(:-soup-contains('Recipe from')) a",
+    "h2.byline_bylinePart__ysgt2:not(:-soup-contains('Recipe from'))"
+   ],
+   "strip": "^(?:Adapted\\s+)?[Bb]y\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredients_recipeYield__DN65p span.ingredients_fontOverride__W_vGL:not(.pantry--ui-strong)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.stats_cookingTimeTable__b0moV dt:-soup-contains('Total Time') + dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.stats_cookingTimeTable__b0moV dt:-soup-contains('Prep') + dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.stats_cookingTimeTable__b0moV dt:-soup-contains('Cook') + dd"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeintro_image-block__FFKL4 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeintro_image-block__FFKL4 img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipeintro_image-block__FFKL4 figcaption.headermediacarousel_credit__AksCT",
+    "div.recipeintro_image-block__FFKL4 figcaption"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p.credits_creditAttribution__lQRKd",
+    "h2.byline_bylinePart__ysgt2:-soup-contains('Recipe from') a"
+   ],
+   "strip": "^(?:Adapted\\s+from|Recipe\\s+from|From)\\s+",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

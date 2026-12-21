@@ -1,0 +1,105 @@
+{
+ "domain": "burn-blog.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) card on 287 of 307 saved pages; 20 pages are /ingredient/ taxonomy listings with no card. Card markup appears twice in the page (screen and print), so selectors take the first match. Group headings are span.wpurp-recipe-ingredient-group (e.g. 'The Chops' on adobo-pork-chops). Recipe photo is .wpurp-recipe-image on 286 of 287 card pages; grilled-peach-halves has none. Author is the 'by NAME' span in p.p-meta. No visible image credit found ('Photo by' only in attributes, 14 pages). Source/book notices are rare (3 pages: card description 'Recipe from', intro 'adapted from', intro 'Recipe courtesy of').",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "span.wpurp-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.p-meta > span:first-child"
+   ],
+   "strip": "^[\\s\\S]*?\\bby\\s+"
+  },
+  "servings": {
+   "css": [
+    "td:has(> span.wpurp-recipe-servings)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "td:has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "td:has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "td:has(> span.wpurp-recipe-passive-time)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wpurp-recipe-image",
+    ".wpurp-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpurp-recipe-image",
+    ".wpurp-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li.wpurp-recipe-tags-cuisine a"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "li.wpurp-recipe-tags-course a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('ecipe courtesy of')",
+    "div.entry-content > p:-soup-contains('adapted from')"
+   ],
+   "strip": "^[\\s\\S]*?(?:[Rr]ecipe courtesy of|adapted from)\\s*|\\s*,\\s*where[\\s\\S]*$|[’']s?\\s*[“\"][\\s\\S]*$"
+  },
+  "recipe_book": {
+   "css": [
+    "span.wpurp-recipe-description:-soup-contains('Recipe from')",
+    "div.entry-content > p:-soup-contains('adapted from'):-soup-contains('Book')"
+   ],
+   "strip": "^[\\s\\S]*?(?:Recipe from\\s+|adapted from[^“\"]*[“\"])|[”\"][\\s\\S]*$|\\.\\s*$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

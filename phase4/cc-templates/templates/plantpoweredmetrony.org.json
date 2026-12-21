@@ -1,0 +1,83 @@
+{
+ "domain": "plantpoweredmetrony.org",
+ "version": 1,
+ "notes": "WordPress custom 'recipes' post type, no JSON-LD (0 of 142 pages). Card is div.recipe__content: h2 Ingredients, ul lists, p sub-labels before a ul ('For garnish'), h2 Instructions then numbered p paragraphs. Author in cite.page-meta 'Recipe courtesy of NAME, ROLE' on 142 of 142 pages (linked on 124). Hero photo in div.hero__img-wrapper on 133 of 142; 9 pages show no photo. Servings and times are free text in the green intro (Yield:/Yields/Serves/Makes), on a minority of pages. Tags aside mixes cuisine, meal, chef and diet links without type markers, so cuisine and category are not mapped.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__content"
+  ],
+  "rows": "ul li",
+  "headings": "h2, h3, h4, p:has(+ ul), div.recipe__content > strong, div.recipe__content > b"
+ },
+ "method": {
+  "css": [
+   "div.recipe__content h2:-soup-contains('Instructions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.recipe__header h1"
+   ],
+   "strip": "^Whole Food, Plant-Based Recipe\\s*"
+  },
+  "author_name": {
+   "css": [
+    "cite.page-meta"
+   ],
+   "strip": "^\\s*Recipe courtesy of\\s*|\\s*,\\s*(?:PPMNY|Plant Powered)[^,]*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe__intro *:-soup-contains('Yield'):not(:has(*:-soup-contains('Yield')))",
+    "div.recipe__intro *:-soup-contains('Serves'):not(:has(*:-soup-contains('Serves')))",
+    "div.recipe__intro *:-soup-contains('Makes'):not(:has(*:-soup-contains('Makes')))"
+   ],
+   "strip": "^.*?(?:Yields?:?|Serves\\u200b?:?|Makes(?: approximately| about)?)\\s*|\\s*(?:Prep|Cook|Total)\\b.*$|\\.\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__intro *:-soup-contains('Prep:'):not(:has(*:-soup-contains('Prep:')))",
+    "div.recipe__intro *:-soup-contains('Prep time:'):not(:has(*:-soup-contains('Prep time:')))"
+   ],
+   "strip": "^.*?Prep(?: [Tt]ime)?:\\s*|\\s*(?:,|Cook|Total|Serves).*$",
+   "drop": "^.{30,}$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__intro *:-soup-contains('Cook:'):not(:has(*:-soup-contains('Cook:')))"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s*(?:,|Total).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__intro *:-soup-contains('Total:'):not(:has(*:-soup-contains('Total:')))"
+   ],
+   "strip": "^.*?Total:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.hero__img-wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero__img-wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe__content > h3:-soup-contains('Adapted') + *"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

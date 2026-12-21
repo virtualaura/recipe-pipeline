@@ -1,0 +1,73 @@
+{
+ "domain": "soscuisine.fr",
+ "version": 1,
+ "notes": "Custom SOSCuisine layout. 62 of 64 saved pages carry tr.ingredientRow in one table.table-bordered under div#recipe; the other 2 are 'Recipe Search' listing pages with no recipe. Ingredient amounts are '???' placeholders in the saved HTML (filled by script); the food text is in the second td. No group headings in the table on sampled pages. The hero photo is a CSS background, og:image carries the same media.soscuisine.com/images/recettes/large URL. Times are spans in div#recipe-details-params ('Preparation : 15 min', 'Cooking : ...', 'Standing : ...'). Servings dropdown holds only '...' (no yield in HTML or JSON-LD). No visible author byline, no photo credit, no source or book notice (0 of 64 pages with 'Photo:', 'Adapted from', 'Source:').",
+ "ingredients": {
+  "scope": [
+   "div#recipe table.table-bordered"
+  ],
+  "rows": "tr.ingredientRow > td:nth-of-type(2)"
+ },
+ "method": {
+  "css": [
+   "div#recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/images/recettes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe-details-params span:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\s*Preparation\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe-details-params span:-soup-contains('Cooking')"
+   ],
+   "strip": "^\\s*Cooking\\s*:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div#recipe-details-params span:-soup-contains('Standing')"
+   ],
+   "strip": "^\\s*Standing\\s*:\\s*"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

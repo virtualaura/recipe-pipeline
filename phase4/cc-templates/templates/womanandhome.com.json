@@ -1,0 +1,83 @@
+{
+ "domain": "womanandhome.com",
+ "version": 1,
+ "notes": "Future plc layout, 374 pages. Ingredients are ul.recipe-ingredient-list blocks in div#article-body on 358 pages; group headings are p lines ('For the doughnut:') between the Ingredients and Method h2, sometimes separated from the list by an ad aside. Variants: ingredients as plain p lines (christmas-cake, asian-style-beef-salad), unclassed ul (burnt-basque-cheesecake), ul.recipe-instruction-list holding ingredients (homemade-brioche-buns, chocolate-and-hazelnut-roulade). 16 listing pages have no ingredient list and give no rows. Hero photo is div#hero figure img or a sized div#hero img (author avatars excluded); hero credit 'Image credit: X' shown on 97 of 358 pages.",
+ "ingredients": {
+  "scope": [
+   "div#article-body"
+  ],
+  "rows": "ul.recipe-ingredient-list > li, ul.recipe-instruction-list > li, div#article-body:not(:has(ul.recipe-ingredient-list)) > h2:-soup-contains('Ingredients') ~ ul:not([class]):has(~ ol) > li, div#article-body > h2:-soup-contains('Ingredients') ~ ul:not([class]):has(~ h2:-soup-contains('Method')) > li,div#article-body > h2:-soup-contains('Ingredients') ~ :is(p, h3):has(~ h2:-soup-contains('Method'))",
+  "heading_regex": "(?i)^(for the [^,]{1,40}?|for [a-z ]{1,30}|to serve|to decorate|you will need|[^\\d:,]{1,40}?(?=:))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#article-body > ol.recipe-instruction-list",
+   "div#article-body > h2:-soup-contains('Method') ~ ol",
+   "div#article-body > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.header__title"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "span.vds-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "table.information__table tr:-soup-contains('Serves') > *:last-child",
+    "table.information__table tr:-soup-contains('Makes') > *:last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "table.information__table tr:-soup-contains('Total Time') > *:last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "table.information__table tr:-soup-contains('Prep') > *:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "table.information__table tr:-soup-contains('Cook') > *:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#hero figure img",
+    "div#hero img[sizes]:not([alt$='avatar'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#hero figure img",
+    "div#hero img[sizes]:not([alt$='avatar'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div#hero figure figcaption:-soup-contains('Image credit')"
+   ],
+   "strip": "^.*Image credit:\\s*|\\)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.vds-byline-with-avatar__breadcrumb"
+   ],
+   "strip": "^In\\s+"
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "domain": "chocablog.com",
+ "version": 1,
+ "notes": "WordPress theme without a recipe plugin and without JSON-LD; old data-vocabulary microdata. Recipe body sits directly in div.post: an Ingredients heading (h2, h3 or p>strong), one or more ul lists of ingredients, group headings as h3 or p>strong, then method prose. Author is the text after 'Posted by' in div.article_details. Photo is img[itemprop=photo] on 107 of 108 recipe pages (quick-recipe-chocolate-fudge-icing has none). Servings only in an 'Ingredients (Serves N)' h2 on 2 of 109 pages. No JSON-LD on 109 of 109 pages. One non-recipe page (chocolate-expert).",
+ "ingredients": {
+  "scope": [
+   "div.post"
+  ],
+  "rows": "div.post > ul > li",
+  "headings": "div.post > h3:not(:-soup-contains('might also like')):not(:-soup-contains('Ingredients')):not(:-soup-contains('Method')), div.post > h4, div.post > p > strong:only-child:not(:-soup-contains('Ingredients')):not(:-soup-contains('Method'))"
+ },
+ "method": {
+  "css": [
+   "div.post > p, div.post > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post h1 span[itemprop=name]",
+    "div.post h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post div.article_details"
+   ],
+   "strip": "(?s)^\\s*Posted by\\s*|\\s+in\\s+.*$"
+  },
+  "servings": {
+   "css": [
+    "[itemprop=yield]",
+    "[itemprop=recipeYield]",
+    "div.post > h2:-soup-contains('Ingredients'):-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*|\\s*\\).*$"
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post img[itemprop=photo]",
+    "div.post img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post img[itemprop=photo]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post div.article_details > a[href*='/recipes/']"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

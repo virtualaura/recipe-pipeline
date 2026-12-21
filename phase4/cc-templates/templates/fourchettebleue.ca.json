@@ -1,0 +1,71 @@
+{
+ "domain": "fourchettebleue.ca",
+ "version": 1,
+ "notes": "Custom WordPress theme (lebleu), no JSON-LD on 50 of 50 pages; 46 English (/en/recipes/), 4 French (/recettes/). Ingredients are ul.ingredients > li (span.qty + span.value) in div.left_column; the method is ul.preparation in the same column, with h4 sub-headings. Sub-recipe headings are li rows ending in ':' ('For bechamel:', 'Pour la marinade:'), tagged by heading_regex. The hero img#zoom-image is the theme placeholder Remplacement_recettes.jpg on 15 of 50 pages (no photo). Author is the credit paragraph in div.recette_details ('By chef X', 'Par le Chef X', 'A creation of the Exploramer team'); 49 of 50 filled. Source booklet or magazine follows 'recipe taken from'. No visible image credit on 50 of 50 pages (credits only in file names).",
+ "ingredients": {
+  "scope": [
+   "div.left_column"
+  ],
+  "rows": "ul.ingredients > li",
+  "headings": "ul.ingredients ~ h4",
+  "heading_regex": "^([^\\d].{1,60}):$"
+ },
+ "method": {
+  "css": [
+   "div.left_column ul.preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mad-product-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img#zoom-image:not([src*='Remplacement_recettes'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recette_details > p:is(:-soup-contains('By '), :-soup-contains('Par '), :-soup-contains('A creation of'), :-soup-contains('Une création'))"
+   ],
+   "strip": "^.*?(?:By|Par)\\s+(?:(?:le|la)\\s+)?(?:[Cc]hef(?:fe)?\\s+)?|^.*?(?:A creation of the|Une création de l['’]équipe(?: d['’])?)\\s*|,?\\s+team\\b.*$|\\s*;.*$|\\s*,(?! [A-Z][\\w-]+ [A-Z][\\w-]+\\.?$).*$|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.mad-room-details li:has(> strong:is(:-soup-contains('Servings'), :-soup-contains('portions')))"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.mad-room-details li:has(> strong:is(:-soup-contains('Preparation'), :-soup-contains('préparation')))"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.mad-room-details li:has(> strong:is(:-soup-contains('Cooking'), :-soup-contains('cuisson')))"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recette_details > div.mad-pre-title"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    "div.recette_details > p:is(:-soup-contains('recipe taken from'), :-soup-contains('recette tirée'))"
+   ],
+   "strip": "^.*?(?:recipe taken from|recette tirée d[eu']s?)\\s*(?:the\\s+|du\\s+|la\\s+)?|\\s+recipe booklet.*$|\\s*,.*$|\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

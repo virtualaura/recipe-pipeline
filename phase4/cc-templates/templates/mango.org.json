@@ -1,0 +1,60 @@
+{
+ "domain": "mango.org",
+ "version": 1,
+ "notes": "Custom WordPress theme, 587 of 587 pages are recipes. Ingredients in div.ingredients as li; group headings are h3; on 4 pages (e.g. zesty-thai-shrimp-and-mango-salad) ingredient lines are themselves h3, so h3 containing a digit or fraction is a row and digit-free h3 is a heading. Recipe photo is not an img in saved HTML (only theme icons in section.recipe-information); og:image used, filled 587/587. Author shown as 'Recipe submitted by ...' on 72/587 pages, else absent. Servings filled 350/587; '---' placeholder dropped. No image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li, h3:-soup-contains('1'), h3:-soup-contains('2'), h3:-soup-contains('3'), h3:-soup-contains('4'), h3:-soup-contains('5'), h3:-soup-contains('6'), h3:-soup-contains('7'), h3:-soup-contains('8'), h3:-soup-contains('9'), h3:-soup-contains('½'), h3:-soup-contains('¼'), h3:-soup-contains('¾')",
+  "headings": "h3:not(:-soup-contains('1')):not(:-soup-contains('2')):not(:-soup-contains('3')):not(:-soup-contains('4')):not(:-soup-contains('5')):not(:-soup-contains('6')):not(:-soup-contains('7')):not(:-soup-contains('8')):not(:-soup-contains('9')):not(:-soup-contains('½')):not(:-soup-contains('¼')):not(:-soup-contains('¾'))"
+ },
+ "method": {
+  "css": [
+   "div.directions",
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta-info div.col-12:-soup-contains('submitted by')"
+   ],
+   "strip": "^.*?submitted by\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-info div:has(> div.d-block.text-danger:-soup-contains('Servings')) > div.mg-med"
+   ],
+   "drop": "^-+$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta-info div:has(> div.d-block.text-danger:-soup-contains('Prep Time')) > div.mg-med"
+   ],
+   "drop": "^-+$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-info div:has(> div.d-block.text-danger:-soup-contains('Cook Time')) > div.mg-med"
+   ],
+   "drop": "^-+$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

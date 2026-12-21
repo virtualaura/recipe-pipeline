@@ -1,0 +1,96 @@
+{
+ "domain": "halfyourplate.ca",
+ "version": 1,
+ "notes": "halfyourplate.ca: WP Recipe Maker card on 151 of 153 pages; English and /fr/ pages. Name in h1 (no visible .wprm-recipe-name). Photo in div.banner-image img. Course in ul.tag-lists. Author: none in the card; the notes print 'Recipe developed by X' / 'Recette de X' on some pages (taken as author). Group headings .wprm-recipe-group-name on 39 of 153 pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.banner-content h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.wprm-recipe-notes p:is(:-soup-contains('developed by'), :-soup-contains('Recette de'), :-soup-contains('Recipe by'), :-soup-contains('Recette développée par'))",
+    "div.wprm-recipe-notes:is(:-soup-contains('developed by'), :-soup-contains('Recette de'), :-soup-contains('Recipe by'), :-soup-contains('Recette développée par'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe developed by|Recette développée par|Recette de|Recipe by)\\s*|\\s*(?:©|\\(c\\)|Copyright|Reproduced|Reprinted).*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container span.wprm-recipe-time, .wprm-recipe-prep-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container span.wprm-recipe-time, .wprm-recipe-cook-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-container span.wprm-recipe-time, .wprm-recipe-total-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.tag-lists li:-soup-contains('Course')"
+   ],
+   "strip": "^\\s*Course\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.banner-image img:not([src*='no-image'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.banner-image img:not([src*='no-image'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-notes:is(:-soup-contains('Recipe from'), :-soup-contains('Adapted from'))"
+   ],
+   "strip": "^.*?(?:Recipe from|Adapted from)\\s*|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "domain": "secondhelpingsrecipes.com",
+ "version": 1,
+ "notes": "cmsmasters Good Food theme, 123 pages, all with table.cmsmasters_project_ingredients and td[itemprop=recipeIngredient]; no JSON-LD. Info box shows Prep, Ready In, Level; no servings on 123 of 123 pages (no 'Serves'/'Servings'). Author only in hidden microdata itemprop=author, not printed.",
+ "ingredients": {
+  "scope": [
+   "table.cmsmasters_project_ingredients"
+  ],
+  "rows": "td[itemprop=recipeIngredient]"
+ },
+ "method": {
+  "css": [
+   "div.cmsmasters_project_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.cmsmasters_project_title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.cmsmasters_project_info > *:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.cmsmasters_project_info > *:-soup-contains('Ready In')"
+   ],
+   "strip": "^\\s*Ready In\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.cmsmasters_open_project_left_wrap figure.cmsmasters_img_wrap img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cmsmasters_open_project_left_wrap figure.cmsmasters_img_wrap img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cmsmasters_project_category a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

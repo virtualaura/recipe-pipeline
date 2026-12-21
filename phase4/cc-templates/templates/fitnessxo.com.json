@@ -1,0 +1,70 @@
+{
+ "domain": "fitnessxo.com",
+ "version": 1,
+ "notes": "WordPress theme gymx, no JSON-LD, no recipe plugin. div.single-content holds p 'Ingredients:', a ul of ingredient li, p 'Recipe:' and method paragraphs. Leftovers pages list one line 'Leftovers from previous evening'. Photo is img.wp-post-image in div.content-img. div.author prints FitnessXO; div.categories prints meal categories.",
+ "ingredients": {
+  "scope": [
+   "div.single-content"
+  ],
+  "rows": "ul:not(p:-soup-contains('Recipe:') ~ ul) li",
+  "split_br": true,
+  "skip": "^\\s*Leftovers? from (the )?previous (evening|night|day)"
+ },
+ "method": {
+  "css": [
+   "div.single-content > p:-soup-contains('Recipe:') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.header_text_wrapper h1",
+    "h1:not(.screen-reader-text)"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header div.author",
+    "div.author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.content-img img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content-img img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header div.categories a",
+    "div.categories a"
+   ],
+   "many": true,
+   "drop": "^\\s*(recipes?|Recipe:?)\\s*$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

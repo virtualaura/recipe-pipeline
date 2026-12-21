@@ -1,0 +1,46 @@
+{
+ "domain": "longos.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD. Recipe body is section.pl11 with h2 Ingredients / Directions / Tips, each followed by div.fs-18 of p lines. Sub-groups are p lines ending in ':' (e.g. 'Sauce:'). Hero photo is img under /media/800x999/. No author, servings or times printed on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section.pl11 h2:-soup-contains('Ingredients') + div.fs-18"
+  ],
+  "rows": "p",
+  "heading_regex": "^([^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.pl11 h2:-soup-contains('Directions') + div.fs-18"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.main_content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.main_content img[src*='/media/800x999/']"
+   ],
+   "take": "attr:src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.main_content img[src*='/media/800x999/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

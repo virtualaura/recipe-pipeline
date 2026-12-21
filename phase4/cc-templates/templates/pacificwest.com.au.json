@@ -1,0 +1,72 @@
+{
+ "domain": "pacificwest.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 69 of 69 pages. Ingredients are li in div.instruction-wrapper div.col-md-4 ul (69 of 69 pages carry div.instruction-wrapper); sub-recipes are marked by a ' - sauce name' suffix on the row, not by headings. Recipe photo is a full-width 600px div with an inline background-image style. Prep and cook time sit in a div.detail-list table; no servings, total time or author byline (0 of 69 pages contain 'Serves', 'Servings' or 'Total Time'). 7 of 69 pages carry a 'courtesy' credit paragraph.",
+ "ingredients": {
+  "scope": [
+   "div.instruction-wrapper div.col-md-4"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.instruction-wrapper > div:not(.col-md-4)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title-wrapper h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[style*='height: 600px'][style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.content p:-soup-contains('image courtesy'):not(div.instruction-wrapper p):not(div.product-wrapper p)"
+   ],
+   "strip": "^.*?image courtesy( of)?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-list td:-soup-contains('Prep Time') + td"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-list td:-soup-contains('Cook Time') + td"
+   ]
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.content > p.cat"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.content p:-soup-contains('courtesy'):not(div.instruction-wrapper p):not(div.product-wrapper p)"
+   ],
+   "strip": "^.*?courtesy( of)?\\s*",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "domain": "cakejournal.com",
+ "version": 1,
+ "notes": "WordPress Genesis, no JSON-LD on 122 of 122 pages. Two layouts: ZipList/zlrecipe card (ul#zlrecipe-ingredients-list, li.ingredient, group labels div.ingredient-label on 6 pages, p#zlrecipe-serving-size on 12 pages) on about 36 pages; free-form WordPress posts with an 'Ingredients' h2/h3/h4 or p line followed by ul lists or one-ingredient p lines, ending at a Directions/Instructions/Method heading. Tasty Recipes appears only as CSS (0 tasty-recipes-ingredients elements). Tutorials, roundups and articles give no rows (46 of 122 on try v4). Author is span.entry-author-name in the post header. Free-form photos carry a 'Source' link caption to other sites; no printed photographer credit, so image_credit is declared absent. No times, cuisine or category printed in the card.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul:has(> li[id^='zlrecipe-ingredient-']) > li, :is(h2,h3,h4):-soup-contains('ngredients','For the'):not([id^='zlrecipe']) ~ ul:not(:is(h2,h3,h4):-soup-contains('irections','nstructions','ethod','Steps','Preparation','How to','How To') ~ ul) > li, :is(h2,h3,h4):-soup-contains('ngredients'):not([id^='zlrecipe']) ~ p:not(:has(> strong:only-child)):not(:is(h2,h3,h4):-soup-contains('irections','nstructions','ethod','Steps','Preparation','How to','How To') ~ p), p:-soup-contains('Ingredients'):not(:has(a)) ~ ul:not(:is(h2,h3,h4,p):-soup-contains('irections','nstructions','Step 1','Method') ~ ul) > li, div:has(> :is(h2,h3,h4):-soup-contains('ngredients')) + ul > li",
+  "headings": "div.ingredient-label, :is(h2,h3,h4):-soup-contains('ngredients','For the'):not([id^='zlrecipe']), :is(h2,h3,h4):-soup-contains('ngredients'):not([id^='zlrecipe']) ~ p:not(:has(br)):has(> strong:only-child), p:-soup-contains('Ingredients'):not(:has(a))",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?)?[A-Z][^:]{1,40}):$",
+  "skip": "^(?:Note|NOTE)\\s*:"
+ },
+ "method": {
+  "css": [
+   "ol#zlrecipe-instructions-list",
+   "div.entry-content > :is(h2,h3,h4):-soup-contains('irections','nstructions','ethod','Steps','Preparation','How to','How To') ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p#zlrecipe-serving-size"
+   ],
+   "strip": "^Serving Size:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.zlclear img.photo",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.zlclear img.photo",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

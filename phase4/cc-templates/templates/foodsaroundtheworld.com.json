@@ -1,0 +1,63 @@
+{
+ "domain": "foodsaroundtheworld.com",
+ "version": 1,
+ "notes": "WordPress theme 'gt', no recipe plugin, two layouts. (1) Theme recipe card (marker gt-recipe-ingredients, 78 of 309 pages): li rows in div.gt-recipe-ingredients, servings in div.gt-ingredients-quantity ('5 Person(s)'), method in div.gt-recipe-directions. (2) Free-form Gutenberg article in div.gt-content-body: an h2 containing 'ngredient' followed by div.wp-block-media-text blocks holding ul.wp-block-list (lagkage, pan-con-tomate, farofa) or by bare ul siblings (tacos-de-papa), up to the next h2 (Instructions / Directions); group headings are p lines such as 'For the Filling:' or h3 (chicken-dum-biryani). Hero photo is img.wp-post-image in div.row.g-32; other wp-post-image hits are related recipes. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.gt-recipe-ingredients",
+   "div.gt-content-body"
+  ],
+  "rows": "div.gt-recipe-ingredients li, :is(h2:-soup-contains('ngredient'), h3:-soup-contains('ngredient'):not(h2:-soup-contains('ngredient') ~ *, :has(~ h2:-soup-contains('ngredient')))) ~ div.wp-block-media-text:not(:is(h2:-soup-contains('ngredient'), h3:-soup-contains('ngredient'):not(h2:-soup-contains('ngredient') ~ *, :has(~ h2:-soup-contains('ngredient')))) ~ :is(h2:not(:-soup-contains('ngredient'), :-soup-contains('For ')), h3:is(:-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('How to'), :-soup-contains('Step'))) ~ *) :is(li, p), :is(h2:-soup-contains('ngredient'), h3:-soup-contains('ngredient'):not(h2:-soup-contains('ngredient') ~ *, :has(~ h2:-soup-contains('ngredient')))) ~ :is(ul, ol):not(:is(h2:-soup-contains('ngredient'), h3:-soup-contains('ngredient'):not(h2:-soup-contains('ngredient') ~ *, :has(~ h2:-soup-contains('ngredient')))) ~ :is(h2:not(:-soup-contains('ngredient'), :-soup-contains('For ')), h3:is(:-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('How to'), :-soup-contains('Step'))) ~ *) > li, :is(h2:-soup-contains('ngredient'), h3:-soup-contains('ngredient'):not(h2:-soup-contains('ngredient') ~ *, :has(~ h2:-soup-contains('ngredient')))) ~ p:not(:is(h2:-soup-contains('ngredient'), h3:-soup-contains('ngredient'):not(h2:-soup-contains('ngredient') ~ *, :has(~ h2:-soup-contains('ngredient')))) ~ :is(h2:not(:-soup-contains('ngredient'), :-soup-contains('For ')), h3:is(:-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('How to'), :-soup-contains('Step'))) ~ *)",
+  "headings": ":is(h2:-soup-contains('ngredient'), h3:-soup-contains('ngredient'):not(h2:-soup-contains('ngredient') ~ *, :has(~ h2:-soup-contains('ngredient')))) ~ :is(h3, h4, h2:-soup-contains('For ')):not(:is(h2:-soup-contains('ngredient'), h3:-soup-contains('ngredient'):not(h2:-soup-contains('ngredient') ~ *, :has(~ h2:-soup-contains('ngredient')))) ~ :is(h2:not(:-soup-contains('ngredient'), :-soup-contains('For ')), h3:is(:-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('How to'), :-soup-contains('Step'))) ~ *)",
+  "heading_regex": "^((?:For|To make)\\b[^.!?:]{0,60}|[^.!?:]{2,40}(?=:))\\s*:?\\s*$",
+  "split_br": true,
+  "skip": "^(?:Substitute|Alternative|Tip|Note|Yields?|Serves|Makes)\\b"
+ },
+ "method": {
+  "css": [
+   "div.gt-recipe-directions",
+   "h2:is(:-soup-contains('nstruction'), :-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('How to'), :-soup-contains('Step')) ~ :is(div.wp-block-media-text, ol, ul, p, h3)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.gt-content > h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.gt-author-desc a"
+   ],
+   "drop": "^Author$"
+  },
+  "servings": {
+   "css": [
+    "div.gt-ingredients-quantity"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "[class*='time']:-soup-contains('Cooking Time'):not(:has([class*='time']))"
+   ],
+   "strip": "\\s*Cooking Time\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.row.g-32 img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.row.g-32 img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

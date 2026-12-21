@@ -1,0 +1,59 @@
+{
+ "domain": "sunnysidemarket.ca",
+ "version": 1,
+ "notes": "Custom CMS, 71 pages, no JSON-LD. Ingredients sit in div.medium-4.columns inside div.large-9.large-centered as li rows (68 pages: plain li 54, li.ingredient 14, wpurp 1) or a prose p (bone broth, sidewalk-citizen pizza). Group headings are p elements ending in ':' (For the Crust:, Turmeric Paste:) on 3 of 13 probed pages. Recipe photo is a CSS background-image on div.cover-photo (71 of 71). Prep, cook and servings come from div.recipe-block__meta on 71 of 71; '0 Minutes' and '- Minutes' are placeholders. No author and no photo credit on any of 71 pages.",
+ "ingredients": {
+  "scope": [
+   "div.large-9.large-centered div.medium-4.columns"
+  ],
+  "rows": "li, p",
+  "headings": "p:-soup-contains(':'):not(:has(br))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.large-9.large-centered div.medium-8.columns"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.cover-inner-bg h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.cover-photo [style*='/assets/Recipe-Images/']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-block__meta div:has(> div.recipe__unit:-soup-contains('Preparation'))"
+   ],
+   "drop": "^(?:0+|-+)?\\s*Minutes",
+   "strip": "\\s+Preparation$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-block__meta div:has(> div.recipe__unit:-soup-contains('Cook'))"
+   ],
+   "drop": "^(?:0+|-+)?\\s*Minutes",
+   "strip": "\\s+Cook$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-block__meta div:has(> div.recipe__unit:-soup-contains('Servings')) div.recipe__measure"
+   ]
+  }
+ }
+}

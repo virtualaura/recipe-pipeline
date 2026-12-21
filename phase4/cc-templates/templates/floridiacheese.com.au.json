@@ -1,0 +1,47 @@
+{
+ "domain": "floridiacheese.com.au",
+ "version": 1,
+ "notes": "Oxygen builder pages, no JSON-LD on 54 of 54 pages. Ingredients are one ul of li in div#div_block-17-238 .rich-text-recipe on 54 of 54 pages; no group headings found (no p/h/strong in the ingredient block on 6 of 6 probed pages; markers '<li><strong>', '</ul><ul' on 0 of 54). Method in div#div_block-20-238 (span#span-294-238); servings is a 'Serves N' or 'Makes N' line inside the method span on 26 of 54 pages. No 'By ', 'Recipe by' or 'Photo' marker on 54 of 54 pages: author and image credit declared absent. Image from og:image (54 of 54).",
+ "ingredients": {
+  "scope": [
+   "#div_block-17-238 .rich-text-recipe"
+  ],
+  "rows": "li",
+  "headings": "p, h2, h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   "#div_block-20-238"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#span-294-238 :-soup-contains-own('Serves')",
+    "#span-294-238 :-soup-contains-own('Makes')"
+   ],
+   "strip": "^.*?(?=\\b(?:Serves|Makes)\\s+\\d)|\\.(?:\\s.*)?$",
+   "drop": "^(?!(?:Serves|Makes)\\s+\\d)",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

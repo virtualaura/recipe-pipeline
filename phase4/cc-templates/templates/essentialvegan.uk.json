@@ -1,0 +1,69 @@
+{
+ "domain": "essentialvegan.uk",
+ "version": 1,
+ "notes": "WordPress portfolio theme, no JSON-LD on 104 of 104 pages. Recipe text sits in #sidebar-inner: h4 Ingredients, one or more ul separated by p group headings, h4 Method, ol. ul.project-attrs holds diet labels (Gluten-free), not ingredients. Servings only as prose 'This recipe serves 4 people' (2 of 104). Book notice h4 'part of the Essential Vegan Cookbook' on 30 of 104. No author byline and no image credit marker on the pages checked.",
+ "ingredients": {
+  "scope": [
+   "#sidebar-inner"
+  ],
+  "rows": "ul:not(.project-attrs) > li",
+  "headings": "h4:-soup-contains('Ingredients') ~ p:not(h4:-soup-contains('Method') ~ p)"
+ },
+ "method": {
+  "css": [
+   "#sidebar-inner ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.section-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#sidebar-inner p:-soup-contains('recipe serves')"
+   ],
+   "strip": "^.*?recipe serves\\s+|\\.\\s*(?:Enjoy!?)?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "span:-soup-contains('Source -')",
+    "span:-soup-contains('Source –')"
+   ],
+   "strip": "^Source\\s*[-–]\\s*(?:inspired by\\s+)?",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "h4:-soup-contains('Cookbook'):-soup-contains('buy our cookbook')"
+   ],
+   "strip": "^This\\s+recipe\\s+is\\s+part\\s+of\\s+the\\s+|\\s*\\|?\\s*buy\\s+our\\s+cookbook.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "domain": "enliven.fit",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD, no recipe plugin (83 pages). Ingredients are p elements in section.post-body after an 'Ingredients' h2/h3 or an 'Ingredients(:)' p (own text or one wrapper level deep), up to an Instructions/Directions/Method/Preparation heading or 'X:' p; method is often an ol (22 of 83 pages contain <ol), never ingredient rows. Group labels are 'Name:' lines (harvest-carrot-muffins, plantain-casserole). Photo: figure img on 21 of 83 pages; 22 pages use a div.h-banner with no img element in saved HTML, og:image (/img/ path) taken there; the other 40 have only the logo as og:image and no photo. Author 'By Jennifer Johnson' in p.post-publish-author on 83 of 83. Servings is a free 'Makes ...' line before the ingredients on 14 of 83. No photo credit marker ('Photo by', 'credit') on any of 83 pages.",
+ "ingredients": {
+  "scope": [
+   "section.post-body"
+  ],
+  "rows": ":is(:is(h2,h3,h4):-soup-contains('Ingredients'), p:-soup-contains-own('Ingredients'), p:has(> :-soup-contains-own('Ingredients')), p:-soup-contains('Ingredients:')) ~ p:not(:is(:is(h2,h3,h4):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method'),:-soup-contains('Preparation')), p:is(:-soup-contains('Instructions:'),:-soup-contains('Directions:'),:-soup-contains('Preparation:'),:-soup-contains('Method:'),:has(> :is(:-soup-contains-own('Instructions'),:-soup-contains-own('Directions'),:-soup-contains-own('Preparation'))))) ~ *), :is(:is(h2,h3,h4):-soup-contains('Ingredients'), p:-soup-contains-own('Ingredients'), p:has(> :-soup-contains-own('Ingredients')), p:-soup-contains('Ingredients:')) ~ ul:not(:is(:is(h2,h3,h4):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method'),:-soup-contains('Preparation')), p:is(:-soup-contains('Instructions:'),:-soup-contains('Directions:'),:-soup-contains('Preparation:'),:-soup-contains('Method:'),:has(> :is(:-soup-contains-own('Instructions'),:-soup-contains-own('Directions'),:-soup-contains-own('Preparation'))))) ~ *) li",
+  "split_br": true,
+  "skip": "^\\W*(?:Instructions|Directions|Preparation|Method)\\W*$",
+  "heading_regex": "^\\W*([A-Z][^:]{1,40}?)\\s*:\\W*$"
+ },
+ "method": {
+  "css": [
+   "section.post-body :is(:is(h2,h3,h4):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method'),:-soup-contains('Preparation')), p:is(:-soup-contains('Instructions:'),:-soup-contains('Directions:'),:-soup-contains('Preparation:'),:-soup-contains('Method:'),:has(> :is(:-soup-contains-own('Instructions'),:-soup-contains-own('Directions'),:-soup-contains-own('Preparation'))))) ~ *",
+   "section.post-body ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.post-publish-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "section.post-body p:is(:-soup-contains('akes '),:-soup-contains('ervings'),:-soup-contains('erves')):not(:is(:is(h2,h3,h4):-soup-contains('Ingredients'), p:-soup-contains('Ingredients')) ~ *)"
+   ],
+   "drop": "^.{90,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "section.post-body figure img",
+    "div.h-banner ~ * meta[property='og:image'][content*='.com/img/']",
+    "head:has(~ body div.h-banner) meta[property='og:image'][content*='.com/img/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.post-body figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

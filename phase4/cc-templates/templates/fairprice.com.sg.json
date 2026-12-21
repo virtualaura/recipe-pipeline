@@ -1,0 +1,60 @@
+{
+ "domain": "fairprice.com.sg",
+ "version": 1,
+ "notes": "Custom WordPress theme (FairPriceOn), no JSON-LD. Ingredients in div.tp-product-left: h6 'Ingredients', then <p> blocks with <br>-separated lines; group headings are extra <h6>, <p> holding only a <strong> without digits, or all-caps lines. Image URLs on an internal host 10.94.1.20 on 29 of 437 pages (site data). Method in div.tp-product-right ol. Info cols: Serving, Preparation Time, Skill. Main photo in div.tp-video-container img. No author or image credit shown on sampled pages; sidebar filter lists (Chef names) are not authors.",
+ "ingredients": {
+  "scope": [
+   "div.tp-product-left"
+  ],
+  "rows": "p:not(:has(> strong:only-child):not(:has(br)):not(:has(> strong:-soup-contains('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔')))), li",
+  "headings": "h6:not(:-soup-contains('Ingredients')), p:has(> strong:only-child):not(:has(br)):not(:has(> strong:-soup-contains('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔')))",
+  "heading_regex": "^([A-Z][A-Z &'’/-]{3,}(?:\\s*\\(.*\\))?)\\s*:?$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.tp-product-right"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.tp-breadcrumb a.current-item span"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.tp-video-container img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.tp-recipe-info-col:-soup-contains('Serving')"
+   ],
+   "strip": "^\\s*Servings?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.tp-recipe-info-col:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.tp-video-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

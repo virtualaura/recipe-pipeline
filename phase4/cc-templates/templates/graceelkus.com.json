@@ -1,0 +1,85 @@
+{
+ "domain": "graceelkus.com",
+ "version": 1,
+ "notes": "WPRM card in div.wprm-recipe-container on 29 of 160 saved pages; the other 131 are member-gated (Join Monthly / Join Annually) and show no ingredient list in the saved HTML, so they give no rows. Hero photo is the first img.fl-photo-img that is not the author portrait (wp-image-138502129) or the logo. No byline: the page shows the site name in the footer copyright and title. No photo credit on 4 of 4 open pages checked. No group headings or WPRM time blocks on 6 open pages checked; servings on 44 of 48 open pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container div.wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-heading",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.fl-rich-text:-soup-contains('Privacy Policy')"
+   ],
+   "strip": "^.*©\\s*\\d{4}\\s*|\\s*·.*$"
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-servings-unit",
+    "div.wprm-recipe-container .wprm-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.fl-photo-img:not(.wp-image-138502129):not([src*=logo])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.fl-photo-img:not(.wp-image-138502129):not([src*=logo])"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-cook_time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-total_time-container"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-course"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-notes:is(:-soup-contains('dapted from'), :-soup-contains('nspired by'), :-soup-contains('ecipe from'), :-soup-contains('ourtesy of'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Ii]nspired by|[Rr]ecipe from|[Cc]ourtesy of)\\s+(?:(?:an?|the)\\s+)?(?:recipe\\s+(?:from|by)\\s+)?|(?:'s|’s)?\\s+recipe\\b.*$|\\.(?:\\s.*)?$",
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-cuisine"
+   ]
+  }
+ }
+}

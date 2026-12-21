@@ -1,0 +1,69 @@
+{
+ "domain": "nativepath.com",
+ "version": 1,
+ "notes": "Shopify headless site, no JSON-LD on 55 of 55 pages. 51 pages: div holding h2#recipe-ingredients-heading with ul lists, h3 group headings on some pages (paleo-pumpkin-pie). On secret-garden-smoothie the method steps sit in a second ul directly after the ingredient ul, so a ul following a ul is excluded. 1 page (iced-keto-cacao-coffee-blast) uses an older body: h4 Ingredients + ul, h4 Directions + p. Author in 'Written by' link. Servings/Prep/Cook/Total in label/value p pairs in the stats bar. 2 listing pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2#recipe-ingredients-heading)",
+   "div:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li:not(ul + ul li):not(h4:-soup-contains('Directions') ~ * li)",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('Instructions'))",
+   "div:has(> h2:-soup-contains('Directions'))",
+   "div:has(> h4:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[data-testid=recipe-banner-image]"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div:has(> span:-soup-contains('Written by')) > a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div:has(> p.uppercase:-soup-contains('Servings')) > p:not(.uppercase)",
+    "p:-soup-contains-own('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> p.uppercase:-soup-contains('Prep Time')) > p:not(.uppercase)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> p.uppercase:-soup-contains('Cook Time')) > p:not(.uppercase)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div:has(> p.uppercase:-soup-contains('Total Time')) > p:not(.uppercase)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "h4.post-category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

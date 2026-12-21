@@ -1,0 +1,101 @@
+{
+ "domain": "thriftynorthwestmom.com",
+ "version": 1,
+ "notes": "WordPress (Kadence theme) + Tasty Recipes card on 155 of 156 pages. Recipe name is the card title; post h1 is a longer SEO title. Author is the post byline span.author.vcard. Ingredient rows are li, p with br lines, or bare leaf div depending on page age; group headings are h4 or a strong p ending in a colon. 7 of 156 pages have no card and give no rows. Servings shown on 12 of 143 card pages in try. Card image is taken first, og:image as fallback; the card image can be a 150x150 thumbnail (burger-steak page).",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients div[data-tasty-recipes-customization='body-color.color']",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li, p:not(li p), h4, div:not(:has(div, p, li, ul, h4)):not(li div)",
+  "split_br": true,
+  "heading_regex": "^\\s*(?!.*\\d)([^:]{1,60}):\\s*$",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".entry-meta span.author.vcard a",
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

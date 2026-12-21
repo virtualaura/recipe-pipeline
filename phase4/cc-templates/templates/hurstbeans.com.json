@@ -1,0 +1,76 @@
+{
+ "domain": "hurstbeans.com",
+ "version": 1,
+ "notes": "Custom Craft-style site, recipe in section.HeroRecipe. Ingredients are p.HeroRecipe__ingredients--item inside div.HeroRecipe__ingredients (print-only); method in div.cooking-directions. Prep Time / Cook Time / Servings are div.HeroRecipe__profile-column with an h4 label and p value. Categories are li.HeroRecipe__category (comma-suffixed). Photo is img.HeroRecipe__photo-image in the screen-only photo block; og:image is a social logo. No visible author or image credit on sampled pages; no ingredient group headings on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "ul.u-list-roomy",
+   "div.HeroRecipe__ingredients"
+  ],
+  "rows": "li, p.HeroRecipe__ingredients--item",
+  "heading_regex": "^(?:For (?:the )?)?([A-Z][A-Za-z &'-]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.cooking-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.HeroRecipe__heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.HeroRecipe__photo.screen-only img.HeroRecipe__photo-image",
+    "img.HeroRecipe__photo-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.HeroRecipe__photo.screen-only img.HeroRecipe__photo-image",
+    "img.HeroRecipe__photo-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.HeroRecipe__profile-column:has(> h4:-soup-contains('Servings')) p.HeroRecipe__profile-item"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.HeroRecipe__profile-column:has(> h4:-soup-contains('Prep Time')) p.HeroRecipe__profile-item"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.HeroRecipe__profile-column:has(> h4:-soup-contains('Cook Time')) p.HeroRecipe__profile-item"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.HeroRecipe__profile-column:has(> h4:-soup-contains('Total Time')) p.HeroRecipe__profile-item"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "li.HeroRecipe__category"
+   ],
+   "strip": "\\s*,\\s*$",
+   "many": true
+  }
+ }
+}

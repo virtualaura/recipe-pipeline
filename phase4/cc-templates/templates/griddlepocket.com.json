@@ -1,0 +1,67 @@
+{
+ "domain": "griddlepocket.com",
+ "version": 1,
+ "notes": "Custom site, one layout: recipe card section#recipe on 314 of 314 pages, ingredient rows span[id^=ingredient-content] grouped under h4 headings (2-4 groups on 5 of 5 probed pages); the article's ul#paragraph-5 is an intro ingredient discussion and is not used. Servings 'N Number of Servings' on 314 of 314; times in div.o-recipe-clock. Author 'Evan Sanders' in byline on 150 of 150 try pages. No photo credit ('Photo by' on 0 of 314). No source/book notices ('Adapted from' on 0 of 314).",
+ "ingredients": {
+  "scope": [
+   "section#recipe"
+  ],
+  "rows": "span[id^='ingredient-content']",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "section#recipe [id^='instruction']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#recipe h2.o-recipe-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.o-byline a strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section#recipe :-soup-contains-own('Number of Servings')"
+   ],
+   "strip": "\\s*Number of Servings\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.o-prose > figure.o-fig-pin img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.o-recipe-clock:-soup-contains('Prep') span.o-recipe-hl"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.o-recipe-clock:-soup-contains('Cook') span.o-recipe-hl"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.o-recipe-clock:-soup-contains('Overall') span.o-recipe-hl"
+   ]
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "domain": "maddhealthy.com",
+ "version": 1,
+ "notes": "Squarespace blog, no JSON-LD on 132 of 132 pages. Recipe body is a text block: h2 'Ingredient list' (130 pages) or 'Ingredients' (2 pages, saffron-latte, where heading and lists sit in a non-div wrapper) followed by ul, then h2 'Dietary benefits' ul and h2 'Steps'; rows are li > p, nested optional lists give one row per item. No ingredient group headings found ('For the' only in notes). No servings, times or photo credit markers on 132 of 132 pages ('Serves', 'Servings', 'Yield', 'Prep time', 'Photo by' 0 hits). Author is the visible 'Written By' byline.",
+ "ingredients": {
+  "scope": [
+   "div.sqs-html-content:has(> :is(h2,h3,h4):-soup-contains('Ingredient'))",
+   ":has(> :is(h2,h3,h4):-soup-contains('Ingredient') ~ ul)"
+  ],
+  "rows": ":is(h2,h3,h4):-soup-contains('Ingredient') ~ ul:not(:is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(h2,h3,h4):is(:-soup-contains('Dietary'), :-soup-contains('Steps'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Notes'), :-soup-contains('Benefits'), :-soup-contains('benefits')) ~ ul) li > p, :is(h2,h3,h4):-soup-contains('Ingredient') ~ ul:not(:is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(h2,h3,h4):is(:-soup-contains('Dietary'), :-soup-contains('Steps'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Notes'), :-soup-contains('Benefits'), :-soup-contains('benefits')) ~ ul) li:not(:has(> p))"
+ },
+ "method": {
+  "css": [
+   "div.sqs-html-content:has(> :is(h2,h3,h4):-soup-contains('Steps'))",
+   ":has(> :is(h2,h3,h4):-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-meta-item--author span.author-name",
+    "span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.blog-meta-item--categories a.blog-item-category"
+   ],
+   "many": true
+  }
+ }
+}

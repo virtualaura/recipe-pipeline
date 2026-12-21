@@ -1,0 +1,69 @@
+{
+ "domain": "becel.ca",
+ "version": 1,
+ "notes": "Sitecore recipe pages (/en-ca/recipe/...), no JSON-LD on 187 of 187 pages. Ingredients are li in div.recipe-ingredient-list, with h5 group headings on some pages (3 on the quiche, 1 on lasagna, 0 on date squares). Method in div.recipe-detail-instructions. Photo in div.recipe-detail-bgimage. Specs list carries field-readyin (ready-in icon), field-cooktime, field-preparationtime, field-servings ('Portions 4'). No author byline or photo credit printed on 3 of 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-detail-ingredients div.recipe-ingredient-list"
+  ],
+  "rows": "li",
+  "headings": "h5"
+ },
+ "method": {
+  "css": [
+   "div.recipe-detail-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail-intro h1.field-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-detail-bgimage img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-detail-bgimage img"
+   ],
+   "take": "attr:alt",
+   "strip": "^recipe image\\s+",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.recipe-specs-value.field-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.recipe-specs-value.field-preparationtime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.recipe-specs-value.field-cooktime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.field-readyin"
+   ]
+  }
+ }
+}

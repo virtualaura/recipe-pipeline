@@ -1,0 +1,81 @@
+{
+ "domain": "tasteofhome.com",
+ "version": 5,
+ "notes": "WordPress with bumblebee recipe card. Group headings are li.sub-ingredient-title; their rows sit in a nested ul.sub-ingredients.",
+ "ingredients": {
+  "scope": [
+   ".recipe-ingredients ul.ingredients-list"
+  ],
+  "rows": "li.ingredient-item:not(li.sub-ingredient-title:has(+ ul.sub-ingredients > li))",
+  "headings": "li.sub-ingredient-title:has(+ ul.sub-ingredients > li)"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.content-title",
+    "h2.recipe-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "#pch-featured-image-wrap img:not([src*='recipeFallback']):not([data-src*='recipeFallback'])",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "#pch-featured-image-wrap img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "#pch-featured-image-wrap figcaption"
+   ],
+   "strip": "^.*?photo by\\s+"
+  },
+  "author_name": {
+   "css": [
+    "#pch-author-card-container p.authors:not(:-soup-contains('Tested by', 'Reviewed by')), #pch-author-card-container p.authors:not(:-soup-contains('Tested by', 'Reviewed by')) > a, #pch-author-card-container p.authors:-soup-contains('Tested by')",
+    ".author-chip .author-name"
+   ],
+   "many": true,
+   "strip": "^(?:By\\s+.*?\\s+and\\s+|(?:Recipe\\s+|Tested\\s+)?By\\s+)|,.*$"
+  },
+  "servings": {
+   "css": [
+    ".recipe-details .meta-wrap:-soup-contains('Yield') .bumblebee-card-meta__value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".recipe-details .meta-wrap:-soup-contains('Prep:') .bumblebee-card-meta__value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".recipe-details .meta-wrap:-soup-contains('Cook') .bumblebee-card-meta__value",
+    ".recipe-details .meta-wrap:-soup-contains('Bake') .bumblebee-card-meta__value",
+    "ld:cookTime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".recipe-details .meta-wrap:-soup-contains('Prep/Total') .bumblebee-card-meta__value",
+    ".recipe-details .meta-wrap:-soup-contains('Total') .bumblebee-card-meta__value",
+    "div.total-time:-soup-contains('Takes:')"
+   ],
+   "strip": "^Total Time:\\s*Takes:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "[class*=breadcrumb] a",
+    "ld:recipeCategory"
+   ],
+   "many": true,
+   "drop": "^(home|recipes)$"
+  }
+ }
+}

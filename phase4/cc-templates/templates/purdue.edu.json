@@ -1,0 +1,65 @@
+{
+ "domain": "purdue.edu",
+ "version": 1,
+ "notes": "Purdue Extension NEP recipe pages (extension.purdue.edu/nep/recipes/). No JSON-LD on 50 of 50 screened pages. Recipe card is div.recipe-info: h1.visually-hidden 'Recipe: NAME', p 'Prep Time', p 'Cook Time:', p 'Servings', then a div with 'INGREDIENTS' and a ul of li rows, then an ol of DIRECTIONS. Photo is img in div.recipe-info with alt = recipe name; the second img is the nutrition label gif. No author or credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info div:has(> ul)"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-info h1",
+    "li.breadcrumb-item.active"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-info img:not([alt*='Nutrition']):not([alt*='Logo']):not([src*='label'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-info img:not([alt*='Nutrition']):not([alt*='Logo']):not([src*='label'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info p:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:?\\s*"
+  }
+ }
+}

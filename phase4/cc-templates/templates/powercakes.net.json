@@ -1,0 +1,94 @@
+{
+ "domain": "powercakes.net",
+ "version": 1,
+ "notes": "Freeform blog posts: no recipe card element and no JSON-LD (96 of 96 pages; the wprm-recipe-container string is in the raw HTML of all 96 pages, but .wprm-recipe-container matched 0 of 8 probed pages). Ingredients sit in article > ul/li, article > p with br, or article > div. Rows take all post lines; skip drops prose and method lines without touching lines holding a digit or a parenthesis. Comments sit in article > footer. Inline base64 photos on 7 of 96 pages give no image URL. No times, cuisine, meal type, book or image credit shown; img alt values are file names.",
+ "ingredients": {
+  "scope": [
+   "article"
+  ],
+  "rows": "article > ul li, article > p, article > div:not(:has(> p)), article > div > p, article > div > ul li",
+  "split_br": true,
+  "heading_regex": "^(?!(?i:ingredients|directions|instructions|recipe)\\s*:)((?:\\S+\\s+){0,4}\\S+?)\\s*:\\s*$|^([A-Z][A-Z &]{4,})$",
+  "skip": "(?i)^(?!.*[\\d(])(?:\\S+\\s+){8,}\\S+.*$|^(?!.*[\\d(])(?:\\S+\\s+){3,}\\S*[.!?…]\\s*$|\\?\\s*$|^\\*(?!\\s*optional)|^(?:hi|hey|hello)\\b.*$|^,$|^\\s*(?:enjoy|xo|kasey)\\b.{0,20}$|^(?:directions?|instructions?|method)\\s*:?\\s*$|^serves?\\b.{0,20}$|^(?:combine|mix|bake|put|shape|let|add|blend|stir|cook|heat|pour|preheat|place|chop|store|whisk|fold|cut|remove|serve|microwave|sprinkle|drizzle)\\b(?!\\s+of\\b)"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article header h2",
+    "article h2"
+   ],
+   "strip": "^PMAW:\\s*|\\s*\\[[^\\]]*\\]\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "article > p a img:not([src*='wlEmoticon']):not([src*='plantPOWER' i]):not([src*='Challenge' i]):not([src^='data:']):not([src*='Facebook'])",
+    "article > div a img:not([src*='wlEmoticon']):not([src*='plantPOWER' i]):not([src*='Challenge' i]):not([src^='data:']):not([src*='Facebook'])",
+    "article > p img:not([src*='wlEmoticon']):not([src*='plantPOWER' i]):not([src*='Challenge' i]):not([src^='data:']):not([src*='Facebook'])",
+    "article > div img:not([src*='wlEmoticon']):not([src*='plantPOWER' i]):not([src*='Challenge' i]):not([src^='data:']):not([src*='Facebook'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "aside div.widget-section :-soup-contains(\"I'm Kasey\"):not(:has(*))"
+   ],
+   "strip": "^Hi,\\s*I.m\\s+|!\\s*$"
+  },
+  "servings": {
+   "css": [
+    "article > p:-soup-contains('Serves '), article > div:-soup-contains('Serves '), article > p:-soup-contains('Makes '), article > div:-soup-contains('Makes ')"
+   ],
+   "strip": ":\\s*$",
+   "drop": "^.{30,}$"
+  },
+  "recipe_source": {
+   "css": [
+    "article > p:-soup-contains('dapted from'), article > div:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s*(?:the\\s+)?",
+   "drop": "^.{80,}$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

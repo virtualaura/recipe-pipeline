@@ -1,0 +1,68 @@
+{
+ "domain": "dothenorth.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 53 of 53 pages. Ingredient list is rendered twice (div#paid-ingredients and a second identical w-dyn-items list after the 'Free of charge' divider); only #paid-ingredients is taken. No group headings on sampled pages. Times in div.recipe_intro_time-bar-item ('Prep time: 15 mins'). 'Servings:' label has no value in saved HTML (set by script). No author or image credit shown. Main photo is img.recipe_image.",
+ "ingredients": {
+  "scope": [
+   "div#paid-ingredients"
+  ],
+  "rows": "span.recipe_ingredients"
+ },
+ "method": {
+  "css": [
+   "div.recipe_instructions_rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe_h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe_image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe_image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe_intro_time-bar-item:-soup-contains('Prep time:')"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe_intro_time-bar-item:-soup-contains('Cooking time:')"
+   ],
+   "strip": "^Cooking time:\\s*",
+   "drop": "^0\\s*mins?$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_intro_time-bar-item:-soup-contains('Total time:')"
+   ],
+   "strip": "^Total time:\\s*"
+  }
+ }
+}

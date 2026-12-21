@@ -1,0 +1,63 @@
+{
+ "domain": "sunoliveoil.com",
+ "version": 1,
+ "notes": "Shopify blog; no JSON-LD on 99 of 99 pages. Article body is div.one-whole.column:has(> hr) with free-form paragraphs split by br. Ingredient label is inside the p, a label-only p, or an h3. 2 of 99 pages are news pages with no recipe. Photo on 89 of 97 recipe pages; servings text on 37 of 97; byline and photo credit markers on 0 of 99.",
+ "ingredients": {
+  "scope": [
+   "div.article-template-wrapper:has(div.one-whole.column:-soup-contains('Also in Olive Oil & Balsamic Vinegar Recipes')) div.one-whole.column:has(> hr)"
+  ],
+  "rows": ":is(h2,h3,h4,p):-soup-contains('Ingredient'), :is(h2,h3,h4):-soup-contains('Ingredient') + p, p:-soup-contains('Ingredient'):not(:has(br)) + p:not(:-soup-contains('Preparation'), :-soup-contains('Directions'), :-soup-contains('Instructions')), :is(h2,h3,h4,p):-soup-contains('Ingredient') ~ p:has(br):not(:-soup-contains('Preparation'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Preparation') ~ p, :-soup-contains('Directions') ~ p, :-soup-contains('Instructions') ~ p), :is(h2,h3,h4,p):-soup-contains('Ingredient') ~ p:has(br):-soup-contains(':'):not(:-soup-contains('Preparation'), :-soup-contains('Directions'), :-soup-contains('Instructions')), :is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(h2,h3,h4):-soup-contains(':'):not(:-soup-contains('Preparation'), :-soup-contains('Directions'), :-soup-contains('Instructions')), :is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(h2,h3,h4):-soup-contains(':'):not(:-soup-contains('Preparation'), :-soup-contains('Directions'), :-soup-contains('Instructions')) + p",
+  "split_br": true,
+  "skip": "^Ingredients?\\s*:?\\s*$",
+  "heading_regex": "^(?!Ingredients?\\s*:?\\s*$)(?:Ingredients\\s+for\\s+(?:the\\s+)?|Ingredients\\s*\\()?(.+?)(?:\\s+Ingredients)?\\)?\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article-template-wrapper div.one-whole.column:has(> hr) > p:-soup-contains('Preparation'), div.article-template-wrapper div.one-whole.column:has(> hr) > p:-soup-contains('Directions'), div.article-template-wrapper div.one-whole.column:has(> hr) > p:-soup-contains('Instructions'), div.article-template-wrapper div.one-whole.column:has(> hr) > :-soup-contains('Preparation') ~ p, div.article-template-wrapper div.one-whole.column:has(> hr) > :-soup-contains('Directions') ~ p, div.article-template-wrapper div.one-whole.column:has(> hr) > :-soup-contains('Instructions') ~ p, div.article-template-wrapper div.one-whole.column:has(> hr) > :-soup-contains('Ingredient') ~ p:not(:has(br))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article_name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-template-wrapper div.one-whole.column:has(> hr) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template-wrapper div.one-whole.column:has(> hr) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article-template-wrapper div.one-whole.column:has(> hr) > :-soup-contains('Ingredient') ~ p:is(:-soup-contains('Serves '), :-soup-contains('Makes '))"
+   ],
+   "strip": "^.*?(?:Serves|Makes)\\s+|\\.\\s.*$|\\.$",
+   "drop": "^.{40,}$|^(?!.*(?:\\d|dozen|one|two|three|four|five|six|eight|ten|twelve)).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.article-template-wrapper div.one-whole.column:has(> hr) p:-soup-contains('shared by')"
+   ],
+   "strip": "^.*shared by\\s+|\\)?\\.?\\s*$",
+   "many": true
+  }
+ }
+}

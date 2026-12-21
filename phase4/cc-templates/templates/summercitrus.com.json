@@ -1,0 +1,95 @@
+{
+ "domain": "summercitrus.com",
+ "version": 1,
+ "notes": "WordPress free-form posts, no JSON-LD and no recipe plugin on 58 of 58 pages. The recipe sits in div.recipe-content div.col-xs-12: an 'Ingredients' marker (h3, or p with strong/b), ingredient lines as one p per line or one p with <br>, then a 'Directions'/'Instructions'/'Method' marker. Second recipe sections (an h3/h4 title after the method, then a new Ingredients marker) are grouped under that title (bbq-orange-pulled-chicken). Credit line 'Recipe and Photography by X' on 2 of 58 pages. Yield/Yields on 14 of 58 pages, Serves on 1, inside a p with Prep/Cook/Total Time. Photo in og:image on 58 of 58.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content div.col-xs-12"
+  ],
+  "rows": ":scope > :is(:is(h2,h3,h4,p,div):is(:-soup-contains-own('Ingredients'),:has(> :is(strong,b,span,em):-soup-contains('Ingredients'))), :is(h2,h3,h4,p,div):is(:-soup-contains-own('Ingredients'),:has(> :is(strong,b,span,em):-soup-contains('Ingredients'))) ~ :is(p,h3,h4,h5,div)):not(:is(h2,h3,h4,p,div):is(:-soup-contains-own('Ingredients'),:has(> :is(strong,b,span,em):-soup-contains('Ingredients'))) ~ :is(h2,h3,h4,h5,p,div):is(:-soup-contains-own('Directions'),:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Preparation'),:has(> :is(strong,b,span,em):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Preparation'))))):not(:is(h2,h3,h4,p,div):is(:-soup-contains-own('Ingredients'),:has(> :is(strong,b,span,em):-soup-contains('Ingredients'))) ~ :is(h2,h3,h4,h5,p,div):is(:-soup-contains-own('Directions'),:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Preparation'),:has(> :is(strong,b,span,em):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Preparation')))) ~ *), :scope > :is(h2,h3,h4,p,div):is(:-soup-contains-own('Ingredients'),:has(> :is(strong,b,span,em):-soup-contains('Ingredients'))) ~ :is(ul,ol):not(:is(h2,h3,h4,p,div):is(:-soup-contains-own('Ingredients'),:has(> :is(strong,b,span,em):-soup-contains('Ingredients'))) ~ :is(h2,h3,h4,h5,p,div):is(:-soup-contains-own('Directions'),:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Preparation'),:has(> :is(strong,b,span,em):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Preparation')))) ~ *) li, :scope > :is(h2,h3,h4,p,div):is(:-soup-contains-own('Ingredients'),:has(> :is(strong,b,span,em):-soup-contains('Ingredients'))) + p:not(:is(:-soup-contains-own('Directions'),:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Preparation'),:has(> :is(strong,b,span,em):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Preparation'))))), :scope > :is(h2,h3,h4,p,div):is(:-soup-contains-own('Ingredients'),:has(> :is(strong,b,span,em):-soup-contains('Ingredients'))) + :is(ul,ol) li",
+  "headings": ":scope > :is(h2,h3,h4,h5,p,div):is(:-soup-contains-own('Directions'),:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Preparation'),:has(> :is(strong,b,span,em):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Method'),:-soup-contains('Preparation')))) ~ :is(h3,h4,h5):not(:-soup-contains('Ingredients')):has(~ :is(h2,h3,h4,p,div):is(:-soup-contains-own('Ingredients'),:has(> :is(strong,b,span,em):-soup-contains('Ingredients'))))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "heading_regex": "^(?!\\s*Ingredients\\b)((?:For\\s+)?[^\\d:,]{2,40}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content div.col-xs-12"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.featured-recipe-hs-inner h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.recipe-content img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-content :is(h2,h3,h4,p):-soup-contains('Recipe and Photography by')"
+   ],
+   "strip": "^.*?Recipe and Photography by\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-content :is(h2,h3,h4,p):-soup-contains('Recipe and Photography by')"
+   ],
+   "strip": "^.*?Recipe and Photography by\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content p:has(> :is(strong,b):-soup-contains('Yield'))",
+    "div.recipe-content p:-soup-contains-own('Serves')"
+   ],
+   "strip": "^.*?Yields?\\s*:?\\s*|\\s*(?:Prep|Cook|Total)\\s+Time.*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-content p:has(> :is(strong,b):-soup-contains('Prep Time'))"
+   ],
+   "strip": "^.*?Prep Time\\s*:?\\s*|\\s*(?:Cook Time|Total Time|Yields?)\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-content p:has(> :is(strong,b):-soup-contains('Cook Time'))"
+   ],
+   "strip": "^.*?Cook Time\\s*:?\\s*|\\s*(?:Prep Time|Total Time|Yields?)\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-content p:has(> :is(strong,b):-soup-contains('Total Time'))"
+   ],
+   "strip": "^.*?Total Time\\s*:?\\s*|\\s*(?:Prep Time|Cook Time|Yields?)\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-content img[class*='wp-image'][alt]"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "domain": "subzero-wolf.com.ph",
+ "version": 1,
+ "notes": "Next.js site, no JSON-LD, no h1, og:title is the site name on 76 of 76 pages. Each page carries three copies of the recipe card; rows are taken from the div.lg:block copy only. Group headings are p elements inside div.text-subtitle (trifle, salmon tacos). Yield is the first child of the second block of the card ('Makes 4 servings', '20 Buns'), empty on some pages. Photo is the one img with srcset on strapi-ecm-assets (76 of 76); its alt is the placeholder 'recipe_image', so image_alt is not taken. No author, image credit, times, source or book on the 76 pages (count of 'By ', 'Photo', 'Cook Time', 'Recipe from', 'Adapted' finds none in the card).",
+ "ingredients": {
+  "scope": [
+   "div.w-full.flex.lg\\:justify-center"
+  ],
+  "rows": "div.lg\\:block div.text-subtitle li",
+  "headings": "div.lg\\:block div.text-subtitle > p"
+ },
+ "method": {
+  "css": [
+   "div.lg\\:block ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "title"
+   ],
+   "strip": "\\s*\\|\\s*Sub-Zero.*$"
+  },
+  "servings": {
+   "css": [
+    "div.lg\\:block div.font-MuseoSans100 > :nth-child(2) > :first-child:not(:-soup-contains('INGREDIENTS'))"
+   ],
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img[srcset*='strapi-ecm-assets']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

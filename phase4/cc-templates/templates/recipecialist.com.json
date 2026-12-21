@@ -1,0 +1,77 @@
+{
+ "domain": "recipecialist.com",
+ "version": 1,
+ "notes": "recipecialist.com: WPZoom recipe card (#wpzoom-recipe-card), no JSON-LD. Each ingredient li starts with a bold food label ('Butter: 50g butter'); the label is kept in the row (site text, no loss). No group headings on 20 sampled pages. Card details hold Servings and Prep time only; no cook time on 20 of 20 (cook_time declared absent when unmatched). Course: label taken as recipe_category. Author 'Recipe by Chef Soomro' on 20 of 20. Image: figure img in the card. No image credit on the card.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients"
+  ],
+  "rows": "ul.ingredients-list > li"
+ },
+ "method": {
+  "css": [
+   ".directions-list li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h2.recipe-card-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-card-author"
+   ],
+   "strip": "^Recipe by\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".recipe-card-details .detail-item:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".recipe-card-details .detail-item:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".recipe-card-details .detail-item:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook(ing)? time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-card-course"
+   ],
+   "strip": "^Course:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "#wpzoom-recipe-card figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "#wpzoom-recipe-card figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

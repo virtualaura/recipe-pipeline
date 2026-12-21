@@ -1,0 +1,72 @@
+{
+ "domain": "eatturkey.org",
+ "version": 1,
+ "notes": "National Turkey Federation WordPress theme, no JSON-LD. Ingredients are p rows in div.exploded-list.ingredients (2125 of 2127 pages); group headings are plain p rows ('For the Vinaigrette'). Recipe photo is a CSS background on div.recipeBannerImg (about 550 of 2127 pages); other pages show no photo and og:image is the site share card. Author shown as h5 'By ...' on 359 of 2127 pages. Servings, cuisine in div.recipeIntel; meal type and time in div.recipeBannerDescRow.",
+ "ingredients": {
+  "scope": [
+   "div.recipeIngredient div.exploded-list.ingredients"
+  ],
+  "rows": "p",
+  "heading_regex": "^(?:For (?:the )?([A-Za-z][^0-9]{2,40}?):?|([A-Z][^0-9:]{2,40}):)$"
+ },
+ "method": {
+  "css": [
+   "div.exploded-list:not(.ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeSectionTitle h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h5:-soup-contains('By ')"
+   ],
+   "strip": "^By\\s+(?:Recipe courtesy of\\s+)?",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeIntel:has(> div.recipeIntelTitle:-soup-contains('Servings')) div.recipeIntelSubtitle"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipeBannerDescRow:has(> div.recipeBannerTitle:-soup-contains('Time')) div.recipeBannerSubtitle"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipeIntel:has(> div.recipeIntelTitle:-soup-contains('Cuisine')) div.recipeIntelSubtitle"
+   ],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "div.recipeBannerDescRow:has(> div.recipeBannerTitle:-soup-contains('Meal Type')) div.recipeBannerSubtitle"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipeBannerImg[style*='url(']"
+   ],
+   "take": "attr:style",
+   "strip": "^[^']*url\\(['\"]?|['\"]?\\)[^)]*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

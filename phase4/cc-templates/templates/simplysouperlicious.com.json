@@ -1,0 +1,85 @@
+{
+ "domain": "simplysouperlicious.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD (0 of 135 pages). 133 of 135 pages are recipes with div.recipe__ingredients; 2 are site info pages with no recipe. Ingredients are li rows on some pages and br-separated p text on others; on 2 sampled pages (fagioli-pasta-soup, shrimp-stew) the Measurement Conversion Chart link shares the p with the ingredients, so that line is skipped rather than the p. Group headings are h4 (lima-bean-soup 'For Roux') or a p line ('Additional Ingredients' on nontraditional-flour-soup). The recipe photo is a CSS background on figure.recipe__thumb (no img, no alt on 3 of 3 probed pages); og:image carries it. div.recipe__time-duration repeats prep time, not total time, so total_time is not taken. Author from span.recipe__caption ('by Carolyn Moncel'). No image credit, source or book seen.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "h3, h4",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?|Additional )[A-Za-z ]{2,40}?):?\\s*$",
+  "skip": "^\\s*(Measurement Conversion Chart|Ingredients:?)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe__caption"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "li.recipe__infos--serves"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.recipe__infos--prep"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.recipe__infos--cook"
+   ],
+   "strip": "^Cook\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "li.recipe__infos--mealtime"
+   ],
+   "strip": "^Meal Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "figure.recipe__thumb ul.post-categories li"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

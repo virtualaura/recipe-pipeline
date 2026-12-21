@@ -1,0 +1,48 @@
+{
+ "domain": "canningdiva.com",
+ "version": 1,
+ "notes": "82 saved pages. 47 carry a WPZoom recipe card (div.recipe-card-ingredients, li.ingredient-item); row text repeats the hidden alt amount ('8 cups 8 tomatoes'), a tolerated quantity error. No ingredient group markup in any card (marker 'ingredient-group' on 0 of 82 pages). Pages without a card are freeform posts: rows are ul > li or br-split p elements after an h2-h6 'Ingredients' heading and before a later 'Instructions'/'Directions' heading; h3-h6 headings between them are groups ('First Layer', 'Egg Wash'). 12 pages give no rows (listings, heritage-skills, guides with prose ingredients). Author: card 'Recipe by The Canning Diva' plus byline 'By Diane Devereaux | The Canning Diva' (byline on 32 of 82). og:image fallback drops the site logo png.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients",
+   "div.wpb_wrapper:has(> :is(h2,h3,h4,h5,h6):-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.ingredient-item p.ingredient-item-name, :is(h2,h3,h4,h5,h6):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,h5,h6):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6):-soup-contains('Instructions','Directions') ~ ul) > li, :is(h2,h3,h4,h5,h6):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4,h5,h6):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6):-soup-contains('Instructions','Directions') ~ p)",
+  "headings": ":is(h2,h3,h4,h5,h6):-soup-contains('Ingredients') ~ :is(h3,h4,h5,h6):not(:is(h2,h3,h4,h5,h6):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6):-soup-contains('Instructions','Directions') ~ *):not(:-soup-contains('Instructions','Directions'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-card-directions",
+   "div.wpb_wrapper:has(> :is(h2,h3,h4,h5,h6):-soup-contains('Ingredients')) > :is(h2,h3,h4,h5,h6):-soup-contains('Instructions','Directions') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card-title",
+    "h1.post_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('Last updated'):-soup-contains('By '), span.recipe-card-author"
+   ],
+   "strip": "^(?:Recipe )?[Bb]y\\s+|\\s*\\|.*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-card-details .detail-item:-soup-contains('Servings') .detail-item-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-card-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "canningdiva-6882811073f5a\\.png"
+  }
+ }
+}

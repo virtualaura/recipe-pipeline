@@ -1,0 +1,100 @@
+{
+ "domain": "veganyumminess.com",
+ "version": 1,
+ "notes": "veganyumminess.com: WP Recipe Maker (WPRM) card, JSON-LD on 114 of 114 pages. Rows li.wprm-recipe-ingredient; group headings .wprm-recipe-group-name (on 3 of 6 probed pages). Author 'Lindsay Reynolds' printed in .wprm-recipe-author on 6 of 6 probed. Times sit in div.wprm-recipe-block-container holding .wprm-recipe-prep_time / cook_time / total_time / custom_time (custom = chill time); no WPRM *-time-container classes. Card image .wprm-recipe-image img on 4 of 6 probed; caramel-apple-pull-apart-bread and vegan-garlic-and-herb-soft-pretzels have no card image. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-custom_time) .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('ecipe adapted from')",
+    ".wprm-recipe-notes *:-soup-contains('recipe was adapted from'):not(:has(*:-soup-contains('recipe was adapted from')))"
+   ],
+   "strip": "^.*?adapted from\\s+(?:my friend\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

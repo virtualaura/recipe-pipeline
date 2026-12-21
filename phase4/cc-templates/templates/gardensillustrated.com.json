@@ -1,0 +1,64 @@
+{
+ "domain": "gardensillustrated.com",
+ "version": 1,
+ "notes": "Two layouts on 111 saved pages (many duplicate URL paths): structured recipe card storefront-html.recipe-ingredients with ul li rows (86 pages), and WordPress article div.entry-content with an Ingredients h3/h4 then ul li or one <br>-split p (borlotti stew, 5 URLs). Group headings in the card layout are li rows ('For the topping'), tagged by heading_regex. 'You may also like' div.highlight-box lists excluded. Buyer's guide (best-garden-rakes) excluded by its a[rel=sponsored] links: 1 no-row page. Author p.author-name on 68 of 110; others show none (JSON-LD only). Image is og:image. Servings shown on few pages (class *servings). Image credit from figcaption with © or 'Photo:' on 39 of 110.",
+ "ingredients": {
+  "scope": [
+   "storefront-html.recipe-ingredients",
+   "div.entry-content:not(:has(a[rel*=sponsored]))"
+  ],
+  "rows": "ul > li:not(div.highlight-box li), :is(h3,h4):-soup-contains('Ingredients') + p",
+  "split_br": true,
+  "headings": "h3, h4, h5, p > strong",
+  "heading_regex": "^(For (?:the )?[A-Za-z ]{2,30}):?$"
+ },
+ "method": {
+  "css": [
+   "storefront-html.recipe-method",
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "[class*=author-name]"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "[class*=servings]"
+   ],
+   "strip": "^Serves:?\\s*"
+  },
+  "image_credit": {
+   "css": [
+    "figure figcaption:is(:-soup-contains('©'), :-soup-contains('Photo:'))"
+   ],
+   "strip": "^.*(?:©|Photo:)\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "storefront-html.recipe-infos-time:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "storefront-html.recipe-infos-time:-soup-contains('Total')"
+   ],
+   "strip": "^Total:\\s*"
+  }
+ }
+}

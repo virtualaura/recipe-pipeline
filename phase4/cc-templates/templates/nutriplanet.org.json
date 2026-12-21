@@ -1,0 +1,105 @@
+{
+ "domain": "nutriplanet.org",
+ "version": 1,
+ "notes": "WordPress + Tasty Recipes card, adapted from the pinchofyum.com starter. Card on 93 of 95 pages; 2 pages have no card and give no rows. Older cards nest ul inside li (WET/DRY), so rows take only li without a nested li. Bold p is a group heading; plain p is a row (a pasta amount line on the pumpkin curry page). No servings on 7 of 93 recipe pages. Origin named on 1 of 95 pages, in post prose. No book notice and no photo credit markers on 95 of 95 pages.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li:not(:has(li)), p:not(:has(strong))",
+  "headings": "h4, p:has(strong)",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img",
+    "article img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".post-thumb img.wp-post-image",
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".entry-meta .entry-author a",
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".entry-content p:-soup-contains('recipe was inspired by')"
+   ],
+   "strip": "^.*?inspired by\\s+|\\s*[‘’']s\\s.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

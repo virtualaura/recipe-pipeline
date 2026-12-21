@@ -1,0 +1,75 @@
+{
+ "domain": "greenmountaingrills.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 72 of 72 pages. Scope order: (1) div.the-recipe when it has an 'Ingredients' heading (h2/h3 or bold-only paragraph), with group headings and method groups skipped; (2) div.recipe-meta-custom, an alphabetised INGREDIENTS box, used when the body has no Ingredients heading: body lists there are method steps under the title (tri-tip) or omit the main meat that the box lists (ribs: '2 racks of baby back pork ribs'; jerky); (3) any body list (bacon-ring-burger, box empty). Blackberry crisp prints its ingredients only in method prose; the box has one row. div.recipe-summary holds PREP TIME, IDLE TIME, COOK TIME, PELLETS and SERVES blocks on 72 of 72 pages. No author byline on 72 of 72 pages; 'author' appears only in prose on 2 pages. No photo credit. og:image is the recipe photo.",
+ "ingredients": {
+  "scope": [
+   "div.the-recipe:has(ul > li):has(:is(h2, h3, h4, h5, p > b, p > strong):-soup-contains('Ingredient', 'INGREDIENT'))",
+   "div.recipe-meta-custom:has(li)",
+   "div.the-recipe:has(ul > li)"
+  ],
+  "rows": "ul > li",
+  "headings": "h2, h3, h4, h5, p:has(> b:only-child), p:has(> strong:only-child)",
+  "skip_groups": "(?i)^\\W*(?:cooking|how to|smoking|grilling)|direction|instruction|method|prepar(?:ation|ing)|steps"
+ },
+ "method": {
+  "css": [
+   "div.the-recipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.header"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.summary-block:has(> h4:-soup-contains('SERVES'))"
+   ],
+   "strip": "^\\s*SERVES\\s*",
+   "drop": "(?i)^\\s*N/?A\\b"
+  },
+  "prep_time": {
+   "css": [
+    "div.summary-block:has(> h4:-soup-contains('PREP TIME'))"
+   ],
+   "strip": "^\\s*PREP TIME\\s*",
+   "drop": "(?i)^\\s*N/?A\\b"
+  },
+  "cook_time": {
+   "css": [
+    "div.summary-block:has(> h4:-soup-contains('COOK TIME'))"
+   ],
+   "strip": "^\\s*COOK TIME\\s*",
+   "drop": "(?i)^\\s*N/?A\\b"
+  },
+  "additional_time": {
+   "css": [
+    "div.summary-block:has(> h4:-soup-contains('IDLE TIME'))"
+   ],
+   "strip": "^\\s*IDLE TIME\\s*",
+   "drop": "(?i)^\\s*N/?A\\b"
+  },
+  "image_alt": {
+   "css": [
+    "meta[property='og:image:alt']"
+   ],
+   "take": "content"
+  }
+ }
+}

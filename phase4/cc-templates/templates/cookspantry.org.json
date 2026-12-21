@@ -1,0 +1,95 @@
+{
+ "domain": "cookspantry.org",
+ "version": 1,
+ "notes": "Aggregator reposting recipes from other blogs; 77 saved pages, no JSON-LD. Card layouts: WPRM (27 pages), Simply Recipes div.recipe-callout with div.recipe-ingredients li.ingredient (4), Emily Bites div.recipe div.ingredients li.ingredient (14), RecipeTips div.recipeIngredientItems (1), Slender Kitchen li.field-collection-item-field-ingredient-manual (1). Lexis Clean div.recipe-ingredients-wrap pages keep only h4/p group headings and no ingredient lines (site omission). Byline 'by cprcm' (span.author-name) printed on every page. Servings, times, course, cuisine only in WPRM cards. og:image not always shown on the page (BLT salad), so image comes from visible body images; images inside display:none Pinterest divs and print buttons are skipped.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.recipe-ingredients",
+   "div.recipe div.ingredients",
+   "div.recipeIngredientItems",
+   "ul:has(> li.field-collection-item-field-ingredient-manual)",
+   "div.recipe-ingredients-wrap"
+  ],
+  "rows": "li",
+  "headings": ".wprm-recipe-group-name, h4, p:has(> em), p:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.recipe-method",
+   "div.recipe-instructions",
+   "div.recipe div.instructions",
+   "div.recipeDirections"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "div.recipe h2[itemprop=name]",
+    "div.recipe-callout h2",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".entry-meta span.author-name, .wprm-recipe-author"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "*:has(> .wprm-recipe-servings)"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "*:has(> .wprm-recipe-prep_time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> .wprm-recipe-cook_time)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "*:has(> .wprm-recipe-total_time)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.recipe img[itemprop=image]",
+    "div.entry-content img:not(.nopin):not(div[style*=none] img):not([src*=logo])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.recipe img[itemprop=image]",
+    "div.entry-content img:not(.nopin):not(div[style*=none] img):not([src*=logo])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

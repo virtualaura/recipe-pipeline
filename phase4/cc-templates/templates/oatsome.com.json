@@ -1,0 +1,67 @@
+{
+ "domain": "oatsome.com",
+ "version": 1,
+ "notes": "Next.js site with no JSON-LD on 102 of 102 pages. Each page holds the recipe twice, in a mobile and a desktop copy; the scope takes the mobile copy (main > div.md:hidden) so rows are not doubled. Rows are li > div.flex-1, the SHOP NOW button sits outside that div. Group headings are li rows ending in a colon. No author, photo credit, source or book markers on 102 of 102 pages (count of 'Author', 'By ', 'Recipe by', 'Recipe from', 'Adapted from', 'Inspired', 'courtesy', 'Photo', 'Credit', 'Reprinted', 'Cookbook').",
+ "ingredients": {
+  "scope": [
+   "main > div[class*='md:hidden']"
+  ],
+  "rows": "ul.space-y-4 > li div.flex-1",
+  "heading_regex": "^([A-Za-z][^:]{0,60}):$"
+ },
+ "method": {
+  "css": [
+   "main > div[class*='md:hidden'] ol.space-y-6"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main img.object-cover[src*='recipe-images']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main img.object-cover[src*='recipe-images']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.text-sm:-soup-contains('Servings:')"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "main div.text-sm > span:-soup-contains('Time:')"
+   ],
+   "strip": "^Time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

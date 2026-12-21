@@ -1,0 +1,57 @@
+{
+ "domain": "weck.de",
+ "version": 1,
+ "notes": "Shopify recipe blog, same recipe mirrored under en-at/en-ch/en-de/en-dk/en-es/en-fr/en-it/en-nl paths. Ingredient box div.bg-light-gray: div.mb-7 (Ingredients, Portions N), then a group label element and ul.divide-y rows. Author only in JSON-LD. Method under the Preparation h2 section.",
+ "ingredients": {
+  "scope": [
+   "div.bg-light-gray:has(ul.divide-y)"
+  ],
+  "rows": "ul.divide-y > li",
+  "headings": "div.mb-7 ~ :not(ul)"
+ },
+ "method": {
+  "css": [
+   "section:has(h2:-soup-contains('Preparation')) p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.h1-semibold",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section:has(h1) img.absolute.inset-0",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.bg-light-gray div.mb-7 span"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.flex.justify-start.gap-x-8 > :-soup-contains('Working time')"
+   ],
+   "strip": "^Working time\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "section:has(h1) img.absolute.inset-0"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

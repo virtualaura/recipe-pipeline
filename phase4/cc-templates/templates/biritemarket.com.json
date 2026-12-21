@@ -1,0 +1,74 @@
+{
+ "domain": "biritemarket.com",
+ "version": 1,
+ "notes": "Custom WordPress Feast layout, no JSON-LD on 65 of 65 pages. Ingredients in div.ingredients-list-wrapper as p, li or div rows (cranberry relish uses div), some p with <br> rows (potato soup, lavender cookies, turkey soup). Group headings as h5-type elements or p with a lone strong; plain p headings ending in ':' tagged by heading_regex (tinned fish salad). No visible author or photo credit on 65 of 65 pages. Placeholder recipe image (FEAST_Recipe_Placeholder) on 3 pages, dropped. recipe_source only on mamas-carrots ('Adapted from Sam Mogannam's mom's recipe'); the same text appears in related teasers on other pages and is not matched. One stories page has no recipe.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-items div.ingredients-list-wrapper"
+  ],
+  "rows": "p:not(:has(> strong:only-child)), li, div:not(:has(p, li, div))",
+  "headings": ":is(h2,h3,h4,h5,h6), p:has(> strong:only-child)",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For )?[A-Z][A-Za-z &]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-items > div:not(.col-3)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.feast-article h1.gt-eesti-display"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-img:not([src*='Placeholder'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-img:not([src*='Placeholder'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.servings-info-wrapper"
+   ],
+   "strip": "^\\s*Servings:\\s*",
+   "drop": "^\\s*(?:Servings:?)?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-time-info-wrapper"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "article.feast-article div.col-6:-soup-contains('Adapted from')"
+   ],
+   "strip": "^[\\s\\S]*?Adapted from\\s+|(?:’s|'s)?\\s+recipe\\b[\\s\\S]*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.cook-time-info-wrapper"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  }
+ }
+}

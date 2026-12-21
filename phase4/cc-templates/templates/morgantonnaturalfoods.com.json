@@ -1,0 +1,80 @@
+{
+ "domain": "morgantonnaturalfoods.com",
+ "version": 1,
+ "notes": "Drupal panels layout, no JSON-LD on 110 of 110 pages. Ingredients in div.field-ingredients as ul > li; group headings are h3 inside it (2 pages seen); some li hold a nested ul (\"such as\", \"optional ingredients:\"), taken as one row per nested item, the parent li text is not captured. Yield in div.field-yield, prep time in div.field-prep-time on most pages; no cook or total time field on 110 pages. Recipe Source pane on 19 of 110 pages names a book: title by authors (price, publisher). Recipe photo in div.field-image without a link; the linked div.field-image holds the site logo. No author shown on page.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(ul))",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.field-image:not(:has(a)) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-image:not(:has(a)) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^\\s*From\\s+|\\s+by\\s+.*$|\\s*\\(.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\s+by\\s+|\\s*,?\\s*\\(.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

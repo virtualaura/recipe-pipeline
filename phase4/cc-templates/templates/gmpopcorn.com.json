@@ -1,0 +1,44 @@
+{
+ "domain": "gmpopcorn.com",
+ "version": 1,
+ "notes": "EasyDNNNews articles (Gold Medal Products). Recipe pages: h1.edn_articleTitle, then h2 'Ingredients' + ul and h2 'Directions' + ul/ol inside article.edn_articleDetails. 1 page (holiday-themed-waffles) holds several recipes: h2 recipe names, h3 Ingredients/Directions; h2 names are taken as group headings. 4 pages nest ingredients under bare-text 'STEP 1'/'STEP 2' li items; leaf li are taken, the STEP labels are not. No author, servings or image credit on 175 of 177 pages (marker count); no JSON-LD. 17 of 177 pages give no rows (blog, how-to, category pages).",
+ "ingredients": {
+  "scope": [
+   "article.edn_articleDetails"
+  ],
+  "rows": ":is(h2, h3):-soup-contains('Ingredient') + ul li:not(:has(li))",
+  "headings": "h2:not(:-soup-contains('Ingredient')):not(:-soup-contains('Direction')):not(:-soup-contains('Instruction'))"
+ },
+ "method": {
+  "css": [
+   "article.edn_articleDetails :is(h2, h3):not(:-soup-contains('Ingredient')) ~ :is(ul, ol, p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.edn_articleTitle"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.edn_articleDetails div.edn_mediaContainer img",
+    "article.edn_articleDetails p img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

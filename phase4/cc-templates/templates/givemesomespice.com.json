@@ -1,0 +1,46 @@
+{
+ "domain": "givemesomespice.com",
+ "version": 1,
+ "notes": "WordPress blog, 176 pages. 13 pages carry a WPRM card (div.wprm-recipe-ingredients-container, 1 with group names); the other ~160 are free-text posts: h3 'Ingredients ...' heading, ul lists, then h3 'Method:' (steps in p/div, sometimes in ul, which are excluded as siblings after the Method heading). Multi-section posts use h3 'Ingredients for the X' headings (vegetable-hot-pot-pie, dall-dhokli). Share buttons (li.share-*) and wrapper li holding a nested ul are excluded. Author from span.author.vcard on 149 of 149 tried pages. Servings only on WPRM cards (3 of 149); no times or image credit shown in the free-text posts. Image = first content photo.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul:not(:is(h2,h3,h4,h5,p):-soup-contains('Method') ~ ul, :is(h2,h3,h4,h5,p):-soup-contains('Method') ~ * ul, div.sharedaddy ul, div.sharedaddy, div.jp-relatedposts ul, .wprm-recipe-ingredients) > li:not([class^='share-'], :has(ul, ol))",
+  "headings": ".wprm-recipe-group-name, :is(h2,h3,h4,h5,p):not(:is(h2,h3,h4,h5,p):-soup-contains('Method') ~ *):-soup-contains('ngredients for the', 'ngredients for making the', 'For the ', 'for the filling', 'for the dough')",
+  "skip": "^\\s*https?://\\S+\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ],
+   "strip": "^Author\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img.aligncenter",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings-container"
+   ],
+   "strip": "^Servings\\s*:?\\s*"
+  }
+ }
+}

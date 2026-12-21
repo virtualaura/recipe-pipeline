@@ -1,0 +1,65 @@
+{
+ "domain": "thelocalpalate.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no recipe plugin. Ingredients in div.receipe__ingredients: h5.step__title group headings, li > h6 rows; a 'Special equipment' group on some pages is skipped. Recipe pages: name in div.title2 h1, byline 'By: The Local Palate' in div.title2 small b on 81 of 147 tried pages (others print no byline). Article pages with an embedded recipe: name in div.receipe__steps h2, byline in h1 ~ small. Chef credit in span.recipe__credits; small.individual__block__small holds the photo credit ('Photo by', 'Image by', 'Image courtesy of') or a book notice ('Reprinted with permission from', 'Excerpted from'). Listing and guide pages fall back to the TLP logo as og:image, which is dropped.",
+ "ingredients": {
+  "scope": [
+   "div.receipe__ingredients"
+  ],
+  "rows": "li",
+  "headings": "h5.step__title",
+  "skip_groups": "(?i)equipment"
+ },
+ "method": {
+  "css": [
+   "div.receipe__steps__right"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title2 h1",
+    "div.receipe__steps h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.title2 small b",
+    "h1 ~ small:-soup-contains('By:')"
+   ],
+   "strip": "^\\s*By:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "TLP-Logo"
+  },
+  "image_credit": {
+   "css": [
+    "small.individual__block__small:is(:-soup-contains('Photo'), :-soup-contains('Image'))"
+   ],
+   "strip": "^.*?(?:Photo(?:graph)?s?|Images?)\\s+(?:by|courtesy of)\\s*:?\\s*|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "span.recipe__credits",
+    "small.individual__block__small:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*(?:Recipe\\s+)?(?:from|by|courtesy of|adapted from|Adapted from)\\s+|\\s*\\([^)]*\\)|\\.?\\s*Copyright.*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "small.individual__block__small:is(:-soup-contains('Reprinted'), :-soup-contains('Excerpted'))"
+   ],
+   "strip": "^.*?\\bfrom\\s+|\\s*(?:©|\\bby\\b|Copyright).*$"
+  },
+  "servings": {
+   "css": [
+    "div.receipe__steps__left > h5.step__title:-soup-contains('yield') + p"
+   ]
+  }
+ }
+}

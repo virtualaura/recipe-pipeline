@@ -1,0 +1,52 @@
+{
+ "domain": "delfrescopure.com",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD, no recipe plugin; 162 of 162 pages carry div.recipe-instructions__ingredients-container, img.recipe-overview__image and h1.site-hero__main-header. Ingredients are li rows; some pages put all ingredients in one li split by <br> (31 of 150 before split_br). Group headings are plain li rows with no markup (For the Ricotta Toast, Bruschetta Mix, Cake); only 'For/To ...' headings are tagged by heading_regex, others stay as rows. Overview shows Prep and Serves on every sampled page; no author or photo credit shown on any page (0 of 150).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-instructions__ingredients-container"
+  ],
+  "rows": "li",
+  "split_br": true,
+  "heading_regex": "^((?:For|To)\\s[^\\d,]{2,60}?):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions__directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.site-hero__main-header"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.recipe-overview div.recipe__info > *:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.recipe-overview div.recipe__info > *:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-overview__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "domain": "foodmeanderings.com",
+ "version": 1,
+ "notes": "foodmeanderings.com: WP Recipe Maker card (adapted from the mydailymoment.com starter), Feast theme. Rows li.wprm-recipe-ingredient inside div.wprm-recipe-ingredients-container; group headings .wprm-recipe-group-name (carrot-casserole 'Garnish (optional)', cottage-cheese-perogies 'Mary's Perogy Dough ingredients'). The post body also has an intro ingredient list (ul.wp-block-list) that is not used. Roundup pages (21-canada-day-desserts) carry 21 .wprm-recipe-name roundup items and no ingredient container, so they give no rows. Times: WPRM time blocks labelled Prep/Cook/Total Time; the value text doubles the unit ('15 minutes minutes'), stripped. Author .wprm-recipe-author 'Terri Gilson'. Image .wprm-recipe-image img on 3 of 3 probed recipe pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-name",
+    "h1.entry-title"
+   ],
+   "strip": "^\\W*\\s*|\\s+Recipe\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-author",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(> .wprm-recipe-time-label:-soup-contains('Prep')) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour|(?<=days) days|(?<=day) day",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(> .wprm-recipe-time-label:-soup-contains('Cook')) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour|(?<=days) days|(?<=day) day",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(> .wprm-recipe-time-label:not(:-soup-contains('Prep'), :-soup-contains('Cook Time'), :-soup-contains('Total'))) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour|(?<=days) days|(?<=day) day",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(> .wprm-recipe-time-label:-soup-contains('Total')) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour|(?<=days) days|(?<=day) day",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

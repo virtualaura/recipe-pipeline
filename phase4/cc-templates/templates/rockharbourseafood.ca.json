@@ -1,0 +1,84 @@
+{
+ "domain": "rockharbourseafood.ca",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Recipe card: h1.rec-heading; div.cook-box holds div.red-text (PREP & COOK TIME) and div.serve-time (SERVES n). Ingredients are p elements in the first div.rec-boxes div.w-richtext; group headings are p with strong (Garnishes). Photo is a CSS background-image on div.main-recipes-banner. No author, credit or category text on the card.",
+ "ingredients": {
+  "scope": [
+   "div.rec-boxes:not(.left-line) div.w-richtext"
+  ],
+  "rows": "p:not(:has(strong)), li",
+  "headings": "p:has(strong)",
+  "split_br": true,
+  "skip": "^[\\s\\u200d]*$"
+ },
+ "method": {
+  "css": [
+   "div.rec-boxes.left-line div.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rec-heading",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.main-recipes-banner[style*='url(']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\([\"']?|[\"']?\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.serve-time"
+   ],
+   "strip": "^\\s*(?i:serves|makes|yield)\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.cook-box div.red-text:not(:-soup-contains('PREP TIME'))"
+   ],
+   "strip": "(?i)^.*?TIME\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.cook-box div.red-text:-soup-contains('PREP TIME')"
+   ],
+   "strip": "(?i)^.*?PREP TIME\\s*:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.cook-box div.red-text:-soup-contains('PREP TIME'):-soup-contains('COOK TIME')"
+   ],
+   "strip": "(?i)^.*COOK TIME\\s*:\\s*"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "a.rec-bread div.back-text:not(.arrow):not(.bread)"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

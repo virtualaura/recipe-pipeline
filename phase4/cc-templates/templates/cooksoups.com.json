@@ -1,0 +1,83 @@
+{
+ "domain": "cooksoups.com",
+ "version": 1,
+ "notes": "Static site, recipe card section#recipe-card. Ingredient rows are li.ingredient-item label inside div.recipe-card__ingredients (358 of 367 pages); 9 of 367 pages show no ingredient list (card has only meta and nutrition; ingredients in JSON-LD only). No group heading markers found on 367 pages. Rows show US amounts with metric in brackets. Author shown as 'By CookSoups Kitchen' in div.post-header__meta. Hero photo img.post-hero-image on 367 of 367 pages; no photo credit on 367 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card__ingredients"
+  ],
+  "rows": "li.ingredient-item label"
+ },
+ "method": {
+  "css": [
+   "ol.instruction-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-header__title",
+    "h2.recipe-card__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-header__meta > *:-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span#servings-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card__meta-item:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card__meta-item:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-card__meta-item--total"
+   ],
+   "strip": "^\\s*Total:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe-card__tags > *:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-card__tags > *:-soup-contains('Course:')"
+   ],
+   "strip": "^\\s*Course:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.post-hero-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.post-hero-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

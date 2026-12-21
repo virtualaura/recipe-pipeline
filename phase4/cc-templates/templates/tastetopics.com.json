@@ -1,0 +1,85 @@
+{
+ "domain": "tastetopics.com",
+ "version": 1,
+ "notes": "tastetopics.com: 86 pages. WPRM card on 47 (rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name, servings on 44, course/cuisine spans, times). 39 pages have no card: ingredients are free-text in div.entry-content-single as one <p> or <ul> item per row after an element whose own text contains 'Ingredients', ending at an Instructions/Method/Directions element; one page holds the list in the 'Ingredients:' paragraph split at <br>. 10 pages give no rows (no 'Ingredients' anchor; mixed prose). Author: .wprm-recipe-author on 1 page, otherwise the visible author box 'About Caroline' (span[itemprop=name]) on 76 of 76 pages with rows. Image: WPRM card image, else first post figure from tastetopics.com uploads (shareasale ad banners excluded). No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content-single"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :scope > p:-soup-contains-own('Ingredients'):has(br),:scope > :-soup-contains-own('Ingredients') ~ p:not(:is(h2,h3,h4,p):is(:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Directions')) ~ *):not(:is(h2,h3,h4,p):is(:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Directions'))), :scope > :-soup-contains-own('Ingredients') ~ ul:not(:is(h2,h3,h4,p):is(:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Directions')) ~ *) > li",
+  "headings": ".wprm-recipe-group-name, :scope > :-soup-contains-own('Ingredients') ~ :is(h3,h4):not(:is(h2,h3,h4,p):is(:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Directions')) ~ *):not(:is(h2,h3,h4,p):is(:-soup-contains-own('Instructions'),:-soup-contains-own('Method'),:-soup-contains-own('Directions')))",
+  "split_br": true,
+  "skip": "^(?:We hope you love the products|Please check my|After reading this)",
+  "heading_regex": "^(?:The )?Ingredients\\b(.*?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content-single ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "h4.author-box-title span[itemprop='name']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content-single figure.wp-block-image img[src*='tastetopics.com/wp-content/uploads']",
+    "figure.entry-image-single img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "domain": "thehealthytart.com",
+ "version": 1,
+ "notes": "thehealthytart.com: WP Recipe Maker card (template tht), JSON-LD and wprm on 119 of 119 pages. Adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient; group headings .wprm-recipe-group-name (Crust/Filling on the quiche page, Crumble and Base on raspberry-yoghurt-slices). Author 'Eva Burg' in .wprm-recipe-author on 3 of 3 probed pages. Times sit in wprm-recipe-block-container blocks keyed by .wprm-recipe-prep_time / cook_time / total_time / custom_time spans; some pages repeat the unit ('15 minutes mins'), the repeat is stripped; others print '5 mins' only. Image .wprm-recipe-image img on 3 of 3 probed pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes)\\s+mins\\b|(?<=minute)\\s+min\\b|(?<=hours)\\s+hrs\\b|(?<=hour)\\s+hr\\b",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes)\\s+mins\\b|(?<=minute)\\s+min\\b|(?<=hours)\\s+hrs\\b|(?<=hour)\\s+hr\\b",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-custom_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes)\\s+mins\\b|(?<=minute)\\s+min\\b|(?<=hours)\\s+hrs\\b|(?<=hour)\\s+hr\\b",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes)\\s+mins\\b|(?<=minute)\\s+min\\b|(?<=hours)\\s+hrs\\b|(?<=hour)\\s+hr\\b",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

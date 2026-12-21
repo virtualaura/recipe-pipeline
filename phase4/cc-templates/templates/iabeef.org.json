@@ -1,0 +1,82 @@
+{
+ "domain": "iabeef.org",
+ "version": 2,
+ "notes": "Beef council CMS (div#CM4RecipeModule). Ingredients in ul.list-unstyled.ingredient-display li inside div.recipe-box-container; group headings are div.subheading between lists (subheading marker on 215 of 488 pages). Main photo is the active carousel item. Times in span.cook-time-text, servings in ul.recipe-brief li. No visible author or photo credit. Collection pages (/recipes/collection/) have no ingredient lists.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-box-container"
+  ],
+  "rows": "ul.ingredient-display li",
+  "headings": "div.subheading"
+ },
+ "method": {
+  "css": [
+   "ol.cooking-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#CM4RecipeModule h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-brief.hidden-xs li:-soup-contains('SERVINGS')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.cook-time-text:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cook-time-text:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.cook-time-text:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div#CM4RecipeModule div.carousel-inner div.item.active img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#CM4RecipeModule div.carousel-inner div.item.active img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

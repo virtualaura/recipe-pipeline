@@ -1,0 +1,65 @@
+{
+ "domain": "rclfoods.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 171 pages. Ingredients in section.recipe__ingredients-wrapper as ul li, or as p with br lines; group headings as p/li with a sole strong, or as 'Name:' lines in br text. Servings printed on 23 of 171 pages, in the header line with the time.",
+ "ingredients": {
+  "scope": [
+   "section.recipe__ingredients-wrapper"
+  ],
+  "rows": "li:not(:has(> strong:only-child):not(:-soup-contains('0'), :-soup-contains('1'), :-soup-contains('2'), :-soup-contains('3'), :-soup-contains('4'), :-soup-contains('5'), :-soup-contains('6'), :-soup-contains('7'), :-soup-contains('8'), :-soup-contains('9'), :-soup-contains('½'), :-soup-contains('¼'))), p:not(:has(> strong:only-child):not(:-soup-contains('0'), :-soup-contains('1'), :-soup-contains('2'), :-soup-contains('3'), :-soup-contains('4'), :-soup-contains('5'), :-soup-contains('6'), :-soup-contains('7'), :-soup-contains('8'), :-soup-contains('9'), :-soup-contains('½'), :-soup-contains('¼')))",
+  "headings": ":is(p, li):has(> strong:only-child):not(:-soup-contains('0'), :-soup-contains('1'), :-soup-contains('2'), :-soup-contains('3'), :-soup-contains('4'), :-soup-contains('5'), :-soup-contains('6'), :-soup-contains('7'), :-soup-contains('8'), :-soup-contains('9'), :-soup-contains('½'), :-soup-contains('¼'))",
+  "split_br": true,
+  "heading_regex": "^([^\\d:()]{2,40}):$",
+  "continuation": "^\\(.*\\)$"
+ },
+ "method": {
+  "css": [
+   "section.recipe__instructions-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__header-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe__thumbnail"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe__thumbnail"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": []
+  },
+  "servings": {
+   "css": [
+    "header.recipe__header div.pt-4 > :nth-child(2):-soup-contains('Serves:')"
+   ],
+   "strip": "^.*?Serves:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "header.recipe__header div.pt-4 > :nth-child(2):-soup-contains('Cooking time:')"
+   ],
+   "strip": "^.*?Cooking time:\\s*|\\s*Serves:.*$"
+  },
+  "total_time": {
+   "css": [
+    "header.recipe__header div.pt-4 > :nth-child(2):not(:-soup-contains('time:')):is(:-soup-contains('Minute'), :-soup-contains('Hour'), :-soup-contains('minute'), :-soup-contains('hour'))"
+   ],
+   "strip": "\\s*Serves:.*$",
+   "drop": "^\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

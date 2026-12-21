@@ -1,0 +1,82 @@
+{
+ "domain": "sunnyspoonful.com",
+ "version": 2,
+ "notes": "Custom recipe card section#recipe after the article. Ingredients are span[id^=ingredient-content] in div.recipe__interact-list blocks, each block optionally preceded by a group heading element (Meats, Vegetables). The article intro ul#paragraph-5 is an annotated ingredient list and is not used.",
+ "ingredients": {
+  "scope": [
+   "section#recipe"
+  ],
+  "rows": "span.recipe__interact-list-content[id^='ingredient-content']",
+  "headings": "div:has(> div.recipe__interact-list span[id^='ingredient-content']) > :not(div)"
+ },
+ "method": {
+  "css": [
+   "section#recipe div#recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#recipe h2.recipe__title",
+    "h1.landing__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.meta__content a strong",
+    "meta[property='article:author']"
+   ],
+   "take": "text"
+  },
+  "servings": {
+   "css": [
+    "section#recipe div#recipe-info div:has(> :-soup-contains('Recipe Yield'))"
+   ],
+   "strip": "^\\s*Recipe Yield\\s*|\\s*Serving Size.*$"
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe div.recipe__times-item:-soup-contains('Prep Time') span.recipe__highlight"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe div.recipe__times-item:-soup-contains('Cook Time') span.recipe__highlight"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section#recipe div.recipe__times-item:-soup-contains('Total') span.recipe__highlight"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe div#recipe-info div:has(> :-soup-contains('Recipe Type'))"
+   ],
+   "strip": "^\\s*Recipe Type\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe div#recipe-info div:has(> :-soup-contains('Cuisine Style'))"
+   ],
+   "strip": "^\\s*Cuisine Style\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.article > figure.pin-wrapper img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.article > figure.pin-wrapper img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

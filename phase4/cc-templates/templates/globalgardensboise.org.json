@@ -1,0 +1,55 @@
+{
+ "domain": "globalgardensboise.org",
+ "version": 1,
+ "notes": "Weebly blog. Each recipe page holds one div.blog-post; the recipe is one div.paragraph with <br>-separated lines: intro, Serves, <strong>Ingredients</strong>, rows, <strong>Preparation</strong>, method. Listing pages (/recipes/previous/N) hold several full blog-posts and are excluded by scope. No JSON-LD, no author, no recipe photo in the post.",
+ "ingredients": {
+  "scope": [
+   "body:not(:has(div.blog-post ~ div.blog-post)) div.blog-post div.blog-content"
+  ],
+  "rows": "div.paragraph",
+  "split_br": true,
+  "heading_regex": "^((?:[A-Z][\\w'’]*\\s){0,3}(?:Ingredients|Preparation|Directions|Instructions|Method)\\b[^:.]{0,40}?)\\s*:?$",
+  "skip_groups": "\\b(?:Preparation|Directions|Instructions|Method)\\b"
+ },
+ "method": {
+  "css": [
+   "div.blog-post div.blog-content div.paragraph"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:not(:has(div.blog-post ~ div.blog-post)) div.blog-post h2.blog-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.blog-post div.blog-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-post div.blog-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "body:not(:has(div.blog-post ~ div.blog-post)) div.blog-post div.blog-content div.paragraph"
+   ],
+   "strip": "^.*?\\b(?:Serves|Servings:?|Yield:?)\\s+|\\s*\\bIngredients\\b.*$",
+   "drop": "^(?:.{31,}|\\D*)$"
+  }
+ }
+}

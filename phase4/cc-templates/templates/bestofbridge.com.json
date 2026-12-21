@@ -1,0 +1,45 @@
+{
+ "domain": "bestofbridge.com",
+ "version": 1,
+ "notes": "WordPress with Yumprint recipe card (div.blog-yumprint-recipe) on 152 of 153 pages; no JSON-LD on 153 of 153. Group headings are div.blog-yumprint-subheader per ingredient section (angel-food-flan: Cake/Filling/Topping); some pages put a group name as an li item (almond-celebration-cake 'Celebration Cake'), kept as a row. Title is div.custom-recipe-header h2, h1 on basic-butter-pie-pastry (no header). Photo is og:image (99 of 153), else header background; 53 pages show no photo (frozen-lemon-puff, angel-food-flan). Visible author is the card's recipe-source line 'The Best of Bridge'; meta author is not shown on page. Servings on 16 of 152 pages. brandy-nut-brie has no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.blog-yumprint-recipe"
+  ],
+  "rows": "li.blog-yumprint-ingredient-item",
+  "headings": ".blog-yumprint-ingredient-section > .blog-yumprint-subheader"
+ },
+ "method": {
+  "css": [
+   "div.blog-yumprint-recipe .blog-yumprint-method-item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.custom-recipe-header h2",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-yumprint-recipe-source"
+   ],
+   "strip": "\\s*https?://\\S*\\s*$"
+  },
+  "servings": {
+   "css": [
+    ".blog-yumprint-serves"
+   ],
+   "strip": "^(?:Serves|Yields|Makes)\\s+"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.custom-recipe-header [style*='url(']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "domain": "bbody.com",
+ "version": 1,
+ "notes": "Shopify shop. Recipe pages are /blogs/recipes/ (84 of 116 pages carry div.recipes__ingredients); the other 32 are /products/ pages with no recipe and give no rows. Each recipe card has div.recipes__equipments (h4 Equipments: glassware plus garnishes such as ice cubes, egg, cinnamon stick, orange slices) and div.recipes__ingredients (h4 Ingredients), each a ul of li. No JSON-LD, no author, no servings, no times on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div.recipes__ingredients)"
+  ],
+  "rows": "div.recipes__equipments li, div.recipes__ingredients li",
+  "headings": "div.recipes__equipments > h4, div.recipes__ingredients > h4",
+  "skip": "(?i)^[^,]*\\b(glass|glasses|flute|mug|tumbler|shaker|jigger|strainer|coupe|carafe|jug|pitcher|spoon|stirrer|straw)\\b(?!.*\\b(ice|slice|peel|wedge|sprig|leaf|leaves)\\b)[^,]*$"
+ },
+ "method": {
+  "css": [
+   "div.recipes__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title",
+    "h1.page-banner__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/articles/']",
+    "div.section-page-banner__media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.section-page-banner__media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

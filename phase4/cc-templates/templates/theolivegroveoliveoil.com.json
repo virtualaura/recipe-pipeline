@@ -1,0 +1,49 @@
+{
+ "domain": "theolivegroveoliveoil.com",
+ "version": 1,
+ "notes": "WordPress posts, no JSON-LD. div.entry-content holds h2 'Ingredients', optional p>strong group headings each followed by a ul, then method paragraphs. Featured photo (main img.wp-post-image, also og:image) on 10 of 157 pages; the other 147 show only the site logo. 'Serves'/'servings' text on about 90 of 157 pages. Byline span.author.vcard.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul li",
+  "headings": "p:has(+ ul) > strong"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p:not(:has(> strong:only-child))",
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(p, em, strong, span, h3, h4):-soup-contains('Serves'):not(:has(*))",
+    "div.entry-content :is(p, em, strong, span, h3, h4):-soup-contains('ervings'):not(:has(*))"
+   ],
+   "drop": "^.{60,}$"
+  },
+  "image_url": {
+   "css": [
+    "main img.wp-post-image",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

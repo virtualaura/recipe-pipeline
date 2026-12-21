@@ -1,0 +1,77 @@
+{
+ "domain": "paninihappy.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD (0 of 141 pages). Two layouts: hRecipe card div.hrecipe with li.ingredient (66 of 141 pages carry li class=ingredient), and plain posts where the list sits between an INGREDIENTS: and a DIRECTIONS: marker (p, h3, strong or inline in one p; sometimes inside a wrapper div) as br/line-split p, div or ul elements. No visible author byline (only a sidebar profile widget and comment authors). Servings in span.yield (hRecipe) or an em line 'N servings' (plain). Times only in hRecipe span.preptime/span.cooktime. Some posts have no photo in the entry content.",
+ "ingredients": {
+  "scope": [
+   "div.hrecipe:has(li.ingredient)",
+   "div.entry-content:-soup-contains('INGREDIENTS:')"
+  ],
+  "rows": "li.ingredient, :is(div.entry-content, div.entry-content > div) > :is(p, div, ul, h3, h4):is(:-soup-contains('INGREDIENTS:') ~ *):not(:has(:-soup-contains('INGREDIENTS:'))), :is(div.entry-content, div.entry-content > div) > :is(p, div, h3, h4):-soup-contains('INGREDIENTS:'):not(:has(:is(p, div, h3, h4):-soup-contains('INGREDIENTS:')))",
+  "split_br": true,
+  "heading_regex": "^(INGREDIENTS|DIRECTIONS):?\\s*$",
+  "skip_groups": "^DIRECTIONS",
+  "skip": "^\\[/?print_this\\]\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.hrecipe:has(li.ingredient) li.instruction, div.hrecipe:has(li.ingredient) div.instructions",
+   ":is(div.entry-content, div.entry-content > div) > :-soup-contains('DIRECTIONS:') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.hrecipe span.yield",
+    "div.entry-content em:-soup-contains('servings')"
+   ],
+   "drop": "^.{40,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.hrecipe span.preptime"
+   ],
+   "strip": "\\s*\\|\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.hrecipe span.cooktime"
+   ],
+   "strip": "\\s*\\|\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.hrecipe img.photo",
+    "div.entry-content img[src*='/wp-content/uploads/']:not([src*='tweet']):not([src*='facebook'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hrecipe img.photo",
+    "div.entry-content img[src*='/wp-content/uploads/']:not([src*='tweet']):not([src*='facebook'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-category"
+   ]
+  }
+ }
+}

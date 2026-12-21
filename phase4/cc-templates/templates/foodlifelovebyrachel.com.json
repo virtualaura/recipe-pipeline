@@ -1,0 +1,71 @@
+{
+ "domain": "foodlifelovebyrachel.com",
+ "version": 1,
+ "notes": "WordPress with the Simmer recipe plugin; no JSON-LD on 201 pages. Two URL forms carry the same recipes: /recipes/recipe/<slug>/ (Simmer recipe page) and /<slug>/ (blog post with div.simmer-embedded-recipe). Ingredients are li.simmer-ingredient in ul.simmer-ingredients inside div.simmer-recipe-ingredients, group headings are h4 siblings. Some older rows start with a bullet character. Featured photo is img.wp-post-image in div.feature-holder. Author shown in p.simmer-recipe-byline 'Created by Food Life Love'.",
+ "ingredients": {
+  "scope": [
+   "div.simmer-recipe-ingredients"
+  ],
+  "rows": "li.simmer-ingredient",
+  "headings": "h4",
+  "row_strip": "^[\\s•·\\-–]+"
+ },
+ "method": {
+  "css": [
+   "div.simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.content-title",
+    "h1.simmer-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.simmer-recipe-byline span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ul.simmer-recipe-extras li:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.feature-holder img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.feature-holder img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

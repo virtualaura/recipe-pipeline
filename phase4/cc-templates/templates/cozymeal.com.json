@@ -1,0 +1,77 @@
+{
+ "domain": "cozymeal.com",
+ "version": 5,
+ "notes": "Recipe pages /recipes/r/ use div#ingredients div.ingredients-grid__content with div.ingredient-line rows; group headings div.ing-section-title on 177 of 971 pages. Category listing pages (200 of 971) have no ingredient-line. Author div.author-name, servings div.servings-counter, category div.recipe-option, total minutes in div.recipe-options.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients div.ingredients-grid__content",
+   "div#ingredients"
+  ],
+  "rows": "div.ingredient-line",
+  "headings": "div.ing-section-title"
+ },
+ "method": {
+  "css": [
+   "div#directions p:not([class*=note] p):not(:-soup-contains('Notes:'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rec-main-title",
+    "h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-show-container div.author-name",
+    "div.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.servings-counter"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-options"
+   ],
+   "take": "text",
+   "strip": "^.*?(?=\\d+ minutes)|^(?!.*\\d+ minutes).*$",
+   "drop": "^$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-options div.recipe-option"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-show-container [class*=photo] img",
+    "div.blog-article-content__body p img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "[class*=modal] img.lazy[data-original*='/recipes/']",
+    "div.blog-article-content__body p img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

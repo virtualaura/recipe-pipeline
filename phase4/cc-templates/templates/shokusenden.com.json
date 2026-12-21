@@ -1,0 +1,49 @@
+{
+ "domain": "shokusenden.com",
+ "version": 1,
+ "notes": "WordPress theme 'shokusenden', Japanese pages, no JSON-LD on 156 of 156 pages. Name in div.title_area h1. Ingredients are one p after h2 '材料（N人分）' inside div.article_area div.cnt_area, one ingredient per br line (one p on 10 of 10 probed pages); group headings are '＜name＞' lines on 43 of 156 pages; '◎' marks a seasoning mix and stays in the row. Servings are the bracket of the 材料 heading (150 of 150 try pages). Author is the recipe creator named in h2 'レシピ考案・Xさんのコメント' on 148 of 156 pages; 8 pages print no creator. Main photo div.mainimg img on 156 of 156 pages. No photo credit text on 156 pages (no 撮影 / photo by).",
+ "ingredients": {
+  "scope": [
+   "div.article_area div.cnt_area"
+  ],
+  "rows": "h2:-soup-contains('材料') + p",
+  "split_br": true,
+  "heading_regex": "^[＜<【\\[]\\s*(.+?)\\s*[＞>】\\]]$"
+ },
+ "method": {
+  "css": [
+   "div.article_area div.cnt_area h2:-soup-contains('作り方') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title_area h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article_area div.mainimg img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.article_area div.cnt_area h2:-soup-contains('レシピ考案')"
+   ],
+   "strip": "^.*?レシピ考案(?:者)?[・:：\\s]*|さん?の?コメント.*$|の?コメント.*$"
+  },
+  "servings": {
+   "css": [
+    "div.article_area div.cnt_area h2:-soup-contains('材料')"
+   ],
+   "strip": "^材料\\s*[(（]|[)）]\\s*$",
+   "drop": "^材料$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

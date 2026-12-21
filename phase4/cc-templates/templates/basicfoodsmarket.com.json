@@ -1,0 +1,82 @@
+{
+ "domain": "basicfoodsmarket.com",
+ "version": 1,
+ "notes": "Drupal panels layout, no JSON-LD, 110 pages (109 recipes, 1 listing page /recipes/vegan). Ingredients in div.field-ingredients ul > li (p on 1 page, lemon-blueberry-chia-pudding); groups and option lists are an outer li with a bare text heading and a nested ul (springtime-salad-with-new-potatoes, detox-broth), split into lines with split_br. Method in div.field-directions. Prep time on 97, yield on 102, Recipe Source (book title by author, price, publisher) on 19 of 110 pages; photo credit printed inside Recipe Source on 2 pages. No author byline, cook or total time on any of 110 pages.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^((?:For the [^\\d]{1,40}|[^\\d,()]{0,30}\\b(?:Salad|Dressing|Vinaigrette|Sauce|Topping|Toppings|Filling|Crust|Glaze|Frosting|Icing|Marinade|Garnish|Version|Additions|Batter|Dough|Base|Streusel|Spice Mix|Seasoning))\\s*:?)$"
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo')"
+   ],
+   "strip": "^.*\\bPhoto(?:\\s+credit)?\\s*(?:by|:)\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^From\\s+|\\s+by\\s.*$|\\s*,?\\s*\\(\\$.*$|\\.\\s*Photo\\b.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\sby\\s+|\\s*,?\\s*\\(.*$|\\.\\s*Photo\\b.*$",
+   "many": true
+  }
+ }
+}

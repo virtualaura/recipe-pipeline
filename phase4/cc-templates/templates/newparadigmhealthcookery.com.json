@@ -1,0 +1,46 @@
+{
+ "domain": "newparadigmhealthcookery.com",
+ "version": 1,
+ "notes": "Drupal 7 site, no JSON-LD. Recipe body is div.node-recipe > div.content: intro p, h3 Ingredients, ingredient p elements (one per line or one p split by br), h3 Instructions, method p/div elements. Hero photo in div.border.shadow.right on 150 of 150 tried pages. No author, image credit or times shown; 'Servings:' on 1 of 286 pages (dal). 'adapted from' appears in intro prose on 14 of 286 pages, mostly partial (one component), not captured. Sub-recipe headings are plain p lines (tomato-kale-miso-soup 'Savory Spice Blend'), kept as rows.",
+ "ingredients": {
+  "scope": [
+   "div.node-recipe > div.content"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') ~ :is(p, ul > li, ol > li, div):not(h3:-soup-contains('Instructions') ~ *)",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$|^\\s*(?:(?:Preparation|Prep|Cooking|Cook|Resting|Total|Baking)\\s+Time|Servings?|Serves|Yield|Makes)\\s*:"
+ },
+ "method": {
+  "css": [
+   "div.node-recipe > div.content > h3:-soup-contains('Instructions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.node-recipe div.border.shadow.right img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.node-recipe > div.content > p:-soup-contains('Servings:')"
+   ],
+   "strip": "^[\\s\\S]*Servings:\\s*|(?<=\\S)\\s+(?:\\d|[½¼¾⅓⅔])[\\s\\S]*$"
+  }
+ }
+}

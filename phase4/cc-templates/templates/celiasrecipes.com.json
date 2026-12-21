@@ -1,0 +1,70 @@
+{
+ "domain": "celiasrecipes.com",
+ "version": 1,
+ "notes": "Joomla JoomRecipe site, 243 recipe pages. Ingredients sit in the div.recipe-more-info card whose header reads Ingredients: ul > li (with label on 231 of 243 pages, plain li on others) or plain p paragraphs with br-separated lines (tartlets, strawberry cake). Some li hold several ingredients joined by bullets or br (lemon olive oil cake), hence split_br and the bullet row_strip. Group headings ('Rub', 'For Glaze:', '~~ For garnish ~~') use the same markup as ingredients and stay as rows. No visible servings, times or photo credit on 3 of 3 inspected pages (jrTimeBlock empty; servings only in JSON-LD as '4 COM_JOOMRECIPE_SERVING_TYPE_'). Author 'By Mama Celia' in div#recipe-userBar on 242 of 242 pages with rows. Main photo is a.recipeThumb img; card-img-top images are similar-recipe cards.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-more-info div.card:has(> :not(.card-body):-soup-contains('Ingredients')) > div.card-body"
+  ],
+  "rows": "ul > li, p",
+  "split_br": true,
+  "row_strip": "^\\s*[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "ol.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#RecipeListing div.page-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe-userBar"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "a.recipeThumb img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "a.recipeThumb img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "tr.rowCategory td:last-child"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "domain": "wildfork.ca",
+ "version": 1,
+ "notes": "Custom Next.js site, no JSON-LD on 318 pages. Ingredients in div.ingredient-list: store products as li.ingredient-item (name + package count), other ingredients in div.non-wf-ingredient as direct p or ul li; a p followed by a ul is a group heading (Mint Sauce). Times and servings as span > b label in div.main-content__recipe-info. Photo is img.pod-media--image (contentful).",
+ "ingredients": {
+  "scope": [
+   "div.ingredient-list"
+  ],
+  "rows": "li.ingredient-item, div.non-wf-ingredient li, div.non-wf-ingredient tr, div.non-wf-ingredient > p",
+  "headings": "div.non-wf-ingredient > p:has(+ ul), div.non-wf-ingredient > p:has(+ table)"
+ },
+ "method": {
+  "css": [
+   "section.recipe-section:has(div.ingredient-list) ~ section.recipe-section",
+   "section.recipe-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.main-content__header h1",
+    "h1"
+   ],
+   "strip": "\\s*\\|\\s*Wild Fork( Foods)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img.pod-media--image[src*='ctfassets']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.main-content__recipe-info span:has(> b:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.main-content__recipe-info span:has(> b:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.main-content__recipe-info span:has(> b:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.main-content__recipe-info span:has(> b:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.pod-media--image[src*='ctfassets']"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

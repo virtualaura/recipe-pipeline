@@ -1,0 +1,67 @@
+{
+ "domain": "scdrecipe.com",
+ "version": 1,
+ "notes": "Static site, no JSON-LD, no platform (60 of 60 pages). Recipe in div#recipe_detail_column div.details: h3 Ingredients, div.ingredients with rows separated by <br>, h3 Instructions, div.instructions with span.counter steps. Title in div.main_page_title in upper case; <title> carries the mixed-case name plus ' - scdrecipe.com'. Recipe photo (img under /scd-uploads/ in div.details) on 1 of 60 pages; Creative Commons badge images on 3 of 60 are not photos. Author and book only on the 3 pages with div.autism-book-notice and the CC attribution block. Ingredient group lines end with ':' on 3 of 60 pages ('> topping:', 'Cantaloupe Melon Ices:'); 'yield: N ice cubes' lines inside the list are skipped. No servings element, times or source line; servings appear only inside a method step (almond-fish 'Serves 4-6'). Sidebar div.recipe_listing lists other recipes of the category and is not used.",
+ "ingredients": {
+  "scope": [
+   "div#recipe_detail_column div.details"
+  ],
+  "rows": "div.ingredients",
+  "split_br": true,
+  "heading_regex": "^\\s*(?:>\\s*)?([A-Za-z][^\\d:]{0,40}?)\\s*:\\s*$",
+  "skip": "^\\s*yield\\s*:"
+ },
+ "method": {
+  "css": [
+   "div#recipe_detail_column div.details div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "title"
+   ],
+   "strip": "\\s+-\\s+scdrecipe\\.com\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div#recipe_detail_column div.details > img[src*='/scd-uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe_detail_column div.details > img[src*='/scd-uploads/'][alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div#recipe_detail_column a[property='cc:attributionName']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div#recipe_detail_column div.autism-book-notice strong"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#sidebar_category_recipes div.category_title span"
+   ],
+   "strip": "\\s*\\(\\d+\\)\\s*$"
+  }
+ }
+}

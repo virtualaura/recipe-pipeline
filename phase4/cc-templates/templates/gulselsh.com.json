@@ -1,0 +1,88 @@
+{
+ "domain": "gulselsh.com",
+ "version": 1,
+ "notes": "Blossom Recipe plugin (post type blossom-recipe). 72 of 94 saved pages carry div#br-recipe-ingredients, all under /recipes/; the other 22 are articles, cuisine listings and /tr/ pages with no rows. Group headings (span.br_ingredients_heading) on 43 of 72 recipe pages. Cuisine listing pages also print br-author and category links, so those fields are scoped to the entry-content holding the ingredient block. No image credit and no book notice on 94 of 94 pages by marker count.",
+ "ingredients": {
+  "scope": [
+   "div#br-recipe-ingredients div.br-ingredients-list-wrap"
+  ],
+  "rows": "label.single_ingredient",
+  "headings": "span.br_ingredients_heading"
+ },
+ "method": {
+  "css": [
+   "div#br-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.blossom-recipe h1.entry-title"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content:has(div#br-recipe-ingredients) div.feat-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content:has(div#br-recipe-ingredients) div.feat-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content:has(div#br-recipe-ingredients) div.br-author span.br-author-info"
+   ],
+   "strip": "^\\s*Author\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.recipe_servings"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.recipe_prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.recipe_cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.recipe_total_time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.entry-content:has(div#br-recipe-ingredients) div.br-cuisine a"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-content:has(div#br-recipe-ingredients) div.br-category a"
+   ],
+   "many": true
+  }
+ }
+}

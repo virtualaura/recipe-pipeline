@@ -1,0 +1,72 @@
+{
+ "domain": "villagenutrition.com",
+ "version": 1,
+ "notes": "Drupal panels site, no JSON-LD on 110 of 110 pages. Ingredients are li in div.field-ingredients on 108 pages, p on 1 page (lemon-blueberry-chia-pudding); nested ul lists under a 'such as' item (detox-broth, ginger-thermos-tea) need split_br to give one row per food. Group headings are h3 inside the field (kale-salad). No visible author on 110 of 110 pages (no byline, no field-author). div.field-recipe-source names a book 'Title | by Authors | (price, publisher, year)' on 19 pages; photo credit is printed only inside that field on 2 pages. servings from div.field-yield on 104 of 109 recipe pages. /recipes/vegan is a listing page with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "h2, h3, h4, h5",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photo(?:\\s+by|\\s+credit\\s*:)\\s*|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^(?:Recipe\\s+)?(?:Adapted\\s+)?[Ff]rom\\s+|\\s*\\|?\\s*\\bby\\s+.*$|\\s*\\(.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('by ')"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s*\\|?\\s*,?\\s*\\(.*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "harmonyvalleyfarm.com",
+ "version": 1,
+ "notes": "Elementor recipe template with fixed widget ids: title h2 in div.elementor-element-232fa6f, yield in c192a9f, ingredients in 868d2be (li rows, p/h4 group headings; some pages one li split at br, some pages plain div rows), method in ca02bb0, notes in 70c733a ('Photo from X' credit on ~79 pages). Ingredient widget on 180 of 181 pages; yield widget on 174 of 181. No JSON-LD; wprm markup on 4 pages only. No author byline on 3 of 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-868d2be"
+  ],
+  "rows": ":is(li, div.elementor-widget-container > div:not(:has(li)))",
+  "split_br": true,
+  "heading_regex": "^([^\\d,]{2,40}):$",
+  "headings": ":is(p, h2, h3, h4, h5):not(:has(li))"
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-ca02bb0"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.elementor-element-232fa6f h2",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+–\\s+Harmony Valley Farm$"
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-caption img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-caption img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-c192a9f"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.elementor-element-70c733a p:is(:-soup-contains('Photo f'), :-soup-contains('Photo courtesy'), :-soup-contains('Photo by'))",
+    ":is(p, div.elementor-widget-container):-soup-contains('Photo courtesy'):not(:has(*:-soup-contains('Photo courtesy')))"
+   ],
+   "strip": "^.*?Photo\\s+(?:from|by|courtesy of)\\s*:?\\s*|\\.?\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-element-70c733a p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe by'), :-soup-contains('ourtesy of'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^.*?(?:adapted from|ecipe from|ecipe by|ourtesy of|nspired by)\\s*:?\\s*(?:the\\s+)?|\\.\\s.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

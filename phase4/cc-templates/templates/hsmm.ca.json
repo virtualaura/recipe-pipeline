@@ -1,0 +1,64 @@
+{
+ "domain": "hsmm.ca",
+ "version": 1,
+ "notes": "WordPress (Edge theme) posts, no JSON-LD on 136 of 136 pages. Recipe text sits in div.edgt-post-text-main as h3 headings ('Ingredients:', 'Dip Ingredients:', 'Directions:') followed by <p> rows split at <br> or <ul> lists; directions are <ol>. No author element printed on sampled pages. Photo is the wp-image img in the post body; allergen icons (allergens-*.png) are not photos.",
+ "ingredients": {
+  "scope": [
+   "div.edgt-post-text-main"
+  ],
+  "rows": "div.edgt-post-text-main > p, div.edgt-post-text-main > ul > li",
+  "headings": "div.edgt-post-text-main > h3, div.edgt-post-text-main > h4, div.edgt-post-text-main > h5",
+  "split_br": true,
+  "skip": "^\\s*(Download Printable PDF|Tips?:)?\\s*$",
+  "skip_groups": "(?i)direction|instruction|method|tip|contain|note|serv|make|variation|amazing"
+ },
+ "method": {
+  "css": [
+   "div.edgt-post-text-main > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.entry-title[itemprop=name]",
+    "h2.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.edgt-post-text-main p:-soup-contains('Serves')",
+    "div.edgt-post-text-main p:-soup-contains('Makes')",
+    "div.edgt-post-text-main li:-soup-contains('Makes')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.edgt-post-text-main img[class*='wp-image']:not([src*='allergens'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.edgt-post-text-main img[class*='wp-image']:not([src*='allergens'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.edgt-post-info-category a"
+   ],
+   "drop": "^All Recipes$",
+   "many": true
+  }
+ }
+}

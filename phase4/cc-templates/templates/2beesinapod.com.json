@@ -1,0 +1,103 @@
+{
+ "domain": "2beesinapod.com",
+ "version": 1,
+ "notes": "Three card plugins: ZipList (#zlrecipe-ingredients-list) on 104 of 154 pages, Mediavine Create (div.mv-create-ingredients) on 39, WPRM on 10; 1 page has no card.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.mv-create-ingredients",
+   "#zlrecipe-ingredients-list"
+  ],
+  "rows": "li, h4.wprm-recipe-group-name, #zlrecipe-ingredients-list > div, div.mv-create-ingredients h3, div.mv-create-ingredients h4",
+  "heading_regex": "^([A-Za-z][^:\\d]{1,40}):$",
+  "skip": "^(?i:ingredients?):?$",
+  "headings": "h4.wprm-recipe-group-name:not(:-soup-contains('1'), :-soup-contains('2'), :-soup-contains('3'), :-soup-contains('4'), :-soup-contains('5'), :-soup-contains('6'), :-soup-contains('8')), #zlrecipe-ingredients-list > div, div.mv-create-ingredients h3, div.mv-create-ingredients h4"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.mv-create-instructions",
+   "#zlrecipe-instructions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.mv-create-title",
+    "#zlrecipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "span.mv-create-yield",
+    "span[itemprop=recipeYield]"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "img.mv-create-image",
+    "#zlrecipe-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container span.wprm-recipe-details",
+    "div.mv-create-time-prep span.mv-create-time-format",
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container span.wprm-recipe-details",
+    "div.mv-create-time-active span.mv-create-time-format",
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container span.wprm-recipe-details",
+    "div.mv-create-time-total span.mv-create-time-format",
+    "span[itemprop=totalTime]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    "span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  }
+ }
+}

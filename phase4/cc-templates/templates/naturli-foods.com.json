@@ -1,0 +1,57 @@
+{
+ "domain": "naturli-foods.com",
+ "version": 1,
+ "notes": "103 of 103 pages are recipes with one div.entry-sidebar holding the list after the method (div.entry-content). Rows are <br> lines in p, or li on some pages. Group headings sit in <strong> inside the same p as their rows (<strong>Name<br/></strong>rows), so apply cannot select them by CSS; heading_regex takes lines ending in a colon plus a closed list of names read from rows of all 103 pages. Caramel sauce and Pickled cucumber are left out of the list because both are ingredient rows on other pages. No JSON-LD on 103 of 103. Photo is a CSS background on div.post-thumbnail; og:image names the same file on 4 of 4 pages compared. No author, photo credit, source or book marker on 103 of 103 by count of 'Recipe by', 'Photo by', 'Foto', 'Recipe from', 'dapted from', 'nspired by', 'courtesy', 'Reprinted', 'ookbook'. Servings only as a first list line on a few pages ('4 pers.', '2-3 persons', 'For 4 people').",
+ "ingredients": {
+  "scope": [
+   "div.entry-sidebar"
+  ],
+  "rows": "p, li",
+  "skip": "^(?:Ingredients:?|\\ufeff|Preparation(?: & cooking)? time:.*|\\d+(?:-\\d+)? (?:pers\\.?|persons)|For \\d+ people)$",
+  "heading_regex": "^(?!Ingredients:?$)((?:Cake|Topping|Filling|The base|Caramel crunch|Raspberry icing|Chocolate icing|Minced patty|The Minced pattie|Butternut patty|Dressing|Brioche burger bun|Brioche buns|Brioche|Red cabbage slaw|Tzatziki|Caramelised onion|Wasabi apple puree|Curly fries|Violife sauce|Chocolate brownies|Blueberry mousse|Glaze|Latte|Caramel|Salted caramel|Pickled cucumbers|Avocado mole|Chipotle mayo|Vegan Brioche burger buns|Naturli Burger dressing)(?=$)|[^:]{2,40}(?=:$)):?$",
+  "row_strip": "^•\\s*",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-sidebar > p:first-of-type:is(:-soup-contains(' pers'), :-soup-contains(' people'))"
+   ],
+   "strip": "(?<=pers\\.)\\s.*$|(?<=persons)\\s.*$|(?<=people)\\s.*$",
+   "drop": "^(?!(?:For )?\\d)|^.{25,}$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

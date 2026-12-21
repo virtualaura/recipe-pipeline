@@ -1,0 +1,95 @@
+{
+ "domain": "healthyhappylife.com",
+ "version": 1,
+ "notes": "healthyhappylife.com: 146 pages. Four layouts, in scope order: WP Recipe Maker card (about 82 pages; group headings .wprm-recipe-group-name, e.g. CAKE/FROSTING on candy-cane-cake); old hRecipe card div.hrecipe with li.ingredient (about 36 pages; author, yield, preptime/cooktime/duration spans); card-less posts with an 'Ingredients' heading followed by a ul (avocado-hamil-toast); card-less posts with ingredients as <br> paragraphs before a 'Directions:' paragraph or a paragraph containing 'Ingredients:' (blondie bites, enchiladas, almond-pear muffins), split at <br>, 'Name:' lines tagged as groups. Listing pages (/recipes/...) and articles give no rows: 22 of 146 on try. Author: WPRM author span, hRecipe .author, else the post byline span.entry-author-name (Kathy Patalsky on all filled pages). Image: WPRM card image, hRecipe img.photo, else og:image on post pages. No image credit seen. Servings missing on card-less posts (15 of 124).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.hrecipe",
+   "div.entry-content:has(> :is(h2,h3,h4,p):-soup-contains('Ingredients') + ul)",
+   "div.entry-content:has(> p:-soup-contains('Directions:'))",
+   "div.entry-content:has(> p:has(br):-soup-contains('Ingredients:'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient, div.entry-content > :is(h2,h3,h4,p):-soup-contains('Ingredients') + ul > li, div.entry-content > p:has(br):is(:-soup-contains('cup'), :-soup-contains('tablespoon'), :-soup-contains('teaspoon'), :-soup-contains('tbsp'), :-soup-contains('tsp')):has(~ p:-soup-contains('Directions:')), div.entry-content > p:has(br):is(:-soup-contains('cup'), :-soup-contains('tablespoon'), :-soup-contains('teaspoon')) ~ p:has(br):has(~ p:-soup-contains('Directions:')), div.entry-content > p:has(br):-soup-contains('Ingredients:')",
+  "skip": "^\\s*-+\\s*$",
+  "headings": ".wprm-recipe-group-name, div.entry-content > p:not(:-soup-contains('cup')):has(+ p:has(br):is(:-soup-contains('cup'), :-soup-contains('tablespoon'), :-soup-contains('teaspoon'))):has(~ p:-soup-contains('Directions:'))",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.hrecipe .instructions",
+   "div.entry-content > p:-soup-contains('Directions:') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "div.hrecipe .fn",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "div.hrecipe .author",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.hrecipe span.yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time",
+    "div.hrecipe span.preptime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time",
+    "div.hrecipe span.cooktime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time",
+    "div.hrecipe span.duration"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.hrecipe img.photo",
+    "html:has(article.type-post) meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

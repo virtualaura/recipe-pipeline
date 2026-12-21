@@ -1,0 +1,83 @@
+{
+ "domain": "pallensmith.com",
+ "version": 1,
+ "notes": "Simmer recipe plugin, no JSON-LD (53 of 53 pages). Ingredients are li.simmer-ingredient in div.simmer-recipe-ingredients; group headings are li.simmer-heading (crunchy-kale-chips). Author is span[itemprop=author] in the 'Created by' byline. Servings span[itemprop=recipeYield] on 14 of 53 pages. Times only as itemprop content attributes on 7 of 53 pages. Most pages show no recipe photo in the page body; the only other images are sidebar event images (div.mec-event-image). 18 of 52 recipe pages carry a photo in div.simmer-recipe-description. og:image is not shown on the page. /recipes/ is a listing page with no ingredient list. Source credits are printed in description paragraphs ('Recipe courtesy of', 'Adapted from') on 3 pages.",
+ "ingredients": {
+  "scope": [
+   "div.simmer-recipe-ingredients"
+  ],
+  "rows": "li.simmer-ingredient",
+  "headings": "li.simmer-heading"
+ },
+ "method": {
+  "css": [
+   "div.simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title span[itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.simmer-recipe-byline span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.simmer-recipe-description img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.simmer-recipe-description img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "[itemprop=prepTime]"
+   ],
+   "take": "content"
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ],
+   "take": "content"
+  },
+  "total_time": {
+   "css": [
+    "[itemprop=totalTime]"
+   ],
+   "take": "content"
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.page-content p:is(:-soup-contains('ecipe courtesy of'), :-soup-contains('dapted from'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe courtesy of|[Aa]dapted from)\\s+|\\)?\\s*\\.?\\s*$",
+   "many": true
+  }
+ }
+}

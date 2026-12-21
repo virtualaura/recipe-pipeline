@@ -1,0 +1,85 @@
+{
+ "domain": "saltspringkitchen.com",
+ "version": 1,
+ "notes": "Shopify store, two recipe layouts. RecipeKit card (div.rk_card, 20 of 77 pages): li rows in div.rk_ingredients, unnamed group headings printed as 'blank', author/servings/category/times as label + sibling in div.rk_header. Free-form blog article (div.article div.rte, about 57 pages): p labels ('Ingredients:', 'Scone Ingredients:', 'Directions:') followed by ul lists; directions are the ul after the 'Directions:' p or an ol.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients",
+   "div.article div.rte"
+  ],
+  "rows": "div.rk_ingredients li, div.rte > ul:not(div.rte > p:is(:-soup-contains('irections'), :-soup-contains('ethod'), :-soup-contains('nstructions')) + ul) > li",
+  "headings": "div.rte > p:-soup-contains('ngredients'):not(:-soup-contains('irections'))",
+  "skip": "^\\s*blank\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.rk_instructions",
+   "div.article div.rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rk_heading",
+    "h1.feature-header"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rk_header :-soup-contains('Author:'):not(:has(*:-soup-contains('Author:'))) + *",
+    "div.rk_header div.rk_subheading p"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.rk_header :-soup-contains('Servings'):not(:has(*:-soup-contains('Servings'))) + *",
+    "div.article div.rte > p:is(:-soup-contains('Makes'), :-soup-contains('Serves'), :-soup-contains('Yield'))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_header :-soup-contains('Prep Time'):not(:has(*:-soup-contains('Prep Time'))) + *"
+   ],
+   "drop": "^0 minutes$"
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_header :-soup-contains('Cook Time'):not(:has(*:-soup-contains('Cook Time'))) + *"
+   ],
+   "drop": "^0 minutes$"
+  },
+  "total_time": {
+   "css": [
+    "div.rk_header :-soup-contains('Total Time'):not(:has(*:-soup-contains('Total Time'))) + *"
+   ],
+   "drop": "^0 minutes$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_header :-soup-contains('Category'):not(:has(*:-soup-contains('Category'))) + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_image img",
+    "html:has(div.article img.rimage__image[data-src*='/articles/']) meta[property='og:image']",
+    "div.article div.rte img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_image img",
+    "div.article img.rimage__image[data-src*='/articles/']",
+    "div.article div.rte img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

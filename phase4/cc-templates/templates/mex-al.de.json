@@ -1,0 +1,44 @@
+{
+ "domain": "mex-al.de",
+ "version": 1,
+ "notes": "Shopware blog recipes, 74 pages, no JSON-LD. Ingredients in div.blog--detail-recipes-table as li or p rows (some pages wrap all p rows in one li, so li containing p is skipped); group headings are p lines ending in ':' (e.g. 'For the dough:'). Bold product links inside rows are not headings. Method in div.blog--detail-description-preparation. Photo is a.link--blog-image href (74 of 74). No author, servings field or photo credit markers on 74 of 74 pages (count).",
+ "ingredients": {
+  "scope": [
+   "div.blog--detail-recipes-table"
+  ],
+  "rows": "li:not(:has(p, li)), p",
+  "heading_regex": "^\\s*(.{2,80}?)\\s*:\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.blog--detail-description-preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blog--detail-headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.blog--detail-images a.link--blog-image"
+   ],
+   "take": "attr:href",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

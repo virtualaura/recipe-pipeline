@@ -1,0 +1,58 @@
+{
+ "domain": "la-maison-de-cordelia.com",
+ "version": 1,
+ "notes": "Concrete CMS fsRecipe block, no JSON-LD (0 of 118). 112 of 118 pages carry div.fsRecipe; 6 are article/listing pages (e.g. /cooking/making-salads) with no recipe and give no rows. Ingredients sit in the div holding div.recipetitle 'Ingredients', as p or li rows; group headings are 'For the X:' rows. Timing block prints Preptime, Cooktime and Servings in one line. No author, byline or photo credit printed on 118 of 118 pages ('Posted by', 'Written by', 'Author', '©', 'Photo' each 0).",
+ "ingredients": {
+  "scope": [
+   "div.fsRecipe div:has(> div.recipetitle:-soup-contains('Ingredient'))"
+  ],
+  "rows": "p, li",
+  "heading_regex": "^((?:For|To) [^:]{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.fsRecipe div:has(> span.recipetitle:-soup-contains('Steps'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span.block-fsrecipehdr-page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fsRecipe img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fsRecipe div:has(> div.recipetitle:-soup-contains('Timing'))"
+   ],
+   "strip": "^.*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.fsRecipe div:has(> div.recipetitle:-soup-contains('Timing'))"
+   ],
+   "strip": "^.*Prep\\s*time:\\s*|\\s*\\.?\\s*(Cook\\s*time|Servings):.*$",
+   "drop": "^(?i:none|n/?a|-*)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.fsRecipe div:has(> div.recipetitle:-soup-contains('Timing'))"
+   ],
+   "strip": "^.*Cook\\s*time:\\s*|\\s*\\.?\\s*Servings:.*$",
+   "drop": "^(?i:none|n/?a|-*)$"
+  }
+ }
+}

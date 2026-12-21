@@ -1,0 +1,70 @@
+{
+ "domain": "constantcookbook.com",
+ "version": 1,
+ "notes": "Vue recipe page, no known plugin. Ingredients in ul.ingredient-checklist, one span.ingredient-checklist__text per row, no group headings (no non-item li on 884 of 884 pages per count). Method in the card after h2 'Instructions' (ul.list-group-numbered). Meta pills ul.recipe-meta: Prep/Cook/Yield (label + value) and a category pill. Author shown as a p '— Constant Cookbook' under the description on 785 of 884 pages; no author line on the rest. Main photo in div.recipe-image-wrap; image 083de3e64bf6543bee40624b16bf03a2 is a shared placeholder used on unrelated recipes, and /img/aHR0c... (base64 of the food-placeholder URL) is the site placeholder on 264 of 884 pages (some only in Similar Recipes cards); many photos are AI-generated (badge shown). No image credit shown.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredient-checklist"
+  ],
+  "rows": "li.ingredient-checklist__item span.ingredient-checklist__text"
+ },
+ "method": {
+  "css": [
+   "div.col:has(> h2:-soup-contains('Instructions')) ul.list-group-numbered"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-listing-item div.card-body > p:-soup-contains('—')"
+   ],
+   "strip": "^\\s*—\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.recipe-meta-pill:has(> span.recipe-meta-pill__label:-soup-contains('Yield')) span.recipe-meta-pill__value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "li.recipe-meta-pill:has(> span.recipe-meta-pill__label:-soup-contains('Prep')) span.recipe-meta-pill__value"
+   ],
+   "drop": "^0M$"
+  },
+  "cook_time": {
+   "css": [
+    "li.recipe-meta-pill:has(> span.recipe-meta-pill__label:-soup-contains('Cook')) span.recipe-meta-pill__value"
+   ],
+   "drop": "^0M$"
+  },
+  "recipe_category": {
+   "css": [
+    "li.recipe-meta-pill--category"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image-wrap img"
+   ],
+   "take": "img",
+   "drop": "083de3e64bf6543bee40624b16bf03a2|/img/aHR0cHNjb25zdGFudGNvb2tib29rY29taW1nZm9vZC1wbGFjZWhvbGRlc",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image-wrap img:not([src*='083de3e64bf6543bee40624b16bf03a2']):not([src*='aHR0cHNjb25zdGFudGNvb2tib29rY29taW1nZm9vZC1wbGFjZWhvbGRlc'])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

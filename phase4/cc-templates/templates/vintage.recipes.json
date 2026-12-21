@@ -1,0 +1,91 @@
+{
+ "domain": "vintage.recipes",
+ "version": 1,
+ "notes": "vintage.recipes: Elementor theme, two layouts. WPRM card (wprm-recipe-ingredients-container) on 87 of 154 pages; plain post content with <h4>Ingredients</h4> then one <p> of <br>-separated lines on 65 of 154, often several recipes per page. 1 WPRM page (lemon-meringue-pie) has no ingredient list, only the method; 2 pages (cheese-straws) have neither layout. No on-page author (JSON-LD 'Tony' only), no WPRM times on 154 of 154; servings on 6 of 154.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.elementor-widget-theme-post-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, h4:-soup-contains('Ingredients') ~ p",
+  "headings": ".wprm-recipe-group-name, h4",
+  "skip_groups": "^\\s*(?:Method|Directions|Instructions|Notes?)\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.elementor-widget-theme-post-content h4:-soup-contains('Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1",
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.elementor-widget-image img.attachment-large"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.elementor-widget-image img.attachment-large"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-notes:-soup-contains('recipe is from')"
+   ],
+   "strip": "^.*?[Rr]ecipe is from\\s+|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

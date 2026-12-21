@@ -1,0 +1,81 @@
+{
+ "domain": "jennieo.com",
+ "version": 4,
+ "notes": "WordPress custom theme. Ingredient card #collapse-ingredient .grid-card holds alternating div.measurement (amount) and div.ingredient (text) pairs. Group headings are a div.measurement followed by a div.ingredient with an empty <p> (turkey-with-mofongo-stuffing). Method in #collapse-direction. Servings in div.prep-time labelled 'Serving Size'; total time in div.total-time. Author 'JENNIE-O Brand' only in meta, not shown.",
+ "ingredients": {
+  "scope": [
+   "#collapse-ingredient .grid-card"
+  ],
+  "rows": "div.ingredient",
+  "prefix": "div.measurement:not(:has(+ div.ingredient > p:empty))",
+  "headings": "div.measurement:has(+ div.ingredient > p:empty)"
+ },
+ "method": {
+  "css": [
+   "#collapse-direction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title-and-rating h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipes-time div.prep-time"
+   ],
+   "strip": "^\\s*Serving Size\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipes-time div.total-time"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.product-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.product-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.tags-post div.row"
+   ],
+   "strip": "^\\s*TAGS\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "absent_if_unmatched": true,
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

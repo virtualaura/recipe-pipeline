@@ -1,0 +1,76 @@
+{
+ "domain": "staalsmokehouse.co.uk",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD. Ingredients are <p> blocks with <br> lines inside div.recipe__ingredients; method in div.recipe__content > div.one-half other block. Stats in p.recipe__stats (Serves N Prep: X Cooking: Y).",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "p:not(li p), li, div:not(:has(p, div, li))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "heading_regex": "^\\s*((?:For|To)\\b.*:|[A-Z][A-Z &'’-]{2,}:?)\\s*$",
+  "skip_groups": "(?i)kitchen kit|equipment"
+ },
+ "method": {
+  "css": [
+   "div.recipe__content > div:not(.recipe__ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.recipe__stats"
+   ],
+   "strip": "^.*?Serves\\s*|\\s*(Prep|Cooking)\\s*:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "p.recipe__stats"
+   ],
+   "strip": "^.*?Prep\\s*:\\s*|\\s*Cooking\\s*:.*$",
+   "drop": "Serves|Cooking"
+  },
+  "cook_time": {
+   "css": [
+    "p.recipe__stats"
+   ],
+   "strip": "^.*?Cooking\\s*:\\s*",
+   "drop": "Serves|Prep"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe__excerpt p:-soup-contains('courtesy of'), div.recipe__content p:-soup-contains('courtesy of')"
+   ],
+   "strip": "^.*?courtesy of\\s+(?:the\\s+)?|\\s*\\.\\s*$",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe__image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

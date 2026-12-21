@@ -1,0 +1,72 @@
+{
+ "domain": "jocoeats.org",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD on 80 of 80 pages. Recipe body is div.entry-content: p 'Ingredients', one ul.wp-block-list, p 'Directions', ol. Title in h2.wp-block-post-title. Servings in a media-text intro block ('Servings: 6' on 74 pages, 'Makes 12 cookies' on 4). No recipe photo: the only images are banner, JoCo Eats logo, EMFV logo and Johnson County logo on sampled pages. No author, times or credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > ul.wp-block-list:not(p:-soup-contains('Directions') ~ ul) > li"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ol",
+   "div.entry-content > p:-soup-contains('Directions') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wp-block-post-title",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+JoCo Eats$"
+  },
+  "servings": {
+   "css": [
+    "div.wp-block-media-text__content p:-soup-contains('Servings')",
+    "div.wp-block-media-text__content p:-soup-contains('Makes')"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wp-block-media-text__content p:-soup-contains('recipe comes from')"
+   ],
+   "strip": "^.*?recipe comes from\\s+(?:the\\s+)?|\\.\\s.*$|\\.$",
+   "many": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

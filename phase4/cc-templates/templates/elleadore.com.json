@@ -1,0 +1,50 @@
+{
+ "domain": "elleadore.com",
+ "version": 1,
+ "notes": "WordPress magazine, no JSON-LD on 53 of 53 pages. Two layouts: older community recipes (ids 13xxx-42xxx) put each ingredient section in one <p> holding a dash-joined list (no <br>, so a section is one row) before a method marker paragraph ('La recette:', 'Préparation:', 'Etape 1'); newer editorial articles (ids 9xxxx) put ingredients in div.content-article > ul > li or only in prose. Byline span.author-prefix + name on 6 of 6 probed pages; photo in figure.thumbnail.",
+ "ingredients": {
+  "scope": [
+   "div.content-article"
+  ],
+  "rows": "div.content-article > ul > li, div.content-article > p:is(:-soup-contains('–'), :-soup-contains(':- '), :-soup-contains(')- ')):is(p:-soup-contains('ngrédient') ~ p, p:-soup-contains('Pour ') ~ p):not(p:is(:-soup-contains('La recette:'), :-soup-contains('La recette :'), :-soup-contains('Préparation:'), :-soup-contains('Préparation :'), :-soup-contains('La préparation'), :-soup-contains('Etape 1'), :-soup-contains('Étape 1')) ~ p)",
+  "skip": "dollars canadien",
+  "headings": "div.content-article > p:is(:-soup-contains('Pour '), :-soup-contains('ngrédient')):not(:-soup-contains('–')):has(+ p:is(:-soup-contains('–'), :-soup-contains(':- ')))"
+ },
+ "method": {
+  "css": [
+   "div.content-article"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-prefix + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.thumbnail img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.content-article p:-soup-contains('Copyright photo')"
+   ],
+   "strip": "^Copyright photo\\s*:\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "figure.thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

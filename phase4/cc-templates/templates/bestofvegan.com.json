@@ -1,0 +1,99 @@
+{
+ "domain": "bestofvegan.com",
+ "version": 1,
+ "notes": "bestofvegan.com: WP Recipe Maker (WPRM) card (bov-recipe-poster template), adapted from the mydailymoment.com starter. Rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name (2 of 6 probed pages). Two authors shown: the post byline span.pp-author-boxes-name ('By Best of Vegan' or a contributor) and the card's .wprm-recipe-author (cookbook/blog author); both captured. Times are WPRM spans with a hidden duplicate unit span. Roundup posts (e.g. 31 vegan recipes for Christmas) have no WPRM card and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^\\s*▢\\s*",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.pp-author-boxes-name, .wprm-recipe-author"
+   ],
+   "strip": "^By\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-prep_time)"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=hours) hours|(?<=minute) minute|(?<=hour) hour"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-cook_time)"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=hours) hours|(?<=minute) minute|(?<=hour) hour"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-total_time)"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=hours) hours|(?<=minute) minute|(?<=hour) hour"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "header.entry-header span.category-links a"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.post-top-featured"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.post-top-featured"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:-soup-contains('Photo credit')",
+    "div.entry-content p:-soup-contains('Photography by')"
+   ],
+   "strip": "^.*(?:Photo credit:?|Photography by)\\s*|\\.\\s.*$|\\.\\s*$"
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('Recipe from'):-soup-contains('©')",
+    "div.entry-content p:is(:-soup-contains('Reprinted'), :-soup-contains('Excerpted')):-soup-contains(' from')",
+    "div.entry-content p:-soup-contains('exclusive from')"
+   ],
+   "strip": "^.*?(?:Recipe from|(?:Reprinted|Excerpted)(?:\\s+with\\s+permission)?\\s+from|exclusive from\\s+(?:[^’']{1,40}?[’']\\s*s\\s+)?(?:new\\s+)?(?:cookbook,?\\s+)?)\\s*|\\s*©.*$|\\s+by\\s.*$|\\s*\\.\\s*Click here.*$|\\.\\s*$"
+  }
+ }
+}

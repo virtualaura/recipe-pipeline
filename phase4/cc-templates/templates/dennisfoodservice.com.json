@@ -1,0 +1,50 @@
+{
+ "domain": "dennisfoodservice.com",
+ "version": 1,
+ "notes": "WordPress blog posts without JSON-LD (69 pages, 0 with JSON-LD). Recipe in article div.content-block-inner (div.typography on 66 pages, an untyped block-2 div on older featured-layout pages). Ingredients are ul li (directions in ol) on most pages; on some pages they are one p with br after an INGREDIENTS strong heading and directions are a ul; on others the Ingredients: strong sits inside the same p as the br-separated rows. Group headings are p > strong (or span > strong) lines ending in a colon. Author name is only in meta article:author, not printed on the page (0 of 3 checked pages), so author is absent. No image credit. Servings printed on about 24 of 69 pages in mixed wording; Serves:/Yield:/Servings: forms captured. /recipes is a listing; fire-braised-beef-short-rib is a product page with no recipe.",
+ "ingredients": {
+  "scope": [
+   "article div.content-block-inner"
+  ],
+  "rows": "ul li, p:has(strong:-soup-contains('INGREDIENTS', 'Ingredients')):has(br), p:has(strong:-soup-contains('INGREDIENTS', 'Ingredients')) ~ p:has(br)",
+  "headings": "p > strong, p > span > strong, p > b, h3, h4",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Z][^:\\d]{2,40}):\\s*$",
+  "skip": "(?i)^\\s*(?:ingredients\\s*:?\\s*$|(?:total recipe|prep|cook|marinade) time\\s*:|makes \\d+ servings\\s*$)",
+  "skip_groups": "(?i)^\\s*(directions|instructions|method|preparation|procedure|nutrition)"
+ },
+ "method": {
+  "css": [
+   "article div.content-block-inner ol",
+   "article div.content-block-inner p:has(strong:-soup-contains('DIRECTIONS')) ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1.visuallyhidden"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article div.content-block-inner :is(p, strong):-soup-contains('Serves:', 'Yield:', 'Yields:', 'Servings:')"
+   ],
+   "strip": "^.*?(?:Serves|Yields?|Servings)\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "domain": "farmrich.com",
+ "version": 1,
+ "notes": "Custom Tailwind WordPress theme, 204 pages, all /recipes/. Ingredients are p or li elements in div.prose of the lg:w-1/3 column of the bordered recipe card; some pages put all rows in one p with <br> (toasted-ravioli-with-baked-feta), so split_br. No strong or h* group headings inside the ingredient prose (0 of 204 pages with '<strong>' or a heading directly in prose). Photo is the header img.object-cover; absent on some pages (137 of 150 filled on try; spicy-meatball-taquitos has none). Servings/Prep/Cook are header li items ('Servings: 6'), shown on part of pages only. 'This recipe is courtesy of: X' on 86 of 204 pages -> recipe_source. No visible author byline (only the header logo, sr-only 'FarmRich'); no photo credits.",
+ "ingredients": {
+  "scope": [
+   "div.border.border-green.p-10 div.lg\\:w-1\\/3 div.prose"
+  ],
+  "rows": "p, li",
+  "headings": "h2, h3, h4, h5",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.border.border-green.p-10 div.lg\\:w-2\\/3"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main header h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "main header img.object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main header img.object-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main header li:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "main header li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "main header li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time:?\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "main *:-soup-contains-own('courtesy of')"
+   ],
+   "strip": "^.*?courtesy of:?\\s*|\\.\\s*$",
+   "many": true
+  }
+ }
+}

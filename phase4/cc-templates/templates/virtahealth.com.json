@@ -1,0 +1,71 @@
+{
+ "domain": "virtahealth.com",
+ "version": 1,
+ "notes": "Webflow site. Ingredients in div.column.third.padding---s .w-richtext as ul/li; method in the sibling column .w-richtext:has(ol). Prep/Total Time and Yield in main div.flex label/value pairs. Recipe photo in div.image._21x9 img; 324 of 654 pages show the Webflow placeholder (/plugins/Basic/assets/placeholder) there instead of a photo, excluded. One ul, no group headings on 11 of 11 sampled pages. No author byline on the recipe; nutrition panel (Serving Size N) sits after the ingredient list in the same column.",
+ "ingredients": {
+  "scope": [
+   "div.column.third.padding---s .w-richtext"
+  ],
+  "rows": "li",
+  "headings": "h2, h3, h4, h5, h6, p"
+ },
+ "method": {
+  "css": [
+   "div.column.third.padding---s ~ div .w-richtext:has(ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ],
+   "strip": "^Low Carb\\s+|\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main div.flex > div:has(> :-soup-contains('Yield'))"
+   ],
+   "strip": "^\\s*Yield\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "main div.flex > div:has(> :-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "main div.flex > div:has(> :-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "main div.flex > div:has(> :-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "main div.image._21x9 img:not([src*='/plugins/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main div.image._21x9 img[alt]:not([src*='/plugins/'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

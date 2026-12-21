@@ -1,0 +1,47 @@
+{
+ "domain": "ruths-kitchen.com",
+ "version": 1,
+ "notes": "Hand-written HTML, no JSON-LD on 300 of 300 pages, no platform. Recipe name in h1; ingredients in one top-level ul with unclosed li, so group lists nest inside the previous li (group name as bare text or h4); rows are split at source lines of the top-level ul. Method in p. No <img on 300 of 300 pages. No author byline. Yield/Serves sit in bare body text, not in a selectable element. 'Source:' p with an italic book title on 8 of 300 pages.",
+ "ingredients": {
+  "scope": [
+   "body"
+  ],
+  "rows": "ul:not(ul ul)",
+  "split_br": true,
+  "skip": "^Back to Ruth's Kitchen",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img:not([src*='logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "p:-soup-contains('Source:') > i",
+    "p:-soup-contains('Source:') > em"
+   ]
+  }
+ }
+}

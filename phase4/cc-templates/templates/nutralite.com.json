@@ -1,0 +1,56 @@
+{
+ "domain": "nutralite.com",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 72 of 72 pages. 68 /recipes/ pages carry an Ingredients/Process tab widget; 4 product pages carry a product tab widget and give no rows. Many recipe pages also carry a desktop container (div.elementor-hidden-mobile, Ingredients heading in its first column, method in the next column); on some pages the tab widget holds a stale copy of another recipe (jaggery-sheera tabs show a chicken curry, chicken-shami-kebabs tabs show the modak list), so the desktop container is read first and the tabs only when the page has no desktop container. Rows are p, li, bare text-editor widgets (name with a floated amount span) and h2-h4 group headings; 'For ...' lines in p are tagged as headings. Author is the 'Recipe by:' block (68 of 68, 'Nutralite'). No servings and no image credit on 72 of 72 pages. Prep and cook time sit next to 'Prep Time'/'Cook Time' icon-list labels.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-hidden-mobile > div.e-con-inner > div.e-con-full:first-child:has(> div.elementor-widget-heading h2:-soup-contains('Ingredients'))",
+   "div.e-n-tabs:has(div.e-n-tabs-heading :-soup-contains('Ingredient')) div[id^=e-n-tab-content]:first-of-type"
+  ],
+  "rows": "div.elementor-widget-text-editor:not(:has(p, li)), p, li, h2, h3, h4",
+  "headings": "h2, h3, h4",
+  "heading_regex": "^(For\\b[^–\\d]{2,50}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-hidden-mobile > div.e-con-inner > div.e-con-full:first-child:has(> div.elementor-widget-heading h2:-soup-contains('Ingredients')) + div.e-con-full",
+   "body:not(:has(div.elementor-hidden-mobile > div.e-con-inner > div.e-con-full:first-child > div.elementor-widget-heading h2:-soup-contains('Ingredients'))) div.e-n-tabs:has(div.e-n-tabs-heading :-soup-contains('Ingredient')) div[id^=e-n-tab-content]:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.e-con-full:has(> div.elementor-widget h2:-soup-contains('Recipe by')) > div.elementor-widget:not(:has(h2)) .elementor-heading-title"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.e-con-full:has(> div.elementor-widget-icon-list .elementor-icon-list-text:-soup-contains('Prep Time')) > div.elementor-widget:not(.elementor-widget-icon-list)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.e-con-full:has(> div.elementor-widget-icon-list .elementor-icon-list-text:-soup-contains('Cook Time')) > div.elementor-widget:not(.elementor-widget-icon-list)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "domain": "flahavans.ie",
+ "version": 1,
+ "notes": "WordPress theme without JSON-LD (0 of 221 pages). Recipe card is div.panel-content-ti-text: h3 name, p with 'Serves N <span.recipe-divider>|</span> Takes T' (on 210 of 221 pages, absent e.g. baileys-chocolate-porridge), div.recipe-ingredients (h4.recipe-title 'INGREDIENTS:' then p rows: one p per ingredient or one p with <br> lines; multi-recipe pages such as breakfast-smoothies put a strong heading line inside the p), div.recipe-method. Author shown only as 'by NAME' in some titles; no image credit, no source or book lines found.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "heading_regex": "^((?:For|To make|To serve|To top)\\b.{2,50}?|[A-Z][^·,]{2,50}?:)$",
+  "row_strip": "^\\s*[·•\\-–]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.panel-content-ti-text > h3",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "author_name": {
+   "css": [
+    "div.panel-content-ti-text > h3:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.panel-content-ti-text > p:has(> span.recipe-divider):-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.panel-content-ti-text > p:has(> span.recipe-divider):-soup-contains('Takes')"
+   ],
+   "strip": "^.*Takes\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image-carousel-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image-carousel-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-categories a"
+   ],
+   "many": true
+  }
+ }
+}

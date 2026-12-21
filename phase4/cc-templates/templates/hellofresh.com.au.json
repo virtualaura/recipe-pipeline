@@ -1,0 +1,61 @@
+{
+ "domain": "hellofresh.com.au",
+ "version": 1,
+ "notes": "Styled-components site with data-test-id hooks. Ingredients are div[data-test-id=ingredient-item-shipped] and div[data-test-id=ingredient-item-not-shipped] inside div[data-test-id=ingredients-list]; the not-shipped items sit under an h3 'Not included in your delivery'. Each item holds an amount p and a name p as siblings, plus a nested allergen p ('(Contains: ...)'); rows take the name p with the amount p as prefix, so allergen text is left out. Title is h1 plus a following span subtitle ('with ...'); JSON-LD name carries both; on 15 of 161 pages the span is a 'Pre-Prepped | Three Steps | Ready in 15 mins' tagline, stripped. 6 of 161 pages are listing pages without an ingredients list; servings toggle missing on some pages. Servings is a 2/4 toggle; the default button has aria-pressed=true. Author in #content-author-details. Hero photo in [data-test-id=recipe-hero-image]; absent on some pages (og:image is the HelloFresh logo). Only 'Preparation Time' is shown as time.",
+ "ingredients": {
+  "scope": [
+   "[data-test-id=ingredients-list]"
+  ],
+  "rows": "[data-test-id^=ingredient-item] div:has(> p + p) > p:nth-of-type(2)",
+  "prefix": "[data-test-id^=ingredient-item] div:has(> p + p) > p:nth-of-type(1)",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "[data-test-id=instructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "ld:name",
+    "h1"
+   ],
+   "strip": "(?i)\\s+Pre-Prepped\\s*\\|.*$"
+  },
+  "author_name": {
+   "css": [
+    "#content-author-details a span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div:has(> span:-soup-contains('Serving amount')) [aria-pressed=true]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[data-test-id=recipe-hero-image] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "[data-test-id=recipe-hero-image] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> span:-soup-contains('Preparation Time'))"
+   ],
+   "strip": "^Preparation Time:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

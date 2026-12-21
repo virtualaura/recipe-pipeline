@@ -1,0 +1,66 @@
+{
+ "domain": "betterthanbouillon.com",
+ "version": 1,
+ "notes": "WordPress custom theme; 643 of 644 pages carry div#ingredients with div.collapsable-group blocks, each an optional h2 group heading plus a table (header row 'Quantity | Ingredient', then td.quantity + td.ingredient rows). h1 is the section label 'Recipes'; the recipe name is the current breadcrumb. Prep/Cook/Serves in ul.recipe-details li. Method in div[id*=direction]. No visible author byline or photo credit. 1 listing page (recipes-tips/) has no ingredients.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "tr:has(> td)",
+  "headings": ".collapsable-group > h2"
+ },
+ "method": {
+  "css": [
+   "div[id*=direction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "li.current span[itemprop=name]",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+Better Than Bouillon$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-details li:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-details li:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-details li:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image-video img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image-video img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

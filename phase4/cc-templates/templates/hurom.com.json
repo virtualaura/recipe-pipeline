@@ -1,0 +1,48 @@
+{
+ "domain": "hurom.com",
+ "version": 1,
+ "notes": "Shopify blog, free-form article body in section.page-content. Three ingredient layouts: a p or div label 'Ingredients:' / 'Ingredients (2 servings):' followed by ul > li (single recipes and roundups with one h3 per recipe); h4 'Juicer Ingredients' / 'Other Ingredients' followed by one p of lines split at br. Roundup recipe names (h3) are taken as group headings. No visible author or servings field on sampled pages (author only in JSON-LD). Reviews pages carry no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "section.page-content"
+  ],
+  "rows": ":is(p,div):-soup-contains('Ingredients') + ul > li, :is(p,div):-soup-contains('Ingredients') + :empty + ul > li, p:-soup-contains('Ingredients') ~ p:is(:-soup-contains('For the'), :-soup-contains('In the juicer'), :-soup-contains('Other ingredients')) + ul > li, h4:-soup-contains('Ingredients') + ul > li, h4:-soup-contains('Ingredients'):not(:-soup-contains('Essential')) + p",
+  "headings": "h3, h4:-soup-contains('Ingredients'):not(:-soup-contains('Essential')), p:is(:-soup-contains('For the'), :-soup-contains('In the juicer'), :-soup-contains('Other ingredients')):has(+ ul)",
+  "heading_regex": "^(Ingredients[^:]*:|In the juicer:|Other ingredients:)\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "section.page-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title__head"
+   ],
+   "strip": "^Hurom (?:Juice|Healthy) Recipe:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.page-content img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.page-content p:-soup-contains('Ingredients (')"
+   ],
+   "strip": "^.*?\\(|\\).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

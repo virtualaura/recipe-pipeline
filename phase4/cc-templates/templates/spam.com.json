@@ -1,0 +1,71 @@
+{
+ "domain": "spam.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin; JSON-LD on 88 of 186 pages. Ingredients are li in div.ingredients-list, method in div.directions-list. Group headings are strong (15 pages) or h4 (1 page) inside div.ingredients-list. Servings/Prep/Cook/Total sit in div.col-6.col-lg-3 cells with a label prefix; servings absent on 25 of 186 pages. Hero photo is the img in section.header-content-recipe on 150 of 150 try pages; its alt is 'Recipe image'. Author line 'Recipe by X' on 1 of 186 pages; no image credit, recipe source or book seen.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, h5, p > strong, li > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div.directions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-content h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-content *:-soup-contains('Recipe by'):not(:has(*:-soup-contains('Recipe by')))"
+   ],
+   "strip": "^.*Recipe by\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.col-6.col-lg-3:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings\\s*|\\s+Servings$"
+  },
+  "prep_time": {
+   "css": [
+    "div.col-6.col-lg-3:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.col-6.col-lg-3:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.col-6.col-lg-3:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.header-content-recipe img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.header-content-recipe img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

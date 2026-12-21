@@ -1,0 +1,60 @@
+{
+ "domain": "foodwhirl.com",
+ "version": 1,
+ "notes": "WordPress blog (DSquark theme), no JSON-LD and no recipe plugin on 329 pages. Free-form posts: an 'Ingredients' / 'You'll need' marker (h2/h3, a p, or a p with strong) followed by p with br lines, one p per line, or ul lists, ended by an 'Instructions'/'Directions'/'Method' marker. Guest posts (tdomf) put each form field in a blockquote whose first strong is 'Ingredients:'. 19 of 329 pages have no ingredient marker (link roundups, prose posts). Featured photo is img.wp-post-image. No servings or time markup.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content section.recipe-ingredients-wrap",
+   "div.entry-content blockquote:has(> :first-child > strong:-soup-contains('Ingredients'))",
+   "div.entry-content:has(> :is(h2,h3,h4,h5,p,div):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('need:'),:-soup-contains('you’ll need'),:-soup-contains('You’ll need')))"
+  ],
+  "rows": "div.entry-content > div:is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) > ul, :is(h2,h3,h4,h5,p,div):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('need:'),:-soup-contains('you’ll need'),:-soup-contains('You’ll need')):has(br),:is(h2,h3,h4,h5,p,div):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('need:'),:-soup-contains('you’ll need'),:-soup-contains('You’ll need')) ~ :is(h2,h3,h4,h5,p,div):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('How to'),:-soup-contains('Procedure')) ~ :is(ul, p:has(+ ul)), :is(h2,h3,h4,h5,p,div):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('need:'),:-soup-contains('you’ll need'),:-soup-contains('You’ll need')) ~ :is(p,ul,ol):not(:is(h2,h3,h4,h5,p,div):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('need:'),:-soup-contains('you’ll need'),:-soup-contains('You’ll need')) ~ :is(ul,ol) ~ :is(p,ol):not(:has(+ ul)):not(:has(~ :is(h2,h3,h4,h5,p,div):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('How to'),:-soup-contains('Procedure'))))):not(:is(h2,h3,h4,h5,p,div):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('need:'),:-soup-contains('you’ll need'),:-soup-contains('You’ll need')) ~ :is(h2,h3,h4,h5,p,div):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('How to'),:-soup-contains('Procedure')) ~ *):not(:is(h2,h3,h4,h5,p,div):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('How to'),:-soup-contains('Procedure')))",
+  "split_br": true,
+  "skip": "^\\s*(Ingredients|INGREDIENTS|What you’ll need|What you need|You’ll need|Here’s what you’ll need.*|(Prep|Cook|Cooking|Preparation|Total) Time\\s*:.*|Serves\\s*:.*|Yield\\s*:.*)\\s*:?\\s*$",
+  "heading_regex": "^\\s*(?!Ingredients|INGREDIENTS|What you|You’ll need)((?:For|To make) [^:\\d]{2,40}?|[A-Z][^:\\d.!?]{2,40}?(?=\\s*:))\\s*:?\\s*$",
+  "skip_groups": "^(Directions|DIRECTIONS|Instructions|INSTRUCTIONS|Method|METHOD|Procedure|Preparation|To [Mm]ake|How to.*)$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(h2,h3,h4,h5,p,div):is(:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Method'),:-soup-contains('METHOD')) ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header address.author",
+    "address.author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.post-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

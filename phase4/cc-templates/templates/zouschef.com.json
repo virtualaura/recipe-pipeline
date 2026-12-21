@@ -1,0 +1,99 @@
+{
+ "domain": "zouschef.com",
+ "version": 1,
+ "notes": "Mediavine Create (mv-create) recipe card on 81 of 81 pages.",
+ "ingredients": {
+  "scope": [
+   "section.mv-recipe-card div.mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li",
+  "headings": "div.mv-create-ingredient-group-header > :not(button)"
+ },
+ "method": {
+  "css": [
+   "section.mv-recipe-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-recipe-card h2.mv-create-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.mv-recipe-card div.mv-create-copy"
+   ],
+   "strip": "^.*?(?:Author|By)\\s*:?\\s*|^\\s*©\\s*"
+  },
+  "servings": {
+   "css": [
+    "section.mv-recipe-card div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-recipe-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-recipe-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-recipe-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-recipe-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-recipe-card span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-recipe-card span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-recipe-card img.mv-create-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-recipe-card img.mv-create-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.mv-create-notes-content :-soup-contains-own('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:(?:an?|the)\\s+recipe\\s+(?:from|by)\\s+)?|['’]s\\s.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.mv-create-notes-content :-soup-contains-own('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+.*?['’]s\\s+|\\.\\s*$",
+   "drop": "dapted from"
+  }
+ }
+}

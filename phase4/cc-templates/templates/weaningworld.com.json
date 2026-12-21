@@ -1,0 +1,75 @@
+{
+ "domain": "weaningworld.com",
+ "version": 1,
+ "notes": "EasyMeals (qode) recipe theme. Ingredients are tr.qodef-ingredients-items rows in div.qodef-m-ingredients-wrap; method is the div holding h3 'Directions'.",
+ "ingredients": {
+  "scope": [
+   "div.qodef-m-ingredients-wrap"
+  ],
+  "rows": "tr.qodef-ingredients-items"
+ },
+ "method": {
+  "css": [
+   "div:has(> h3.qodef-m-title:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.qodef-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.qodef-recipe-single a.qodef-e-info-author-link"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.qodef-recipe-single p.qodef-recipe-serves"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.qodef-recipe-single p.qodef-recipe-prep-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.qodef-recipe-single div.qodef-e-main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "h1.qodef-recipe-title:is(:-soup-contains(' by '), :-soup-contains('with thanks to'), :-soup-contains(' – '))"
+   ],
+   "strip": "^.*?(?:\\s+by\\s+(?:leading children.s cookery author\\s+)?|\\s+with thanks to\\s+|\\s+–\\s+)",
+   "many": true
+  },
+  "image_alt": {
+   "css": [
+    "div.qodef-recipe-single div.qodef-e-main-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "h1.qodef-recipe-title:-soup-contains('author of ')"
+   ],
+   "strip": "^.*?author of\\s+"
+  },
+  "recipe_category": {
+   "css": [
+    "div.qodef-recipe-single div.qodef-e-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

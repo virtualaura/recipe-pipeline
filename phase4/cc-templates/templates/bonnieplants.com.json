@@ -1,0 +1,92 @@
+{
+ "domain": "bonnieplants.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD. Recipe sits in div.main-article as h2 'Ingredients' + ul lists, then h2 'Instructions'/'Directions' + ul lists; sub-recipe group headings are h2 or h3 between them (curried-squash-burgers h2, grilled-whole-fish h3). Sub-recipes after the method come as h2 NAME + ul (strawberry-cake frosting) or h2 NAME + h2 Ingredients + ul (tomato-soup-with-basil-pesto). Roundup pages (picnic-recipes-from-the-garden) repeat h2 Ingredients + ul per recipe. Some ul have a broken class attribute (gnocchi-dill-butter-sauce: recipe=\"\"), so rows use any ul; that page's Shopping List / Pantry Staples / Garden Harvest lists are excluded. Cocktail pages (chucktown-sour) use div.section blocks with h3 headings. Hero photo in div.post-lede__wrapper img on 183 of 183 recipe pages. Author printed as 'Recipe by NAME.' / 'Recipe and photos by NAME.' / 'Recipes and images by NAME.' on about 75 of 188 pages; the photo variants also give image_credit. Yield and times in h2.meta.",
+ "ingredients": {
+  "scope": [
+   "div.main-article",
+   "div.recipe"
+  ],
+  "rows": ":is(h2,h3):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3):-soup-contains('Instructions','Directions','Method','Preparation','Shopping List','Pantry Staples','Garden Harvest') ~ ul):not(h2[class*='Instructions'] ~ ul) > li, :is(h2,h3):-soup-contains('Ingredients') + ul > li, :is(h2,h3):-soup-contains('Instructions','Directions','Method','Preparation') + ul ~ :is(h2,h3):not(.meta):not(:-soup-contains('Ingredients','Instructions','Directions','Method','Preparation','Shopping List','Pantry Staples','Garden Harvest')) + ul > li, div.section:not(:has(> h3:-soup-contains('Directions','Instructions'))) > ul:first-of-type > li",
+  "headings": ":is(h2,h3):-soup-contains('Ingredients') ~ :is(h2,h3):not(.meta):not(:-soup-contains('Ingredients','Instructions','Directions','Method','Preparation')):not(:is(h2,h3):-soup-contains('Instructions','Directions','Method','Preparation','Shopping List') ~ *), :is(h2,h3):-soup-contains('Instructions','Directions','Method','Preparation') ~ :is(h2,h3):not(.meta):not(:-soup-contains('Ingredients','Instructions','Directions','Method','Preparation','Shopping List','Pantry Staples','Garden Harvest')):is(:has(+ ul), :has(~ :is(h2,h3):-soup-contains('Ingredients'))), div.section:not(:has(> h3:-soup-contains('Directions','Instructions','Ingredients'))) > h3"
+ },
+ "method": {
+  "css": [
+   ":is(h2,h3):-soup-contains('Instructions','Directions','Method','Preparation') ~ :is(ul,p):not(:is(h2,h3):-soup-contains('Shopping List') ~ *)",
+   "div.section:has(> h3:-soup-contains('Directions','Instructions'))",
+   "h2[class*='Instructions'] ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post-lede__wrapper h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.main-article :is(p,em,strong):-soup-contains('Recipe by','Recipes by','Recipe and photos by','Recipes and images by','Recipes and photography by','Recipe and photography by'):not(:has(:-soup-contains('Recipe by','Recipes by','Recipe and','Recipes and')))"
+   ],
+   "strip": "^.*?\\bby\\s+|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.main-article h2.meta:-soup-contains('Yield')"
+   ],
+   "strip": "^Yield:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post-lede__wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-lede__wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.main-article :is(p,em,strong):-soup-contains('and photos by','and images by','and photography by'):not(:has(:-soup-contains('and photos by','and images by','and photography by')))"
+   ],
+   "strip": "^.*?\\bby\\s+|\\.\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.main-article h2.meta:-soup-contains('Prep')",
+    "div.main-article h2.meta:-soup-contains('Hands-on time')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.main-article h2.meta:-soup-contains('Cook'):not(:-soup-contains('Total'))"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.main-article h2.meta:-soup-contains('Total')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.main-article p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?dapted from\\s+(?:[^,]+,\\s*a cookbook of\\s+(?:the\\s+)?)?|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.main-article p:-soup-contains('a cookbook of')"
+   ],
+   "strip": "^.*?dapted from\\s+|,\\s*a cookbook of.*$"
+  }
+ }
+}

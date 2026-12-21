@@ -1,0 +1,76 @@
+{
+ "domain": "thesausageproject.com",
+ "version": 1,
+ "notes": "Nuxt site, 101 saved pages: 95 recipes with div.section-ingredients-detail, 6 product or journal pages with no recipe card. Groups in h3.ingredients-title, method in div.instructions, times in one div.info-detail line. That line prints 'Servings: 1' on 95 of 95 recipes, including a recipe with 8 rolls, so value 1 is dropped as a constant. No visible author: 'Written by' and class 'author' on 0 of 101 pages, and 'Andy Kryza' matched no visible element on 3 of 3 probed pages. No photo credit markers on recipe pages (Unsplash, Getty, 'Photo by' on 0 of 95). 'Total Time' on 0 of 101 pages.",
+ "ingredients": {
+  "scope": [
+   "div.section-ingredients-detail div.ingredient-groups"
+  ],
+  "rows": "div.ingredients div.ingredient",
+  "headings": "h3.ingredients-title"
+ },
+ "method": {
+  "css": [
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.images figure.image-wrapper img.media"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.images figure.image-wrapper img.media"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.info-detail"
+   ],
+   "strip": "^.*?Servings:\\s*|\\s*\\|.*$",
+   "drop": "Time:|Servings:|^1$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.info-detail"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*\\|.*$",
+   "drop": "Time:|Servings:|^0\\s*min$"
+  },
+  "cook_time": {
+   "css": [
+    "div.info-detail"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*\\|.*$",
+   "drop": "Time:|Servings:|^0\\s*min$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.tags a.tag"
+   ],
+   "many": true
+  }
+ }
+}

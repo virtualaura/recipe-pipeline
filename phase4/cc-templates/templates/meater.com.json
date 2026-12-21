@@ -1,0 +1,57 @@
+{
+ "domain": "meater.com",
+ "version": 1,
+ "notes": "Next.js/Chakra recipe pages, en/en-US/en-CA copies of the same recipes; 153 of 153 pages are recipes. Ingredients are li h4 inside div#recipe-description under h3 'Ingredients:' then h3 'Tools:'; on combo pages (steak with sauce) the sauce ingredients sit under the 'Tools:' heading (rib-eye-with-chimichurri, beef-tenderloin-with-porcini-mushroom-sauce), so Tools is kept and equipment rows are dropped by the skip regex. Prep Time / Cook Time boxes as 'N H N M'; no servings, no author, no image credit on any page (count over 153 pages: 'Serves' 0, 'Servings' 0, 'Photo' 0). Image is og:image (recipes.meater.cloud) on 150 of 150 tried pages.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-description"
+  ],
+  "rows": "li h4",
+  "headings": "h3",
+  "skip": "^(?:[A-Z][\\w'-]*\\s+)*(?:Knife|Knives|Board|Bowls?|Cling Wrap|Plastic Wrap|Squeezer|Towels?|Brush|Rack|Tray|Saucepan|Pan|Skillet|Spatula|Gloves|Twine|Scissors|Foil|Claws|Fuel|Wood Chips|Wood Chunks|Tongs|Tweezers|Whisk|Grater|Peeler|Thermometer|MEATER\\S*|Probe|Grill|Smoker|Oven|Dish|Pot|Baking Sheet|Skewers|Mallet|Bags?|Parchment Paper|Baking Paper|Container|Lid|Ladle|Spoons?|Masher|Blender|Processor|Mortar|Pestle|Sieve|Strainer|Colander|Jug|Cloth|Plate|Platter|Injector|Funnel|Kettle|Starters?|Charcoal|Lighter|Briquettes)$"
+ },
+ "method": {
+  "css": [
+   "div#recipe-description"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.chakra-text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> *:-soup-contains-own('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*",
+   "drop": "^0 H 0 M$"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> *:-soup-contains-own('Cook Time'))"
+   ],
+   "strip": "^Cook Time\\s*",
+   "drop": "^0 H 0 M$"
+  }
+ }
+}

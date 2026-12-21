@@ -1,0 +1,76 @@
+{
+ "domain": "cadbury.ie",
+ "version": 1,
+ "notes": "Custom Next.js site. Ingredients are li.liList in div.leftInner under an h4 INGREDIENTS heading; method in div.rightSide. Recipe photo is the single img from tastehub.mdlzapps.cloud (absent on some pages, e.g. darkmilk-raspberry-brownies). Author shown as h5 'Recipe by Cadbury' (18 pages) or 'Created by NAME - PLACE' (32 pages). Time and servings in div.timeSpanContainer. Product/brand pages have no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.leftInner"
+  ],
+  "rows": "li.liList",
+  "headings": "h4:not(:-soup-contains('INGREDIENTS'))"
+ },
+ "method": {
+  "css": [
+   "div.rightSide"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h5:-soup-contains-own('Recipe by')",
+    "h5:-soup-contains-own('Created by')"
+   ],
+   "strip": "^(?:Recipe|Created) by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.timeSpanicon:has(img[alt='Servings'])"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.timeSpanicon:has(img[alt='Time Span'])"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rightSide li:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^PREP TIME\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.rightSide li:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^COOK TIME\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img[src*='tastehub.mdlzapps.cloud']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

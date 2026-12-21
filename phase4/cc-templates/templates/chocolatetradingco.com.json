@@ -1,0 +1,59 @@
+{
+ "domain": "chocolatetradingco.com",
+ "version": 1,
+ "notes": "Chocolate shop site, no JSON-LD on 93 of 93 saved pages. Two recipe pages found by the marker \"ll need\": magazine/parsnip-apple-chocolate-cake and magazine/chocolate-porridge-for-breakfast; the other 91 are shop listings, product pages, magazine articles and one recipe index (magazine/recipes/default.aspx), and give no rows. Ingredient lists are a ul directly after a p holding \"ll need\" inside div.blogContent div.freeform. No author, servings or times printed on the 2 recipe pages. Photo in div.freeform on 1 of 2 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.blogContent div.freeform"
+  ],
+  "rows": "p:-soup-contains('ll need') + ul > li, p:-soup-contains('Decoration.') + ul > li",
+  "headings": "p:-soup-contains('For the'):-soup-contains('ll need'), p:-soup-contains('Decoration.')"
+ },
+ "method": {
+  "css": [
+   "div.blogContent div.freeform"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blogContent div.freeform h1"
+   ],
+   "strip": "\\s+recipe\\.?$"
+  },
+  "image_url": {
+   "css": [
+    "div.blogContent div.freeform img:not([src*='/Buttons/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.blogContent div.freeform img:not([src*='/Buttons/'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.blogContent div.freeform p:-soup-contains('Recipe provided by')"
+   ],
+   "strip": "^\\W*Recipe provided by\\s+|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

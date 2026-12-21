@@ -1,0 +1,65 @@
+{
+ "domain": "overthetopcakesupplies.com",
+ "version": 1,
+ "notes": "Beaver Builder pages; no JSON-LD on 95 of 95 pages. Ingredient module div.fl-node-5b340jlfsh8o on 95 of 95. Lists are ul/li with p or h2-h5 headings; some pages use one p with br lines.",
+ "ingredients": {
+  "scope": [
+   "div.fl-node-5b340jlfsh8o div.fl-rich-text"
+  ],
+  "rows": "li:not(:has(li)), p:has(br), p:only-child",
+  "headings": "p:not(:has(br)):not(:only-child), h2, h3, h4, h5, li:has(> ul) > strong",
+  "split_br": true,
+  "skip": "(?i)^see video\\.?$",
+  "skip_groups": "(?i)^(special equipment|tools and supplies)"
+ },
+ "method": {
+  "css": [
+   "div.fl-module-heading:has(span.fl-heading-text:-soup-contains('Directions')) + div.fl-module-rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='Artboard']):not([content$='.svg'])",
+    "div.fl-rich-text img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.pp-infobox:has(span.pp-infobox-title-prefix:-soup-contains('Yields')) div.pp-description-wrap"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.pp-infobox:has(span.pp-infobox-title-prefix:-soup-contains('Yields')) h4.pp-infobox-title"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.pp-infobox:has(span.pp-infobox-title-prefix:-soup-contains('Baking Time')) h4.pp-infobox-title"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.fl-module-rich-text p:-soup-contains('ecipe courtesy of')"
+   ],
+   "strip": "^.*?[Rr]ecipe courtesy of\\s*",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

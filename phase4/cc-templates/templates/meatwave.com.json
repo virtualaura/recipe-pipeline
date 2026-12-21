@@ -1,0 +1,50 @@
+{
+ "domain": "meatwave.com",
+ "version": 1,
+ "notes": "Custom theme, no plugin. Recipe card is div.meatwave-post__panel--is-recipe on 109 of 110 saved pages; ingredients are ul.meatwave-post__panel__content__list > li, method is the --ordered ol. Group headings are li elements holding a strong ('For the Sauce'), present on 63 pages. Name in h2.page-title (h1 is the site logo). Author from p.meatwave-post__byline 'Published on ... by Joshua Bousel' on 109/109. Yield in the panel subhead li, 108/109. Hero image div.meatwave-post__hero img on 109/109. No image credit, times, cuisine or category shown. blog/spring-meatacular has no recipe panel and gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.meatwave-post__panel--is-recipe div.meatwave-post__panel__content:has(ul.meatwave-post__panel__content__list:not(.meatwave-post__panel__content__list--ordered))"
+  ],
+  "rows": "ul.meatwave-post__panel__content__list:not(.meatwave-post__panel__content__list--ordered) > li:not(:has(> strong))",
+  "headings": "ul.meatwave-post__panel__content__list > li:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.meatwave-post__panel--is-recipe ol.meatwave-post__panel__content__list--ordered"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.meatwave-post__byline"
+   ],
+   "strip": "^.*\\bby\\s+"
+  },
+  "servings": {
+   "css": [
+    "ul.meatwave-post__panel__subhead li:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*Yield\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.meatwave-post__hero img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.meatwave-post__hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

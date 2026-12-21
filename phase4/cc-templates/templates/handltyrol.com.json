@@ -1,0 +1,66 @@
+{
+ "domain": "handltyrol.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD (0 of 128 pages); microdata metas in div.header-fullscreen. Ingredients in div[property=ingredientsDescription] as <p> blocks split at <br>; group headings are <u> lines, either in their own <p> or first line of a <p>. Servings in h2[property=ingredientsTitle]; time in div.header-duration; method in div[property=preparationDescription]. Author only as meta author HANDL TYROL.",
+ "ingredients": {
+  "scope": [
+   "div[property=ingredientsDescription]"
+  ],
+  "rows": "p, li",
+  "headings": "u, strong",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div[property=preparationDescription]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.headline-header"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "h2[property=ingredientsTitle]"
+   ],
+   "strip": "^\\s*(?:Ingredients|Zutaten)\\s*(?:for|für)?\\s*|\\s*:\\s*$",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.header-duration"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

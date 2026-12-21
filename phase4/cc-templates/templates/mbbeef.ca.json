@@ -1,0 +1,78 @@
+{
+ "domain": "mbbeef.ca",
+ "version": 1,
+ "notes": "No JSON-LD on 63 of 63 pages. Three layouts inside div.single-mb div.doubleCol: rp plugin (div.recipe-ingredients li.rp_ingredient, h3 group headings; 9 pages), product-entry (p.product-entry.ingredient; 6 pages), and free WordPress content (48 pages) where an 'Ingredients'/'INGREDIENTS' h1-h5/p marker is followed by ul li or p rows (some joined by <br>) until a Method/Directions/Instructions marker; 'Name:' lines are group headings. Visible author only as 'Curated by' or 'Recipe developed and written by' bylines (18 of 63); meta author 'Manitoba Beef Producers' is not shown on the page and is not captured. Servings/Prep/Cook labels on 10 of 63. No image credit or alt on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients",
+   "div.single-mb div.doubleCol:has(p.product-entry.ingredient)",
+   "div.single-mb div.doubleCol"
+  ],
+  "rows": "li.rp_ingredient, div.recipe-ingredients h3, p.product-entry.ingredient, :is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ :is(h3,h4,h5,p):not(:is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('METHOD'),:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS')) ~ *):not(:is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('METHOD'),:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS'))), :is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ ul:not(:is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Method'),:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('METHOD'),:-soup-contains('DIRECTIONS'),:-soup-contains('INSTRUCTIONS')) ~ *) > li",
+  "headings": "div.recipe-ingredients h3",
+  "split_br": true,
+  "row_strip": "^\\s*[–-]\\s*",
+  "heading_regex": "^([^\\d½¼¾⅓⅔⅛].{0,50}):\\s*$",
+  "skip": "^\\s*$|^(?:Curated by|Recipe developed|Recipe by|Serves|Yields?|Makes)\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions",
+   "div.single-mb div.doubleCol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-mb h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.doubleCol p:-soup-contains('Curated by')",
+    "div.doubleCol :-soup-contains-own('Recipe developed')"
+   ],
+   "strip": "^.*?(?:Curated by|Recipe developed and written by|Recipe developed by)\\s+(?:Chef\\s+)?|\\s+for\\s+(?:the\\s+)?(?:Season|\\w+\\s+\\d{4}|edition|Great).*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.doubleCol p:-soup-contains('Recipe courtesy')"
+   ],
+   "strip": "^.*?Recipe courtesy of\\s+|\\s*\\.\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.doubleCol :-soup-contains-own('Servings:')"
+   ],
+   "strip": "^.*?Servings:\\s*|\\s*\\|.*$|\\s*Prep:.*$|\\s*Cook:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.doubleCol :-soup-contains-own('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*\\|.*$|\\s*Cook:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.doubleCol :-soup-contains-own('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-mb img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

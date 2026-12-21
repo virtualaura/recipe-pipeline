@@ -1,0 +1,99 @@
+{
+ "domain": "cookingwithwheeler.com",
+ "version": 1,
+ "notes": "cookingwithwheeler.com, 61 pages: two layouts. WPRM card on 23 pages (rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name). The other 38 are plain posts in div.entry (one in section.entry, different theme): rows are p or ul>li after an element containing 'Ingredients'/'INGREDIENTS' (h2-h6, bold p, or a <br> paragraph that starts with the heading, split by split_br); bold-only p and h2-h6 are group headings, except bold p with bullets or digits, which are bolded ingredient rows (kung pao); rows under Directions/Instructions/Notes headings are dropped by skip_groups, so a second Ingredients heading (schnitzel post with potato salad) starts a new kept block. Author printed only in the WPRM card (4 of 61); no byline on other pages. Servings and times only in WPRM cards. Image: WPRM card image, else first image in the post body; 6 of 61 show no recipe photo (only the sidebar avatar). No image credit on 61 of 61.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry",
+   "section.entry"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(div,section).entry > :is(h2,h3,h4,h5,h6,p,ul):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ p, :is(div,section).entry > :is(h2,h3,h4,h5,h6,p,ul):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ :is(ul,ol) > li, :is(div,section).entry > ul:has(> li.p1) > li, :is(div,section).entry > p:has(br):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))",
+  "headings": ".wprm-recipe-group-name, :is(div,section).entry > :is(h2,h3,h4,h5,h6), :is(div,section).entry > p:has(> strong:only-child, > b:only-child):not(:-soup-contains('•','●','0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓')), :is(div,section).entry > p:not(:has(br)):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Ingredients:'))",
+  "split_br": true,
+  "row_strip": "^\\s*[•●·*]\\s*",
+  "skip": "^\\W*ingredients\\W*$",
+  "skip_groups": "^\\W*(directions|instructions|method|notes?|preparation)\\b"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.pagetitle",
+    "header.entry-header :is(h1,h2,h3)"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry img",
+    "header.entry-header img.wp-post-image",
+    "section.entry img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry img",
+    "header.entry-header img.wp-post-image",
+    "section.entry img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

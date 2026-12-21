@@ -1,0 +1,58 @@
+{
+ "domain": "ecurry.com",
+ "version": 1,
+ "notes": "Old WordPress table theme, no JSON-LD or recipe plugin. 41 of 279 saved pages are 'One moment, please...' bot checks; the other 238 all have ol ingredient lists in div.post-bodycopy, group headings in the p before each ol. No visible author byline (Soma only in meta author and comments); no photo credits. Servings only inside the 'Ingredients: (serves ...)' heading, 54 of 125 recipe pages on try.",
+ "ingredients": {
+  "scope": [
+   "div.post-bodycopy"
+  ],
+  "rows": "ol > li",
+  "headings": "p:has(+ ol):is(:-soup-contains(':'), :-soup-contains('For '), :-soup-contains('for '))"
+ },
+ "method": {
+  "css": [
+   "div.post-bodycopy ol ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post-headline h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-footer a[rel~='category']"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-bodycopy p:has(+ ol):-soup-contains('Ingredients'):is(:-soup-contains('serves'), :-soup-contains('yields'), :-soup-contains('makes'))"
+   ],
+   "strip": "^.*?(?:serves|yields|makes)\\s*|\\).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-bodycopy img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-bodycopy img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

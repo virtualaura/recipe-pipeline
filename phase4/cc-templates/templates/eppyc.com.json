@@ -1,0 +1,76 @@
+{
+ "domain": "eppyc.com",
+ "version": 3,
+ "notes": "Custom theme. Recipe card section#recipe-card holds div.ingredients-section with one ul.ingredients-list of li.ingredient-item (1557 of 1565 pages); no group headings seen. 7 pages have a card without an ingredient list and 1 has no card; they give no rows. Author link in div.recipe-meta; prep/cook/servings in div.time-item; Category and Cuisine in span.rc-tag. Main photo in figure.main-image; no photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card div.ingredients-section"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card [class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a",
+    "div.recipe-meta a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Category:')"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

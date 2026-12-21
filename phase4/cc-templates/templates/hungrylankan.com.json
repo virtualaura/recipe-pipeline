@@ -1,0 +1,102 @@
+{
+ "domain": "hungrylankan.com",
+ "version": 1,
+ "notes": "hungrylankan.com: WP Delicious Recipes plugin (dr- classes), JSON-LD on 206 of 206 pages. Card list is .dr-ingredients-list li with h4.dr-title group headings. The article body has its own h4.wp-block-heading items, not used. Times in span.dr-prep-time / dr-cook-time / dr-total-time (span.dr-sim-metaa holds all times, excluded). Servings in span.dr-yields. Cuisine span.dr-cuisine; course span.dr-category without .dr-recipe-keys. Author span.dr-byline. Image figure.dr-feature-image img. try 150: 142 pass, 8 unlisted-food flags from site spellings ('cardomom') or method-only foods; servings 140/150, the rest show no servings line (scaler default 1 only, not captured).",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h4.dr-title, h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.dr-entry-header span.dr-byline",
+    "span.dr-byline"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".dr-summary-holder span.dr-yields",
+    "span.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa)",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time|^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".dr-summary-holder span.dr-cuisine",
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".dr-summary-holder span.dr-category:not(.dr-recipe-keys):-soup-contains('Course')",
+    "span.dr-category:not(.dr-recipe-keys):-soup-contains('Course')"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

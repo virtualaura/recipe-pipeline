@@ -1,0 +1,78 @@
+{
+ "domain": "nyonyacooking.com",
+ "version": 1,
+ "notes": "Custom Vue site. Recipe card section.recipe-card div.recipe-ingredients holds one dl: dt = amount, dd = ingredient name; no group headings in the card on 3 of 3 inspected pages, and no non-dl elements besides 'Servings:' in it. 225 of 226 pages have dt rows; roasted-turkey-with-black-pepper-sauce has an empty card (site omission, comment confirms). Step articles repeat ingredient amounts, so the method selector is article.card.article-body. Author from meta author, matching the visible author name. No photo credit shown. Servings, times, cuisine and category from JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-card div.recipe-ingredients"
+  ],
+  "rows": "dl dd",
+  "prefix": "dl dt"
+ },
+ "method": {
+  "css": [
+   "article.card.article-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield",
+    "section.recipe-card input"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.u-photo"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  }
+ }
+}

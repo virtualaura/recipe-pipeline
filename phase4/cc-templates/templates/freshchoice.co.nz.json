@@ -1,0 +1,74 @@
+{
+ "domain": "freshchoice.co.nz",
+ "version": 1,
+ "notes": "Custom FreshChoice recipe layout on 462 of 462 pages: div#ingredients.fc-recipe__ingredients holds h4 'Ingredients', ul > li rows and h5 group headings (sticky-date-pudding 'Butterscotch Sauce'). ul.fc-recipe__meta items are prep (1st), cook (2nd), 'Makes N' (461 of 462; wild-boar-ragu has none and shows '0 min' times). Hero photo in div.fc-recipe__summary-hero. No visible author or photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "li",
+  "headings": "h5"
+ },
+ "method": {
+  "css": [
+   "div#instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fc-recipe__heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fc-recipe__summary-hero img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fc-recipe__summary-hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.fc-recipe__meta-item span.fc-icon-label__label:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*Makes\\s+",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li.fc-recipe__meta-item:nth-child(1) span.fc-icon-label__label"
+   ],
+   "drop": "^\\s*0 min\\s*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "li.fc-recipe__meta-item:nth-child(2) span.fc-icon-label__label"
+   ],
+   "drop": "^\\s*0 min\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.fc-recipe__tags span.fc-tag__text"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

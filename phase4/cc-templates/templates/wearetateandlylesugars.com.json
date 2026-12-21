@@ -1,0 +1,64 @@
+{
+ "domain": "wearetateandlylesugars.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, 401 recipe pages. Ingredients in div#copy-ingredients: each div.grid holds one group, one child div per ingredient (name, note, amount); group headings are the non-grid child divs (empty when the recipe has one group). Method in div#copy-instructions. Summary div.single-recipe-card-summary holds Prep, Bake, Serves. Author name appears only in JSON-LD (no visible author on 3 of 3 inspected pages); no image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div#copy-ingredients"
+  ],
+  "rows": "div.grid > div",
+  "headings": ":scope > div:not(.grid)"
+ },
+ "method": {
+  "css": [
+   "div#copy-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-recipe-card-header-content-main-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe-card-header-image-desktop img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe-card-header-image-desktop img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single-recipe-card-summary div:has(> p:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.single-recipe-card-summary div:has(> p:-soup-contains('Prep'))"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.single-recipe-card-summary div:has(> p:-soup-contains('Bake'))"
+   ],
+   "strip": "^\\s*Bake\\s*"
+  }
+ }
+}

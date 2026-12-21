@@ -1,0 +1,47 @@
+{
+ "domain": "richproducts.com.au",
+ "version": 1,
+ "notes": "WordPress theme richproductsau, no JSON-LD. Ingredients in div.ingredients table: th = step number, td = ingredient text; some pages prefix rows with a group label in td > strong ('Base:'). Method in div[class*=direction]. h1.title appears twice (print header and section.intro). Recipe photo in .owl-carousel.carousel-full img. meta author 'Rich Products Australia' only; 'By ' and 'Photo' occur on 0 of 173 pages, so author and image credit are absent. Servings as a 'Yield:' table cell on 5 of 173 pages. Carousel image on 173 of 173 pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "td"
+ },
+ "method": {
+  "css": [
+   "div[class*='direction']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.intro h1.title",
+    "h1.title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".owl-carousel.carousel-full img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "td:-soup-contains('Yield:')"
+   ],
+   "strip": "^.*?Yield\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

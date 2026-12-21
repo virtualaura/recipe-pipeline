@@ -1,0 +1,75 @@
+{
+ "domain": "medlineplus.gov",
+ "version": 1,
+ "notes": "MedlinePlus recipe pages (240 in the sample, all /recipes/). Ingredients are ul.bulletlist inside div.mp-content after h3 Ingredients; group headings are p elements between lists (For the dressing:). Method is the Directions ol; Notes may hold optional home-made sauce lists (chicken-creole, crunchy-chicken-nuggets), not captured. Recipe photo is img src /images/recipe_<name>.jpg on 238 of 238 recipe pages; logos are recipe_*_logo images. Author is the agency logo alt (Food Hero or NIH NHLBI), 238 of 238. Times and servings are text nodes after strong labels in div.recipe-info. No photo credit or source line on 240 of 240 pages. 2 non-recipe pages (gluten-sensitive listing, sitemap.html) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.mp-content:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul.bulletlist > li",
+  "headings": "div.mp-content > p"
+ },
+ "method": {
+  "css": [
+   "div.mp-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article img[src*='/images/recipe_']:not([src*='logo'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article img[src*='/images/recipe_']:not([src*='logo'])"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "article img[src*='recipe_'][src*='logo']"
+   ],
+   "take": "attr:alt",
+   "strip": "\\s+logo$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info p:-soup-contains('Servings')"
+   ],
+   "strip": "^.*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*Prep time:\\s*|\\s*(Cook|Total) time:.*$|\\s*Number of Servings:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info p:-soup-contains('Cook time')"
+   ],
+   "strip": "^.*Cook time:\\s*|\\s*Total time:.*$|\\s*Number of Servings:.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info p:-soup-contains('Total time')"
+   ],
+   "strip": "^.*Total time:\\s*|\\s*Number of Servings:.*$"
+  }
+ }
+}

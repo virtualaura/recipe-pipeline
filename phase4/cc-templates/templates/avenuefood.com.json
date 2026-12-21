@@ -1,0 +1,79 @@
+{
+ "domain": "avenuefood.com",
+ "version": 1,
+ "notes": "WordPress Astra theme, no recipe plugin, no JSON-LD. Recipe is plain post content: h3 'Ingredients' followed by ul, h3 'Instructions' followed by ol, h3 'Cook and Prep Times' followed by ul of 'Prep Time:/Cook Time:/Total Time:' items, then a ul with 'Servings:'. Author shown as byline 'admin'. One photo in div.entry-content; div.post-thumb-img-content images belong to related posts.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4,h5):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ ul:not(:is(h2,h3,h4,h5):is(:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Cook and Prep')) ~ ul) > li",
+  "headings": ":is(h2,h3,h4,h5):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ :is(p,h4,h5):not(:is(h2,h3,h4,h5):is(:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Cook and Prep')) ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(h2,h3,h4,h5):is(:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD')) + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content li:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content li:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content li:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content li:-soup-contains('Total Time:')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

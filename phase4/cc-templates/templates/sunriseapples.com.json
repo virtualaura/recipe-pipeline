@@ -1,0 +1,66 @@
+{
+ "domain": "sunriseapples.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe card div.single-recipe: div.recipe-header (h1, div.servings, div.time 'Total Time'), div.ingredients (intro p, 'INGREDIENTS' p, ul li rows), div.directions (ol). Photo div.recipe-image img. No author or credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe div.ingredients"
+  ],
+  "rows": "li, p:-soup-contains('INGREDIENTS') ~ p",
+  "split_br": true,
+  "heading_regex": "^((?:Filling|Topping|Crust|Sauce|Glaze|Dressing|Frosting|Icing|Streusel|Crumble|For the [A-Za-z ]+)):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header div.servings"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header div.time"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.single-recipe p:-soup-contains('Recipe courtesy of')"
+   ],
+   "strip": "^\\s*Recipe courtesy of\\s*|\\s+$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

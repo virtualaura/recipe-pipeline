@@ -1,0 +1,63 @@
+{
+ "domain": "iran-cuisine.com",
+ "version": 1,
+ "notes": "Osetra-style WordPress recipe theme. Ingredients in table.ingredients-table inside div.single-ingredients.visible-on-mobile; one tr per ingredient (span.ingredient-amount + span.ingredient-name + note popup); group headings are tr rows with div.ingredient-heading. h1 carries a subtitle div; recipe name from the last breadcrumb. Recipe photo from og:image (the in-page os-parallax image is a shared site banner). Category listing pages (de/fr/es) have no ingredient table.",
+ "ingredients": {
+  "scope": [
+   "div.single-ingredients.visible-on-mobile table.ingredients-table",
+   "table.ingredients-table"
+  ],
+  "rows": "tr:not(:has(div.ingredient-heading))",
+  "headings": "div.ingredient-heading"
+ },
+ "method": {
+  "css": [
+   "div.single-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "ul.bar-breadcrumbs li:last-child",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author-name",
+    "li.social-bottom-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ul:has(> li.single-meta-cooking-time) > li:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.single-meta-cooking-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.single-recipe-cuisines span.single-recipe-cuisine-label"
+   ],
+   "many": true
+  }
+ }
+}

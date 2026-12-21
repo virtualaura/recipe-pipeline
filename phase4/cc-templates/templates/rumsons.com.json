@@ -1,0 +1,49 @@
+{
+ "domain": "rumsons.com",
+ "version": 1,
+ "notes": "Rum-brand cocktail pages, no JSON-LD (0 of 68). Recipe card div.recipe-right: h2 name, h3 labels Ingredients / Glass Type / Preparation, one ul of ingredient li without group headings, p for glass type and preparation. Photo is the single img in div#content (67 of 67 recipe pages). No author, servings, times or image credit shown. /recipes is a listing page with no card (no rows). 3 pages credit the drink to Alex Murray of Lighthouse Liquors in the preparation prose.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-right"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-right > h3:-soup-contains('Preparation') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-right > h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-right > p:is(:-soup-contains('courtesy of'), :-soup-contains('creation from')):-soup-contains('Alex Murray of Lighthouse Liquors')"
+   ],
+   "strip": "^[\\s\\S]*?(?=Alex Murray of Lighthouse Liquors)|(?<=Lighthouse Liquors)[\\s\\S]*$",
+   "many": true
+  }
+ }
+}

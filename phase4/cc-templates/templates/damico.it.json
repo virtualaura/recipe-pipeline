@@ -1,0 +1,74 @@
+{
+ "domain": "damico.it",
+ "version": 1,
+ "notes": "PrestaShop psrecipes module. Ingredients are one div.recipe-ingredients div.content text block, one ingredient per source line ending in ' -'; the first line is often a yield line (FOR 4 PEOPLE:, MAKES 12 SERVINGS:); group headings are capitalised lines ending in ':' (FOR THE PUMPKIN CREAM:, TO ASSEMBLE:). Recipe photo is the only img[src*='/recipes/'] outside div.recipe-card (related recipes). No author, servings element, credit, source or book shown. 4 of 80 pages have no ingredient block.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "div.content",
+  "split_br": true,
+  "skip": "(?i)^(?:for|makes|serves)\\s+(?:\\d+|two|three|four|five|six|eight|ten)\\b[^:]*:?\\s*$|^-$",
+  "heading_regex": "(?i)^(?!(?:for|makes|serves)\\s+(?:\\d|two|three|four|five|six|eight|ten)\\b)([^\\d][^:]{1,60}):\\s*-?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-description div.content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/psrecipes/views/img/recipes/']:not(div.recipe-card img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/psrecipes/views/img/recipes/']:not(div.recipe-card img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-ingredients div.content"
+   ],
+   "strip": "^\\s*(?:for|makes|serves)\\s+|\\s*:.*$",
+   "drop": "^(?!(?:\\d+|two|three|four|five|six|eight|ten)(?:\\s+(?:people|persons?|servings?|portions?|pieces|small glasses|glasses))?$)"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta.mb-4 div.meta-item:has(> strong:-soup-contains('Preparation')) > span"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta.mb-4 div.meta-item:has(> strong:-soup-contains('Category')) > a"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

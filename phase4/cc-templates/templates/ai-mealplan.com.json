@@ -1,0 +1,77 @@
+{
+ "domain": "ai-mealplan.com",
+ "version": 1,
+ "notes": "Custom Tailwind site. 137 of 145 pages carry ul.r-ing-list in section#recipe-ingredients; 7 meal-plan pages and /recipes listing have none. Rows are li with span.r-ing-amount plus name span. Hero photo in div.r-hero (pexels). Author 'Alina' in header span.font-semibold. Servings only in nutrition label th 'Amount Per Serving (1 of 2 servings)'. Header line '34g protein · 15 min · 480 kcal' gives one time.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-ingredients"
+  ],
+  "rows": "ul.r-ing-list > li",
+  "headings": ":is(h3, h4):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "section[id*='instr']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.mb-6 h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.mb-6 span.font-semibold.text-slate-700"
+   ]
+  },
+  "servings": {
+   "css": [
+    "table.nf-label tr.nf-bar th"
+   ],
+   "strip": "^.*\\((?:1 of )?|\\)\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~)$"
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~)$"
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~)$"
+  },
+  "image_url": {
+   "css": [
+    "div.r-hero img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.r-hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "nav.text-sm.text-slate-400.mb-4 a:not(:first-child)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

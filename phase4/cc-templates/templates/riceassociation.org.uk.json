@@ -1,0 +1,45 @@
+{
+ "domain": "riceassociation.org.uk",
+ "version": 1,
+ "notes": "Wix site, no JSON-LD. Ingredients are one p in the rich-text block after the 'Ingredients' heading block, split by br; some pages prefix rows with bullets. Group headings are lines 'For the X;' or 'For the X:'. No author or image credit shown; servings ('Serves'/'Makes') appear in the prep-time block #comp-krlwv1x01 on 36 of 59 recipe pages, absent on the rest. 1 of 60 pages (national-rice-week) is not a recipe.",
+ "ingredients": {
+  "scope": [
+   "div[data-testid=richTextElement]:-soup-contains('Ingredients') + div[data-testid=richTextElement]"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-*]\\s*",
+  "skip": "^\\s*$",
+  "heading_regex": "^\\s*((?:For|To) (?:the )?[^;:]{1,40})[;:]\\s*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#comp-krlwv1w71",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s*\\|\\s*The Rice Association\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "#bgMedia_comp-krlwv1w1 img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#comp-krlwv1x01"
+   ],
+   "strip": "^.*?(?=Serves|Makes)|(?<=\\d)(?!\\s*[-–]\\s*\\d)\\s+\\D.*$",
+   "drop": "^(?!Serves|Makes)"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

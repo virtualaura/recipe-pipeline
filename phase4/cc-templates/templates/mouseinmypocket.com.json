@@ -1,0 +1,92 @@
+{
+ "domain": "mouseinmypocket.com",
+ "version": 1,
+ "notes": "Beaver Builder WordPress blog. 13 of 62 pages carry a WPRM card (div.wprm-recipe-container, 3 with group names); 49 are free-form posts with ingredients in ul and method in ol directly under div.fl-post-content, group headings in h2-h4 ('Cake Ingredients:'). Author in span.fl-post-author 'By Andrea'. Sidebar image img.wp-image-16485 sits outside the post content.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container",
+   "div.fl-post-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.fl-post-content > ul > li",
+  "headings": ".wprm-recipe-group-name, div.fl-post-content > h2, div.fl-post-content > h3, div.fl-post-content > h4, div.fl-post-content > p > strong:-soup-contains(':'), div.fl-post-content > p > b:-soup-contains(':')",
+  "skip_groups": "^(?:Supplies|Equipment)\\b"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.fl-post-content > ol",
+   "div.fl-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.fl-post-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings-container",
+    ".wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.fl-post-content img[class*='wp-image-']",
+    "div.fl-post-content img:not(.wprm-recipe-image img)",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fl-post-content img[class*='wp-image-']",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

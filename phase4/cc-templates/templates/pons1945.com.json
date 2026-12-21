@@ -1,0 +1,79 @@
+{
+ "domain": "pons1945.com",
+ "version": 1,
+ "notes": "Shopify blog, 84 sampled pages, all recipes. 72 pages use Cooked plugin markup (div.cooked-recipe-ingredients, cooked-heading groups, span.cooked-* times/category); 12 use a plain div.article__rte with h2 Ingredients + ul and h2 Method + ol. Pairing groups (Pairings/Maridamos) list wines to drink and are skipped. No visible author on any sampled page (JSON-LD only); servings shown only on the 12 plain pages; no image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-ingredients",
+   "div.article__rte"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient, :is(h2, h3):-soup-contains('Ingredients') ~ ul:not(:is(h2, h3):-soup-contains('Method') ~ ul) > li",
+  "headings": "div.cooked-single-ingredient.cooked-heading, :is(h2, h3):-soup-contains('Ingredients') ~ :is(h3, h4, p:has(> strong:only-child)):not(:is(h2, h3):-soup-contains('Method') ~ *)",
+  "skip_groups": "(?i)^\\s*(pairings?|maridamos|maridaje)\\b"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions",
+   "div.article__rte > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article__image-container img.image__img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article__image-container img.image__img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article__rte > p:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*Servings:\\s*|\\s*·.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time",
+    "div.article__rte > p:-soup-contains('Total time:')"
+   ],
+   "strip": "^\\s*Total Time\\s*|^.*Total time:\\s*|\\s*·.*$"
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category"
+   ],
+   "strip": "^\\s*Category\\s*"
+  }
+ }
+}

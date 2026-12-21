@@ -1,0 +1,65 @@
+{
+ "domain": "cocktailcollective.co.nz",
+ "version": 1,
+ "notes": "Two recipe layouts: div.recipe-box columns (91 of 94 pages) and div.article_content div.rte (1 page, the-violet-lady). 2 product pages have no recipe list and give no rows. No JSON-LD on 94 of 94 pages. image_url comes from og:image with an /articles/ path on 92 of 92 recipe pages; on the recipe-box pages no element in the saved body references that file (probed on gin-slushie), while the-violet-lady shows the same file in its article body. No printed author on the 3 pages read (gin-slushie, sidecar, the-violet-lady): the only author text is meta author (site name) and, on recipe-box pages, a commented-out 'Posted on' line (marker on 91 of 94 pages).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-box__col:has(h2:-soup-contains('Ingredients'))",
+   "div.article_content div.rte"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-box__col:has(h2:-soup-contains('Directions'))",
+   "div.article_content div.rte ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.grid__item h1",
+    "h1.article_title"
+   ],
+   "strip": "\\s+Cocktail Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article_content div.image-element__wrap img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-post-item__tags > p:-soup-contains('drink')",
+    "div.recipe-post-item__tags > p:-soup-contains('serve')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-post-item__tags > p:-soup-contains('min')"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-post-item__tags > p:nth-of-type(3)"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

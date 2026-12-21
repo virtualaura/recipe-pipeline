@@ -1,0 +1,53 @@
+{
+ "domain": "monsieur-cocktail.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 71 of 71 pages. Recipe card is div.recipe_tab-content with h3.recipe_tab-heading 'INGREDIENTS LIST', one ul of li rows in div.text-rich-text, then h3 'PrEparation' and method in div.text-color-alternate.w-richtext. div.recipe_optionnel is hidden (w-condition-invisible) on 62 of 71 pages; on the other 9 it holds a servings note ('Optionnel: Serves 4.'). Main photo img.recipe_image. No author, credit or times printed on sampled pages. Related-recipe cards (div.recipes_card) are outside the scope.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_tab-content:has(> h3.recipe_tab-heading)"
+  ],
+  "rows": "div.text-rich-text.w-richtext li, div.recipe_optionnel:not(.w-condition-invisible) p",
+  "skip": "^\\s*(?:Serves|Makes|Yields?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipe_tab-content:has(> h3.recipe_tab-heading) > div.text-color-alternate.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe_heading"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_optionnel:not(.w-condition-invisible)"
+   ],
+   "strip": "^Optionnel\\s*:\\s*",
+   "drop": "^(?![\\s\\S]*\\b(?:[Ss]erves|[Mm]akes|[Pp]ortions?|[Yy]ields?)\\b)"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe_image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe_image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

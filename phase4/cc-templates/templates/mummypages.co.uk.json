@@ -1,0 +1,77 @@
+{
+ "domain": "mummypages.co.uk",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on most pages. Ingredients are p elements (some joined by br) in the 'Ingredients' div.recipes-info__block; group headings are plain lines ('For the filling', 'Butter icing:', 'To decorate'), tagged by heading_regex. Photo in div.recipes-media img on 298 of 300 tried pages. Author 'By:' line shown on 18 of 298; servings 'Serves' on 264 of 298; prep/cook in head line; Recipe Type in Other info. No photo credit shown. 2 of 300 tried pages are category listings (e.g. /recipes/chocolate) with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipes-info__block:has(.recipes-info__text:-soup-contains('Ingredients')) div.recipes-info__body"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "heading_regex": "^(?=For the |To (?:decorate|serve|garnish|finish)$|[^:\\d]{2,40}:$)(?:For the )?([^:\\d]{2,40}?):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipes-info__block:has(.recipes-info__text:-soup-contains('Method')) div.recipes-info__body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.head__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipes-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipes-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "section.head div.mt-10 > :-soup-contains('By:')"
+   ],
+   "strip": "^By:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipes-info__block:has(.recipes-info__text:-soup-contains('Other info')) p:-soup-contains('Serves')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.head div.mt-10 > :-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "section.head div.mt-10 > :-soup-contains('Cook:')"
+   ],
+   "strip": "^Cook:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipes-info__block:has(.recipes-info__text:-soup-contains('Other info')) div.recipes-info__body > :-soup-contains('Recipe Type')"
+   ],
+   "strip": "^Recipe Type\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

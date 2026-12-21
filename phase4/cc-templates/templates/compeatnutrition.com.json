@@ -1,0 +1,66 @@
+{
+ "domain": "compeatnutrition.com",
+ "version": 1,
+ "notes": "Custom WordPress app pages under app.compeatnutrition.com/dashboard/recipes/; no JSON-LD on 350 of 350 pages. Ingredients are one ul.ingredients in div.block_recipe_left (one list on 5 of 5 probed pages); method in div.block_recipe_right. div.recipe_details holds <strong> labels Prep Time / Cook Time / Difficulty / Serves followed by bare text values. Hero photo in div.hero_image img. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.block_recipe_left"
+  ],
+  "rows": "ul.ingredients > li"
+ },
+ "method": {
+  "css": [
+   "div.block_recipe_right"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hero_intro h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_details:-soup-contains('Serves')"
+   ],
+   "strip": "(?s)^.*Serves\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe_details:-soup-contains('Prep Time')"
+   ],
+   "strip": "(?s)^.*Prep Time\\s*|\\s*(Cook Time|Difficulty|Serves).*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe_details:-soup-contains('Cook Time')"
+   ],
+   "strip": "(?s)^.*Cook Time\\s*|\\s*(Difficulty|Serves).*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

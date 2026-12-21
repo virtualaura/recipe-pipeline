@@ -1,0 +1,67 @@
+{
+ "domain": "nolanryanbeef.com",
+ "version": 1,
+ "notes": "Shopify blog article body (div.article__wrap), no JSON-LD on 81 of 81 pages. Ingredients are plain ul > li; group headings are a p or h2/h3 directly before the ul ('For the Orzo:', 'Bacon and Beef:'); method is an ol. Some pages add a 'Chef's Tips' or 'Meal Prep Ideas' ul after the method, dropped via skip_groups (a 'For the ...' heading is never skipped: 'For the Tri-Tip:'). Hero img is lazyloaded with a data URI src, so image_url comes from og:image (78 of 78 recipe pages). Author shown only as meta author 'Nolan Ryan Beef'. Servings in a 'Serves:' p on 59 of 78; no photo credit seen. try: 78 of 78 recipe pages pass, 3 pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.article__wrap"
+  ],
+  "rows": "ul > li",
+  "headings": "p:has(+ ul):not(:-soup-contains('Ingredients')), p:-soup-contains('For the'):not(:-soup-contains('Ingredients')), h2:not(:-soup-contains('Ingredients')), h3:not(:-soup-contains('Ingredients')), h4:not(:-soup-contains('Ingredients'))",
+  "skip_groups": "(?i)^(?!\\s*for\\b)(?:.*\\b)?(?:tips?|notes?|meal prep(?: ideas)?|serving suggestions?|variations?|storage|instructions?|directions?|method)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article__wrap ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__headline"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/cdn/shop/articles/']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article__wrap p:-soup-contains('Serves')",
+    "div.article__wrap p:-soup-contains('Servings')"
+   ],
+   "strip": "^.*?Serv(?:es|ings)\\s*:?\\s*|\\s*(?:Prep|Cook|Total|Product|Difficulty)\\b.*$|\\)?\\s*:?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article__wrap p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*:\\s*|\\s*(?:Serves|Servings|Cook Time|Total Time|Product|Difficulty)\\b.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.article__wrap p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time\\s*:\\s*|\\s*(?:Serves|Servings|Prep Time|Total Time|Product|Difficulty)\\b.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.article__wrap p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time\\s*:\\s*|\\s*(?:Serves|Servings|Prep Time|Cook Time|Product|Difficulty)\\b.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

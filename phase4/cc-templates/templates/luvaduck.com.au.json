@@ -1,0 +1,62 @@
+{
+ "domain": "luvaduck.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, no recipe plugin. Ingredients in div.recipe-column.ingredients as ul/li lists (group name in a p after a ul) or as p blocks split at br (group name in strong/b on the first line, kept as a row). Times and servings in div.meta div.specs label/detail pairs; Serves absent on some pages (7 of 296 have no 'Serves'). og:image is the hero on most pages; when og:image is the site logo (logo_1200, 25 of 150 tried), the recipe tile in figure.img-square is used. No author byline or photo credit on the page; 'Recipe courtesy of Chef ...' lines on 15 of 296 pages go to recipe_source.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-column.ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "strong, ul + p, ol + p",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-column.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.details div.detail h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='logo_1200'])",
+    "figure.img-square img:not(.wp-post-image)"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.meta div.specs:has(> div.heading:-soup-contains('Serves')) > div.detail"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.meta div.specs:has(> div.heading:-soup-contains('Prep')) > div.detail"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.meta div.specs:has(> div.heading:-soup-contains('Cook')) > div.detail"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-columns.instructions p:-soup-contains('Recipe courtesy of')"
+   ],
+   "strip": "^.*?Recipe courtesy of\\s+|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "domain": "aninstantonthelips.com.au",
+ "version": 1,
+ "notes": "115 pages. Zip Recipes card (ul.zrdn-ingredients-list, group headings are plain li ending in a colon) on 79 pages; Cooked card (div.cooked-recipe-ingredients) on 5 pages; 31 pages carry no recipe plugin (articles, vegetable A-Z posts, free-form posts such as recipe-bagels with an ingredient table) and give no rows. Author is the persona 'An Instant On The Lips' shown in the card.",
+ "ingredients": {
+  "scope": [
+   "div.zrdn-ingredients",
+   "div.cooked-recipe-ingredients:not(div.cooked-fsm *)",
+   "div.entry-content:has(:is(h2,h3,h4,p):-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul.zrdn-ingredients-list > li, div.cooked-ingredient, div.entry-content :is(h2,h3,h4,p):not([class*=zrdn]):-soup-contains('Ingredients') ~ ul:not(:-soup-contains('Method', 'Instructions', 'Directions') ~ *) > li, div.entry-content :is(h2,h3,h4,p):not([class*=zrdn]):-soup-contains('Ingredients') ~ :is(p,h3,h4):not(:-soup-contains('Method', 'Instructions', 'Directions') ~ *), div.entry-content p:not([class*=zrdn]):-soup-contains('Ingredients:'):not(:-soup-contains('Method', 'Instructions', 'Directions'))",
+  "split_br": true,
+  "skip": "^\\s*(?:Instructions|Method|Directions)\\s*:?\\s*$",
+  "headings": "div.cooked-heading",
+  "heading_regex": "^(.{2,60}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.zrdn-instructions",
+   "div.cooked-recipe-directions:not(div.cooked-fsm *)",
+   "div.entry-content :is(h2,h3,h4,p):not([class*=zrdn]):-soup-contains('Method', 'Instructions', 'Directions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "^Recipe\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "span.zrdn-element_author",
+    "span.cooked-author"
+   ],
+   "strip": "^Author\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.zrdn-details [class*=yield]",
+    "span.cooked-servings > a"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".zrdn-element_prep_time",
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".zrdn-element_cook_time",
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".zrdn-element_total_time",
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.zrdn-recipe-image img",
+    "div.cooked-post-featured-image img",
+    "div.post-thumbnail img"
+   ],
+   "take": "img"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.zrdn-element_cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.zrdn-element_category",
+    "span.cooked-category"
+   ],
+   "strip": "^Category\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

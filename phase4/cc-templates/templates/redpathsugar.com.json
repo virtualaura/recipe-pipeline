@@ -1,0 +1,83 @@
+{
+ "domain": "redpathsugar.com",
+ "version": 1,
+ "notes": "Drupal site, 192 pages: 189 recipes, 3 /posts/ pages with no rows. Two ingredient layouts: div.field--name-field-ingredients (171 pages, groups in field-ingredients-sub-header) and an older div.recipe__section__subsec__content block (18 pages), where some variation lines sit in p (salted-butterscotch-sauce-3-ways), so rows are li and p. Prep/bake time and servings in li.section-header__meta__info__item; servings printed on 143 of 189 recipe pages. Hero photo img.images__img on 189 of 189. No author or photo credit printed on the page (JSON-LD author only).",
+ "ingredients": {
+  "scope": [
+   "div.field--name-field-ingredients",
+   "div.recipe__section__subsec:has(> h3:-soup-contains('Ingredients')) div.recipe__section__subsec__content"
+  ],
+  "rows": "li, p",
+  "headings": "div.field--name-field-ingredients-sub-header, h4, h5",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div[class*=paragraph--type--instruction]",
+   "div.recipe__section__main"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.section-header__title-back__title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.images__img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.images__img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.section-header__meta__info__item:-soup-contains('Serves')",
+    "li.section-header__meta__info__item:-soup-contains('Makes')",
+    "li.section-header__meta__info__item:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*(?:Serves|Makes|Yields?)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.section-header__meta__info__item:-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.section-header__meta__info__item:-soup-contains('Bake time')",
+    "li.section-header__meta__info__item:-soup-contains('Cook time')"
+   ],
+   "strip": "^\\s*(?:Bake|Cook) time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.section-header__meta__info__item:-soup-contains('Total time')"
+   ],
+   "strip": "^\\s*Total time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.section-header__cats__list > li"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

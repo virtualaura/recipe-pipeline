@@ -1,0 +1,71 @@
+{
+ "domain": "danielamulle.at",
+ "version": 1,
+ "notes": "Next.js site with no JSON-LD; 100 pages, all recipes. The ingredient list is one ul in section.page-break-inside_avoid, with no h2 or h3 in the section on 6 of 6 probed pages. Rows filled on 100 of 100 pages tried. Servings are in the h2 starting Zutaten. Time is the block under h3 Zubereitungszeit, seen on 3 of 3 probed pages. Category is the header link next to Alle Rezepte. Photo credit is the figcaption of the recipe photo, filled 100 of 100. No author: markers Autor, Author and Von Daniela count 0 of 100 pages, and no byline in the header section on 3 of 3 probed pages.",
+ "ingredients": {
+  "scope": [
+   "section.page-break-inside_avoid"
+  ],
+  "rows": "li.d_flex.ai_center.gap_2"
+ },
+ "method": {
+  "css": [
+   "ol.mdx--tag_ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.d_flex.pt_6.pb_3 h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "figure:has(img) figcaption"
+   ],
+   "strip": "^©\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h2.mdx--tag_h2:-soup-contains('Zutaten')"
+   ],
+   "strip": "^Zutaten\\s*(?:für\\s*)?"
+  },
+  "total_time": {
+   "css": [
+    "h3:-soup-contains('Zubereitungszeit') + *"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.d_flex.pt_6.pb_3 a:not(:-soup-contains('Alle Rezepte'))"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('inspiriert') a",
+    "p:-soup-contains('adaptiert') a"
+   ],
+   "many": true
+  }
+ }
+}

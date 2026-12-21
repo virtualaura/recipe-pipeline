@@ -1,0 +1,65 @@
+{
+ "domain": "tatefamilyfoods.com",
+ "version": 1,
+ "notes": "YOOtheme/UIkit page builder, no JSON-LD, no recipe plugin. Ingredient card is div.uk-width-1-3@m: h2 'Ingredients for N Servings', then ul of li.el-item (amount div + name div), then a 'Total Time' list. Method in div.uk-width-2-3@m. Hero photo in the h1 grid (div.uk-grid-large img). No author shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.uk-width-1-3\\@m h2:-soup-contains('Ingredients') + ul"
+  ],
+  "rows": "li.el-item",
+  "skip": "^(?:Preparation|Cooking|Total) Time\\b"
+ },
+ "method": {
+  "css": [
+   "div.uk-width-2-3\\@m:-soup-contains('Method') > :not(div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.uk-position-relative"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.uk-grid-large img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.uk-grid-large img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.uk-width-1-3\\@m h2.uk-h4 span.uk-text-primary"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.uk-width-1-3\\@m li.el-item:-soup-contains('Preparation Time') div.el-content",
+    "div.uk-width-1-3\\@m li.el-item:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.uk-width-1-3\\@m li.el-item:-soup-contains('Cooking Time') div.el-content",
+    "div.uk-width-1-3\\@m li.el-item:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

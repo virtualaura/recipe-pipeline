@@ -1,0 +1,69 @@
+{
+ "domain": "natrel.ca",
+ "version": 1,
+ "notes": "Drupal site. Ingredients in div.field--name-ingredients div.field--item as ul/li, some pages as p (MsoNormal); group headings as h3/strong. Servings in div.field--name-serves. Times in div.field--name-time-preparation / time-cooking / time-cooling. Recipe photo in og:image. Author is site name Natrel (meta only).",
+ "ingredients": {
+  "scope": [
+   "div.field--name-ingredients div.field--item"
+  ],
+  "rows": "li, p, h3, h4",
+  "headings": "h3, h4, p:has(> strong:only-child)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.field--name-preparation div.field--item",
+   "div.field--name-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header-block h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(article.recipe) meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field--name-serves div.field--item"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe div.field--name-time-preparation"
+   ],
+   "strip": "^Preparation\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe div.field--name-time-cooking"
+   ],
+   "strip": "^Cooking\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "article.recipe div.field--name-time-cooling"
+   ],
+   "strip": "^Cooling\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-header-block div.views-field-category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

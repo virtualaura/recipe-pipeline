@@ -1,0 +1,63 @@
+{
+ "domain": "zillertal.at",
+ "version": 1,
+ "notes": "60 English TYPO3 recipe pages, no JSON-LD. Ingredients are <br>-separated lines in p.align-right blocks of the left div.col-lg-12; method is an ol in the right column. Lines are print-wrapped, so lowercase-start lines are joined to the previous row. No author, image credit or image alt printed on 60 of 60 pages; servings printed on 27 of 60; recipe photo img.card-img-top on 60 of 60.",
+ "ingredients": {
+  "scope": [
+   "div.col-lg-12:has(> p.align-right, > h4.align-right):not(:has(ol))"
+  ],
+  "rows": "p.align-right",
+  "split_br": true,
+  "skip": "^\\s*(?:For \\d+ (?:persons?|people|servings?)\\s*:?|Serves \\d+\\s*(?:Ingredients\\s*)?:?|(?:Serves \\d+\\s*)?Ingredients(?: for \\d+ (?:persons?|people|servings?))?\\s*:?)\\s*$",
+  "skip_groups": "^(?:Preparation|Cooking|Baking|Resting) time",
+  "heading_regex": "^\\s*(?!Serves\\b|Ingredients\\s*:|For \\d)(?=Ingredients for (?!\\d)[^:]*$|.*:\\s*$)((?:Ingredients )?for [^:]{1,60}|[A-Z][^:]{1,50})\\s*:?\\s*$",
+  "continuation": "^\\s*(?!(?:some|oil|salt|pepper|a|an|pinch|zest|juice|water|sugar|butter|flour|icing|fresh|ground|grated|lemon|nutmeg|cinnamon|honey)\\b)[a-z(]"
+ },
+ "method": {
+  "css": [
+   "div.col-lg-12 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wpCeText h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h4.align-right:-soup-contains('Ingredients for')",
+    "p.align-right > strong:-soup-contains('Serves')",
+    "p.align-right:-soup-contains('Serves')",
+    "p.align-right:-soup-contains('For 4 persons'), p.align-right:-soup-contains('For 2 persons'), p.align-right:-soup-contains('For 6 persons')"
+   ],
+   "strip": "^.*?(?=\\d)|\\s*(?:Ingredients|Preparation|Cooking)\\b.*$|:\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "p.align-right:-soup-contains('Preparation time')"
+   ],
+   "strip": "^.*?:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.card-img-top"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

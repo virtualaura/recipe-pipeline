@@ -1,0 +1,66 @@
+{
+ "domain": "gardenia.com.sg",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD; 56 pages, all with recipe card container elementor-element-b46e63e, title widget 15d5fe7 and photo widget 643dc61 (56/56). Ingredients are text-editor ul/ol li (41 pages) or PowerPack pp-table rows (15 pages); further ingredient sections can sit in the Method container 4b813b6 before the Method heading (breaded-chicken-rolls), so scope is the whole elementor document and rows under Method/Note/Chef's tips/nutrition headings are dropped. Sub-headings are text-editor widgets without li/table. Yield is a 'Serves'/'Makes' text-editor widget (15 pages), excluded from headings. Nutrition table rows dropped by skip. chocolate-malt-mousse has bullet characters in one br-split paragraph: no rows (split_br breaks table cells). No author, credit or source on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.elementor:has(div.elementor-element-b46e63e)"
+  ],
+  "rows": "div.elementor-widget-text-editor li, table.pp-table tbody tr",
+  "headings": "div.elementor-widget-text-editor:not(:has(li)):not(:has(table)):not(:-soup-contains('Ingredients')):not(:-soup-contains('Serves')):not(:-soup-contains('Makes')), div.elementor-widget-text-editor:-soup-contains('(Serves'):not(:has(li)):not(:has(table)), div.elementor-widget-heading:not(div.elementor-element-15d5fe7)",
+  "skip": "(?i)^\\s*(energy|carbohydrates?|protein|(total |saturated |trans )?fat|(dietary )?fibre|cholesterol|sodium|sugars?)\\s+[\\d.]+\\s*(k?cal|kj|g|mg)\\s*$",
+  "skip_groups": "(?i)^\\s*(method|nutrition|chef|tips?\\b|note\\b|servings? (per|size))"
+ },
+ "method": {
+  "css": [
+   "div.e-con:has(h2:-soup-contains('Method')):not(:has(div.elementor-element-09ae3f2))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.elementor-element-15d5fe7 .elementor-heading-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Gardenia$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-b46e63e div.elementor-widget-text-editor:-soup-contains('Serves'):not(:has(li)):not(:has(table))",
+    "div.elementor-element-b46e63e div.elementor-widget-text-editor:-soup-contains('Makes'):not(:has(li)):not(:has(table))"
+   ],
+   "strip": "^\\(|\\)\\s+\\S.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-643dc61 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-643dc61 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

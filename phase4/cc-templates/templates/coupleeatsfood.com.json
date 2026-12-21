@@ -1,0 +1,107 @@
+{
+ "domain": "coupleeatsfood.com",
+ "version": 1,
+ "notes": "WPRM card on 85 of 91 pages (adapted from the mydailymoment.com starter). 6 of 91 older posts have no card: 5 have an INGREDIENTS paragraph, div.entry-content > ul lists and an ol of directions; caramel-flan holds its recipe as plain lines in one div and gives no rows. Group headings: .wprm-recipe-group-name on cards; on the no-card crepe page, the paragraph before each ul. Author: .wprm-recipe-author on 1 of 91 (count marker wprm-recipe-author); p.entry-meta prints dates only. Image: .wprm-recipe-image img on all 85 cards; on no-card pages the first div.entry-content img; banana-peanut-butter-cinnamon-smoothie and no-butter-spicy-hollandaise-sauce show no photo in the body, og:image is not used. No recipe_source or recipe_book notice: count of 'dapted', 'ourtesy of', 'Reprinted' is 0 of 91; the 'ecipe from' and 'ecipe by' hits (1 each) are prose. No image credit: 'Photo credit' and 'hoto by' count 0 of 91.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > ul > li",
+  "headings": ".wprm-recipe-group-name, div.entry-content > p:has(+ ul):not(:-soup-contains('INGREDIENTS'))"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ],
+   "strip": "\\s*\\|\\s*COUPLE EATS IN\\s*$"
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "drop": "^0(\\s.*)?$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

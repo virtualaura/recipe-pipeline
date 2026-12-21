@@ -1,0 +1,94 @@
+{
+ "domain": "virginiasweetpea.com",
+ "version": 1,
+ "notes": "53 saved pages. 47 carry a Mediavine Create card (section.mv-create-card): one ingredient group, no group headings on 47 of 47; author only as the card footer '© Paula Skulina' (div.mv-create-copy, 42 of 47; no byline outside the card); yield in the title wrap. 6 old posts have no card: ingredients as a top-level ul (cucumber-dip), a ul inside a wp-block-group (easy-and-healthy-fish-tacos), or a br-split paragraph after an 'Ingredients' line (summer-orzo-salad, stained-glass-cookies; summer-orzo-salad prints the list twice, first copy taken). recipe-request and recipe-reviews (two recipes, no Ingredients line) give no rows. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.entry-content.single-content:not(:has(section.mv-create-card)) div.wp-block-group ul",
+   "div.entry-content.single-content:not(:has(section.mv-create-card)):has(> ul)",
+   "div.entry-content.single-content:not(:has(section.mv-create-card)) div.wp-block-group div.wp-block-group__inner-container:has(> :is(h2, h3, h4, p):-soup-contains('Ingredient') + p br)",
+   "div.entry-content.single-content:not(:has(section.mv-create-card)):has(> p:-soup-contains('Ingredient') + p br)"
+  ],
+  "rows": ":scope > div.mv-create-ingredient-group li, :scope > li, :scope > ul > li, :scope > :is(h2, h3, h4, p):-soup-contains('Ingredient') + p:not(:is(h2, h3, h4, p):-soup-contains('Ingredient') ~ :is(h2, h3, h4, p):-soup-contains('Ingredient') + p)",
+  "split_br": true,
+  "headings": "div.mv-create-ingredient-group > h4, div.mv-create-ingredient-group > h3"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions",
+   "div.entry-content.single-content:not(:has(section.mv-create-card))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mv-create-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.mv-create-card div.mv-create-copy"
+   ],
+   "strip": "^©\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.mv-create-title-wrap [class*=yield]"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card .mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card .mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  }
+ }
+}

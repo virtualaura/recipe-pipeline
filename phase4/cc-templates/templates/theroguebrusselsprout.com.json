@@ -1,0 +1,84 @@
+{
+ "domain": "theroguebrusselsprout.com",
+ "version": 1,
+ "notes": "Webflow site. Recipe card div#recipe-card on 214 of 214 pages: h2 'Ingredients' followed by div.w-richtext with ul/li rows and p group headings ('For the Farro'), h2 'Instructions' followed by div.w-richtext with the steps. Author in h6.author-name. No visible servings, times or photo credit on 214 of 214 pages (no 'Serves'/'Servings'/'Prep Time' text); servings and times come from JSON-LD. Main photo is the first figure image in the post body; the card has no image.",
+ "ingredients": {
+  "scope": [
+   "#recipe-card h2:-soup-contains('Ingredients') + div.w-richtext"
+  ],
+  "rows": "li",
+  "headings": "p, h3, h4, h5, h6"
+ },
+ "method": {
+  "css": [
+   "#recipe-card h2:-soup-contains('Instructions') + div.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#recipe-card h2",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "#recipe-card h6.author-name",
+    "h6.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-content figure.w-richtext-figure-type-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-content figure.w-richtext-figure-type-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|PT0[HMS]|PT0H0M)$"
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|PT0[HMS]|PT0H0M)$"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|PT0[HMS]|PT0H0M)$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta-wrapper div.category-link.thin"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "domain": "bengingi.com",
+ "version": 1,
+ "notes": "Custom theme, no recipe plugin; 320 recipe pages. JSON-LD on every page carries another recipe's name and a placeholder image (og:image image-6-1.webp on 255 of 320), so all fields come from the visible page. Ingredients are repeated in three unit tabs (div#metric, div#us, div#original), one tab div per group; the default div#original is used (17 = 17 = 17 rows on thanksgiving-focaccia, sesame-bagel 13/13/13). Group label is the second child of div.heading (e.g. 'For the dough:'). Equipment list sits outside the tabs (div.equipment, 217 of 320 pages). Servings in the first child of div.content-container ('20 Fritters + -'), empty '+ -' on 4 of 15 sampled pages. No visible author ('maria' appears only in JSON-LD), no photo credit, no source or book notice (count: 0 'Photo by', 0 'Adapted from'; the one 'Inspired by' is intro prose).",
+ "ingredients": {
+  "scope": [
+   "div#original"
+  ],
+  "rows": "li",
+  "headings": "div.heading > *:not(:first-child)"
+ },
+ "method": {
+  "css": [
+   "div[class*=step]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.content-container > *:first-child"
+   ],
+   "strip": "\\s*\\+\\s*-\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipes-hero img:not([src*=svg])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.time-flx > *:-soup-contains('cook time')"
+   ],
+   "strip": "^\\s*cook time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.time-flx > *:-soup-contains('total time')"
+   ],
+   "strip": "^\\s*total time:\\s*"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

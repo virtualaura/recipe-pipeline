@@ -1,0 +1,90 @@
+{
+ "domain": "noahhelps.org",
+ "version": 1,
+ "notes": "WordPress Enfold theme with the Cooked recipe plugin. Recipe card div.entry-content > div.cooked-recipe-ingredients holds one div.cooked-single-ingredient per row; a second copy sits in div.cooked-fsm (full-screen mode), so the scope is pinned to the entry-content child. No div.cooked-heading inside the ingredient lists on the 4 probed pages. Author appears only in hidden structured data (span.hidden, itemprop=author/publisher) on 3 of 3 inspected pages, the visible header shows date and category only. Hero photo in div.big-preview img on 115 of 117 pages (big-preview marker). 2 listing pages (recipe-tag, Recipes index) carry no cooked-single-ingredient.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-single-ingredient",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content span.cooked-servings > a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.big-preview img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.big-preview img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-content span.cooked-category"
+   ],
+   "strip": "^Category\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.entry-content span.cooked-cuisine"
+   ],
+   "strip": "^Cuisine\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.cooked-recipe-excerpt:-soup-contains('dapted from'), div.cooked-recipe-directions p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s*(?:(?:an?|the)\\s+)?(?:recipe\\s+(?:from|by)\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

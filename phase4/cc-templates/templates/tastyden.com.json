@@ -1,0 +1,86 @@
+{
+ "domain": "tastyden.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe theme. Ingredients sit in the first col-sm-6 of div.recipe-details, steps in the second col-sm-6 with the same ul class; group headings are h5 inside li. Sidebar ul.single-nutritions holds author, times, yield, servings, cuisine and category on 102 of 105 pages. No image credit marker on 105 of 105 pages (count: 'photo by', 'Photo by', 'Image credit').",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details > div.col-sm-6:first-child ul.ingredients-list"
+  ],
+  "rows": "li:not(:has(h5))",
+  "headings": "li h5"
+ },
+ "method": {
+  "css": [
+   "div.recipe-details > div.col-sm-6:nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.single-blog h3.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.recipe-avatar a"
+   ],
+   "strip": "[\\u200e\\u200f]",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Servings') span.value",
+    "ul.single-nutritions li:-soup-contains('Yield') span.value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Preparation Time') span.value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Cook Time') span.value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Ready Time') span.value"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Cuisine') span.value"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ul.single-nutritions li:-soup-contains('Category') a"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "img.featured-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.featured-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('ecipe courtesy'), p:-soup-contains('ecipe Courtesy')"
+   ],
+   "strip": "^\\s*[Rr]ecipe\\s+[Cc]ourtesy\\s*:?\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

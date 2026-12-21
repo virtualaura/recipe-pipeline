@@ -1,0 +1,73 @@
+{
+ "domain": "thesourcebulkfoods.ca",
+ "version": 1,
+ "notes": "55 pages, all recipe pages, no JSON-LD. Ingredients read from the microdata span[itemprop=recipeIngredient] (one span per page, lines split at <br>); the visible div.ingredients mixes intro prose paragraphs with the list and on some pages (creamy-chicken-brown-rice-soup-thermomix, aquafaba) holds the list as bare text outside <p>. Group headings are lines ending in ':' (e.g. 'Crust:'). Author shown as 'Recipe by ...' in div.rcol on 8 of 55 pages; 'Images and Recipe courtesy of' on 1 of 55. Servings and time from div.recipe_three_col blocks (servings 53 of 55).",
+ "ingredients": {
+  "scope": [
+   "div:has(> span[itemprop=recipeIngredient])"
+  ],
+  "rows": "span[itemprop=recipeIngredient]",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.rcol div.method",
+   "span[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hidden-mobile.recipe_title",
+    "h1.recipe_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rcol p:-soup-contains('Recipe by')"
+   ],
+   "take": "tight",
+   "strip": "^.*?Recipe by\\s*:?\\s*|\\s*[.!]\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.rcol p:-soup-contains('ecipe courtesy of')"
+   ],
+   "take": "tight",
+   "strip": "^.*?ecipe courtesy of\\s*|\\s*[.!]\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "div.rcol p:-soup-contains('Images and Recipe courtesy of')"
+   ],
+   "take": "tight",
+   "strip": "^.*?courtesy of\\s*|\\s*[.!]\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe_three_col.two"
+   ],
+   "strip": "^\\s*SERVES\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_three_col.one"
+   ],
+   "strip": "^\\s*TIME\\s*|(?<=[a-z])\\s+Minutes\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe_image img",
+    "span[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  }
+ }
+}

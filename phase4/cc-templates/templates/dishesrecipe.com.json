@@ -1,0 +1,88 @@
+{
+ "domain": "dishesrecipe.com",
+ "version": 5,
+ "notes": "WP Delicious Recipes plugin (wpdelicious / dr- classes). Rows li.recipe-ingredient under .dr-ingredients-list; meta items are span.dr-meta-title label + value (Prep Time, Cook Time, Total Time, Servings, Courses, Cuisine, Author). v2: no photo credit on the page (40-page sample, seed 3: no figcaption; only the footer '© Copyright <year>' of the site); image_credit declared absent.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li.recipe-ingredient",
+  "headings": ".recipe-ingredients > h4, .recipe-ingredients > .dr-title, .recipe-ingredients > p > strong"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "*:has(> span.dr-meta-title:-soup-contains('Author'))"
+   ],
+   "strip": "^\\s*Author:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "*:has(> span.dr-meta-title:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "*:has(> span.dr-meta-title:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> span.dr-meta-title:-soup-contains('Cook Time'))",
+    "ld:cookTime"
+   ],
+   "strip": "^\\s*Cook Time:?\\s*",
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "*:has(> span.dr-meta-title:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "*:has(> span.dr-meta-title:-soup-contains('Courses'))"
+   ],
+   "strip": "^\\s*Courses:?\\s*",
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "*:has(> span.dr-meta-title:-soup-contains('Cuisine'))"
+   ],
+   "strip": "^\\s*Cuisine:?\\s*",
+   "many": true
+  },
+  "additional_time": {
+   "css": [
+    "*:has(> span.dr-meta-title:-soup-contains('Rest Time'))"
+   ],
+   "strip": "^\\s*Rest Time:?\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

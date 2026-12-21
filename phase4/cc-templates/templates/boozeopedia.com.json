@@ -1,0 +1,56 @@
+{
+ "domain": "boozeopedia.com",
+ "version": 1,
+ "notes": "Custom Vue/Laravel cocktail site, one layout on 205 of 205 pages: intro article (with its own h3 'Ingredients' list of descriptive bullets, not the recipe list) followed by the recipe card div.border-t holding h2#recipe-heading and div.mt-4 blocks headed h3 'Type of Glass' (205), 'Prep Time' (47), 'Ingredients' (205), 'Directions' (205). Ingredient rows are flat ul li, no group headings seen. Hero photo img.aspect-4/3 on the 3 sampled pages; no servings block, no byline (only the logo alt 'Boozeopedia').",
+ "ingredients": {
+  "scope": [
+   "div.border-t:has(> h2#recipe-heading) div.mt-4:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "div.border-t:has(> h2#recipe-heading) div.mt-4:has(> h3:-soup-contains('Directions')) ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2#recipe-heading"
+   ],
+   "strip": "\\s*Recipe\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img.aspect-4\\/3"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.aspect-4\\/3"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.border-t:has(> h2#recipe-heading) div.mt-4:has(> h3:-soup-contains('Prep Time')) > p"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

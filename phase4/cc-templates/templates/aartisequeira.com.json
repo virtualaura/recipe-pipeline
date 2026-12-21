@@ -1,0 +1,55 @@
+{
+ "domain": "aartisequeira.com",
+ "version": 1,
+ "notes": "BeTheme/Muffin builder pages, no JSON-LD on 52 of 52 pages. Ingredients sit in a div.column_attr whose child h5.mob-show reads Ingredients, as <p> blocks split at <br>; group headings are <u> elements or lines ending in a colon. Title is h3 in the centred header column (h1.title only on some pages); yield is the h5 below it.",
+ "ingredients": {
+  "scope": [
+   "div.mcb-column-inner:has(> div.column_attr > h5.mob-show:-soup-contains('Ingredients'))",
+   "div.mcb-column-inner:has(> div.column_attr > h5.mob-show:-soup-contains('need'))"
+  ],
+  "rows": "div.column_attr",
+  "split_br": true,
+  "skip": "^(?:Ingredients|You.ll need):?$",
+  "heading_regex": "^(?!Ingredients|You.ll need)((?:[A-Z][^\\d:,()]{0,50}(?=:\\s*$))|(?:[A-Z][a-z’']+(?: [A-Z][a-z’']+){0,2}$))"
+ },
+ "method": {
+  "css": [
+   "div.column_attr:has(> h5.mob-show:-soup-contains('Directions'))",
+   "div.column_attr:has(> ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.column_attr.align_center > h3",
+    "h1.title",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+[-|]\\s+Aarti Sequeira$"
+  },
+  "image_url": {
+   "css": [
+    "div.column_attr img:not([src*='Pinterest']):not([src*='whtsigniture'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "img.logo-main"
+   ],
+   "take": "attr:alt",
+   "strip": "'s Signature$"
+  },
+  "servings": {
+   "css": [
+    "div.column_attr.align_center > h5:not(.mob-show)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

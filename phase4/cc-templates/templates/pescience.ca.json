@@ -1,0 +1,54 @@
+{
+ "domain": "pescience.ca",
+ "version": 1,
+ "notes": "Shopify article pages; the recipe is an HTML table inside div.article-template__content on 97 of 97 pages (count '<table'). First row: calories, servings, serving size. Second row: ingredients and directions in one td. Group headings are p strong between ul lists, or h3/h4 on a few pages. Directions are ol or ul in the same td (ul on viral-one-carb-waffle, mini-chicken-pot-pies, peanut-butter-and-jelly-protein-cake) and are dropped by skip_groups; a Directions section can be followed by more ingredients (high-protein-banana-bread-cake), so rows are not cut at the first Directions heading. Author is printed as 'Recipe by' (17 of 97 pages) or 'Created by' (9 of 97); no author on the other 71. No photo credit on 97 of 97 pages (count 'Photo by', 'Credit').",
+ "ingredients": {
+  "scope": [
+   "div.article-template__content table td:has(ul):has(h3)",
+   "div.article-template__content table td:has(ul)"
+  ],
+  "rows": "ul > li",
+  "headings": "h2:not(:-soup-contains('ngredient')):not(:-soup-contains('NGREDIENT')), h3:not(:-soup-contains('ngredient')):not(:-soup-contains('NGREDIENT')), h4:not(:is(h2,h3):is(:-soup-contains('irections'),:-soup-contains('IRECTIONS'),:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS')) ~ h4), p:not(:first-child) > span > strong, p:not(:first-child) > strong, p:first-child > span > strong:not(:-soup-contains('ngredient')):not(:-soup-contains('NGREDIENT')), p:first-child > strong:not(:-soup-contains('ngredient')):not(:-soup-contains('NGREDIENT'))",
+  "skip_groups": "(?i)^\\s*(directions|instructions|method|nutrition)"
+ },
+ "method": {
+  "css": [
+   "div.article-template__content table td ol, div.article-template__content table td :is(h2,h3,h4,p):is(:-soup-contains('irections'),:-soup-contains('IRECTIONS'),:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS')) ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-medium img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-medium img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.article-template__content table td:-soup-contains('Servings:')"
+   ],
+   "strip": "^[\\s\\S]*?Servings?:\\s*|\\s*Serving Size[\\s\\S]*$"
+  },
+  "author_name": {
+   "css": [
+    "div.article-template__content table td p:is(:-soup-contains('Recipe by'), :-soup-contains('Created by'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:Recipe|Created) by:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

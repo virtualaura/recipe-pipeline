@@ -1,0 +1,66 @@
+{
+ "domain": "bobredfern.com",
+ "version": 1,
+ "notes": "WordPress posts with no recipe plugin and no JSON-LD (0 of 83 pages). Most pages put ingredients in ul.wp-block-list or plain ul inside div.entry-content, with h3.wp-block-heading or p>strong component headings; some lists are a p split by br right after a p>strong 'Ingredients' label; older pages have no list at all and put ingredients in p elements split by br (all p lines are taken there, long prose and numbered steps skipped); one page puts a component in a table. Images inside entry-content are mostly sponsor logos in figure elements; a recipe photo appears only as an img inside a p on 2 of 83 pages. Author is shown as 'by BROM' in span.author.vcard; newer pages credit the chef in an em line under the recipe heading.",
+ "ingredients": {
+  "scope": [
+   "article.type-post div.entry-content"
+  ],
+  "rows": "div.entry-content:has(ul li) ul li, div.entry-content:has(ul li) p:has(> :is(strong, b):-soup-contains('Ingredient')) + p:not(:has(> :is(strong, b):only-child)), div.entry-content:has(ul li) p:has(> strong:first-child:-soup-contains('For ')), div.entry-content table tr, div.entry-content:not(:has(ul li)) p",
+  "headings": "h3.wp-block-heading, div.entry-content:has(ul li) p:has(> strong:only-child):not(:has(> strong:-soup-contains(':'))):not(:-soup-contains('Ingredient')):not(:-soup-contains('Procedure')):not(:-soup-contains('Direction')):not(:-soup-contains('Instruction')):not(:-soup-contains('Method'))",
+  "split_br": true,
+  "skip": "^\\d+\\s*[.)]\\s+[A-Za-z]|^.{150,}$|^(?:Ingredients?|Directions?|Procedure|Instructions?|Method|Enjoy!?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s*\\|\\s*The Sportsman.s Table\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author.vcard",
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Yield')",
+    "div.entry-content p:-soup-contains('Servings:')",
+    "div.entry-content p:-soup-contains('Serves ')"
+   ],
+   "strip": "^.*?(?:Yields?|Servings|Serves)\\s*:?\\s*|\\s*(?:Prep|Cook|Total) time.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content p img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content p img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wp-block-group__inner-container > hr + p:has(> em:only-child)"
+   ],
+   "strip": "^(?:Student\\s+)?Chef,?\\s+",
+   "many": true
+  }
+ }
+}

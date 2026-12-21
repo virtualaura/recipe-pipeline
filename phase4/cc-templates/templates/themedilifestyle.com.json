@@ -1,0 +1,73 @@
+{
+ "domain": "themedilifestyle.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 50 of 50 pages. Recipe in div.recepes-inner: h2 name, div.recepes-col with h3 Ingredients + ul.ingredients (rows) then h3 Preparation + second ul.ingredients (method). Group headings are plain li rows (For the Chicken), no markup. Photo in div.recepes-inner-image on 50 of 50. div.time PREP TIME and SERVING on 50 of 50; no cook/total time on 50 of 50. No author, credit or source printed (h1 is the word Recipe).",
+ "ingredients": {
+  "scope": [
+   "div.recepes-col > ul.ingredients:first-of-type"
+  ],
+  "rows": "li",
+  "heading_regex": "^((?:For (?:the )?)[^\\d]{2,40}?|[A-Z][^\\d]{2,40}:)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.recepes-col > ul.ingredients:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recepes-inner > h2"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.time:-soup-contains('SERVING')"
+   ],
+   "strip": "^\\s*SERVINGS?\\s*:?\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.time:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^\\s*PREP TIME\\s*:?\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recepes-inner-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recepes-inner-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  }
+ }
+}

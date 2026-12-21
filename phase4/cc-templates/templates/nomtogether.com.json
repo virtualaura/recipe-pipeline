@@ -1,0 +1,103 @@
+{
+ "domain": "nomtogether.com",
+ "version": 1,
+ "notes": "Custom nt-recipe layout on 90 of 90 pages. 80 pages: h2 Ingredients followed by ul, then h2 Method or Instructions with ol. 6 pages: one p starting 'Ingredients:' with br-separated lines. 1 page: p 'Ingredients:' with the rows and 'For the X:' headings in the following p elements. 3 pages: unformatted '## Ingredients' text in one p; 2 of these are site test posts titled Sample (no rows taken), 1 is a recipe. spicy-harissa-chickpea-pasta holds 5 articles under one URL; only the first article is read. Equipment list ul.nt-aff-list on 26 of 90 pages is excluded. Hero img.nt-recipe-img on 79 of 90 pages; the other 11 show no photo.",
+ "ingredients": {
+  "scope": [
+   "main > article:first-of-type div.nt-recipe-wrapper:not(:has(h1.nt-recipe-title:-soup-contains('Sample'))) section.nt-recipe-main-card"
+  ],
+  "rows": "ul:not(.nt-aff-list):not(h2:not(:-soup-contains('Ingredients')) ~ ul) > li, p:-soup-contains('## Ingredients'), p:-soup-contains('Ingredients:'):not(:-soup-contains(' Ingredients:')), p:-soup-contains('Ingredients:'):not(:-soup-contains(' Ingredients:')) ~ p:not(:is(:-soup-contains('Instructions'), :-soup-contains('Steps:'), :-soup-contains('Method'), :-soup-contains('Directions'))):not(p:is(:-soup-contains('Instructions'), :-soup-contains('Steps:'), :-soup-contains('Method'), :-soup-contains('Directions')) ~ p)",
+  "split_br": true,
+  "skip": "^(?:(?:## )?Ingredients:?|[—–-]+)\\s*$",
+  "heading_regex": "^((?!Ingredients\\b|Instructions\\b|Steps\\b|Method\\b).{2,40}):\\s*$",
+  "row_strip": "^[–•-]\\s*"
+ },
+ "method": {
+  "css": [
+   "main > article:first-of-type section.nt-recipe-main-card ol",
+   "main > article:first-of-type section.nt-recipe-main-card"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.nt-recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.nt-recipe-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.nt-recipe-main-card p:-soup-contains('Servings:')",
+    "section.nt-recipe-main-card p:-soup-contains('(serves ')"
+   ],
+   "strip": "(?s)^.*?(?:Servings:\\s*|\\(serves\\s+)|(?:\\)|\\s+Calories|\\s+Total|\\n).*$|\\s+$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.nt-recipe-main-card p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "(?s)^.*?Prep Time:\\s*|\\s*(?:\\n|\\s(?:Cook|Total|Servings|Calories)).*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "section.nt-recipe-main-card p:-soup-contains('Cook Time:')"
+   ],
+   "strip": "(?s)^.*?Cook Time:\\s*|\\s*(?:\\n|\\s(?:Total|Servings|Calories)).*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "section.nt-recipe-main-card p:-soup-contains('Total Time:')"
+   ],
+   "strip": "(?s)^.*?Total Time:\\s*|\\s*(?:\\n|\\s(?:Servings|Calories)).*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.nt-recipe-meta span:has(> strong:-soup-contains('Cuisine:'))"
+   ],
+   "strip": "^Cuisine:\\s*",
+   "drop": "^(?:Any|Surprise me|None)?$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.nt-recipe-meta span:has(> strong:-soup-contains('Course:'))"
+   ],
+   "strip": "^Course:\\s*",
+   "drop": "^(?:Any|Surprise me|None)?$"
+  },
+  "image_alt": {
+   "css": [
+    "img.nt-recipe-img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

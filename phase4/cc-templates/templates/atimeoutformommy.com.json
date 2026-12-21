@@ -1,0 +1,60 @@
+{
+ "domain": "atimeoutformommy.com",
+ "version": 1,
+ "notes": "Two recipe layouts. /recipe/ pages carry a WP Ultimate Recipe card (div.wpurp-container), printed twice inside the card; scope takes the first ingredient group container. Older posts have no card: ingredients are <br>-split lines in a <p> after or inside an 'Ingredients' paragraph. /ingredient/ taxonomy pages are listings (33 of 51 pages). No visible byline on sampled pages (author only in meta). No servings, times or image credit shown in the card on 4 of 4 sampled cards; the servings box holds 4 on every sampled card, including one printed 'Makes 24 Oreos'.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-ingredients",
+   "article.post div.entry-content"
+  ],
+  "rows": "li.wpurp-recipe-ingredient, p:has(br):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions')):not(:-soup-contains('Method')):not(:is(p:-soup-contains('Direction'), p:-soup-contains('Instruction'), p:-soup-contains('Method')) + p),p:-soup-contains('Ingredients'):not(:has(br)) + p:not(:has(br))",
+  "headings": "div.wpurp-recipe-ingredient-group-name",
+  "split_br": true,
+  "skip": "^\\s*(?:\\S+\\s+)?(?:Ingredients|What you will need|You will need)\\s*:?\\s*$|^\\s*-?\\s*(?:Preheat|Mix|Add|Bake|Cream|Line|Scoop|Cool|Remove|Start|Then|Brush|Stir|Combine|Pour|Place|Heat|Cook|Whisk|Beat|Spoon|Twist|Frost|Split|Test|Make sure|If|Be patient|Serve|Let|Cut|Chop|Bring|Simmer|Drain|Spread|Sprinkle|Top|Season|Transfer|Fold|Roll|Shape|Melt|Dip|Refrigerate|Chill)\\b.*\\.\\s*$",
+  "row_strip": "^\\s*(?:Ingredients|What you will need)\\s*:\\s*"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-responsive-desktop ul.wpurp-recipe-instruction-container",
+   "div.wpurp-container ul.wpurp-recipe-instruction-container",
+   "article.post div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wpurp-container img.wpurp-recipe-image",
+    "article.post div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wpurp-container img.wpurp-recipe-image",
+    "article.post div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:IMAG\\d+|IMG_\\d+)?$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article header span.entry-categories a"
+   ],
+   "many": true,
+   "drop": "^Recipes$"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "barkers.co.nz",
+ "version": 1,
+ "notes": "Gatsby/Sanity site, no JSON-LD on 138 of 138 pages; all 138 are recipe pages. Ingredients in ul[class*=StyledIngredientList] lists, group headings as siblings before each list. Recipe photo only in og:image; the in-body itemprop=image img is a site-wide banner (same URL on every page). Meta row under h1 holds 'Serves N', 'N min prep', 'N min cook'; no servings on 3 of 138 pages; '0 min cook' on no-cook pages is dropped. Author line 'By ...' under the intro on 138 of 138 pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h3:-soup-contains('Ingredients')):has(ul[class*='StyledIngredientList'])"
+  ],
+  "rows": "ul[class*='StyledIngredientList'] > li",
+  "headings": "div:has(> ul[class*='StyledIngredientList']) > :is(h2, h3, h4, h5, p, strong):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "ol[class*='StyledMethodStep']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "h1 ~ p:-soup-contains('By')"
+   ],
+   "strip": "^By\\s*"
+  },
+  "servings": {
+   "css": [
+    "h1 ~ div:not(.block-content) > p:-soup-contains('Serves')",
+    "h1 ~ div:not(.block-content) > p:-soup-contains('Makes')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "h1 ~ div:not(.block-content) > p:-soup-contains('min prep')"
+   ],
+   "drop": "^0 min"
+  },
+  "cook_time": {
+   "css": [
+    "h1 ~ div:not(.block-content) > p:-soup-contains('min cook')"
+   ],
+   "drop": "^0 min"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

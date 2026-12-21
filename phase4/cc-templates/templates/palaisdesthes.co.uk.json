@@ -1,0 +1,69 @@
+{
+ "domain": "palaisdesthes.co.uk",
+ "version": 1,
+ "notes": "Magento tea shop. 70 saved pages: 47 product pages (no recipe card), 23 blog posts. Blog recipe layout A: div.recipe-content with li rows (13 pages, 10 with itemprop=recipeIngredient). Layout B: pagebuilder div.pagebuilder-ingredients with div.ingredient-container rows prefixed '- ' (10 pages). No author shown on blog posts.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content",
+   "div.pagebuilder-ingredients"
+  ],
+  "rows": "li, div.ingredient-container",
+  "headings": "h3, h4, h5",
+  "heading_regex": "^(For (?:the )?[^\\d]{2,40}?)\\s*:?$",
+  "row_strip": "^\\s*[-–]\\s*"
+ },
+ "method": {
+  "css": [
+   "span[itemprop=recipeInstructions]",
+   "div.pagebuilder-instructions",
+   "div.recipe-content ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blog-post-header-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.blog-post meta[property='og:image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-type"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ]
+  }
+ }
+}

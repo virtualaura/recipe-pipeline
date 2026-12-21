@@ -1,0 +1,106 @@
+{
+ "domain": "thymeandlove.com",
+ "version": 1,
+ "notes": "Mediavine Create (mv-create) card on 179 of 180 pages; 1 page (frijoles-de-olla) uses an EasyRecipe card (div.ERIngredients, li.ingredient). Ingredients are li in div.mv-create-ingredients; group headings are h3 in div.mv-create-ingredient-group-header (74 of 180 pages); some cards put 'For the Pasta Sauce:' as an li row. Card photo img.mv-create-image on 178 of 180 pages, og:image fallback. Card author in div.mv-create-copy as '(c) Name' on 178 of 180, byline fallback. Recipe source/book notices in div.mv-create-notes-content on a few pages. No image credit on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.ERIngredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h1.mv-create-title",
+    "section.mv-create-card h2.mv-create-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.mv-create-card div.mv-create-copy",
+    "div.easyrecipe span.author",
+    "header.entry-header span.entry-author-name"
+   ],
+   "strip": "^\\s*©\\s*"
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-yield span.mv-create-time-format",
+    "div.easyrecipe span.yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine",
+    "div.easyrecipe span.cuisine"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "section.mv-create-card div.mv-create-notes-content p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|(?:'s)?\\s+(?:[A-Z][\\w ]*\\s+)?recipe\\b.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "section.mv-create-card div.mv-create-notes-content p:-soup-contains('with permission from')"
+   ],
+   "strip": "^.*?with permission from\\s+(?:the publisher\\b.*$)?|,.*$|\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

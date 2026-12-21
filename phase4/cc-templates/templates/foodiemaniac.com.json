@@ -1,0 +1,86 @@
+{
+ "domain": "foodiemaniac.com",
+ "version": 1,
+ "notes": "Next.js site with one article layout on 103 of 103 pages: header.mb-6 holds category span, h1, Prep/Cook/difficulty/servings spans; hero image in article > div.relative; ingredient list in a section with h2 Ingredients, flat single ul on 10 of 10 probed pages; method in a section with h2 Instructions. Each li has a bullet span and a text span, so rows take the last span. Total: on 0 of 103 pages; Adapted from, Recipe from, courtesy, Reprinted, cookbook, Photo by, Photo credit on 0 of 103 pages; Cuisine: label on 0 of 6 probed pages. hero-banner.jpg is the main image on 1 of 103 pages and is excluded.",
+ "ingredients": {
+  "scope": [
+   "section:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li > span:last-child",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "section:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.mb-6 h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.prose p.font-semibold.text-gray-900"
+   ],
+   "strip": "^Tested & Approved by\\s+"
+  },
+  "servings": {
+   "css": [
+    "header.mb-6 span.flex.items-center.gap-1:-soup-contains('serving')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "header.mb-6 span.flex.items-center.gap-1:-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "header.mb-6 span.flex.items-center.gap-1:-soup-contains('Cook:')"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article > div.relative img:not([src*='hero-banner'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article > div.relative img:not([src*='hero-banner'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.mb-6 > span.inline-block"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

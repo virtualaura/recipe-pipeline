@@ -1,0 +1,59 @@
+{
+ "domain": "zabihahalal.com",
+ "version": 1,
+ "notes": "Custom WordPress theme. Ingredients in div.ingredients div.col-lg-6.offset-lg-1 as ul > li; group headings as sibling p (e.g. 'Salad:'). Directions in div[class*=direction]. Yield and total time in p[itemprop=recipeYield] / p[itemprop=totalTime]. Hero photo in div.related-img-wrap img.wp-post-image; div.recipe-image holds a product package shot, not the recipe photo.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients div.row > div:has(> ul):not(.col-ingredient-product)",
+   "div.ingredients div.row > div:has(> p):not(.col-ingredient-product)"
+  ],
+  "rows": "li, p:not(:has(~ ul))",
+  "headings": "p:has(~ ul)"
+ },
+ "method": {
+  "css": [
+   "div[class*=direction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Zabiha Halal$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "p[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.related-img-wrap img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.related-img-wrap img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

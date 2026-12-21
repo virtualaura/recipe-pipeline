@@ -1,0 +1,91 @@
+{
+ "domain": "wowfood.club",
+ "version": 1,
+ "notes": "DLE site, Russian; microdata only, no JSON-LD. Article pages (*.html, ~2340) hold the recipe in div.recipe: ingredients are dl > span[itemprop=recipeIngredient] (amount + name), steps li[itemprop=recipeInstructions]. /collections/ pages (~242) are listings of 15 recipe cards each with their own ingredient lists and no div.recipe; scoped out.",
+ "ingredients": {
+  "scope": [
+   "div.recipe dl:has([itemprop=recipeIngredient])",
+   "div.recipe"
+  ],
+  "rows": "[itemprop=recipeIngredient]",
+  "heading_regex": "^(?:по вкусу\\s+)?([^\\d:][^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article div.image img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article div.image img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "dd[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "dd[itemprop=recipeYield]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "dd[itemprop=recipeCuisine]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "dd[itemprop=recipeCategory]"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "li[itemprop=recipeCategory]"
+   ],
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "[itemprop=prepTime]"
+   ],
+   "take": "content",
+   "drop": "^(?!PT(?:\\d+H)?(?:\\d+M)?$)|^PT0?M?$|^PT0H0M$"
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ],
+   "take": "content",
+   "drop": "^(?!PT(?:\\d+H)?(?:\\d+M)?$)|^PT0?M?$|^PT0H0M$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

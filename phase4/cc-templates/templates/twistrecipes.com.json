@@ -1,0 +1,67 @@
+{
+ "domain": "twistrecipes.com",
+ "version": 1,
+ "notes": "No JSON-LD on 124 of 124 pages. 118 recipe pages share one card: article.tasty_recipe inside div.entry-single, one ul in div.entry-content-section.ingredients, method in the section titled 'Steps:', times in div.entry-info-section, servings in div.entry-info-section.serving ('Yields: N servings'). Group headings are plain li rows ending in ':' (indian-lentil-stew, indian-spiced-fish-and-potato-casserole). The header photo is a CSS background gallery (4 elements, no img); og:image is the featured recipe photo and is used. Author is the byline 'by admin' / 'by parry' (span.author-name). No image alt, no image credit, no source or book on sampled pages. 6 site pages (recipe-badges, recipe-dashboard, cuisines, cooking methods, keys, ...) have no recipe card and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.entry-single article.tasty_recipe div.entry-content-section.ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^((?:For\\s+)?[^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.entry-single article.tasty_recipe div.entry-content-section:has(> *:-soup-contains('Steps'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.entry-single h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-single span.author.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-single div.entry-info-section.serving"
+   ],
+   "strip": "^.*Yields:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-single div.entry-info-section:-soup-contains('Preparation:')"
+   ],
+   "strip": "^.*Preparation:\\s*|\\s*Cooking:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-single div.entry-info-section:-soup-contains('Cooking:')"
+   ],
+   "strip": "^.*Cooking:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-single div.entry-info-section:-soup-contains('Total time:')"
+   ],
+   "strip": "^.*Total time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

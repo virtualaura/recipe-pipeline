@@ -1,0 +1,102 @@
+{
+ "domain": "veganook.com",
+ "version": 1,
+ "notes": "veganook.com: WP Recipe Maker (WPRM) card, JSON-LD on 60 of 60 pages, adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient, group headings h4.wprm-recipe-group-name (roasted-veg-bowls, homemade-chocolate). Author: span.wprm-recipe-author 'Heather Nicholds, C.H.N.' on the card. Image: .wprm-recipe-image img in the card. Card image is a 150x150 thumbnail on 60 of 60 pages; og:image (same photo, full size) is taken when the card has an image. Custom time (e.g. 'Chill Time') mapped to additional_time. An intro ul on stovetop-cinnamon-apples (serving ideas) is outside the card scope.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "span.vcard.author span.fn"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time, .wprm-recipe-custom_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "html:has(.wprm-recipe-image img) meta[property='og:image']",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    ".wprm-recipe span:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*Photo by\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".wprm-recipe span:-soup-contains('Reprinted')"
+   ],
+   "strip": "^(?:From\\s+|Reprinted with permission from\\s+)|\\s*(?:©|\\bby\\b).*$",
+   "drop": "(?i)^the publisher",
+   "absent_if_unmatched": true
+  }
+ }
+}

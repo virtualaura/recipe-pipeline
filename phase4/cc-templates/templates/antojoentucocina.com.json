@@ -1,0 +1,98 @@
+{
+ "domain": "antojoentucocina.com",
+ "version": 1,
+ "notes": "Two list layouts: 57 of 93 pages with itemprop=recipeIngredient (English /recipe/, li or span rows, h3 group headings, some pages without div#recipe); 17 of 93 with a WPRM card (Spanish /receta/). h4.post-author__name on 17 of 74 pages with rows; 0 of 14 probed English pages show an author. Servings on 15 of 74, WPRM pages only. No rows on 19 of 93 pages: 15 listing or site pages, 4 Spanish posts without a list.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div#recipe",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, [itemprop=recipeIngredient]",
+  "headings": ".wprm-recipe-group-name, h3:not(.wprm-recipe-header)"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div#recipe > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h4.post-author__name a",
+    "h4.post-author__name"
+   ],
+   "strip": "^Escrito por\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.single-featured",
+    "meta[property='og:image']",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.single-featured",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-time:has(.wprm-recipe-prep_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-time:has(.wprm-recipe-cook_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-time:has(.wprm-recipe-total_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-recipe-categories a[href*='/recetas-por-categoria/']"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

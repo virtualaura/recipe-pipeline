@@ -1,0 +1,56 @@
+{
+ "domain": "remycointreaugastronomie.com",
+ "version": 1,
+ "notes": "WordPress theme wp-rcgastronomie, French and English sections. 83 of 131 pages are recipes; 48 are attribute/category listings or news pages with no section.recipe-preparation. Each div.recipe-step has an h2 heading (group) and a div.recipe-ingredients with one <p> split at <br>. 'Poids total'/'Total weight' lines and 'Aucun ingrédient.'/'No ingredients.' placeholders are skipped. Author is the first line of the 'Chef :' block (75 of 83). Servings is the 'Quantity :' block (69 of 83). Photo is the first slider image (83 of 83); no photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-preparation"
+  ],
+  "rows": "div.recipe-ingredients div.entry-content p, div.recipe-ingredients div.entry-content li",
+  "headings": "div.recipe-step__header h2",
+  "split_br": true,
+  "skip": "^(?:Poids total|Total weight|Aucun ingrédient|No ingredients?)\\b",
+  "continuation": "^(?:et|and)\\s"
+ },
+ "method": {
+  "css": [
+   "section.recipe-preparation div.recipe-instructions div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-main header.recipe-main__header h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.recipe-main div.recipe-infos:has(> span.recipe-label:-soup-contains('Chef')) div.entry-content p"
+   ],
+   "strip": "(?s)^\\s*(?:Original creation by|Création originale d(?:e|’|'))\\s*|\\s*[,\\n].*$"
+  },
+  "servings": {
+   "css": [
+    "section.recipe-main div.recipe-infos--quantity div.entry-content"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-main figure.recipe-slider__media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-main figure.recipe-slider__media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

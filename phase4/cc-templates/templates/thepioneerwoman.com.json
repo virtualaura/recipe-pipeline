@@ -1,0 +1,79 @@
+{
+ "domain": "thepioneerwoman.com",
+ "version": 1,
+ "notes": "Hearst recipe layout on 489 of 510 saved pages; 21 are 'Client Challenge' bot checks. Ingredients in div.ingredients-body ul.ingredient-lists li; group headings h3.e12sb1177 (34 pages); older pages carry inline '_____' dividers and 'FOR THE X:' rows instead. Lead photo in div.content-lead with its credit in figcaption. Yields and times in div.eopo4zh5 blocks. Method in div.direction-lists.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-body"
+  ],
+  "rows": "ul.ingredient-lists li",
+  "headings": "h3",
+  "skip": "^[_\\-\\s]+$",
+  "heading_regex": "^(?:FOR|For) (?:THE |the )?([^:]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.direction-lists",
+   "ol.directions",
+   ".directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "address a",
+    "address span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.eopo4zh3:has(span:-soup-contains('serving'))",
+    "div.eopo4zh5:-soup-contains('Yields')"
+   ],
+   "strip": "^Yields:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.eopo4zh5:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.eopo4zh5:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.eopo4zh5:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.content-lead:has(figcaption) img:not([src^='data:'])",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.content-lead:has(figcaption) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.content-lead figcaption"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

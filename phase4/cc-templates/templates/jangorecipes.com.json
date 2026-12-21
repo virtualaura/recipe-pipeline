@@ -1,0 +1,91 @@
+{
+ "domain": "jangorecipes.com",
+ "version": 1,
+ "notes": "jangorecipes.com: Pixwell WordPress theme, adapted from the mydailymoment.com WPRM starter. 137 of 157 pages carry a WPRM card (li.wprm-recipe-ingredient, groups .wprm-recipe-group-name); 18 pages have no card and list ingredients as a ul.wp-block-list right after an h2 'Ingredients' in div.entry-content, with servings in a 'Servings:' paragraph. 2 pages (e.g. the Samsung oven bread article) carry no ingredient list and give no rows. Every img on the page is a lazy-load data:image/gif placeholder with no real URL attribute (wprm-recipe-image and single-feat probed on 2 pages), so image_url comes from meta og:image. Author: the byline shows an avatar link with no name on 2 of 2 probed pages; JSON-LD 'admin' only, so author is absent. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, h2:-soup-contains('Ingredient') + ul > li",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content h2:-soup-contains('Instructions') ~ ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.entry-content p:has(strong:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/wp-content/uploads/']"
+   ],
+   "take": "content",
+   "drop": "Logo-Final",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.single-feat img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

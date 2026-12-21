@@ -1,0 +1,67 @@
+{
+ "domain": "wearewhatweeat.co.nz",
+ "version": 1,
+ "notes": "Static AEM pages. Ingredients in div.ingredients as ul > li; group headings between lists as p > b (banoffee pie, ambrosia choco cheesecake) or h4 (kumara roly polys); some pages print a heading as a plain li (It's in the Bag Chicken: 'Peri Peri Marinade'), kept as a row. Method in div.method ol li. Name in h1 > div.h1, subtitle in div.h2. Times and servings in div.recipe-time blocks (label h5 then value h5). Hero photo in div.image picture img. No author or image credit printed on page.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "p, h2, h3, h4, h5, h6"
+ },
+ "method": {
+  "css": [
+   "div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1 div.h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.image picture img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image picture img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-time:has(div:-soup-contains('Serves')) > h5:last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-time:has(div.icon-prep) > h5:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-time:has(div.icon-cook) > h5:last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-time:has(div.icon-ready) > h5:last-child"
+   ]
+  }
+ }
+}

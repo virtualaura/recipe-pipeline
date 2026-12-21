@@ -1,0 +1,93 @@
+{
+ "domain": "samanthaseeley.com",
+ "version": 1,
+ "notes": "Mediavine Create card (section.mv-create-card) on 71 of 71 pages. Ingredient groups are div.mv-create-ingredient-group with an h4 heading inside div.mv-create-ingredient-group-header (empty h4 when ungrouped). Card image img.mv-create-image. Author box h4.author-box__name; card footer prints '(c) Samantha Seeley'. 'Photo credit'/'Photography by' on 0 of 71 pages. No span.mv-create-yield on 3 of 71 pages. Card notes name a source ('Adapted from King Arthur Flour.') on few pages.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li",
+  "headings": "div.mv-create-ingredient-group-header h4"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h2.mv-create-title-primary",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h4.author-box__name",
+    "section.mv-create-card div.mv-create-copy"
+   ],
+   "strip": "^©\\s*"
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "section.mv-create-card p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by)\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "domain": "centreforcancernutrition.com",
+ "version": 1,
+ "notes": "Recipe Kit card on Shopify: div.rk_ingredients with li rows and h4.rk_group_heading inside the ul; meta columns under h2.rk_meta. No card photo on 2 of 97 pages (cauli-buffalo-wings, minimal-prep-beef-stew: the article image is inside an HTML comment, og:image only). Ingredient list is a prose pointer to another site on 2 of 97 pages (beetroot-red-velvet-cupcakes, jamie-olivers-botham-burgers), skipped, so no rows. No 'photo by' or 'Photo credit' marker on 97 of 97 pages, so image_credit is declared absent.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients"
+  ],
+  "rows": "li",
+  "headings": ".rk_group_heading",
+  "skip": "^As (?:this recipe has been adapted from|per Jamie's recipe)"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rk_heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Author')) > p:not(:empty)"
+   ],
+   "drop": "^(?i:adapted from|recipe from|inspired by)\\b"
+  },
+  "servings": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Servings')) > p:not(:empty)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Prep Time')) > p:not(:empty)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Cook Time')) > p:not(:empty)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Category')) > p:not(:empty)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_column.rk_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_column.rk_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.rk_header p:is(:-soup-contains('is from our cookbook'), :-soup-contains('is from our Jelly'), :-soup-contains('found in our cookbook'))",
+    "div.rte p:is(:-soup-contains('is from our cookbook'), :-soup-contains('is from our Jelly'), :-soup-contains('found in our cookbook'))"
+   ],
+   "strip": "^.*?(?:is from|found in) our (?:cookbook,\\s*)?|\\s*Cookbook\\b.*$|\\.(?:\\s.*)?$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Author')) > p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

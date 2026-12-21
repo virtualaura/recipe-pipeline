@@ -1,0 +1,50 @@
+{
+ "domain": "tcmarkets.com",
+ "version": 1,
+ "notes": "Town & Country Supermarkets, WordPress Beaver Builder, 97 pages, no JSON-LD, no recipe plugin. Ingredients and method are paragraphs in div.fl-post-content, split by br or one p per row; 'Directions:' or 'DIRECTIONS:' starts the method on 96 of 97 pages by count; recipes/1768/ uses dl.recipePartIngredient dt rows. No author, servings element or image credit on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.fl-post-content"
+  ],
+  "rows": "p:not(:is(:-soup-contains('Directions:'), :-soup-contains('DIRECTIONS:'))):not(p:is(:-soup-contains('Directions:'), :-soup-contains('DIRECTIONS:')) ~ p), dl.recipePartIngredient dt",
+  "split_br": true,
+  "skip": "(?i)^\\s*(?:\\[print-me[^\\]]*\\]\\s*)?(?:[\\w ]+ Home Page\\s*)?(?:•\\s*)?(?:ingredients\\s*:?)?\\s*$|^Directions\\s",
+  "heading_regex": "(?i)^\\s*(?!\\[print-me|ingredients\\s*:)([^•:]{2,70}):\\s*$",
+  "continuation": "^(?:Package Directions|Chopped$|Chicken, Cut)",
+  "row_strip": "^[\\s•]+"
+ },
+ "method": {
+  "css": [
+   "div.fl-post-content p:is(:-soup-contains('Directions:'), :-soup-contains('DIRECTIONS:'))",
+   "div.fl-post-content p:is(:-soup-contains('Directions:'), :-soup-contains('DIRECTIONS:')) ~ p",
+   "dl:-soup-contains('Directions')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fl-post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.fl-post-cats-tags a"
+   ]
+  }
+ }
+}

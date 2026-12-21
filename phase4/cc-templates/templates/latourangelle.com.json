@@ -1,0 +1,70 @@
+{
+ "domain": "latourangelle.com",
+ "version": 1,
+ "notes": "Shopify blog with the Recipe Kit card (div#rk_design). Ingredients are li rows in div.rk_ingredients with h4.rk_group_heading group headings. Author, servings and times are div.rk_column cells in div.rk_details, labelled 'Author:', 'Servings', 'Prep Time', 'Cook Time'. The recipe photo is the article image in div.article--image-wrapper.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4.rk_group_heading"
+ },
+ "method": {
+  "css": [
+   "div.rk_instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rk_heading",
+    "h1.page--title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Author:')"
+   ],
+   "strip": "^\\s*Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/cdn/shop/articles/']",
+    "meta[property='og:image'][content*='res.cloudinary.com']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article--image-wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

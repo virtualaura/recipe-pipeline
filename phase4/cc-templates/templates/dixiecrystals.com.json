@@ -1,0 +1,75 @@
+{
+ "domain": "dixiecrystals.com",
+ "version": 1,
+ "notes": "Every page repeats the recipe 3 times (desktop, mobile, div.share-to-recipe); scope is div.share-to-recipe so rows appear once. Ingredients are ul li inside div.prose; group headings are h3 (in div.field-name-field-ingredient-section-title) or h4 directly in div.prose (apple-crumble-pie). No JSON-LD on 310 of 310 pages; no author byline, image credit, source or book phrase found (count over 310 pages: 'Recipe by', 'Recipe from', 'courtesy', 'dapted from', 'Photo' all 0). Times are 'Prep Time' and 'Bake Time' rows; 'Bake Time' is empty on some pages (no-churn-superman-ice-cream). span.recipe-labels is the site-wide filter menu, not page category, so recipe_category is not set.",
+ "ingredients": {
+  "scope": [
+   "div.share-to-recipe"
+  ],
+  "rows": "div.prose ul li",
+  "headings": "div.prose h2, div.prose h3, div.prose h4, div.prose h5",
+  "skip": "^\\s*\\*\\s*Spoon (&|and) Sweep method"
+ },
+ "method": {
+  "css": [
+   "div.share-to-recipe div.prose ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.object-cover[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.object-cover[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex.items-start.gap-2.text-sm:-soup-contains('Yields')"
+   ],
+   "strip": "^\\s*Yields\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.flex.items-start.gap-2.text-sm:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.flex.items-start.gap-2.text-sm:-soup-contains('Bake Time')"
+   ],
+   "strip": "^\\s*Bake Time\\s*",
+   "drop": "^\\s*$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

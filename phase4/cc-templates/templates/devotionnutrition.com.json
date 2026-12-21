@@ -1,0 +1,54 @@
+{
+ "domain": "devotionnutrition.com",
+ "version": 1,
+ "notes": "Shopify blog recipes. Ingredients sit in div.metafield-rich_text_field after h2 'Ingredients'; most pages use ul/li rows with p group labels (coco-caramel: 'Ingredients', 'Optional Toppings'); some pages use one p per ingredient (protein-pancake: 3 p, 0 li). Method in div.metafield-rich_text_field after h2 'Preparation'. No byline, servings or times found on 5 sampled pages; recipe photo is the /cdn/shop/articles/ image.",
+ "ingredients": {
+  "scope": [
+   "h2:-soup-contains('Ingredients') + div.metafield-rich_text_field",
+   "h2:-soup-contains('Ingredients') + :not(h2)",
+   "div.print-article > div:has(> ul > li)"
+  ],
+  "rows": "li, p",
+  "skip": "^(Method|Macros|Directions|Instructions)\\b.{20,}",
+  "heading_regex": "^((?:Ingredients|Optional[^0-9]*|For [^0-9]*|Toppings?[^0-9]*|[A-Z][^0-9]{0,40}:))\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Preparation') + div.metafield-rich_text_field"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.print-article h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/cdn/shop/articles/']:not(div.grid--recipes img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/cdn/shop/articles/']:not(div.grid--recipes img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

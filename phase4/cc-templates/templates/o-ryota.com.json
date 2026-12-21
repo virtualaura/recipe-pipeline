@@ -1,0 +1,48 @@
+{
+ "domain": "o-ryota.com",
+ "version": 1,
+ "notes": "WordPress (theme st-), no JSON-LD on 150 of 150 pages. List layout: h3 '材料（N人分）' in div.entry-content, then ul li rows, a p '★調味料' heading before the seasoning ul, then h3 '作り方' and numbered p steps. Older layout (h3 '材料' or p '■ 材料' followed by one p of ingredients joined by '、') gives no rows: one text blob, no template option splits it (69 of 150 pages by count of '材料（' absent). Photo: div.st-eyecatch-under img.wp-post-image. Author: meta author '筋肉料理研究家Ryota', printed site persona. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h3:-soup-contains('材料') ~ ul:not(h3:-soup-contains('作り方') ~ ul) li",
+  "headings": "h3:-soup-contains('材料') ~ p:has(+ ul):not(h3:-soup-contains('作り方') ~ p)"
+ },
+ "method": {
+  "css": [
+   "h3:-soup-contains('作り方') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content h3:-soup-contains('材料（')",
+    "div.entry-content h2:-soup-contains('人分')"
+   ],
+   "strip": "^.*[（(]|[）)].*$"
+  },
+  "image_url": {
+   "css": [
+    "div.st-eyecatch-under img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

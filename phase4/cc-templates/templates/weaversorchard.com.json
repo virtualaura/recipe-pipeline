@@ -1,0 +1,107 @@
+{
+ "domain": "weaversorchard.com",
+ "version": 1,
+ "notes": "WordPress + Tasty Recipes card (307 of 327 pages; 3 also carry WPRM). Roundup posts carry several cards (up to 9 on recipes-first-wednesdays); rows from all cards are concatenated, recipe_name is the first card title. About 16 pages have no card: ingredients are a ul right after an 'Ingredients' heading in entry-content (fallback scope). Card author (span.tasty-recipes-author-name) is the shown recipe author; post byline used only when no card. No image credit on sampled pages. try on 327: rows on 312, 15 without rows (8 without a recipe; evercrisp-apple-ham-brie is prose only).",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients",
+   ".wprm-recipe-ingredients-container",
+   "div.entry-content:not(:has(.tasty-recipes, .wprm-recipe)) > :is(h2,h3,h4,p):-soup-contains('Ingredients') + ul"
+  ],
+  "rows": "li",
+  "headings": "h4, h3, p, .wprm-recipe-group-name",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions",
+   ".wprm-recipe-instructions-container",
+   "div.entry-content:not(:has(.tasty-recipes, .wprm-recipe)) > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    ".wprm-recipe-name",
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    ".wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img",
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-author-name",
+    ".wprm-recipe-author",
+    "li.meta-author[itemprop=author]"
+   ],
+   "take": "tight"
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield",
+    ".wprm-recipe-servings"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time",
+    ".wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time",
+    ".wprm-recipe-cook_time-container"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time",
+    ".wprm-recipe-total_time-container"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category",
+    ".wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine",
+    ".wprm-recipe-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

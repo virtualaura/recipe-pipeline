@@ -1,0 +1,65 @@
+{
+ "domain": "vanoiserie.tn",
+ "version": 1,
+ "notes": "Divi WordPress site, French, no JSON-LD. Recipe pages: ingredients in a Divi inner column headed by h1 'Ingrédients' (ul li), method in the column headed by h1 'Préparation'. Product pages (Mélange pour ...): p rows in div.et_pb_post_content between a bold 'Ingrédients:' paragraph and a bold 'Préparation:' paragraph.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_column_inner:has(h1:-soup-contains('Ingrédients'))",
+   "div.et_pb_post_content"
+  ],
+  "rows": "li, p:not(:has(strong))",
+  "headings": "p:has(strong)",
+  "heading_regex": "^((?:Pour|Garniture|Décoration|Sauce|Pâte|Crème|Glaçage)\\b[^:]{0,40}?)\\s*:\\s*$",
+  "skip_groups": "(?i)pr[ée]paration|astuce|conseil"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_column_inner:has(h1:-soup-contains('Préparation'))",
+   "div.et_pb_post_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_title_featured_container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_pb_title_featured_container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_blurb_container:has(span:-soup-contains('Portions')) div.et_pb_blurb_description"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.et_pb_blurb_container:has(span:-soup-contains('Préparation')) div.et_pb_blurb_description"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.et_pb_blurb_container:has(span:-soup-contains('Cuisson')) div.et_pb_blurb_description"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "domain": "matchandco.fr",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD. Recipe card div.recipes-fields: div.ingredients (ul/li rows; group headings as h3 or as p ending in ':'; a p can also be an ingredient, e.g. '2 Greek yoghurts' on tzatziki-with-matcha) and div.instructions. div.info-recipes holds span.icon-pers (clock icon, total time) and span.icon-hora (users icon, servings). Hero image is the first article img under /cdn/shop/articles/, same file as og:image. No author or photo credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipes-fields div.ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "h3, h4",
+  "heading_regex": "^(.{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipes-fields div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.blog-post-detail h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.info-recipes span.icon-hora"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.info-recipes span.icon-pers"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/cdn/shop/articles/']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.blog-post-detail img[src*='/cdn/shop/articles/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

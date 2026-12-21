@@ -1,0 +1,59 @@
+{
+ "domain": "hopeandsaute.com",
+ "version": 1,
+ "notes": "Wix site, no JSON-LD, 70 pages, all recipe pages. Ingredients are Ricos paragraphs (p) inside div.comp-lkp4uiwg1 div.Hquzw, some p holding several lines split at <br>; group headings are plain lines ending in ':' (Dressing:). Method is the other div.Hquzw. Meta strip div.comp-lkp4uivc5 holds label/value richText pairs: Prep Time, Cook Time, Serves. No byline; the site name shows only in the footer copyright line (and og:site_name). Hero photo div.comp-lkp4uiw93 img equals og:image on 4 of 4 checked pages. No image credit on 20 of 20 sample pages.",
+ "ingredients": {
+  "scope": [
+   "div.comp-lkp4uiwg1 div.Hquzw"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Za-z &]{1,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.Hquzw:not(div.comp-lkp4uiwg1 div.Hquzw)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.comp-lkp4uivc5 div[data-testid=richTextElement]:-soup-contains('Serves:') + div"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.comp-lkp4uivc5 div[data-testid=richTextElement]:-soup-contains('Prep Time:') + div"
+   ],
+   "drop": "^0+\\s*Minutes?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.comp-lkp4uivc5 div[data-testid=richTextElement]:-soup-contains('Cook Time:') + div"
+   ],
+   "drop": "^0+\\s*Minutes?$"
+  },
+  "image_url": {
+   "css": [
+    "div.comp-lkp4uiw93 img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

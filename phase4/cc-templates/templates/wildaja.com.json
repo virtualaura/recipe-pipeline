@@ -1,0 +1,52 @@
+{
+ "domain": "wildaja.com",
+ "version": 1,
+ "notes": "Bricks builder WordPress site, no JSON-LD on 148 of 148 pages. Ingredient block div#brxe-zddaaj with one div.brxe-yssqgu per row on 147 of 148 pages; the remaining page is the /recipe/ listing. Method in div#brxe-lcjaim with 'Preparation time:' on 147 pages. Servings in div#brxe-nvrtgu 'Number of portions: N'. Author printed as 'Author: NAME' in div#brxe-baozjg on 147 of 147 recipe pages. Group headings are plain rows ('For the caramel layer:'), 'For the ' on 4 of 148 pages. Recipe photo img.bricks-layout-inner on 146 of 147 recipe pages; keto-breakfast-sandwich has none (its og:image is another recipe). No photo credit: 'Photo' on 0 of 148 pages.",
+ "ingredients": {
+  "scope": [
+   "div#brxe-zddaaj"
+  ],
+  "rows": "div.brxe-yssqgu",
+  "heading_regex": "^\\s*(For (?:the )?[^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#brxe-lcjaim"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.brxe-post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main#brx-content figure img.bricks-layout-inner"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#brxe-nvrtgu"
+   ],
+   "strip": "^Number of portions:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#brxe-lcjaim > :nth-child(2):-soup-contains('Preparation time:') > *"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#brxe-baozjg > :-soup-contains('Author:')"
+   ],
+   "strip": "^\\s*Author:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

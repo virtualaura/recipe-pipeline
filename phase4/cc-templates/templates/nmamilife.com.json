@@ -1,0 +1,61 @@
+{
+ "domain": "nmamilife.com",
+ "version": 2,
+ "notes": "WordPress theme without JSON-LD (0 of 1086 pages). Body is div.blog-deatils-cantt: intro p, an 'Ingredients:' / 'Ingredients –' label p, one ul per ingredient group with 'For the X:' p headings between, then a 'Procedure:' / 'Method:' label p and the method ul. Nutrition table is ul.recipeul (sometimes between ingredients and method). Byline p.bynmami shows 'By: Admin'. Servings only as 'For a Serving Size of Two:' on newer pages.",
+ "ingredients": {
+  "scope": [
+   "div.blog-deatils-cantt"
+  ],
+  "rows": "p:-soup-contains('Ingredient', 'INGREDIENT') ~ ul:not(.recipeul):not(p:-soup-contains('Ingredient', 'INGREDIENT') ~ p:-soup-contains('Method', 'METHOD', 'Procedure', 'PROCEDURE', 'Instructions', 'INSTRUCTIONS', 'Directions', 'DIRECTIONS') ~ ul) li:not(:has(li))",
+  "headings": "p:-soup-contains('Ingredient', 'INGREDIENT') ~ p:not(p:-soup-contains('Ingredient', 'INGREDIENT') ~ p:-soup-contains('Method', 'METHOD', 'Procedure', 'PROCEDURE', 'Instructions', 'INSTRUCTIONS', 'Directions', 'DIRECTIONS') ~ p):not(:-soup-contains('Ingredient', 'INGREDIENT', 'Method', 'METHOD', 'Procedure', 'PROCEDURE', 'Instructions', 'INSTRUCTIONS', 'Directions', 'DIRECTIONS')), p:-soup-contains('Ingredient', 'INGREDIENT') ~ ul:not(.recipeul):not(p:-soup-contains('Ingredient', 'INGREDIENT') ~ p:-soup-contains('Method', 'METHOD', 'Procedure', 'PROCEDURE', 'Instructions', 'INSTRUCTIONS', 'Directions', 'DIRECTIONS') ~ ul) li:has(> ul) > :is(strong, b, p)"
+ },
+ "method": {
+  "css": [
+   "div.blog-deatils-cantt p:-soup-contains('Method', 'METHOD', 'Procedure', 'PROCEDURE', 'Instructions', 'INSTRUCTIONS', 'Directions', 'DIRECTIONS') ~ ul:not(.recipeul) > li",
+   "div.blog-deatils-cantt ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.inner-box.blog-deatils > h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.bynmami"
+   ],
+   "strip": "^\\s*By:\\s*|\\s*Date:.*$"
+  },
+  "servings": {
+   "css": [
+    "div.blog-deatils-cantt > p:-soup-contains('Serving Size')"
+   ],
+   "strip": "^.*Serving Size of\\s*|:\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.inner-box.blog-deatils > figure.image-box img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.inner-box.blog-deatils > figure.image-box img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

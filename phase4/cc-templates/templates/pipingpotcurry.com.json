@@ -1,0 +1,89 @@
+{
+ "domain": "pipingpotcurry.com",
+ "version": 1,
+ "notes": "pipingpotcurry.com: WP Recipe Maker (WPRM) card, adapted from the mydailymoment.com starter. Rows li.wprm-recipe-ingredient inside div.wprm-recipe-ingredients-container; group headings .wprm-recipe-group-name (e.g. 'Whole Spices' on chicken-pulao, 'Spices' on chicken-karahi). Author 'Meeta Arora' in span.wprm-recipe-author on 5 of 5 probed. Course and cuisine spans on 5 of 5. Times in .wprm-recipe-time spans, whose text repeats the unit ('10 minutes minutes'); the repeat is stripped. Recipe photo .wprm-recipe-image img on 5 of 5 probed. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "p.entry-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-prep_time)"
+   ],
+   "strip": "(?<=minutes) minutes\\b|(?<=minute) minute\\b|(?<=hours) hours\\b|(?<=hour) hour\\b|(?<=mins) mins\\b",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-cook_time)"
+   ],
+   "strip": "(?<=minutes) minutes\\b|(?<=minute) minute\\b|(?<=hours) hours\\b|(?<=hour) hour\\b|(?<=mins) mins\\b",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-total_time)"
+   ],
+   "strip": "(?<=minutes) minutes\\b|(?<=minute) minute\\b|(?<=hours) hours\\b|(?<=hour) hour\\b|(?<=mins) mins\\b",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

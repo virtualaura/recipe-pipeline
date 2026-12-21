@@ -1,0 +1,84 @@
+{
+ "domain": "gilde.ch",
+ "version": 1,
+ "notes": "92 of 94 saved pages have the recipe microdata layout, no JSON-LD; 2 pages have no rows (listing layout). Ingredients are br-separated text in div.recipe-ingredients-content, with repeated div.recipe-ingredients-title as group headings (4 on gebratenes-forellenfilet, 3 on schokoladentarte). The photo is meta[itemprop=image] on 92 of 92, the same file as the hero background on 4 of 4 probed pages; the first div.recipe-intro img is a portrait on sampled pages and absent on others. Servings filled on 71 of 92; no image credit markers (Foto, Photo, Bild:) on any of 94 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients:has([itemprop=recipeIngredient])"
+  ],
+  "rows": "div.recipe-ingredients-content[itemprop=recipeIngredient]",
+  "headings": "div.recipe-ingredients-title",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-step-description"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[itemprop=image]"
+   ],
+   "take": "content"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-intro img"
+   ],
+   "take": "attr:alt",
+   "drop": "Gastronom|Mitglied|Team|Ehepaar|bei der Arbeit|Guilde des|Membre|[ÉE]quipe|^$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]",
+    "h2.recipe-main-title:is(:-soup-contains('Für '), :-soup-contains('für '), :-soup-contains('Pour '), :-soup-contains('pour '))"
+   ],
+   "strip": "^.*?(?=(?:[Ff]ür|[Pp]our)\\s)",
+   "drop": "^\\D*$"
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span[itemprop=recipeCuisine]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-outro p:is(:-soup-contains('Rezept:'), :-soup-contains('Recette :'), :-soup-contains('Recette:'))",
+    "div.recipe-intro p:-soup-contains('Rezept von ')"
+   ],
+   "strip": "^.*?(?:Rezept von|Rezept:|Recette\\s*:)\\s*|(?<=\\w{3})[.!]\\s.*$|[.!]\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

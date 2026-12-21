@@ -1,0 +1,40 @@
+{
+ "domain": "oregonbeachmagazine.com",
+ "version": 1,
+ "notes": "WordPress Soledad (penci) article pages, no JSON-LD. Ingredients are ul lists in div.penci-entry-content (22 of 76 pages carry wprm markup, same ul > li shape); instruction and note lists are also ul under headings Instructions/Directions/Notes, dropped by skip_groups. Multi-recipe pages repeat Ingredients/Instructions blocks. Some older pages put each ingredient in its own p (how-to-spring-clean-your-wellness) and give no rows. The post header shows title, dates and share only: no author on 3 of 3 checked pages; span.author exists only in hidden penci-schema-markup blocks of related posts. No servings or image credit field.",
+ "ingredients": {
+  "scope": [
+   "div.penci-entry-content"
+  ],
+  "rows": "ul > li",
+  "headings": "h2, h3, h4, h5, p > strong:only-child",
+  "skip_groups": "(?i)^\\s*(instructions?|directions?|notes?|preparation|method|steps?|tips?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.penci-entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.penci-entry-content figure img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

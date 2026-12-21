@@ -1,0 +1,66 @@
+{
+ "domain": "thecrush.tv",
+ "version": 1,
+ "notes": "WordPress custom post type 'recipes', no JSON-LD and no recipe plugin. Ingredients in div.ingredients as p/div/li rows (sometimes nested divs) after an h3 'Ingredients'; method in div.instructions. Photo is img.featured-img. No author, times or photo credit printed on 56 of 56 pages; servings only in prose ('Serves 2', 'Makes 12 large muffins') on 2 of 56.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "p:not(:has(p, div, li)), div:not(:has(p, div, li)), li:not(:has(p, div, li))",
+  "headings": "h4, h5, h3:not(:-soup-contains('Ingredients'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.featured-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.featured-img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(p, div):not(:has(p, div)):is(:-soup-contains('Serves '), :-soup-contains('Makes '))"
+   ],
+   "strip": "^.*?(?:Serves|Makes)\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

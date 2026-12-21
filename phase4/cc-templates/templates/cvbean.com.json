@@ -1,0 +1,55 @@
+{
+ "domain": "cvbean.com",
+ "version": 1,
+ "notes": "Chippewa Valley Bean static pages. Title in h2.main-recipe-title (h1 is the section label). Ingredients in table.recipe-list td rows, directly under div.recipes, with h3.recipe-title as section labels. The label h3 (ingredients, Ingredients, INgredients) is not a group; other h3.recipe-title with rows after them are groups (Walnut-Parsley Pesto, puree). No img in div.recipes on 24 of 24 probed pages (only the site logo and og:image logo_fb.png). Servings are inside the method text on 16 of 93 pages, absent on 77. Category is the h1 suffix when the h1 has one.",
+ "ingredients": {
+  "scope": [
+   "div.recipes"
+  ],
+  "rows": "table.recipe-list td",
+  "headings": "h3.recipe-title:not(:-soup-contains('ngredients')):not(:-soup-contains('Ngredients'))"
+ },
+ "method": {
+  "css": [
+   "div.recipes > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.main-recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipes > p:is(:-soup-contains('Yield'), :-soup-contains('Serves'), :-soup-contains('Servings:'), :-soup-contains(' servings.'))"
+   ],
+   "strip": "^[\\s\\S]*(?:\\bYields?:?|\\bServings:|\\bServes)\\s*|^[\\s\\S]*\\.\\s+(?=\\d+ servings\\.)|\\s*\\(serving size[\\s\\S]*$|\\.\\s*Nutritional[\\s\\S]*$|\\.\\s*$",
+   "drop": "^.{31,}$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipes > h1:-soup-contains(' - ')"
+   ],
+   "strip": "^.*?Kidney Bean Recipe\\s*-\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

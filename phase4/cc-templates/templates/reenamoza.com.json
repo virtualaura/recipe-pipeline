@@ -1,0 +1,84 @@
+{
+ "domain": "reenamoza.com",
+ "version": 1,
+ "notes": "Custom PHP site, no JSON-LD. Recipe card div.single-recipe-layout1: ingredients ul.ingridient li, group headings are plain li rows ending in ':' ('For Saag:'), method in div[class*=direction]. Author 'by Reena Moza' in the entry-meta list. div.item-feature lists PREP TIME / COOK TIME / Total Time / SERVING labels with empty values on sampled pages. Photo img.watermark_img in div.item-figure. Glossary pages have no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe-layout1 div.ingridients-wrap"
+  ],
+  "rows": "ul li",
+  "heading_regex": "^\\s*((?:For|To)\\b[^:]{0,60}|[A-Z][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe-layout1 [class*=direction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.breadcrumbs-area h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single-recipe-layout1 [class*=meta] li a:-soup-contains('by ')"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.single-recipe-layout1 div.item-feature li:-soup-contains('SERVING')"
+   ],
+   "strip": "^\\s*SERVING\\s*",
+   "drop": "^\\s*(?:People)?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.single-recipe-layout1 div.item-feature li:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^\\s*PREP TIME\\s*",
+   "drop": "^\\s*(?:Mins)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.single-recipe-layout1 div.item-feature li:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^\\s*COOK TIME\\s*",
+   "drop": "^\\s*(?:Mins)?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.single-recipe-layout1 div.item-feature li:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "drop": "^\\s*(?:Mins)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe-layout1 div.item-figure img.watermark_img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe-layout1 div.item-figure img.watermark_img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "domain": "unastellaincucina.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, no recipe plugin. 89 of 103 pages carry div.recipe-ingredients with one h4 'Ingredienti' and one ul of li rows; on 4 of them it holds method li instead (rejected by method words). The rest list ingredients as p rows after a p 'Ingredienti per ...' in div.recipe-step, as one p blob split at lines, or as a p after div.recipe-body. A second ingredient ul can open div.recipe-step (pizza, crespelle). Final try: rows on 102 of 103 pages, amount_after 0. Title in h2.recipe-title; photo img.wp-post-image in div.recipe-thumbnail; category in div.badge.recipe-category. No author, servings, times or image credit element: rel=author, class=author and 'Porzioni' match 0 of 103 pages.",
+ "ingredients": {
+  "scope": [
+   "div.col-md-6:has(> div.recipe-body)"
+  ],
+  "rows": "div.recipe-ingredients:not(:has(li:is(:-soup-contains('padella'), :-soup-contains('ciotola'), :-soup-contains('pentol'), :-soup-contains('forno'), :-soup-contains('fuoco')))) li, div.recipe-ingredients:not(:has(li)) p, div.recipe-ingredients:not(:has(li:is(:-soup-contains('padella'), :-soup-contains('ciotola'), :-soup-contains('pentol'), :-soup-contains('forno'), :-soup-contains('fuoco')))) ~ div.recipe-step ul:first-of-type:not(:has(li:is(:-soup-contains('padella'), :-soup-contains('ciotola'), :-soup-contains('pentol'), :-soup-contains('forno'), :-soup-contains('fuoco'), :-soup-contains('ggiung'), :-soup-contains('Mett'), :-soup-contains('mett'), :-soup-contains('agliat'), :-soup-contains('uoc'), :-soup-contains('escol'), :-soup-contains('nite'), :-soup-contains('rull'), :-soup-contains('ate,'), :-soup-contains('are ')))) li, div.recipe-body:not(:has(div.recipe-ingredients:not(:has(li:is(:-soup-contains('padella'), :-soup-contains('ciotola'), :-soup-contains('pentol'), :-soup-contains('forno'), :-soup-contains('fuoco')))) li)) p:is(:-soup-contains('ngredienti'), :-soup-contains('NGREDIENTI')), div.recipe-body:not(:has(div.recipe-ingredients:not(:has(li:is(:-soup-contains('padella'), :-soup-contains('ciotola'), :-soup-contains('pentol'), :-soup-contains('forno'), :-soup-contains('fuoco')))) li)) div.recipe-step p:is(:-soup-contains('ngredienti'), :-soup-contains('NGREDIENTI')) ~ p:not(ul ~ p, p:is(:-soup-contains('rocedimento'), :-soup-contains('ROCEDIMENTO')), p:is(:-soup-contains('rocedimento'), :-soup-contains('ROCEDIMENTO')) ~ p), div.recipe-body:not(:has(div.recipe-ingredients li)) ~ p:is(:-soup-contains('ngredienti'), :-soup-contains('NGREDIENTI')):not(p:is(:-soup-contains('ngredienti'), :-soup-contains('NGREDIENTI')) ~ p)",
+  "skip": "^\\W*(?:PROCEDIMENTO|Procedimento)\\s*:?\\s*$",
+  "split_br": true,
+  "row_strip": "^[\\s\\u200d]*[-–•]\\s*",
+  "heading_regex": "^\\s*(Per (?:il|la|lo|le|i|gli|l['’])\\s*[^:]{1,40}):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-step ul.wp-block-list",
+   "div.recipe-step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Una stella in cucina$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-thumbnail img.wp-post-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.badge.recipe-category"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

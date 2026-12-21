@@ -1,0 +1,44 @@
+{
+ "domain": "delikaktus.com",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.wp-block-post-content"
+  ],
+  "rows": "form label, div.wp-block-post-content:not(:has(form)) > p:is(:has(br), :is(p:-soup-contains('Serving amount'), p:-soup-contains('Serviermenge'), h2:-soup-contains('Ingredients'), h2:-soup-contains('Zutaten')) ~ p):not(:-soup-contains('Serving amount')):not(:-soup-contains('Serviermenge')):not(ol ~ p):not(:is(h2, h3, h4):is(:-soup-contains('Preparation'), :-soup-contains('Zubereitung')) ~ p)",
+  "headings": ":is(h2, h3, h4):not(:-soup-contains('Preparation')):not(:-soup-contains('Zubereitung'))",
+  "skip": "^(?:Preparation|Elaboration|Baking|Cooking|Resting|Vorbereitungs|Zubereitungs|Back|Koch|Ruhe)\\s*(?:time|zeit)\\s*:",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.wp-block-post-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.wp-block-post-author__name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.wp-block-post-content p:is(:-soup-contains('Serving amount'), :-soup-contains('Serviermenge'))"
+   ],
+   "strip": "^.*?(?:Serving amount|Serviermenge)\\s*:\\s*|\\s+(?:Preparation|Elaboration|Baking|Cooking|Vorbereitungs|Zubereitungs|Back|Koch)\\w*\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.wp-block-post-content figure img",
+    "meta[property='og:image']:not([content*='logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

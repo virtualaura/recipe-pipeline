@@ -1,0 +1,97 @@
+{
+ "domain": "multicarbs.com",
+ "version": 1,
+ "notes": "multicarbs.com: WP Delicious Recipes plugin (dr- classes), adapted from the foodblogrecipe.com starter. 169 saved pages, JSON-LD on 169, all recipe pages (no listings in a 150-page try). Card list .dr-ingredients-list li with h4 group headings (first h4 often 'Ingredients', later 'For the garlic oil' etc.). Servings span.dr-sim-metaa.dr-yields on 166 of 169 pages (count). Rest time span.dr-Rest-time on 10 of 169. Recipe photo inside .dr-summary-holder; a hidden alt='pinit' Pinterest image precedes it on some pages, excluded for image_alt. Course span.dr-category minus .dr-recipe-keys (diet tags). No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1.dr-entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "strip": "^Author:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".dr-summary-holder img",
+    "img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".dr-summary-holder img:not([alt=pinit])",
+    "img.wp-post-image:not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

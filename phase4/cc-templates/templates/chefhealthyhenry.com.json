@@ -1,0 +1,76 @@
+{
+ "domain": "chefhealthyhenry.com",
+ "version": 1,
+ "notes": "Next.js site, no recipe plugin. Ingredients in the first section of div.mt-12.grid as li.flex rows; the site styles some li as headings (li.font-medium.text-primary) that are ingredient lines ('⅓ cup white miso' on miso-soup, 'Drizzle of olive oil' on pork-tenderloin), so headings are taken by heading_regex on a trailing colon instead. Header meta spans: Serves / Prep / Cook / Total. Category in header p.text-sm above h1. Author is the site name in the top bar.",
+ "ingredients": {
+  "scope": [
+   "div.mt-12.grid > section:first-of-type"
+  ],
+  "rows": "li",
+  "heading_regex": "^([^\\d½⅓¼¾⅔][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.mt-12.grid > section:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.sticky a span.font-heading"
+   ]
+  },
+  "servings": {
+   "css": [
+    "header.mt-6 div.mt-6 span:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "header.mt-6 div.mt-6 span:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "header.mt-6 div.mt-6 span:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook\\s*"
+  },
+  "total_time": {
+   "css": [
+    "header.mt-6 div.mt-6 span:-soup-contains('Total')"
+   ],
+   "strip": "^Total\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "header.mt-6 > p.text-sm"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article > div.relative.mt-8 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article > div.relative.mt-8 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "domain": "keeperofthehome.org",
+ "version": 1,
+ "notes": "keeperofthehome.org: 88 saved pages. WPRM card with ingredient rows on 66. Card without ingredient rows on 6, no card on 16; on these the list, where one exists, sits in div.entry-content after a heading line, as ul or as one p split at br. 7 of 88 give no rows: 5 cards hold no ingredients and the body has no list (for example homemade-raspberry-frozen-yogurt), 2 articles have no ingredient list (build-perfect-pasta-salad, homemade-cultured-butter). Author: the span.author.vcard byline, the card author and the Contributing Writer line are all printed, so all are captured. Servings on 17 of 81 pages with rows, card only. image_url prefers img.post-top-featured because the card image is a thumbnail (180x180 on best-summer-slaw). image_credit: 'Photo credit' appears on 1 of 88 pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient, :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('ngredients'),:-soup-contains('What you need'),:-soup-contains('for 1 cup'),:-soup-contains('Add:')) + ul > li, :is(h2,h3,h4,h5,h6):-soup-contains('Ingredients') + p, p:has(strong:-soup-contains('Ingredients')) + p:has(br), p:has(br):-soup-contains('Ingredients')",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients|Instructions|Directions)\\s*:?\\s*$",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author, span.author.vcard, div.entry-content p:-soup-contains('Contributing Writer')"
+   ],
+   "many": true,
+   "strip": "^\\s*(?:Written\\s+)?[Bb]y:?\\s+|\\s*,\\s*Contributing Writer.*$",
+   "drop": "^.{70,}$"
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings-container"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.post-top-featured",
+    ".wprm-recipe-image img",
+    "div.entry-content img:not([src*='amazon-adsystem'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.post-top-featured",
+    ".wprm-recipe-image img",
+    "div.entry-content img:not([src*='amazon-adsystem'])"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-instruction-text:-soup-contains('dapted from'), div.entry-content > p:-soup-contains('dapted from'), div.entry-content > p:-soup-contains('ecipe courtesy of')"
+   ],
+   "many": true,
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe courtesy of(?: the)?)\\s*|\\s+which\\s.*$|\\)?\\s*\\.?\\s*$",
+   "drop": "^.{90,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

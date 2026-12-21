@@ -1,0 +1,79 @@
+{
+ "domain": "cookingperfected.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe block div#lbb-recipe-block. Ingredients are li rows inside div.recipe-section-content.recipe-ingredients; amount in span.ingredient-quantity, affiliate 'Amazon' links in span.ingredient-affiliate-container. Group headings are p > strong / h4 inside the ingredient section on a few pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-section-content.recipe-ingredients"
+  ],
+  "rows": "li",
+  "row_strip": "\\s+Amazon\\s*$",
+  "headings": ":is(h3,h4,h5,h6,p):not(:has(li)), p > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div.recipe-section-content.recipe-instructions",
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-main-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-author",
+    "span.author.vcard a.fn"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-grid div:has(> :-soup-contains('Serves'))"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta-grid div:has(> :-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-grid div:has(> :-soup-contains('Cook Time'))"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta-grid div:has(> :-soup-contains('Total Time'))"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-categories a"
+   ],
+   "many": true
+  }
+ }
+}

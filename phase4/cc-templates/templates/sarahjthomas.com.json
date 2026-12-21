@@ -1,0 +1,70 @@
+{
+ "domain": "sarahjthomas.com",
+ "version": 1,
+ "notes": "WordPress blog posts (theme thb), no JSON-LD on 81 of 81 pages. Ingredients sit in div.post-content between an element containing INGREDIENTS and one containing METHOD (81 of 81 pages); rows are <br>-separated lines in <p>, sometimes bullet-prefixed, or ul li on some pages. Group headings are uppercase lines or h-tags (CUPCAKE, ICING) or strong lines inside a p (Cake, Filling) which stay untagged rows. Servings printed as 'Makes N'/'Serves N' above the ingredients on 10 of 81 pages. No photo credit and no recipe source on 81 of 81 pages (count 'Photo', 'adapted'). Author from span.vcard.author, 'admin' on some pages.",
+ "ingredients": {
+  "scope": [
+   "div.post-content.entry-content"
+  ],
+  "rows": "div.post-content.entry-content > :-soup-contains('INGREDIENTS') ~ p:has(~ :-soup-contains('METHOD')), div.post-content.entry-content > p:-soup-contains('INGREDIENTS'):has(~ :-soup-contains('METHOD')), div.post-content.entry-content > :-soup-contains('INGREDIENTS') ~ :is(ul,ol):has(~ :-soup-contains('METHOD')) li, div.post-content.entry-content > :-soup-contains('INGREDIENTS') ~ :is(h2,h3,h4,h5,h6):has(~ :-soup-contains('METHOD'))",
+  "split_br": true,
+  "skip": "^\\s*INGREDIENTS\\s*:?\\s*$",
+  "row_strip": "^\\s*(?:INGREDIENTS\\s+)?[•·]\\s*",
+  "heading_regex": "^(?!INGREDIENTS)([A-Z][A-Z &',/-]{2,}|[A-Z][^•\\d:]{1,40}:)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.post-content.entry-content > :-soup-contains('METHOD') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.vcard.author[itemprop='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.post-content.entry-content > :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Makes'),:-soup-contains('Serves')):has(~ :-soup-contains('INGREDIENTS'))"
+   ],
+   "strip": "\\s*[–-]\\s*Part of.*$",
+   "drop": "^(?!(?:Makes|Serves)\\s)"
+  },
+  "image_url": {
+   "css": [
+    "div.thb-article-featured-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.thb-article-featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "aside.post-category.post-detail-category a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

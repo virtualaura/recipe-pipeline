@@ -1,0 +1,51 @@
+{
+ "domain": "summersetgrills.com",
+ "version": 1,
+ "notes": "WordPress posts without a recipe plugin (wprm on 3 of 296 pages). Recipe in div.post-content: h2 '<Name> Ingredients', ul.wp-block-list rows with h3 or p group headings between lists, then a second h2 (Directions) with ol steps. No JSON-LD on 296 of 296 pages. Author is only in meta[name=author] (no byline, no /author/ link on sampled pages), so not captured. No photo credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "h2:-soup-contains('Ingredient') ~ ul:not(h2:-soup-contains('Ingredient') ~ h2 ~ ul) li",
+  "headings": "h2:-soup-contains('Ingredient') ~ :is(h3, h4, p):not(h2:-soup-contains('Ingredient') ~ h2 ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.post-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+Summerset Grills$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-content > p:-soup-contains('Serves')",
+    "div.post-content > p:-soup-contains('Servings')",
+    "div.post-content > p:-soup-contains('Makes')"
+   ],
+   "strip": "^(?:Serves|Servings|Makes)\\s*:?\\s*",
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.row div[class*='aspect-w-16'] img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

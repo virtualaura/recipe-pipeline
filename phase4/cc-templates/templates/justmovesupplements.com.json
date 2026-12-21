@@ -1,0 +1,62 @@
+{
+ "domain": "justmovesupplements.com",
+ "version": 1,
+ "notes": "Shopify blog; no JSON-LD on 56 of 56 pages. Recipe is free text in div.article-main__rte div.rte: an 'Ingredients:' p or h3, then ul (or '- ' p lines on the French toast page), optional 'Base:'/'Toppings:' p labels each followed by a ul, then 'Instructions:'/'Directions:'. Spooky Sips holds 4 drinks, each a bold p name, a description p, 'Ingredients:' and a ul. Banner photo img.article-banner__image; no author, servings, times or credit shown on the sampled pages. 2 products pages and 2 news articles have no recipe.",
+ "ingredients": {
+  "scope": [
+   "div.article-main__rte div.rte"
+  ],
+  "rows": ":is(p, h2, h3, h4, h5, h6):-soup-contains('Ingredients') + :is(ul, ol) > li, :is(p, h2, h3, h4, h5, h6):-soup-contains('Ingredients') ~ :is(ul, ol):not(:is(p, h2, h3, h4, h5, h6):is(:-soup-contains('nstructions'), :-soup-contains('irections'), :-soup-contains('Method')) ~ :is(ul, ol)) > li, :is(p, h2, h3, h4, h5, h6):-soup-contains('Ingredients') ~ p:not(:is(p, h2, h3, h4, h5, h6):is(:-soup-contains('nstructions'), :-soup-contains('irections'), :-soup-contains('Method')) ~ p):not(:is(:-soup-contains('nstructions'), :-soup-contains('irections'), :-soup-contains('Method'), :-soup-contains('Ingredients'))):not(:has(+ :is(ul, ol)))",
+  "headings": "p:has(+ p + p:-soup-contains('Ingredients:')):has(> :is(strong, b):only-child), :is(p, h3, h4, h5, h6):has(+ ul):not(:is(:-soup-contains('Ingredients'), :-soup-contains('nstructions'), :-soup-contains('irections'), :-soup-contains('Tips'), :-soup-contains('Method')))"
+ },
+ "method": {
+  "css": [
+   "div.article-main__rte div.rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-banner__heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.article-banner__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.article-banner__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

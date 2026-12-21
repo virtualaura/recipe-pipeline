@@ -1,0 +1,73 @@
+{
+ "domain": "swords.id.au",
+ "version": 1,
+ "notes": "sous-chef app, 147 recipe pages, no JSON-LD. Ingredients: table.ingredients, one tr per ingredient (amount td + food td); no group headings seen. Header table in div.col-sm-8 with th labels Added by, Credited to (49 of 147), Tags, Views, Prep time, Cooking time, Serves. Recipe photo img under /souschef/media/recipes/ on 3 of 147 pages; otherwise only the navbar cleaver.png logo. Method in ol.list-group after h3 Method; Equipment ul.list-group is not ingredients.",
+ "ingredients": {
+  "scope": [
+   "table.ingredients"
+  ],
+  "rows": "tr"
+ },
+ "method": {
+  "css": [
+   "h3:-soup-contains('Method') + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.col-sm-8 h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.col-sm-8 tr:has(> th:-soup-contains('Added by')) > td"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.col-sm-8 tr:has(> th:-soup-contains('Serves')) > td"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.col-sm-8 tr:has(> th:-soup-contains('Prep time')) > td"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.col-sm-8 tr:has(> th:-soup-contains('Cooking time')) > td"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/media/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/media/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.col-sm-8 td.tags a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.col-sm-8 tr:has(> th:-soup-contains('Credited to')) > td"
+   ],
+   "many": true
+  }
+ }
+}

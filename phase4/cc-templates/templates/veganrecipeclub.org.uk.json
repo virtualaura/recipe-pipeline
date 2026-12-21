@@ -1,0 +1,94 @@
+{
+ "domain": "veganrecipeclub.org.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme (wprm icons only). Ingredients in div.recipe-list[itemprop=recipeIngredient]: ul > li rows, group headings as p with b/strong, some pages put all rows in one p split by br. Times in div blocks with meta[itemprop] + bold label p + value p. No visible author or servings block (author only in meta/JSON-LD). Photo credit as 'Photograph by X' or 'Photo/Picture courtesy of X' in div.recipeDes.",
+ "ingredients": {
+  "scope": [
+   "article div.recipe-list"
+  ],
+  "rows": "li, p:not(:has(b, strong))",
+  "headings": "p:has(b, strong)",
+  "split_br": true,
+  "heading_regex": "^(ALL KITTED OUT)$",
+  "skip_groups": "(?i)kitted out"
+ },
+ "method": {
+  "css": [
+   "article div.method-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article div.col1left img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article div.col1left img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "article div.recipeDes *:is(:-soup-contains('Photograph by'), :-soup-contains('Photo courtesy'), :-soup-contains('Picture courtesy'), :-soup-contains('Photo by')):not(:has(*:is(:-soup-contains('Photograph by'), :-soup-contains('Photo courtesy'), :-soup-contains('Picture courtesy'), :-soup-contains('Photo by'))))"
+   ],
+   "strip": "^.*?(?:Photograph by|Photo by|(?:Photo|Picture) courtesy of)\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "article div:has(> p:-soup-contains('Preparation time')) > p:nth-of-type(2)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "article div:has(> p:-soup-contains('Cook time')) > p:nth-of-type(2)",
+    "article div:has(> p:-soup-contains('Cooking time')) > p:nth-of-type(2)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "article div:has(> p:-soup-contains('Total time')) > p:nth-of-type(2)"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "article p.intList[itemprop=recipeCuisine]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "article ul.post-categories li > a[rel=tag]"
+   ],
+   "drop": "^Recipes$",
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "article div.recipeDes *:is(:-soup-contains('dapted from'), :-soup-contains('Recipe from'), :-soup-contains('ecipe courtesy')):not(:has(*:is(:-soup-contains('dapted from'), :-soup-contains('Recipe from'), :-soup-contains('ecipe courtesy'))))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|Recipe from|[Rr]ecipe courtesy of)\\s*(?:the\\s+)?|[’']s?\\s.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": []
+  }
+ }
+}

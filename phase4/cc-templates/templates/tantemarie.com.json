@@ -1,0 +1,53 @@
+{
+ "domain": "tantemarie.com",
+ "version": 1,
+ "notes": "Static WordPress mirror, no JSON-LD. Recipe body in div.recipetext: h3 'Ingredients', ul > li rows, p method, div.copyright 'Copyright © Mary (S.) Risley' (author) sometimes with '(Recipe adapted from X)'. Multi-part recipes put an h2 sub-recipe title before each list. Photos only inside div.recipetext (116 of 139 try pages); og:image on the rest is a recipedetail-generic placeholder not shown in the page. Archive pages (index*.html) have no div.recipetext.",
+ "ingredients": {
+  "scope": [
+   "div.recipetext"
+  ],
+  "rows": "ul li",
+  "headings": "h2, h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.recipetext p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.container.main-container div.col-xs-12 > h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipetext div.copyright:-soup-contains('Copyright'), div.recipetext *:-soup-contains-own('©')"
+   ],
+   "strip": "^[^©]*©\\s*|\\s*(?:Serves|Makes|\\(|All rights).*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipetext strong:-soup-contains('Serves'), div.recipetext strong:-soup-contains('Makes')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipetext img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipetext div.copyright:-soup-contains('dapted from'), div.recipetext p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|\\.?\\)[\\s\\S]*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

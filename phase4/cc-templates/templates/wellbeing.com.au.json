@@ -1,0 +1,75 @@
+{
+ "domain": "wellbeing.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no plugin; 121 of 122 pages carry div#recipe-details, the other is the /recipes listing. The card has a div.col-lg-12 with h3 'Ingredients' and a flat ul of li.recipe-list, and a second div.col-lg-12 with h3 'Method' using the same li.recipe-list class. Meta row: div.recipe-brief blocks labelled Servings, Prep time, Cook time, Recipe (diet tags), values often empty. Author is p.author 'By: NAME' in the card; span.byline also prints 'Sponsored by BRAND' on 28 pages. Hero photo is img.wp-post-image in div.entry-cover.text-center. No photo credit, recipe source or book notice text found in 122 pages.",
+ "ingredients": {
+  "scope": [
+   "#recipe-details div.col-lg-12:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "#recipe-details div.col-lg-12:has(> h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "#recipe-details p.author"
+   ],
+   "strip": "^\\s*By:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "#recipe-details div.recipe-brief:has(> p.font-weight-bold:-soup-contains('Servings')) > p:not(.font-weight-bold)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#recipe-details div.recipe-brief:has(> p.font-weight-bold:-soup-contains('Prep')) > p:not(.font-weight-bold)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "#recipe-details div.recipe-brief:has(> p.font-weight-bold:-soup-contains('Cook')) > p:not(.font-weight-bold)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "#recipe-details div.recipe-brief:has(> p.font-weight-bold:-soup-contains('Recipe')) > p:not(.font-weight-bold)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-cover.text-center img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-cover.text-center img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

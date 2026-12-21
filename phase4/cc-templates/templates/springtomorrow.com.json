@@ -1,0 +1,49 @@
+{
+ "domain": "springtomorrow.com",
+ "version": 1,
+ "notes": "84 pages, no JSON-LD, no recipe plugin. 31 pages carry a custom card div.st-recipe (name in first child div, rows div.st-ingreds li, group headings div.st-ingreds > div, servings in [class*=serv]). About 41 older posts have no card: the ingredients are a p with <br> lines starting 'Ingredients (serves ...)', optional further <br> paragraphs ('Marinade for prawns:', 'Seasonings:') before the 'Instructions' paragraph; one 2026 post uses 'What you need:' + ul. Older posts have no h1, so recipe_name falls back to og:title. 12 pages give no rows: roundups and listicles (smoothie-recipes-to-beat-the-heat, no-cook-recipes-beyond-salads, 12-easy-chinese-new-year-recipes). Author is meta author 'Geri' on 72 of 72. Servings 31 of 72 (card only).",
+ "ingredients": {
+  "scope": [
+   "div.blog-post-content"
+  ],
+  "rows": "div.st-ingreds li, div.blog-post-content:not(:has(div.st-ingreds)) > p:has(br):-soup-contains('ngredients'), div.blog-post-content:not(:has(div.st-ingreds)) > p:has(br):-soup-contains('ngredients') ~ p:has(br):not(:-soup-contains('nstructions')):not(p:-soup-contains('nstructions') ~ p), div.blog-post-content:not(:has(div.st-ingreds)) > p:-soup-contains('What you need') + ul > li",
+  "headings": "div.st-ingreds > div",
+  "split_br": true,
+  "skip": "^Ingredients\\b[^:]*:?\\s*$",
+  "heading_regex": "^([A-Z][^\\d:]{1,40}):(?:\\s*\\([^)]*\\))?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.st-instruct",
+   "div.blog-post-content > p:has(br):-soup-contains('Instructions')",
+   "div.blog-post-content > p:-soup-contains('Steps:') + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.st-recipe > div:first-child",
+    "h1",
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.st-recipe [class*=serv]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "domain": "hikarisushichatsworth.com",
+ "version": 1,
+ "notes": "Page-builder theme demo site (gst-* blocks), no JSON-LD. Ingredients sit in the block that has an h4 heading 'Ingredients' or 'You'll need': either text blocks split at <br> or a two-column table. h5 headings after it are groups. A second copy inside div.gst-pc-hidden (recipe-half pages) is excluded. Multi-recipe pages (multiple-recipe-stack, multiple-menu-tab) keep the first recipe; its h3 is the name. All 57 pages show only placeholder images (gst-*-placeholder); no 'Author' or 'Photo' text on 57 of 57 pages. Servings/prep/cook from li.gst-meta-item on 45 pages.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div.js-item-heading :is(h3,h4,h5):is(:-soup-contains('Ingredients'), :-soup-contains('ingredients'), :-soup-contains('You’ll'), :-soup-contains(\"You'll\"))):not(.gst-pc-hidden *)"
+  ],
+  "rows": "div.js-item-heading:is(:-soup-contains('Ingredients'), :-soup-contains('ingredients'), :-soup-contains('You’ll'), :-soup-contains(\"You'll\")) ~ div.js-item-text div.gst-text-content-inner, div.js-item-heading:is(:-soup-contains('Ingredients'), :-soup-contains('ingredients'), :-soup-contains('You’ll'), :-soup-contains(\"You'll\")) ~ div.js-item-table tr > td:last-child",
+  "prefix": "tr > td:first-child:not(:last-child)",
+  "skip_groups": "(?i)^\\s*(step\\s*\\d+|directions?|method|instructions?|preparation|notes?)\\b",
+  "headings": "div.js-item-heading:is(:-soup-contains('Ingredients'), :-soup-contains('ingredients'), :-soup-contains('You’ll'), :-soup-contains(\"You'll\")) ~ div.js-item-heading",
+  "split_br": true,
+  "continuation": "^\\s*,"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(h1:is(:-soup-contains('ideas for'), :-soup-contains('menu'))) h3.gst-heading-text",
+    "h1.gst-heading-text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.gst-media-wrapper-image:not([src*='placeholder']):not([data-src*='placeholder'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.gst-meta-item:has(div.gst-meta-title:-soup-contains('SERVE')) div.gst-meta-detail"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li.gst-meta-item:has(div.gst-meta-title:-soup-contains('PREP')) div.gst-meta-detail"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "li.gst-meta-item:has(div.gst-meta-title:-soup-contains('COOK')) div.gst-meta-detail"
+   ],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

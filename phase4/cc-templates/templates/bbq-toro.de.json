@@ -1,0 +1,46 @@
+{
+ "domain": "bbq-toro.de",
+ "version": 1,
+ "notes": "Shopify blog; free-form rte content in div.blog-post-content rte-formatter. Ingredients are p/li elements after an h2 'Ingredients' and before the h2 'Preparation'; h3 group headings.",
+ "ingredients": {
+  "scope": [
+   "div.blog-post-content rte-formatter"
+  ],
+  "rows": "h2:-soup-contains('Ingredient') ~ :is(p, h3):not(h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient'), :-soup-contains('Variation'), :-soup-contains('For the'), :-soup-contains('egetables')) ~ *), h2:-soup-contains('Ingredient') ~ ul:not(h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient'), :-soup-contains('Variation'), :-soup-contains('For the'), :-soup-contains('egetables')) ~ *) > li, h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient'), :-soup-contains('Variation'), :-soup-contains('For the'), :-soup-contains('egetables')) ~ h2:-soup-contains('Ingredient') ~ :is(p, h3):not(h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient'), :-soup-contains('Variation'), :-soup-contains('For the'), :-soup-contains('egetables')) ~ h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient'), :-soup-contains('Variation'), :-soup-contains('For the'), :-soup-contains('egetables')) ~ *), h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient'), :-soup-contains('Variation'), :-soup-contains('For the'), :-soup-contains('egetables')) ~ h2:-soup-contains('Ingredient') ~ ul:not(h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient'), :-soup-contains('Variation'), :-soup-contains('For the'), :-soup-contains('egetables')) ~ h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient'), :-soup-contains('Variation'), :-soup-contains('For the'), :-soup-contains('egetables')) ~ *) > li, h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ h2:-soup-contains('Ingredient') ~ :is(p, h3):not(h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ *), h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ h2:-soup-contains('Ingredient') ~ ul:not(h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ h2:-soup-contains('Ingredient') ~ h2:not(:-soup-contains('Ingredient')) ~ *) > li",
+  "headings": "h3, h2:-soup-contains('Variation'), h2:-soup-contains('For the'), h2:-soup-contains('egetables'), h2:-soup-contains('Ingredient') ~ h2:-soup-contains('Ingredient')",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.blog-post-content rte-formatter h2:-soup-contains('Ingredient') ~ h2 ~ :is(p, ol, ul, h3)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header div[class*='blog-post-title'] h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "rte-formatter h2:-soup-contains('Ingredient'):-soup-contains('(')"
+   ],
+   "strip": "^.*?\\(\\s*(?:for\\s+)?(?:approx\\.\\s*)?|\\)\\s*:?\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

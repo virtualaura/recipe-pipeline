@@ -1,0 +1,67 @@
+{
+ "domain": "allotment-garden.org",
+ "version": 1,
+ "notes": "WordPress without recipe plugin; JSON-LD on 0 of 105 pages. Recipe sits in div.post-entry: an element holding 'ingredients', then ul lists, then an element holding 'Method', then ol. Rows are limited to ul lists after the ingredients heading and before the Method heading, because the pastry navigation ul and the home page recent-post lists also sit in div.post-entry. No byline element: the only visible author is 'sent in by' / 'submitted by' text in the body; meta author 'Val' is not shown on the page. 'Photo:' and 'Image:' on 0 of 105 pages; 'Recipe from', 'Adapted from', 'adapted from' and 'Reprinted' on 0 of 105 pages.",
+ "ingredients": {
+  "scope": [
+   "div.post-entry"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p):-soup-contains('ngredients') ~ ul:not(:is(h2,h3,h4,h5,p):-soup-contains('Method') ~ ul):not(:has(> li:first-child a[href*='how-to-make-pastry-guide'])) > li",
+  "headings": "h3:-soup-contains('For '), h3:-soup-contains('Optional ingredients'), h3:-soup-contains('Basic ingredients'), strong:-soup-contains('For '), strong:-soup-contains('Optional ingredients'), strong:-soup-contains('Basic ingredients')"
+ },
+ "method": {
+  "css": [
+   "div.post-entry ol",
+   "div.post-entry :is(h2,h3,h4,h5,p):-soup-contains('Method') ~ ul:not(:has(> li:first-child a[href*='how-to-make-pastry-guide']))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-entry img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-entry img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.post-entry p:is(:-soup-contains('sent in by'), :-soup-contains('submitted by'), :-soup-contains('Submitted by'))"
+   ],
+   "strip": "^.*?(?:sent in by|[Ss]ubmitted by)\\s*:?\\s*",
+   "drop": "^our visitors",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-entry p:is(:-soup-contains('Serves '), :-soup-contains('serves '))"
+   ],
+   "strip": "^.*?[Ss]erves\\s+(?:about\\s+)?|(?<=\\d)(?!\\d|\\s*(?:-|–|to|or)\\s*\\d)\\D.*$",
+   "drop": "^\\D",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

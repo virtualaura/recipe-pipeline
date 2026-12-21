@@ -1,0 +1,48 @@
+{
+ "domain": "brainwellness.com",
+ "version": 1,
+ "notes": "WordPress MyCuisine theme, no JSON-LD, no recipe plugin (53 of 53 pages). Recipe body in div.entry.post. Ingredients: <table> rows on 46 of 53 pages (name cell then amount cell), with p headings such as 'Tomato Sauce:' between tables; 'INGREDIENTS: AMOUNT' column-header p is not a heading. Other layouts: ul > li (2 pages), plain p lines after 'INGREDIENTS FOR ...:' p headings up to the method ol (2 pages). Photos (wp-image) on 2 of 53 pages; none on the rest. Servings in h3 'YIELD:' on 18 of 50 recipe pages. Author: site name 'Brain Health Wellness', shown in the footer on every page. 3 listing/home pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.entry.post"
+  ],
+  "rows": "table tr, div.entry.post > ul > li, div.entry.post > p:-soup-contains('INGREDIENTS') ~ p:not(:-soup-contains('INGREDIENTS')):not(ol ~ p):not(:-soup-contains('METHOD')):not(:-soup-contains('METHOD') ~ p)",
+  "headings": "div.entry.post > p:-soup-contains(':'):not(:has(br)):not(:-soup-contains('AMOUNT')):not(:-soup-contains('Servings')):not(:-soup-contains('SERVINGS')):not(:-soup-contains('YIELD'))"
+ },
+ "method": {
+  "css": [
+   "div.entry.post"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.category-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.entry.post h3:-soup-contains('YIELD')"
+   ],
+   "strip": "^\\s*YIELD:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry.post img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

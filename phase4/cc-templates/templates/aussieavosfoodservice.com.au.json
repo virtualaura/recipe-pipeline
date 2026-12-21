@@ -1,0 +1,88 @@
+{
+ "domain": "aussieavosfoodservice.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 52 of 52 pages. div.rte.recipe-content holds h2 headings (Chef Notes, Ingredients, Preparation) each followed by div.sr; ingredient rows are li in the div.sr after the Ingredients h2, group headings are non-list children (p) of that div.sr. Chef in div.author.font-md as 'Name – Venue'; photo credit in div.credits.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content > h2:-soup-contains('Ingredients') + div.sr"
+  ],
+  "rows": "li, div.sr:not(:has(li)) > p",
+  "headings": "div.sr:has(li) > :not(ul):not(ol)",
+  "split_br": true,
+  "heading_regex": "^(For (?:the )?[^\\d–]+?):?$",
+  "row_strip": "^[–-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content > h2:-soup-contains('Preparation') + div.sr"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.cover-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author.font-md"
+   ],
+   "strip": "\\s*[–-]\\s*.*$"
+  },
+  "servings": {
+   "css": [
+    "div.meta:-soup-contains('Serves:')"
+   ],
+   "strip": "^.*Serves:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.hero-container div.image-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero-container div.image-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.credits"
+   ],
+   "strip": "^.*?\\bby\\s+",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.meta:is(:-soup-contains('Prep Time:'), :-soup-contains('Prep time:'))"
+   ],
+   "strip": "(?i)^.*Prep Time:\\s*|\\s*(?:Cook Time|Serves):.*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.meta:is(:-soup-contains('Cook Time:'), :-soup-contains('Cook time:'))"
+   ],
+   "strip": "(?i)^.*Cook Time:\\s*|\\s*Serves:.*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

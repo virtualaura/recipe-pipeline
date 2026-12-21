@@ -1,0 +1,49 @@
+{
+ "domain": "nyp.org",
+ "version": 1,
+ "notes": "Drupal/Cohesion pages, no JSON-LD on 78 of 78. 77 recipe pages plus the /nutrition listing (no rows). Recipe card sits in article section/div.o-section (o-section--first on most, plain o-section on some); 'Ingredients' heading is h3 or h2; group headings are h3 or h4 (Salsa/Salmon, Crema/Fish Tacos). Title in o-section h2, else article h1 with 'NYP-Nutrition-NYPBeHealthy Recipes-' prefix. Photo is an img under /sites/default/files/ on 71 of 77; og:image is a site logo. Author is a credit line ('From the Registered Dietitians and Chefs of NewYork-Presbyterian', 'Recipe prepared by Chef X', 'Brought to you by', 'Recipe by') on 55 of 77. Yield line 'Recipe Yield(s): N servings' on 75 of 77. No image credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "article .o-section:has(:is(h2,h3,h4):-soup-contains('Ingredients')):has(ul > li)"
+  ],
+  "rows": "ul > li",
+  "headings": ":is(h3,h4):not(:-soup-contains('Ingredients')):not(:-soup-contains('Directions'))"
+ },
+ "method": {
+  "css": [
+   "article .o-section ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article .o-section h2:not(:-soup-contains('Ingredients')):not(:-soup-contains('Directions')):not(:-soup-contains('Nutrition Facts'))",
+    "article h1"
+   ],
+   "strip": "^NYP-Nutrition-NYPBeHealthy Recipes-"
+  },
+  "image_url": {
+   "css": [
+    "article img[src*='/sites/default/files/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "article .o-section :is(p,div,h4,h5,h6,em,span):is(:-soup-contains('prepared by'),:-soup-contains('rought to you by'),:-soup-contains('Recipe by'),:-soup-contains('From the Registered Dietitians')):not(:has(:is(:-soup-contains('prepared by'),:-soup-contains('rought to you by'),:-soup-contains('Recipe by'),:-soup-contains('From the Registered Dietitians'))))"
+   ],
+   "strip": "^.*?(?:prepared by|[Bb]rought to you by|Recipe by|From)\\s+|\\.+\\s*$"
+  },
+  "servings": {
+   "css": [
+    "article .o-section :is(p,h3,h4,h5,h6,div,strong,span):-soup-contains('Yield'):not(:has(:-soup-contains('Yield')))"
+   ],
+   "strip": "^.*?Yields?\\s*:?\\s*|\\s*Serving Size.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

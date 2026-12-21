@@ -1,0 +1,77 @@
+{
+ "domain": "otwaypork.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, 104 pages, no JSON-LD, no recipe plugin. Ingredients are li in div.instructions div.ingredients; group headings are p or strong elements between the lists (Easy Gravy, To Serve, For the glaze). Method is div.method. Times and servings sit in the first div.meta; related-recipe cards repeat the same classes, so selectors anchor on div.container > div.details. div.credit is on 64 of 104 pages by marker count: Recipe by / Created by / Written by / a bare name go to author_name, Recipe courtesy of goes to recipe_source, and from/for after a name goes to recipe_source. No photo credit marker on 104 of 104 pages, no book or cookbook marker on 104 of 104 pages.",
+ "ingredients": {
+  "scope": [
+   "div.instructions div.ingredients"
+  ],
+  "rows": "li",
+  "headings": ":is(h3,h4,h5,h6,strong,b,p:not(:has(li)))"
+ },
+ "method": {
+  "css": [
+   "div.instructions div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.container > div.details h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.container > div.details figure img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.container > div.details figure img.wp-post-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.instructions div.credit:not(:-soup-contains('courtesy'))",
+    "div.instructions p:-soup-contains('This recipe by')"
+   ],
+   "strip": "^(?:Recipe by|Created by|Written by)\\s+|^This recipe by\\s+(?:pro chef and butcher\\s+)?|\\s+(?:from|for|showcases|turns)\\s.*$|\\s*\\(@[^)]*\\)|\\s*@\\s*\\S+$|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.instructions div.credit:-soup-contains('courtesy')",
+    "div.instructions div.credit:is(:-soup-contains(' from '), :-soup-contains(' for '))"
+   ],
+   "strip": "^Recipe courtesy of\\s+|^.*?\\s(?:from|for)\\s+|\\.\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.container > div.details span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.container > div.details div.specs:has(strong:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.container > div.details div.specs:has(strong:-soup-contains('Cook'))"
+   ],
+   "strip": "^Cook\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

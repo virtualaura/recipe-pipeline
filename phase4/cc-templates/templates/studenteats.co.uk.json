@@ -1,0 +1,67 @@
+{
+ "domain": "studenteats.co.uk",
+ "version": 1,
+ "notes": "WordPress recipe theme, no JSON-LD. Ingredients in div.inner-post-ingredients-wrapper ul.ingredients > li (span.name + amount/note). Servings in p.servings. Method in ol.instructions. Photo img.wp-post-image in figure.post-caption on 117 of 137 pages; 19 recipe pages have only an in-content img.wp-image-N. No visible author byline, category tag or image credit on 137 of 137 pages (markers rel=category, rel=tag, class=author, Posted by: 0). Category and cook time from microdata meta. 1 listing page (/recipes/leftovers/) gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.inner-post-ingredients-wrapper"
+  ],
+  "rows": "ul.ingredients > li"
+ },
+ "method": {
+  "css": [
+   "ol.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.servings"
+   ],
+   "strip": "^To make\\s+"
+  },
+  "image_url": {
+   "css": [
+    "figure.post-caption img.wp-post-image",
+    "div#single-content p img[class*='wp-image-']",
+    "div#single-content p img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.post-caption img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "meta[itemprop='recipeCategory']"
+   ],
+   "take": "content"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "meta[itemprop='cookTime']"
+   ],
+   "take": "content",
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|PT0M|PT0H0M)$"
+  }
+ }
+}

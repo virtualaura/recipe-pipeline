@@ -1,0 +1,77 @@
+{
+ "domain": "grocery247.pk",
+ "version": 1,
+ "notes": "Nuxt/Tailwind recipe pages, one layout on all 271 pages. Ingredients are li rows in the sticky 'Ingredients' card; method in the 'Instructions' card. Stats card row (div.grid-cols-2 > div.rounded-xl) holds Servings, Prep Time, Cook Time, Total Time, Difficulty. Recipe photo is an img from the gitlab _static_media host in the hero (div.relative img) on 44 of 271 pages; the other 222+ show a placeholder emoji, no photo. No visible author, image credit, source or book on sampled pages; author exists in no visible element.",
+ "ingredients": {
+  "scope": [
+   "div.sticky:has(h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.rounded-2xl:has(h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.relative img[src*='_static_media']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.relative img[src*='_static_media']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.grid-cols-2 > div.rounded-xl:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.grid-cols-2 > div.rounded-xl:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.grid-cols-2 > div.rounded-xl:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.grid-cols-2 > div.rounded-xl:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "domain": "bacchetteepomodoro.com",
+ "version": 1,
+ "notes": "WordPress (vilva theme), no recipe plugin; 57 saved pages, all with an 'Ingredienti' h2/h3/h4 heading followed by ul lists and a 'Preparazione' heading followed by numbered '1) ...' paragraphs. Group headings are h3/h4 siblings after 'Ingredienti' (e.g. 'Per il condimento' / 'Per la pasta'). Some pages carry a table-of-contents ul before the card, excluded by the sibling rule. Servings sit in the Ingredienti heading on 51 of 57 pages. Author is the site title. No image credit on 57 of 57 pages (count of 'Foto di'/'foto:'/'Photo' markers: no credit hits); no recipe source or book named.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content :has(> :is(h2,h3,h4):-soup-contains('Ingredienti'))",
+   "div.entry-content:has(> :is(h2,h3,h4):-soup-contains('Ingredienti'))"
+  ],
+  "rows": ":is(h2,h3,h4):-soup-contains('Ingredienti') ~ ul li",
+  "headings": ":is(h2,h3,h4):-soup-contains('Ingredienti') ~ :is(h3,h4,h5):not(:-soup-contains('Preparazione'))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(h2,h3,h4):-soup-contains('Preparazione') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.site-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(h2,h3,h4):-soup-contains('Ingredienti')"
+   ],
+   "strip": "^Ingredienti\\s*\\(?\\s*(?:per\\s+)?|\\)\\s*$",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.category"
+   ]
+  }
+ }
+}

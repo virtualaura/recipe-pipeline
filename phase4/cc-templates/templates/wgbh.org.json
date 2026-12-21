@@ -1,0 +1,97 @@
+{
+ "domain": "wgbh.org",
+ "version": 1,
+ "notes": "GBH Brightspot article pages, no JSON-LD recipe. Recipe body in div.articleBody: h3 'Serves..', h3 'INGREDIENTS', then ul lists or p blocks with br lines, group headings as p 'FOR THE X:', then h3 'TO PREPARE' or 'INSTRUCTIONS'. Lead photo img.Image, credit div.credit, byline div.name.byline.",
+ "ingredients": {
+  "scope": [
+   "div.articleBody"
+  ],
+  "rows": "h3:-soup-contains('INGREDIENTS') ~ p:not(h3:-soup-contains('INGREDIENTS') ~ h3 ~ p), h3:-soup-contains('INGREDIENTS') ~ ul:not(h3:-soup-contains('INGREDIENTS') ~ h3 ~ ul) > li",
+  "split_br": true,
+  "skip": "^(?:STEP\\s+[A-Z]+\\b|TO PREPARE\\b|INSTRUCTIONS\\b|DIRECTIONS\\b)",
+  "heading_regex": "^((?:FOR (?:THE )?)?[A-ZÀ-Ý0-9 ,'’&()-]+):?$"
+ },
+ "method": {
+  "css": [
+   "div.articleBody p:-soup-contains('STEP')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-1"
+   ],
+   "strip": "\\s+from\\s+(?=[A-Z])(?!.*\\sfrom\\s).*$"
+  },
+  "author_name": {
+   "css": [
+    "div.name.byline"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.articleBody h3:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-lead img.Image",
+    "img.Image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-lead img.Image",
+    "img.Image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.credit"
+   ],
+   "strip": "^Credit:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "h1.heading-1:-soup-contains(' from ')"
+   ],
+   "strip": "^.*\\sfrom\\s+(?=[A-Z])(?!.*\\sfrom\\s)",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

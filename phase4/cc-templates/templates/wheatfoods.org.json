@@ -1,0 +1,79 @@
+{
+ "domain": "wheatfoods.org",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 101 of 101 pages. Ingredients are p elements under h4 Ingredients in div.wfc-single-rp__desc, with br-separated or one-per-p rows. Sibling h4 sections Equipment, Nutrition and Further Details are not ingredients. Group headings are a strong-only p or a line ending in a colon. The listing page /recipes gives no rows (1 of 101).",
+ "ingredients": {
+  "scope": [
+   "div.wfc-single-rp__desc"
+  ],
+  "rows": "p:not(h4:is(:-soup-contains('Nutrition'), :-soup-contains('Equipment'), :-soup-contains('Further Details')) ~ p):not(:has(> strong:only-child):not(:has(br)))",
+  "headings": "h4, p:not(h4:is(:-soup-contains('Nutrition'), :-soup-contains('Equipment'), :-soup-contains('Further Details')) ~ p):has(> strong:only-child):not(:has(br))",
+  "split_br": true,
+  "heading_regex": "^(.{2,60}:|[^:]{2,60}\\(makes [^)]*\\))$",
+  "skip": "^(Equipment\\s|Per serving|Calories|Nutrition:|One serving|Amount per serving|% Daily|\\*The % Daily|\\*{0,2}Recipe provided|Adapted from)",
+  "skip_groups": "^(Equipment|Nutrition|Further Details)"
+ },
+ "method": {
+  "css": [
+   "div.wfc-single-rp__body div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.wfc-single-rp__desc p:-soup-contains('Chef:')"
+   ],
+   "strip": "^.*?Chef:\\s*|\\s*(Active Time|Total Time):.*$"
+  },
+  "servings": {
+   "css": [
+    "div.wfc-single-rp__pane p:-soup-contains('Servings')",
+    "div.wfc-single-rp__pane p:-soup-contains('Serves')",
+    "div.wfc-single-rp__pane p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?:Servings[^:]*:|Serves|Makes)\\s*|\\s*(?:Amount per serving|Calories).*$|\\.\\s*$",
+   "drop": "^.{60,}$|^[a-z]"
+  },
+  "total_time": {
+   "css": [
+    "div.wfc-single-rp__pane p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time:?\\s*|\\.?\\s*(?:Makes|Serves|Servings).*$|\\.\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.wfc-single-rp__pane p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time:?\\s*|\\.?\\s*(?:Cook Time|Total Time|Makes|Serves|Servings).*$|\\.\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.wfc-single-rp__pane p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:?\\s*|\\.?\\s*(?:Total Time|Makes|Serves|Servings).*$|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.wfc-single-rp__desc p:-soup-contains('Recipe provided')",
+    "div.wfc-single-rp__desc em:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?(?:Recipe provided to the Wheat Foods Council by|Adapted from a recipe developed by|Adapted from)\\s*|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

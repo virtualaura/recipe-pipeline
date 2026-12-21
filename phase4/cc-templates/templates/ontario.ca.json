@@ -1,0 +1,72 @@
+{
+ "domain": "ontario.ca",
+ "version": 1,
+ "notes": "Foodland Ontario recipe pages (Next.js, ontario.ca design system). Ingredients are li rows in div.recipe-ingredients-container, split over several ul blocks; group headings are p > strong ('Filling:'); some ingredient lines are a bare p ('Garnish: ...'). Times in div.recipe-times-container; author shown only as 'Foodland Ontario' in the site footer.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients-container"
+  ],
+  "rows": "li, p",
+  "heading_regex": "^([^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method-container",
+   "article ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-banner-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-times-inner:has(h2:-soup-contains('ield'), h2:-soup-contains('erves'), h2:-soup-contains('akes')) h3.recipe-times-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-times-inner:has(h2:-soup-contains('Preparation time')) h3.recipe-times-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-times-inner:has(h2:-soup-contains('Ready in')) h3.recipe-times-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-additional-times:is(:-soup-contains('Cooking Time'), :-soup-contains('Baking Time'), :-soup-contains('Grilling Time'), :-soup-contains('Roasting Time'))"
+   ],
+   "strip": "^.*?(?:Cooking|Baking|Grilling|Roasting) Time:\\s*|\\s*(?:;|\\b[A-Z][a-z]+ Time:).*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

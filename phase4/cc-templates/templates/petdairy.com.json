@@ -1,0 +1,72 @@
+{
+ "domain": "petdairy.com",
+ "version": 1,
+ "notes": "WordPress theme dfadairybrands. Ingredients in div.recipe-info-block with h4 'Ingredients', rows as p (some split at br) or li; group headings as p holding only strong, b or u, or as plain lines ending in a colon; method in the block with h4 'How to'. No JSON-LD on 102 of 102 pages. Attribution lines print at the end of the How to block: 'Courtesy of' on 6 of 102 pages, 'Recipe Created by' on 1 of 102.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(> :is(strong, b, u):only-child), p:has(> strong + strong):not(:has(> :not(strong)))",
+  "split_br": true,
+  "skip": "(?i)registered trademark|^Makes\\s+[\\d¼½¾⅓⅔]",
+  "heading_regex": "^(For\\s+the\\s+[^\\d:,]{1,50}?|[A-Z][^\\d:,]{1,50}?(?=:)):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('Created by')"
+   ],
+   "strip": "^.*?Created by:?\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) span.prep-value"
+   ],
+   "drop": "(?i)^(?:N/?A|none|-+)$"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep')) span.prep-value"
+   ],
+   "drop": "(?i)^(?:N/?A|none|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook')) span.prep-value"
+   ],
+   "drop": "(?i)^(?:N/?A|none|-+)$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('Courtesy of')"
+   ],
+   "strip": "^.*?Courtesy of:?\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

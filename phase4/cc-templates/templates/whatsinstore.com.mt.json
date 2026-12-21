@@ -1,0 +1,51 @@
+{
+ "domain": "whatsinstore.com.mt",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 483 of 483 pages. Title in h1.recipe-title; ingredients in div.ingredients-content as ul > li on most pages, div.field__item on 12, one <p> with <br> and bullets on 4; 'X:' / 'For the X:' lines are group headings. Recipe photo is the CSS background of section.recipe-details on 481 of 483 (empty url('') on 2; no <img>, so no alt). Header items are icon + value without text labels: first is servings, the two times are unlabeled and not taken. No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-content"
+  ],
+  "rows": "li, p:not(li p), div.field__item",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-–]\\s*",
+  "heading_regex": "^(?:For (?:the )?)?([A-Za-z][A-Za-z &'/-]{1,40}):\\s*$",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.method-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-details[style*='wp-content/uploads']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\('|'\\).*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.details-box div.item:nth-of-type(1) div.item-text"
+   ]
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

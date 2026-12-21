@@ -1,0 +1,61 @@
+{
+ "domain": "cuartoymita.net",
+ "version": 1,
+ "notes": "WordPress Bridge theme (WPBakery), no JSON-LD. Ingredients in the div.q_list that follows the h2 INGREDIENTES block (136 of 137 pages carry h2 INGREDIENTES and h2 TRUCOS Y CONSEJOS); a second div.q_list after h2 TRUCOS Y CONSEJOS holds tips and is excluded. Rows are li, plus plain p lines under a strong heading (salmon-a-la-plancha 'Para decorar'). Group headings are strong elements. Servings only as a list heading ('Para cuatro raciones', 'personas', 'comensales') on a few pages. Author in .post_author ('por Ángela Gallego', 137 of 137 pages). No image credit or times printed. Title h2.entry_title carries a date prefix ('18 Mar ').",
+ "ingredients": {
+  "scope": [
+   "div.wpb_text_column:has(h2:-soup-contains('INGREDIENTES')) ~ div.q_list:not(div.wpb_text_column:has(h2:-soup-contains('TRUCOS')) ~ div.q_list)"
+  ],
+  "rows": "li, strong:not(li strong), p:not(:has(strong))",
+  "headings": "strong:not(li strong)"
+ },
+ "method": {
+  "css": [
+   "div.wpb_wrapper ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.entry_title"
+   ],
+   "strip": "^\\d{1,2}\\s+\\S{3}\\s+|\\.\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post_image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post_image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wpb_text_column:has(h2:-soup-contains('INGREDIENTES')) ~ div.q_list strong:is(:-soup-contains('raciones'), :-soup-contains('personas'), :-soup-contains('comensales'))"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".post_author a",
+    ".post_author"
+   ],
+   "strip": "^por\\s+"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post_info a[rel~='category']"
+   ],
+   "many": true
+  }
+ }
+}

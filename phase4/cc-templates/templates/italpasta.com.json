@@ -1,0 +1,99 @@
+{
+ "domain": "italpasta.com",
+ "version": 1,
+ "notes": "italpasta.com: WPRM card (template italpasta-recipe-2023) on 209 of 209 English pages; English and French recipes. Rows li.wprm-recipe-ingredient, groups h4.wprm-recipe-group-name. Name in h1.wprm-recipe-name (a span copy sits in breadcrumbs). Author: span.wprm-recipe-author ('Recipe By: Shahir Massoud') on some pages; meta author 'cundari' is a site account not shown. Times in span.wprm-recipe-details.wprm-recipe-prep_time / cook_time. Servings span.wprm-recipe-servings. Author span on 18 of 205 recipe pages; on 3 it holds a book notice ('Excerpted from My Cypriot Table by Irene Matys. Copyright ... Photographs by Irene Matys ...', French 'Extrait de ... par ...'), split into author_name, recipe_book and image_credit. Image .wprm-recipe-image img on 205 of 205. 4 of 209 pages are product pages with no recipe card (no rows).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wprm-recipe-name",
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ],
+   "strip": "^(?:Excerpted from|Extrait de)\\s.*?\\s(?:by|par)\\s+|\\.\\s+(?:Copyright|Droit).*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "span.wprm-recipe-author:-soup-contains('Excerpted from'), span.wprm-recipe-author:-soup-contains('Extrait de')"
+   ],
+   "strip": "^(?:Excerpted from|Extrait de)\\s+|\\s+(?:by|par)\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "span.wprm-recipe-author:-soup-contains('Photograph')"
+   ],
+   "strip": "^.*?Photograph(?:s|ies)\\s+(?:by|par)\\s+|\\.\\s.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

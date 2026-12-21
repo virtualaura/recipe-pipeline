@@ -1,0 +1,70 @@
+{
+ "domain": "joyfulcook.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe card div#recipe-section.recipe-card: h4 group headings, ul.ingredients-list li rows, ul.recipe-meta li times and Serving Size.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card"
+  ],
+  "rows": "ul.ingredients-list li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-card ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title",
+    "h2.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.joyful-cook-text h2"
+   ],
+   "strip": "^\\s*HI,?\\s+I[’']M\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-card ul.recipe-meta li:-soup-contains('Serving')"
+   ],
+   "strip": "^\\s*Serving Size\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card ul.recipe-meta li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card ul.recipe-meta li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-card ul.recipe-meta li:-soup-contains('Marinate')"
+   ],
+   "strip": "^\\s*Marinate\\s*:\\s*",
+   "drop": "^(?:None|N/?A|0)$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-card img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-card img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

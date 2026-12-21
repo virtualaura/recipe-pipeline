@@ -1,0 +1,55 @@
+{
+ "domain": "euroclassicbakery.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, no recipe plugin. ul.ingredients-list inside div.recipe-content on 59 of 59 pages: one list, names only, no amounts, no group headings (probe on 5 pages: 1 list, no nested ul, no h4). Method is the h3 'Tips' block of p/ul under the list; its numbered step titles ('1. Make the Custard') trigger amount_after, and its sub-lists name foods the card omits (featured bread, salt and pepper). 'Time to Prepare' in ul.list on 59 of 59 pages; no author, servings or photo credit on 59 of 59 pages (count). Main photo is div.recipe-image-holder img without class recipe-tag (the recipe-tag image is the product badge). Category is the 3rd breadcrumb item when the breadcrumb has 4 items.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content ul.ingredients-list"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content > p",
+   "div.recipe-content > ul:not(.list):not(.ingredients-list)",
+   "div.recipe-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image-holder > img:not(.recipe-tag)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-content ul.list li:-soup-contains('Time to Prepare')"
+   ],
+   "strip": "^\\s*Time to Prepare\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.breadcumb li:nth-of-type(3):not(:last-child)"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

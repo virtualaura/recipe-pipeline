@@ -1,0 +1,50 @@
+{
+ "domain": "growingchefsontario.ca",
+ "version": 1,
+ "notes": "Craft CMS site, no JSON-LD on 185 of 185 pages. Ingredients are span.block rows in section.list--ingredients inside div.entry--recipe; a second print copy of the card outside div.entry--recipe is excluded to avoid duplicate rows. No group headings inside the ingredient card on sampled pages (strawberry-shortcakes runs scone and topping rows together). Hero picture holds the recipe photo; 69 of 185 pages use one shared banner file heroes/Screen-Shot-2022-04-14-at-10..., treated as no recipe photo. og:image is a listing teaser, not shown on the page. No author, servings, times or image credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry--recipe section.list--ingredients"
+  ],
+  "rows": "span.block"
+ },
+ "method": {
+  "css": [
+   "div.entry--recipe section.content--article div.prose"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "div.entry--recipe picture.isFilled img:not([data-src*='Screen-Shot-2022-04-14'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry--recipe picture.isFilled img[alt]:not([alt='']):not([data-src*='Screen-Shot-2022-04-14'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

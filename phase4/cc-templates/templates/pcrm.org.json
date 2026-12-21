@@ -1,0 +1,74 @@
+{
+ "domain": "pcrm.org",
+ "version": 1,
+ "notes": "Drupal recipe pages under /good-nutrition/plant-based-diets/recipes/ and /es/recetas/. 89 of 94 saved pages have a flat ingredient list with no group headings (0 of 74 unique pages probed have h3, h4 or a non-li row in the list). 5 pages have no recipe card: 4 blog posts or articles and the recipes listing. No times printed. lemon-kale-rice has no photo. The page prints author and book in one p.article-billboard__authors, labelled Source:; absent on 20 of 89 pages.",
+ "ingredients": {
+  "scope": [
+   "div.l-wrap--narrow:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.l-wrap--narrow:has(> h2:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-billboard__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.article-billboard__authors"
+   ],
+   "strip": "^\\s*(?:Source:\\s*)+(?:Adapted from\\s+)?(?:[^;]*?\\s+by\\s+)?|(?<=;\\s)recipe by\\s+|,?\\s+from\\s+(?:her\\s+book\\s+)?.*$"
+  },
+  "servings": {
+   "css": [
+    "p.article-billboard__subtitle"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.figure__img.u-mb2"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.figure__img.u-mb2"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "p.article-billboard__authors:is(:-soup-contains('; recipe by'), :-soup-contains('Cookbook'), :-soup-contains('Healthy Eating for Life'), :-soup-contains('Handbook'), :-soup-contains('The Power Foods Diet'), :-soup-contains('from her'))"
+   ],
+   "strip": "^\\s*(?:Source:\\s*)+(?:Adapted from\\s+)?(?:.*?\\sfrom\\s+(?:her\\s+(?:book|cookbook)\\s*,?\\s*)?)?|,?\\s+by\\s+.*$"
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

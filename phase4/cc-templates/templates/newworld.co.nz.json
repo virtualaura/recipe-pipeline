@@ -1,0 +1,66 @@
+{
+ "domain": "newworld.co.nz",
+ "version": 1,
+ "notes": "New World (Foodstuffs NZ) recipe pages with schema.org microdata, no JSON-LD. Ingredients are li[itemprop=recipeIngredient] in one ul per page; group headings, where present, are rows ending in a colon ('Patties:', 'To Serve:'), tagged by heading_regex. Serves and times sit in visible spans beside meta itemprop recipeYield/prepTime/cookTime; prep and cook share one span split by '|'. Author is a visible itemprop=author line ('Recipe by: ...') on 23 of 146 tried pages, absent on the rest. No image credit shown. Hero photo is figure img[itemprop=image] on 146 of 146 recipe pages. Listing pages (e.g. /recipes/easter-desserts, /recipes/mealplanner) give no rows: 4 of 150 tried.",
+ "ingredients": {
+  "scope": [
+   "div:has(> ul > li[itemprop=recipeIngredient])",
+   "ul:has(> li[itemprop=recipeIngredient])"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "heading_regex": "^\\s*((?:For the |To )?[A-Za-z][A-Za-z &'’-]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "*:has(> li[itemprop=recipeInstructions])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "[itemprop=author]"
+   ],
+   "strip": "^Recipe by:\\s*"
+  },
+  "servings": {
+   "css": [
+    "*:has(> [itemprop=recipeYield])"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "*:has(> [itemprop=prepTime]) span:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep time:?\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> [itemprop=prepTime]) span:-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*Cooking time:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure img[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "domain": "eating-better.org",
+ "version": 1,
+ "notes": "Custom ProcessWire site, no JSON-LD, no author shown on 56 of 56 pages. Recipe name in h2.eb-title; hero photo in div.hero img. Ingredients are ul lists in div#content-main after an h2/h3 'Ingredients' (or 'INGREDIENTS', kitchari) and before h2/h3 'Method'; some pages repeat the Ingredients/Method pair for a second component (golden-nuggets ketchup). Group headings are p elements between the lists or p>strong before a section. Pages without ul put ingredients one per p (chickpea-tuna-sandwich) or in one p split at br (pinnis). Servings printed on 4 pages as 'Serves 4' in a p. Photo credits and recipe origins are free-text notes at the end of a handful of pages. /recipes/ is a listing page with no rows.",
+ "ingredients": {
+  "scope": [
+   "div#content-main"
+  ],
+  "rows": ":is(h2, h3, h4):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ ul:not(:is(h2, h3, h4):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ ul) > li, :is(h2, h3, h4):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ :is(h2, h3, h4):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ ul:not(:is(h2, h3, h4):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ :is(h2, h3, h4):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ :is(h2, h3, h4):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ ul) > li, :scope:not(:has(> ul)) > :is(h2, h3, h4):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ p:not(:is(h2, h3, h4):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ p)",
+  "headings": ":scope:has(> ul) > :is(h2, h3, h4):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ :is(p, h3, h4):not(:is(h2, h3, h4):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ *):not(:-soup-contains('Method')):not(:-soup-contains('METHOD')):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Serves')), :scope:has(> ul) > p:has(> strong):not(:-soup-contains('Serves'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div#content-main > :is(h2, h3, h4):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.eb-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero img",
+    "meta[name='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#content-main :-soup-contains('Serves'):not(:has(*:-soup-contains('Serves')))"
+   ],
+   "strip": "^\\(?\\s*Serves\\s*:?\\s*|\\s*\\)\\s*$"
+  },
+  "image_credit": {
+   "css": [
+    "div#content-main p:is(:-soup-contains('Photo credit'), :-soup-contains('Photography by'), :-soup-contains('Photo (c)'))"
+   ],
+   "strip": "^.*?(?:Photo credit|Photography by|Photo \\(c\\))\\s*:?\\s*|\\s+and recipe by.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div#content-main p:is(:-soup-contains('Recipe (c)'), :-soup-contains('Recipe by'), :-soup-contains('recipe by'), :-soup-contains('Recipe and photo from'), :-soup-contains('recipe card from'))"
+   ],
+   "strip": "^.*?(?:Recipe and photo from|[Rr]ecipe by|Recipe \\(c\\)|recipe card from)\\s*|(?:\\.|\\s+here\\b).*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div#content-main p:-soup-contains('Taken from') > em",
+    "div#content-main p:-soup-contains('new book') > a:first-of-type"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

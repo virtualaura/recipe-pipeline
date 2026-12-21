@@ -1,0 +1,70 @@
+{
+ "domain": "lusterdust.com",
+ "version": 1,
+ "notes": "Custom WordPress theme with an ldce recipe card: div.ldce-recipe-meta (Prep, Cook, Servings, Difficulty), div.ldce-ingredient-list > ul.ldce-ingredients > li.ldce-ingredient-item (one 'Ingredients' title, no group headings on sampled pages), div.ldce-step method steps. 50 of 51 saved pages carry the card; the other is a product page. cranberry-glitter-punch carries two sibling div.entry-content blocks (two versions of the same recipe, each with its own h1); only the first block is read. No visible author byline (the only 'Luster Dust' text is product links inside rows); featured image in div.ld-post-featured-image.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content:not(div.entry-content ~ div.entry-content) div.ldce-ingredient-list"
+  ],
+  "rows": "li.ldce-ingredient-item"
+ },
+ "method": {
+  "css": [
+   "div.entry-content:not(div.entry-content ~ div.entry-content) div.ldce-step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.ld-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.ld-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content:not(div.entry-content ~ div.entry-content) div.ldce-meta-item:has(span.ldce-meta-label:-soup-contains('Servings')) span.ldce-meta-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content:not(div.entry-content ~ div.entry-content) div.ldce-meta-item:has(span.ldce-meta-label:-soup-contains('Prep')) span.ldce-meta-value"
+   ],
+   "drop": "^0\\s*min"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content:not(div.entry-content ~ div.entry-content) div.ldce-meta-item:has(span.ldce-meta-label:-soup-contains('Cook')) span.ldce-meta-value"
+   ],
+   "drop": "^0\\s*min"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

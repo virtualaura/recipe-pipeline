@@ -1,0 +1,85 @@
+{
+ "domain": "plantbasedhealthprofessionals.com",
+ "version": 1,
+ "notes": "Divi builder pages, no JSON-LD, 97 pages. Three layouts: ingredient list in the et_pb_row after the row holding h2 Ingredients; in the same column as h2 Ingredients; or in the et_pb_row_inner after the inner row holding h2 Ingredients. No marker 'Photo', 'Credit', 'Recipe from' or 'Adapted from' on any of 97 pages.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_row:has(h2:-soup-contains('Ingredients')) + div.et_pb_row",
+   "div.et_pb_column:has(> div.et_pb_module > div.et_pb_text_inner > h2:-soup-contains('Ingredients')):has(li)",
+   "div.et_pb_row_inner:has(h2:-soup-contains('Ingredients')) + div.et_pb_row_inner"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, p:not(:-soup-contains('. ')):not(:-soup-contains('Makes '))"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_row:has(h2:-soup-contains('Step by Step')) + div.et_pb_row",
+   "div.et_pb_column:has(> div.et_pb_module > div.et_pb_text_inner > h2:-soup-contains('Step by Step')):has(li)",
+   "div.et_pb_row_inner:has(h2:-soup-contains('Step by Step')) + div.et_pb_row_inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.et_pb_text_inner > h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.et_pb_module:has(> div.et_pb_text_inner > h1) + div.et_pb_module:is(:-soup-contains('by '), :-soup-contains('By'), :-soup-contains('rom '), :-soup-contains('From:'), :-soup-contains('Karen Lee'), :-soup-contains('Therapist'))"
+   ],
+   "strip": "(?s)^[\\s​]*(?:with\\b.*?\\bby\\s+|[^!]*!\\s*By\\s+|From\\s+(?:A Kitchen Fairytale|Living PCOS Free)\\s+[Bb]y\\s+|From\\s+Plant Milk Power.*?\\bby\\s+|(?:Recipe\\s+)?[Bb]y\\s+|[Ff]rom:?\\s+(?:registered family nutritionist\\s+)?)?|(?:,|\\s+[–-]\\s|\\.\\s+(?:[a-z]|You|Instagram)|\\s+(?:www\\.|https?:|W:|Website|Instagram|Facebook|Nutritional Therapist|You can|For more|Skill level|linkedin|The Vegan|\\*)).*$",
+   "drop": "^(?:This |EQUIPMENT|Excellent)",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_text_inner:has(> h4:-soup-contains('Serves'))",
+    "div.et_pb_text_inner:has(> h4:-soup-contains('Makes'))",
+    "div.et_pb_text_inner:has(> h4:-soup-contains('Portions'))",
+    "div.et_pb_text_inner > :is(h3,h4,h5,p):is(:-soup-contains('Makes'), :-soup-contains('Serves'))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.et_pb_text_inner > h4:-soup-contains('Time') + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_pb_image img"
+   ],
+   "take": "attr:alt",
+   "drop": "^Chickpea spinach curry recipe$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.et_pb_module:has(> div.et_pb_text_inner > h1) + div.et_pb_module:is(:-soup-contains('From A Kitchen Fairytale'), :-soup-contains('Plant Milk Power'), :-soup-contains('From Living PCOS Free'))"
+   ],
+   "strip": "(?s)^From\\s+|(?:\\s+[Bb]y\\s.*|:.*)$"
+  },
+  "meal_type": {
+   "css": [
+    "div.et_pb_text_inner > h4:-soup-contains('Good for') + *"
+   ]
+  }
+ }
+}

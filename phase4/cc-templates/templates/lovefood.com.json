@@ -1,0 +1,78 @@
+{
+ "domain": "lovefood.com",
+ "version": 2,
+ "notes": "Site-own layout, no JSON-LD (0 of 2215). Recipe pages have h1.post__title, an Ingredients column div.layout__item with h3 'Ingredients', group headings as direct <strong> children of that column, and per group three consecutive lists: visible metric ul, then two ul.u-visuallyhidden (imperial, cups) with the same foods. Rows take the last list of each run (ul:not(:has(+ ul))) so no duplicate amount lists follow the last row; units are imperial/cups as a result. Details column holds Cuisine, Recipe Type, Preparation Time, Cooking Time, Serves. Author = div.author-bio__date in the header (chef name shown on page). Main photo img.imagezoom__img on 2071 of 2215 pages; 108 recipe pages have none (video only). No photo credit on sampled pages. 24 'Latest' listing pages and 12 Lovemoney error pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "article.post div.post__body div.layout__item:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul:not(:has(+ ul)) > li",
+  "headings": "div.layout__item > strong"
+ },
+ "method": {
+  "css": [
+   "article.post div.content__step-by-step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post__header div.author-bio__date"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.post__body li:has(> strong:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.post__body li:has(> strong:-soup-contains('Preparation Time'))"
+   ],
+   "strip": "^\\s*Preparation Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.post__body li:has(> strong:-soup-contains('Cooking Time'))"
+   ],
+   "strip": "^\\s*Cooking Time:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.post__body li:has(> strong:-soup-contains('Cuisine'))"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.post__body li:has(> strong:-soup-contains('Recipe Type'))"
+   ],
+   "strip": "^\\s*Recipe Type:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post__body img.imagezoom__img",
+    "meta[name=\"og:image\"]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post__body img.imagezoom__img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

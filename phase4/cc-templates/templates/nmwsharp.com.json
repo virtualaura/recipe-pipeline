@@ -1,0 +1,72 @@
+{
+ "domain": "nmwsharp.com",
+ "version": 1,
+ "notes": "Static blog, 86 pages, no JSON-LD; no <img> on 86 of 86 pages. Ingredients are ul > li between h2 Ingredients and the next h2; group headings are h3, h4 or a p directly before a ul. Author is printed only in the footer (By Nick Sharp), no byline in the article. Servings, times and sources are sentences in the intro paragraphs, on few pages.",
+ "ingredients": {
+  "scope": [
+   "div.article-body"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:not(:-soup-contains('Ingredients')) ~ ul) > li",
+  "headings": "h2:-soup-contains('Ingredients') ~ :is(h3, h4, p:has(+ ul)):not(h2:not(:-soup-contains('Ingredients')) ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.article-body > h2:not(:-soup-contains('Ingredients')) ~ *",
+   "div.article-body > h2 ~ h2 ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-title"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "footer.site"
+   ],
+   "strip": "^\\s*By\\s+|\\s*\\.[\\s\\S]*$"
+  },
+  "servings": {
+   "css": [
+    "div.article-body > p:not(h2 ~ p):is(:-soup-contains('Makes '), :-soup-contains('servings'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:Makes |\\()|\\)?\\.(?:\\s[\\s\\S]*)?$|\\)$",
+   "drop": "^(?!~?(?:about )?\\d)"
+  },
+  "total_time": {
+   "css": [
+    "div.article-body > p:not(h2 ~ p):-soup-contains('Total time')"
+   ],
+   "strip": "^.*?Total time:\\s*|\\.(?:\\s.*)?$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.article-body > p:not(h2 ~ p):is(:-soup-contains('dapted from'), :-soup-contains('Modified from'))",
+    "h3:-soup-contains('Original from') ~ p",
+    "div.article-body > p:-soup-contains('ecipe originally from')"
+   ],
+   "strip": "^.*?dapted from:?\\s*(?:the excellent\\s+)?|^.*?ecipe originally from\\s+|^.*\\bcookbook by\\s+|,\\s*which.*$|\\s+recipe\\.?$|[.!](?:\\s.*)?$",
+   "drop": "^here$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.article-body > p:not(h2 ~ p):-soup-contains('cookbook')"
+   ],
+   "strip": "^.*?“|”.*$"
+  }
+ }
+}

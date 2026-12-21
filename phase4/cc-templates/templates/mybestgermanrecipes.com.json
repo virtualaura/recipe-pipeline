@@ -1,0 +1,62 @@
+{
+ "domain": "mybestgermanrecipes.com",
+ "version": 1,
+ "notes": "WordPress post, no JSON-LD on 91 of 91 pages. Ingredients are p elements with br lines after an h2 'Ingredients ...' and before an h2 'Cooking/Baking Instructions ...' (Directions on 2 pages). 78 of 91 pages have the Ingredients h2; 13 are listings or articles and give no rows. Servings printed on 1 of 91 pages. Photo credit is a nameless link on 3 of 91 pages, so image_credit is declared not shown.",
+ "ingredients": {
+  "scope": [
+   "div.article"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ p:not(h2:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p)",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?[^\\d,]{1,40})|Top Layer|[A-Z][A-Z &]{2,30}):?$",
+  "skip": "^[–—-].*[–—-]\\s*$|^\\(\\d+(?:-\\d+)?\\s*Servings\\)$|^Great Baking Mix|^—-> See ingredients|^\\d\\.\\s+(?:Ingredients\\s+)?[A-Z][\\w ]*Salad$"
+ },
+ "method": {
+  "css": [
+   "h2:is(:-soup-contains('Instructions'), :-soup-contains('Directions')) ~ p:not(:-soup-contains('Contains Red Cabbage'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.feature-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.feature-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.post-author a[rel='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.article h2:-soup-contains('Ingredients') + p:-soup-contains('Servings)')"
+   ],
+   "strip": "^\\(|\\s*Servings\\).*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-meta a[rel='category tag']"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "domain": "diyadulation.com",
+ "version": 1,
+ "notes": "Two layouts in 56 saved pages: 30 with a Mediavine Create card (div.mv-create-ingredients, li rows, h3 sub-groups; times, category, yield on 15) and 26 older posts without a card, where an Ingredients h1/h2/h3 heading in div.entry-content is followed by ul li rows, then Step N headings (24 pages), Tools (1) and More Ideas You'll Love related-post lists (skipped as groups). Author Marie shown in the byline on 56/56. Older posts lead with an FB- text-overlay collage and include images from other blogs; the image is taken from own uploads without FB-. No photo credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "li",
+  "headings": ":is(h1, h2, h3, h4):not(.mv-create-ingredients-title)",
+  "skip_groups": "^\\s*(Tools?|Supplies|Equipment|Step\\b|Instructions|Directions|Subscribe|More Ideas)"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mv-create-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.mv-create-image-container img",
+    "img.mv-create-image",
+    "div.entry-content img[class*='wp-image'][src*='diyadulation.com/wp-content/uploads']:not([src*='/FB-'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.mv-create-image-container img",
+    "img.mv-create-image",
+    "div.entry-content img[class*='wp-image'][src*='diyadulation.com/wp-content/uploads']:not([src*='/FB-'])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  }
+ }
+}

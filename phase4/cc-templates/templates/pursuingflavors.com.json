@@ -1,0 +1,65 @@
+{
+ "domain": "pursuingflavors.com",
+ "version": 1,
+ "notes": "Nuxt site (Strapi assets). Ingredients are li under div.col-span-4 > ul after an 'Ingredients' h2; a 'Cookware' block and on 20 of 183 pages a 'Steps' block follow in the same column. Method text is not in the saved HTML on the other pages (div.col-span-8 empty). Prep/total time and 'Serves: N' sit in p.text-xs under the h1. Recipe photo is img.mx-auto from strapi-assets in div.grid-cols-2. No author, credit or source printed. 5 /recipes/type/ listing pages carry no col-span-4.",
+ "ingredients": {
+  "scope": [
+   "article div.col-span-4"
+  ],
+  "rows": ":scope > ul > li",
+  "heading_regex": "^For the (.+?):?$"
+ },
+ "method": {
+  "css": [
+   "article div.col-span-4 > :-soup-contains('Steps')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.text-xs span:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p.text-xs:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*|\\s*·.*$|\\s*Serves.*$"
+  },
+  "total_time": {
+   "css": [
+    "p.text-xs:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time\\s*|\\s*Serves.*$"
+  },
+  "image_url": {
+   "css": [
+    "article div.grid-cols-2 img[src*='strapi-assets']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

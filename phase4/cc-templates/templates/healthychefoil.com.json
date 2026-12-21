@@ -1,0 +1,46 @@
+{
+ "domain": "healthychefoil.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe name in h2.topic (h1 is the section label 'Special Recipes'). Ingredients are li in div.ingredients ul.fa-ul; method in the sibling div.col-12.col-lg-8. Main photo is the first img under section.wrapper div.col (uploaded/recipe); related recipes are a.overlay thumbs. Author shown only in meta author (jaizogo.com, the web agency), not captured. Servings only as a first ingredient li 'Serving for N people' on 11 of 211 pages. 44 of 211 pages embed a video (iframe) and show no recipe photo. No group headings in the markup (0 of 211 li strong/b).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "skip": "^\\s*Serving for\\s+\\d+(?:\\s*-\\s*\\d+)?\\s+(?:people|persons?)\\s*\\.?\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.wrapper div.col-12.col-lg-8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.topic"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.wrapper div.col > div > img[src*='/uploaded/recipe/']",
+    "div.col > div > img[src*='/uploaded/recipe/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredients li:-soup-contains('Serving for')"
+   ],
+   "strip": "^\\s*Serving for\\s+|\\s*\\.\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

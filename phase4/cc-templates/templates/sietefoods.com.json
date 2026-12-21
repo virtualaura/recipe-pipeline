@@ -1,0 +1,73 @@
+{
+ "domain": "sietefoods.com",
+ "version": 1,
+ "notes": "Sanity/Next.js site, no recipe plugin, JSON-LD on 3 of 181 pages. The recipe card is duplicated inside div.print:block; ingredients are ingredient-checkbox elements, one per li, no group headings on 5 of 5 probed pages. Servings and Cook Time are 'Label: value' spans (servings filled on 174 of 180 recipe pages by try); no Prep Time or Total Time on 181 of 181. Photo is og:image (the print block image is a product shot). No byline; 'Recipe from X' on 5 of 181 pages, a '- Name' sign-off in the intro on a few. No image credits.",
+ "ingredients": {
+  "scope": [
+   "div.print\\:block"
+  ],
+  "rows": "ingredient-checkbox span.ingredient-wrapper"
+ },
+ "method": {
+  "css": [
+   "div.print\\:block ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.print\\:block h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[name='og:image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.mb-6.text-base.text-gray-800 p:-soup-contains('- ')"
+   ],
+   "drop": "^.{60,}$",
+   "strip": "^\\s*-\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.print\\:block span:-soup-contains('Servings:')",
+    "span:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.print\\:block span:-soup-contains('Cook Time:')",
+    "span:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.mb-6.text-base.text-gray-800 p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^.*?Recipe from\\s+|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

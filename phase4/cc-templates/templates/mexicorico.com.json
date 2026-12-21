@@ -1,0 +1,53 @@
+{
+ "domain": "mexicorico.com",
+ "version": 1,
+ "notes": "HubSpot site, no JSON-LD on 150 of 150 pages. Two layouts: hsrecipe card (section.custom-ingredients, ~133 pages; rows are li, p or <br>-separated text in div.hsrecipe-widget-container; photo is a CSS background-image on div.hsrecipe-carousel-image) and blog post (h1.blog-post__title, ~13 pages; rows under h4 Ingredients; photo in div.blog-header__inner img, not captured because image_url has one take). No servings label on either layout; no image credit seen. 4 of 150 sampled pages are listings or non-recipe pages with no rows.",
+ "ingredients": {
+  "scope": [
+   "section.hsrecipe-section.custom-ingredients",
+   "div:has(> h4:-soup-contains('Ingredients')):not(:has(div.hsrecipe-widget-container))"
+  ],
+  "rows": "div.hsrecipe-widget-container:not(:has(h4, div.hsrecipe-widget-container, a.hsrecipe-button, a[href*='print'])):not(:-soup-contains('Print recipe')), h4:-soup-contains('Ingredients') + * > * > *",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "section.hsrecipe-section:-soup-contains('Directions')",
+   "section:-soup-contains('Step 1'):not(:has(section:-soup-contains('Step 1')))",
+   "section:has(ol li):not(:has(section ol li))",
+   "h4:-soup-contains('Directions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1.blog-post__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name",
+    "span.meta-author"
+   ],
+   "strip": "\\s*:\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.hsrecipe-carousel-image[style*='url(']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.hhs-flexi-card:-soup-contains('Total Cook Time')"
+   ],
+   "strip": "\\s*Total Cook Time.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

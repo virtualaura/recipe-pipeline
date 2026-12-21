@@ -1,0 +1,99 @@
+{
+ "domain": "glassmonocle.com",
+ "version": 1,
+ "notes": "glassmonocle.com: WP Recipe Maker (WPRM) card on 73 of 73 pages. Rows li.wprm-recipe-ingredient inside div.wprm-recipe-ingredients-container; group headings .wprm-recipe-group-name (simple-gooey-butter-cake, burgers, mediterranean-bean-salad); instruction groups share the class, so headings are scoped to the ingredients container. No .wprm-recipe-name on 8 of 8 probed pages; name from h1.entry-title. Author printed in the byline span.author.vcard (Seth Jovian on 8 of 8). Recipe photo .wprm-recipe-image img on 7 of 8 probed; simple-gooey-butter-cake has none. Notes block names the source as 'Adapted from X.' on 6 of 8.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-custom_time) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-notes > :first-child:-soup-contains('dapted from')",
+    ".wprm-recipe-notes > :first-child:-soup-contains('From ')"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|From)\\s+|\\.\\s+\\S.*$|,\\s+in\\s.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "domain": "michiganwinecountry.com",
+ "version": 1,
+ "notes": "Newspaper (tagDiv) WordPress, no JSON-LD on 110 of 110 pages; recipe is free text in div.td-post-content. Two ingredient layouts: a p with <b>Ingredients</b> and <br> lines (78 pages), or ul li lists, sometimes nested in li wrappers (panna cotta). Extra sections are later p with br before the Instructions/Directions p. Component headings are p > em before an Ingredients p (panna cotta). Photo on 34 of 110 pages (og:image count); credit in figcaption 'Photo by/courtesy of'. Servings printed on about 8 of 109 pages. Byline div.td-post-author-name is the site or staff account. Source is a leading 'From ...' italic p (about 70 pages).",
+ "ingredients": {
+  "scope": [
+   "div.td-post-content"
+  ],
+  "rows": "p:-soup-contains('Ingredients'):not(:has(ul)), p:-soup-contains('Ingredients') ~ p:has(br):not(:is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Preparation'),:-soup-contains('Method'))):not(:is(p:-soup-contains('Instructions'),p:-soup-contains('Directions'),p:-soup-contains('Preparation'),p:-soup-contains('Method')) ~ p), li:not(:has(li)):not(ol li)",
+  "headings": "p:not(:has(br)):has(> :is(em,i):only-child):has(+ p:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.td-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.td-post-author-name a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.td-post-content p:has(> :is(strong,b):-soup-contains('Servings')):not(:has(br))",
+    "div.td-post-content p:-soup-contains('Yield:'):not(:has(br))"
+   ],
+   "strip": "^\\s*(?:Servings|Yield)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.td-post-featured-image img",
+    "div.td-post-content img[src*='/wp-content/uploads/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.td-post-content figcaption:is(:-soup-contains('Photo'),:-soup-contains('photo'))"
+   ],
+   "strip": "^\\s*(?:Photos?|photos?)\\s+(?:by|courtesy of|credit:?)\\s*|^\\s*Photo\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.td-post-content p:has(> :is(i,em):first-child:-soup-contains('From')):not(:has(br))",
+    "div.td-post-content p:is(:-soup-contains('Courtesy of'),:-soup-contains('Recipe courtesy')):not(:has(br))"
+   ],
+   "strip": "^\\s*(?:From|(?:Recipe\\s+)?[Cc]ourtesy of)\\s+|,\\s*$",
+   "many": true
+  }
+ }
+}

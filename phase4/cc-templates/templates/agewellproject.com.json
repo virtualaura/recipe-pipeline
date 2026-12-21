@@ -1,0 +1,66 @@
+{
+ "domain": "agewellproject.com",
+ "version": 1,
+ "notes": "WordPress Genesis blog posts, no JSON-LD, no recipe plugin. Article prose first; the recipe title is an h2 in div.entry-content (10 of 11 probed pages), followed by ingredient ul lists (9 of 11) or one p with br lines (1 of 11), group headings as h3/h4 (2 of 11), then method p. The signature p at the end names the author (Annabel / Susan). Meal types in footer li.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2 ~ ul > li, h2 + p:has(br), h2 ~ h3 + p:has(br), h2 ~ h4 + p:has(br), :scope:not(:has(> h2)) > ul:has(> li:is(:-soup-contains('tsp'), :-soup-contains('tbs'), :-soup-contains('tbsp'), :-soup-contains('ml '))) > li, :scope:not(:has(> h2)) > p:has(br):-soup-contains('•')",
+  "skip": "^Note:",
+  "row_strip": "^•\\s*",
+  "headings": "h2 ~ h3, h2 ~ h4, h2 ~ p:has(+ ul):not(:-soup-contains('erves')):not(:-soup-contains('. '))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content > h2 ~ p, div.entry-content > h2 ~ ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.entry-content > h2:has(~ ul, ~ p:has(br)):not(:has(~ h2 ~ ul))",
+    "div.entry-content > h2",
+    "h1.entry-title"
+   ],
+   "strip": "^RECIPE\\s*[–:-]\\s*|\\s*[\\(–-]?\\s*([Ss]erves|SERVES|\\d+ portions).*$"
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content > p:last-of-type"
+   ],
+   "drop": "^(.{25,}|\\s*)$"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > h2:is(:-soup-contains('erves'), :-soup-contains('ERVES'), :-soup-contains('portions'))",
+    "div.entry-content > h2 ~ :is(p, h3, h4):is(:-soup-contains('(serves'), :-soup-contains('(Serves'))"
+   ],
+   "strip": "^.*?(?:[Ss]erves|SERVES)\\s*|\\s*portions.*$|^.*\\(|[\\)].*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image']",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "meal_type": {
+   "css": [
+    "li:has(> strong:-soup-contains('Meal Types'))"
+   ],
+   "strip": "^Meal Types\\s*:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

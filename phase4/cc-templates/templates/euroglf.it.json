@@ -1,0 +1,62 @@
+{
+ "domain": "euroglf.it",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 67 of 67 pages. Recipe body is section.recipe-body with one article.recipe-section per dough/component; each has h3.recipe-section__title (group name, or the generic 'Preparation' on single-section pages) and ul.recipe-ingredients-card__list of li items (name span + qty span). Meta list shows Difficulty, Preparation and Cooking times; no servings, author or image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-body"
+  ],
+  "rows": "li.recipe-ingredients-card__item",
+  "headings": "h3.recipe-section__title:not(:-soup-contains('Preparation'))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-preparation-card"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-head__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-head__img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-head__img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li.recipe-meta-list__item:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\s*Preparation\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.recipe-meta-list__item:-soup-contains('Cooking')"
+   ],
+   "strip": "^\\s*Cooking\\s*"
+  }
+ }
+}

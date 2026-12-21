@@ -1,0 +1,64 @@
+{
+ "domain": "cuizeat.com",
+ "version": 1,
+ "notes": "Custom site, all 222 saved pages are recipe pages with JSON-LD. Ingredients are table rows (name then amount) in the Ingredients block: a main table plus a 'You will also need:' table of pantry items, both kept. No group headings seen. Method follows an h5 'Preparation Instructions'. Servings print as 'For N people' / 'For 1 person' in the byline row (absent on some pages, e.g. frying-pan-bread). Byline row tags mix diets, cuisine and category as /recipes/tag/ links without a type, so cuisine and category are not captured. No times on the page and no photo credit ('Photo' text on 0 of 222 pages). Hero photo is the desktop header img.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div.row h5:-soup-contains('Preparation Instructions'))",
+   "body"
+  ],
+  "rows": "table.table td"
+ },
+ "method": {
+  "css": [
+   "div:has(> div.row h5:-soup-contains('Preparation Instructions')) > :has(h5:-soup-contains('Preparation Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.m-l-auto.float-left p.mb-0 small a.text-dark",
+    "div.col-md-7 div.row.align-items-center a[href*='/experts/']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.col-md-7 div.row.align-items-center :-soup-contains('For '):not(:has(*))"
+   ],
+   "strip": "^For\\s+"
+  },
+  "image_url": {
+   "css": [
+    "header.d-none.d-sm-block.header img.lazy",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "header.d-none.d-sm-block.header img.lazy"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.col-md-7 p:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from\\s+(?:(?:an?|the)\\s+recipe\\s+(?:from|by)\\s+)?|\\s*[,.;!].*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

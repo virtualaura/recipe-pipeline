@@ -1,0 +1,73 @@
+{
+ "domain": "instantpotmy.com",
+ "version": 1,
+ "notes": "Next.js site, no JSON-LD on 118 of 118 pages. Ingredient rows are a grid of an amount span plus a p.col-span-2 name inside div.flex.flex-col.gap-3; group headings are h3 (bak-chang: 3, tok-wan-rendang: 1). Recipe photo is the img proxied from strapi-ecm-assets. Servings, Prep Time and Cook Time sit in div.w-32 stat boxes (Servings on 106 of 118 pages, Prep/Cook Time on 102). No author, image credit, source or book marker on any page (count of 'Recipe by', 'Author', 'Credit': 0 of 118).",
+ "ingredients": {
+  "scope": [
+   "div.flex.flex-col.gap-3:has(div.grid.grid-cols-3)"
+  ],
+  "rows": "div.grid.grid-cols-3 > p.col-span-2",
+  "prefix": "div.grid.grid-cols-3 > span",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.grid.gap-4.md\\:grid-cols-2 > div:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.text-2xl"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.w-32:has(:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.w-32:has(:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.w-32:has(:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img[src*='strapi-ecm-assets']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='strapi-ecm-assets']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

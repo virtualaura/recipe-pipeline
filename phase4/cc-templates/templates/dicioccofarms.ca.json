@@ -1,0 +1,43 @@
+{
+ "domain": "dicioccofarms.ca",
+ "version": 1,
+ "notes": "WPBakery pages, no JSON-LD. Ingredients are <p> blocks with <br> lines after a <p><strong>INGREDIENTS</strong></p>; group headings are <p><strong>NAME</strong></p>; instructions are a sibling column after <strong>INSTRUCTIONS</strong>. Some group headings share a <p> with their rows (soba-noodle-salad-bowl), so headings are caught by heading_regex on all-caps lines. No recipe photo, author or servings on 73 of 73 pages: images are 150x150 product icons and a site-wide 8-image farm gallery.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_wrapper:has(> p > strong:-soup-contains('INGREDIENTS'))"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^INGREDIENTS:?$",
+  "heading_regex": "^(?!INGREDIENTS\\s*:?$)([A-Z][A-Z &,'/-]+?)\\s*:?$",
+  "continuation": "^(?:slice sides close|lengthways$|quartered lengthways|root, and finely)"
+ },
+ "method": {
+  "css": [
+   "div.wpb_wrapper:has(> p > strong:-soup-contains('INSTRUCTIONS'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.upcs"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

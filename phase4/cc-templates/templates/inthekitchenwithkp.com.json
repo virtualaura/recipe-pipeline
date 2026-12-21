@@ -1,0 +1,94 @@
+{
+ "domain": "inthekitchenwithkp.com",
+ "version": 1,
+ "notes": "66 pages, no JSON-LD. 50 pages carry an EasyRecipe card (div.easyrecipe, li.ingredient rows, itemprop times/yield/cuisine/category); 7 pages give the recipe as a plain <p><strong>Ingredients:</strong> paragraph split by <br>; 9 pages have neither marker. Byline 'by Karen' in div.blog-post-meta-author-name; the EasyRecipe author span holds 'KP' or a 'Printed with permission from ...' notice (captured as recipe_source). Servings (itemprop=recipeYield) on 2 of 66 pages only. No group headings found in the EasyRecipe lists (ERSSeparator/ERSSectionHead 0 of 66).",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe div.ERSIngredients",
+   "div.blog-post-single-content"
+  ],
+  "rows": "li.ingredient, p:has(> strong:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe div.ERSInstructions",
+   "div.blog-post-single-content p:has(> strong:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.easyrecipe .ERSName",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-post-meta-author-name, div.easyrecipe span[itemprop=author]"
+   ],
+   "strip": "^by\\s+",
+   "drop": "^Printed with permission",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeYield]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeCuisine]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.easyrecipe span[itemprop=author]:-soup-contains('Printed with permission')"
+   ],
+   "strip": "^Printed with permission from\\s*",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.easyrecipe img[itemprop=image]",
+    "div.blog-post-single-thumb img",
+    "div.blog-post-single-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.easyrecipe img[itemprop=image]",
+    "div.blog-post-single-thumb img",
+    "div.blog-post-single-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

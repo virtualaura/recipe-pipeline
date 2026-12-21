@@ -1,0 +1,72 @@
+{
+ "domain": "melgundrecreation.ca",
+ "version": 1,
+ "notes": "WordPress posts, no JSON-LD. Recipe body in div.post-content: h3 Ingredients, ul.wp-block-list ingredient list (group headings as 'For the X:' li rows), ol method, Chef's Tips in div.wp-block-group. Photo is figure img under /cookbook/images/. Author box shows 'Melgund Come Eat With Us'.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "div.post-content > ul.wp-block-list > li",
+  "heading_regex": "^((?:For|To)\\b[^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.post-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-box h3"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-content img[src*='/cookbook/images/']",
+    "meta[property='og:image'][content*='/cookbook/images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-content img[src*='/cookbook/images/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-content p:has(> strong:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.post-content p:has(> strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.post-content p:has(> strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*:?\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.post-content p:has(> strong:-soup-contains('Cuisine'))"
+   ],
+   "strip": "^\\s*Cuisine\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

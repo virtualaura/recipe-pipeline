@@ -1,0 +1,63 @@
+{
+ "domain": "stauds.com",
+ "version": 1,
+ "notes": "WordPress theme without JSON-LD. Recipe body in div.recipe_single_section: h1 title, method in div.content_column, photo in figure.content_image, and a side column div.small-order-5 holding servings, time and equipment paragraphs followed by ingredient paragraphs, each a <strong> heading (Zutaten:, Für die Füllung:) and <br>-separated rows. No author byline, image credit or category on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_single_section div.small-order-5"
+  ],
+  "rows": "p:has(br), p:has(strong)",
+  "split_br": true,
+  "skip": "^\\s*(?:[A-Za-zÄÖÜäöüß ]*zeit(?:\\s+[A-Za-zÄÖÜäöüß]+)?\\s*:.*|(?:ca\\.\\s*)?\\d+(?:\\s*[-–]\\s*\\d+)?\\s*(?:Portionen|Personen|Pers\\.?)|Portionen\\s*:?)\\s*$",
+  "continuation": "^(?:(?:klein|fein|grob)\\s+(?:geschnitten|gehackt|gewürfelt)|gerieben|gehackt|geschnitten)\\b",
+  "heading_regex": "^\\s*(.{1,80}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe_single_section div.content_column"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe_single_section h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe_single_section figure.content_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe_single_section figure.content_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_single_section div.small-order-5 > p:not(:has(br)):is(:-soup-contains('Pers'), :-soup-contains('Portion'), :-soup-contains('Stk'), :-soup-contains('Stück'))",
+    "div.recipe_single_section div.small-order-5 > p > strong:-soup-contains('Zutaten für')",
+    "div.recipe_single_section div.small-order-5 > p:has(> strong:-soup-contains('Portionen')):not(:-soup-contains('Zutaten'))"
+   ],
+   "strip": "^\\s*(?:Zutaten\\s+für|Portionen\\s*:)\\s*|\\s*:\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_single_section div.small-order-5 > p:not(:has(br)):not(:has(strong)):is(:-soup-contains('Min'), :-soup-contains('Std'))"
+   ],
+   "strip": "^\\s*Zubereitungszeit\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "domain": "sawallhf.com",
+ "version": 1,
+ "notes": "Drupal panels site, no JSON-LD on 110 of 110 pages. Ingredients are div.field-ingredients ul > li; sub-lists are nested ul inside an li whose own text is a group name ('Cranberry-Maple Syrup') or a lead line ('8 cups vegetables, such as'), so rows are split at source lines and those lead lines stay rows. Method is div.field-directions. Recipe photo is div.field-image img inside div.pane-content (the other div.field-image holds the logo). div.field-recipe-source on 20 of 110 pages names a book (em) by its authors, with price and publisher; 2 of them add 'Photo by X'. No author byline, cook or total time on 110 of 110 pages. 1 listing page (/recipes/vegan) and 1 other page give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*?Photo by\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source em",
+    "div.field-recipe-source strong"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s*\\(.*$|\\.\\s*Photo by.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

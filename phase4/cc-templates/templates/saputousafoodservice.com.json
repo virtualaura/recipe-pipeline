@@ -1,0 +1,64 @@
+{
+ "domain": "saputousafoodservice.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 59 of 59 pages. Ingredients are li rows in div.ingredients inside div.ingredients-directions-container; method in div.directions. Group headings are li rows ending in a colon ('Sour Cream Pound Cake:'), tagged by heading_regex and kept as rows. Hero photo is the img in div.recipe-overview (54 of 54 recipe pages). Prep/Total/Serving labels show with no values; servings and times fill 0 of 54. No author or photo credit on sampled pages. 5 of 59 pages are operator-solutions listings and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-directions-container div.ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^([^\\d½¼¾⅓⅔][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-directions-container div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-intro div.recipe-overview img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-intro div.recipe-overview img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-summary li:-soup-contains('Serving') dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary li:-soup-contains('Prep') dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-summary li:-soup-contains('Total') dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

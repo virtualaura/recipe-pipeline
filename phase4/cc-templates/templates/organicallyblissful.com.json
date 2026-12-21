@@ -1,0 +1,96 @@
+{
+ "domain": "organicallyblissful.com",
+ "version": 1,
+ "notes": "Thrive Architect recipe card on 90 of 94 saved pages: h3 Ingredients, sibling div.thrv-styled_list lists, group headings as h3/h4 in sibling text elements. Article prose with h2 headings follows the card in the same container. 4 pages without a card: 3 recipes-by-* listings and the vegan-cauliflower roundup. No body photo on some pages (korean-bbq-marinade), og:image named for the recipe on all 90. No credit, source or book marker on any of 94 pages.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div.thrv_text_element h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.thrv_text_element:has(h3:-soup-contains('Ingredients')) ~ div.thrv-styled_list li",
+  "headings": "div.thrv_text_element:has(h3:-soup-contains('Ingredients')) ~ div.thrv_text_element h3, div.thrv_text_element:has(h3:-soup-contains('Ingredients')) ~ div.thrv_text_element h4, div.thrv_text_element:has(h3:-soup-contains('Ingredients')) ~ div.thrv_text_element h2, div.thrv_text_element:has(h3:-soup-contains('Ingredients')) ~ div.thrv_text_element h5"
+ },
+ "method": {
+  "css": [
+   "div.thrv_text_element:has(h3:-soup-contains('Directions')) ~ div.thrv_text_element:not(:has(h2)):not(div.thrv_text_element:has(h2) ~ div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.tcb-col h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p span[data-shortcode='tcb_post_author_name']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "image_alt": {
+   "css": [
+    "div.tve_image_caption:not(.tcb-post-author-picture) img[src*='/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.thrv-styled-list-item:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p:has(strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "p:has(strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "p:has(strong:-soup-contains('Rest Time'))"
+   ],
+   "strip": "^\\s*Rest Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "p:has(strong:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li.thrv-styled-list-item:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "li.thrv-styled-list-item:-soup-contains('Courses:')"
+   ],
+   "strip": "^\\s*Courses:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

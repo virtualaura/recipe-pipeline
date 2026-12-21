@@ -1,0 +1,60 @@
+{
+ "domain": "laclassedecuisine.com",
+ "version": 1,
+ "notes": "Thrive theme WordPress; no JSON-LD on 227 of 227 pages. Recipe body in div.pf-content: intro p, photo inside h1, ingredient ul (one per group), method p. Group headings are p 'For the ...' before each ul (about 21 of 227 pages). The [class*=author] element is empty on sampled pages: no visible author. No servings element; 'Ingredients for N people' is a strong inside a p on about 56 pages.",
+ "ingredients": {
+  "scope": [
+   "div.pf-content"
+  ],
+  "rows": "ul > li",
+  "headings": "p:-soup-contains('For the'):not(:-soup-contains('. '))"
+ },
+ "method": {
+  "css": [
+   "div.pf-content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#theme-top-section h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.pf-content p strong:-soup-contains('Ingredients for')",
+    "div.pf-content p strong:-soup-contains('Serves')"
+   ],
+   "strip": "^Ingredients for\\s*|^.*?\\bServes\\s+|\\s+with\\b.*$|\\s*[:.]\\s*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.pf-content p strong:-soup-contains('ooking time of')"
+   ],
+   "strip": "^.*?ooking time of\\s+|\\s*[:.]\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.pf-content img:not(.pf-button-img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pf-content img:not(.pf-button-img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

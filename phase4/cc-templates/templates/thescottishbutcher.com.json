@@ -1,0 +1,74 @@
+{
+ "domain": "thescottishbutcher.com",
+ "version": 1,
+ "notes": "Custom theme (Simon Howie). Recipe pages /recipes/ carry div.row.cooking-panel with div.col-lg-4 holding p[itemprop=recipeIngredient] rows (empty p rows at start/end) and an itemprop=recipeInstructions method; group headings are printed as ingredient rows ('For the ketchup'). Product pages /product/ have no recipe. Hero photo is div.top-panel [itemprop=image]; no author, credit or source shown.",
+ "ingredients": {
+  "scope": [
+   "div.cooking-panel div.col-lg-4"
+  ],
+  "rows": "p[itemprop=recipeIngredient]",
+  "heading_regex": "^\\s*((?:For|To make) [^0-9,()]{1,40}?|[A-Z][^0-9,():]{1,40}?(?=\\s*:))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.cooking-panel [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.top-panel h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.top-panel [itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.top-panel img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.cooking-panel [itemprop=recipeYield]",
+    "[itemprop=recipeYield]"
+   ],
+   "strip": "^\\s*Serves\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "[itemprop=prepTime]"
+   ],
+   "strip": "^\\s*Prep time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ],
+   "strip": "^\\s*Cooking time\\s*:\\s*|(?<=minutes)\\s+mins\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

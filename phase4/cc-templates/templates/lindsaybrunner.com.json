@@ -1,0 +1,56 @@
+{
+ "domain": "lindsaybrunner.com",
+ "version": 1,
+ "notes": "Static markdown site. Recipe body is div.article-content: h2#snapshot with a ul of implements/yield, h2#ingredients followed by optional h3 group headings and ul lists, then h2#method.",
+ "ingredients": {
+  "scope": [
+   "div.article-content"
+  ],
+  "rows": "h2#ingredients ~ ul:not(h2#ingredients ~ h2 ~ ul) > li",
+  "headings": "h2#ingredients ~ h3:not(h2#ingredients ~ h2 ~ h3)"
+ },
+ "method": {
+  "css": [
+   "h2#method ~ ol",
+   "h2#method ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-single-title-with-icons"
+   ],
+   "strip": "\\s*(?:\\b(?:V|VG|GF|DF)\\b\\s*)+$"
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "h2#snapshot + ul > li:-soup-contains('Batch size')"
+   ],
+   "strip": "^Batch size\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.article-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "domain": "melindas.com",
+ "version": 1,
+ "notes": "Shopify blog, 114 pages. Recipe Kit card (div.rk_ingredients, ul#recipe-ingredients, h4.rk_group_heading) on 107 of 114 pages; a second recipe-card plugin (div.ingredients li.ingredient, h4 group headings, ul.recipe-timing, p.servings) on 6; 1 page has a plain article list (div.article-content.rte ul li). Author 'Chef Fig' etc in div.rk_subheading p on Recipe Kit pages only.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients",
+   "div.ingredients",
+   "div.article-content.rte ul"
+  ],
+  "rows": "li",
+  "headings": "h4.rk_group_heading, div.ingredients h4"
+ },
+ "method": {
+  "css": [
+   "div.rk_instructions",
+   "div.rk_directions",
+   "div.instructions",
+   "div.article-content.rte ul:nth-of-type(2)",
+   "div.article-content.rte ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rk_heading",
+    "h1.section-header__title",
+    "h1.title-main",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rk_subheading p",
+    "div.rk_subheading"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains-own('Servings'))",
+    "p.servings"
+   ],
+   "strip": "^\\s*Servings\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains-own('Prep Time'))",
+    "ul.recipe-timing li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:?\\s*",
+   "drop": "^0 mins$"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains-own('Cook Time'))",
+    "ul.recipe-timing li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:?\\s*",
+   "drop": "^0 mins$"
+  },
+  "total_time": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains-own('Total Time'))",
+    "ul.recipe-timing li:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*:?\\s*",
+   "drop": "^0 mins$"
+  },
+  "recipe_category": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains-own('Category'))"
+   ],
+   "strip": "^\\s*Category\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains-own('Cuisine'))"
+   ],
+   "strip": "^\\s*Cuisine\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.rk_column.rk_image img",
+    "img.recipe-image",
+    "img.blog-banner-wrapper[src*='/cdn/shop/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_column.rk_image img",
+    "img.blog-banner-wrapper[src*='/cdn/shop/articles/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

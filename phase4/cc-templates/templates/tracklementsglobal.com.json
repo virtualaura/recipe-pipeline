@@ -1,0 +1,72 @@
+{
+ "domain": "tracklementsglobal.com",
+ "version": 1,
+ "notes": "WordPress Basel theme with WPBakery columns, no JSON-LD on 123 of 123 pages. The ingredients sit in their own div.wpb_wrapper headed by h2 'Ingredients' with a ul (pork tenderloin, crab noodles), by h3 'Ingredients' with br lines (glazed carrots), or by p>strong 'Ingredients' with br lines in the same p (risotto, naan pizzas) or in following p elements (bacon chop, butterflied lamb). Group headings are underlined spans in p (butterflied lamb). Images inside div.entry-content are product cards; the recipe photo is the one img.wp-post-image. '5 ways' roundup pages mix several recipes, ingredients and method in one wrapper.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content div.wpb_wrapper:has(> :is(h2,h3,h4):-soup-contains('Ingredients'))",
+   "div.entry-content div.wpb_wrapper:has(> p > strong:-soup-contains('Ingredients')):not(:has(> p > strong:-soup-contains('Method')))"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(> span[style*='underline']), p:has(> em:only-child)",
+  "split_br": true,
+  "skip": "^(?:Ingredients\\s*:?|Serves\\s*:?.*|Makes\\s*:?.*|\\s*)$",
+  "heading_regex": "^((?:For the|For)\\s[^\\d]{2,60}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content div.wpb_wrapper:has(> :is(h2,h3,h4,p > strong):-soup-contains('Method'))",
+   "div.entry-content div.wpb_wrapper:has(> h2:-soup-contains('Cooking Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.meta-author span.author_name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves')",
+    "div.entry-content p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?:Serves|Makes)\\s*:?\\s*|\\s*(?:Ingredients|\\n).*$"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article.post-single-page header.entry-header div.meta-post-categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "h1.entry-title:-soup-contains('Recipe:')"
+   ],
+   "strip": "^An?\\s+|\\s+Recipe:.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

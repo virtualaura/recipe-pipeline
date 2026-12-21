@@ -1,0 +1,70 @@
+{
+ "domain": "cookineo.com",
+ "version": 1,
+ "notes": "Next.js site, one layout. Recipe card div#recipe holds h3 Ingredients with ul.space-y-4 li > span.leading-[1.85] rows (flat list, no group headings on sampled pages), an Equipment list and h3 Instructions. Author 'Zara' with avatar in the header; yield span '<n> servings'; Total Time block in header. Hero photo img.object-cover in the aspect-4/5 div under /uploads/recipes/. Category links in the page are site navigation, not the recipe's category.",
+ "ingredients": {
+  "scope": [
+   "#recipe ul.space-y-4"
+  ],
+  "rows": "li > span.leading-\\[1\\.85\\]"
+ },
+ "method": {
+  "css": [
+   "#recipe h3:-soup-contains('Instruction') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.flex.items-center.gap-3 span.text-sm.font-medium.text-foreground"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.flex.items-center.space-x-6 span.text-foreground.font-medium.text-sm:-soup-contains('serving')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.flex.items-center.space-x-6 div.flex.flex-col:has(span:-soup-contains('Total Time')) span.text-foreground"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|PT0M|PT0S|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|PT0M|PT0S|-+)$"
+  },
+  "image_url": {
+   "css": [
+    "div.aspect-4\\/5 img.object-cover[src*='/uploads/recipes/']",
+    "div.aspect-4\\/5 img.object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.aspect-4\\/5 img.object-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

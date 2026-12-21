@@ -1,0 +1,57 @@
+{
+ "domain": "marronchantilly.fr",
+ "version": 1,
+ "notes": "WordPress Soledad theme with its Penci recipe card (div.penci-recipe), French text. 51 saved pages: 50 recipe cards, 1 article without a card (reequilibrage-alimentaire-menu, no rows). Ingredients are either li items (some pages nest every li inside the first li, so only leaf li are taken) or one p split at <br> (gratin-dauphinois, tarte-fraises). Group headings are <strong> lines inside the list (crepe-vietnamienne PÂTE/GARNITURE, temaki TEMAKI/REMPLISSAGES, potimarron 'Saucisse de dinde'). Every recipe page shows 'par Jenny' and Portions; the meta repeats cook time in a hidden time.penci-hide-tagupdated, which is excluded. The main photo is the featured image (div.post-image, same file as og:image). 16 of 51 pages carry a '📸 Photo: NAME via Pexels' line that credits an in-article stock photo, not the featured image (tarte-fraises: featured image is 1_20260104_150414_0000.png, credit follows a Pexels img), so image_credit is not captured.",
+ "ingredients": {
+  "scope": [
+   "div.penci-recipe-ingredients"
+  ],
+  "rows": "li:not(:has(li)), p",
+  "headings": "strong",
+  "heading_regex": "^([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ '’-]{2,40})\\s*:?$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.penci-recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.header-standard span.author-italic a.author-url"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.penci-recipe-meta span.servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "div.penci-recipe-meta > span:has(time):-soup-contains('Préparation')"
+   ],
+   "strip": "^Préparation\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.penci-recipe-meta > span:-soup-contains('Cuisson') time:not(.penci-hide-tagupdated)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

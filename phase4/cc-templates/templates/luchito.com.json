@@ -1,0 +1,69 @@
+{
+ "domain": "luchito.com",
+ "version": 1,
+ "notes": "WordPress theme with schema.org microdata, no JSON-LD. The recipe card is duplicated (div.sidebar.show-mobile and a desktop aside); the template reads the show-mobile copy only. Ingredient rows are leaf li (some nested in an outer li) plus p elements (bullet p rows; one p split at br on loaded-quesadilla-pie); group headings are p lines ending in ':' or in capitals, kept as tagged rows. try on 348 pages: 331 confirmed, 17 listings or guides with no rows. Times and yield are itemprop elements. Author is only a hidden span[itemprop=author] 'Gran Luchito', not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.sidebar.show-mobile div.feature.ingredients"
+  ],
+  "rows": "li:not(:has(li)), p",
+  "heading_regex": "^((?:[^\\d:]{1,60}(?=:\\s*$))|(?:[A-Z][A-Z &\\-]{2,60}$))",
+  "row_strip": "^[•\\s]+",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.blog-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

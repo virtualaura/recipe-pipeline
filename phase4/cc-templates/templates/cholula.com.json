@@ -1,0 +1,72 @@
+{
+ "domain": "cholula.com",
+ "version": 1,
+ "notes": "101 saved pages: 24 recipe pages with ul.recipe-about-list (es-* locales), 2 recipe pages with ul.recipe-ingredients__list (en-gb, Shopify layout), 75 product, category and taco listing pages with no ingredient list. The ul.recipe-about-list pages show no author (marker 'Por:' on 0 of 101 pages); the hero photo is a CSS background, so image_url reads og:image on those pages. Group headings are li.substitutions-title. Photo credit markers (Photo by, Photo credit, Foto:, Foto de, Fotografía, Crédito, Image credit) on 0 of 101 pages. Servings printed on 24 of 26 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients-list",
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul.recipe-about-list > li:not(.substitutions-title), ul.recipe-ingredients__list > li",
+  "headings": "li.substitutions-title"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions",
+   "div.main-recipe__text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero img",
+    "html:has(ul.recipe-about-list) meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-hero__author"
+   ],
+   "strip": "^By:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-serving-size",
+    "li.recipe-info__item:has(p:-soup-contains('Servings')) p.recipe-info__item-text"
+   ],
+   "strip": "^Porciones:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep_time:-soup-contains('PREPARACI')",
+    "li.recipe-info__item:has(p:-soup-contains('Prep Time')) p.recipe-info__item-text"
+   ],
+   "strip": "\\s*TIEMPO DE PREPARACI.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.ingredients-count:-soup-contains('COCCI')",
+    "li.recipe-info__item:has(p:-soup-contains('Cook Time')) p.recipe-info__item-text"
+   ],
+   "strip": "\\s*TIEMPO DE COCCI.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

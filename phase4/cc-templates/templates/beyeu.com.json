@@ -1,0 +1,52 @@
+{
+ "domain": "beyeu.com",
+ "version": 1,
+ "notes": "community.beyeu.com (theAsianparent) recipe pages: h1.recipe-name, ul.recipe-ingredients > li.each-ingredient > div.points, ol.recipe-steps. Recipe photo only as CSS background-image and og:image (/recipes/recipe/). div.recipe-property items keyed by icon (tim* = unlabelled time, lun* = meal type); difficulty is missing on some pages, so position is not stable. No visible author or servings on sampled pages; author only in JSON-LD. Listing pages (/recipes/stage/...) have no recipe-ingredients list.",
+ "ingredients": {
+  "scope": [
+   "ul.recipe-ingredients"
+  ],
+  "rows": "li.each-ingredient"
+ },
+ "method": {
+  "css": [
+   "ol.recipe-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/recipes/recipe/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.category-detail-wrap div.recipe-property:has(img[src*='/recipes/tim'])"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.category-detail-wrap div.recipe-property:has(img[src*='/recipes/lun'])"
+   ]
+  }
+ }
+}

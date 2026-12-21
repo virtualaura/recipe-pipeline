@@ -1,0 +1,74 @@
+{
+ "domain": "slimfast.co.uk",
+ "version": 1,
+ "notes": "Custom layout, no JSON-LD on 150 of 150 pages. Ingredients are li[itemprop=ingredients] in ul.ingredients-list inside section.ingredients-box; method in the following section.bg-light.top-shadow. Times and servings are label/value pairs in div.recipe-info (time[itemprop=prepTime], time[itemprop=cookTime], 'Serves:'). Hero photo is img[itemprop=image] in div.promo-pic. div[itemprop=author] is empty; no author, credit, source or book printed.",
+ "ingredients": {
+  "scope": [
+   "section.ingredients-box ul.ingredients-list",
+   "section.ingredients-box"
+  ],
+  "rows": "li",
+  "heading_regex": "(?i)^((?:for the [^\\d:]{2,30})|[a-z ]{0,15}(?:dressing|sauce|salad|toppings?|marinade|garnish|filling|base|glaze|icing|mash|salsa)|to serve)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "section.ingredients-box + section.bg-light.top-shadow",
+   "section.bg-light.top-shadow:-soup-contains('Method')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.promo-pic img[itemprop=image]",
+    "meta[property='og:image'][content*='/uploads/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.promo-pic img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info *:-soup-contains('Serves:') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

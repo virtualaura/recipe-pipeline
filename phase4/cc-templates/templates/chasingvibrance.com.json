@@ -1,0 +1,93 @@
+{
+ "domain": "chasingvibrance.com",
+ "version": 1,
+ "notes": "Mediavine Create card (div.mv-create-ingredients) on 106 of 132 pages; group headings are li rows ending in ':' ('For Muffins:'). 24 older pages have an 'Ingredients' heading (h3/h4/h6/p) then one p or li per ingredient until the Directions element. 1 page has an EasyRecipe card (li.ingredient). 1 page has no ingredient list. No byline outside the card; author is the card footer '© Kate'.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "div:has(> h4.ERIngredientsHeader)",
+   "div.entry-content:has(> :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.mv-create-ingredients li, li.ingredient, div.entry-content > :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ p:not(div.entry-content > :is(h2,h3,h4,h5,h6,p):-soup-contains('Directions', 'Instructions') ~ p):not(:-soup-contains('Directions', 'Instructions')), div.entry-content > :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ ul:not(div.entry-content > :is(h2,h3,h4,h5,h6,p):-soup-contains('Directions', 'Instructions') ~ ul) > li",
+  "split_br": true,
+  "heading_regex": "^((?:For )?[^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "li.instruction",
+   "div.entry-content > :is(h2,h3,h4,h5,h6,p):-soup-contains('Directions', 'Instructions') ~ :is(p,ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.mv-create-copy"
+   ],
+   "strip": "^©\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image",
+    "div.entry-content p a img",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  }
+ }
+}

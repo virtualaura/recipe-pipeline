@@ -1,0 +1,84 @@
+{
+ "domain": "edieoeats.com",
+ "version": 1,
+ "notes": "Webflow site, 91 pages. div#recipe-card holds two div.ingredients-wrapper blocks, Ingredients then Instructions. Rows are li on most pages; middle-eastern-chicken-rice-bowl, prosciutto-asparagus-pizza and cajun-firecracker-shrimp have p elements with br lines. Group headings are h6 or a p with no amount and no comma. Card photo is a CSS background image; og:image carries the same file on italian-herb-roasted-cornish-hens. No image credit: 'photo by' on 0 of 91 pages. moist-vanilla-ombre-pink-cake has an empty ingredient card.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-card div.ingredients-wrapper:has(h6:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.card-rich-text li, div.card-rich-text p",
+  "headings": "div.card-rich-text h6, div.card-rich-text p:-soup-contains('a','e','i','o','u','A','E','I','U'):not(:has(br)):not(:-soup-contains('0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔','•','Note','NOTE',',',' for '))",
+  "heading_regex": "^\\W*(For\\s[^:]{1,50}?|[^:0-9]{1,40}?[Ii]ngredients?|[A-Z][A-Z &/-]{3,40}|[A-Z][^0-9:]{1,40}?(?=:))\\s*:?\\s*$",
+  "skip": "^\\W*(?:OR)?\\W*$",
+  "skip_groups": "^\\W*(?:Tools|Equipment)\\b",
+  "split_br": true,
+  "row_strip": "^[\\s\\u200d•*-]+"
+ },
+ "method": {
+  "css": [
+   "div#recipe-card div.ingredients-wrapper:has(h6:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.centre.recipe"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.author-wrapper p.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-timings > div:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timings > div:-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timings > div:-soup-contains('cook:')"
+   ],
+   "strip": "^cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-timings > div:-soup-contains('total:')"
+   ],
+   "strip": "^total:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta-wrapper"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.rich-text-block-3 p:has(em):-soup-contains('dapted from','ecipe from')"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from)\\s*",
+   "many": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

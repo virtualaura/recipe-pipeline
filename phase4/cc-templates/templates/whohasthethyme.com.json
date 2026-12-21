@@ -1,0 +1,75 @@
+{
+ "domain": "whohasthethyme.com",
+ "version": 1,
+ "notes": "Webflow site, no recipe plugin. The recipe card div#recipe-card holds two div.ingredients-wrapper blocks: the first is Ingredients (ul > li rows, group headings as h4), the second is Instructions. Times are in div.recipe-timings as three divs 'Prep: / cook: / total:'. Author in div.author-wrapper p.author. No servings in the card; no image credit beyond the footer site notice. Recipe photo is og:image (the card image is a styled background).",
+ "ingredients": {
+  "scope": [
+   "#recipe-card .ingredients-wrapper:first-of-type .w-richtext",
+   "#recipe-card .ingredients-wrapper:first-of-type"
+  ],
+  "rows": "li",
+  "headings": "h1, h2, h3, h4, h5, h6, p strong"
+ },
+ "method": {
+  "css": [
+   "#recipe-card .ingredients-wrapper ~ .ingredients-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.centre.recipe",
+    "h1.print-card"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-wrapper p.author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".recipe-content figure img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".recipe-timings > div:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".recipe-timings > div:-soup-contains('cook')"
+   ],
+   "strip": "^\\s*cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".recipe-timings > div:-soup-contains('total')"
+   ],
+   "strip": "^\\s*total:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta-wrapper"
+   ]
+  }
+ }
+}

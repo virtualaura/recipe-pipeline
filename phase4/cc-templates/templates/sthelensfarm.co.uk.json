@@ -1,0 +1,60 @@
+{
+ "domain": "sthelensfarm.co.uk",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 80 of 80 pages. Ingredients are li in aside.single-recipe__ingredients; group headings are plain li rows in capitals ending with a colon (FOR CREAMY TOPPING:). Method is the sibling block after the aside. Time and servings in ul.single-recipe__heading-details. Photo in div.single-recipe__image. Author shown only as a 'Recipe by' strong line on 1 of 80 pages; no image credit; servings item on 77 of 80 pages.",
+ "ingredients": {
+  "scope": [
+   "aside.single-recipe__ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^((?:For\\s+)?[^\\d,()]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "aside.single-recipe__ingredients + *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-recipe__heading h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe__image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.single-recipe__heading-details--servings"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "li.single-recipe__heading-details--preptime"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "strong:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

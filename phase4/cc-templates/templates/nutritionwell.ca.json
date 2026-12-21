@@ -1,0 +1,115 @@
+{
+ "domain": "nutritionwell.ca",
+ "version": 1,
+ "notes": "WordPress (Salient theme) + Tasty Recipes card on 167 of 170 pages; 3 articles without a card give no rows. Ingredient rows are li, on some pages p (gingerbread-gronola all p; easter cookies one trailing p). Group headings h4 on klepon; on homemade-pumpkin-spice-latte they are plain li rows. Recipe photo is the post header img.hidden-social-img (170 of 170); no og:image meta. Author is the post byline span.meta-author. The card Author line holds a source URL on 17 pages; 'Recipe from:' URL on 15 pages. No servings on 74 of 167 recipe pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients",
+   ".wprm-recipe-ingredients-container"
+  ],
+  "rows": "li, p",
+  "headings": "h4, h3",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions",
+   ".wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.hidden-social-img",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.hidden-social-img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author a",
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield",
+    ".wprm-recipe-servings"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name:-soup-contains('http')",
+    ".tasty-recipes p:-soup-contains('Recipe from'):-soup-contains('http')",
+    ".tasty-recipes p:-soup-contains('Recipe from:') + *",
+    "div.content-inner p:-soup-contains('Recipe from'):-soup-contains('http')",
+    "div.content-inner p:-soup-contains('Recipe from:') + *",
+    "p:-soup-contains('ecipe courtesy of')",
+    ".tasty-recipes-notes-body p:-soup-contains('dapted from')",
+    ".tasty-recipes-notes-body:-soup-contains('dapted from')"
+   ],
+   "many": true,
+   "strip": "^.*?\\b(?:[Aa]dapted from|[Rr]ecipe from|courtesy of):?\\s+|\\s+at\\s+www\\..*$|\\s*\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

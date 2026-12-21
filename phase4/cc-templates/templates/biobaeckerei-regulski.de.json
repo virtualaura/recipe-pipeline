@@ -1,0 +1,48 @@
+{
+ "domain": "biobaeckerei-regulski.de",
+ "version": 1,
+ "notes": "WordPress blog posts, no recipe plugin, no JSON-LD on 61 of 61 pages. Ingredients are ul.wp-block-list items or p paragraphs of br-separated lines with a bullet character (U+25CF or U+2022), under h2/h3/h4 headings or bold 'For the X:' paragraphs; 25 of 61 pages are prose-only articles with no ingredient list and give no rows. Step lists use the same ul class and are dropped by skip_groups on headings (Preparation, Tips, Instructions) unless the heading names ingredients or serves. Nested ul (marraqueta) is read from the inner list only. Byline span.author.vcard prints the author on 61 of 61 pages; no servings element.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul.wp-block-list > li:not(:has(ul, ol)),p.wp-block-paragraph:-soup-contains('●'), p.wp-block-paragraph:-soup-contains('•')",
+  "skip": "(?i)^\\s*ingredients?\\s*:?\\s*$",
+  "headings": "h2.wp-block-heading, h3.wp-block-heading, h4.wp-block-heading, p.wp-block-paragraph:has(> strong:only-child):-soup-contains(':'):not(:-soup-contains('ead Also'), :-soup-contains('ead also'), :-soup-contains('EAD ALSO'))",
+  "skip_groups": "(?i)^(?!.*ingredient)(?!.*\\bserves\\b).*(?:tip|instruction|step \\d|preparation|method|direction|variation|storage|store|serving|mistake|benefit|faq|note|equipment|tool|why|conclusion|history|origin)",
+  "split_br": true,
+  "row_strip": "^\\s*[●•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.byline span.author.vcard",
+    "meta[name='author']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.post-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

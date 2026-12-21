@@ -1,0 +1,57 @@
+{
+ "domain": "christinassunshinehaven.com",
+ "version": 1,
+ "notes": "Joomla site, 54 pages, no JSON-LD, no recipe plugin. div.item-page > div.page-header h1 is the category; the recipe name is div.item-page h2. Ingredients are the ul lists after the 'Ingredients' p (53 pages) or div.page-header (1 page, 606-chicken-gnocchi-soup) and before 'Directions' in div[itemprop=articleBody]; one page (381) nests sub-lists under 'cake:' / 'Frosting:' text, split by source lines with heading_regex. Recipe photo is img under /images/recipes/ on 38 of 53 recipe pages; the rest have no photo. No visible author byline on 54 of 54 pages (meta author only), no servings line on 54 of 54, no image credit. The DIY category (519-coconut-oil-eye-cream) is not food and gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.item-page:not(:has(> div.page-header h1:-soup-contains('DIY'))) div[itemprop=articleBody]"
+  ],
+  "rows": ":is(p,div):-soup-contains('Ingredients') ~ ul:not(:is(p,div):-soup-contains('Directions') ~ ul) > li",
+  "split_br": true,
+  "heading_regex": "^([A-Za-z][A-Za-z ]{1,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=articleBody] :is(p,div):-soup-contains('Directions') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.item-page > div.page-header h2",
+    "div.item-page h2"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div[itemprop=articleBody] img[src*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[itemprop=articleBody] img[src*='/images/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.item-page > div.page-header h1"
+   ]
+  }
+ }
+}

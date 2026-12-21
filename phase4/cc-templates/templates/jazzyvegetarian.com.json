@@ -1,0 +1,61 @@
+{
+ "domain": "jazzyvegetarian.com",
+ "version": 1,
+ "notes": "Cooked plugin, but the cooked ingredient list is empty; ingredients are typed into a direction step headed 'INGREDIENTS:' (502 of 529 pages) as <p> lines split by <br> or as <ul> items. The page carries a second copy in div.cooked-fsm, excluded. Group headings are ALL-CAPS lines ('CRUST') or lines ending in ':' ('Sweet Maple Crust:'). Sub-recipes sit in steps after the method, taken when the step has 'Makes' or a <ul>. 21 of 529 pages give no rows (no ingredients on the page). No visible author byline; guest recipes name the author in the title (30 of 508). Recipe photo on 5 of 508 pages (og:image). Servings in step 1 on 497 of 508.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-direction:has(p:-soup-contains('INGREDIENTS:')):not(div.cooked-fsm div), div.cooked-direction:has(p:-soup-contains('INGREDIENTS:')):not(div.cooked-fsm div) ~ div.cooked-direction:is(:has(p:-soup-contains('Makes')), :has(div.cooked-dir-content > ul)):not(:has(p:-soup-contains('INSTRUCTIONS'))):not(:has(p:-soup-contains('INGREDIENTS:')))",
+   "div#cooked-single-direction-step-2:not(:has(p:-soup-contains('INSTRUCTIONS'))):not(:has(p:-soup-contains('ABOUT THE RECIPE'))):not(div.cooked-fsm div)"
+  ],
+  "rows": "div.cooked-dir-content > p, div.cooked-dir-content > ul > li, div.cooked-dir-content > ol > li",
+  "split_br": true,
+  "continuation": "^\\s*([½¼¾⅓⅔⅛]\\s*$|[a-z])",
+  "skip": "^\\s*INGREDIENTS:?\\s*$|^\\s*(Chef[’']s Note|Note:|Makes \\d|Put |Preheat |Combine |Place |Transfer |Stir |Bring |Heat |Blend |Process |To soak|Serve |Cover |Refrigerate |Store )",
+  "heading_regex": "^\\s*(?!INGREDIENTS:?\\s*$)((?=[^a-z]*$)[A-Z][^a-z\\d•]{2,60}?|[A-Z][^:•\\d]{2,60}(?=:))\\s*:?\\s*$",
+  "row_strip": "^[\\s•·\\-\\*]+"
+ },
+ "method": {
+  "css": [
+   "div.cooked-direction:has(p:-soup-contains('INSTRUCTIONS'))",
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": ",?\\s+by\\s+[A-Z][\\w.\\- ]+$"
+  },
+  "author_name": {
+   "css": [
+    "h1.entry-title:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#cooked-single-direction-step-1 p:-soup-contains('servings')",
+    "#cooked-single-direction-step-1 p:-soup-contains('SERVES')",
+    "#cooked-single-direction-step-1 p:-soup-contains('Serves')",
+    "#cooked-single-direction-step-1 p:-soup-contains('SERVINGS')",
+    "#cooked-single-direction-step-1 p:-soup-contains('Makes')",
+    "#cooked-single-direction-step-1 p:-soup-contains('MAKES')"
+   ],
+   "strip": "^.*?(?=Makes|MAKES|SERVES|Serves)|(?<=servings|SERVINGS)\\b.*$|\\s+(PREP|Prep)\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content^='http']",
+    "div.cooked-direction img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "domain": "joingetfitapp.com",
+ "version": 1,
+ "notes": "Webflow site, 107 saved pages, no JSON-LD. 98 /premium/recipes/ card pages: h1.breakdown-header, ingredients in div.rich-text-block-4 under h1 'Ingredients:' (96) or p 'Ingredients:' with p rows (2: spinach-feta-omelet, keto-chicken-avocado-salad); group headings are p 'For the X:'; prep/cook in div.prep-time / div.cooking-time; no author, no servings shown. 9 /diet/high-protein-recipes/ blog pages: h1.food-heading, img.food-article-image, list in div.w-richtext under h2 '... Ingredients' (8) or h2 'For the X:' (1, high-protein-sushi-homemade); 'Written by GetFIT App' byline and 'Number of portions' on all 9. No image credit on any page.",
+ "ingredients": {
+  "scope": [
+   "div.rich-text-block-4:has(> h1:-soup-contains('Ingredients'))",
+   "div.w-richtext:has(> h2:-soup-contains('Ingredients'))",
+   "div.rich-text-block-4:has(> p:-soup-contains('Ingredients'))",
+   "div.w-richtext:has(> h2:-soup-contains('For the'))"
+  ],
+  "rows": "li, div.rich-text-block-4:not(:has(li)) > p",
+  "headings": "p:-soup-contains(':'):not(:-soup-contains('Ingredients')), h2:-soup-contains('For the'), h3, h4",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.rich-text-block-4:has(> h1:-soup-contains('Instructions'))",
+   "div.w-richtext:has(> h2:-soup-contains('Ingredients'))",
+   "div.rich-text-block-4:has(> p:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.breakdown-header",
+    "h1.food-heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.food-article-image",
+    "div.mg-bottom-140px img[src*='643d9d726f61f3db03ff7509']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.author-data-div-2"
+   ],
+   "strip": "^Written by\\s+|\\s+[A-Z][a-z]+ \\d{1,2}, \\d{4}$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-detail-block:has(div.recipe-detail-small:-soup-contains('portions')) div.recipe-fact-headline"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-time"
+   ],
+   "drop": "^0+\\s*min\\.?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.cooking-time"
+   ],
+   "drop": "^0+\\s*min\\.?$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

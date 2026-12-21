@@ -1,0 +1,95 @@
+{
+ "domain": "markwaltrip.com",
+ "version": 1,
+ "notes": "Next.js site, no recipe plugin; 139 recipe pages. Ingredients are li in div.mb-8 under h2 'Ingredients'; on 18 of 139 pages group headings are li rows ending in ':' ('For the spice bouquet garni:'); on some pages (bundner-nusstorte) the group label is printed inside every row and kept as printed. Prep Time on 19 of 139 pages, Cook Time on 18, in div.grid > div. No servings, yield or total time on 139 of 139 pages. Only visible author is the footer copyright line '(c) 2026 Mark Waltrip' on 139 of 139. Hero photo (img.scale-105 and og:image) on 139 of 139.",
+ "ingredients": {
+  "scope": [
+   "article div.mb-8:has(> h2:-soup-contains('Ingredient'))"
+  ],
+  "rows": "li",
+  "heading_regex": "^(?:For )?(?:the )?([^:]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "article div.mb-8:has(> h2:-soup-contains('Instruction'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "footer p:-soup-contains-own('Mark Waltrip')"
+   ],
+   "strip": "^©\\s*\\d{4}\\s*|\\.\\s*All rights reserved\\.?\\s*$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "article div.grid > div:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "article div.grid > div:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "article div.grid > div:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article div.relative.w-full.h-96 img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article div.mt-8.pt-8.pb-8 span"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

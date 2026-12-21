@@ -1,0 +1,61 @@
+{
+ "domain": "namastefoods.com",
+ "version": 1,
+ "notes": "Craft CMS recipe pages on recipes.namastefoods.com, no JSON-LD. Ingredients are free-form <p> blocks split at <br> inside div.recipe-info__directions, between an 'Ingredients' heading (h2 or a text line) and an h2 'Directions'; group names are h2 ('Dry Ingredients') or bold lines inside the <p>. Photo in div.recipe-info__image. Intro <p> carries 'Contributed by'/'Shared by' credit and 'Makes' yield.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info__directions"
+  ],
+  "rows": "div.recipe-info__directions > p:not(h2:-soup-contains('Directions') ~ p):not(ol ~ p):not(p:has(> strong:-soup-contains('Directions')) ~ p):not(:has(> strong:-soup-contains('Directions'))),div.recipe-info__directions > ul:not(h2:-soup-contains('Directions') ~ ul) > li, div.recipe-info__directions > h2:not(:-soup-contains('Directions')):not(h2:-soup-contains('Directions') ~ h2)",
+  "split_br": true,
+  "skip": "^\\s*(?:(?:Contributed|Shared|Submitted|Created|Developed)\\b.*\\bby\\b.*|.*\\b(?:blog|website|Instagram)\\b.*:.*|Makes\\b.*|Serves\\b.*|Yields?\\b.*|Ingredients\\s*:?)\\s*$",
+  "heading_regex": "^\\s*(?!Ingredients\\s*:?\\s*$)((?:For the\\b.*|[^\\d]{1,40}:|(?:Dry|Wet) Ingredients|Filling|Frosting|Icing|Glaze|Topping|Streusel|Crust|Dough|Sauce|[A-Z][\\w' ]{0,30}(?:Icing|Frosting|Glaze|Topping|Filling|Crust|Sauce|Streusel|Layer|layer)))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info__directions ol",
+   "div.recipe-info__directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading--flush",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-info__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-info__image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-info__directions > p:-soup-contains('ontributed by'), div.recipe-info__directions > p:-soup-contains('hared by')"
+   ],
+   "strip": "^.*?\\b(?:[Cc]ontributed|[Ss]hared) by\\s+(?:our\\s+)?(?:good\\s+|dear\\s+)?(?:friends?\\s+)?(?:and\\s+\\w+\\s+)?|[.,!].*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info__directions p:-soup-contains('Makes'), div.recipe-info__directions p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?\\b(?=(?:Makes|Serves)\\b)|<.*$",
+   "drop": "^.{120,}$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

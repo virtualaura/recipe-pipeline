@@ -1,0 +1,76 @@
+{
+ "domain": "verdellowy.com",
+ "version": 1,
+ "notes": "Elementor site of an olive oil shop; no JSON-LD on 82 of 82 pages. 41 product pages and 4 /recipes/ listing pages have no recipe card. 37 recipe pages (/recipe/, /vd_recipe/) hold the card in div.recipedetails-rightsec: 25 use a div.rk_ingredients block (ul.ingredients li rows, p group headings, Prep/Cook Time in div.rk_grid), 12 a plain widget with h4 'Ingredients:' and h4 group headings, ul li rows, ol method, and a 'Prep Time ... Yield' paragraph on 3. Hero photo in div.elementor-element-23dacea. No author, image credit, cuisine or category shown on sampled recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients",
+   "div.recipedetails-rightsec div.elementor-widget-container:has(> ul)",
+   "div.recipedetails-rightsec div.elementor-widget-container:has(> h4 ~ p)"
+  ],
+  "rows": "ul li, :scope:not(:has(> ul)) > h4 ~ p",
+  "headings": "div.rk_ingredients > p:not(:has(img)), :scope > h4",
+  "skip_groups": "^Instructions",
+  "row_strip": "^[–-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions",
+   "div.recipedetails-rightsec div.elementor-widget-container > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.elementor-element-3cee0dd h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-23dacea img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-23dacea img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipedetails-rightsec :is(span,div,p,li,strong):-soup-contains('Prep Time'):not(:has(*:-soup-contains('Prep Time')))"
+   ],
+   "strip": "^.*?Prep Time:?\\s*|\\s*[–-]\\s*Cook Time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipedetails-rightsec :is(span,div,p,li,strong):-soup-contains('Cook Time'):not(:has(*:-soup-contains('Cook Time')))"
+   ],
+   "strip": "^.*?Cook Time:?\\s*|\\s*[–-]\\s*Total.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipedetails-rightsec p:-soup-contains('Prep Time'):-soup-contains('Total')"
+   ],
+   "strip": "^.*?Total[^:]*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipedetails-rightsec p:-soup-contains('Yield:')"
+   ],
+   "strip": "^.*?Yield:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "jdseasonings.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 194 of 194 pages. Recipe card is div.recipe with h2 Ingredients then either ul > li rows (most pages) or p blocks split at <br> (older pages such as gumbo, gyros-kebab). Name is the first h2 in div.main-content. Photo is div.main-content > img (header.jpg) on 173 of 194 pages; 21 pages have no header photo. No author, no image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') + ul > li, h2:-soup-contains('Ingredients') ~ p:not(h2:-soup-contains('Method') ~ p)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe h2:-soup-contains('Method') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.main-content > h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.main-content > img[src*='/img/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.main-content > img[src*='/img/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe div:-soup-contains('Prep:'):not(:has(div))"
+   ],
+   "strip": "^Prep:\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe div:-soup-contains('Cooking:'):not(:has(div))"
+   ],
+   "strip": "^Cooking:\\s*",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe div:-soup-contains('Total:'):not(:has(div))"
+   ],
+   "strip": "^Total:\\s*",
+   "drop": "^\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe div:-soup-contains('Serves:'):not(:has(div))"
+   ],
+   "strip": "^Serves:\\s*",
+   "drop": "^\\s*$"
+  }
+ }
+}

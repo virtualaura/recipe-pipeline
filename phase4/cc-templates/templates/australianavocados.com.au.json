@@ -1,0 +1,73 @@
+{
+ "domain": "australianavocados.com.au",
+ "version": 1,
+ "notes": "Cooked plugin on Divi. The ingredient list is printed twice; the recipe card copy is div.one_third > div.cooked-recipe-ingredients. Group headings are div.cooked-heading; some pages put headings as plain ingredient rows (pink ocean trout). Servings, Preparation and Cooks In are li items in ul.details-list (Serves on 385 of 385 marker count, Preparation 306, Cooks In 242). Category is the second child of the recipe-header section. No visible author markup; 'Credits:' line on 2 of 385 pages only.",
+ "ingredients": {
+  "scope": [
+   "div.one_third > div.cooked-recipe-ingredients",
+   "div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.details-list li:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.details-list li:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\s*Preparation:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ul.details-list li:-soup-contains('Cooks In')"
+   ],
+   "strip": "^\\s*Cooks In:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.recipe-header section > :nth-child(2)"
+   ]
+  }
+ }
+}

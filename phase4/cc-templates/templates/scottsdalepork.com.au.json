@@ -1,0 +1,79 @@
+{
+ "domain": "scottsdalepork.com.au",
+ "version": 1,
+ "notes": "95 pages, no JSON-LD, one layout: ingredients in #collapseOne .accordion-body, method in #collapseTwo. Most pages use ul/li with h3-h4 group headings; some use p rows with br, bold-paragraph headings, or 'X ingredients:' lines. Serves or Makes shown on 10 of 95 pages; 'Courtesy of' on 62 of 95; 'Recipe by' on 1 of 95; 'Photo', 'Photography' and 'Image:' on 0 of 95, so image_credit is declared absent.",
+ "ingredients": {
+  "scope": [
+   "#collapseOne .accordion-body"
+  ],
+  "rows": "li, p",
+  "headings": "h2, h3, h4, h5, h6, p:has(> strong:only-child):not(:-soup-contains(':'))",
+  "split_br": true,
+  "heading_regex": "^([^:]{2,60}):\\s*$",
+  "row_strip": "^[●•]\\s*",
+  "skip": "(?i)^(?:Dietary|Serves|Makes|Prep\\s*Time|Cook\\s*Time)\\s*:"
+ },
+ "method": {
+  "css": [
+   "#collapseTwo .accordion-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.text-primary"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.col-lg-6.order-lg-last div.recipe-image img"
+   ],
+   "take": "attr:src",
+   "strip": "^\\s+"
+  },
+  "image_alt": {
+   "css": [
+    "div.col-lg-6.order-lg-last div.recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.col-print-6 p:-soup-contains('Recipe by')"
+   ],
+   "strip": "(?is)^.*?Recipe by\\s+|\\s+-\\s+Courtesy.*$"
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Serves:')",
+    "p:-soup-contains('Makes:')"
+   ],
+   "strip": "(?is)^.*?(?:Serves|Makes)\\s*:\\s*|\\s*(?:Prep\\s*Time|Cook\\s*Time)\\s*:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Prep Time:')",
+    "p:-soup-contains('Prep time:')"
+   ],
+   "strip": "(?is)^.*?Prep\\s*Time\\s*:\\s*|\\s*Cook\\s*Time\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "p:-soup-contains('Cook Time:')",
+    "p:-soup-contains('Cook time:')"
+   ],
+   "strip": "(?is)^.*?Cook\\s*Time\\s*:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.col-print-6 p:-soup-contains('ourtesy of')"
+   ],
+   "strip": "(?is)^.*?courtesy of\\s+|\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

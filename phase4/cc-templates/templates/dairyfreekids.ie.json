@@ -1,0 +1,89 @@
+{
+ "domain": "dairyfreekids.ie",
+ "version": 1,
+ "notes": "51 pages, WordPress blog. 19 carry a WPRM card (ul.wprm-recipe-ingredients in div.wprm-recipe-ingredients-container; 3 with group names); the WPRM li puts amount, unit and name on separate source lines, so rows take the name span with the amount as prefix (unit dropped) because split_br is needed for the 32 freeform posts. Freeform posts: an 'Ingredients:' / 'You will need:' heading (p, h3 or the first line of a p with br) followed by p-with-br or ul lists, until a 'Method'/'Steps'/'To make' heading; extra sections after the method are taken from h2-h4 headings with ':' and 'For the ...:' headings. Numbered method paragraphs and lines of 150+ chars are skipped. Servings only on WPRM cards (8 of 50). Author is span.theauthor ('Laura') on 50 of 50. og:image is a wp-content upload on 51 of 51. Image credit as 'Image: dairyfreekids' figcaption on 1 of 51 pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.post-single-content"
+  ],
+  "prefix": "span.wprm-recipe-ingredient-amount",
+  "rows": "li.wprm-recipe-ingredient span.wprm-recipe-ingredient-name, div.post-single-content > :is(p, h3, h4):-soup-contains('For the '):-soup-contains(':'):not(:has(br)), div.post-single-content > :is(p, h3, h4):-soup-contains('For the '):-soup-contains(':'):not(:has(br)) + :is(p, div), div.post-single-content > :is(p, h3, h4):-soup-contains('For the '):-soup-contains(':'):not(:has(br)) + :is(ul, ol) > li,div.post-single-content > :is(p, div, h2, h3, h4):-soup-contains('Ingredients', 'You will need', 'You need', 'What you need', 'you will need') + :is(p, div), div.post-single-content > :is(p, div, h2, h3, h4):-soup-contains('Ingredients', 'You will need', 'You need', 'What you need', 'you will need') + :is(ul, ol) > li,div.post-single-content > :is(p, div):-soup-contains('Ingredients', 'You will need', 'You need', 'What you need', 'you will need'):has(br), div.post-single-content >:is(p, div, h2, h3, h4):-soup-contains('Ingredients', 'You will need', 'You need', 'What you need', 'you will need') ~ :is(p, div):not(:is(p, div, h2, h3, h4):-soup-contains('Method', 'METHOD', 'Steps', 'Directions', 'Instructions', 'To make', 'To Make', 'How to') ~ *, :is(p, div, h2, h3, h4):-soup-contains('Method', 'METHOD', 'Steps', 'Directions', 'Instructions', 'To make', 'To Make', 'How to')), div.post-single-content >:is(p, div, h2, h3, h4):-soup-contains('Ingredients', 'You will need', 'You need', 'What you need', 'you will need') ~ :is(ul, ol):not(:is(p, div, h2, h3, h4):-soup-contains('Method', 'METHOD', 'Steps', 'Directions', 'Instructions', 'To make', 'To Make', 'How to') ~ *) > li, div.post-single-content > :is(p, div, h2, h3, h4):-soup-contains('Ingredients', 'You will need', 'You need', 'What you need', 'you will need') ~ :is(h2, h3, h4):-soup-contains(':'):not(:-soup-contains('Method', 'METHOD', 'Steps', 'Directions', 'Instructions', 'To make', 'To Make', 'How to')), div.post-single-content > :is(p, div, h2, h3, h4):-soup-contains('Ingredients', 'You will need', 'You need', 'What you need', 'you will need') ~ :is(h2, h3, h4):-soup-contains(':'):not(:-soup-contains('Method', 'METHOD', 'Steps', 'Directions', 'Instructions', 'To make', 'To Make', 'How to')) + :is(p, div), div.post-single-content > :is(p, div, h2, h3, h4):-soup-contains('Ingredients', 'You will need', 'You need', 'What you need', 'you will need') ~ :is(h2, h3, h4):-soup-contains(':'):not(:-soup-contains('Method', 'METHOD', 'Steps', 'Directions', 'Instructions', 'To make', 'To Make', 'How to')) + :is(ul, ol) > li",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:,\\d]{2,40}):\\s*$",
+  "skip": "^\\s*(?:Ingredients|You will need|You need|What you need)\\s*:?\\s*$|^\\d+\\s*[).]\\s|^.{150,}$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.post-single-content:not(:has(div.wprm-recipe-ingredients-container)) > :is(p, div, h2, h3, h4):-soup-contains('Method', 'METHOD', 'Steps', 'Directions', 'Instructions', 'To make', 'To Make', 'How to') ~ :is(p, div, ul, ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.single-title"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "span.theauthor"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/wp-content/uploads/']",
+    "div.post-single-content img.lazyload[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.post-single-content figcaption.wp-caption-text em:-soup-contains('Image:')"
+   ],
+   "strip": "^\\s*Image:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-single-content img.lazyload[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-container"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  }
+ }
+}

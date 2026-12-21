@@ -1,0 +1,63 @@
+{
+ "domain": "carolsstockmarket.com",
+ "version": 1,
+ "notes": "Shopify blog article; no JSON-LD on 108 of 108 pages. Recipe is free text in div.rte: a p with strong 'Ingredients' and br-separated lines, sometimes continued in following p elements (em sub-headings like 'To serve'), then a 'Serves' p and a 'Method' p; on 18 of 108 pages the text sits directly in div.rte without p. No author shown in div.meta (date and share links only) on 4 of 4 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.article"
+  ],
+  "rows": "div.rte:has(strong:-soup-contains('Ingredients')):not(:has(p strong:-soup-contains('Ingredients'))), p:has(> strong:-soup-contains('Ingredients')):has(> strong:-soup-contains('Method')), p:has(strong:-soup-contains('Ingredients')):not(:has(strong:-soup-contains('Method'))), p:has(strong:-soup-contains('Ingredients')):has(strong:-soup-contains('Method')) > span:has(strong:-soup-contains('Ingredients')), p:has(strong:-soup-contains('Ingredients')) ~ p:not(p:has(strong:-soup-contains('Method')) ~ p):not(:has(strong:-soup-contains('Method')))",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients:?|Method:?|Serves:?(?:\\s*\\d+(?:\\s*-\\s*\\d+)?)?|\\d+(?:\\s*-\\s*\\d+)?)\\s*$|^(?=.{70,}).*[.!)]\\s*$",
+  "heading_regex": "^\\s*(?:Ingredients\\s*[-–:]\\s*)?((?:For|To) (?:the )?[A-Za-z][^,\\d]{1,40}?|Serve with|Ingredients\\s*[-–]\\s*[^,\\d]{2,40}?|[A-Z][^,\\d]{2,40}[:;])\\s*[:;]?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article div.rte p:has(strong:-soup-contains('Serves'))",
+   "div.article div.rte p:has(strong:-soup-contains('Method'))",
+   "div.article div.rte p:has(strong:-soup-contains('Method')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article h1.feature-header"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article div.rte p:has(strong:-soup-contains('Serves'))"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*|\\s*Method.*$"
+  },
+  "image_url": {
+   "css": [
+    "html:has(div.article div.article-image img) meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article div.article-image img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.article div.rte p:-soup-contains('Guest Recipe from')"
+   ],
+   "strip": "^.*?Guest Recipe from\\s+|\\s+for\\s.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

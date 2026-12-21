@@ -1,0 +1,67 @@
+{
+ "domain": "alittlebityummy.com",
+ "version": 1,
+ "notes": "Custom recipe layout (div#recipe-wrapper.recipe-redesign). Ingredients in div.ingredients-tab-content: each row a direct child div with b.ingredient-unit-display (amount) and span.ingredient-name-display (food), plus hidden FODMAP tip popups; group headings are direct child h4 (CUPCAKES, ICING). Byline 'By <author> · Dietitian reviewed by <reviewer>'; first link is the author. Meta row Prep / Cooks in / Serves. Category listing pages (recipe_category) have no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-tab-content"
+  ],
+  "rows": "div.ingredients-tab-content > div > span.ingredient-name-display",
+  "prefix": "div.ingredients-tab-content > div > b.ingredient-unit-display",
+  "headings": "div.ingredients-tab-content > h4"
+ },
+ "method": {
+  "css": [
+   "div.rr-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-desktop-title",
+    "h1.recipe-mobile-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rr-byline > a:first-of-type"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.rr-meta > *:-soup-contains('Serves')"
+   ],
+   "strip": "^\\W*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.rr-meta > *:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.rr-meta > *:-soup-contains('Cooks in')"
+   ],
+   "strip": "^Cooks in\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.rr-hero-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rr-hero-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

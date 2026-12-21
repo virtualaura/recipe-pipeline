@@ -1,0 +1,96 @@
+{
+ "domain": "bakerbettie.com",
+ "version": 1,
+ "notes": "Mediavine Create recipe card (section.mv-create-card). Ingredient groups as div.mv-create-ingredient-group with h4 headings inside div.mv-create-ingredient-group-header. Byline 'by Baker Bettie on <date>' in article > .post-meta. Card image img.mv-create-image.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li",
+  "headings": "div.mv-create-ingredient-group-header h4"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card .mv-create-title-primary",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.single-post-content > .post-meta a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "section.mv-create-card div.mv-create-notes li:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'))",
+    "section.mv-create-card div.mv-create-notes p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by)\\s+|(?:'s)?\\s+recipe\\b.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

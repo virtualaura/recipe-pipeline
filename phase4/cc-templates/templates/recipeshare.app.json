@@ -1,0 +1,81 @@
+{
+ "domain": "recipeshare.app",
+ "version": 3,
+ "notes": "Next.js site, one layout on 746 of 746 pages. Ingredients card: a div whose child div.mb-6 holds h3 'Ingredients'; groups are div.mb-6 with h4.h4-recipe headings and li rows. Instructions use the same h4/li pattern in a separate container, so scope is the ingredients wrapper only. Title h1.h1-recipe-title; byline (site persona 'RecipeShare Test Kitchen') is the third child of the title block; times and servings are label/value divs in a grid. No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div.mb-6 h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div:has(> div.mb-6 > h3:-soup-contains('Instructions'))",
+   "div:has(> h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.h1-recipe-title",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.flex.flex-col.pb-2 > *:nth-child(3)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div:has(> :-soup-contains-own('Prep Time')) ~ div:has(> :-soup-contains-own('Servings'))"
+   ],
+   "strip": "^Servings\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> :-soup-contains-own('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*",
+   "drop": "^\\s*mins?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> :-soup-contains-own('Cook Time'))"
+   ],
+   "strip": "^Cook Time\\s*",
+   "drop": "^\\s*mins?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div:has(> :-soup-contains-own('Total Time'))"
+   ],
+   "strip": "^Total Time\\s*",
+   "drop": "^\\s*mins?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div[class*='h-[220px]'] img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div[class*='h-[220px]'] img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.overflow-x-auto a[href^='/categories/'] div.rounded-full"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

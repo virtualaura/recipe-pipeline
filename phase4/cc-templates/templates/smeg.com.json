@@ -1,0 +1,78 @@
+{
+ "domain": "smeg.com",
+ "version": 1,
+ "notes": "Custom CMS, 244 recipe pages. Ingredients in div.cooking_ingredientsList, one div.col-lg-4 column per group with div.title-section heading (empty on single-group pages) and span.ingredientKey rows. Header div.recipeHeader holds h1, hero img and labelled div.cooking_summary-box items (Preparation Time, Rest Time, Cooking, People, Course, Cuisine Type, Chef). Chef box on 67 of 244 pages, author absent otherwise; People box on 127 of 150 tried pages. No photo credit on 244 of 244 pages (count 'Credit'/'Photo' 0).",
+ "ingredients": {
+  "scope": [
+   "div.cooking_ingredientsList"
+  ],
+  "rows": "div[itemprop=recipeIngredient] span.ingredientKey",
+  "headings": "div.title-section"
+ },
+ "method": {
+  "css": [
+   "div.procedure-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeHeader h1.title",
+    "li.breadcrumb-item.active span[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.cooking_summary-box:has(> span.summary_title:-soup-contains('Chef')) > div.content"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.cooking_summary-box:has(> span.summary_title:-soup-contains('People')) > div.content"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.cooking_summary-box:has(> span.summary_title:-soup-contains('Preparation')) > div.content"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.cooking_summary-box:has(> span.summary_title:-soup-contains('Cooking')) > div.content"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.cooking_summary-box:has(> span.summary_title:-soup-contains('Rest')) > div.content"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeHeader img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeHeader img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.cooking_summary-box:has(> span.summary_title:-soup-contains('Cuisine')) > .content"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

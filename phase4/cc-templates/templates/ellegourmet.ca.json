@@ -1,0 +1,85 @@
+{
+ "domain": "ellegourmet.ca",
+ "version": 1,
+ "notes": "WPRM card (one per page) inside the Fox theme single56 layout; 86 of 87 saved pages have a card; ingredient groups use h4.wprm-recipe-ingredient-group-name. Markers wprm-recipe-servings, wprm-recipe-prep_time, wprm-recipe-cook_time, wprm-recipe-total_time, wprm-recipe-course and wprm-recipe-cuisine are on 0 of 87 pages. Book and credit notices sit in h5 or p.elg-credit__text. The hero photo caption gives the photographer on 58 of 86 card pages in the first try round.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": "h4.wprm-recipe-ingredient-group-name"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container div.wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-name",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta56__author__name, div.wprm-recipe-container span.wprm-recipe-author"
+   ],
+   "strip": "^by\\s+",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "figure.post-thumbnail img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.post-thumbnail img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "figure.post-thumbnail figcaption",
+    ":is(h5, p.elg-credit__text):-soup-contains('Photograph')"
+   ],
+   "strip": "^.*?(?:Photograph(?:y|s)?(?: and illustrations)?(?: copyright\\s*©?\\s*\\d{4})?|Courtesy)\\s*[,:]?\\s*(?:by\\s+)?|\\s*[.;]\\s+(?:[Ff]ood [Ss]tyling|Copyright|Published|Excerpted|Reproduced|Reprinted|Recipe|Text|All|©).*$|\\.$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.meta56__category--fancy"
+   ],
+   "strip": "\\s*·?\\s*Recipes\\s*$",
+   "drop": "^\\s*$"
+  },
+  "recipe_book": {
+   "css": [
+    ":is(h5, p.elg-credit__text):is(:-soup-contains('xcerpted from'), :-soup-contains('xcerpted with permission from'), :-soup-contains('ecipes from'), :-soup-contains('ecipe from'), :-soup-contains('Copyright'))"
+   ],
+   "strip": "^.*?(?:[Ee]xcerpted(?: with permission)? from|[Rr]ecipes? from)\\s+|^[“\"]|[”\"]?\\s*(?:Copyright|©).*$|\\s+by\\s.*$|\\s+\\(.*$|\\.\\s.*$",
+   "drop": "^(?:Copyright|Excerpt courtesy)"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

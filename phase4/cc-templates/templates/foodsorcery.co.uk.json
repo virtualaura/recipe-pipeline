@@ -1,0 +1,91 @@
+{
+ "domain": "foodsorcery.co.uk",
+ "version": 1,
+ "notes": "foodsorcery.co.uk: cookery-class pages, several recipes per page. Two layouts on 69 saved pages: WPRM cards on 28 (scope div.wprm-recipe-ingredients-container, groups .wprm-recipe-group-name) and Elementor text-editor widgets on 41 (one widget per recipe: h2/h3 dish name, an 'Ingredients' line, ingredient lists, a 'Method' line, method list). Widget ingredients sit in ul (most), in an ol directly after the Ingredients line (cicchetti page), or in p with br between Ingredients and Method (egg page); sub-headings are p > strong ('Starter/Leaven:', 'Dough:'). 2 widget pages are unfilled placeholders ('Dish Title', 'xx', 'XX') and give no rows. No visible author on 69 of 69 (meta author only). Recipe photo only in WPRM cards (.wprm-recipe-image); widget pages show only the site logo, so image is absent there. Servings only in WPRM cards. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.elementor-widget-text-editor:has(:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul:not(:is(p, h3, h4, h5):-soup-contains('Method') + ul) > li, :is(p, h3, h4, h5):-soup-contains('Ingredients') + ol > li, :is(p, h3, h4, h5):-soup-contains('Ingredients') ~ p:not(:-soup-contains('Ingredients')):not(:-soup-contains('Method')):not(:is(p, h3, h4, h5):-soup-contains('Method') ~ p):has(~ :is(p, h3, h4, h5):-soup-contains('Method'))",
+  "split_br": true,
+  "headings": ".wprm-recipe-group-name, p:has(> strong):not(:-soup-contains('Method'))",
+  "skip": "^\\s*x+\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.elementor-widget-text-editor:has(:-soup-contains('Ingredients')) ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "div.elementor-widget-text-editor:has(:-soup-contains('Ingredients')) :is(h2, h3, h4)",
+    "h1.page-header-title"
+   ],
+   "drop": "^(?:Dish Title|X+)$"
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

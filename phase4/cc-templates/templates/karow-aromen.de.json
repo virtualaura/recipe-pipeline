@@ -1,0 +1,46 @@
+{
+ "domain": "karow-aromen.de",
+ "version": 1,
+ "notes": "87 of 87 saved pages have div.zutatenlisten with one table.rezepte-table per section. Each table holds an h5 section heading and tr rows of food and amount. The closing tr of a section is a weight total, labelled Gesamt on 72 pages and Total on 16 (1 page has both); skip drops it because it names no food. Yield is the paragraph holding img.rezept-icon; absent on 3 of 87 pages. Markers Autor and Quelle occur on 0 of 87 pages; no author or photo credit in the page parts read.",
+ "ingredients": {
+  "scope": [
+   "div.zutatenlisten"
+  ],
+  "rows": "table.rezepte-table tr",
+  "headings": "table.rezepte-table h5",
+  "skip": "^(?:Gesamt|Total)\\s+[\\d.,]+\\s*kg$"
+ },
+ "method": {
+  "css": [
+   "div.arbeitsschritte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.container.pt-5 h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.container.pt-5 img.img-fluid.text-center"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:has(> img.rezept-icon)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

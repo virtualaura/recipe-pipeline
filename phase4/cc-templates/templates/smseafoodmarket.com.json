@@ -1,0 +1,72 @@
+{
+ "domain": "smseafoodmarket.com",
+ "version": 1,
+ "notes": "Themeco X / WordPress, no JSON-LD on 167 of 167 pages, no recipe plugin. Recipe sits in div.entry-content as wp-block-paragraph p elements: a bold 'Ingredients:' (or 'INGREDIENTS:') paragraph, ingredient paragraphs with <br> between rows, then a bold 'Directions:' / 'Instructions:' paragraph and an ol or numbered p method. Group headings are 'For the X:' lines inside the paragraphs or bold-only p elements ('Crust', 'Mash'). Photo is span.x-image img in the header cell, alt 'Featured image for ...'. Author meta (Todd Benton) is not shown on the page; a 'Recipe by' line appears on 11 of 167 pages. No image credit on 167 of 167 pages ('Photo' text on 1 page only, not a credit). Times on 2 of 167 pages, not captured.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:has(> strong:-soup-contains('Ingredients'), > strong:-soup-contains('INGREDIENTS'), > b:-soup-contains('Ingredients'), > b:-soup-contains('INGREDIENTS')), p:has(> strong:-soup-contains('Ingredients'), > strong:-soup-contains('INGREDIENTS'), > b:-soup-contains('Ingredients'), > b:-soup-contains('INGREDIENTS')) ~ p:not(:has(> strong:-soup-contains('Direction'), > strong:-soup-contains('DIRECTION'), > strong:-soup-contains('Instruction'), > strong:-soup-contains('INSTRUCTION'), > strong:-soup-contains('Method'), > strong:-soup-contains('Preparation'), > strong:-soup-contains('PREPARATION'), > strong:-soup-contains('METHOD'))):is(:has(~ p:has(> strong:-soup-contains('Direction'), > strong:-soup-contains('DIRECTION'), > strong:-soup-contains('Instruction'), > strong:-soup-contains('INSTRUCTION'), > strong:-soup-contains('Method'), > strong:-soup-contains('Preparation'), > strong:-soup-contains('PREPARATION'), > strong:-soup-contains('METHOD'))), :not(p:has(> strong:-soup-contains('Direction'), > strong:-soup-contains('DIRECTION'), > strong:-soup-contains('Instruction'), > strong:-soup-contains('INSTRUCTION'), > strong:-soup-contains('Method'), > strong:-soup-contains('Preparation'), > strong:-soup-contains('PREPARATION'), > strong:-soup-contains('METHOD')) ~ p)):not(ol ~ p), p:has(> strong:-soup-contains('Ingredients'), > strong:-soup-contains('INGREDIENTS'), > b:-soup-contains('Ingredients'), > b:-soup-contains('INGREDIENTS')) ~ ul:not(p:has(> strong:-soup-contains('Direction'), > strong:-soup-contains('DIRECTION'), > strong:-soup-contains('Instruction'), > strong:-soup-contains('INSTRUCTION'), > strong:-soup-contains('Method'), > strong:-soup-contains('Preparation'), > strong:-soup-contains('PREPARATION'), > strong:-soup-contains('METHOD')) ~ ul) li:not(:has(ul)), ol ~ p:has(> strong:-soup-contains('For the'), > em > strong:-soup-contains('For the'), > strong > em:-soup-contains('For the')), ol ~ p:has(> strong:-soup-contains('For the'), > em > strong:-soup-contains('For the'), > strong > em:-soup-contains('For the')) + p:not(:has(> strong))",
+  "split_br": true,
+  "skip": "^(?:Ingredients|INGREDIENTS)\\s*:?\\s*$|^Enjoy!?$|^(?:[Ss]erves|SERVES|[Mm]akes)\\b.{0,60}$",
+  "row_strip": "^(?:Ingredients|INGREDIENTS)\\s*:\\s*",
+  "heading_regex": "^(?!(?:Ingredients|INGREDIENTS)\\s*:)(?:For (?:the )?)?([A-Z][^:]{1,40}?)(?:\\s+Ingredients)?:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "span.x-image img[alt^='Featured image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "span.x-image img[alt^='Featured image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves')",
+    "div.entry-content p:-soup-contains('SERVES')",
+    "div.entry-content p:-soup-contains('serves')",
+    "div.entry-content p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?=Serves|SERVES|serves|Makes)|\\s*(?:For \\d|Ingredients|INGREDIENTS).*$"
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content :is(p, h4, h5, h6):-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*|\\s+(?:of|from|at)\\s.*$|\\s*@.*$|\\s*[,|–-]\\s.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('ecipe from')"
+   ],
+   "strip": "^.*?[Rr]ecipe from\\s*|\\)\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "domain": "actnss.org",
+ "version": 1,
+ "notes": "WordPress block content, no JSON-LD and no recipe plugin. Recipe sits in section.text-and-image div.text: h2 Ingredients, ul lists with optional h3 group headings (Dressing), h2 Method, then steps in ol or ul. Rows are the ul items before the Method h2. Photo in div.img beside the text. No author, no photo credit shown on sampled pages. Servings in a p 'N Servings'.",
+ "ingredients": {
+  "scope": [
+   "section.text-and-image div.text"
+  ],
+  "rows": "ul:not(h2:-soup-contains(Method) ~ ul) li",
+  "headings": "h3:not(h2:-soup-contains(Method) ~ h3)"
+ },
+ "method": {
+  "css": [
+   "section.text-and-image div.text h2:-soup-contains(Method) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.page-banner h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.text-and-image div.text p:-soup-contains('Serving')"
+   ],
+   "drop": "^\\s*Servings?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "section.text-and-image div.img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

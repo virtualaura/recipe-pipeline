@@ -1,0 +1,194 @@
+"""Records lane: template results -> recipe rows in state/phase5.db, in one command.
+
+    python -m pipeline records --new [--limit N]        pushable pages that have no recipe row and no skip row yet
+    python -m pipeline records --domains D [D ...]      every pushable page of these sites
+    python -m pipeline records --urls FILE              one address per line
+    python -m pipeline records --all                    the whole load list
+      --parts N      parallel parts (default: 1 per 3,500 pages, at most 8)
+      --dry          stop before the merge: nothing is written to state/phase5.db
+      --keep         keep the work folder of the run (otherwise its large files are removed after the merge)
+
+Steps per part, each an unchanged v15 program: phase5.loader_v2 -> reviewed languages -> CC__capture_v3_15 ->
+leftover_pass_v15 -> ingredient_json_write_v15 (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
+A part works only in work/records-<stamp>/pN. The merge is one transaction: a new address is inserted; an existing
+address keeps its id and date_added, and is updated only when a product value differs. A failed check stops the run
+before the merge.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import shutil
+import sqlite3
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DB = ROOT / "state/phase5.db"
+WORK = ROOT / "work"
+MASTERS = ROOT / "input/masters"
+PUSHABLE = ROOT / "reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv"
+CAPTURE = ROOT / "ingredient-cleanup/capture-v3"
+CAPTURE_TESTS = "T3 T10 T11 T12 T13 T14 T14b T15 T16 T17 T18 T19 T19b T20 T21 T22 T23 T24 T25 T26 T5 T4n T28 T34".split()
+PER_PART, MAX_PARTS = 3500, 8
+# set at every load or write, so they are not a product difference
+RUN_COLS = {"id", "date_added", "updated_at", "validated_at", "valued_at"}
+
+
+def ro(path):
+    return sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+
+
+def select(args):
+    """Addresses to load, from the load list the category report writes."""
+    if args.urls:
+        return [u for u in Path(args.urls).read_text().split("\n") if u.strip()]
+    with open(PUSHABLE, newline="") as fh:
+        rows = [(r["url"], r["domain"]) for r in csv.DictReader(fh) if r["pushable"] == "1"]
+    if args.domains:
+        want = set(args.domains)
+        return [u for u, d in rows if d in want]
+    if args.new:
+        con = ro(DB)
+        have = {u for (u,) in con.execute("SELECT url FROM recipes")} | {u for (u,) in con.execute("SELECT url FROM load_skip")}
+        rows = [(u, d) for u, d in rows if u not in have]
+    urls = [u for u, _ in rows]
+    return urls[:args.limit] if args.limit else urls
+
+
+def step(name, cmd, part, cwd=ROOT):
+    t = time.time()
+    with open(part / f"{name}.log", "w") as log:
+        p = subprocess.run([sys.executable, *map(str, cmd)], cwd=cwd, stdout=log, stderr=subprocess.STDOUT)
+    if p.returncode:
+        tail = "\n".join((part / f"{name}.log").read_text().splitlines()[-6:])
+        raise RuntimeError(f"{part.name} {name} exit {p.returncode}\n{tail}")
+    return round(time.time() - t)
+
+
+def reviewed_languages(db):
+    """The language rulings kept in state/phase5.db (9 and 26 Nov): a reviewed non-English recipe keeps its label."""
+    con = sqlite3.connect(f"file:{db}", uri=True)      # uri=True so the ATTACH below may be read only
+    con.execute("ATTACH ? AS live", (f"file:{DB}?mode=ro",))
+    n = con.execute("UPDATE recipes SET language = (SELECT l.language FROM live.recipes l WHERE l.url = recipes.url) "
+                    "WHERE EXISTS (SELECT 1 FROM live.recipes l WHERE l.url = recipes.url AND l.language <> 'en' "
+                    "AND l.language IS NOT recipes.language)").rowcount
+    con.commit()
+    con.close()
+    return n
+
+
+def one_part(part, unclear):
+    db, sec = part / "load/recipes.db", {}
+    sec["load"] = step("load", ["-m", "phase5.loader_v2", "--out", part / "load", "--urls", part / "urls.txt"], part)
+    reviewed_languages(db)
+    tests = [x for t in CAPTURE_TESTS for x in ("--test", t)]
+    english = ro(db).execute("SELECT count(*) FROM recipes WHERE language = 'en'").fetchone()[0]
+    if english:
+        sec["capture"] = step("capture", ["-I", "CC__capture_v3_15.py", part / "capture", "--db", db, "--masters", f"{MASTERS}/", *tests], part, CAPTURE)
+        sec["leftover"] = step("leftover", ["-I", "leftover_pass_v15.py", part / "capture", MASTERS, unclear, part / "leftover", "--db", db], part, CAPTURE)
+        writer = ["-I", "phase5/ingredient_json_write_v15.py", part / "leftover"]
+        sec["json check"] = step("dry", [*writer, part / "dry", "--db", db], part)
+        with open(part / "dry/summary.csv", newline="") as fh:
+            bad = [r for r in csv.reader(fh) if len(r) == 2 and r[0].startswith("FAILED") and r[1] not in ("", "0")]
+        if bad:
+            raise RuntimeError(f"{part.name}: failed checks {bad}")
+        shutil.copy(db, part / "before.db")
+        sec["json write"] = step("write", [*writer, part / "write", "--db", db, "--write", "--backup", part / "before.db",
+                                           "--hashes", part / "dry/recipe-hashes.csv"], part)
+        (part / "before.db").unlink()
+        sec["raw flag"] = step("raw", ["-m", "pipeline.raw_flag", "--db", db, "--work", part / "raw"], part)
+    return part.name, english, sec
+
+
+def merge(parts, db=DB):
+    """One transaction over every part. Returns counts."""
+    con = sqlite3.connect(db, timeout=600, isolation_level=None)
+    con.execute("PRAGMA foreign_keys=OFF")
+    cols = [r[1] for r in con.execute("PRAGMA table_info(recipes)")]
+    pcols = [r[1] for r in con.execute("PRAGMA table_info(recipe_processing)")]
+    n = {"inserted": 0, "updated": 0, "unchanged": 0, "skipped pages": 0}
+    con.execute("BEGIN IMMEDIATE")
+    try:
+        for part in parts:
+            src = ro(part / "load/recipes.db")
+            have = [r[1] for r in src.execute("PRAGMA table_info(recipes)")]
+            use = [c for c in cols if c in have]
+            compare = [i for i, c in enumerate(use) if c not in RUN_COLS]
+            for row in src.execute(f"SELECT {','.join(use)} FROM recipes"):
+                r = dict(zip(use, row))
+                old = con.execute(f"SELECT {','.join(use)} FROM recipes WHERE url = ?", (r["url"],)).fetchone()
+                proc = src.execute(f"SELECT {','.join(pcols)} FROM recipe_processing WHERE recipe_id = ?", (r["id"],)).fetchone()
+                if old is None:
+                    con.execute(f"INSERT INTO recipes ({','.join(use)}) VALUES ({','.join('?' * len(use))})", row)
+                    con.execute(f"INSERT INTO recipe_processing VALUES ({','.join('?' * len(pcols))})", proc)
+                    n["inserted"] += 1
+                elif any(old[i] != row[i] for i in compare):
+                    rid = old[use.index("id")]
+                    up = [c for c in use if c not in ("id", "date_added")]
+                    con.execute(f"UPDATE recipes SET {','.join(c + '=?' for c in up)} WHERE id = ?", [r[c] for c in up] + [rid])
+                    con.execute("DELETE FROM recipe_processing WHERE recipe_id = ?", (rid,))
+                    con.execute(f"INSERT INTO recipe_processing VALUES ({','.join('?' * len(pcols))})", (rid, *proc[1:]))
+                    n["updated"] += 1
+                else:
+                    n["unchanged"] += 1
+            for skip in src.execute("SELECT domain, url, reason, detail FROM load_skip"):
+                con.execute("DELETE FROM load_skip WHERE url = ?", (skip[1],))
+                con.execute("INSERT INTO load_skip VALUES (?,?,?,?)", skip)
+                n["skipped pages"] += 1
+        twice = con.execute("SELECT count(*) FROM (SELECT url FROM recipes GROUP BY url HAVING count(*) > 1)").fetchone()[0]
+        lost = con.execute("SELECT count(*) FROM recipes r WHERE NOT EXISTS (SELECT 1 FROM recipe_processing p WHERE p.recipe_id = r.id)").fetchone()[0]
+        if twice or lost:
+            raise RuntimeError(f"merge check failed: {twice} addresses twice, {lost} recipes without a processing row")
+        con.execute("COMMIT")
+    except BaseException:
+        con.execute("ROLLBACK")
+        raise
+    return n
+
+
+def cmd(args):
+    t = time.time()
+    urls = sorted(set(select(args)))
+    if not urls:
+        print("records: nothing to load")
+        return 0
+    k = args.parts or min(MAX_PARTS, -(-len(urls) // PER_PART))
+    run = Path(args.work).resolve() if args.work else WORK / time.strftime("records-%Y%m%d-%H%M%S")
+    unclear = Path(args.unclear).resolve() if args.unclear else MASTERS / "not-main/UNCLEAR.csv"
+    parts = [run / f"p{i}" for i in range(k)]
+    for i, p in enumerate(parts):
+        p.mkdir(parents=True)
+        (p / "urls.txt").write_text("\n".join(urls[i::k]) + "\n")
+    print(f"records: {len(urls)} addresses in {k} parts, {run}", flush=True)
+    with ThreadPoolExecutor(k) as pool:
+        for name, english, sec in pool.map(lambda p: one_part(p, unclear), parts):
+            print(f"records: {name} done, {english} English recipes, seconds {json.dumps(sec)}", flush=True)
+    if args.dry:
+        print(f"records: dry run, nothing merged ({time.time() - t:.0f}s)")
+        return 0
+    print(f"records: merged {json.dumps(merge(parts))} ({time.time() - t:.0f}s)", flush=True)
+    if not args.keep:
+        for p in parts:
+            for big in ("load", "capture", "raw"):
+                shutil.rmtree(p / big, ignore_errors=True)
+    return 0
+
+
+def add_parser(sub):
+    p = sub.add_parser("records", help="template results -> recipe rows with line JSON and raw flag in state/phase5.db")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--new", action="store_true")
+    g.add_argument("--domains", nargs="+")
+    g.add_argument("--urls")
+    g.add_argument("--all", action="store_true")
+    p.add_argument("--limit", type=int)
+    p.add_argument("--parts", type=int)
+    p.add_argument("--work", help="work folder (default work/records-<stamp>)")
+    p.add_argument("--unclear", help="list of unclear foods the leftover pass leaves alone (default: masters/not-main/UNCLEAR.csv)")
+    p.add_argument("--dry", action="store_true")
+    p.add_argument("--keep", action="store_true")
+    p.set_defaults(func=cmd)

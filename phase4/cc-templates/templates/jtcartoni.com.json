@@ -1,0 +1,65 @@
+{
+ "domain": "jtcartoni.com",
+ "version": 1,
+ "notes": "Wix site, no JSON-LD, 69 pages, all recipe pages. h1 title; photo in wow-image#img_comp-lvomuuuh3 (69/69); label/value rich-text pairs 'Prep Time:', 'Cook Time:', 'Servings' with the value in the next sibling div; ingredients as p lines in the div._2QXJZ block without li, method as li in the other div._2QXJZ (one page, papas-crujientes-y-doradas, has method as 'Step N:' p lines, skipped). Group headings are p lines ending in ':' (stir-fry 'Salsa de tahini:'). No author byline, image credit, source or book on sampled pages; header logo 'JOSE TOMAS CARTONI' is site branding only.",
+ "ingredients": {
+  "scope": [
+   "div._2QXJZ:not(:has(li))"
+  ],
+  "rows": "p",
+  "heading_regex": "^([^\\d½¼¾⅓⅔•][^:]{1,40}):\\s*$",
+  "skip": "^Step\\s+\\d+\\s*:"
+ },
+ "method": {
+  "css": [
+   "div._2QXJZ:has(li)",
+   "div._2QXJZ:has(p:-soup-contains('Step 1'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "wow-image#img_comp-lvomuuuh3 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=richTextElement]:has(p:-soup-contains('Serv')) + div[data-testid=richTextElement]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div[data-testid=richTextElement]:has(p:-soup-contains('Prep Time')) + div[data-testid=richTextElement]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div[data-testid=richTextElement]:has(p:-soup-contains('Cook Time')) + div[data-testid=richTextElement]"
+   ],
+   "drop": "(?i)^(sin cocci[oó]n|no cook.*|-+|n/?a)$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

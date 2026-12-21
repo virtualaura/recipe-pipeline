@@ -1,0 +1,72 @@
+{
+ "domain": "bhealthyonline.com",
+ "version": 1,
+ "notes": "Drupal panels layout. Ingredients in div.field-ingredients ul > li; some li hold a nested ul of sub-items (alternatives or optional ingredients), the parent li is used as group heading. Recipe Source pane names a book (title in em/strong) on about 20 of 110 pages, sometimes with 'Photo by'. No author byline seen.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "ul:not(ul ul)",
+  "split_br": true,
+  "heading_regex": "^(?:For (?:the )?)?([^\\d,]{2,50}?)\\s*:$"
+ },
+ "method": {
+  "css": [
+   "div.pane-node-field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ],
+   "drop": "^(?!.*\\d).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img",
+    "div.field-image img[src*='/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-image img[src*='/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photos?\\s*(?:by|credit|courtesy of)?\\s*:?\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source em",
+    "div.field-recipe-source strong",
+    "div.field-recipe-source"
+   ],
+   "strip": "^From\\s+|\\s+by\\s.*$|\\s*\\(\\$.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

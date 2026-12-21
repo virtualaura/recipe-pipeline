@@ -1,0 +1,71 @@
+{
+ "domain": "lactaid.com",
+ "version": 1,
+ "notes": "Contentful site, no JSON-LD, no printed author. Recipe card: section holding a div.vds-box--paddingBottom_medium titled 'Ingredients'; rows are p/li in div.rich-text, some p split at <br>; group headings are h3. Servings and times are th cells ('Prep 30 min', 'Servings 4 Servings') in the hero table.",
+ "ingredients": {
+  "scope": [
+   "section:has(div.vds-box--paddingBottom_medium:-soup-contains('Ingredients')):not(:has(section))"
+  ],
+  "rows": "div.rich-text > p, div.rich-text li",
+  "headings": "div.rich-text h3, div.rich-text h4",
+  "split_br": true,
+  "skip": "^\\s*Equipment\\s*:"
+ },
+ "method": {
+  "css": [
+   "section:has(div.vds-box--paddingBottom_medium:-soup-contains('Directions')):not(:has(section))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "picture img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "picture img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "th:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "th:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep(\\s*Time)?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "th:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook(\\s*Time)?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "th:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total(\\s*Time)?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

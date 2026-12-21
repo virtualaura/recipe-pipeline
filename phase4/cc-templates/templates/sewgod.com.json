@@ -1,0 +1,80 @@
+{
+ "domain": "sewgod.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe card (wpurp) inside Genesis theme; no JSON-LD on 95 of 95 pages. 95 saved pages: about 28 /recipe/ URLs (http and https copies of 14 recipes) with body.single-recipe, 65 /ingredient/ archive pages repeating those cards, 2 copies of one blog post with no card. Scope is limited to body.single-recipe so archive pages give no rows. Group headings on 1 of 14 sampled recipes (Lemon Glaze). Card photo on 8 of 14; 3 of 14 show no image at all. Author Janelle Jones printed on 14 of 14. Servings on 9 of 14, prep time on 6 of 14, cook time on 8 of 14. Image credit printed on 1 of 14.",
+ "ingredients": {
+  "scope": [
+   "body.single-recipe div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "body.single-recipe ol.wpurp-recipe-instruction-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body.single-recipe h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "body.single-recipe article.type-recipe span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "body.single-recipe :has(> span.wpurp-recipe-servings)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "body.single-recipe :has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "body.single-recipe :has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(body.single-recipe img.wpurp-recipe-image) meta[property='og:image']",
+    "body.single-recipe img.wpurp-recipe-image",
+    "body.single-recipe div.entry-content > p img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "body.single-recipe img.wpurp-recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "body.single-recipe div.wp-caption:-soup-contains('Photo Cred')"
+   ],
+   "strip": "^.*Photo Creds?\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "body.single-recipe div.wpurp-recipe-notes:-soup-contains('adapted from'):not(:-soup-contains('ookbook'))"
+   ],
+   "strip": "^.*adapted from\\s*|\\s*\\(.*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "body.single-recipe article.type-recipe span.wpurp-recipe-description:-soup-contains('ookbook')"
+   ],
+   "strip": "^.*adapted from\\s+(?:the\\s+)?|\\.\\s*$"
+  }
+ }
+}

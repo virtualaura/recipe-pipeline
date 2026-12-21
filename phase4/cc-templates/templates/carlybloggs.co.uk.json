@@ -1,0 +1,71 @@
+{
+ "domain": "carlybloggs.co.uk",
+ "version": 1,
+ "notes": "WordPress Ashe theme blog, no recipe plugin, no JSON-LD (74 of 74 pages). Most pages: ul list in div.post-content after an 'Ingredients' p or heading; some pages (flapjack, pasta salad, mac and cheese, fajita, hummus): one p per ingredient between an h-tag 'Ingredients ...' and an h-tag 'Method ...'. Servings only in the 'Ingredients (Serves N)' heading. Author in footer 'By Carly Bloggs'.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "ul > li, :is(h2,h3,h4,h5,h6):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4,h5,h6):-soup-contains('Method') ~ p)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "footer.post-footer span.post-author a",
+    "footer.post-footer .post-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.post-content > :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients (')"
+   ],
+   "strip": "^.*?\\(\\s*|\\s*\\).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-media img.wp-post-image",
+    "div.post-content img[class*=wp-image]:not([src*='signature'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-media img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.post-header div.post-categories a",
+    "header.post-header .post-categories"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

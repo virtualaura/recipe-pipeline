@@ -1,0 +1,94 @@
+{
+ "domain": "heavenlynnhealthy.com",
+ "version": 1,
+ "notes": "153 pages, three layouts: EasyRecipe card (div.ERSIngredients) on 124, some with several cards per post and div.ERSSectionHead group headings; Tasty Recipes card on 20, rows in ul li with h4 headings or in one p split at <br> with 'For the x:' lines; 9 posts without a card, ingredients as '– ' lines in entry-content paragraphs. No byline element (entry-author 0 of 153); author only inside the card, missing on 21 of 150 tried pages. No image credit found (count 'photo credit' 0 of 153).",
+ "ingredients": {
+  "scope": [
+   "div.ERSIngredients",
+   "div.tasty-recipes-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "li.ingredient, div.tasty-recipes-ingredients ul li, div.tasty-recipes-ingredients p,div.entry-content > p:not(:-soup-contains('1. ')):-soup-contains('– ')",
+  "headings": "div.ERSSectionHead, div.tasty-recipes-ingredients h4, div.tasty-recipes-ingredients h3",
+  "split_br": true,
+  "row_strip": "^\\s*[–-]\\s*",
+  "heading_regex": "^(?:–\\s*)?((?:INGREDIENTS|Ingredients)[^:]*:|For the [^:]{1,40}:)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ERSInstructions",
+   "div.tasty-recipes-instructions",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]",
+    "span.tasty-recipes-author-name"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]",
+    "span.tasty-recipes-yield"
+   ],
+   "strip": "\\s*\\d*\\s*x\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.ERSTopRight img[itemprop=image]",
+    "div.tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.ERSTopRight img[itemprop=image]",
+    "div.tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]",
+    "span.tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]",
+    "span.tasty-recipes-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]",
+    "span.tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]",
+    "span.tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span[itemprop=recipeCuisine]",
+    "span.tasty-recipes-cuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

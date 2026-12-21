@@ -1,0 +1,92 @@
+{
+ "domain": "epicurious.com",
+ "version": 11,
+ "notes": "Conde Nast layout. Hashed class suffixes, so class prefixes ([class*=X-]) and data-testid are used.",
+ "ingredients": {
+  "scope": [
+   "[data-testid=IngredientList]:not(:has([class*=Hed-]:-soup-contains('Nutrition')))"
+  ],
+  "rows": "[class*=Description-]",
+  "headings": "[class*=SubHed-]:not(:-soup-contains('Equipment', 'EQUIPMENT')), [class*=SubHed-]:-soup-contains('Special Equipment')",
+  "skip_groups": "(?-i:^Special Equipment$)",
+  "skip": "^(Calories\\b|#+ |Nutritional analysis)|Calories \\(kcal\\)|^\\d+ servings?$|^(?![\\d¼½¾⅓⅔]|(one|two|three|four|six|eight|twelve) )(?!.*\\b(cups?|tablespoons?|teaspoons?|tbsp|tsp|ounces?|oz|pounds?|lbs?|grams?|g|ml)\\b)(?:(?!\\b(?:for|the|to|with|of|in|on)\\b)[^,;])*?\\b(blender|juicer|(fine-mesh |mesh )?strainer|sieve|cheesecloth|(rice )?steamer( set| basket)?|(?<!bread )(?<!rice )bowls?|whisk|saucepan|skillet|dutch oven|(baking|gratin|casserole|pie|tart|soufflé|ovenproof) (dish|pan|plate)e?s?|(baking|muffin|loaf|cake|tart|pie|springform|bundt|tube|roasting|sheet|square|round|jelly-roll|cast-iron|grill|frying|sauté|nonstick) (pans?|tins?|pots?)|(baking|cookie) sheets?|(wire|cooling|roasting) racks?|(kitchen )?torch|(candy |deep-fry |instant-read |meat )?thermometer|food processor|(stand|electric|hand|handheld) mixer|mandoline|parchment( paper)?|(kitchen )?(twine|string)|(wooden|bamboo|metal) skewers|(ice[- ]pop |popsicle )?molds?|moulds?|ramekins?|(cookie |biscuit |pizza )?cutters?|(pastry|piping) bags?|spatula|rolling pin|(spice |coffee )?grinder|mortar and pestle|wooden spoon|tongs|ladle|wok|ice[- ]cream maker|(cocktail )?shaker|muddler|jigger|zester|microplane|(box )?grater|(coupe|martini|highball|rocks|wine|old-fashioned|collins|champagne) glass(es)?|pizza stone|baking stone|kitchen scale)\\b(\\s*[,(;:]|\\s+(or|and)\\b|\\s*$)"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[data-testid=ContentHeaderHed]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[data-testid=ContentHeaderLeadAsset] img",
+    "[data-testid=RecipePageLedBackground] picture img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "[data-testid=ContentHeaderLeadAsset] img",
+    "[data-testid=RecipePageLedBackground] picture img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "[data-testid=ContentHeaderLeadAsset] [class*=CaptionCredit-]",
+    "[data-testid=RecipePageLedBackground] [class*=CaptionCredit-]",
+    "[data-testid=ContentHeaderLeadAsset] [class*=CaptionText-]:-soup-contains('Photo by', 'Photograph by', 'Photo:')",
+    "[data-testid=RecipePageLedBackground] [class*=CaptionText-]:-soup-contains('Photo by', 'Photograph by', 'Photo:')"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "[data-testid=BylinesWrapper] [data-testid=BylineName]",
+    ".byline__name"
+   ],
+   "strip": "^By\\s+",
+   "drop": "^(Photo|Food Styl|Prop Styl)",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "[data-testid=InfoSliceList] li:-soup-contains('Yield') [class*=InfoSliceValue-]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "[data-testid=InfoSliceList] li:-soup-contains('Active Time') [class*=InfoSliceValue-]",
+    "[data-testid=InfoSliceList] li:-soup-contains('Prep Time') [class*=InfoSliceValue-]",
+    "ld:prepTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|\\d+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "cook_time": {
+   "css": [
+    "[data-testid=InfoSliceList] li:-soup-contains('Cook Time') [class*=InfoSliceValue-]",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|\\d+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "[data-testid=InfoSliceList] li:-soup-contains('Total Time') [class*=InfoSliceValue-]",
+    "ld:totalTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|\\d+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "recipe_book": {
+   "css": [
+    "[data-testid=cookbook-card] [class*=CookbookCardContent-] em"
+   ],
+   "strip": "^\\W+|[\\s,.;:]+$"
+  },
+  "recipe_category": {
+   "css": [
+    "[class*=RecipePageTagCloud-] a.tag"
+   ],
+   "many": true
+  }
+ }
+}

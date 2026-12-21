@@ -1,0 +1,55 @@
+{
+ "domain": "jerseyroyals.co.uk",
+ "version": 1,
+ "notes": "WordPress free-form post body, no JSON-LD on 59 of 59 pages, no recipe plugin except 1 mv-create page. Ingredients are p or ul>li siblings in article.col or div.column-content, from a p/h holding 'Ingredients', 'INGREDIENTS', 'Serves' or a 'For the ...' line without a full stop, up to a 'Method'/'METHOD'/'STEP BY STEP'/strong '... method' block or the first ol. Rows split at <br>. Group headings: strong-only p, h4 (mv-create), or lines 'For the x:'/'To serve'. Author is the 'by X' tail of the h1 on 34 of 58 pages; no other byline. Photography credit printed on 2 of 58 pages. Servings printed as 'Serves N' on 25 of 58 pages. 1 of 59 pages (letsmunchh) has 36 empty divs and no recipe text.",
+ "ingredients": {
+  "scope": [
+   "article.col:has(> h1)"
+  ],
+  "rows": "p:is(:is(p,h2,h3,h4,h5):-soup-contains('Ingredients','INGREDIENTS','Serves','SERVES') ~ p, p:-soup-contains('Ingredients','INGREDIENTS','Serves','SERVES'), p:-soup-contains('For the'):not(:-soup-contains('.')), p:-soup-contains('For the'):not(:-soup-contains('.')) ~ p):not(:is(p,h2,h3,h4,h5):-soup-contains('Method','METHOD','STEP BY STEP','Step by step','Instructions','INSTRUCTIONS','Directions') ~ p, p:has(> strong:-soup-contains('method')) ~ p, p:has(> strong:-soup-contains('method')), p:-soup-contains('Method','METHOD','STEP BY STEP','Step by step','Instructions','INSTRUCTIONS','Directions'):not(:-soup-contains('Ingredients','INGREDIENTS')), ol ~ p), ul:is(:is(p,h2,h3,h4,h5):-soup-contains('Ingredients','INGREDIENTS','Serves','SERVES') ~ ul):not(:is(p,h2,h3,h4,h5):-soup-contains('Method','METHOD','STEP BY STEP','Step by step','Instructions','INSTRUCTIONS','Directions') ~ ul, ol ~ ul) > li",
+  "headings": "h4:is(:is(p,h2,h3):-soup-contains('Ingredients','INGREDIENTS') ~ h4), p:is(:is(p,h2,h3,h4,h5):-soup-contains('Ingredients','INGREDIENTS','Serves','SERVES') ~ p):has(> strong:only-child):not(:has(br)):not(:-soup-contains('Ingredients','INGREDIENTS','Method','METHOD','Serves','SERVES','STEP BY STEP','Step by step'))",
+  "split_br": true,
+  "heading_regex": "(?i)^(?!ingredients\\b|serves\\b)((?:for |to )[^:;.]{2,45}?(?=[\\s\\u200b]*[:;]?[\\s\\u200b]*$)|method(?=[\\s\\u200b]*:?[\\s\\u200b]*$)|[^:.]{2,50}(?=:[\\s\\u200b]*$))[\\s\\u200b]*[:;]?[\\s\\u200b]*$",
+  "skip": "^(?:Ingredients:?|Serves:?.*|Makes:?.*|Prep time:.*|Cook time:.*|[—–-]+|[\\s\\u200b]+)$",
+  "skip_groups": "^(?:method|step by step|instructions|directions)",
+  "row_strip": "^[–-]\\s*"
+ },
+ "method": {
+  "css": [
+   "article.col:has(> h1) ol",
+   "article.col:has(> h1) :is(p,h2,h3,h4,h5):-soup-contains('Method','METHOD','STEP BY STEP','Step by step','Instructions','INSTRUCTIONS','Directions') ~ :is(p,ul)",
+   "article.col:has(> h1) p:-soup-contains('Method:')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.col h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.col h1:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\s+by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "article.col > div.recipe-image > img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [
+    "article.col p:-soup-contains('Photography credit')"
+   ],
+   "strip": "^.*?Photography credit:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "article.col p:-soup-contains('Serves','SERVES')"
+   ],
+   "strip": "^.*?(?:Serves|SERVES):?\\s*|\\s+(?:Prep|Ingredients|INGREDIENTS).*$|\\)?:$"
+  }
+ }
+}

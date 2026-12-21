@@ -1,0 +1,45 @@
+{
+ "domain": "lamclinic.com",
+ "version": 1,
+ "notes": "WordPress/Bricks article pages, no JSON-LD, no recipe plugin, no author, servings or image credit shown. Recipes sit in div.brxe-post-content as a heading (h2-h6, or p with a strong child) followed by a ul, sometimes after an empty p. Group headings are 'Ingredients A:' / 'Ingredients B:' and later non-method headings ('For Flavor:', 'Toppings', 'Garnish:'); a sub-recipe may come before the ingredients heading ('Salsa:' on meat-loaf-made-with-salsa). Article pages also carry non-ingredient bullet lists, so rows are lists after an ingredient heading, lists after a later non-method heading, or lists under a non-method heading that contain a unit word.",
+ "ingredients": {
+  "scope": [
+   "div.brxe-post-content"
+  ],
+  "rows": ":is(h2,h3,h4,h5,h6,p:has(> strong)):-soup-contains('ngredient') + ul > li, :is(h2,h3,h4,h5,h6,p:has(> strong)):-soup-contains('ngredient') + p + ul > li, :is(h2,h3,h4,h5,h6,p:has(> strong)):-soup-contains('ngredient') ~ :is(h2,h3,h4,h5,h6,p:has(> strong)):not(:-soup-contains('nstruction','ethod','irection','reparation','Steps','STEPS','Benefit','Nutrition','How to','How To','Tip','Note','ariation','Instruction','INSTRUCTION','Direction','DIRECTION','Method','METHOD')) + ul > li, :is(h2,h3,h4,h5,h6,p:has(> strong)):-soup-contains('ngredient') ~ :is(h2,h3,h4,h5,h6,p:has(> strong)):not(:-soup-contains('nstruction','ethod','irection','reparation','Steps','STEPS','Benefit','Nutrition','How to','How To','Tip','Note','ariation','Instruction','INSTRUCTION','Direction','DIRECTION','Method','METHOD')) + p + ul > li, :is(h2,h3,h4,h5,h6,p:has(> strong)):not(:-soup-contains('nstruction','ethod','irection','reparation','Steps','STEPS','Benefit','Nutrition','How to','How To','Tip','Note','ariation','Instruction','INSTRUCTION','Direction','DIRECTION','Method','METHOD')) + ul:has(> li:-soup-contains(' cup',' tablespoon',' teaspoon',' tbsp',' tsp',' pound',' ounce',' lb',' oz',' clove')) > li, :is(h2,h3,h4,h5,h6,p:has(> strong)):not(:-soup-contains('nstruction','ethod','irection','reparation','Steps','STEPS','Benefit','Nutrition','How to','How To','Tip','Note','ariation','Instruction','INSTRUCTION','Direction','DIRECTION','Method','METHOD')) + p + ul:has(> li:-soup-contains(' cup',' tablespoon',' teaspoon',' tbsp',' tsp',' pound',' ounce',' lb',' oz',' clove')) > li, div.brxe-post-content ol > li > ul > li",
+  "headings": ":is(h2,h3,h4,h5,h6,p:has(> strong)):not(:-soup-contains('nstruction','ethod','irection','reparation','Steps','STEPS','Benefit','Nutrition','How to','How To','Tip','Note','ariation','Instruction','INSTRUCTION','Direction','DIRECTION','Method','METHOD')):has(+ ul, + p + ul)"
+ },
+ "method": {
+  "css": [
+   "div.brxe-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.brxe-post-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='/fb-'])",
+    "div.brxe-post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

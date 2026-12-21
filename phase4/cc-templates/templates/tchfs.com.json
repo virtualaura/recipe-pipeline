@@ -1,0 +1,83 @@
+{
+ "domain": "tchfs.com",
+ "version": 1,
+ "notes": "TotallyChefs custom (Next.js) layout, no recipe plugin. article.recipe-container holds h1, author link a[href^='/people/'], Cuisine/Categories rows, main photo img.object-cover.md:rounded-3xl from cloudfront /recipe-images/, a meta block of p > strong label + span value (Prep/Cook/Total Time, Serving Size), then div.px-3.mb-3 sections each with h2 'Ingredients:' (ul.list-disc > li) and 'Directions:'. Counts over 1480 pages: /people/ link 1480, Serving Size 1478, Prep Time 1480, Cook Time 1403, Total Time 1480, Cuisine 1480, Categories 1372, recipe-images 1479. No photo credit shown. Group headings appear as li rows ending in ':' on 12 of 1480 pages (e.g. 'BLUEBERRY SYRUP:'); some pages repeat the whole 'Ingredients:' section without a name (hot-cross-buns), all sections are captured.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-container div.px-3.mb-3:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*(?:For the\\s+)?([A-Za-z][^:\\d]{1,40}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.recipe-container div.px-3.mb-3:has(> h2:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-container h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.recipe-container a.font-semibold[href^='/people/']",
+    "article.recipe-container a[href^='/people/']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article.recipe-container p:has(> strong:-soup-contains('Serving Size')) > span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe-container p:has(> strong:-soup-contains('Prep Time')) > span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe-container p:has(> strong:-soup-contains('Cook Time')) > span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "article.recipe-container p:has(> strong:-soup-contains('Total Time')) > span"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "article.recipe-container div.flex.px-3:has(span:-soup-contains('Cuisine:')) a"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "article.recipe-container div.flex.px-3:has(span:-soup-contains('Categories:')) a"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "article.recipe-container img[src*='/recipe-images/']",
+    "img[src*='/recipe-images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.recipe-container img[src*='/recipe-images/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

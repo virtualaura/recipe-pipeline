@@ -1,0 +1,54 @@
+{
+ "domain": "primula.co.uk",
+ "version": 1,
+ "notes": "WordPress theme without JSON-LD (0 of 154 pages). Ingredients sit in div.recipesInstructions__content__instructions--left on 154 of 154 pages, as li rows on most pages and as p rows on some (hot-honey-ablt-squeeze-toastie); p wrapping li are skipped to avoid doubles. Group headings are rows such as 'For the Potatoes:' or 'For the blueberry compote (optional)' (9 of 154 pages contain 'For the'). Method in the --right column. Servings and time in ul.recipesInstructions__content__details on 61 of 154 pages, servings filled on 24 of 153. Author is meta author 'Primula' on 153 of 153. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.recipesInstructions__content__instructions--left"
+  ],
+  "rows": "li, p:not(:has(li))",
+  "heading_regex": "^((?:For (?:the )?[^:,]{2,40}?(?=\\s*:?\\s*$))|(?:[^,\\d]{2,40}?(?=\\s*:\\s*$)))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipesInstructions__content__instructions--right"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipesInstructions__header__intro h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "ul.recipesInstructions__content__details li:-soup-contains('Serves')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul.recipesInstructions__content__details li:-soup-contains('Min')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipesInstructions__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipesInstructions__image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

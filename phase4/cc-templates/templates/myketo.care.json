@@ -1,0 +1,54 @@
+{
+ "domain": "myketo.care",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Ingredients are li in div.ingredients-text-block inside the first div.sidebar-block; group headings are li ending in ':'. Author in div.recipe-by-title.name.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-column-left div.ingredients-text-block"
+  ],
+  "rows": "li",
+  "heading_regex": "^([^\\d][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content-block"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-header-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-by-title.name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-summary-block div.recipe-summary-item-block:not(.w-condition-invisible):has(div.recipe-summary-title.description:-soup-contains('Time')) div.recipe-summary-title:not(.description)"
+   ],
+   "drop": "^0+\\s*minutes?$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-summary-item-block:has(div.recipe-summary-title.description:-soup-contains('Category')) div.recipe-summary-title:not(.description)"
+   ]
+  }
+ }
+}

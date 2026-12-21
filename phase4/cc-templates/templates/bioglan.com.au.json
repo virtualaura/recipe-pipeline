@@ -1,0 +1,55 @@
+{
+ "domain": "bioglan.com.au",
+ "version": 1,
+ "notes": "Custom CMS (ct-field blocks). 51 of 56 pages are recipes with ingredients in div#ct-field-219 div.ct-value (li or p rows); 5 are non-recipe pages (brain-games, /recipes listing, /ingredients/fish-oil and similar) and give no rows. Group headings are plain rows ending in a colon (Base:, Caramel:, Chocolate layer: on raw-vegan-caramel-slice). Yield is an optional first line 'Makes ...'/'Serves ...' in the ingredient block, on 11 of 51 recipes; it is skipped as a row and taken as servings. Author from 'Recipe by NAME' in div.author-details on 51 of 51. Recipe photo is the /media/contentmanager/content/ image on 51 of 51. No image credit, times, cuisine or category shown.",
+ "ingredients": {
+  "scope": [
+   "div#ct-field-219 div.ct-value"
+  ],
+  "rows": "li, p",
+  "skip": "^(?:Makes|Serves)\\s+\\d",
+  "heading_regex": "^([^:]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ct-field-area:not(#ct-field-219) div.ct-value"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#ct-field-0"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-details"
+   ],
+   "strip": "^\\s*Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div#ct-field-219 div.ct-value p:-soup-contains('Makes'), div#ct-field-219 div.ct-value p:-soup-contains('Serves')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.ct-field img[src*='/contentmanager/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.ct-field img[src*='/contentmanager/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

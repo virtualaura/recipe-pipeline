@@ -1,0 +1,46 @@
+{
+ "domain": "fieldroast.com",
+ "version": 1,
+ "notes": "84 English pages (/recipes/ and /en-ca/recipes/ duplicates), no JSON-LD. Ingredients in div.featured-recipe-details div.goldyblock-col under h3 'Ingredients': one <p> per row on most pages, one <br>-split <p> on others (creamy-original-queso). Group headings are <strong> or <b> lines inside <br>-split paragraphs (3 of 4 probed pages with bold); not taggable by CSS, kept as rows. No author or image credit shown on 84 of 84 pages. Recipe photo only in og:image; 9 of 84 pages carry the site icon there and get no image_url. Servings in p.recipe-detail on 84 of 84.",
+ "ingredients": {
+  "scope": [
+   "div.featured-recipe-details div.goldyblock-col:has(h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.featured-recipe-details div.goldyblock-col:has(h3:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.featured-recipe h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p.recipe-detail"
+   ],
+   "strip": "\\s*\\|.*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content",
+   "drop": "android-chrome|cropped-|logo",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "vitalfairliving.com",
+ "version": 1,
+ "notes": "Soledad theme Penci recipe card. Ingredients in div.penci-recipe-ingredients li; method in div.penci-recipe-method.",
+ "ingredients": {
+  "scope": [
+   "div.penci-recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4, h5, li > strong:only-child",
+  "heading_regex": "^((?:Ingredients )?(?:for|For) (?:the )?[^\\d,]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.penci-recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-title-nooverlay",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-italic.author.vcard a",
+    "span.author-italic.author.vcard"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.penci-recipe-meta span.servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.penci-recipe-meta span:has(> i.penci-faicon) time",
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "span.recipe-thumb-top img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "span.recipe-thumb-top img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.penci-recipe-notes p:is(:-soup-contains('ecipe from'), :-soup-contains('dapted from'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe from|[Aa]dapted from|[Ii]nspired by)\\s*|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

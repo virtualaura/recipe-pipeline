@@ -1,0 +1,59 @@
+{
+ "domain": "oetker.ca",
+ "version": 1,
+ "notes": "Dr. Oetker recipe pages (210, all with JSON-LD). Ingredients in div.ingredientWrapper: group headings div.ingredientText.text-gray-500 sit in the same parent as the rows div.ingredientText.flex-col; 1 page (pudding-supreme-swiss-lecker) prints its rows with the heading class and no flex-col rows, so a heading-class div whose parent holds no flex-col row is a row. 1 page (3-ways-to-decorate-easter-bread) has an empty ingredient list. A print table (td.!px-16) repeats the list and is outside the scope. Method in p.step-links. No visible author byline on sampled pages (author only in JSON-LD); no photo credit. Prep time only in the print block span.uppercase.",
+ "ingredients": {
+  "scope": [
+   "div.ingredientWrapper"
+  ],
+  "rows": "div.ingredientText.flex-col, div:not(:has(div.ingredientText.flex-col)) > div.ingredientText.text-gray-500",
+  "headings": "div:has(div.ingredientText.flex-col) > div.ingredientText.text-gray-500"
+ },
+ "method": {
+  "css": [
+   "div.preparation-blocks-steps p.step-links",
+   "p.step-links"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex.flex-wrap.justify-center span.inline-block.pl-1",
+    "span.inline-block.pl-1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.bg-cover",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.bg-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "td span.uppercase:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s*:\\s*"
+  }
+ }
+}

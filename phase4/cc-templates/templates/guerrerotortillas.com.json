@@ -1,0 +1,66 @@
+{
+ "domain": "guerrerotortillas.com",
+ "version": 1,
+ "notes": "88 pages, all under /recipes/, no JSON-LD. Ingredients sit in div.content-short under h2 Ingredients: p elements split at br on 87 of 88 pages, ul li on 1 of 88 (beef-kabobs). Group headings end in a colon, or on at least 8 of 88 pages are colonless strong or b lines, listed by name in heading_regex. No author or image credit shown: 'Recipe by', 'Adapted from', 'Recipe courtesy' and 'Photo' found on 0 of 88 pages.",
+ "ingredients": {
+  "scope": [
+   "div.col-text div.content-short:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, ul li",
+  "split_br": true,
+  "heading_regex": "^(Chicken Adobo|Pickled Red Onions?|Charred Red Onion Salsa|Tomatillo Avocado Salsa|Tacos|Pibil-Style Chicken|Guacamole|Serrano Salsa Cruda|Refried Beans|Charred Roasted Salsa|Roasted Guacamole|Carne Asada Tacos|Fried Potatoes|Charro Beans|Chili Colorado Sauce|Steak Burrito|Chiapas-Style Pork|Salsa Verde|Steak|Pickled Root Vegetable|Verde Sauce/Marinade|Slaw|Pipián Verde Sauce|Shrimp Taco|[^:]{1,60}(?=:)):?$"
+ },
+ "method": {
+  "css": [
+   "div.col-text div.content-short:has(> h2:-soup-contains('to make it'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-general__recipe-detail div.top h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.page-general__recipe-detail picture source",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.box-info li:has(i.fa-user)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.box-info li:has(i.fa-clock)"
+   ],
+   "drop": "^0 mins$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.box-info li:has(i.fa-map-marker-alt)"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.top div.tags span:nth-of-type(2)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.top div.tags span:nth-of-type(3)"
+   ]
+  }
+ }
+}

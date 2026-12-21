@@ -1,0 +1,77 @@
+{
+ "domain": "drinkscocktails.com",
+ "version": 2,
+ "notes": "WordPress Bricks theme, no recipe plugin. Ingredients are free-form post content in div.single-post__content after an h2/h3 containing 'Ingredient' (1116 of 1380 pages by count), as ul > li or as p lines split at <br> with leading dashes; 20 pages use a p starting 'Ingredients:'. Prep time sits in the section.profile-1 card. Author is the hero byline link.",
+ "ingredients": {
+  "scope": [
+   "div.single-post__content"
+  ],
+  "rows": ":is(h2,h3):-soup-contains('Ingredient') ~ :is(ul,ol):not(:is(h2,h3):-soup-contains('Ingredient') ~ :is(h2,h3):not(:-soup-contains('Ingredient')) ~ *) > li, :is(h2,h3):-soup-contains('Ingredient') ~ p:not(:is(h2,h3):-soup-contains('Ingredient') ~ :is(h2,h3):not(:-soup-contains('Ingredient')) ~ *), p:has(> strong:-soup-contains('Ingredients')), p:-soup-contains('Ingredients:') + :is(ul,ol) > li, p:-soup-contains('Ingredients:') + section + :is(ul,ol) > li, div.single-post__content:not(:has(> :is(h2,h3):-soup-contains('Ingredient'))) > :is(h2,h3):-soup-contains('Need') + :is(ul,ol) > li",
+  "split_br": true,
+  "row_strip": "^\\s*[–—\\-•]\\s*",
+  "skip": "(?i)^\\s*(ingredients\\s*:?\\s*$|here.s what you.ll need|you.ll need|what you.ll need|serves\\s*:|servings\\s*:|prep time\\s*:|glass(ware)?\\s*:|glass\\s+(choice|type)\\s*:|best glass( to use)?\\s*:|an? [^.:]{0,40}\\bglass(es)? (is|are|keeps|works)\\b|equipment\\s*:)"
+ },
+ "method": {
+  "css": [
+   "div.single-post__content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-post-hero__title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a.single-post-hero__author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.single-post__content :is(p,li):-soup-contains('Servings:', 'Serves:', 'Yield:')",
+    "div.single-post__content :is(h2,h3,h4):-soup-contains('Servings', 'Serves') + p",
+    "ld:recipeYield"
+   ],
+   "strip": "^.*?\\b(?:servings|serves|yield)\\s*:?\\s*|\\s+(?:prep|cook|total)\\s*time\\b.*$|\\s+(?:glass|glassware|glass type|glass choice|equipment|garnish|difficulty|calories|ingredients)\\s*:.*$",
+   "drop": "^.{40,}$"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "div.profile-1__card-wrapper:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    ".single-post-hero__img img"
+   ],
+   "take": "img",
+   "drop": "placeholder-image",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".single-post-hero__img img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

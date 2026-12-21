@@ -1,0 +1,135 @@
+# credentials — never committed
+secrets/*
+!secrets/.gitkeep
+
+# crawl staging ring buffer — transient by design
+staging/*
+!staging/.gitkeep
+
+# local GCS mirror — corpus bytes, never git
+mirror/
+
+# runtime state (SQLite; snapshotted to GCS, not git)
+# Covers discovery.db, crawl.db, ignored.db, state/recipes.db, and sidecars.
+state/*
+!state/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# downloaded model binaries — re-fetched by S5, not versioned
+input/lid.176.bin
+
+# B.4 decision tables — exported 6-SEP-2026 from state/recipes.db.
+# Tracked so a clone can later match without copying recipes.db.
+# Must include line_drops, or propose re-opens measures and prep as residue.
+# Do not ignore input/b4-snapshot/*.csv.
+# Files: ingredients.csv, recipe_ingredients.csv, line_drops.csv,
+# recipe_ingredient_map.csv.
+
+# reports: per-run dumps are large and regenerable — ignored at every depth
+# (root and subdirs: s1, s2, s4, ingredient-review, language, cal, r4, daily,
+# discovery, crawl, po-zero-match, residue-final, drain, …).
+# Review CSVs from `ingredient_dict propose` / `apply` stay ignored.
+reports/**
+!reports/**/
+!reports/.gitkeep
+!reports/**/.gitkeep
+!reports/daily-*.md
+!reports/**/daily-*.md
+!reports/domain-review-*.md
+!reports/**/domain-review-*.md
+!reports/content-confirm.md
+!reports/**/content-confirm.md
+!reports/content-sample.md
+!reports/**/content-sample.md
+!reports/pilot-candidates.md
+!reports/**/pilot-candidates.md
+!reports/s4/p3-bl1-set1-domains.txt
+!reports/s4/volume-top-500-po-marks.csv
+!reports/s4/volume-top-500-machine-dropped.csv
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# vendor and other local projects — so `git add *` cannot stage them
+node_modules/
+bower_components/
+food-factory-2026/
+docs/coffeescript-old/
+
+# macOS
+.DS_Store
+manifest/
+sample/
+state/pages.db*
+state/recipes.db*
+
+# archive: material the PO moves out of the working tree (17-OCT)
+archive/
+
+# cc-headless runtime files (17-OCT): per-session stderr (empty), in-flight session counter and its lock
+phase4/cc-headless/loop/work/*/stderr.txt
+phase4/cc-headless/loop/inflight.json
+phase4/cc-headless/loop/inflight.lock
+nohup.out
+
+# cc-headless / fetch run noise (21-OCT hygiene): keep on disk, out of git status
+phase4/cc-headless/loop/*.log
+phase4/cc-headless/loop/*.out
+phase4/cc-headless/loop/*.nohup
+phase4/cc-headless/loop/*.lock
+phase4/cc-headless/loop/stdout.txt
+phase4/cc-headless/loop/work/
+phase4/cc-headless/loop/*.txt
+!phase4/cc-headless/loop/templates-short-21oct.txt
+!phase4/cc-headless/loop/fix-week-20oct.txt
+fetch/*.log
+reports/phase4/capture-loop.log
+reports/phase4/capture-loop.nohup
+chat-gpt/
+tools/chat-controller-*
+phase4/cc-headless/loop/*.json
+!phase4/cc-headless/loop/pace.json
+!phase4/cc-headless/loop/state.json
+
+#PO review files
+output/*.numbers
+input/food-lists/*.numbers
+
+# Supabase CLI link state (PO 20-OCT)
+supabase/.temp/
+
+# capture v2 dry runs: large outputs (lines.jsonl, recipes.tsv) are not committed
+ingredient-cleanup/capture-v2/run-*/lines.jsonl
+ingredient-cleanup/capture-v2/run-*/recipes.tsv
+ingredient-cleanup/capture-v2/run-*/qualifier-pairs.csv
+ingredient-cleanup/capture-v2/run-*.log
+
+# capture-v3 run output: lines.jsonl ~1.4 GB per run, regenerable by run_step6_v*.sh (14 Dec 2026)
+ingredient-cleanup/capture-v3/run-*/
+ingredient-cleanup/capture-v3/OUT/
+ingredient-cleanup/capture-v3/scratch-masters-*/
+**/__pycache__/
+# large regenerable outputs (14 Dec 2026): writer dry-run hashes ~80 MB each, 20 Nov leftover passes ~1.3 GB, output dumps
+ingredient-cleanup/stage7-dry-run-*/recipe-hashes.csv
+ingredient-cleanup/capture-v3/lists-*/leftover-pass-*/
+output/*.csv.gz
+
+# work folders of `pipeline records`
+work/
+
+# written by the ingredient run, not input
+input/masters/helper-files/NON-LATIN.csv
+input/masters/not-main/*.bak*
+.DS_Store
+
+# run state of the template loops
+phase4/cc-headless/digest/
+phase4/cc-headless/loop/

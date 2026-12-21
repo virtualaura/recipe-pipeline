@@ -1,0 +1,82 @@
+{
+ "domain": "alessifoods.com",
+ "version": 1,
+ "notes": "Two layouts. 87 of 88 pages: catalog.alessifoods.com, div.recipe-post with ul.voi-ingredient-list, group headings as h5 (17 of 88 pages) or h4 (1 of 88), printed with bullets ('• Sorbet • •'). 1 of 88: Shopify article (alessifoods.com/recipes/italian-tomato-chutney), lists in div.rte--blog-post, no div.recipe-info. No author line on any page ('Recipe by' and 'class=\"author' 0 of 88). No JSON-LD (0 of 88). No photo credit marker ('Photo by' 0 of 88). 'Cook Time' 0 of 88. Yield value blank on 6 of 88 and prep time blank on 14 of 88: site omissions.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients",
+   "div.rte--blog-post"
+  ],
+  "rows": "ul li:not(:has(h4, h5))",
+  "headings": "h4, h5",
+  "row_strip": "\\s+Add\\s(?:(?!\\sAdd\\s).)*\\sto cart\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ingredients ~ :not(div)",
+   "div.rte--blog-post ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-title h1",
+    "main h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img",
+    "article img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img",
+    "article img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info li:has(> strong:-soup-contains('Yield')) > span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info li:has(> strong:-soup-contains('Prep Time')) > span"
+   ]
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info li:has(> strong:-soup-contains('Total Time')) > span"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ol.category-breadcrumb li:last-child"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-post :is(:-soup-contains-own('Featured on:'), :-soup-contains-own('Recipe from:'))"
+   ],
+   "strip": "^(?:Featured on|Recipe from):\\s*",
+   "many": true
+  }
+ }
+}

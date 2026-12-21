@@ -1,0 +1,87 @@
+{
+ "domain": "wholefoodearth.com",
+ "version": 1,
+ "notes": "Shopify Hydrogen recipe pages; recipe card in section.border-emerald-600 with one flat ul of li rows under 'Ingredients' on 289 of 289 pages (count of ul.list-inside.list-disc). Inline 'For the X:' li headings on 3 of 289 (smoky-haricot-bean-stew). Meta grid div.xs:grid-cols-2 holds label + bare text value; Servings on about 86 of 148 tried pages, Total Time never seen. No photo credit and no 'Adapted from'/'Recipe from' other than the hidden print line 'Recipe from Whole Food Earth®' (289 of 289), so image_credit and recipe_source are absent. Author is the a link under h1 (Agi Kaja).",
+ "ingredients": {
+  "scope": [
+   "section.border-emerald-600 div.grid.grid-cols-1.border-b"
+  ],
+  "rows": "li",
+  "heading_regex": "^((?:For|To)\\s[^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "section.border-emerald-600 div.grid.grid-cols-1.print\\:pt-4"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.py-12 > a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.xs\\:grid-cols-2 > div:has(> :-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.xs\\:grid-cols-2 > div:has(> :-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.xs\\:grid-cols-2 > div:has(> :-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.xs\\:grid-cols-2 > div:has(> :-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.xs\\:grid-cols-2 > div:has(> :-soup-contains('Category'))"
+   ],
+   "strip": "^\\s*Category\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.xs\\:grid-cols-2 > div:has(> :-soup-contains('Cuisine'))"
+   ],
+   "strip": "^\\s*Cuisine\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.mb-10 > img.w-full.bg-cover",
+    "section.border-emerald-600 img.object-contain"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.mb-10 > img.w-full.bg-cover"
+   ],
+   "take": "attr:alt",
+   "strip": "\\s*\\|\\s*Whole\\s?food Earth®?\\s*$"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "domain": "voskos.com",
+ "version": 1,
+ "notes": "WordPress theme with microdata, no JSON-LD on 194 pages. Ingredients are li[itemprop=ingredient] in div.ingredients; group headings are li whose text is a strong ending in ':' (e.g. 'Cake:'). Method is [itemprop=instructions] in aside.sidebar-recipe. Photo is div.img-wrapper[itemprop=photo] img. Servings p[itemprop=yield] 'Serves: N'. No author, times or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*([^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "[itemprop=instructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.img-wrapper[itemprop=photo] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.img-wrapper[itemprop=photo] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[itemprop=yield]"
+   ],
+   "strip": "^\\s*Serves\\s*:\\s*"
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "domain": "justsimplycuisine.com",
+ "version": 1,
+ "notes": "WordPress Genesis site with no recipe plugin and no JSON-LD on 100 of 100 pages. Ingredients and method are flat p elements in div.entry-content, with typed labels such as 'Ingredients…', 'For the filling…', 'To Make…'. 28 of 100 pages have no 'Ingredients' label, so rows are all p and li in the entry and prose is removed by skip. No times, cuisine, book or photo credit markers on 100 of 100 pages; 'Serves ' on 5 of 100; 'dapted from' on 1 of 100. image_alt is the camera file name as printed in the alt attribute.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "heading_regex": "^(?!(?:Ingredients?\\s*(?:…|\\.\\.\\.|:)|Instructions?\\b|Directions?\\b|Cooking Directions\\b|Method\\b|Preparation\\b|To(?!\\s+Garnish)\\b|Enjoy\\b|Variation\\b|Add\\b|Now Add\\b))(?:Ingredients\\s+for\\s+(?:the\\s+)?|For\\s+(?:the\\s+)?|To\\s+(?=Garnish)|(?=[A-Z][\\w’'&-]*(?:\\s+[A-Z&][\\w’'&-]*){0,3}\\s*(?:…|\\.\\.\\.)\\s*$))(.{2,50}?)(?:\\s+Ingredients)?\\s*(?:…|\\.\\.\\.|:)\\s*$",
+  "skip": "^\\s*$|^(?:Ingredients?|Instructions?|Directions?|Cooking Directions|Method|Preparation)\\s*(?:…|\\.\\.\\.|:)?\\s*$|^To\\s+(?!Garnish)\\w+.{0,40}(?:…|\\.\\.\\.|:)\\s*$|^or\\s*…\\s*$|^Cut in:\\s*$|^(?:Serves|Makes)\\s+\\d|^(?:Add|Bake|Blend(?! of)|Boil|Bring|Combine|Cook|Cool|Cover|Drain|Drizzle(?! of)|Fry|Gently|Grill|Heat|Knead|Let|Make sure|Mix(?! of)|Peel and|Place|Plate|Pour|Preheat|Refrigerate|Remove|Repeat|Rinse|Roast (?:the|in|for|until|at)|Season|Sear|Serve|Set|Simmer|Slice the|Slowly|Smear|Splash|Spread|Sprinkle|Starting|Stir|Taste|Then|Transfer|Trim|Turn|Use|Whisk|Wrap|In|On|When|While|Once|After|Before|Meanwhile|About \\d+ (?:minutes|hours)|Enjoy|Variation|Note|We|This|If|It|Our|With|Just before|Just be|Now Add|Top with|Garnish with)\\b|^(?!\\d)(?=.{100,})|^(?!\\d)(?!.*\\bto taste)\\S+(?:\\s+\\S+){5,}.*[.!?]\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves ')"
+   ],
+   "strip": "^.*?Serves\\s+|\\.\\s*$",
+   "drop": ".{30,}",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.Categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:(?:an?|the)\\s+)?|(?:'s|’s)?\\s+recipe.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

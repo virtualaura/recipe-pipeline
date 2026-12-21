@@ -1,0 +1,52 @@
+{
+ "domain": "brewdogrecipes.com",
+ "version": 1,
+ "notes": "BrewDog DIY Dog beer recipes, one static layout on 231 of 231 pages, no JSON-LD. Ingredients panel (h3 INGREDIENTS) holds MALT and HOPS tables and a YEAST ul.ingredient-list under div.icon-title headings; 95 of 231 pages add a TWIST table in the METHOD/TIMINGS panel (vanilla pods, yuzu, strawberries, sugar). The FOOD Pairing panel also uses ul.ingredient-list and is excluded. Packaging photo in div.packaging-panel; 49 of 231 pages show the generic keg.jpg placeholder, treated as no photo. No author, servings (only batch VOLUME), image credit or times printed: 0 of 231 pages match 'author', 'Serves', 'Servings', 'Photo'.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-single"
+  ],
+  "rows": "div.panel-brewdog:has(h3:-soup-contains('INGREDIENTS')) tr:has(td), div.panel-brewdog:has(h3:-soup-contains('INGREDIENTS')) ul.ingredient-list li, div.icon-title:has(img[alt='Twist Icon']) + table tr:has(td)",
+  "headings": "div.panel-brewdog:has(h3:-soup-contains('INGREDIENTS')) div.icon-title, div.icon-title:has(img[alt='Twist Icon'])"
+ },
+ "method": {
+  "css": [
+   "div.panel-brewdog:has(h3:-soup-contains('METHOD')) div.panel-body",
+   "div.panel-brewdog:has(h3:-soup-contains('TIP')) div.panel-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-single h1"
+   ],
+   "strip": "\\s*Download BeerXML\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.packaging-panel img:not([src$='/keg.jpg'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.packaging-panel img:not([src$='/keg.jpg'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "domain": "vegetarian.org.nz",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 51 of 51 pages. Ingredients in div.recipe-ingredients as li rows, or as p rows on pages without lists (tomato-feta-couscous-salad); p elements followed by a ul are group headings (Crust, Base, Filling). Hero image div.recipe__image img on 51 of 51 pages. div.recipe-meta holds time then 'Serves N'. No author byline on sampled pages. 'Photography by' credit on 4 of 51 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients:not(:-soup-contains('Refer to next section'))",
+   "div.recipe-preparation"
+  ],
+  "rows": "li, div.recipe-ingredients p:not(:has(+ ul, + ol))",
+  "headings": "div.recipe-ingredients p:has(+ ul, + ol)",
+  "skip_groups": "^\\s*(?:Equipment|Tools|You will need)\\b",
+  "skip": "^(?:Ingredients|Refer to next section for ingredients\\.?)$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading--page",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta__item:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta__item:not(:-soup-contains('Serves'))"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "p:-soup-contains('Photography by')"
+   ],
+   "strip": "^.*?Photography by\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

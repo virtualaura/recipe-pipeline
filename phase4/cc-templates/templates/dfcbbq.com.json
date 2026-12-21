@@ -1,0 +1,52 @@
+{
+ "domain": "dfcbbq.com",
+ "version": 1,
+ "notes": "WordPress pages, no JSON-LD, no recipe plugin (69 of 69). Ingredients are plain p (or ul/ol li on some pages) after the '(Yield: ...)' p inside div.entry-content; method paragraphs follow with no markup difference and are dropped by the multi-sentence skip. On the pretzel-bun pages the first ingredient p sits inside a wrapper element after the Yield p. Hero photo is header img.wp-post-image on 66 of 69 pages; 3 pages show only the photo-gallery slider. Author line 'Recipe developed and contributed by' on 59 pages, 'By ...' on 3, none on 5. No image credits.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:-soup-contains('(Yield'), p:-soup-contains('(Yield') ~ p, p:-soup-contains('(Yield') ~ ul li, p:-soup-contains('(Yield') ~ ol li, p:-soup-contains('(Yield') ~ :not(p, ul, ol, div[class*='bwg'], div[id*='bwg']) p",
+  "split_br": true,
+  "heading_regex": "^((?:For\\s.{1,40})|Marinade|Sauce|Dressing|Topping|Filling)\\s*:?$",
+  "row_strip": "^\\(Yield[^)]*\\)\\s*",
+  "skip": "^\\s*$|^\\(Yield[^)]*\\)\\s*$|^(?:Ingredients\\s*:?|OR|Have a look at the visual steps.*)$|^(?=.{120,})[^\\n]*?[a-z\\)][.!?]\\)?\\s+[A-Z(]"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content p:-soup-contains('ontributed by')",
+    "div.entry-content > p:first-of-type"
+   ],
+   "strip": "^(?:.*?ontributed by|By)\\s+",
+   "drop": "^.{50,}$"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('(Yield')"
+   ],
+   "strip": "^\\(Yield:?\\s*|\\).*$"
+  },
+  "image_url": {
+   "css": [
+    "header.entry-header img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

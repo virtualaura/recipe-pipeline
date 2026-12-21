@@ -1,0 +1,90 @@
+{
+ "domain": "alimentos.plus",
+ "version": 1,
+ "notes": "Recipe pages under /recetas/ (180 of 191 saved pages have ul.ingredientes); 11 others are nutrition/methodology pages with no ingredient list. Ingredients are one flat ul.ingredientes in section.seccion with no group headings; most pages list names only (site says the source publishes no amounts), a few carry amounts. Method in ol.pasos. Times and servings are div.rec-meta cells (label text + b value); Raciones on 3 of 191 pages, Cocción missing on 16. Photo is figure img under imagenesrecetas/ with figcaption.rec-foto-credito 'Foto: ...' on 180 pages. Author shown only as the header brand span.marca-txt 'Alimentos Plus'. Breadcrumb is Inicio > Recetas > name only, no category.",
+ "ingredients": {
+  "scope": [
+   "section.seccion:has(> ul.ingredientes)"
+  ],
+  "rows": "ul.ingredientes > li"
+ },
+ "method": {
+  "css": [
+   "ol.pasos"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.rec-info h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.cab span.marca-txt"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.rec-meta > div:-soup-contains('Raciones') > b"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rec-meta > div:-soup-contains('Preparación') > b"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.rec-meta > div:-soup-contains('Cocción') > b"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.rec-meta > div:-soup-contains('Total') > b"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure img[src*='/imagenesrecetas/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure img[src*='/imagenesrecetas/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "figcaption.rec-foto-credito"
+   ],
+   "strip": "^\\s*Foto:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

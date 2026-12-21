@@ -1,0 +1,69 @@
+{
+ "domain": "lisasliquorbarn.com",
+ "version": 1,
+ "notes": "CMS liquor-store site, no JSON-LD, no recipe plugin. Recipe card is div.page-content > div.row with two div.col-md-6: photo column and text column. Ingredients either ul lists before 'Instructions:'/'Directions:' (39 of 60 pages) or bullet lines '•' split by <br> inside a span (21 of 60). Some pages split ingredients under 'Ingredients for the Rim:' / 'Ingredients for the Drink:' headings or 'Rim:'/'Garnish:' list items. Method in ol or a ul after 'Instructions:'/'Directions:'; some pages have no method. No author, servings, times or credits shown on 20 of 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.page-content div.col-md-6:-soup-contains('Ingredients')",
+   "div.page-content"
+  ],
+  "rows": "ul:has(~ :-soup-contains('Instructions')) > li, ul:has(~ :-soup-contains('Directions')) > li, ul:has(~ ol) > li, ul:only-of-type > li, span:-soup-contains('•'):not(:has(span))",
+  "headings": "p:-soup-contains('Ingredients for'), strong:-soup-contains('Ingredients for')",
+  "heading_regex": "^\\s*([A-Z][A-Za-z ]{1,30}):\\s*$",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.page-content div.col-md-6 ol",
+   "div.page-content div.col-md-6:-soup-contains('Ingredients')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.main-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.page-content div.col-md-6 img.img-fluid"
+   ],
+   "take": "img",
+   "drop": "drink-recipes-thumbnail-web",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.page-content div.col-md-6 img.img-fluid"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

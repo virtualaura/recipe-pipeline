@@ -1,0 +1,46 @@
+{
+ "domain": "theblondewhobakes.com",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD. 56 pages: 31 single posts (marked by .blog-comment-area), 25 archive/listing pages holding several full posts; scope requires .blog-comment-area so listings give no rows. Ingredients are free-form inside div.blog-content: <br>-separated lines in div.paragraph, or ul > li; section headings are h2.wsite-content-title, u/strong in the paragraph, or lines ending in ':' (heading_regex). Rows under instruction/tools headings are dropped (skip_groups); method ol blobs and prose are dropped by the 110-char skip. Author is the sidebar 'Hi, Im Whitney Berge' heading on 31 of 31 posts. Recipe photo is the first div.wsite-image img in the post (29 of 31; super-moist-chocolate-cake has none). No image credit on any page. 'Servings:' appears on 2 posts, only for a sub-recipe (puree), so servings is not captured.",
+ "ingredients": {
+  "scope": [
+   "body:has(.blog-comment-area) div.blog-content"
+  ],
+  "rows": "div.paragraph:not(:has(ul)), div.paragraph ul > li",
+  "headings": "h2.wsite-content-title, div.paragraph:has(ul) > u, div.paragraph:has(ul) > strong",
+  "split_br": true,
+  "heading_regex": "^[\\W_]*([^:.]{1,45}?)\\s*:(?:\\s*$|\\s+(?i:to make|for)\\b.*$)",
+  "skip_groups": "(?i)instruction|direction|tools|equipment|method|steps",
+  "skip": "^.{110,}$|^[\\W_]*$|^enjoy\\b|^(?:prep|cook|total) time\\s*:|^servings\\s*:"
+ },
+ "method": {
+  "css": [
+   "body:has(.blog-comment-area) div.blog-content ol",
+   "body:has(.blog-comment-area) div.blog-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(.blog-comment-area) h2.blog-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "body:has(.blog-comment-area) h2.blog-author-title"
+   ],
+   "strip": "^\\s*Hi,?\\s*I[’']?m\\s+|[!.]+\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "body:has(.blog-comment-area) div.blog-content div.wsite-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

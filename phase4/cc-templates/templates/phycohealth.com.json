@@ -1,0 +1,52 @@
+{
+ "domain": "phycohealth.com",
+ "version": 1,
+ "notes": "Shopify blog, free-form article body (div.article-template__content), no JSON-LD. 78 pages: 18 recipes x 3 locales (/, /en-gb, /en-eu) = 54, 18 tag listing pages, 6 news articles. Ingredient lists are ul>li, p per line, div per line, or one p split by <br>; they follow a top-level 'Ingredients' / 'You will need' marker. Method markers ('Method', 'Directions', 'Instructions', 'How to make', 'Then you need to') are also read as headings and their rows dropped, so a second ingredient section after a method (cake then custard) is kept.",
+ "ingredients": {
+  "scope": [
+   "div.article-template__content"
+  ],
+  "rows": "div.article-template__content > :is(p,h1,h2,h3,h4,h5,h6,div):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('You will need')) ~ :is(p,div,h1,h2,h3,h4,h5,h6), div.article-template__content > :is(p,h1,h2,h3,h4,h5,h6,div):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('You will need')) ~ ul > li",
+  "headings": "div.article-template__content > :is(p,h1,h2,h3,h4,h5,h6,div):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('You will need'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('How to make'),:-soup-contains('How to Make'),:-soup-contains('HOW TO MAKE'))",
+  "heading_regex": "^(For the [^.]{1,40}?|What to do|Then you need to)\\s*:?$",
+  "skip_groups": "method|instructions|directions|how to make|then you need to|what to do",
+  "split_br": true,
+  "row_strip": "^[-*•]\\s*"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.article-template__meta-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.article-template__content > :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Serves'),:-soup-contains('servings'),:-soup-contains('To serve'),:-soup-contains('Makes'))",
+    "div.article-template__content > :is(p,h1,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients for'),:-soup-contains('INGREDIENTS (for'))"
+   ],
+   "strip": "^Ingredients\\s*\\(?for\\s+|\\)\\s*:?$|\\s*Ingredients\\s*/.*$|[.:]+$",
+   "drop": ".{40,}|^the\\b|\\bfor the\\b|^to serve$"
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__img img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__img img"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "domain": "pastaregina.com",
+ "version": 1,
+ "notes": "pastaregina.com: WP Delicious Recipes (dr- classes), 74 saved pages, all recipes. 66 of 74 use the card list .dr-ingredients-list li; 8 of 74 have no card list and print the recipe as plain post content in div.dr-entry-content: an 'Ingredients' marker (h2, p>b, p>strong or p>span) followed by p lines or a ul, ended by an 'Instructions' marker; bold p lines between them are group headings (labneh-pasta-with-zaatar-oil); numbered lines '1- ' are stripped. No visible author on any page (meta author only: an email or a staff account; [class*=author] 0 of 2 probed pages). Servings from span.dr-yields, else the 'Servings :' content line (74/74). Image: div.dr-recipe-summary-header div.dr-image img.wp-post-image (74/74); og:image is the site logo. Category: span.dr-category 'Pasta Shape: X'. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div.dr-entry-content:has(> :is(h2, h3, p):-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.dr-ingredients-list li, div.dr-entry-content > :is(h2, h3, p):-soup-contains('Ingredients') ~ p:not(:is(h2, h3, p):-soup-contains('Instructions') ~ p):not(:-soup-contains('Ingredients')):not(:-soup-contains('Instructions')), div.dr-entry-content > :is(h2, h3, p):-soup-contains('Ingredients') ~ ul:not(:is(h2, h3, p):-soup-contains('Instructions') ~ ul) > li",
+  "headings": "div.dr-ingredients-list h4, div.dr-entry-content > :is(h2, h3, p):-soup-contains('Ingredients') ~ p:is(:has(> b), :has(> strong)):not(:-soup-contains('Ingredients')):not(:is(h2, h3, p):-soup-contains('Instructions') ~ p)",
+  "row_strip": "^\\d{1,2}-\\s+"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction",
+   "div.dr-entry-content > :is(h2, h3, p):-soup-contains('Instructions') ~ :is(p, ul > li, ol > li)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-yields",
+    "div.dr-entry-content > p:-soup-contains('Servings')"
+   ],
+   "strip": "^\\W*Servings\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Pasta Shape:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.dr-recipe-summary-header div.dr-image img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.dr-recipe-summary-header div.dr-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

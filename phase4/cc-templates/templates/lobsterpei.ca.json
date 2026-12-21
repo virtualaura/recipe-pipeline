@@ -1,0 +1,48 @@
+{
+ "domain": "lobsterpei.ca",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in div.recipe-sidebar div.ingredients as li label.checkbox; method in the div after div.recipe-sidebar ('Directions:'); hero photo in div.custom-hero-image; h1 text is lowercase in source, so the name comes from og:title.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-sidebar div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, h5, p > strong, li:not(:has(label.checkbox))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content div.recipe-sidebar ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']",
+    "section.custom-hero h1"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+Lobster PEI$"
+  },
+  "image_url": {
+   "css": [
+    "div.custom-hero-image img",
+    "img.recipe-side-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.custom-hero-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content p:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "domain": "cherubbaby.com.au",
+ "version": 1,
+ "notes": "Shopify blog with Recipe Kit card (div.rk_card); ingredients in div.rk_ingredients li, directions in div.rk_directions; meta columns div.rk_column with h2.rk_meta labels (Servings, Prep Time, Cook Time, Category); title h1.article--title; author div.article--author 'Written by X'; article hero img has a {width} placeholder src, so the card photo div.rk_image img or og:image is used. Count on 50 pages: rk_ingredients 49, Servings label 48, card photo 9; 1 tag listing page.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, li > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article--title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article--author"
+   ],
+   "strip": "^\\s*Written by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.rk_image img",
+    "html:has(div.rk_card) meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "html:has(div.rk_card) div.image--root img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_column:has(> h2.rk_meta:-soup-contains('Category'))"
+   ],
+   "strip": "^\\s*Category\\s*"
+  }
+ }
+}

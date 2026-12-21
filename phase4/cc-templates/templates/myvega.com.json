@@ -1,0 +1,61 @@
+{
+ "domain": "myvega.com",
+ "version": 1,
+ "notes": "Shopify blog (Vega US). Recipe card is div.ingredients-container with li rows (itemprop=recipeIngredient on 661 of 675 pages); group headings are li rows ending in a colon, bold on some pages (granola bars) and plain on others (strawberry-rhubarb-ice-cream-pie 'Crust:', pear-gingerbread). Method in div.preparation-container. Hero image img.object-cover.aspect-[2/3] under article. Serves/Prep shown in the div.body-lg strip below h1; no Cook or Total on any page (count over 675). No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-container"
+  ],
+  "rows": "li",
+  "headings": "li:has(> strong:only-child), li:has(> b:only-child)",
+  "heading_regex": "^\\s*([^:]{1,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.preparation-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article > img.object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article > img.object-cover"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.body-lg.mt-4 > *:-soup-contains('Serves:')"
+   ],
+   "strip": "^\\s*Serves:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.body-lg.mt-4 > *:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

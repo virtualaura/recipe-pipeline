@@ -1,0 +1,61 @@
+{
+ "domain": "buckeyevodka.com",
+ "version": 1,
+ "notes": "Wix site, 93 of 93 pages share one layout with fixed comp ids: ingredient list in div.comp-ldm53p1h, method in the other div.skxtrJG. 2 of 93 pages join all ingredients in one p at source line breaks (split_br). 3 of 93 pages print a sub-recipe with an upper-case heading and its ingredient lines inside the method block (cranny-smith, mull-it-over, shrub-a-dub). 2 of 93 pages print group heading lines in the list (boot-warmer, tailgate-jug-juice). 2 of 93 pages print 'Recipe submitted by', taken as author. berry-buckeye prints '2 servings' under the prep time label, dropped. No JSON-LD on 93 of 93 pages. No photo credit marker on 93 of 93 pages.",
+ "ingredients": {
+  "scope": [
+   "body"
+  ],
+  "rows": "div.comp-ldm53p1h p, div.skxtrJG:not(.comp-ldm53p1h):has(p:is(:-soup-contains('SYRUP'), :-soup-contains('SHRUB'))) p:not(:-soup-contains('.'))",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Z ]{3,}|[A-Z][A-Za-z ]+:|Boot Warmer|Orange All Spiced Infused Vodka)$",
+  "skip": "^How to Make:?$",
+  "row_strip": "^[\\s•·|*-]+"
+ },
+ "method": {
+  "css": [
+   "div.skxtrJG:not(.comp-ldm53p1h)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "wow-image#img_comp-ldm53p18 img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.skxtrJG:not(.comp-ldm53p1h) p:-soup-contains('submitted by')"
+   ],
+   "strip": "^-?\\s*Recipe submitted by:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#comp-ldm53p0q ~ div[data-testid=richTextElement]:not(#comp-ldm53p0k1):not(#comp-ldm53p0k1 ~ *)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#comp-ldm53p0k1 ~ div[data-testid=richTextElement]"
+   ],
+   "drop": "(?i)serving"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

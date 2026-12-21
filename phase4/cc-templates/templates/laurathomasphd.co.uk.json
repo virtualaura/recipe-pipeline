@@ -1,0 +1,79 @@
+{
+ "domain": "laurathomasphd.co.uk",
+ "version": 1,
+ "notes": "WordPress Genesis site with a Yumprint recipe card (div.blog-yumprint-recipe) and no JSON-LD. Ingredients are li.blog-yumprint-ingredient-item inside div.blog-yumprint-ingredient-section; each section opens with div.blog-yumprint-subheader (group name, or the generic 'Ingredients'); enchilada-lasagne has 4 sections. Info bar (div.blog-yumprint-info-bar) carries Prep/Cook/Total Time on some pages; servings sit in a card element with 'serv' in its class ('Serves 4'). The card has no photo; recipe photos are wp-image img in div.entry-content. 'Adapted from X' sits in .blog-yumprint-adapted-print on some pages. Author shown as 'By Laura Thomas' in div.blog-yumprint-author.",
+ "ingredients": {
+  "scope": [
+   "div.blog-yumprint-recipe-contents"
+  ],
+  "rows": "li.blog-yumprint-ingredient-item",
+  "headings": "div.blog-yumprint-ingredient-section > div.blog-yumprint-subheader"
+ },
+ "method": {
+  "css": [
+   "div.blog-yumprint-method-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-yumprint-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-yumprint-author",
+    "span.entry-author-name"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.blog-yumprint-recipe [class*='serv']"
+   ],
+   "strip": "^(?:Serves|Yield|Makes)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-yumprint-info-bar div:has(> .blog-yumprint-infobar-section-title:-soup-contains('Prep')) > .blog-yumprint-infobar-section-data"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-yumprint-info-bar div:has(> .blog-yumprint-infobar-section-title:-soup-contains('Cook')) > .blog-yumprint-infobar-section-data"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.blog-yumprint-info-bar div:has(> .blog-yumprint-infobar-section-title:-soup-contains('Total')) > .blog-yumprint-infobar-section-data"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".blog-yumprint-adapted-print"
+   ],
+   "strip": "^(?:Adapted from|Recipe from|Inspired by|Based on)\\s+",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "domain": "cookingbythebook.com",
+ "version": 1,
+ "notes": "WordPress Divi blog, no JSON-LD, no recipe plugin. Recipe is free HTML at the end of div.entry-content: h2/h3 title, h3/h4 'Yield:', h3/h4 'Ingredients:', ul of li rows, h3/h4 'Preparation:', p steps.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul > li, p:-soup-contains('• ')",
+  "headings": "h3:not(:-soup-contains('Yield')):not(:-soup-contains('Preparation')):not(:-soup-contains('Ingredients')), h4:not(:-soup-contains('Yield')):not(:-soup-contains('Preparation')):not(:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "row_strip": "^[•\\s]+",
+  "skip": "^\\s*Ingredients:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(h3, h4):-soup-contains('Preparation') ~ p:not(:is(h3, h4):-soup-contains('Preparation') ~ hr ~ p)",
+   "div.entry-content > :is(h3, h4, p):-soup-contains('Ingredients') ~ p:not(:is(h3, h4, p):-soup-contains('Ingredients') ~ hr ~ p)",
+   "div.entry-content > ul ~ p:not(ul ~ hr ~ p)",
+   "div.entry-content :is(h3, h4):-soup-contains('Preparation') ~ p",
+   "div.entry-content ul ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.post-meta span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content h3:-soup-contains('Yield')",
+    "div.entry-content h4:-soup-contains('Yield')",
+    "div.entry-content strong:-soup-contains('Yield')",
+    "div.entry-content p:-soup-contains('Yield:')"
+   ],
+   "strip": "^\\s*Yield:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

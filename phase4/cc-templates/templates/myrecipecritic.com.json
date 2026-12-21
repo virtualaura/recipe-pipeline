@@ -1,0 +1,78 @@
+{
+ "domain": "myrecipecritic.com",
+ "version": 1,
+ "notes": "Custom theme. Recipe card section#recipe-card holds div.ingredients-section > ul.ingredients-list > li.ingredient-item span (flat list, no group headings: no ingredient-group class on 603 pages, h4 never inside the card list) and div.instructions-section. Card has no ingredients-section on 3 of 603 pages (e.g. caprese-skewers-with-glaze: card shows instructions only); 1 listing page (page-12) has no card. The narrative above the card repeats ingredients with 'Why this?' notes; not used. Some cards lose the leading digit of mixed fractions ('/2 cup Buttermilk') in the site markup. Author in div.recipe-meta link; times and servings in div.time-item label/value; category and cuisine in span.rc-tag. No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card div.ingredients-section"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card div.instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Total')) span.time-value"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Category')"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Cuisine')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-intro figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-intro figure.main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

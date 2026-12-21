@@ -1,0 +1,53 @@
+{
+ "domain": "southernrecipesmallbatch.com",
+ "version": 1,
+ "notes": "Wix blog posts (hashed class names differ between builds, so selectors use data-hook and p[id^=viewer-]). Recipe body is a flat run of p elements in [data-hook='post-description']: 'Ingredients', rows starting with a bullet, optional group lines such as 'Poutine Gravy:', then 'Directions' and numbered steps. Bullet rows on 157 of 164 pages; 7 pages without bullets are articles or multi-recipe roundups and give no rows. No servings, prep/cook/total time or image credit text on 163 of 164 pages ('Prep Time' on 1). Author shown in post header as 'Southern Recipe Small Batch' (article:author meta).",
+ "ingredients": {
+  "scope": [
+   "[data-hook='post-description']"
+  ],
+  "rows": "p[id^='viewer-']:-soup-contains('•')",
+  "headings": "p[id^='viewer-']:not(:-soup-contains('•'))",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "[data-hook='post-description']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='article:author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "domain": "kuechencottage.de",
+ "version": 1,
+ "notes": "WordPress with SiteOrigin page builder, no JSON-LD and no recipe plugin. The recipe is free text in div.textwidget: a 'Zutaten ...:' paragraph followed by group paragraphs ('Für die Glasur:'), lines split by <br>, then a 'Zubereitung:' paragraph, sometimes in a separate widget. Author from meta author.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:-soup-contains('Zutaten'):not(:-soup-contains('Zubereitung:')), p:-soup-contains('Zutaten') ~ p:not(:-soup-contains('Zubereitung:')):not(p:-soup-contains('Zubereitung:') ~ p)",
+  "split_br": true,
+  "heading_regex": "^\\s*((?!Zutaten)[^\\d:]{2,50}):\\s*$",
+  "skip": "^\\s*$|^\\s*(?:Vorbereitungs|Zubereitungs|Back|Koch|Kühl|Ruhe|Gesamt)zeit\\s*:"
+ },
+ "method": {
+  "css": [
+   "div.textwidget p:-soup-contains('Zubereitung:'), div.textwidget p:-soup-contains('Zubereitung:') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "figure.post-thumbnail img",
+    "div.entry-content img.so-widget-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.post-thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.textwidget p:-soup-contains('Zutaten für')"
+   ],
+   "strip": "(?s)^.*?Zutaten für\\s*(?:ca\\.\\s*)?|\\s*:.*$",
+   "drop": "^.{40,}$|^(?:das|den|die)\\b"
+  },
+  "prep_time": {
+   "css": [
+    "div.textwidget p:-soup-contains('Vorbereitungszeit'), div.textwidget p:-soup-contains('Zubereitungszeit')"
+   ],
+   "strip": "(?s)^.*?(?:Vorbereitungs|Zubereitungs)zeit\\s*:\\s*|\\s+\\S*zeit\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.textwidget p:-soup-contains('Backzeit')"
+   ],
+   "strip": "(?s)^.*?Backzeit\\s*:\\s*|\\s+\\S*zeit\\s*:.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "omniasweden.com",
+ "version": 1,
+ "notes": "WordPress theme omnia-2026, no JSON-LD. Ingredient card is div.beige_bg[itemprop=recipeIngredient]: h2, then p blocks with <br>-separated lines; group headings are <em> lines inside the p. Method is div.layout_text without itemprop. Recipe photo only in og:image in the saved HTML; body background images are promo banners.",
+ "ingredients": {
+  "scope": [
+   "div.layout_text.beige_bg[itemprop=recipeIngredient]"
+  ],
+  "rows": ":scope > p, :scope > ul > li, :scope > ol > li",
+  "split_br": true,
+  "headings": "em"
+ },
+ "method": {
+  "css": [
+   "div.recipe-main div.layout_text:not([itemprop])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-main h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-meta li.icon-yield",
+    "div.recipe-main div.layout_text:not(.beige_bg) p:-soup-contains('Serves')",
+    "div.recipe-main div.layout_text:not(.beige_bg) p:-soup-contains('Makes')"
+   ],
+   "strip": "\\s+(?:Time|Cook time|Tid)\\b.*$|^Serves:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-meta li.icon-time"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

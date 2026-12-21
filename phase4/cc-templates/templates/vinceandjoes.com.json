@@ -1,0 +1,56 @@
+{
+ "domain": "vinceandjoes.com",
+ "version": 1,
+ "notes": "WordPress theme (freshio), no JSON-LD, no recipe plugin (1 of 156 pages has wprm). Recipe card is div.recipe-detail with div.ingredients (ul li) and div.directions. A few pages leave div.ingredients empty and put lists in div.entry-content under <p><strong> headings. Servings in p.servings 'Serves: N'. Photo is div.post-thumbnail img.wp-post-image; no author, credit or times shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-detail div.ingredients:has(li)",
+   "div.entry-content:has(ul li)"
+  ],
+  "rows": "ul > li",
+  "headings": "p:has(strong)",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "row_strip": "^\\s*[·•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recipe-detail div.directions",
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img.wp-post-image:not([src*='Fresh-Start-Logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail img.wp-post-image:not([src*='Fresh-Start-Logo'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.servings"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

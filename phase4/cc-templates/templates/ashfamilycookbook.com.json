@@ -1,0 +1,81 @@
+{
+ "domain": "ashfamilycookbook.com",
+ "version": 1,
+ "notes": "Recipes WordPress theme (rcps-*); 113 of 113 pages are recipes with one table.rcps-table-ingredients, one tr.rcps-ingredient-checkable per ingredient (name td first, amount td last), no group headings (no th, colspan or non-checkable tr found). Author is the link in div.rcps-author-top on 113 of 113. Servings, Prep and Cook sit in div.rcps-details under h4.rcps-details-title (Servings on 33 of 113, no Total on 113 of 113). Every page has a figure.wp-block-image hero; on 65 of 113 it is an AFC-Stock image reused across recipes (AFC-Stock-1140 on 7 pages, AFC-Stock-1-1140 on 6), treated as placeholder. Category and cuisine are ul.rcps-details-categories links to /course/ and /cuisine/. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "table.rcps-table-ingredients"
+  ],
+  "rows": "tr.rcps-ingredient-checkable"
+ },
+ "method": {
+  "css": [
+   "div.rcps-instructions > ol",
+   "div.rcps-instructions > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rcps-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rcps-author-top a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.rcps-details div:has(> h4:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.rcps-details div:has(> h4:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.rcps-details div:has(> h4:-soup-contains('Cook'))"
+   ],
+   "strip": "^Cook\\s*"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.rcps-single-content figure img.wp-post-image:not([src*='AFC-Stock'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rcps-single-content figure img.wp-post-image:not([src*='AFC-Stock'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.rcps-details-categories a[href*='/course/']"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.rcps-details-categories a[href*='/cuisine/']"
+   ],
+   "many": true
+  }
+ }
+}

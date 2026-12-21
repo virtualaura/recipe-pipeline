@@ -1,0 +1,94 @@
+{
+ "domain": "embodynutrition.com.au",
+ "version": 1,
+ "notes": "WPZoom recipe card (div#wpzoom-recipe-card) on 108 of 108 pages. Ingredient rows are ul.ingredients-list > li.ingredient-item; group headings are li.ingredient-item-group (27 of 108 pages). Byline author 'Nicola Jaffrey' in span.author.vcard and card author 'Recipe by Embody Nutrition' in span.recipe-card-author. No image credit, no cuisine marker on any page.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients",
+   "div#wpzoom-recipe-card"
+  ],
+  "rows": "li.ingredient-item, li.ingredient-item-group",
+  "headings": "li.ingredient-item-group"
+ },
+ "method": {
+  "css": [
+   "div.recipe-card-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-card-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard a.fn, span.recipe-card-author"
+   ],
+   "strip": "^(?:Recipe\\s+)?by\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-card-details div.detail-item:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*",
+   "drop": "^\\s*(?:servings?)?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card-details div.detail-item:-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time\\s*",
+   "drop": "^\\s*(?:minutes?|hours?)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card-details div.detail-item:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time\\s*",
+   "drop": "^\\s*(?:minutes?|hours?)?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-card-details div.detail-item:-soup-contains('Total time')"
+   ],
+   "strip": "^\\s*Total time\\s*",
+   "drop": "^\\s*(?:minutes?|hours?)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img.wpzoom-recipe-card-image",
+    "div.entry-thumb img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-card-course mark",
+    "span.recipe-card-course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.recipe-card-cuisine mark",
+    "span.recipe-card-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  }
+ }
+}

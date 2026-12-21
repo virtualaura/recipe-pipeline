@@ -1,0 +1,69 @@
+{
+ "domain": "stylenest.co.uk",
+ "version": 1,
+ "notes": "WordPress magazine, no JSON-LD and no recipe plugin. Recipe is freeform in div.article__content: meta paragraphs (Serves, Preparation Time, Cooking Time), optional 'Essential equipment' list, 'What You'll Need:' paragraph, ingredient ul(s) or br-split paragraphs, 'What To Do:' paragraph, method ul. Multi-part recipes repeat the What You'll Need / What To Do pair. Rows are taken after the first 'What You'll Need' paragraph; the What To Do and equipment paragraphs are headings whose rows are dropped.",
+ "ingredients": {
+  "scope": [
+   "div.article__content"
+  ],
+  "rows": "div.article__content > p:-soup-contains('What You', 'What you', 'WHAT YOU') ~ :is(ul, ol) > li, div.article__content > p:-soup-contains('What You', 'What you', 'WHAT YOU') ~ p, div.article__content > p:-soup-contains('What You', 'What you', 'WHAT YOU') ~ div li, div.article__content > p:-soup-contains('What You', 'What you', 'WHAT YOU') ~ div > p, div.article__content:not(:has(> p:-soup-contains('What You', 'What you', 'WHAT YOU'))) > :is(ul, ol) > li, div.article__content:not(:has(> p:-soup-contains('What You', 'What you', 'WHAT YOU'))) > div li",
+  "headings": "div.article__content > :is(p, div:not(:has(li))):-soup-contains('What You', 'What you', 'WHAT YOU', 'What To Do', 'What to Do', 'What to do', 'WHAT TO DO', 'Essential equipment', 'Essential Equipment', 'following ingredients', 'Ingredients:', 'Method:')",
+  "skip_groups": "(?i)what to do|equipment|method",
+  "skip": "(?i)^\\s*(prep|preparation|cook|cooking|total)( time)?\\s*:\\s*\\d",
+  "split_br": true,
+  "heading_regex": "^(?!(?i:what|essential|method|ingredients))((?:For|To) [^.:]{2,40}|[A-Z][^\\d.,:]{2,35}(?=:)):?$"
+ },
+ "method": {
+  "css": [
+   "div.article__content > p:-soup-contains('What To Do', 'What to Do', 'What to do', 'WHAT TO DO') ~ :is(ul, ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-link"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.article__content > p:-soup-contains('Serves', 'Makes')"
+   ],
+   "strip": "^\\s*(Serves|Makes)\\s*:?\\s*|\\s*:\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article__content > p:-soup-contains('Preparation Time', 'Prep Time', 'Preparation:')"
+   ],
+   "strip": "^\\s*(Preparation Time|Prep Time|Preparation)\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.article__content > p:-soup-contains('Cooking Time', 'Cook Time')"
+   ],
+   "strip": "^\\s*(Cooking Time|Cook Time)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.article__content img[class*='wp-image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article__content img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

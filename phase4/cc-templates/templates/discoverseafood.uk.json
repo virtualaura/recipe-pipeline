@@ -1,0 +1,58 @@
+{
+ "domain": "discoverseafood.uk",
+ "version": 1,
+ "notes": "WordPress theme Fish-On-Friday, no JSON-LD. Ingredients in a section whose h3 reads Ingredients; rows are li items, or one p per row on some pages; group headings are p elements before a ul. Author is the chef printed 'By NAME' in div.recipe-top-left; photo img#recipe-image; servings in div.recipe-number (123 of 125). Author printed on 107 of 125 pages; no 'By' line on the rest (e.g. crispy-cuttlefish). No photo credit, no time block (times only inside method prose) on 125 of 125 pages.",
+ "ingredients": {
+  "scope": [
+   "section:has(> h3:-soup-contains('Ingredients')) > div"
+  ],
+  "rows": "li, p:not(:has(+ ul))",
+  "headings": "p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "section:has(> h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.font45",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-top-left :-soup-contains('By '):not(:has(*))"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-number:has(img[src*='Serves'])"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img#recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img#recipe-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

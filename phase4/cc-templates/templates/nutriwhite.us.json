@@ -1,0 +1,57 @@
+{
+ "domain": "nutriwhite.us",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Ingredients in the first div.lp-recipes-content_subwrap (heading Ingredients), method in the second (Preparation). Time and portions in div.lp-recipes-header_tags-bottom-row. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.lp-recipes-content_wrapper > div.lp-recipes-content_subwrap:nth-of-type(1) div.lp-recipes-content_rt"
+  ],
+  "rows": "li:not(:has(li)), div.lp-recipes-content_rt > p",
+  "headings": "li:has(> ul) > strong",
+  "skip": "^[\\s\\u200d]*$"
+ },
+ "method": {
+  "css": [
+   "div.lp-recipes-content_wrapper > div.lp-recipes-content_subwrap:nth-of-type(2) div.lp-recipes-content_rt"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipes_header_title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.lp-recipes-header_img:not(.w-condition-invisible):not(.w-dyn-bind-empty)[src*='626cfe31/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.lp-recipes-header_tags-bottom-row > div:has(> div:-soup-contains('portion'))"
+   ],
+   "strip": "\\s*porción\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.lp-recipes-header_tags-bottom-row > div:-soup-contains('min')"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.lp-recipes-header_category-c-item[categories-category='Hora del día'] div.lp-recipes-header_category-c-tag:not(.w-condition-invisible)"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

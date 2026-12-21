@@ -1,0 +1,78 @@
+{
+ "domain": "mycookingspot.com",
+ "version": 1,
+ "notes": "WordPress Genesis theme, no JSON-LD. 143 of 156 pages carry a zlrecipe card (#zlrecipe-container, li.ingredient rows, div.ingredient-label group headings on 27 pages); 13 older pages have no card and list ingredients as plain ul lists in div.entry-content, usually after a p heading; 3 of 156 pages list ingredients only as br-separated lines in a prose p and give no rows; the fancier-author-box ul.ts-fab-* lists in entry-content are excluded. recipe_source from a.notes-link or p.notes 'Adapted from' (13 pages). Author is span.entry-author-name in the post header. Recipe photo is the first wp-image in the post body.",
+ "ingredients": {
+  "scope": [
+   "#zlrecipe-container",
+   "div.entry-content"
+  ],
+  "rows": "li.ingredient, div.entry-content ul:not([class*='ts-fab']) > li",
+  "headings": "div.ingredient-label, div.entry-content > p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "#zlrecipe-instructions-list",
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "#zlrecipe-container [itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#zlrecipe-container [itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "#zlrecipe-container [itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "#zlrecipe-container [itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image']",
+    "div.entry-content img:not(.avatar):not([src*='/plugins/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "#zlrecipe-container a.notes-link:-soup-contains('dapted from')",
+    "#zlrecipe-container p.notes:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:(?:one|a recipe)\\s+(?:found\\s+)?(?:on|at|from|by)\\s+)?(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

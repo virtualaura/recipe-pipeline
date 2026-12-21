@@ -1,0 +1,61 @@
+{
+ "domain": "thegoodcarb.com.au",
+ "version": 1,
+ "notes": "WordPress Bridge theme (WPBakery), no recipe plugin; div.fp_ingredients on 202 of 202 pages. Ingredient rows are li; group headings are ul > non-li elements (BBQ Potatoes with Three Summer Dressings) or p before each ul (Mash Potato Waffles). Korean Potato Pancakes wraps its li rows inside the b heading, so its headings are not captured. Cooking Time and Serves sit in a table under the h1. Author: JSON-LD only on most pages; a visible 'Recipe by' line on 3 of 202 pages. No image credit line ('Photo by' 0 of 202). Recipe photo is the img in the vc_col-sm-8 column next to the card.",
+ "ingredients": {
+  "scope": [
+   "div.fp_ingredients"
+  ],
+  "rows": "li",
+  "headings": "ul > :not(li):not(:has(li)), div.fp_ingredients > p:not(:has(li))"
+ },
+ "method": {
+  "css": [
+   "div.wpb_column:has(ol) ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.vc_column-inner:has(> div.fp_ingredients) > h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ":is(p, div, span, em, strong):-soup-contains-own('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+(?:[\\w ]*?\\b(?:creator|developer|chef|blogger)[\\s,]+)*|\\s*\\(@.*$|\\s+[—–-]\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.vc_column-inner:has(> div.fp_ingredients) table td:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.vc_column-inner:has(> div.fp_ingredients) table td:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.vc_col-sm-4 ~ div.vc_col-sm-8 img[src*='/uploads/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.vc_col-sm-4 ~ div.vc_col-sm-8 img[src*='/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

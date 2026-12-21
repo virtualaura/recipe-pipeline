@@ -1,0 +1,63 @@
+{
+ "domain": "modernistcookingathome.com",
+ "version": 1,
+ "notes": "WordPress Genesis blog, no JSON-LD, no recipe plugin. Recipe sits as free HTML in div.entry-content: h2/h3 headings ('Ingredients – Serves 6', sub-recipe names, 'Preparation') followed by ul lists; method steps are also ul lists under Preparation/Directions headings.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(div.entry-content, div.entry-content > div:not([class])) > ul:not(:is(h2, h3, h4):is(:-soup-contains('reparation'), :-soup-contains('reperation'), :-soup-contains('irections'), :-soup-contains('Method'), :-soup-contains('nstructions'), :-soup-contains('Procedure')) ~ ul) > li",
+  "headings": ":is(div.entry-content, div.entry-content > div:not([class])) > :is(h2, h3, h4)",
+  "skip_groups": "(?i)^\\s*(equipment|tools)\\b"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content h3:-soup-contains('Serves')",
+    "div.entry-content h2:-soup-contains('Serves')",
+    "div.entry-content h3:-soup-contains('Makes')",
+    "div.entry-content h2:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?:–|-|:)\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-categories a"
+   ],
+   "many": true
+  }
+ }
+}

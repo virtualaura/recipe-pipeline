@@ -1,0 +1,70 @@
+{
+ "domain": "soulfulandhealthy.com",
+ "version": 1,
+ "notes": "Drupal theme carrying WP Ultimate Recipe markup; wpurp-recipe-ingredients on 92 of 92 pages, no JSON-LD. Each page prints the recipe card twice; scope takes the single copy in td div.ingredients because scoping both copies doubles every row. Rows are li or p; group headings are p with no class, so heading_regex tags them. No byline in the post header on the 5 pages read; the sidebar About Me widget prints 'I am Shilpa' (92 of 92 filled). Card label for span.wpurp-recipe-prep-time is 'Prep Time:'. No image credit marker: 'Photo credit' on 0 of 92 pages.",
+ "ingredients": {
+  "scope": [
+   "td div.ingredients > div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li, p",
+  "heading_regex": "^((?!\\d)(?:(?:For|To)\\b.{0,60}?|.{0,40}(?:[Ii]ngredients|Spices|Gaucamole|Guacamole|Marination|Recipe|Filling|Frosting|Ganache|Cake|Sauce|Topping|Icing|Dressing|Marinade|Crumble|Custard|Syrup)\\b|.{1,60}?(?=\\s*[:\\-–]\\s*$)))\\s*[:\\-–]*\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-post__entry__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry__article > p img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry__article > p img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.widget:has(> :-soup-contains('About Me')) p"
+   ],
+   "strip": "^I am\\s+|,.*$"
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings-changer"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wpurp-recipe-prep-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry__meta__category"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry__article p:-soup-contains('This recipe is adapted from')"
+   ],
+   "strip": "^This recipe is adapted from (?:the lovely )?|\\s+her site is.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

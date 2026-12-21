@@ -1,0 +1,94 @@
+{
+ "domain": "glutenfreemomstable.com",
+ "version": 1,
+ "notes": "glutenfreemomstable.com: WP Delicious Recipes plugin (dr- classes), adapted from the foodblogrecipe.com starter. No h1 on 4 of 4 probed recipe pages; recipe name is h2.dr-title. Card list is .dr-ingredients-list li; group headings are h3/h4 inside it (2 of 4 probed pages), and the first group name is the h2.dr-title in .dr-ingrd-title-wrap, which reads 'Ingredients' when unnamed (excluded). The article body on some pages has its own ingredient list (ul.wp-block-list), not used. Saved img src values are lazy-load data: placeholders (no img with an uploads src on 3 of 3 probed pages); image_url uses og:image (131 of 131 recipe pages). Servings: span.dr-sim-metaa.dr-yields (123 of 131 recipe pages). 9 of 140 pages are listings (recipe-tag, recipe-key, archives) with no rows. Times: span.dr-prep-time / dr-cook-time / dr-Rest-time / dr-total-time. Course: first span.dr-category (the dr-recipe-keys span is diet tags). Author: span.dr-byline.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": ".dr-ingrd-title-wrap h2.dr-title:not(:-soup-contains-own('Ingredients')), h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.dr-title",
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline a.fn",
+    "span.dr-byline"
+   ],
+   "strip": "^Author:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".dr-entry-meta span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

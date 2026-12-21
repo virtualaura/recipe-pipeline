@@ -1,0 +1,61 @@
+{
+ "domain": "organix.com",
+ "version": 1,
+ "notes": "Drupal recipe pages, 247 of 247 carry div.recipe-data-table-col-2. Ingredients are div.data-table-item > div rows; an optional dt in an item is a group heading (e.g. 'For the frosting:', 'Stuffing'). Allergen items with dt 'This product contains:' / 'This product is suitable for:' are excluded. Meta values in p.recipe-value (serves, prep, cooking-time) on 150 of 150 tried pages. Hero image in div.component__banner-recipe on 150 of 150. No visible author byline (no author class, itemprop or meta name=author on sampled pages; brand name only in og:site_name and JSON-LD). No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-data-table-col-2"
+  ],
+  "rows": "div.data-table-item:not(:has(> dt:-soup-contains('This product'))) > div, div.data-table-item:not(:has(> dt:-soup-contains('This product'))) > dt",
+  "headings": "dt"
+ },
+ "method": {
+  "css": [
+   "div.component__accordion"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.banner-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.recipe-value.serves"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "p.recipe-value.prep"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "p.recipe-value.cooking-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.component__banner-recipe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.component__banner-recipe img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

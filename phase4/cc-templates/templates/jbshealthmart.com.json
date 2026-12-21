@@ -1,0 +1,75 @@
+{
+ "domain": "jbshealthmart.com",
+ "version": 1,
+ "notes": "Drupal panels, no JSON-LD on 110 of 110 pages. Ingredients are li in div.field-ingredients; group headings are h3 inside an outer li holding a nested ul (springtime-salad, spinach-salad, maca tea). The recipe photo is in div.pane-node-field-image on 108 of 108 recipe pages; the logo sits in a separate field-image. No author marker and no image credit on 110 pages. recipe-source has a book title and ' by ' authors on 20 pages. 'Originally appeared on tasteforlife.com' is on 107 pages. No cook or total time fields. /recipes/vegan is a listing page with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(> h3))",
+  "headings": "li > h3"
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.pane-node-field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.pane-node-field-image div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-node-field-image div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains(' by '), div.pane-original-address a"
+   ],
+   "strip": "^.*?\\s+by\\s+|\\s*\\(.*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "\\s+by\\s+.*$"
+  }
+ }
+}

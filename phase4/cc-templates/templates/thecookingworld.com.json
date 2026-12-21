@@ -1,0 +1,71 @@
+{
+ "domain": "thecookingworld.com",
+ "version": 1,
+ "notes": "Webflow site. Recipe card: h1.title.article, img.main-img, div.author, div.recipe-time with three div.d-specs (PREP TIME, COOK TIME, serves). Ingredients in div.div-70.ingredientes holding an h3 'Ingredients' and a div.w-richtext with p blocks split at br; group headings are h4 in the richtext. A second div.ingredientes holds Special Equipment. Method in div.div-70 with h3 'Instructions'.",
+ "ingredients": {
+  "scope": [
+   "div.ingredientes:has(> h3:-soup-contains('Ingredients')) div.w-richtext"
+  ],
+  "rows": "p, li",
+  "headings": "h4, h3, h5",
+  "split_br": true,
+  "skip": "^[\\s\\u200b\\u200d\\u00a0]*$"
+ },
+ "method": {
+  "css": [
+   "div.div-70:has(h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title.article"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.d-specs:-soup-contains('serves') div.text-block"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.d-specs:-soup-contains('PREP TIME') div.text-block"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.d-specs:-soup-contains('COOK TIME') div.text-block"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.main-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.main-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.tag div.button-tags-text"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

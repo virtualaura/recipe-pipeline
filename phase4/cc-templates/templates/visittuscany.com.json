@@ -1,0 +1,84 @@
+{
+ "domain": "visittuscany.com",
+ "version": 1,
+ "notes": "Own CMS, no JSON-LD on 101 of 101 pages. Ingredients sit in div.textblock-list under an h2 starting 'Ingredients' on 100 of 101 pages, as ul or ol items. Group headings are p elements inside that block. A p holding gram amounts stays a row (panforte spice footnote). Sidebar shows Difficulty, Preparation, Cook, Serves; 'Total time' and '>Total<' occur on 0 of 101 pages. Author is the /en/authors/ link, on 45 of 101 pages. The main photo is the first gallery-1 image; alt 'Default' is a CMS placeholder. tuscan-grilling has no ingredient block; sangiovannese-stew has ingredients only as one prose paragraph and gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.textblock-list:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul > li, ol > li, p:-soup-contains('g of')",
+  "headings": "p:not(:-soup-contains('g of'))"
+ },
+ "method": {
+  "css": [
+   "div:has(> div.title > h2:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a[href^='/en/authors/']"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.sidebar-info:has(div:-soup-contains('Serves')) div.body > div:last-child"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.sidebar-info:has(div:-soup-contains('Preparation')) div.body > div:last-child"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.sidebar-info:has(div:-soup-contains('Cook')) div.body > div:last-child"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.gallery-1 div.image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.gallery-1 div.image img"
+   ],
+   "take": "attr:alt",
+   "drop": "^Default$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.gallery-1 div.credits"
+   ],
+   "strip": "^Photo\\s*©\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.title-7 div.tag > div"
+   ]
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "domain": "cleanplates.com",
+ "version": 1,
+ "notes": "Custom WordPress/Beaver Builder theme, no plugin card on 667 of 671 pages. Three layouts: /recipe/ pages with h3.recipeName and a fl-module holding h2 Ingredients and div.item rows (481 pages with recipeName); /recipes/ pages with a div.cp-recipe card (card title in the first div.uk-padding-small, Ingredients block of div.item p, SERVES/PREP TIME/COOK TIME labels followed by the value); article pages with an inline ul ingredient list before an ol method (meatloaf, sushi bake, okonomiyaki), group headings as the p/h3 just before each ul. Roundup and review pages without a list give no rows (33 of 400 in try). Byline 'By X' in a leaf div inside div.cp-article on 7 of 367 recipe pages; main photo credit in figure.entry-thumb figcaption on 139 of 367.",
+ "ingredients": {
+  "scope": [
+   "div.cp-recipe div.uk-padding-small:has(:-soup-contains-own('Ingredients'))",
+   "div.fl-module-content:has(> h2:-soup-contains('Ingredients'))",
+   "div.cp-article *:has(> ul ~ ol)"
+  ],
+  "rows": "div.item, ul:has(~ ol) > li",
+  "headings": "div.item h3, div.item h4, div.item strong:only-child, :is(p,h3,h4):has(+ ul:has(~ ol))"
+ },
+ "method": {
+  "css": [
+   "div.cp-recipe div.uk-padding-small:has(:-soup-contains-own('Directions'))",
+   "div.fl-module-content:has(> h2:-soup-contains('Directions'))",
+   "div.fl-module-content:has(> h2:-soup-contains('Instructions'))",
+   "div.cp-article ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.recipeName",
+    "div.cp-recipe div.uk-padding-small:first-child",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.cp-article div:-soup-contains-own('By '):not(:has(*))"
+   ],
+   "strip": "^By\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "figure.entry-thumb figcaption"
+   ],
+   "strip": "^(Photo|Image|Photography) [Cc]redits?:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ":-soup-contains-own('SERVES') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ":-soup-contains-own('PREP TIME') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ":-soup-contains-own('COOK TIME') + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.entry-thumb img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

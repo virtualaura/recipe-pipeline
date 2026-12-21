@@ -1,0 +1,60 @@
+{
+ "domain": "history-at-home.com",
+ "version": 1,
+ "notes": "Custom Webflow-style site, no JSON-LD on 186 pages. Ingredients sit in aside.rezept-sidebar div.content-richtext after a 'Ingredients:' paragraph, as ul li on most pages or as one <br>-split paragraph on some (heaven-and-earth). Method is the main column richtext.",
+ "ingredients": {
+  "scope": [
+   "aside.rezept-sidebar div.content-richtext:has(ul)",
+   "aside.rezept-sidebar div.content-richtext"
+  ],
+  "rows": "li, p:not(:-soup-contains('Ingredients:')):not(:-soup-contains('Duration:')):not(:-soup-contains('Amount:'))",
+  "headings": "p:-soup-contains('For the'), h3, h4",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.layout.rezept > div.content-richtext",
+   "div.layout.rezept div.layout-col:not(aside) div.content-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.landing-heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "aside.rezept-sidebar div.content-richtext > span:-soup-contains('Amount:')"
+   ],
+   "strip": "^\\s*Amount:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "aside.rezept-sidebar div.content-richtext > span:-soup-contains('Duration:')"
+   ],
+   "strip": "^\\s*Duration:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "section.rezepthero div.landing > :first-child:not(h1):not(div)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

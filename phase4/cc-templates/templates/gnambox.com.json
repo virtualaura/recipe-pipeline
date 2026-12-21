@@ -1,0 +1,47 @@
+{
+ "domain": "gnambox.com",
+ "version": 1,
+ "notes": "135 saved pages, all with div#ingredienti and h1#titolo_ricetta; no JSON-LD. Ingredients sit in div#ingredienti (a duplicate div#ingredienti_mobile follows); the first li.intestazione holds 'Ingredienti' and 'per N persone'. Later groups are further ul elements whose first li is a heading such as 'Per servire'. Some pages put several ingredients in one li separated by line breaks. The only img is the cookie-banner logo and og:image is the site default gnambox-fb.jpg on all sampled pages, so no recipe photo is in the saved HTML. No author byline is printed; meta author GNAMBOX is not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div#ingredienti"
+  ],
+  "rows": "li:not(.intestazione)",
+  "headings": "ul + ul > li:first-child:not(:-soup-contains('0'), :-soup-contains('1'), :-soup-contains('2'), :-soup-contains('3'), :-soup-contains('4'), :-soup-contains('5'), :-soup-contains('6'), :-soup-contains('7'), :-soup-contains('8'), :-soup-contains('9'), :-soup-contains(','))",
+  "split_br": true,
+  "heading_regex": "^(?=(?:Per|Ingredienti)\\s|[^:]*:\\s*$)([^\\d:]{2,50}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.content_ricetta div.inner_box p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#titolo_ricetta"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#ingredienti li.intestazione h3 > span:nth-of-type(2)"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

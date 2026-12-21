@@ -1,0 +1,66 @@
+{
+ "domain": "rediscover.co.nz",
+ "version": 1,
+ "notes": "WordPress posts, no JSON-LD (0 of 154). 151 of 154 pages have a hand-written card in div.entry-content: a <strong>Ingredients</strong> label, one or more ul lists (sub-group labels in a p/h before each ul), then a Method label and an ol; WPRM on 2 pages, Mediavine Create on 1, a div.col6 two-column layout on 3. Intro idea lists sit before the Ingredients label and are excluded. Author is span.post-author-title (Julie). Servings printed as 'Makes:'/'Serves' on 56 of 153 pages; no photo credits (no credit text on 154 pages; 1 caption). how-to-make-tomato-powder has no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container",
+   "div.mv-create-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.col6 > ul li,div.mv-create-ingredients li, div.entry-content :is(h2,h3,h4,p:has(strong)):-soup-contains('Ingredients') ~ :not(ol):has(~ ol) li, div.entry-content :is(h2,h3,h4,p:has(strong)):-soup-contains('Ingredients') + :not(ol) li, div.entry-content :is(h2,h3,h4,p:has(strong)):-soup-contains('Ingredients') ~ :not(ol):has(~ :is(h2,h3,h4,p:has(strong)):-soup-contains('Method')) li",
+  "headings": "div.wprm-recipe-ingredient-group > h4, div.mv-create-ingredients :is(h3,h4,p):has(+ ul),div.entry-content :is(h2,h3,h4,p:has(strong)):-soup-contains('Ingredients') ~ :is(p,h2,h3,h4):has(+ ul):has(~ ol), div.entry-content :is(h2,h3,h4,p:has(strong)):-soup-contains('Ingredients')"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.mv-create-instructions",
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.post-author-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(p,h3,h4,strong,span,em):-soup-contains('Makes:'):not(:has(:-soup-contains('Makes:')))",
+    "div.entry-content :is(p,h3,h4,strong,span,em):-soup-contains('Serves'):not(:has(:-soup-contains('Serves')))",
+    "div.entry-content :is(p,h3,h4,strong,span,em):-soup-contains('Makes '):not(:has(:-soup-contains('Makes ')))"
+   ],
+   "strip": "^.*?(?:Makes|Serves)\\s*:?\\s*|\\s*(?:Prep|Cook|Cooking)\\s+time.*$",
+   "drop": "^.{40,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content :is(p,h3,h4,strong,span,em):-soup-contains('Prep time'):not(:has(:-soup-contains('Prep time')))"
+   ],
+   "strip": "^.*?Prep time\\s*:?\\s*|\\s*(?:Cook|Cooking|Total)\\s+time.*$",
+   "drop": "^.{40,}$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content :is(p,h3,h4,strong,span,em):is(:-soup-contains('Cook time'),:-soup-contains('Cooking time')):not(:has(:-soup-contains('Cook time'))):not(:has(:-soup-contains('Cooking time')))"
+   ],
+   "strip": "^.*?Cook(?:ing)? time\\s*:?\\s*|\\s*Total\\s+time.*$",
+   "drop": "^.{40,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

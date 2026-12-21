@@ -1,0 +1,85 @@
+{
+ "domain": "flavorforgeblog.com",
+ "version": 2,
+ "notes": "Astro site, recipe card section#recipe with div.ingredient-group blocks (first child a group heading when groups exist) and ul.ingredients-list li.ingredient-item span.ingredient-text rows. The article body has a separate ul#paragraph-5 intro ingredient list with prose; not used. Times and servings in div.info-grid items labelled Prep/Cook/Total/Servings. Author in a.recipe-meta__link.",
+ "ingredients": {
+  "scope": [
+   "section#recipe div.ingredients-compact",
+   "section#recipe"
+  ],
+  "rows": "li.ingredient-item",
+  "headings": "div.ingredient-group > :first-child:not(ul)"
+ },
+ "method": {
+  "css": [
+   "section#recipe [class*=instruction]",
+   "section#recipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-compact__title",
+    "h1.landing__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a.recipe-meta__link"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.info-grid > :-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.info-grid > :-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.info-grid > :-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.info-grid > :-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-avatar img",
+    "article.article > figure img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-avatar img",
+    "article.article > figure img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "domain": "eatingforireland.com",
+ "version": 1,
+ "notes": "WordPress blog, no recipe plugin, no JSON-LD (273 pages). Recipe text in div.post-entry: p 'EQUIPMENT:' + ul, p 'INGREDIENTS:' + ul, optional p group headings ('For the glaze:') + ul, p 'METHOD:' + ul. INGREDIENTS marker on 271 of 273 pages, METHOD on 270. Author in span.author.vcard. No servings or times fields.",
+ "ingredients": {
+  "scope": [
+   "div.post-entry"
+  ],
+  "rows": ":is(p, h2, h3, h4, h5, div._39k5 div:not(:has(div, ul))):-soup-contains('INGREDIENTS', 'Ingredients') ~ ul:not(:is(p, h2, h3, h4, h5, div._39k5 div:not(:has(div, ul))):-soup-contains('METHOD', 'Method') ~ ul) li:not(:has(li)), :is(p, h2, h3, h4, h5):-soup-contains('INGREDIENTS', 'Ingredients') ~ p:not(:is(p, h2, h3, h4, h5):-soup-contains('METHOD', 'Method') ~ p):not(:-soup-contains('INGREDIENTS', 'Ingredients', 'METHOD', 'Method')):not(:has(b, strong)), div._39k5 div:not(:has(div)):-soup-contains('INGREDIENTS', 'Ingredients') ~ div:not(div:-soup-contains('METHOD', 'Method') ~ div):not(:-soup-contains('METHOD', 'Method'))",
+  "headings": ":is(p, h2, h3, h4, h5):-soup-contains('INGREDIENTS', 'Ingredients') ~ :is(p, h3, h4, h5):not(:is(p, h2, h3, h4, h5):-soup-contains('METHOD', 'Method') ~ *):not(:-soup-contains('INGREDIENTS', 'Ingredients', 'METHOD', 'Method')):is(:has(b, strong), h3, h4, h5)"
+ },
+ "method": {
+  "css": [
+   "div.post-entry p:-soup-contains('METHOD', 'Method') ~ :is(ul, ol, p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.post-entry img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-entry img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

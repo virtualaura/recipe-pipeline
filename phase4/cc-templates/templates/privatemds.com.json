@@ -1,0 +1,60 @@
+{
+ "domain": "privatemds.com",
+ "version": 1,
+ "notes": "Divi theme, no recipe plugin on 88 of 91 pages, no JSON-LD. Recipe body is free-form in div.et_pb_post_content or div.et_pb_text_inner. No visible author element on 5 of 5 probed pages; 'Doctors of PPMA' is only in meta author.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_post_content:has(li, p br)",
+   "div.et_pb_text_inner:has(:is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')))"
+  ],
+  "rows": ":is(:is(h2,h3,h4,h5,h6):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')), p:has(:is(strong,b):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT'))), p:is(:-soup-contains-own('Ingredient'),:-soup-contains-own('INGREDIENT'))) ~ ul:not(:is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Notes'),:-soup-contains('Preparation:'),:-soup-contains('Method')) ~ ul) > li, :is(:is(h2,h3,h4,h5,h6):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')), p:has(:is(strong,b):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT'))), p:is(:-soup-contains-own('Ingredient'),:-soup-contains-own('INGREDIENT'))) ~ p:not(:is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Notes'),:-soup-contains('Preparation:'),:-soup-contains('Method')) ~ p):not(:is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Notes'),:-soup-contains('Preparation:'),:-soup-contains('Method'))), p:is(:-soup-contains-own('Ingredient'),:-soup-contains-own('INGREDIENT')):has(br), div:is(:-soup-contains-own('Ingredient'),:-soup-contains-own('INGREDIENT')) > ul > li, div.et_pb_post_content:not(:has(:is(h2,h3,h4,h5,h6,p,div):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')))) > ul:first-of-type > li, li.ingredient, li.ingredients-list__item, p:has(:is(strong,b):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT'))):has(br), :is(strong,b,span,div,em):is(:-soup-contains-own('Ingredient'),:-soup-contains-own('INGREDIENT')) ~ ul > li, div.et_pb_post_content:not(:has(:is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ ul)) div ul > li",
+  "split_br": true,
+  "heading_regex": "(?i)^(?:Ingredients\\s*\\((?:for\\s+)?|For (?:the )?)([^:–—-]{2,40}?)\\)?\\s*[:–—-]*\\s*$",
+  "skip": "^(?:ingredients:?|prep(?:aration)? time.*|cook time.*|total time.*|serves.*|learn how ppma.*|private physicians medical associates.*)$"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_post_content ol",
+   "div.et_pb_text_inner ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "ppma-default-thumbnail",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li:-soup-contains('Serves')",
+    "p:-soup-contains-own('Serves')"
+   ],
+   "strip": "^.*?\\bServes:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li:-soup-contains('Total time')",
+    "li:-soup-contains('Total Time')",
+    "p:-soup-contains-own('Total time')",
+    "p:-soup-contains-own('Total Time')"
+   ],
+   "strip": "^.*?\\bTotal time:?\\s*|\\s+(?:Serves|Yields?|Prep|Cook)\\b.*$"
+  }
+ }
+}

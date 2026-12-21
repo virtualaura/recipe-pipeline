@@ -1,0 +1,84 @@
+{
+ "domain": "healthyfoodforliving.com",
+ "version": 1,
+ "notes": "WordPress block posts, JSON-LD 0 of 395. Two themes: div.entry-content (most) and Newspaper div.tdb_single_content (anadama bread). Recipe block: figure.wp-block-table (Name, Cuisine, Prep/Cook/Total time, servings), h2 'Ingredients', ul list(s), h2 'Instructions'. Variants: 'Ingredients (1 jar)' / 'Ingredients for the X:' label + ul (date syrup, Del Monte crisp), ul lists in wp-block-columns (pumpkin cups, tropical sweet potatoes). Headings with spaces ('Ingredients Breakdown') are excluded so 'Does X have caffeine' articles give no rows: 13 of 150 tried pages give no rows. No photo credit on sampled pages; image from og:image on 137 of 137.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content",
+   "div.tdb_single_content"
+  ],
+  "rows": ":is(h2,h3):-soup-contains('Ingredients'):not(:-soup-contains(' ')) ~ ul:not(:is(h2,h3):-soup-contains('Instructions','Directions','Method') ~ ul) > li, :is(h2,h3,h4,p):-soup-contains('Ingredients') + ul:has(~ :is(h2,h3,h4,p):-soup-contains('Instructions','Directions')) > li, :is(h2,h3,h4,p,div):-soup-contains('Ingredients') ~ div.wp-block-columns div.wp-block-column > ul > li, div.entry-content:not(:has(:is(h2,h3,h4,p):-soup-contains('Ingredients'))) div.wp-block-column > ul > li",
+  "headings": ":is(p,h3,h4):has(+ ul):-soup-contains('for the','For the','*'):not(:-soup-contains('.','you'))"
+ },
+ "method": {
+  "css": [
+   ":is(h2,h3):-soup-contains('Instructions','Directions','Method') ~ ol",
+   ":is(h2,h3,p):-soup-contains('Instructions','Directions','Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1.tdb-title-text"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p#author",
+    "span.author.vcard",
+    "div.tdb-author-name-wrap"
+   ],
+   "strip": "^[Bb]y\\s+"
+  },
+  "servings": {
+   "css": [
+    "figure.wp-block-table:has(td:-soup-contains('Prep')) tr:has(td:-soup-contains('Serv')) td:last-child",
+    "figure.wp-block-table:has(td:-soup-contains('Prep')) tr:has(td:-soup-contains('Yield')) td:last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "figure.wp-block-table:has(td:-soup-contains('Prep')) tr:has(td:-soup-contains('Prep')) td:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "figure.wp-block-table:has(td:-soup-contains('Prep')) tr:has(td:-soup-contains('Cook')) td:last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "figure.wp-block-table:has(td:-soup-contains('Prep')) tr:has(td:-soup-contains('Total')) td:last-child"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "figure.wp-block-table:has(td:-soup-contains('Prep')) tr:has(td:-soup-contains('Cuisine')) td:last-child"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ul.post-categories li",
+    "div.tdb_single_categories a.tdb-entry-category"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content div.wp-block-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

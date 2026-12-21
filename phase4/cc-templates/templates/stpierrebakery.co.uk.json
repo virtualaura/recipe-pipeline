@@ -1,0 +1,50 @@
+{
+ "domain": "stpierrebakery.co.uk",
+ "version": 1,
+ "notes": "Custom Tailwind site, no recipe plugin. Recipe pages: ingredients in the first div.prose column of div.space-y-24 > div.grid (ul > li rows, p group headings), method in the second column. Product pages (/products/) give no rows, including product pages that embed several recipes under one product name. 126 of 145 pages give rows on try. Header prints 'Serves:' (125 of 126) and 'Prep:'; no cook time, no visible author (only in a hidden share modal), no photo credit. Photo from og:image.",
+ "ingredients": {
+  "scope": [
+   "div.space-y-24 > div.grid > div.prose:first-child"
+  ],
+  "rows": "ul > li",
+  "headings": "p, h2, h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.space-y-24 > div.grid > div.prose:nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "header *:-soup-contains('Serves:'):not(:has(*:-soup-contains('Serves:')))"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "header *:-soup-contains('Prep:'):not(:has(*:-soup-contains('Prep:')))"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

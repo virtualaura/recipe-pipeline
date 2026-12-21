@@ -1,0 +1,45 @@
+{
+ "domain": "rodeoand5th.com",
+ "version": 1,
+ "notes": "WordPress blog reposting recipes from other blogs; no JSON-LD and no recipe plugin on 51 of 51 pages. The recipe card is free-form post content in div.post-content-inner: a heading containing 'Ingredients' (h2 on most pages, p>strong on the prawn page) with no later h2 containing 'Ingredients', then ul lists with h3/h5/p>strong group headings, ended by the next h2 or an Instructions/Directions/Method/Notes/FAQ/Highlights heading. One page (salmon linguine) lists ingredients as p elements with no ul. Author: in-post 'By <source blog>' line plus the 'the Editors of Rodeo&5TH' author box on every page. Lemon burrata pasta salad has only an 'Ingredient Highlights' prose section, no list.",
+ "ingredients": {
+  "scope": [
+   "div.post-content-inner"
+  ],
+  "rows": ":is(h2,h3,h4,p:has(> strong:only-child):not(:-soup-contains-own(' '))):-soup-contains('Ingredients'):not(:has(~ h2:-soup-contains('Ingredients'))) ~ ul:not(:is(h2,h3,h4,p:has(> strong:only-child):not(:-soup-contains-own(' '))):-soup-contains('Ingredients'):not(:has(~ h2:-soup-contains('Ingredients'))) ~ :is(h2,:is(h3,h4,h5,h6,p:has(> strong:only-child):not(:-soup-contains-own(' '))):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method'),:-soup-contains('Steps'),:-soup-contains('Notes'),:-soup-contains('Tips'),:-soup-contains('Equipment'),:-soup-contains('Nutrition'),:-soup-contains('Highlights'),:-soup-contains('Storage'),:-soup-contains('Variations'),:-soup-contains('Substitut'),:-soup-contains('FAQ'))) ~ *) > li, div.post-content-inner:not(:has(> ul)) > :is(h2,h3,h4,p:has(> strong:only-child):not(:-soup-contains-own(' '))):-soup-contains('Ingredients'):not(:has(~ h2:-soup-contains('Ingredients'))) ~ p:not(:is(h2,h3,h4,p:has(> strong:only-child):not(:-soup-contains-own(' '))):-soup-contains('Ingredients'):not(:has(~ h2:-soup-contains('Ingredients'))) ~ :is(h2,:is(h3,h4,h5,h6,p:has(> strong:only-child):not(:-soup-contains-own(' '))):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method'),:-soup-contains('Steps'),:-soup-contains('Notes'),:-soup-contains('Tips'),:-soup-contains('Equipment'),:-soup-contains('Nutrition'),:-soup-contains('Highlights'),:-soup-contains('Storage'),:-soup-contains('Variations'),:-soup-contains('Substitut'),:-soup-contains('FAQ'))) ~ *):not(:is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method')))",
+  "skip_groups": "(?i)^(?:for the )?(?:barbecue|equipment|tools)\\b",
+  "headings": ":is(h2,h3,h4,p:has(> strong:only-child):not(:-soup-contains-own(' '))):-soup-contains('Ingredients'):not(:has(~ h2:-soup-contains('Ingredients'))) ~ :is(h3,h4,h5,h6,p:has(> strong:only-child):not(:-soup-contains-own(' ')):has(+ ul)):not(:is(h2,h3,h4,p:has(> strong:only-child):not(:-soup-contains-own(' '))):-soup-contains('Ingredients'):not(:has(~ h2:-soup-contains('Ingredients'))) ~ :is(h2,:is(h3,h4,h5,h6,p:has(> strong:only-child):not(:-soup-contains-own(' '))):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method'),:-soup-contains('Steps'),:-soup-contains('Notes'),:-soup-contains('Tips'),:-soup-contains('Equipment'),:-soup-contains('Nutrition'),:-soup-contains('Highlights'),:-soup-contains('Storage'),:-soup-contains('Variations'),:-soup-contains('Substitut'),:-soup-contains('FAQ'))) ~ *):not(:is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method'),:-soup-contains('Steps'),:-soup-contains('Notes'),:-soup-contains('Tips'),:-soup-contains('Equipment'),:-soup-contains('Nutrition'),:-soup-contains('Highlights'),:-soup-contains('Storage'),:-soup-contains('Variations'),:-soup-contains('Substitut'),:-soup-contains('FAQ')))"
+ },
+ "method": {
+  "css": [
+   "div.post-content-inner > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-content-inner > p:first-child:-soup-contains('By '), h4.author-title"
+   ],
+   "strip": "^By\\s+",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

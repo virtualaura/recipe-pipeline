@@ -1,0 +1,103 @@
+{
+ "domain": "thecharmingdetroiter.com",
+ "version": 1,
+ "notes": "Three recipe card layouts in 147 saved pages: Yumprint (li.blog-yumprint-ingredient-item, 100 pages), WPRM (li.wprm-recipe-ingredient, 32 pages), yrecipe/Yummly (li.ingredient[itemprop=ingredients], 15 pages). Yumprint groups are div.blog-yumprint-ingredient-section with div.blog-yumprint-subheader; WPRM groups are h4.wprm-recipe-group-name; yrecipe headings are rows ending in a colon. No visible author byline; the Yumprint card prints 'The Charming Detroiter' as source. Equipment groups are dropped.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.blog-yumprint-recipe",
+   "[itemtype*='Recipe']:has(li.ingredient)"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.blog-yumprint-ingredient-item, li.ingredient",
+  "headings": "h4.wprm-recipe-group-name, div.blog-yumprint-ingredient-section div.blog-yumprint-subheader",
+  "heading_regex": "^((?:For |To )?[A-Za-z][^:]{0,40}):$",
+  "skip_groups": "(?i)equipment"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.blog-yumprint-methods",
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe h2.wprm-recipe-name",
+    "div.blog-yumprint-recipe-title",
+    "[itemtype*='Recipe'] [itemprop=name]",
+    "h2.pagetitle"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-yumprint-recipe-source"
+   ],
+   "strip": "\\s*https?://\\S*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-servings-container span.wprm-recipe-servings",
+    "div.blog-yumprint-serves",
+    "[itemprop=recipeYield]"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "img.blog-yumprint-google-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container",
+    "div.blog-yumprint-infobar-section-data[itemprop=prepTime]",
+    "[itemtype*='Recipe'] span[itemprop=prepTime]"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container",
+    "div.blog-yumprint-infobar-section-data[itemprop=cookTime]",
+    "[itemtype*='Recipe'] span[itemprop=cookTime]"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container",
+    "div.blog-yumprint-infobar-section-data[itemprop=totalTime]",
+    "[itemtype*='Recipe'] span[itemprop=totalTime]"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "span.the-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "img.blog-yumprint-google-image"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

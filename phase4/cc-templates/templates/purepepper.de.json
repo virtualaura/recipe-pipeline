@@ -1,0 +1,67 @@
+{
+ "domain": "purepepper.de",
+ "version": 1,
+ "notes": "Shopify blog article; no JSON-LD. Recipe in div.article__body.rte: an h2/h3 heading containing Ingredients/Zutaten, then p elements with one ingredient per <br> line (or one p per ingredient), then a method heading (preparation, production, Zubereitung, Making ...) and method paragraphs. Group headings are either h3/h5 elements between the two ('sauce', 'For serving') or inline <br> lines ending in a colon ('Für die Salsa Verde:'). Author in div.article__author ('von Anja Matthes'). Hero photo img.collection-hero__image on 82 of 82 article pages. Source line in an h6 or small span ('Source: ...').",
+ "ingredients": {
+  "scope": [
+   "div.article__body"
+  ],
+  "rows": ":is(h2,h3,h4,h5,h6):is(:-soup-contains('ngredient'),:-soup-contains('Zutaten'),:-soup-contains('NGREDIENT'),:-soup-contains('ZUTATEN')) ~ :is(p,ul,ol):not(:is(h2,h3,h4,h5,h6):is(:-soup-contains('ngredient'),:-soup-contains('Zutaten'),:-soup-contains('NGREDIENT'),:-soup-contains('ZUTATEN')) ~ :is(h2,h3,h4,h5,h6):is(:-soup-contains('reparation'),:-soup-contains('REPARATION'),:-soup-contains('roduction'),:-soup-contains('ubereitung'),:-soup-contains('UBEREITUNG'),:-soup-contains('Making'),:-soup-contains('ethod'),:-soup-contains('nstruction'),:-soup-contains('Herstellung'),:-soup-contains('Anleitung'),:-soup-contains('So geht'),:-soup-contains('How ')) ~ *)",
+  "headings": ":is(h2,h3,h4,h5,h6):is(:-soup-contains('ngredient'),:-soup-contains('Zutaten'),:-soup-contains('NGREDIENT'),:-soup-contains('ZUTATEN')) ~ :is(h2,h3,h4,h5,h6)",
+  "skip": "^(?=.{100,}).*[a-zäöüß)]\\.\\s+[A-ZÄÖÜ]",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For|Für|Fuer|Zum|Zur)\\s[^:]{1,60}):\\s*$",
+  "row_strip": "^\\s*[-–•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.article__body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.section-header__title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article__author"
+   ],
+   "strip": "^\\s*(?:von|by)\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img.collection-hero__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.collection-hero__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article__body :is(h2,h3,h4,h5,p):is(:-soup-contains('people'),:-soup-contains('Personen'),:-soup-contains('servings'),:-soup-contains('Portionen'))"
+   ],
+   "strip": "^\\s*(?:Ingredients|Zutaten)\\s*\\(?|\\)\\s*$|,.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.article__body :is(h4,h5,h6,span):-soup-contains('Source:')",
+    "div.article__body p:-soup-contains('Source:'):not(:has(span))"
+   ],
+   "strip": "^\\s*Source:\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

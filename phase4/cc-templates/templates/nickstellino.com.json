@@ -1,0 +1,46 @@
+{
+ "domain": "nickstellino.com",
+ "version": 1,
+ "notes": "Free-form ASP-style recipe body: span#ContentPlaceHolder1_lblIngredients.recIngredients with one p per line. 790 of 896 pages are VIP teasers (lblDirectionsVip + '... (continued)', only the first 1-2 ingredients shown); these are scoped out and give no rows. 106 pages show the full list; some also carry 'Instructions:' text inside the ingredient span. Photo in div.single_recipedata img; 'No-Photo' placeholder otherwise. No JSON-LD, no byline, servings or times.",
+ "ingredients": {
+  "scope": [
+   "div.inner_content:not(:has(#ContentPlaceHolder1_lblDirectionsVip)) span.recIngredients"
+  ],
+  "rows": "p",
+  "heading_regex": "^\\s*((?:for )?[^\\d¼½¾⅓⅔⅛]{2,60}?)\\s*:\\s*$",
+  "skip": "^\\s*(Ingredients?\\s*:?|:)\\s*$",
+  "skip_groups": "(?i)instruction|direction|method|preparation|procedure"
+ },
+ "method": {
+  "css": [
+   "span#ContentPlaceHolder1_lblDirections"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe_second_sec-content h2.elementor-heading-title",
+    "h2.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single_recipedata img:not([src*='No-Photo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

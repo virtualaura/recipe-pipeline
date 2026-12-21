@@ -1,0 +1,99 @@
+{
+ "domain": "myloveforcooking.com",
+ "version": 1,
+ "notes": "WordPress blog, 85 pages. Two recipe cards: WP Zoom recipe card (div#wpzoom-premium-recipe-card, li.ingredient-item rows, li.ingredient-item-group headings) on 78 pages, older EasyRecipe card (div.ERIngredients li.ingredient) on 7 pages; 1 page (chinese-black-pepper-chicken) carries both, WP Zoom is taken first. 1 page (symphony-delicious-cookies) has no recipe card. Group headings on 7 pages (carrot-coffee-cake).",
+ "ingredients": {
+  "scope": [
+   "div#wpzoom-premium-recipe-card ul.ingredients-list",
+   "div.ERIngredients"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group), li.ingredient",
+  "headings": "li.ingredient-item-group, li.ERSeparator"
+ },
+ "method": {
+  "css": [
+   "div#wpzoom-premium-recipe-card div.recipe-card-directions",
+   "div.ERInstructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card-title",
+    "div.easyrecipe .ERName",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-card-author, div.easyrecipe span.author, h3.author-title"
+   ],
+   "strip": "^Recipe by\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-card-details div.detail-item:has(.detail-item-label:-soup-contains('Servings'))",
+    "div.easyrecipe span.yield"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card-details div.detail-item:has(.detail-item-label:-soup-contains('Prep'))",
+    "div.easyrecipe time[itemprop=prepTime]"
+   ],
+   "strip": "^Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card-details div.detail-item:has(.detail-item-label:-soup-contains('Cook'))",
+    "div.easyrecipe time[itemprop=cookTime]"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-card-details div.detail-item:has(.detail-item-label:-soup-contains('Total'))",
+    "div.easyrecipe time[itemprop=totalTime]"
+   ],
+   "strip": "^Total time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-card-course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-card-image img",
+    "div.entry-content img[src*='/wp-content/uploads/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-card-image img",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('dapted from') a"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

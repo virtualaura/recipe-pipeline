@@ -1,0 +1,64 @@
+{
+ "domain": "pageturnercookbooks.com",
+ "version": 1,
+ "notes": "Dotdash-style layout. All ingredients sit in one span[data-ingredient-name] inside ul.mm-recipes-structured-ingredients__list, one line per <br>; group headings are lines like 'for the pico de gallo'. Method in div.mm-recipes-steps__content. Byline 'By <site> Published on <date>'; photo caption 'Photo: <site>'.",
+ "ingredients": {
+  "scope": [
+   "ul.mm-recipes-structured-ingredients__list"
+  ],
+  "rows": "li.mm-recipes-structured-ingredients__list-item",
+  "split_br": true,
+  "heading_regex": "^(?:(?i:for (?:the )?)|(?=[A-Za-z][^\\d:]{0,40}:\\s*$))([^:]+?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.mm-recipes-steps__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.mntl-bylines__item"
+   ],
+   "strip": "^\\s*By\\s+|\\s+Published on.*$"
+  },
+  "servings": {
+   "css": [
+    "div.mm-recipes-details__item:has(span.recipe__yield__heading) div.mm-recipes-details__value",
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Serv')) div.mm-recipes-details__value"
+   ],
+   "strip": "^\\s*Serves:?\\s*|\\s+If .*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Prep')) div.mm-recipes-details__value"
+   ],
+   "drop": "^(?i:none|0 minutes)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Cook')) div.mm-recipes-details__value"
+   ],
+   "drop": "^(?i:none|0 minutes)$"
+  },
+  "image_url": {
+   "css": [
+    "div.primary-image__media img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "span.figure-article-caption-owner"
+   ],
+   "strip": "^\\s*Photo:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

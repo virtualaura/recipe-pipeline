@@ -1,0 +1,88 @@
+{
+ "domain": "franklinandsons.co.uk",
+ "version": 1,
+ "notes": "69 pages: 68 cocktail pages under /recipes/ and 1 food page under /recipe/. Cocktail pages carry tabbed panels 'Serves 1' (div.panel.is-active) and on 14 of 69 pages a second 'Serves 6' batch panel with the same ingredients scaled; only the active Serves 1 panel is taken. Ice and garnish lines sit in div.data-overview outside the list ('Ice: Cubed' on 11 pages, with 'Garnish:' on 2) and are taken as one row. No JSON-LD on 69 of 69 pages. Food page: grouped lists in div.container-main--sticky div.text with h-headings, times and servings in div#badges, 'Recipe by Maria Doyle' in div#method. Cocktail pages print no person author; the site name is taken from the title. No image credit, recipe source or book on 69 of 69 pages.",
+ "ingredients": {
+  "scope": [
+   "main:has(div.panel.is-active)",
+   "div.panel-group div.panel.is-active",
+   "div.container-main--sticky div.text"
+  ],
+  "rows": "div.panel.is-active ul.list-ingred > li, div.data-overview p:-soup-contains('Ice:'), div.container-main--sticky div.text ul > li",
+  "headings": "div.container-main--sticky div.text :is(h2, h3, h4, strong)"
+ },
+ "method": {
+  "css": [
+   "div.data-overview",
+   "div#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.header-small h1",
+    "h1.data-title",
+    "h1"
+   ],
+   "strip": "[\\s\\u200b]+$"
+  },
+  "author_name": {
+   "css": [
+    "div#method :-soup-contains('Recipe by'):not(:has(:-soup-contains('Recipe by')))",
+    "title"
+   ],
+   "strip": "^.*?Recipe by\\s+|^.* - (?=Franklin & Sons$)|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "[class*=tab] .is-active",
+    "div#badges > *:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#badges > *:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#badges > *:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div#badges > *:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.data-image > img",
+    "div.wrap-headerimage img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.data-image > img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

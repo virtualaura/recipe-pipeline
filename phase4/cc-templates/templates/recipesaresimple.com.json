@@ -1,0 +1,106 @@
+{
+ "domain": "recipesaresimple.com",
+ "version": 1,
+ "notes": "293 saved pages. 265 carry the WP Delicious Recipes card (.dr-ingredients-list, h3.dr-title group headings, span.dr-byline, figure.dr-feature-image); 24 of them have no dr-yields (servings absent). 17 legacy blog posts (blossom theme, div.entry-content, span.byline, figure.post-thumbnail) put an 'Ingredients:' heading, h4 group headings and plain ul lists in the body; 'Key Ingredients:' summary paragraphs are excluded as anchors. 11 pages print an unrendered '[ingredients]' shortcode and have no ingredient list in the saved HTML; 1 legacy page (appam) is a 3-recipe index without a list; 1 page is a cuisine listing. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div.entry-content"
+  ],
+  "rows": ".dr-ingredients-list li, :scope > :-soup-contains('Ingredients'):not(:-soup-contains('Key Ingredients')) ~ ul > li",
+  "headings": ".dr-ingredients-list h3, .dr-ingredients-list h4, :scope > :-soup-contains('Ingredients'):not(:-soup-contains('Key Ingredients')) ~ h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline",
+    "span.byline[itemprop=author]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "span.wpdelicious-meta.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisines?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "div.dr-image img.wp-post-image",
+    "figure.post-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "div.dr-image img.wp-post-image",
+    "figure.post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

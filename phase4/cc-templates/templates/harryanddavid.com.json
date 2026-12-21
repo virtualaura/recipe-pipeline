@@ -1,0 +1,75 @@
+{
+ "domain": "harryanddavid.com",
+ "version": 1,
+ "notes": "Contentstack/Next.js article pages with a RecipeGenericCard recipe card. The card ingredient list (div.RecipeGenericCard_ingredients > div > ul > li, optional div.RecipeGenericCard_ingredientsListHeading per group) is filled on 56 of 176 saved pages and empty on 104 (title 'Ingredients' only); 16 pages have no recipe card. Author in div.AuthorHeader_articleAuthor. Times as spans 'PREP TIME: x' in div.RecipeGenericCard_timersContainer. No JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "div[class*='RecipeGenericCard_ingredients__']"
+  ],
+  "rows": "ul > li",
+  "headings": "div[class*='RecipeGenericCard_ingredientsListHeading']"
+ },
+ "method": {
+  "css": [
+   "div[class*='RecipeGenericCard_instructions__']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div[class*='RecipeGenericCard_recipeTitle']",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*='AuthorHeader_articleAuthor']:not(:has(p))"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div[class*='RecipeGenericCard_servingsContainer'] input"
+   ],
+   "take": "attr:value"
+  },
+  "prep_time": {
+   "css": [
+    "div[class*='RecipeGenericCard_timersContainer'] > span:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^PREP TIME\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div[class*='RecipeGenericCard_timersContainer'] > span:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^COOK TIME\\s*:?\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div[class*='RecipeGenericCard_timersContainer'] > span:is(:-soup-contains('CHILL TIME'), :-soup-contains('INACTIVE TIME'), :-soup-contains('REST TIME'))"
+   ],
+   "strip": "^[A-Z ]+TIME\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div[class*='RecipeGenericCard_timersContainer'] > span:-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "^TOTAL TIME\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "domain": "offthelinecooking.com",
+ "version": 1,
+ "notes": "Webflow site, no known recipe plugin. Recipe card is div#recipe-card with two div.ingredients-wrapper blocks: one headed Ingredients, one headed Instructions. Rows are li, sometimes direct children of the rich-text block without ul (pan-roasted-duck-breast-with-rhubarb-sauce). Group headings are non-list children of the rich-text block, except Note lines (4 pages of 106 by amount probe: yield notes) and one ingredient written as a linked paragraph (asparagus-peppers-and-ricotta-flatbread). Author empty on summer-rose-sangria and tzatziki-vinaigrette; servings empty on blood-orange-simple-syrup; times empty on lemon-curd. Hero photo is a CSS background on div.recipe-feature-image; og:image carries the photo URL. No page of 106 prints Recipe from, Adapted from, Reprinted, Photo by or courtesy of.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-wrapper:has(> :-soup-contains('Ingredients'))",
+   "div.ingredients-wrapper:nth-of-type(1)"
+  ],
+  "rows": "div[class*='rich-text'] li, div[class*='rich-text'] > p:has(a):-soup-contains('ounce')",
+  "headings": "div[class*='rich-text'] > :not(ul):not(ol):not(li):not(figure):not(:-soup-contains('Note')):not(p:has(a):-soup-contains('ounce'))"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-wrapper:has(> :-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.centre"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "h4.time-copy"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta-wrapper a"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timings > :-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*",
+   "drop": "^min$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timings > :-soup-contains('cook:')"
+   ],
+   "strip": "^cook:\\s*",
+   "drop": "^min$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-timings > :-soup-contains('total:')"
+   ],
+   "strip": "^total:\\s*",
+   "drop": "^min$"
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

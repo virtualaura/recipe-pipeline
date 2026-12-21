@@ -1,0 +1,81 @@
+{
+ "domain": "healthnutninja.com",
+ "version": 1,
+ "notes": "Avada WordPress blog of 121 pages, no JSON-LD; recipe cards are pasted from other sites, so the ingredient scope lists about a dozen card layouts tried in order (wprm 19 pages, ingredients-body/ingredient-item 26, ingredients__section 10, ERS li.ingredient 12, zlrecipe 4, Delish recipe-ingredients 3, VideoRecipe 2, Food Network o-Ingredients, Taste of Home rd_ingredients), then a post-content fallback: ul or p siblings after an 'Ingredients' heading. 105 of 121 pages give rows on try; 16 give none (prose snack posts, ingredients as bare text nodes in post-content). Author is the byline span.vcard (Kelley Gregg on 105 of 105). Servings only in card layouts (6 of 105). No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "#zlrecipe-ingredients-list",
+   "div.ingredients-body",
+   "section.recipe-ingredients",
+   "div.VideoRecipeIngredients",
+   "section.recipeIngredients",
+   "div.ingredients:has(div.ingredients__section)",
+   "ul:has(> li.ingredient)",
+   "section.o-Ingredients",
+   "ul.rd_ingredients",
+   "div.post-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, #zlrecipe-ingredients-list > li, .ingredient-item, .ingredient-lists > h2.ingredient-title, li.o-Ingredients__a-ListItem, ul.rd_ingredients > li, div.post-content > :is(h2,h3):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ h4:has(br),li.recipe-ingredients-item, ul.recipe-ingredients-list > li, div.ingredients__section li, ul.listIngredients > li, ul > li.ingredient, div.post-content > :is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ ul:not(:is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ :is(h2,h3,h4):not(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ ul) > li, div.post-content > :is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ p:not(:is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ :is(h2,h3,h4):not(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ p)",
+  "headings": ".wprm-recipe-group-name, div.ingredient-title, .recipe-ingredients-group-title",
+  "heading_regex": "^((?:For (?:the )?[A-Za-z][A-Za-z ]{2,30})|DIRECTIONS|Directions|INSTRUCTIONS|Instructions|PREPARATION|Preparation)\\s*:?$",
+  "skip_groups": "^(DIRECTIONS|Directions|INSTRUCTIONS|Instructions|PREPARATION|Preparation)$",
+  "split_br": true,
+  "skip": "^(Servings|Makes|Yields?)\\s*:"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "#zlrecipe-instructions-list",
+   "div.directions",
+   "section.recipe-directions",
+   "div.post-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings",
+    "span.ingredients-yields-amount",
+    "#zlrecipe-yield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container",
+    "span.directions-prep-time-amount"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container",
+    "span.directions-total-time-amount"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

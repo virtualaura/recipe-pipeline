@@ -1,0 +1,85 @@
+{
+ "domain": "oddbox.co.uk",
+ "version": 2,
+ "notes": "Gatsby/Prismic site. Recipe card is div.recipe__ingredients with one <p> per ingredient; grouped recipes wrap groups in div.recipe__ingredient-group with an h3 heading (2 of 4 probed pages). Author in div.post__authors a (sampled pages). Recipe photo is the picture inside div.recipe__columns (3 of 3 probed). No servings or times elements found on probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "p",
+  "headings": "div.recipe__ingredient-group > h3"
+ },
+ "method": {
+  "css": [
+   "div.recipe__method",
+   "div.recipe__content > div:not(.recipe__ingredients):not(.recipe__description)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.post.recipe h1.post__title",
+    "h1.post__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post__authors a",
+    "div.post__authors"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__columns picture img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe__columns picture img"
+   ],
+   "take": "attr:alt",
+   "drop": "^Oddbox image$"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__description p:-soup-contains(\"Prep time\")"
+   ],
+   "strip": "^Prep time:\\s*|(?<=minute) (?=s\\b)|(?<=hour) (?=s\\b)"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__description p:-soup-contains(\"Cook time\")"
+   ],
+   "strip": "^Cook time:\\s*|(?<=minute) (?=s\\b)|(?<=hour) (?=s\\b)"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__description p:-soup-contains(\"Total time\")"
+   ],
+   "strip": "^Total time:\\s*|(?<=minute) (?=s\\b)|(?<=hour) (?=s\\b)"
+  },
+  "servings": {
+   "css": [
+    "div.recipe__description p:-soup-contains(\"Servings\")"
+   ],
+   "strip": "^Servings:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

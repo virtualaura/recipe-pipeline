@@ -1,0 +1,71 @@
+{
+ "domain": "midelcookies.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) card on 56 of 66 pages (/recipe/); 10 /ingredient/ tag listings give no rows. Group headings span.wpurp-recipe-ingredient-group sit between ul lists inside div.wpurp-rows. Times and servings in icon boxes: clock200 = prep, wok132 = cook, person78 = servings. No visible author on 66 of 66 pages. Source from div.recipenotesbox when it says 'thanks to' or 'courtesy of' (21 of 56).",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-rows:has(li.wpurp-recipe-ingredient)"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "ol.wpurp-recipe-instruction-container",
+   "li.wpurp-recipe-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.col-lg-7 h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.col-lg-4.col-xs-4:has(img[src*='person78'])"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.col-lg-4.col-xs-4:has(img[src*='clock200'])"
+   ],
+   "drop": "^0+\\s*minutes?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.col-lg-4.col-xs-4:has(img[src*='wok132'])"
+   ],
+   "drop": "^0+\\s*minutes?$"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe_feature"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe_feature[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipenotesbox:is(:-soup-contains('hanks to'), :-soup-contains('ourtesy of'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:[Tt]hanks to|[Cc]ourtesy of)\\s+(?:[^@.]*?\\bauthor\\s+)?|\\s+for this [\\s\\S]*$|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

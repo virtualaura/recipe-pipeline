@@ -1,0 +1,55 @@
+{
+ "domain": "quickandtastycooking.org.uk",
+ "version": 1,
+ "notes": "Static site, no JSON-LD, no recipe plugin (81 of 81 pages). Recipe body in div#content: h4#ingredients, a servings p ('For two people:'), one or more ingredient ul, then h4#preparation and the method ul. Ingredient ul nests groups as li > bare heading text + ul > li rows ('Fresh ingredients & groceries', 'From the store cupboard', 'Main ingredients:', 'Seasonings'); 6 of 81 pages have a flat ul. The engine drops rows nested inside a heading element, so each ingredient ul is split into source lines and group headings are tagged by heading_regex. Some pages (onigiri) have several ingredient uls separated by a p ('For the fillings, I used:'), taken as headings. Feature image img.page-feature-image on 81 of 81 pages. Author 'Wim' via a[itemprop=author] in the page footer on 81 of 81. Servings p missing on 5 of 81 pages (brownies). The '30-minutes' item is a tag link (/tags/#30-minutes), not a printed time; times, cuisine and category are not set.",
+ "ingredients": {
+  "scope": [
+   "div#content"
+  ],
+  "rows": "h4#ingredients ~ ul:not(h4#preparation ~ *)",
+  "headings": "h4#ingredients ~ ul:not(h4#preparation ~ *) + p",
+  "split_br": true,
+  "heading_regex": "^((?:Fresh ingredients|Main ingredients|Ingredients for|From the store|From the fridge|Seasonings?$|For seasoning|For the|for the)[^\\d]{0,40}?):?$"
+ },
+ "method": {
+  "css": [
+   "h4#preparation ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a[itemprop='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "h4#ingredients + p"
+   ],
+   "strip": "\\s*:\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img.page-feature-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.page-feature-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

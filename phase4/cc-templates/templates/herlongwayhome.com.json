@@ -1,0 +1,80 @@
+{
+ "domain": "herlongwayhome.com",
+ "version": 1,
+ "notes": "Next.js site over a WordPress CMS. Recipe card article.recipe-pdf-target on 244 of 266 pages; 22 listing pages have none. Ingredients section: ul > li rows, h4 group headings. Method li.recipe-step. Meta row: Prep/Cook/Total divs plus an unlabelled servings div; empty times print the bare label. Photo is og:image (wsrv proxy), filled 138/138 on try; listings use og-default.jpg. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-pdf-target section:has(:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul > li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "article.recipe-pdf-target li.recipe-step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-pdf-target h2:not(:-soup-contains('Ingredients'))",
+    "article header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "article.recipe-pdf-target div.flex.flex-wrap.gap-6 > div:not(:-soup-contains('Prep')):not(:-soup-contains('Cook')):not(:-soup-contains('Total'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='og-default'])"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe-pdf-target div.flex.flex-wrap.gap-6 > div:-soup-contains('Prep')"
+   ],
+   "drop": "^\\s*Prep\\s*$",
+   "strip": "\\s*Prep\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe-pdf-target div.flex.flex-wrap.gap-6 > div:-soup-contains('Cook')"
+   ],
+   "drop": "^\\s*Cook\\s*$",
+   "strip": "\\s*Cook\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "article.recipe-pdf-target div.flex.flex-wrap.gap-6 > div:-soup-contains('Total')"
+   ],
+   "drop": "^\\s*Total\\s*$",
+   "strip": "\\s*Total\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "nav[aria-label='Breadcrumb'] > div:nth-of-type(3) a"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "div.prose figure.wp-block-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

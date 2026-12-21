@@ -1,0 +1,55 @@
+{
+ "domain": "herb.co",
+ "version": 1,
+ "notes": "Recipe pages (/recipes/) list ingredients as span[itemprop=recipeIngredient] separated by <br> in one div inside div.featuredContentDiv. Article pages (/learn/, /guides/) use prose lists and give no rows (4 of 62 saved pages). Group headings are plain ingredient spans ('Crust', 'Cake Ingredients:'), tagged by heading_regex. 'Serves N' is an ingredient span on 3 of 58 recipe pages, used as servings and skipped as a row. Banner photo img.bannerImage on 58 of 58; banner credit on 23 of 58.",
+ "ingredients": {
+  "scope": [
+   "div.featuredContentDiv div:has(> span[itemprop=recipeIngredient])"
+  ],
+  "rows": "span[itemprop=recipeIngredient]",
+  "skip": "^Serves\\s+\\d",
+  "skip_groups": "^Equipment",
+  "heading_regex": "^(?:For (?:the )?)?((?=[^\\d:]{2,40}:\\s*$)[^\\d:]+?|Crust|Filling|Topping|Frosting|Glaze|Dough|Icing|Garnish)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.featuredContentDiv"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.articlePageH1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.WrittenByP"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeIngredient]:-soup-contains('Serves ')"
+   ],
+   "strip": "^\\s*Serves\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img.bannerImage"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.bannerImage"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.articlePageBanner div.articleImageCredits"
+   ],
+   "strip": "^(?:(?:Photo|Photography)\\s+(?:courtesy\\s+of|credit:?|by)\\s*)"
+  }
+ }
+}

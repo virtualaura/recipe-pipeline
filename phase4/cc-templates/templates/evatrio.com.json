@@ -1,0 +1,57 @@
+{
+ "domain": "evatrio.com",
+ "version": 1,
+ "notes": "Dynamicweb Swift site, fr and sv. Recipe pages keep ingredients either in div.item_swift_schemaorg_recipe_ingredients_custom or in a div.item_swift_text block whose h2 reads Ingredients/Ingrédients/Ingredienser. Rows are ul li; group headings are p > strong between lists (Fyllning:, To serve). Hero photo is img.h-100.w-100 in the top Poster block. Author line varies: 'Recipe by', 'By:', 'Par:', 'Av:', 'Recette de', 'Recept av'.",
+ "ingredients": {
+  "scope": [
+   "div.item_swift_schemaorg_recipe_ingredients_custom",
+   "div.item_swift_text:has(> h2:is(:-soup-contains('Ingr'), :-soup-contains('ingr')))"
+  ],
+  "rows": "li",
+  "headings": "p > strong"
+ },
+ "method": {
+  "css": [
+   "div.item_swift_schemaorg_recipe_instructions_custom",
+   "div.item_swift_text:has(> h2:not(:-soup-contains('Ingr')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']",
+    "h1"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "div.position-relative.theme div.position-absolute.top-0.bottom-0 img.h-100.w-100"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.item_swift_schemaorg_recipe_description_custom p:is(:-soup-contains('Recipe by'), :-soup-contains('By:'), :-soup-contains('Par:'), :-soup-contains('Av:'), :-soup-contains('Recette de'), :-soup-contains('Recept av'))",
+    "div.item_swift_text p:is(:-soup-contains('Recipe by'), :-soup-contains('By:'), :-soup-contains('Par:'), :-soup-contains('Av:'), :-soup-contains('Recette de'), :-soup-contains('Recept av'))"
+   ],
+   "strip": "^.*?(?:Recipe by|By:|Par:|Av:|Recette de|Recept av)\\s*|\\s*\\|.*$|\\.\\s.*$|\\.$|(?-i:\\s+[A-ZÅÄÖÉÀ][a-zåäöéèàçù’']+\\s+[a-zåäöéèàçù]).*$"
+  },
+  "servings": {
+   "css": [
+    "div.item_swift_schemaorg_recipe_description_custom p strong"
+   ],
+   "strip": "\\s*\\|.*$|\\s+–\\s+.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.item_swift_schemaorg_recipe_description_custom p strong:-soup-contains('|')"
+   ],
+   "strip": "^.*\\|\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "domain": "casiskitchen.com",
+ "version": 1,
+ "notes": "Super.so Notion site, no JSON-LD, 157 pages. Title h1.notion-header__title; Course and Servings in div.notion-page__properties (servings 157/157). Ingredients are the lists between h2 'Ingredients:' and the next h1/h2 ('Directions:'); groups come from nested lists (li followed by ul) or p subheadings. Recipe photo only as header cover on 1 of 157 pages; no author, credit, source or book shown.",
+ "ingredients": {
+  "scope": [
+   "article.notion-root:has(h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Ingredients') ~ :is(h1, h2) ~ ul) li:not(:has(+ ul))",
+  "headings": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Ingredients') ~ :is(h1, h2) ~ ul) li:has(+ ul), h2:-soup-contains('Ingredients') ~ p:not(h2:-soup-contains('Ingredients') ~ :is(h1, h2) ~ p)"
+ },
+ "method": {
+  "css": [
+   "ol.notion-numbered-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.notion-header__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.notion-page__property:has(span:-soup-contains('Servings')) p.notion-property"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.notion-page__property:has(span:-soup-contains('Course')) span.notion-pill"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.notion-header__cover img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.notion-header__cover img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

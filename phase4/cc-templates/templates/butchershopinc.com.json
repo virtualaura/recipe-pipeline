@@ -1,0 +1,72 @@
+{
+ "domain": "butchershopinc.com",
+ "version": 1,
+ "notes": "Genesis WordPress blog, no recipe plugin on 50 of 53 pages. Ingredients are plain ul lists inside div.entry-content, after a heading or p 'Ingredients:'. Tips and directions lists are excluded by their preceding heading.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul:not(:is(h2,h3,h4,p):is(:-soup-contains('Tip'), :-soup-contains('Direction'), :-soup-contains('Instruction'), :-soup-contains('Success')) + ul):not(:is(h2,h3,h4,p):-soup-contains('Directions') + div ul) > li",
+  "skip": "^(?:Medium[- ]rare|Medium|Rare|Well[- ]done|Medium[- ]well)\\s*:",
+  "headings": ":is(h3,h4,h5,p):has(+ ul):is(:-soup-contains('For the'), :-soup-contains('For '), :-soup-contains('Optional garnish'), :-soup-contains('Topping'))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-metadata p:-soup-contains('Servings:')"
+   ],
+   "strip": "^[\\s\\S]*Servings:\\s*|\\s*(?:Prep|Cook|Total) Time:[\\s\\S]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-metadata p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^[\\s\\S]*Prep Time:\\s*|\\s*(?:Cook Time|Servings|Total Time):[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-metadata p:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^[\\s\\S]*Cook Time:\\s*|\\s*(?:Prep Time|Servings|Total Time):[\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header span.entry-categories a, footer.entry-footer span.entry-categories a"
+   ],
+   "many": true
+  }
+ }
+}

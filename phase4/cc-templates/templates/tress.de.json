@@ -1,0 +1,63 @@
+{
+ "domain": "tress.de",
+ "version": 1,
+ "notes": "TYPO3 site, no JSON-LD; microdata in a two-column card: div.rezept.left holds h3 'Zutaten' with span[itemprop=recipeYield] and div[itemprop=recipeIngredient] containing one table, one tr per ingredient (amount, unit, name cells); a group heading is a row with text only in the first cell ('Für das Dressing', 1 of 127 pages). div.rezept.right holds div[itemprop=recipeInstructions]. 115 of 127 saved pages carry the ingredient table; 12 are category listings. Title in h1[itemprop=name], photo img.image-embed-item[itemprop=image]. No author, credit, or times shown.",
+ "ingredients": {
+  "scope": [
+   "div[itemprop='recipeIngredient']"
+  ],
+  "rows": "tr",
+  "heading_regex": "^\\s*(F(?:ü|ue)r (?:das|die|den) [^\\d]+?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div[itemprop='recipeInstructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop='name']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.image-embed-item[itemprop='image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.image-embed-item[itemprop='image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop='recipeYield']"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

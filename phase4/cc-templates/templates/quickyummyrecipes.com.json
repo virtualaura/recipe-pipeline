@@ -1,0 +1,83 @@
+{
+ "domain": "quickyummyrecipes.com",
+ "version": 2,
+ "notes": "Custom platform. Recipe card section#recipe.recipe-compact; ingredients in div.ingredients-compact > div.ingredient-group, each with an optional h4 group heading and ul.ingredients-list li.ingredient-item span.ingredient-text. Info row div.recipe-compact__info holds label/value span pairs (Prep, Cook, Total, Servings). Author link in div.recipe-meta. Hero photo is the first figure.pin-wrapper in article.article; figcaptions are descriptions, no photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "section#recipe div.ingredients-compact:has(li)",
+   "div.article__wrapper > h2:-soup-contains('Ingredients') ~ ul:first-of-type"
+  ],
+  "rows": "li",
+  "headings": "div.ingredient-group > h4"
+ },
+ "method": {
+  "css": [
+   "section#recipe .recipe-compact__section:has(h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.landing__title",
+    "h2.recipe-compact__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta a.recipe-meta__link"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-compact__info div:has(> span:-soup-contains('Servings')) > span:last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-compact__info div:has(> span:-soup-contains('Prep')) > span:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-compact__info div:has(> span:-soup-contains('Cook')) > span:last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-compact__info div:has(> span:-soup-contains('Total')) > span:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.article > figure.pin-wrapper img",
+    "div.recipe-avatar img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.article > figure.pin-wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

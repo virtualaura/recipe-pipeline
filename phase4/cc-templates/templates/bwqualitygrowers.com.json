@@ -1,0 +1,75 @@
+{
+ "domain": "bwqualitygrowers.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD; microdata li[itemprop=recipeIngredient] in div#ingredients div.ingredient-section ul.menu. Group headings are li with a <b> child ('For the Steak'). Rows often start with a bullet and tab. Hero photo is figure#general-banner background in header#recipe-header with a sibling meta[itemprop=image]; og:image is the site logo on some pages (savory-dutch-baby). Times and servings in ul#recipe-meta h4 (text like '10 Min 0 h'). Some pages credit 'Recipe by NAME' as a link in div#recipe-desc. Non-recipe pages (about, nutrition) have no div#ingredients.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "li[itemprop=recipeIngredient]:not(:has(> b:only-child)):not(:has(> strong:only-child))",
+  "headings": "li[itemprop=recipeIngredient]:has(> b:only-child), li[itemprop=recipeIngredient]:has(> strong:only-child)",
+  "row_strip": "^[\\s•·\\-–*]+"
+ },
+ "method": {
+  "css": [
+   "div#directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe-desc p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.recipe-meta-item:has(div.recipe-meta-title:-soup-contains('Serving')) h4"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li.recipe-meta-item:has(div.recipe-meta-title:-soup-contains('Prep')) h4"
+   ],
+   "strip": "\\s+(?:0\\s+)?h$",
+   "drop": "^0?\\s*(?:Mins?)?$"
+  },
+  "cook_time": {
+   "css": [
+    "li.recipe-meta-item:has(div.recipe-meta-title:-soup-contains('Cook')) h4"
+   ],
+   "strip": "\\s+(?:0\\s+)?h$",
+   "drop": "^0?\\s*(?:Mins?)?$"
+  },
+  "total_time": {
+   "css": [
+    "li.recipe-meta-item:has(div.recipe-meta-title:-soup-contains('Total')) h4"
+   ],
+   "strip": "\\s+(?:0\\s+)?h$",
+   "drop": "^0?\\s*(?:Mins?)?$"
+  },
+  "image_url": {
+   "css": [
+    "header#recipe-header meta[itemprop=image][content*='/wp-content/uploads/']:not([content*='Logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "boobiesuperfoods.com",
+ "version": 1,
+ "notes": "Shopify blog (blogs/recipes, en-ca duplicates). No JSON-LD recipe. Recipe card div.article__recipe: description list (Active Time, Servings, Difficulty, Recipe type), div.article__recipe-ingredients ul li, div.article__recipe-directions li (some pages put directions as p in article__content). Hero photo in .article__image img from /cdn/shop/articles/.",
+ "ingredients": {
+  "scope": [
+   "div.article__recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "p, h3, h4, strong:not(li strong)"
+ },
+ "method": {
+  "css": [
+   "div.article__recipe-directions",
+   "div.article__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".article__image img",
+    "img[src*='/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".article__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article__recipe-description li:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.article__recipe-description li:-soup-contains('Active Time')"
+   ],
+   "strip": "^\\s*Active Time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.tags--article a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

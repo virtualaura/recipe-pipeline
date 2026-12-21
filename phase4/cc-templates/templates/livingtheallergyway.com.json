@@ -1,0 +1,95 @@
+{
+ "domain": "livingtheallergyway.com",
+ "version": 1,
+ "notes": "58 sampled pages: 54 use the Simmer recipe card (div.simmer-recipe-ingredients, h4 group headings, li.simmer-ingredient rows), 3 use WP Recipe Maker (h4.wprm-recipe-group-name), 1 is a resource page with no recipe (peanut-free guide). Simmer pages show no recipe photo in the post (only sidebar thumbnails, a gravatar and og:image share card) on 54 of 54; WPRM pages have div.wprm-recipe-image. Author shown in the Simmer byline 'Created by ...'; WPRM pages print no author (meta tag only) on 3 of 3. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.simmer-recipe-ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.simmer-ingredient",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.simmer-recipe-byline span[itemprop=author]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "ul.simmer-recipe-extras li:has(span[itemprop=recipeYield])",
+    "span[itemprop=recipeYield]"
+   ],
+   "strip": "^(?:Serves|Yield)\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-prep_time) span.wprm-recipe-time",
+    "ul.simmer-recipe-timing li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-cook_time) span.wprm-recipe-time",
+    "ul.simmer-recipe-timing li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-total_time) span.wprm-recipe-time",
+    "ul.simmer-recipe-timing li:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:?\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "domain": "theguardian.com",
+ "version": 3,
+ "notes": "Guardian Feast articles, often several recipes per page, each under an h2 in div#maincontent. Ingredients are p elements whose lines are split by <br>, food names in <strong>; 'For the X' lines inside the same p are group headings; 'Serves 4' / 'Prep .. Cook ..' lines sit in the first ingredient p or a separate p. Hero photo in div#img-1, credit after 'Photograph:' in its figcaption.",
+ "ingredients": {
+  "scope": [
+   "html:not(:has(meta[property='og:url'][content*='/thefilter/'])) div#maincontent"
+  ],
+  "headings": "h2",
+  "rows": "p:has(> strong):not(:not(:has(br)):-soup-contains-own('. ')), p:has(> em > strong):not(:not(:has(br)):-soup-contains-own('. ')), p:has(> b):not(:not(:has(br)):-soup-contains-own('. '))",
+  "split_br": true,
+  "heading_regex": "^(For (?:the )?.{2,60}?|To (?:serve|finish|garnish|decorate)(?: \\(optional\\))?|Toppings(?:, [^.]{0,40})?):?$",
+  "skip": "^(?:(?:Serves|Makes|Feeds)\\s+(?:about\\s+|up to\\s+|a\\s+)?[\\d½¼¾]|(?:Prep|Cook|Takes|Total|Rest|Chill|Freeze|Pickle|Soak|Marinate|Prove|Set|Cool|Infuse|Steep|Brine|Cure|Ferment|Stand)\\s+(?:time\\s+)?(?:about\\s+)?[\\d½¼¾]+(?:\\s*[-–]\\s*[\\d½¼¾]+)?\\+?\\s*(?:min|hr|hour)|(?=.{90,}$)[A-Z][^()]*?[a-z]\\.\\s+[A-Z][a-z]*\\s)"
+ },
+ "method": {
+  "css": [
+   "div#maincontent p:has(> strong) ~ p:not(:has(strong))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "address a[rel=author]",
+    "address"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "#img-1 img",
+    "figure img[src*='/img/media/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "#img-1 figcaption:-soup-contains('Photograph')"
+   ],
+   "strip": "^.*?Photographs?:\\s*|\\.\\s.*$|\\.$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "#img-1 img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ],
+   "strip": "^PT0+M$"
+  },
+  "servings": {
+   "css": [
+    "div#maincontent p strong:-soup-contains('Serves')",
+    "div#maincontent p:-soup-contains('Serves')",
+    "div#maincontent p:-soup-contains('Prep'):-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?=\\b(?:Serves|Makes|Feeds)\\b)|(?<=\\d)\\s+(?:[A-Z]|\\d).*$"
+  }
+ }
+}

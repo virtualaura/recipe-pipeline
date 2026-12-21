@@ -1,0 +1,89 @@
+{
+ "domain": "myreallifetips.com",
+ "version": 1,
+ "notes": "113 saved pages: 56 WP Ultimate Recipe (wpurp) cards, 4 WPRM cards (.html posts), 53 /ingredient/ archive listings with no card (no rows). The wpurp card prints the ingredient list twice (div.wpurp-responsive-desktop and -mobile); scope takes the desktop copy only. wpurp group headings are div.wpurp-rows-row without li (9 pages); WPRM headings h4.wprm-recipe-group-name. wpurp servings only as input.adjust-recipe-servings value; WPRM servings from JSON-LD recipeYield. Hero image is img directly in div.et_post_meta_wrapper; 2 wpurp pages (home-made-pizza) show no photo. No image credit on any sampled page. Author is the post-meta byline 'myreallifetips'.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-ingredients",
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wpurp-recipe-ingredient, li.wprm-recipe-ingredient",
+  "headings": "div.wpurp-rows-row:not(:has(li)), h4.wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-instructions",
+   "div.wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.et_post_meta_wrapper p.post-meta span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.wpurp-responsive-desktop input.adjust-recipe-servings",
+    "ld:recipeYield"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "div.et_post_meta_wrapper > img",
+    "div.wpurp-responsive-desktop img.wpurp-recipe-image",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper > img",
+    "div.wpurp-responsive-desktop img.wpurp-recipe-image",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-prep-time",
+    "span.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-cook-time",
+    "span.wprm-recipe-cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.wpurp-responsive-desktop div.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms",
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wpurp-responsive-desktop div.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms",
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

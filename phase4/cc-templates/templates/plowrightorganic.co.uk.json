@@ -1,0 +1,49 @@
+{
+ "domain": "plowrightorganic.co.uk",
+ "version": 1,
+ "notes": "MUI site, no JSON-LD. Ingredients sit in one p.MuiTypography-paragraph headed by <strong>Ingredients: </strong>, lines split by <br>; the same p often continues with <strong>Method: </strong> and method lines (or method is a following ul). Group headings are plain lines 'For the pastry:'. Recipe photo is the img with alt 'Image of ...'. Listing page /c/salad-and-fresh-herbs has no ingredients (1 of 63).",
+ "ingredients": {
+  "scope": [
+   "div.MuiContainer-root:has(> p > strong:-soup-contains('ngredients'))",
+   "div.MuiContainer-root:has(> span > p > strong:-soup-contains('ngredients'))"
+  ],
+  "rows": "p:has(> strong:-soup-contains('ngredients'))",
+  "split_br": true,
+  "skip_groups": "(?i)^\\s*(method|original source|source|instructions|directions|notes?)\\b",
+  "skip": "(?i)^ingredients\\s*:?\\s*$",
+  "heading_regex": "^((?:For|To)\\b.{0,60}?|Method|Original Source|Source|Instructions|Directions|Notes?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.MuiContainer-root:has(p > strong:-soup-contains('ngredients'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "p:has(> strong:-soup-contains('Original Source')):not(:has(> strong:-soup-contains('ngredients')))",
+    "p:has(> strong:-soup-contains('Original Source'))"
+   ],
+   "strip": "(?is)^.*Original Source\\s*:\\s*|\\s*$",
+   "drop": "^\\s*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "domain": "vichiagro.com",
+ "version": 1,
+ "notes": "Custom PHP site, no JSON-LD on 262 of 262 pages. 261 recipe_details pages with div.print.-ingredients (ul > li rows) and div.print.-preparation; 1 listing page (/recipes) without either. No group headings found (no strong/h4 inside the ingredient block on 258, 10). Brand names sit in child spans/links inside li, joined by the row text. No author, servings or times on any page (count: Serves 0, Prep Time 0, Cook Time 0; Servings 1 page as a word in prose). Recipe photo img.photo[itemprop=image] on 261 pages; its alt is the constant 'Twice Baked Potato Casserole' on 261 pages, not a description, so image_alt is not taken. 'Adapted from <book> by <author>' at the end of the preparation on 2 pages. Comment area below holds spam reviews.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-single div.print.-ingredients"
+  ],
+  "rows": "li, p",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-single div.print.-preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-single h1[itemprop=name]",
+    "div.recipe-single h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-single img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.print.-preparation:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*Adapted from\\s+|\\s+by\\s+.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

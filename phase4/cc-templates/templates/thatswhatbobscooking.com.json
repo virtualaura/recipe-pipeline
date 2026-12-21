@@ -1,0 +1,80 @@
+{
+ "domain": "thatswhatbobscooking.com",
+ "version": 1,
+ "notes": "Cooked plugin classes with cookiteer image sizes. 98 pages; recipeIngredient itemprop on 98 of 98. Two ingredient containers per page on 8 of 8 probed pages; the scope reads one. Main photo is a CSS background on div.ct-subheader-bg on 98 of 98. No Prep Time or Cook Time on 98 of 98. Category element absent on 3 of 98. Author name is in JSON-LD only on 3 of 3 inspected pages, so author_name is declared not shown.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-info ~ div.cooked-recipe-ingredients"
+  ],
+  "rows": "label[itemprop='recipeIngredient']",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title-md"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.ct-subheader-bg"
+   ],
+   "take": "attr:style",
+   "strip": "^background-image:\\s*url\\(['\"]?|['\"]?\\)\\s*;?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.ct-recipe-meta-item:has(strong:-soup-contains('Total Time')) div.ct-recipe-meta-body > span"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category"
+   ],
+   "strip": "^Category\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p.ct-recipe-subheader-excerpt:-soup-contains('(Salad inspired by')"
+   ],
+   "strip": "(?s)^.*\\(Salad inspired by\\s+|\\)\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

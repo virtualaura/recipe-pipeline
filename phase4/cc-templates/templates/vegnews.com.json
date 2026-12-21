@@ -1,0 +1,82 @@
+{
+ "domain": "vegnews.com",
+ "version": 2,
+ "notes": "Custom CMS. Ingredients are <p> blocks inside div.recipe-ingredients, one row per <br>; group headings are <strong> lines ending in ':' inside the same <p>. Method is div.recipe-instructions ol li. Servings in div.recipe-serves ('Serves: 4'). Author in p.article-byline ('by X'). Photo credit in figure.article-slideshow p.credit. No 'Prep Time'/'Cook Time' text on 746 of 746 pages; no cuisine or category shown. 10 of 746 pages have no figure.article-slideshow (no photo; og:image there is the site share card /assets/facebook-*, dropped). Servings missing on 13 of 150 tried pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "p, li",
+  "headings": ":scope > em",
+  "split_br": true,
+  "heading_regex": "^\\s*([^\\d¼½¾⅓⅔⅛].{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.article-byline"
+   ],
+   "strip": "^\\s*[Bb]y\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-serves"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "header.article-header figure.article-slideshow img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "/assets/",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header.article-header figure.article-slideshow img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "header.article-header figure.article-slideshow p.credit"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-time"
+   ],
+   "strip": "^\\s*Time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

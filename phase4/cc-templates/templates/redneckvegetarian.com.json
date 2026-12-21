@@ -1,0 +1,90 @@
+{
+ "domain": "redneckvegetarian.com",
+ "version": 1,
+ "notes": "88 pages, all custom post type kr_recipe with ul#kr_ing_list (88 of 88) and no JSON-LD. Photos are img.kr_slide in div#kr_recipe_gallery on 85 of 88; the 3 others print only the site logo and og:image is the site icon. Group headings have no markup: they are plain li rows ('For the Filling', 'For Potatoes', 'TOPPINGS', 'SALAD DRESSING', 'Optional'), and some are ordinary names ('Yogurt Sauce', 'Cucumber Salad') that stay untagged rows. Dash separator rows appear on some pages and are skipped. Servings is the value of input[type=number]. 'Categories:' is printed on 27 of 88 pages. No author, times, cuisine, source, book or photo credit markers on 88 of 88; slide images have empty alt on the pages read.",
+ "ingredients": {
+  "scope": [
+   "ul#kr_ing_list"
+  ],
+  "rows": "li",
+  "skip": "^[-\\s]+$",
+  "heading_regex": "^(For (?:the )?[A-Z].*|Optional|[A-Z]{3,}(?: [A-Z]{3,})*)$"
+ },
+ "method": {
+  "css": [
+   "h4:-soup-contains('Directions') ~ p:not(:-soup-contains('Print Recipe'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.kr_slide"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "input[type=number]"
+   ],
+   "take": "attr:value"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p:-soup-contains('Categories:')"
+   ],
+   "strip": "^Categories:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

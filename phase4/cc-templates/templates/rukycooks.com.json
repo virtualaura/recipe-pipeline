@@ -1,0 +1,83 @@
+{
+ "domain": "rukycooks.com",
+ "version": 1,
+ "notes": "Ranna WordPress theme. Recipe pages are /recipe/ slugs; /rc_recipe_tag/ and /ruky_recipe_category/ are listings. The ingredient card is div.ingridients-wrap > div.ingredient-list (printed twice per page), rows are labels in div.checkbox, group headings are h4 inside the list. Times and servings sit in div.feature-wrap div.media-body blocks labelled Prep Time, Cook Time, Serving, Ready In.",
+ "ingredients": {
+  "scope": [
+   "div.ingredient-list:not(div.modal-content div.ingredient-list)"
+  ],
+  "rows": "div.checkbox label",
+  "headings": "h4:not(:-soup-contains-own('.'))",
+  "skip": "^\\s*\\.?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.direction-wrap-layout1"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(div.single-recipe-layout1) div.entry-banner-content h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ul.entry-meta li.single-meta:-soup-contains('by') a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.media-body:has(> :-soup-contains('Serving'))"
+   ],
+   "strip": "^\\s*Servings?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.media-body:has(> :-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.media-body:has(> :-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.media-body:has(> :-soup-contains('Ready In'))"
+   ],
+   "strip": "^\\s*Ready In\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe-layout1 > div.item-figure img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe-layout1 > div.item-figure img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.recipe-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ul.recipe-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

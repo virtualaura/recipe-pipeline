@@ -1,0 +1,83 @@
+{
+ "domain": "daumgoodcooking.com",
+ "version": 1,
+ "notes": "Custom Rails family recipe site, no JSON-LD on 128 of 128 pages. Title in div#recipe-title h1; owner line 'From the kitchen of X' in div#recipe-info div.mb-30 p on 115 of 128 pages; second p 'Category - makes N servings'. Ingredients are flat li under div#ingredient-list ul, no group headings seen; steps in div#step-list div.instructions. 'Add your photo' placeholder on 128 of 128 pages; the only img is the site logo and the only background-image is a gradient page banner before div.main, so image fields are declared absent. Times print 'none' when unset. The 'N steps' heading after the list trips the amount_after end check on 128 of 128 pages.",
+ "ingredients": {
+  "scope": [
+   "div#ingredient-list"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div#step-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe-info div.mb-30 p:-soup-contains('From the kitchen of')"
+   ],
+   "strip": "^\\s*From the kitchen of\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#recipe-info div.mb-30 p:-soup-contains('makes')"
+   ],
+   "strip": "^.*?\\bmakes\\s+"
+  },
+  "recipe_category": {
+   "css": [
+    "div#recipe-info div.mb-30 p:-soup-contains(' - makes')"
+   ],
+   "strip": "\\s+-\\s+makes\\b.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe-info div.row div:has(> strong:-soup-contains('Prep time'))"
+   ],
+   "strip": "^\\s*Prep time:\\s*",
+   "drop": "^(?:none|0+|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe-info div.row div:has(> strong:-soup-contains('Cook time'))"
+   ],
+   "strip": "^\\s*Cook time:\\s*",
+   "drop": "^(?:none|0+|-+)$"
+  },
+  "additional_time": {
+   "css": [
+    "div#recipe-info div.row div:has(> strong:-soup-contains('Rest time'))"
+   ],
+   "strip": "^\\s*Rest time:\\s*",
+   "drop": "^(?:none|0+|-+)$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

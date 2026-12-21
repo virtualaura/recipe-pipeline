@@ -1,0 +1,61 @@
+{
+ "domain": "knousefoodservice.com",
+ "version": 1,
+ "notes": "WordPress theme 'knouse', no JSON-LD on 121 of 121 pages. Ingredients in div.ingredients > div as p elements, either one row per p or several rows split by br. Group headings are p lines ending in ':' (Carrot Cake:). Method in the second div.bg-white. Hero photo is a *_635x530 upload inside div.columns.is-gapless. Servings in h4.servings. No author byline.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients > div, div.bg-white:not(.ingredients) ul:has(li:-soup-contains(' cup', ' cups', ' tsp', ' Tbsp', ' oz.', ' lb'))"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Za-z][^:]{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.bg-white:not(.ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-content-details h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.columns.is-gapless img[src*='/wp-content/uploads/']:not([src*='lucky-leaf']):not([src*='musselmans'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.columns.is-gapless img[src*='/wp-content/uploads/']:not([src*='lucky-leaf']):not([src*='musselmans'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredients h4.servings"
+   ],
+   "strip": "^\\s*Servings:\\s*",
+   "drop": "^\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-breadcrumb"
+   ],
+   "strip": "^\\s*Recipes\\s*\\|?\\s*",
+   "drop": "^\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "domain": "diabetesknow.com",
+ "version": 1,
+ "notes": "Kadence WordPress articles. 88 pages: 9 hold a WPRM card (6 articles, 3 wprm_print pages); 67 of 88 give rows on try, 21 give none. Article recipes hold the list in a ul after an Ingredients heading or paragraph, or on some pages in a table with Ingredient and Amount or Quantity columns (used only when the page has no such ul). Cards and article lists can share a page, so one scope covers both. Headings before each list become the group, which separates recipes on multi-recipe pages. wprm_print pages show no author (0 of 3 span.author.vcard).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content",
+   "div.wprm-recipe:has(li.wprm-recipe-ingredient)"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h2,h3,h4,h5):-soup-contains('Ingredients'):not(:-soup-contains('Choosing'),:-soup-contains('Best vs'),:-soup-contains('Check'),:-soup-contains('Control'),:-soup-contains('Preparing'),:-soup-contains('Healthy')) + ul > li, p:has(strong:-soup-contains('Ingredients'):not(:-soup-contains('Mix'),:-soup-contains(' the '),:-soup-contains('Prep'))) + ul > li, p:-soup-contains('Optional Toppings') + ul > li, p:-soup-contains('Ingredients:'):not(:-soup-contains('Healthy'),:-soup-contains('Prep'),:-soup-contains('Mix')) + ul > li, div.entry-content:not(:has(li.wprm-recipe-ingredient, :is(h2,h3,h4,h5):-soup-contains('Ingredients') + ul, p:-soup-contains('Ingredients') + ul)) table:has(th:-soup-contains('Ingredient')):has(th:-soup-contains('Amount'), th:-soup-contains('Quantity')) tbody tr",
+  "headings": ".wprm-recipe-ingredient-group-name, h2.wprm-recipe-name, :is(h2,h3,h4):not(:-soup-contains('Ingredients'),:-soup-contains('Instructions'),.wprm-recipe-header)"
+ },
+ "method": {
+  "css": [
+   "li.wprm-recipe-instruction",
+   ":is(h2,h3,h4,h5):-soup-contains('Instructions') + ol",
+   "p:has(strong:-soup-contains('Instructions')) + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h2.wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.post-top-featured",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.post-top-featured",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  }
+ }
+}

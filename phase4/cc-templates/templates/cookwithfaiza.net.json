@@ -1,0 +1,98 @@
+{
+ "domain": "cookwithfaiza.net",
+ "version": 4,
+ "notes": "cookwithfaiza.net: WP Delicious Recipes (dr- classes), 1326 saved pages. Two ingredient layouts: 112 pages have the card list .dr-ingredients-list (li rows, h3.dr-title group headings); 1212 pages have no card list and carry ingredients as numbered paragraphs or leaf divs ('1: oil 1/4 cup') inside div.dr-summary, with group headings as lines ending in ':' ('For Tempering:'), kept as tagged rows via heading_regex; the '1:' numbering is stripped. Some div.dr-summary blocks open with an intro prose paragraph (dal-maharani-recipe-2), kept as a row. Method: div.dr-instructions, also numbered '1:'. 2 listing pages (recipe-key/ingredients) give no rows. Servings 0 of 150 tried pages. Author span.dr-byline (Faiza Zarif); image div.dr-image img.wp-post-image on 150 of 150; no photo credit seen.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div.dr-summary"
+  ],
+  "rows": "li, p, pre, div:not(:has(p, div, li, ul, pre))",
+  "headings": "h3.dr-title, h4, :is(p, div):has(> :is(strong, b):only-child):not(:has(p, div, li, ul, pre, br)):not(:-soup-contains('0', '1', '2', '3', '4', '5', '6', '7', '8', '9')):not(:-soup-contains-own('a', 'e', 'i', 'o', 'u', 'y', 'A', 'E', 'I', 'O', 'U', 'Y', ':', '-', ')'))",
+  "split_br": true,
+  "heading_regex": "^(?!\\d)(?!(?i:(?:(?:for|to)\\s+(?:the\\s+)?(?:deep\\s+|shallow\\s+)?)?(?:serv|fry|fried|garnish|marinat|coat|assembl|stor|dip|temper|decorat|batter|dough|topping|filling|stuffing|greas|brush|sprinkl|other ingredients)))((?=(?:To|For) [A-Z])[^:\\d]{2,60}?|.{2,60}?(?=\\s*:\\s*$))\\s*:?\\s*$",
+  "skip": "^In this video\\b",
+  "row_strip": "^\\s*(?:\\d+\\s*[:.)-]|[:-])\\s*"
+ },
+ "method": {
+  "css": [
+   "div.dr-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.dr-recipe-summary-inner span.dr-byline",
+    "span.dr-byline"
+   ],
+   "strip": "^Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.dr-servings"
+   ],
+   "strip": "^Servings?:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.dr-recipe-summary-inner span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

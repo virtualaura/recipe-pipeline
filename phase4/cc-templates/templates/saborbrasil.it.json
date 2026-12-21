@@ -1,0 +1,66 @@
+{
+ "domain": "saborbrasil.it",
+ "version": 1,
+ "notes": "WordPress (Kale Pro theme), no recipe plugin; Italian, /en/ and /pt-br/ copies. Recipe text is plain paragraphs in div.single-content: a p with a bold Ingredients/Ingredienti/Ingredientes label, then bullet lines split by br; group labels are bold or plain lines ending in a colon. A bulleted 'Fontes:' source paragraph precedes the ingredients on 1 page and is excluded. Method follows under Preparation method/Procedimento. Hero photo is img.wp-post-image on 113 of 113 pages. Yield printed as 'Yield:' (29) or 'Rendimento:' (10) paragraphs, none on 74 Italian pages. No byline; the author is the 'ABOUT ME' footer widget signature 'Fernanda Bocconi' on 113 of 113 pages.",
+ "ingredients": {
+  "scope": [
+   "div.single-content"
+  ],
+  "rows": "p:-soup-contains('•'):not(:-soup-contains('Fontes:'), :-soup-contains('Fonti:'), :-soup-contains('Fonte:'), :-soup-contains('Sources:'), :-soup-contains('Source:')), p:not(:-soup-contains('•')):has(> strong:-soup-contains(':')):has(+ p:-soup-contains('•'))",
+  "split_br": true,
+  "skip": "^(?:Ingredient[a-z]*|INGREDIENT[A-Z]*)\\s*:?\\s*$",
+  "heading_regex": "^(?!•)(.{2,80}):\\s*$",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "div.single-content ol",
+   "div.single-content p:-soup-contains('Procedimento')",
+   "div.single-content p:-soup-contains('Preparation')",
+   "div.single-content p:-soup-contains('Modo de preparo')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-thumb img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-thumb img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.widget:has(h3.widget-title:-soup-contains('ABOUT ME')) div.textwidget > p:-soup-contains('Fernanda Bocconi')"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.single-content p:-soup-contains('Yield:')",
+    "div.single-content p:-soup-contains('Rendimento:')"
+   ],
+   "strip": "^.*?(?:Yield|Rendimento)\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-category a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

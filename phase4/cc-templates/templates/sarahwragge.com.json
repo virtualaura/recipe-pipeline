@@ -1,0 +1,60 @@
+{
+ "domain": "sarahwragge.com",
+ "version": 1,
+ "notes": "Shopify blog article template, no JSON-LD on 299 of 299 pages. Recipe is free text in div.article-template__content: a 'Serves N' p, an Ingredients header (p>strong, p>b, or h4 in caps), then ul>li rows, one p per row, or one p split at <br>; then an Instructions/Directions header. Some pages repeat Ingredients/Instructions blocks per component (fig-and-rosemary-glazed-ribs: 3 blocks). Rows are taken from the first Serves/Ingredients header onward and rows under instruction-type headings are dropped. Hero photo in div.article-template__hero-adapt img on 295 of 295 tried pages. Author shown only as a 'Recipe created/developed for SWW by X' line (99 of 295). No image credit on any sampled page. 4 of 299 pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.article-template__content"
+  ],
+  "rows": "p:has(:is(strong,b):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS'))), :is(p:has(:is(strong,b):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS'), :-soup-contains('Serves'), :-soup-contains('SERVES'))), :is(h2,h3,h4,h5):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS'), :-soup-contains('SERVES'), :-soup-contains('Serves'), :-soup-contains('MAKES'))) ~ :is(p, h2, h3, h4, h5), :is(p:has(:is(strong,b):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS'), :-soup-contains('Serves'), :-soup-contains('SERVES'))), :is(h2,h3,h4,h5):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS'), :-soup-contains('SERVES'), :-soup-contains('Serves'), :-soup-contains('MAKES'))) ~ :is(ul,ol) > li, :is(p:has(> :is(strong,b)), strong, b):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')) ~ :is(p, h2, h3, h4, h5), :is(p:has(> :is(strong,b)), strong, b):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')) ~ :is(ul,ol) > li, :is(p:has(> :is(strong,b)), strong, b):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')) ~ div:not(:has(:is(h2,h3,h4,h5,p):is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS')))) :is(ul,ol) > li",
+  "headings": ":is(h2,h3,h4,h5), p:has(> :is(strong,b):first-child):not(:has(br)), p:has(> span:first-child > :is(strong,b):first-child):not(:has(br)), p:has(> :is(strong,b):first-child:is(:-soup-contains('nstructions'), :-soup-contains('NSTRUCTIONS'), :-soup-contains('irections'), :-soup-contains('IRECTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('ssemble'), :-soup-contains('SSEMBLE')))",
+  "heading_regex": "^\\s*(?!(?i:instructions?|directions?|method|assemble|preparation|steps)\\b)([A-Za-z][A-Za-z &'’/-]{1,40}?)\\s*:\\s*$",
+  "skip_groups": "(?i)instruction|direction|method|preparation|steps|short on time|note|tip|to serve|assembl|variation",
+  "split_br": true,
+  "skip": "(?i)^\\s*(?:ingredients?\\s*:?|serves\\b.*|makes\\b.*|prep(?:aration)? time\\b.*|cook(?:ing)? time\\b.*|total time\\b.*|recipe (?:created|developed)\\b.*)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article-template__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article-template__content p:-soup-contains('SWW'):-soup-contains(' by ')",
+    "div.article-template__content p:-soup-contains('Recipe developed by')"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s*\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.article-template__content strong:-soup-contains('Serves')",
+    "div.article-template__content :is(h3,h4,p):is(:-soup-contains('MAKES'), :-soup-contains('SERVES'))"
+   ],
+   "strip": "(?i)^\\s*(?:serves|makes)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-adapt img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-adapt img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

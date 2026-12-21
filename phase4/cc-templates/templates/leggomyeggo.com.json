@@ -1,0 +1,66 @@
+{
+ "domain": "leggomyeggo.com",
+ "version": 1,
+ "notes": "106 saved pages: 72 /recipes/ pages with div.recipe-ingredients, 34 /products/ pages without it (count on all 106). Selectors are scoped to recipe-detail classes, so product pages give no rows. itemprop=author occurs on the 34 product pages only, 0 of 72 recipe pages (count). recipe-highlight--cooktime on 0 of 106 pages (count). 'Adapted from', 'Recipe from', 'courtesy', 'Reprinted', 'Photo' on 0 of 106 pages (count), so no source, book or image credit. Group headings are li rows ending in a colon ('Optional:', 'Other:'), no h3, h4, strong or b in the ingredient block on the 5 recipe pages probed.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "heading_regex": "^([^:]{2,60}):$"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail-overview h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-slider-aspect-ratio img[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-slider-aspect-ratio img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-highlight--yield"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-highlight--preptime"
+   ],
+   "strip": "^Prep Time \\(min\\):\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-highlight--totaltime"
+   ],
+   "strip": "^Total Time \\(min\\):\\s*"
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

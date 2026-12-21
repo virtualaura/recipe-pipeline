@@ -1,0 +1,93 @@
+{
+ "domain": "livingwiththewebers.com",
+ "version": 1,
+ "notes": "Drupal 'recipe' nodes, no JSON-LD. Ingredients: one div.field__item per row in div.field--name-field-ingredients; group names are inline prefixes ('Lemon Pastry Shell: 8 tablespoons olive oil'), no heading element. Author in footer.node__meta 'Posted by X on date'. Yield, prep, cook, cuisine and category are Drupal field divs with a label prefix.",
+ "ingredients": {
+  "scope": [
+   "div.field--name-field-ingredients"
+  ],
+  "rows": "div.field__item",
+  "heading_regex": "^([A-Z][A-Za-z&' -]{2,40}):\\s"
+ },
+ "method": {
+  "css": [
+   "div.field--name-field-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "author_name": {
+   "css": [
+    "footer.node__meta span.field--name-uid"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.field--name-field-yield div.field__item",
+    "div.field--name-field-yield"
+   ],
+   "strip": "^Serves:\\s*",
+   "drop": "(?i)does not specify"
+  },
+  "prep_time": {
+   "css": [
+    "div.field--name-field-prep-time"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.field--name-field-cook-time"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.field--name-field-total-time"
+   ],
+   "strip": "^Total time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.node--type-recipe div.field--name-field-featured-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.node--type-recipe div.field--name-field-featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.field--name-field-cuisine div.field__item"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.field--name-field-recipe-category div.field__item"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "domain": "otaokitchen.com.au",
+ "version": 1,
+ "notes": "Custom CMS, two layouts: /recipes/<cat>/ detail pages (h1.pane-title, i[itemprop=author], div.entry-detail_meta) and /recipes-print/ pages (#print-area, ul.ul-inline Servings/Prep/Cook, 'Recipe By:'). Simple recipes list ingredients in ul.menu-ingredients (amount + name, '. .' when no amount). Cooking-class pages (about 85 of 150 in try) leave menu-ingredients empty or junk and carry several dishes in the body (div.formatTextStand / #print-area), each with an INGREDIENTS heading and ul lists or '•' paragraphs; a body with an Ingredients heading is preferred over menu-ingredients (r102 menu-ingredients holds one stray row). Class logistics sections (Zoom link, special diet, equipment, menu, method) are dropped by skip_groups. No image credit on any sampled page. try: 143 of 150 confirmed, 4 no rows.",
+ "ingredients": {
+  "scope": [
+   "div.formatTextStand[itemprop=description]:has(:is(h1,h2,h3,h4,p,strong):-soup-contains('INGREDIENTS','Ingredients'))",
+   "#print-area:has(:is(h1,h2,h3,h4,p,strong):not(.h-recipe):-soup-contains('INGREDIENTS','Ingredients'))",
+   "ul.menu-ingredients:has(li)",
+   "div.formatTextStand[itemprop=description]",
+   "#print-area"
+  ],
+  "rows": ":scope.menu-ingredients > li, ul:not(.ul-inline):not(.menu-ingredients) > li, p:-soup-contains('•'), p:-soup-contains('●')",
+  "headings": "h1, h2, h3, h4, p:has(> strong:only-child), p:has(> b:only-child)",
+  "skip_groups": "(?i)zoom|how we run|special diet|equipment|the menu|prep before|method|instruction|direction|note|tip|more information|class information|what you|includ|book|faq|location|about",
+  "row_strip": "^([.•●]\\s*)+"
+ },
+ "method": {
+  "css": [
+   "div.formatTextStand[itemprop=description]",
+   "#print-area"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pane-title[itemprop=headline]",
+    "#print-area h1.mt-2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "i[itemprop=author]",
+    "#print-area p:-soup-contains('Recipe By:')"
+   ],
+   "strip": "^Recipe By:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div[itemprop=image] img",
+    "#print-area div.row.mb-20 div.col-md-2 img"
+   ],
+   "take": "img",
+   "drop": "noimage\\.png|/Logo/"
+  },
+  "image_alt": {
+   "css": [
+    "div[itemprop=image] img",
+    "#print-area div.row.mb-20 div.col-md-2 img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.entry-detail_meta p:-soup-contains('Serving')",
+    "#print-area ul.ul-inline li:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings?:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-detail_meta p:-soup-contains('Preparation time')",
+    "#print-area ul.ul-inline li:-soup-contains('Prep')"
+   ],
+   "strip": "^(Preparation time:|Prep)\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-detail_meta p:-soup-contains('Execution time')",
+    "#print-area ul.ul-inline li:-soup-contains('Cook')"
+   ],
+   "strip": "^(Execution time:|Cook)\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

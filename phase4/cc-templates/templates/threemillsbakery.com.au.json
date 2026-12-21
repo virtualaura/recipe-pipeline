@@ -1,0 +1,45 @@
+{
+ "domain": "threemillsbakery.com.au",
+ "version": 1,
+ "notes": "WordPress block content, no JSON-LD on 67 of 67 pages, no img element in saved HTML (photo from og:image). Ingredients are p (br-separated or one per p) or ul after a You'll need / Ingredients heading (h2-h4) up to a Method heading; multi-recipe pages repeat need/method pairs; newer pages put later sub-recipe lists after an ol method with no need heading, captured when an Instructions/Method heading + ol follows. 'To Serve' and h4 sub-recipe headings before Method are ingredient groups. No author byline or photo credit on sampled pages; servings in a 'Serves N' p on 24 of 64 recipe pages. /recipes listing gives no rows.",
+ "ingredients": {
+  "scope": [
+   "section.wp_content div.col-md-12:not(.pb-0)"
+  ],
+  "rows": ":is(h2,h3,h4):-soup-contains('need','Need','NEED','ngredient','NGREDIENT') ~ :is(p,ul):not(:is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ *), :is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ :is(h2,h3,h4):-soup-contains('need','Need','NEED','ngredient','NGREDIENT') ~ :is(p,ul):not(:is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ :is(h2,h3,h4):-soup-contains('need','Need','NEED','ngredient','NGREDIENT') ~ :is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ *), :is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ :is(h2,h3,h4):-soup-contains('need','Need','NEED','ngredient','NGREDIENT') ~ :is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ :is(h2,h3,h4):-soup-contains('need','Need','NEED','ngredient','NGREDIENT') ~ :is(p,ul):not(:is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ :is(h2,h3,h4):-soup-contains('need','Need','NEED','ngredient','NGREDIENT') ~ :is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ :is(h2,h3,h4):-soup-contains('need','Need','NEED','ngredient','NGREDIENT') ~ :is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ *), ol ~ :is(p,ul):has(~ :is(h2,h3,h4):-soup-contains('ethod','ETHOD','nstructions') + ol)",
+  "headings": ":is(h2,h3,h4):not(:-soup-contains('need','Need','NEED','ngredient','NGREDIENT','ethod','ETHOD','nstructions'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "section.wp_content div.col-md-12:not(.pb-0) :is(h2,h3,h4):-soup-contains('ethod','ETHOD') ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "section.wp_content div.col-md-12:not(.pb-0) > p:-soup-contains('Serves','SERVES','Makes','MAKES')"
+   ],
+   "strip": "^(?i:serves|makes)\\s*[:\\-–]?\\s*|\\.\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

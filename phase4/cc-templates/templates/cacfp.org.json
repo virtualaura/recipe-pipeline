@@ -1,0 +1,66 @@
+{
+ "domain": "cacfp.org",
+ "version": 1,
+ "notes": "Beaver Builder pages, no JSON-LD (0 of 84). Each page has an 'Ingredients' h4 and one rich-text ul in the same column (84 of 84); no group headings found in 6 checked pages. Total Time and Serving Size are fl-callout boxes; no prep or cook time labels on 84 of 84 pages. No visible author (meta author is a staff email) and no photo credit ('Photo by'/'Photo credit' on 0 of 84). 'This recipe is courtesy of X.' gives recipe_source on 21 of 84 pages. The first page images are logos, so image_url uses og:image.",
+ "ingredients": {
+  "scope": [
+   "div.fl-col-content:has(> div.fl-module h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.fl-rich-text li"
+ },
+ "method": {
+  "css": [
+   "div.fl-col-content:has(> div.fl-module h4:-soup-contains('Directions'))",
+   "div.fl-rich-text ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-heading span.fl-heading-text",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fl-callout:has(span.fl-callout-title-text:-soup-contains('Serving')) div.fl-callout-text"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.fl-callout:has(span.fl-callout-title-text:-soup-contains('Total Time')) div.fl-callout-text"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.fl-callout:has(span.fl-callout-title-text:-soup-contains('Prep')) div.fl-callout-text"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.fl-callout:has(span.fl-callout-title-text:-soup-contains('Cook')) div.fl-callout-text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.fl-rich-text:has(> p:-soup-contains('courtesy of'))"
+   ],
+   "strip": "^\\s*This recipe is courtesy of[\\s|]*|\\s*\\.\\s*$",
+   "many": true
+  }
+ }
+}

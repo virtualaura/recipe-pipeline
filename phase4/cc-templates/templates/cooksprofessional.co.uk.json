@@ -1,0 +1,69 @@
+{
+ "domain": "cooksprofessional.co.uk",
+ "version": 1,
+ "notes": "Shopify blog articles (blogs/recipes); no JSON-LD Recipe. Recipe body is free-form rich text in div.article__content: mostly h2 Ingredients, p group labels, ul li rows, h2 Method, ol steps; some pages use span.text-primary rows with br inside one p. Hero photo in div.article__image. Byline p.text-theme-light shows 'Cooks Professional | date'.",
+ "ingredients": {
+  "scope": [
+   "div.article__content:not(:has(> :is(h2, h3, h4):-soup-contains('Method') ~ :is(h2, h3, h4):-soup-contains('Ingredients')))"
+  ],
+  "rows": "ul:not(:is(h2, h3, h4, p):-soup-contains('Method', 'Steps', 'Instructions', 'Directions') ~ *) > li, p:has(> strong:-soup-contains('Ingredients')) > span.text-primary, p:-soup-contains('Ingredients'):has(br):not(:has(span.text-primary)), p:-soup-contains('Ingredients') ~ p:has(> span:-soup-contains('For the')):has(br):not(:is(h2, h3, h4, p):-soup-contains('Method', 'Steps', 'Instructions', 'Directions') ~ *), :is(p:-soup-contains('- '):has(br), p:has(+ p:-soup-contains('- '):has(br))):not(:-soup-contains('Ingredients')):not(:is(h2, h3, h4, p):-soup-contains('Method', 'Steps', 'Instructions', 'Directions') ~ *)",
+  "split_br": true,
+  "skip": "^(?:Ingredients:?|Method:?|Prep:.*|Cook:.*|Total:.*|Serves \\d.*|Makes \\d.*|Easy|More effort|(?:We|Served|This|These) .{40,})$",
+  "heading_regex": "^(For (?:the )?[^,\\d:]{2,40}|[A-Z][^,\\d:]{2,30}(?: \\(makes \\d+\\))?(?=:$)):?$",
+  "headings": ":is(h2, h3, h4):-soup-contains('Ingredients') ~ :is(p, h3, h4):not(:is(h2, h3, h4, p):-soup-contains('Method', 'Steps', 'Instructions', 'Directions') ~ *):not(:has(span.text-primary))",
+  "row_strip": "^\\s*-\\s*"
+ },
+ "method": {
+  "css": [
+   "div.article__content ol",
+   "div.article__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article__title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.text-theme-light"
+   ],
+   "strip": "\\s*\\|.*$"
+  },
+  "servings": {
+   "css": [
+    "div.article__content :is(h2, h3):-soup-contains('Ingredients (')",
+    "div.article__content li:-soup-contains('Serves')"
+   ],
+   "strip": "^Ingredients\\s*\\(?|\\)\\s*$",
+   "drop": "^Ingredients:?$|^$"
+  },
+  "image_url": {
+   "css": [
+    "div.article__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.article__content p:-soup-contains('Lead image')"
+   ],
+   "strip": "^.*?Lead image:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.article__tags"
+   ]
+  }
+ }
+}

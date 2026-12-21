@@ -1,0 +1,49 @@
+{
+ "domain": "divinelifestyle.com",
+ "version": 1,
+ "notes": "WordPress posts with no recipe plugin on 82 of 84 pages (1 EasyRecipe, 1 ZipList) and no JSON-LD on 84 of 84. Ingredients are plain ul lists after a heading containing 'Ingredient' (h3, p or strong), method is an ol. Lists of prose (benefits, history, variations) sit before the ingredient heading or after the last ol, so rows are taken only from ul after an ingredient heading that precede an ol, or from ul on pages whose method is not an ol. Equipment lists are dropped by skip_groups. Servings are printed as free text 'Serves ...' on 7 of 84 pages; times on about 5, not captured (Cat3). No image credit on 84 of 84 pages ('hoto credit', 'Photo by' count 0). Author is meta author ('Stacie' on most pages). 5 of 84 pages give no rows: roundups (recipes-with-canned-peaches, valentines-day-goodies) and one page with ingredients in br-split paragraphs (baked-and-glazed-reeses-donuts-recipe).",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe",
+   "article.single-post"
+  ],
+  "rows": "li.ingredient, :is(h2,h3,h4,h5,p,div):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ ul:has(~ ol) > li, :is(h2,h3,h4,h5,p,div):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ ul:not(ol ~ ul) > li",
+  "headings": "h2, h3, h4, h5, h6, .ERSeparator, p:has(> strong:only-child):not(:has(img))",
+  "skip_groups": "(?i)equipment|supplies|tools"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe .instruction",
+   "article.single-post ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "article.single-post :-soup-contains-own('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*|\\s*\\|?\\s*(?:Cook|Prep) Time.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

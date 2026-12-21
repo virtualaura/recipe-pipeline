@@ -1,0 +1,67 @@
+{
+ "domain": "invigor8.com",
+ "version": 1,
+ "notes": "Shopify blog, 106 saved pages: 101 PageFly recipe pages, 3 older article pages (div.article_content div.rte, Recipe: paragraph), 2 product pages with no rows. PageFly pages repeat the recipe in a second block in a full-width column (--c-lg:12); that copy can hold a different recipe (Creamy Chocolate Avocado Smoothie ingredients on lemon-ginger-seltzer), so scope, method and image exclude it. A hidden h1 on some PageFly pages carries the same smoothie title, so the name comes from og:title. Author prints only on the 3 older pages (div.author_bio). Photo credit paragraph ('Photography by') on 1 of 106 pages. No times or source markers: Prep Time, Cook Time, Adapted from and Recipe from count 0 of 106.",
+ "ingredients": {
+  "scope": [
+   "div.pf-c:not([style*='--c-lg:12']) > div[data-pf-type='Column']:has(> h2:-soup-contains('Ingredients')):has(> h3:-soup-contains('Featured Ingredient'))",
+   "div[data-pf-type='Column']:has(> h2:-soup-contains('Ingredients')):has(> h3:-soup-contains('Featured Ingredient'))",
+   "div.article_content div.rte"
+  ],
+  "rows": "h2 ~ p:not(h3 ~ p):not(.pf-lg-hide):not(.pf-hide), h2 ~ ul:not(h3 ~ ul):not(.pf-lg-hide):not(.pf-hide) > li, p:has(strong:-soup-contains('Recipe')) + p",
+  "split_br": true,
+  "skip": "^\\(?(?:Serves|Makes|Yields?)\\b|^\\([^)]*\\bservings?\\)$",
+  "heading_regex": "^(.+?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.pf-c:not([style*='--c-lg:12']) > div[data-pf-type='Column'] > h3:-soup-contains('Instructions') ~ :is(ol, ul, p):not(.pf-lg-hide):not(.pf-hide):not(:is(h1, h2, h3, h4, h5, h6):-soup-contains('Variations') ~ *)",
+   "div.article_content div.rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*INVIGOR8\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "div.author_bio h6"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.pf-c:not([style*='--c-lg:12']) > div[data-pf-type='Column']:has(> h3:-soup-contains('Instructions')) > img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.pf-c:not([style*='--c-lg:12']) > div[data-pf-type='Column']:has(> h3:-soup-contains('Instructions')) > img",
+    "div.article_content img"
+   ],
+   "take": "attr:alt",
+   "drop": "__PID:"
+  },
+  "servings": {
+   "css": [
+    "div[data-pf-type='Column']:has(> h3:-soup-contains('Featured Ingredient')) > p:is(:-soup-contains('(Serves'), :-soup-contains('(Makes'), :-soup-contains('servings)'))",
+    "div[data-pf-type='Column']:has(> h3:-soup-contains('Featured Ingredient')) > ul > li:is(:-soup-contains('(Serves'), :-soup-contains('(Makes'), :-soup-contains('servings)'))",
+    "div.article_content div.rte > p:is(:-soup-contains('(Serves'), :-soup-contains('(Makes'), :-soup-contains('servings)'))"
+   ],
+   "strip": "(?s)^[^(]*\\(|\\).*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.pf-c:not([style*='--c-lg:12']) > div[data-pf-type='Column'] > p:-soup-contains('Photo')"
+   ],
+   "strip": "^\\s*Photo(?:graphy|s)?(?:\\s+by|\\s*:)?\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

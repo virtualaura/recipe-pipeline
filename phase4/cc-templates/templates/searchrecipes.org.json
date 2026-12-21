@@ -1,0 +1,65 @@
+{
+ "domain": "searchrecipes.org",
+ "version": 1,
+ "notes": "Old table layout, no JSON-LD on 234 of 234 pages. Recipe title is the h1 not inside the logo link (usually a direct child of the content td, sometimes wrapped in font). Ingredients are the p elements that contain <br>, one line per <br>; groups are separate br paragraphs whose first line is the heading (Topping, For the glaze), sometimes interleaved with method paragraphs. The closing boilerplate p ('We hope you enjoy your freshly made ...') wraps the last method paragraph and contains br; it is excluded. Optional p lines: Yield/Makes/Serves/Servings, 'Posted by NAME at recipegoldmine.com', 'Source: ...'. No recipe photo inside the content td on sampled pages; the only img is the site header.",
+ "ingredients": {
+  "scope": [
+   "td:has(> h1)",
+   "td:has(> font > h1)"
+  ],
+  "rows": "p:has(br):not(:-soup-contains('We hope you enjoy your freshly made')):not(:-soup-contains('Posted by'))",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?[A-Za-z' ]+)|(?:[A-Z][A-Za-z' ]{2,30}(?=:))|(?:(?:[A-Z][A-Za-z']+ ){0,3}(?:Topping|Glaze|Icing|Frosting|Filling|Sauce|Marinade|Cake|Crust|Dough|Dressing|Batter|Decorations?|Streusel|Syrup|Base|Layer|Rub|Mix|Seasoning|Garnish|Meringue|Pastry|Coating|Salsa|Dip)s?)):?$"
+ },
+ "method": {
+  "css": [
+   "td:has(> h1) p:not(:has(br)), td:has(> h1) p:-soup-contains('We hope you enjoy your freshly made')",
+   "td:has(> font > h1) p:not(:has(br)), td:has(> font > h1) p:-soup-contains('We hope you enjoy your freshly made')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1:not(a > h1)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "td:has(> h1) > a[href*='/recipes/']:-soup-contains(\"'s\")",
+    "td:has(> font > h1) a[href*='/recipes/']:-soup-contains(\"'s\")"
+   ],
+   "strip": "'s$"
+  },
+  "servings": {
+   "css": [
+    "td:has(h1:not(a > h1)) p:not(:has(br)):is(:-soup-contains('Yield'), :-soup-contains('Makes '), :-soup-contains('Serves'), :-soup-contains('Servings'))"
+   ],
+   "drop": "^.{50,}$"
+  },
+  "author_name": {
+   "css": [
+    "td:has(h1:not(a > h1)) p:-soup-contains('Posted by')"
+   ],
+   "strip": "^.*?Posted by\\s+|\\s+at\\s+\\S+.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "td:has(h1:not(a > h1)) p:-soup-contains('Source:')"
+   ],
+   "strip": "^.*?Source:\\s*(?:Submitted by\\s+|Adapted from\\s+|Recipe from\\s+)?",
+   "many": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

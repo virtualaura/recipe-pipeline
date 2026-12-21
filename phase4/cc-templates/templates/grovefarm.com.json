@@ -1,0 +1,55 @@
+{
+ "domain": "grovefarm.com",
+ "version": 1,
+ "notes": "Custom CMS; 114 pages all with table.ingredients and an img under _catalogBodyImage730x440. Meta block div.cat-info gives cuisine, Provided By and category; no servings or times. Group headings are h4 between tables (9 pages) or table rows ending in ':' (4 pages).",
+ "ingredients": {
+  "scope": [
+   "div.cell:has(> table.ingredients)"
+  ],
+  "rows": "table.ingredients tr",
+  "headings": "h4:has(+ table.ingredients), h3:has(+ table.ingredients):not(:-soup-contains('Ingredients'))",
+  "heading_regex": "^\\s*([^\\d:]{2,40}?(?=\\s*:)|\\d(?:st|nd|rd|th) Layer)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.cell:has(> table.ingredients) > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.cat-info > *:-soup-contains('Provided By') a"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img[src*='_catalogBodyImage']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.cat-info > *:-soup-contains('Cuisine') a"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.cat-info > *:-soup-contains('Category') a"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

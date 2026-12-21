@@ -1,0 +1,55 @@
+{
+ "domain": "everchanginggarden.ca",
+ "version": 1,
+ "notes": "Plain WordPress blog posts, no JSON-LD, no recipe plugin. Ingredients are ul li in section.entry-content; h5 INGREDIENTS / DIRECTIONS headings on many pages; some pages write the method as a ul under an h5 DIRECTIONS; some nest a ul inside an li (sub-items or a TOPPING group). Body img on 25 of 71 pages; servings in a Yield/Makes/Serves p on 25 of 71 pages.",
+ "ingredients": {
+  "scope": [
+   "article section.entry-content"
+  ],
+  "rows": "ul li:not(:has(li))",
+  "headings": "h5, h6, p:has(+ ul)",
+  "skip": "(?i)^\\s*(directions|instructions|method|preparation)\\s*:?\\s*$",
+  "skip_groups": "(?i)^\\s*(directions|instructions|method|preparation)\\b",
+  "heading_regex": "^\\s*([A-Z][A-Z &/-]{2,}):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "article section.entry-content ol",
+   "article section.entry-content h5:-soup-contains('DIRECTIONS') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.byline a[rel='author']",
+    "div.byline span.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article section.entry-content p:-soup-contains('Yield'), article section.entry-content p:-soup-contains('Makes'), article section.entry-content p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*(?:Yield|Serves)\\s*:?\\s*",
+   "drop": "^.{45,}$"
+  },
+  "image_url": {
+   "css": [
+    "article section.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article section.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

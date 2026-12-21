@@ -1,0 +1,67 @@
+{
+ "domain": "artsycow.com",
+ "version": 1,
+ "notes": "WordPress GeneratePress posts, no recipe plugin, no JSON-LD. Recipe pages (53 of 54 saved) carry h2 span#Ingredients followed by ul.wp-block-list, then h2 span#Instructions with an ol. 1 page (best-easy-pork-belly-recipes-2) is a roundup with no Ingredients heading. Author printed by PublishPress Authors box (Nadya).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2:has(#Ingredients) ~ ul:not(h2:has(#Instructions) ~ ul) > li, h2:has(#Ingredients) ~ h3:not(h2:has(#Instructions) ~ h3)",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "h2:has(#Instructions) + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.pp-multiple-authors-layout-boxed div.pp-author-boxes-name"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "li:has(> strong:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li:has(> strong:-soup-contains('Ready in'))"
+   ],
+   "strip": "^\\s*Ready in\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

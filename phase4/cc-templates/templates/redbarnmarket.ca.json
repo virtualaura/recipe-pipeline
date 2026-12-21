@@ -1,0 +1,92 @@
+{
+ "domain": "redbarnmarket.ca",
+ "version": 1,
+ "notes": "116 pages, no JSON-LD. Custom theme: article.blog-recipes > div.row.flex-row-reverse holds a photo column (img.img-border + p.caption) and a text column. Ingredients come as ul > li (sometimes wrapped in div or div.comp.structured-ingredients), as p blocks of '•' lines split at <br>, or as wprm on 1 page. Method is an ol, a ul or p after a Directions/Instructions heading; skip_groups drops lists under Directions/Notes headings, and ul after an ol (notes) is excluded. Group headings are p > strong, h2-h5, or 'For the X:' lines in bullet blocks. Author shown as 'Recipe by X' or 'By X' on 15 of 116 pages; photo credit '(Photo by: X)' in p.caption on 3 of 116. Servings on 94 of 116. Category from the ?filter= links.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.row.flex-row-reverse > div.col-lg-6:not(:has(img.img-border))",
+   "div.row.flex-row-reverse > div.col-lg-6:has(ul, p:-soup-contains('•'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul:not(ol ~ ul) > li, p:-soup-contains('•')",
+  "headings": "h4.wprm-recipe-group-name, p > strong:not(:-soup-contains('Prep', 'Cook', 'Serves', 'Servings', 'Total', 'Yield', 'Makes', 'Ingredient', 'INGREDIENT')), :is(h2,h3,h4,h5,h6):not(:-soup-contains('Ingredient', 'INGREDIENT'))",
+  "skip_groups": "(?i)direction|instruction|method|preparation|note|tip",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?)?[A-Z][A-Za-z ,&'’\\-]{1,40}):\\s*$",
+  "row_strip": "^\\s*[•·]\\s*",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.row.flex-row-reverse > div.col-lg-6:not(:has(img.img-border))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#intro h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.blog-recipes img.img-border"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.blog-recipes img.img-border"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "article.blog-recipes p.caption:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?\\(?Photo(?:\\s+(?:by|from|courtesy of))?\\s*:?\\s*|\\)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "article.blog-recipes div.col-lg-6 :is(p,div,span,em,strong):not(:has(p,div)):-soup-contains('Recipe by')",
+    "article.blog-recipes div.col-lg-6 > p:-soup-contains-own('By ')"
+   ],
+   "strip": "^.*?\\b(?:Recipe )?[Bb]y\\s*:?\\s*|\\s*[|(].*$",
+   "drop": "^.{50,}$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.blog-recipes div.col-lg-6 :is(p,div):not(:has(p,div)):is(:-soup-contains('Serves'), :-soup-contains('Servings'), :-soup-contains('Yield'), :-soup-contains('Makes:'))"
+   ],
+   "strip": "(?s)^.*?\\b(?:Serves|Servings|Yield|Makes)\\b\\s*:?\\s*|\\s*(?:\\||Prep|Cook|Total|Recipe).*$"
+  },
+  "prep_time": {
+   "css": [
+    "article.blog-recipes div.col-lg-6 :is(p,div):not(:has(p,div)):is(:-soup-contains('Prep:'), :-soup-contains('Prep Time'))"
+   ],
+   "strip": "(?s)^.*?\\bPrep(?: Time)?\\s*:?\\s*|\\s*(?:\\||Cook|Total|Serv|Makes|Yield|Recipe|Bake|Chill).*$"
+  },
+  "cook_time": {
+   "css": [
+    "article.blog-recipes div.col-lg-6 :is(p,div):not(:has(p,div)):is(:-soup-contains('Cook:'), :-soup-contains('Cook Time'), :-soup-contains('Cooking Time'))"
+   ],
+   "strip": "(?s)^.*?\\bCook(?:ing)?(?: Time)?\\s*:?\\s*|\\s*(?:\\||Prep|Total|Serv|Makes|Yield|Recipe).*$"
+  },
+  "total_time": {
+   "css": [
+    "article.blog-recipes div.col-lg-6 :is(p,div):not(:has(p,div)):is(:-soup-contains('Total:'), :-soup-contains('Total Time'))"
+   ],
+   "strip": "(?s)^.*?\\bTotal(?: Time)?\\s*:?\\s*|\\s*(?:\\||Prep|Cook|Serv|Makes|Yield|Recipe).*$"
+  },
+  "recipe_category": {
+   "css": [
+    "article.blog-recipes div.mb-1 a[href*='?filter=']"
+   ],
+   "many": true
+  }
+ }
+}

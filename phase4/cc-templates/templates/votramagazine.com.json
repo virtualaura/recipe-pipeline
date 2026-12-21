@@ -1,0 +1,103 @@
+{
+ "domain": "votramagazine.com",
+ "version": 1,
+ "notes": "WP Delicious Recipes plugin (dr- classes), JSON-LD on 91 of 91 pages. Card heading is h2.dr-title: 'Ingredients' on 71 of 91 pages, 'Ingredient' on 3, another title on 16; a second h2.dr-title inside div.recipe-ingredients opens a later section (pogace-with-peppers-and-yogurt: 'For the Dipping Sauce'). krelan-with-dr-feride-rushiti has no ingredient list (1 of 91). Servings: span.dr-yields b, marker on 86 of 91 pages. span.dr-cuisine holds the placeholder 'Recipe Cuisine' on the pilaf page ('Cuisine:' on 1 of 91), so cuisine is declared absent. div.dr-info is an article excerpt on 22 of 91 pages; only 'Recipe by' (1 page) is read as recipe_source.",
+ "ingredients": {
+  "scope": [
+   "div.dr-ingredients-list"
+  ],
+  "rows": "li.recipe-ingredient",
+  "headings": ".dr-title"
+ },
+ "method": {
+  "css": [
+   "div.dr-instructions li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-yields b"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.dr-info:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+|\\s*\\|.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "domain": "yutaka.london",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD. Recipe card div.yu-recipe-info holds div.yu-recipe-ingredients (p > strong 'Ingredients' title, then ul > li rows, with p > strong group headings between lists on some pages) and div.yu-recipe-directions. Some lists open with a 'Serves 4' / 'Makes approx. 24' li, dropped. Header ul.yu-recipe-category-info shows time, skill, type, servings. Related-product cards (div.related-products) are not ingredients. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.yu-recipe-info > div.yu-recipe-ingredients:first-child:has(li)",
+   "div.yu-recipe-info:has(> div.yu-recipe-ingredients:first-child:not(:has(li)))"
+  ],
+  "rows": "ul > li, div.yu-recipe-ingredients:not(:has(li)):not(:has(> p + p)), div.yu-recipe-ingredients:not(:has(li)):has(> p + p) > p",
+  "split_br": true,
+  "row_strip": "^Ingredients:?\\s*",
+  "headings": "div.yu-recipe-ingredients h5, div.yu-recipe-ingredients p:has(+ ul):not(:-soup-contains('Ingredients')):not(:-soup-contains('Serves')):not(:-soup-contains('Makes'))",
+  "skip": "^\\s*(?:(?:Serves|Makes)\\b[^,]*|Ingredients:?)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.yu-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.yu-recipe-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.yu-recipe-category-info li.recipe-servings"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul.yu-recipe-category-info li.recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ul.yu-recipe-category-info li.recipe-type"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.yu-recipe-details > div.d-flex figure div img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.yu-recipe-details > div.d-flex figure div img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

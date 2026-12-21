@@ -1,0 +1,66 @@
+{
+ "domain": "bonnemaman.ch",
+ "version": 1,
+ "notes": "Odoo shop site; 107 English pages, 6 recipe pages (/recipe/) and 101 shop product pages (/shop/) whose ingredient declarations are product labels, not recipes. Recipe pages: ingredients as li in div#ingredients (tab pane), equipment in separate div#equipments tab, steps li.x_wd_recipe_step, key data div.x_wd_recipe_keydata identified by icon (preparation, cooking-time, serving), main photo img bonnemaman.recipe/<id>/image_1024 outside the related-recipe article cards. No author or credit printed; no JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "div.x_wd_recipe_supplies div#ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "li.x_wd_recipe_step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.x_wd_recipe_header h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.x_wd_recipe_keydata:has(img[src*='serving'])"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.x_wd_recipe_keydata:has(img[src*='preparation'])"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.x_wd_recipe_keydata:has(img[src*='cooking'])"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='bonnemaman.recipe/']:not(article img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='bonnemaman.recipe/']:not(article img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.x_wd_recipe_header div.x_wd_recipe_tags > *"
+   ],
+   "many": true
+  }
+ }
+}

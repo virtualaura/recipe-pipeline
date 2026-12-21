@@ -1,0 +1,66 @@
+{
+ "domain": "twistedfood.co.uk",
+ "version": 1,
+ "notes": "Custom (Next.js) layout, no recipe plugin. Ingredient card ul.recipe-ingredients__list holds one div.inner__list per group; group heading is an h5 child (empty h5 when ungrouped); rows are li.p-ingredient span.ingredient_item_text. Hero section holds the recipe photo plus the chef avatar inside div.foot__chef; author in p.name__element; serves in p.info__element--serving; prep in p.info__element--time, cook in p.extra-time.",
+ "ingredients": {
+  "scope": [
+   "ul.recipe-ingredients__list"
+  ],
+  "rows": "li.p-ingredient span.ingredient_item_text",
+  "headings": "div.inner__list > h5"
+ },
+ "method": {
+  "css": [
+   "div.method__element"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.section--hero__recipe h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.name__element"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p.info__element--serving"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p.info__element--time"
+   ],
+   "strip": "\\s*prep\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "p.extra-time"
+   ],
+   "strip": "\\s*cook\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "section.section--hero__recipe img:not(div.foot__chef img)",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.section--hero__recipe img:not(div.foot__chef img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "domain": "mccormick.com.au",
+ "version": 2,
+ "notes": "Sitecore recipe pages, no JSON-LD (495 pages). Ingredients are li[itemprop=ingredients] in div.ingredients-data ul.ingredientResize; group headings are li without itemprop in the same list (2 on pear-and-barberry-crostata). Hero photo is img[src*='/recipes/'] in section.recipe-overview (2000-x-1125 crop), alt is the literal 'image'. Serves and times are div.green-box blocks (value, unit, label). No author or photo credit shown on 20 of 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-data ul.ingredientResize"
+  ],
+  "rows": "li",
+  "headings": "li:not([itemprop])"
+ },
+ "method": {
+  "css": [
+   "li[itemprop='recipeInstructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-heading h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-overview img[src*='/recipes/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-overview img[src*='/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.green-box:-soup-contains('Serves')",
+    "div.green-box:-soup-contains('Makes')"
+   ],
+   "strip": "\\s*(Serves|Makes)$",
+   "drop": "^[A-Za-z ]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.green-box:-soup-contains('Preparation')"
+   ],
+   "strip": "(?<=[nsre])\\s+(?!min|hour|hr)[A-Za-z][A-Za-z ]*Time$"
+  },
+  "cook_time": {
+   "css": [
+    "div.green-box:-soup-contains('Cooking')"
+   ],
+   "strip": "(?<=[nsre])\\s+(?!min|hour|hr)[A-Za-z][A-Za-z ]*Time$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

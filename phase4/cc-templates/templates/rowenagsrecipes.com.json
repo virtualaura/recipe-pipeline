@@ -1,0 +1,86 @@
+{
+ "domain": "rowenagsrecipes.com",
+ "version": 1,
+ "notes": "Talisa WordPress theme, no JSON-LD. 139 pages: 100 recipe pages, 39 listing pages (recipe_cuisine, recipe_ingredients, recipe_type) with no div#recipe_content_pro. Recipe text is free-form editor content in div#recipe_content_pro: ingredients as p (often one p per row, sometimes one p split by br) or ul li, method usually as ol, with further ingredient sections after the first ol on some pages (recipes/417/). So all p/ul li children are rows; Method/Equipment/Instructions/Preparation/Based on groups are dropped by skip_groups. 1 page (peanut-butter-cookies) keeps the recipe in div#featured-image-portfolio-single and has no photo. Author link 'Recipe by rgr' on 100 of 100 try pages; servings/prep/cook as labelled text in div#time-more-pro (labels missing on 13 of 100 count pages). No image credit or recipe book seen.",
+ "ingredients": {
+  "scope": [
+   "div#featured-image-portfolio-single:-soup-contains('Ingredients')",
+   "div#recipe_content_pro"
+  ],
+  "rows": ":scope > p, :scope > ul > li, :scope > div",
+  "split_br": true,
+  "skip": "^\\d{1,2}\\.\\s+[A-Z][a-z]+\\b.{25,}$",
+  "heading_regex": "(?i)^\\s*((?:I ?ngredients?|Method|Equipment|Directions|Instructions|Preparation|To serve|For (?:the )?[^.\\d]{1,40}?|(?:[A-Za-z]+ ){0,3}(?:Pastry|Filling|Sauce|Topping|Dough|Marinade|Dressing|Glaze|Icing|Frosting|Base|Crust|Garnish|Batter|Syrup))\\b[^.\\d]{0,30}?|[A-Z][^.\\d]{1,40}?:)\\s*:?\\s*$",
+  "skip_groups": "(?i)^(?:Method|Equipment|Directions|Instructions|Preparation|You will need|Based on|Adapted|Recipe (?:from|by|adapted)|Source|Notes?\\b)",
+  "row_strip": "^\\s*[•·\\-\\*]\\s*"
+ },
+ "method": {
+  "css": [
+   "div#recipe_content_pro > ol",
+   "div#featured-image-portfolio-single"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#page-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#featured-recipe-progression img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#featured-recipe-progression img.wp-post-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.time-pro"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "#recipe_meta_information a[rel='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#time-more-pro:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#time-more-pro:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*\\|.*$|\\s*(?:Cook|Servings):.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#time-more-pro:-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s*\\|.*$|\\s*Servings:.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "#recipe_content_pro > p:is(:-soup-contains('Based on a recipe'), :-soup-contains('dapted from a recipe')) + p"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

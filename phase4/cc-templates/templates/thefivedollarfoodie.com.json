@@ -1,0 +1,53 @@
+{
+ "domain": "thefivedollarfoodie.com",
+ "version": 1,
+ "notes": "Custom site, one layout on 127 of 128 pages: h1.recipe-title ('Recipes : Name'), div.recipe-image img (absent on 4 of 127, e.g. perfect-pie-crust), div.recipe-stats ('Servings: N Cost: $X per serving', 127 of 127), div.recipe-ingredients li with the ingredient in span:first-child and the price in span:last-child, group headings as li without span (almond-cake 'Optional garnishes'), div.recipe-instructions. /Recipes/Generate is a form page with no recipe (1 page). No visible author ('Author' 0 of 128; JSON-LD only), no image credit ('Photo' 0 of 128), no times ('Prep Time' 0 of 128).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li > span:first-child",
+  "headings": "li:not(:has(span))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ],
+   "strip": "^Recipes\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-stats"
+   ],
+   "strip": "^.*?Servings:\\s*|\\s*Cost:.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

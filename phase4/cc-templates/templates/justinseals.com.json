@@ -1,0 +1,59 @@
+{
+ "domain": "justinseals.com",
+ "version": 1,
+ "notes": "Hand-built static site, no JSON-LD on 119 pages. Recipe card is div#ingredients: h2 'Ingredients (for Nppl):' then p group labels ('Main Ingredients:', 'Sauce:', 'Goes Well With:', 'Utensils:') each followed by a ul of li rows. 'Goes Well With' (side suggestions) and 'Utensils' (equipment) groups are skipped. Hero photo img in div#hero. No author, credit, source or book printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "li",
+  "headings": "p",
+  "skip_groups": "(?i)^\\s*(goes well with|utensils|equipment)"
+ },
+ "method": {
+  "css": [
+   "div#instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#hero h1",
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#ingredients h2:-soup-contains('(for')"
+   ],
+   "strip": "^.*\\(for\\s*|\\)\\s*:?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div#hero img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

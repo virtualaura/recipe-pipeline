@@ -1,0 +1,99 @@
+{
+ "domain": "rainydaymum.co.uk",
+ "version": 1,
+ "notes": "rainydaymum.co.uk: WP Recipe Maker card on 78 of 88 pages; 10 of 88 have no card and print the recipe in the post body under an h2/h3/h4 containing 'ngredient', as p rows (often split at br) or ul rows. Ingredients: card container first, then div.entry-content with rows bounded by the next heading. walnut-and-chocolate-chip-cookies has a one-row card and its 11 ingredients in one body p with no br, so only the card row is captured. easy-chocolate-fudge-recipes-that-anyone-can-make is a round-up under 'Favourite Ingredients', excluded from rows. Image: .wprm-recipe-image img on 78 of 78 card pages; no-card pages lazy-load photos in data-src. Author: card author, else the byline span.author.vcard. No image credit, no recipe_source and no recipe_book wording on 88 of 88 by marker count ('Photo credit', 'Image credit', 'Photo by', 'Reprinted', 'From the book', 'Recipe from'); 'dapted from' on 2 pages: crockpot-apple-and-cinnamon-rice-pudding says a recipe from a sister-in-law, the other page was not read.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > :is(h2,h3,h4):-soup-contains('ngredient'):not(:-soup-contains('Favourite')) ~ p:not(div.entry-content > :is(h2,h3,h4):-soup-contains('ngredient') ~ :is(h2,h3,h4) ~ p), div.entry-content > :is(h2,h3,h4):-soup-contains('ngredient'):not(:-soup-contains('Favourite')) ~ ul:not(div.entry-content > :is(h2,h3,h4):-soup-contains('ngredient') ~ :is(h2,h3,h4) ~ ul) > li",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "skip": "^(We have included|These ingredients|Why not|Read Next|Jump to Recipe|If you would|No products found)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > ol > li",
+   "div.entry-content > :is(h2,h3):-soup-contains('ow to') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-custom_time) .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

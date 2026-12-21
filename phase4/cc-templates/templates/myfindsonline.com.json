@@ -1,0 +1,59 @@
+{
+ "domain": "myfindsonline.com",
+ "version": 1,
+ "notes": "WordPress Genesis theme with the ZipList/Yummly recipe plugin card div[id^=yrecipe-container]; ingredients in ul#yrecipe-ingredients-list as li.ingredient rows and div.ingredient-label group headings; no JSON-LD; no author byline on any page (meta author only); recipeYield on 12 of 163 pages; no prep/cook/total time markers on 163 of 163 pages; 4 archive pages (/recipes/...) have no card.",
+ "ingredients": {
+  "scope": [
+   "ul#yrecipe-ingredients-list"
+  ],
+  "rows": "li.ingredient, div.ingredient-label",
+  "heading_regex": "^(?!\\d)([^:]{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "[id^=yrecipe-container] [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "[id^=yrecipe-container] [itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[id^=yrecipe-container] img[itemprop=image]",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "[id^=yrecipe-container] img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[id^=yrecipe-container] [itemprop=recipeYield]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".entry-categories a"
+   ],
+   "many": true
+  }
+ }
+}

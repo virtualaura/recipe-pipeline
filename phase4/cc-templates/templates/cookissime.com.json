@@ -1,0 +1,86 @@
+{
+ "domain": "cookissime.com",
+ "version": 1,
+ "notes": "WordPress (wpzoom cookely child), no JSON-LD on 144 of 144 pages. Recipe card is the sidebar div#racepis_cc (141 of 144 pages): meta paragraphs, a rating table, then ingredient ul/ol li, or p blocks with <br> lines and 'Name :' group headings; 11 pages wrap the list in div#ingredients. 3 pages have no racepis_cc and put the list inline in div.entry-content after an 'Ingrédients' paragraph. Method is div.entry-content. Placeholder featured image 2019/07/467x167 on some pages.",
+ "ingredients": {
+  "scope": [
+   "div#racepis_cc",
+   "div.entry-content"
+  ],
+  "rows": "table.rw-rating-table ~ ul > li, table.rw-rating-table ~ ol > li, table.rw-rating-table ~ p, table.rw-rating-table ~ div li, table.rw-rating-table ~ div p, table.rw-rating-table ~ div.ingredients-single:not(:has(p)), p:-soup-contains('Ingrédients') + ul > li, p:-soup-contains('Ingrédients') + p + ul > li",
+  "headings": "table.rw-rating-table ~ h2, table.rw-rating-table ~ h3, table.rw-rating-table ~ h4",
+  "split_br": true,
+  "skip": "(?i)^\\s*(?:ingr[ée]dients?(?: de la recette| pour \\d+ personnes?)?\\s*:?|(?:recette )?pour \\d+(?:\\s*à\\s*\\d+)? personnes?\\s*:?|pr[ée]paration\\s*:.*|temps de [a-zé]+\\s*:.*|\\W*)\\s*$",
+  "heading_regex": "^\\s*(?!(?i:ingr[ée]dients?|recette pour|pour \\d))([^:]{2,80}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumb img.wp-post-image:not([src*='467x167'])",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumb img.wp-post-image:not([src*='467x167'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "#racepis_cc > p.wp-block-paragraph:first-of-type"
+   ],
+   "drop": "(?i)personne|pr[ée]paration|cuisson|ingr[ée]dient|\\d|^.{50,}$"
+  },
+  "servings": {
+   "css": [
+    "#racepis_cc p:-soup-contains('personne')",
+    "div.entry-content p:-soup-contains('personnes')"
+   ],
+   "strip": "\\s*:\\s*$",
+   "drop": "^.{80,}$"
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:-soup-contains('©')",
+    "div.entry-content p:-soup-contains('rédit photo')"
+   ],
+   "strip": "^\\s*(?:©|Crédit photo\\s*:)\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "#racepis_cc p:-soup-contains('Préparation')"
+   ],
+   "strip": "^.*?Préparation\\s*:?\\s*|\\s*(?:et|,|\\|)?\\s*Cuisson.*$"
+  },
+  "cook_time": {
+   "css": [
+    "#racepis_cc p:-soup-contains('Cuisson')"
+   ],
+   "strip": "^.*?Cuisson\\s*:?\\s*"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('extraite du Livre')"
+   ],
+   "strip": "^.*?extraite du (?=Livre)|\\s+par\\s.*$"
+  }
+ }
+}

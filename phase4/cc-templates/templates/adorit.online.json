@@ -1,0 +1,79 @@
+{
+ "domain": "adorit.online",
+ "version": 3,
+ "notes": "Static recipe-detail pages (article.recipe-detail). Ingredients are li[itemprop=recipeIngredient] in section.ingredients, names only, no amounts. Meta line in section.recipe-meta (Preparation, Total, Servings). Photo img.recipe-image in header. Author shown only in meta[name=author].",
+ "ingredients": {
+  "scope": [
+   "article.recipe-detail section.ingredients"
+  ],
+  "rows": "li[itemprop='recipeIngredient']"
+ },
+ "method": {
+  "css": [
+   "article.recipe-detail section.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop='name']",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ld:author.name"
+   ],
+   "many": true,
+   "strip": "\\s+-\\s+Thermomix Advisor.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop='recipeYield']"
+   ],
+   "strip": "^\\W*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.recipe-meta span:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\W*Preparation:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "section.recipe-meta span:-soup-contains('Total')"
+   ],
+   "strip": "^\\W*Total:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image[itemprop='image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image[itemprop='image']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

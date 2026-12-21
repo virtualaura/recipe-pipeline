@@ -1,0 +1,67 @@
+{
+ "domain": "servings.org",
+ "version": 1,
+ "notes": "Community Servings recipe pages: no JSON-LD on 174 pages; title in div.recipe-ttl h2; recipe card in div.description-container > div.table > div.row > div.col with h3 'Ingredients (serves N)', group headings as a p directly before a ul, rows as ul > li (ol > li or one p split at br on a few pages), then hr and h3 'Preparation' with ol steps. Photo is the only img in the 'About recipe' row. 1 of 174 pages (meal-delivery) is not a recipe. No visible author byline; meta author is a site account.",
+ "ingredients": {
+  "scope": [
+   "div.description-container div.col:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul:not(h3:is(:-soup-contains('Preparation'), :-soup-contains('Directions'), :-soup-contains('Instructions')) ~ ul) > li, ol:not(hr ~ ol):not(h3:not(:-soup-contains('Ingredients')) ~ ol) > li,p:not(hr ~ p):not(h3:not(:-soup-contains('Ingredients')) ~ p):not(:has(+ ul)):not(:has(+ h4)):not(:-soup-contains('per serving'))",
+  "headings": "p:not(hr ~ p):has(+ ul), h4:not(hr ~ h4)",
+  "skip": "^\\*\\*\\s*Contains\\b",
+  "split_br": true,
+  "row_strip": "^[•·\\-]\\s*",
+  "heading_regex": "^([^\\d½¼¾⅓⅔⅛][^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.description-container div.col:has(> h3:-soup-contains('Ingredients')) > h3:not(:-soup-contains('Ingredients')) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-ttl h2",
+    "div.title-row h2"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.description-container div.col > h3:-soup-contains('Ingredients')"
+   ],
+   "strip": "^.*?\\((?:serves|makes|yields?)?\\s*|\\)\\s*$|^Ingredients\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.description-container:has(h3:-soup-contains('About recipe')) div.col img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.description-container:has(h3:-soup-contains('About recipe')) div.col img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.description-container div.col:has(> h3:-soup-contains('About recipe')) p:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photo[^:]*?\\bby\\s+|^Photo(?:graph)?\\s*(?:credit)?\\s*[:\\-]\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.description-container div.col:has(> h3:-soup-contains('About recipe')) p:is(:-soup-contains('Adapted from'), :-soup-contains('adapted from'), :-soup-contains('Recipe by'), :-soup-contains('Recipe from'), :-soup-contains('ecipe courtesy'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|Recipe by|Recipe from|[Rr]ecipe courtesy of)\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  }
+ }
+}

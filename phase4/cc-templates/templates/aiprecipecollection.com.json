@@ -1,0 +1,86 @@
+{
+ "domain": "aiprecipecollection.com",
+ "version": 1,
+ "notes": "Mediavine Create card (section.mv-create-card) on 68 of 70 pages; 2 pages have no card (lovebird-aip-cereal-review-recipe-round-up, milk-options-for-the-aip) and give no rows. Ingredient groups in div.mv-create-ingredient-group with div.mv-create-ingredient-group-header on 25 of 70 pages; the heading is the header child other than the 'Toggle ingredient group' button. Author: a post line '♥ RECIPE (& IMAGES) BY: <name>' (62 of 68 card pages carry an IMAGE(S) BY line) names the contributor; fallback is the card copyright line '© AIPRecipeCollection.com'. Meta author Gail Shankland is not printed as author. No cuisine or category on 70 of 70 pages.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li",
+  "headings": "div.mv-create-ingredient-group-header > :not(button)"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h1.mv-create-title-primary",
+    "section.mv-create-card h2.mv-create-title-primary"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('RECIPE'):-soup-contains('BY:'):not(:has(section, div, p))",
+    "section.mv-create-card div.mv-create-copy"
+   ],
+   "strip": "^.*?BY:\\s*(?:AIP Recipe Collection Group Member\\s+)?|\\s*♥.*$|^\\s*(?:©|Copyright)\\s*"
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "p:-soup-contains('RECIPE'):-soup-contains('IMAGE'):-soup-contains('BY:'):not(:has(section, div, p))"
+   ],
+   "strip": "^.*?BY:\\s*(?:AIP Recipe Collection Group Member\\s+)?|\\s*♥.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

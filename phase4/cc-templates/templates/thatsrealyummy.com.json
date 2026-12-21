@@ -1,0 +1,93 @@
+{
+ "domain": "thatsrealyummy.com",
+ "version": 1,
+ "notes": "Two recipe card plugins: EasyRecipe (div.easyrecipe, 87 of 115 pages) and Meal Planner Pro (div#mpprecipe-container, 28 of 115). EasyRecipe group headings are li.ingredient rows wrapped in strong. Card photo is img[itemprop=image] in EasyRecipe (81 pages) or div.mpp-topright img (28); 4 EasyRecipe pages have no card photo; there the post hero (div.mosaic-backdrop img, 1 per page) is used. Visible author only on 2 pages (div.ERSAuthor 'Author: Amanda'); meta author elsewhere is not shown.",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe",
+   "div#mpprecipe-container"
+  ],
+  "rows": "li.ingredient",
+  "headings": "li.ingredient:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe li.instruction",
+   "div#mpprecipe-container li.instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe .ERSAuthor"
+   ],
+   "strip": "^\\s*Author:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeYield]",
+    "div#mpprecipe-container [itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.easyrecipe img[itemprop=image]",
+    "div#mpprecipe-container div.mpp-topright img",
+    "div.mosaic-block div.mosaic-backdrop img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.easyrecipe img[itemprop=image]",
+    "div#mpprecipe-container div.mpp-topright img",
+    "div.mosaic-block div.mosaic-backdrop img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe [itemprop=prepTime]",
+    "div#mpprecipe-container [itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe [itemprop=cookTime]",
+    "div#mpprecipe-container [itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe [itemprop=totalTime]",
+    "div#mpprecipe-container [itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeCategory]",
+    "div#mpprecipe-container [itemprop=recipeCategory]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeCuisine]",
+    "div#mpprecipe-container [itemprop=recipeCuisine]"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

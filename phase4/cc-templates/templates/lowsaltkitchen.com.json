@@ -1,0 +1,60 @@
+{
+ "domain": "lowsaltkitchen.com",
+ "version": 1,
+ "notes": "Webflow site, 62 recipe pages, no recipe plugin. The recipe card renders twice: a screen copy and a print copy (class .print). Ingredients are li rows in div.ingredients-list inside the div.ingredients-block.top-pad whose div.block-title is Ingredients; a second block titled Tools lists equipment and is excluded. Group headings are li rows ending in a colon (risotto page: Vegetable Prep:, Risotto:). Yield, Prep Time, Marinate Time, Cook Time sit in div.ingredients-block.top as label + div.recipe-stuff. Author shown as 'By Mckenzie Ellis' on 62 of 62 pages. Recipe photo only in og:image; no image credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-block.top-pad:not(.print):has(> div.block-title:-soup-contains('Ingredients')) div.ingredients-list"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*([^\\d][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-contain:not(.print)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.h1-product.recipes-page",
+    "h1.h1-product"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-div.recipe h2.recipe-h2:not(.print)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.ingredients-block.top > div:has(div.important-fact-bold:-soup-contains('Yield')) div.recipe-stuff"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.ingredients-block.top > div:has(div.important-fact-bold:-soup-contains('Prep Time')) div.recipe-stuff"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.ingredients-block.top > div:has(div.important-fact-bold:-soup-contains('Cook Time')) div.recipe-stuff"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.ingredients-block.top > div:has(div.important-fact-bold:-soup-contains('Marinate Time')) div.recipe-stuff"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

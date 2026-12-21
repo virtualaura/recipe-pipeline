@@ -1,0 +1,80 @@
+{
+ "domain": "britishasparagus.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, 94 pages. article.recipe-details holds h2 title, one p with Serves/Prep/Cooking Time as text after strong labels, div.ingredients with ul li rows, h3 What to Do and method p. img.recipe-image on 74 of 94 pages by count; 20 pages show no recipe photo.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-details div.ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*((?:[Ff]or|[Tt]o)\\s[^:,\\d]{2,40}?|[^:,\\d]{2,40}(?=:))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.recipe-details > h3 ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-details > h2"
+   ],
+   "strip": "\\s*\\(By\\s[^)]*\\)\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "article.recipe-details > h2:-soup-contains('(By ')"
+   ],
+   "strip": "^.*\\(By\\s+|(?:['’]s)?\\)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe-details > p:-soup-contains('Serves:')"
+   ],
+   "strip": "^\\s*Serves:\\s*|\\s*Prep:[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe-details > p:-soup-contains('Prep:')"
+   ],
+   "strip": "^[\\s\\S]*Prep:\\s*|\\s*Cooking Time:[\\s\\S]*$",
+   "drop": "^\\s*(?:0\\s*)?(?:minutes)?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe-details > p:-soup-contains('Cooking Time:')"
+   ],
+   "strip": "^[\\s\\S]*Cooking Time:\\s*",
+   "drop": "^\\s*(?:0\\s*)?(?:minutes)?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-chips > *"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

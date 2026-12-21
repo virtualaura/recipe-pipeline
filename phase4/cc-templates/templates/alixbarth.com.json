@@ -1,0 +1,92 @@
+{
+ "domain": "alixbarth.com",
+ "version": 1,
+ "notes": "Cooked plugin in a Divi theme. Each page repeats the ingredient and direction blocks inside div.cooked-fsm, so scope and method use the direct children of div.entry-content (without this every row appears twice). 86 of 87 pages have rows; lemon-poppyseed-muffins-2-ways has an empty recipe card. 87 of 87 pages print 'Default (1 Serving)' in the servings changer. Prep, cook and total time elements on 1 of 87 pages. 'adapted from' on 5 of 87 pages. No photo credit, book or reprint marker on 87 of 87 pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings"
+   ],
+   "strip": "^Yields\\s*|\\s*Quarter \\(.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.et_post_meta_wrapper > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category"
+   ],
+   "strip": "^Category\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "article :-soup-contains-own('adapted from')"
+   ],
+   "strip": "^.*?adapted from\\s+|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "domain": "rootsfoodgroup.com",
+ "version": 1,
+ "notes": "Webflow blog, no JSON-LD. Recipe sits in div#content.w-richtext after an h3 'Ingredients'; rows are ul > li or p lines until the next h3 (Directions/Instructions); about 32 of 116 pages put all ingredients in one p split by br; one page marks Directions with a p, not an h3. No JSON-LD; 'Written by' on 116 of 116; no photo credit text on 116 of 116; servings text on 4 of 116 only (in tables or a group heading), so servings is not captured.",
+ "ingredients": {
+  "scope": [
+   "div.w-richtext"
+  ],
+  "rows": ":is(h3:-soup-contains('Ingredient') ~ ul:not(h3:-soup-contains('Ingredient') ~ h3 ~ ul) > li, h3:-soup-contains('Ingredient') ~ p:not(h3:-soup-contains('Ingredient') ~ h3 ~ p, h3:-soup-contains('Ingredient') ~ p:-soup-contains('Directions'), h3:-soup-contains('Ingredient') ~ p:-soup-contains('Directions') ~ p))",
+  "split_br": true,
+  "row_strip": "^[•·\\-–]\\s*",
+  "headings": "h3:-soup-contains('Ingredient') ~ h4:not(h3:-soup-contains('Ingredient') ~ h3 ~ h4)"
+ },
+ "method": {
+  "css": [
+   "div.w-richtext h3:-soup-contains('Ingredient') ~ h3 ~ :is(ol, ul, p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blog-header"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.div-block-2678"
+   ],
+   "strip": "^Written by:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

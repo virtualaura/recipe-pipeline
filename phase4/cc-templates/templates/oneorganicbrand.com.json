@@ -1,0 +1,65 @@
+{
+ "domain": "oneorganicbrand.com",
+ "version": 1,
+ "notes": "Elementor WordPress site, no JSON-LD (67 of 67 pages). h1 is the constant 'RECIPES'; the recipe title is the theme post-title widget. The recipe card is div.elementor-element-492aa1dd (67 of 67 pages): clock icon + time link, servings icon + 'Makes N servings' link, an 'Ingredients' h4, one or more ul.wp-block-list with group headings in p or h4 (e.g. 'Strawberry Foam', 'Vanilla Pudding'), then a 'Directions' heading and ol steps. Contributor recipes print 'Recipe and photo by NAME' or 'Recipe by NAME' in the card (16 of 67 'Recipe and photo by', 2 'Recipe by'). Hero photo is img.attachment-full.size-full; related-post thumbnails sit outside the card.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-492aa1dd div.elementor-widget-container"
+  ],
+  "rows": "ul li",
+  "headings": "p:not(:has(img)):not(:-soup-contains('Recipe and photo by')):not(:-soup-contains('Recipe by')), h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-492aa1dd ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".elementor-widget-theme-post-title .elementor-heading-title",
+    ".elementor-widget-theme-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-element-492aa1dd p:-soup-contains('Recipe and photo by')",
+    "div.elementor-element-492aa1dd p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe (?:and photo )?by\\s+|\\s*(?:[/|]\\s*IG.*|on TikTok.*)$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.elementor-element-492aa1dd p:-soup-contains('Recipe and photo by')"
+   ],
+   "strip": "^.*?Recipe and photo by\\s+|\\s*(?:[/|]\\s*IG.*|on TikTok.*)$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.attachment-full.size-full"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.attachment-full.size-full"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-492aa1dd img[src*='servings'] + a"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.elementor-element-492aa1dd img[src*='clock'] + a"
+   ],
+   "drop": "(?i)(?:prep|cook|bake|chill)\\s*time"
+  }
+ }
+}

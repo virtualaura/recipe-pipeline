@@ -1,0 +1,101 @@
+{
+ "domain": "cleanfoodcrush.com",
+ "version": 1,
+ "notes": "cleanfoodcrush.com: WP Recipe Maker (WPRM) card on 115 of 115 pages, adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient inside div.wprm-recipe-ingredients-container (the post body repeats the list in plain ul/li, not used). Group headings .wprm-recipe-group-name on some pages ('For Air fryer:'). Author printed as p.entry-author 'By Rachel Maser'; no .wprm-recipe-author. Image: featured img.wp-post-image in the post body; .wprm-recipe-image img on the card. Times in span.wprm-recipe-details.wprm-recipe-<prep|cook|custom|total>_time; custom time is labelled Marinate/Freeze Time and is mapped to additional_time. No course, cuisine or image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   ".zrdn-block-wrap.zrdn-ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul.zrdn-ingredients-list li",
+  "headings": ".wprm-recipe-group-name, .zrdn-subtitle",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "[class*=zrdn-instruction] li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    ".zrdn-element_recipe_title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.entry-author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    ".zrdn-element_yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ],
+   "drop": "^0+\\s*minutes?$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ],
+   "drop": "^0+\\s*minutes?$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-custom_time"
+   ],
+   "drop": "^0+\\s*minutes?$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ],
+   "drop": "^0+\\s*minutes?$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "span.zrdn-element_category"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.featured-image img.wp-post-image",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.featured-image img.wp-post-image",
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

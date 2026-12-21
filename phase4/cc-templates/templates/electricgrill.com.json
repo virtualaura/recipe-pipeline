@@ -1,0 +1,70 @@
+{
+ "domain": "electricgrill.com",
+ "version": 1,
+ "notes": "Custom Tailwind site, 90 recipe pages. Ingredients in div.md:col-span-2 as li > span (first span is an empty checkbox), one ul on 90 of 90 pages. Group headings are plain rows ending in a colon on 2 of 90 pages (grilled-whole-fish-summer, searing-vs-smoking-chicken). Stat bar div.border-y holds Prep, Cook, Total, Servings, Difficulty. No byline on the page: the name The ElectricGrill Editorial Team is only in meta author and a footer link, 'Written by' on 0 of 90 pages. Hero photo in article figure, captioned 'AI-generated image for illustration', with no credit named.",
+ "ingredients": {
+  "scope": [
+   "article div.md\\:col-span-2"
+  ],
+  "rows": "ul li > span:last-child",
+  "heading_regex": "^(For [^:]+):$"
+ },
+ "method": {
+  "css": [
+   "article div.md\\:col-span-3 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article figure img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article figure img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article div.border-y > div:has(> div:first-child:-soup-contains('Servings')) > div:nth-of-type(2)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "article div.border-y > div:has(> div:first-child:-soup-contains('Prep')) > div:nth-of-type(2)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "article div.border-y > div:has(> div:first-child:-soup-contains('Cook')) > div:nth-of-type(2)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "article div.border-y > div:has(> div:first-child:-soup-contains('Total')) > div:nth-of-type(2)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "article > p:-soup-contains('Recipe ·')"
+   ],
+   "strip": "^Recipe\\s*·\\s*"
+  }
+ }
+}

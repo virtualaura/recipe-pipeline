@@ -1,0 +1,73 @@
+{
+ "domain": "olivieri.ca",
+ "version": 1,
+ "notes": "Custom WordPress recipe post type. Ingredients are li in ul.ingredients-list inside div.recipe-ingredients (one list, no group headings on 5 of 5 probed pages). Method is div.step-content blocks. div.recipe-info holds servings (img comensales icon) and cooking time in minutes (img tiempo_cocina icon), alt text varies. Main photo img#imagen_visor. No author, image credit or source printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul.ingredients-list li"
+ },
+ "method": {
+  "css": [
+   "div.step-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img#imagen_visor",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img#imagen_visor"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info > *:has(img[src*='comensales']) span",
+    "div.recipe-info > *:has(img[src*='comensales'])"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info > *:has(img[src*='tiempo_cocina']) span",
+    "div.recipe-info > *:has(img[src*='tiempo_cocina'])"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "ul.recipe-tags li:is(:-soup-contains('Dinner'), :-soup-contains('Lunch'), :-soup-contains('Appetizer'), :-soup-contains('Breakfast'), :-soup-contains('Dessert'), :-soup-contains('Side'), :-soup-contains('Snack'))"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

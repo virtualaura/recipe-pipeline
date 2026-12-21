@@ -1,0 +1,86 @@
+{
+ "domain": "aturtleslifeforme.com",
+ "version": 1,
+ "notes": "Two card layouts: Mediavine Create card (section.mv-create-card, 26 of 85 pages) and WPRM fallback card (div.wprm-fallback-recipe, 50 of 85; one page has both, the mv-create card is taken first). 10 pages have neither card: plain posts with loose <p> ingredients or no recipe. Group headings are h3 in the mv-create list on some pages, otherwise list rows ending in ':' ('For the Brownie layer:', 'Arepas:'). Byline 'Author Katie' on every page; mv-create card also prints '© A Turtle's Life for Me'.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.wprm-fallback-recipe-ingredients",
+   "div.entry-content:not(:has(.mv-create-card, .wprm-fallback-recipe)):has(> p:-soup-contains('Ingredients:'))"
+  ],
+  "rows": "div.mv-create-ingredients li, div.wprm-fallback-recipe-ingredients li, div.wprm-fallback-recipe-ingredients > h4:not(:has(+ ul)), div.entry-content > p:-soup-contains('Ingredients:') ~ p:not(:is(p,h2,h3,h4):is(:-soup-contains('Directions:'),:-soup-contains('Instructions:')) ~ p):not(:-soup-contains('Directions:')):not(:-soup-contains('Instructions:')), div.entry-content > p:-soup-contains('Ingredients:') ~ ul:not(:is(p,h2,h3,h4):is(:-soup-contains('Directions:'),:-soup-contains('Instructions:')) ~ ul) li",
+  "split_br": true,
+  "headings": "h3, div.wprm-fallback-recipe-ingredients > h4:has(+ ul)",
+  "heading_regex": "^(.{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions",
+   "div.wprm-fallback-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h1.mv-create-title",
+    "section.mv-create-card h2.mv-create-title",
+    "h2.wprm-fallback-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.byline a, div.mv-create-copy"
+   ],
+   "strip": "^©\\s*",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "img.wprm-fallback-recipe-image",
+    "div.entry-content:not(:has(.mv-create-card, .wprm-fallback-recipe)):has(> p:-soup-contains('Ingredients:')) > p img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "img.wprm-fallback-recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

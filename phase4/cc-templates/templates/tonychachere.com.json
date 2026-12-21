@@ -1,0 +1,73 @@
+{
+ "domain": "tonychachere.com",
+ "version": 1,
+ "notes": "Custom theme, no JSON-LD. All 901 pages carry ul.ingredient-list with li > span.ingredient-label rows plus a trailing li.clear 'Clear' row; 125 pages have bold strong-only rows that are group headings ('Cajun Sauce:'). Header div.recipe-header has div.item blocks (h4 label + p value) for Prep Time, Cook Time, Servings. Photo is img.recipe-image. No author shown.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredient-list"
+  ],
+  "rows": "li > span.ingredient-label:not(:has(strong))",
+  "headings": "li > span.ingredient-label:has(strong)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header div.item:has(> h4:-soup-contains('Serv')) > p",
+    "div.recipe-header div.item:has(> h4:-soup-contains('Yield')) > p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-header div.item:has(> h4:-soup-contains('Prep')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-header div.item:has(> h4:-soup-contains('Cook')) > p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header div.item:has(> h4:-soup-contains('Total')) > p"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "p.recipe-breadcrumb"
+   ],
+   "strip": "^Recipes\\s*>\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "domain": "fiorfiore-italianfood.com",
+ "version": 1,
+ "notes": "Bootstrap theme with no JSON-LD. Hero photo is a CSS background on the first child of div#recipe-N. Ingredients are the first column of div.row.mb-auto, method the second. The markers Author, Written by, Posted by, Recipe by, Photo by and Credit occur on 0 of 92 pages. The hero photo has no img element on the pages read, so no image alt. 90 of 92 pages give a recipe, 2 give no rows. Servings printed in the ingredient heading on 81 of 90 recipe pages. Prep time label varies: 'Preparation Time', 'Preparation time', 'Temps de préparation'; some values print no unit. The marker 'For the ' occurs on 1 of 92 pages, a list row used as a group heading (lasagne-carciofi-e-formaggi).",
+ "ingredients": {
+  "scope": [
+   "div.d-print-none div.row.mb-auto > div.col-12.col-sm-6:has(> h5:-soup-contains('Ingredients'))",
+   "div.d-print-none div.d-flex.flex-column.h-100 > div.row.mb-auto > div:first-child"
+  ],
+  "rows": "ul li",
+  "heading_regex": "^([^:\\d][^:]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.d-print-none div.d-flex.flex-column.h-100 > div.row.mb-auto > div:nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.d-print-none span.font-bebas.display-3",
+    "div.d-print-block h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[id^='recipe-'] > div[style*='background']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(['\"]?|['\"]?\\).*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.d-print-none div.row.mb-auto h5:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*|\\)?\\s*:?\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.d-print-none div.d-flex.flex-column.h-100 > div.row:not(.mb-auto):not(:first-child) h5:-soup-contains(':')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.d-print-none div.pb-5 > a:nth-of-type(3)"
+   ]
+  }
+ }
+}

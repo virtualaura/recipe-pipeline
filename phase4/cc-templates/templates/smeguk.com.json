@@ -1,0 +1,73 @@
+{
+ "domain": "smeguk.com",
+ "version": 1,
+ "notes": "Smeg UK recipe pages (179 saved). Ingredients are li rows (span.ingredientKey + span.ingredientDescription) in div.recipe_ingredientsList ul; 7 pages have an empty list. Summary boxes carry 'Cooking time', 'Number of person', 'Course' and on 18 pages 'Chef:'. Hero photo in section.cmp_heroBanner img.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_ingredientsList ul"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "section.component:not(.cmp_heroBanner) div.textBlock"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.cmp_heroBanner h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe_summary-box:has(> :first-child:-soup-contains('Chef')) ul.tagList"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_summary-box:-soup-contains('Number of person')"
+   ],
+   "strip": "^\\s*Number of person\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_summary-box:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe_summary-box:has(> :first-child:-soup-contains('Course')) ul.tagList li"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "section.cmp_heroBanner img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.cmp_heroBanner img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

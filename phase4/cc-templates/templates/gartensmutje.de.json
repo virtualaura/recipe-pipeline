@@ -1,0 +1,52 @@
+{
+ "domain": "gartensmutje.de",
+ "version": 1,
+ "notes": "WordPress Virtue theme, no JSON-LD. Ingredients are one Gutenberg table (figure.wp-block-table) in div.entry-content, one tr per ingredient (amount | food); 124 of 125 pages have the table, kulinarischer-kalender has none. Group headings are h5 elements directly before each table (pork-pie: 3). No byline; author David from meta author, the footer widget says 'Ich bin David'. No servings in div.entry-content (the only 'Portionen' hit, kake-soba, is an ingredient amount). No figcaption or photo credit on 125 of 125 pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "figure.wp-block-table tr",
+  "headings": ":is(h5,h6):has(+ figure.wp-block-table)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > figure.wp-block-table ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure.wp-block-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

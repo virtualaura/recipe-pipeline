@@ -1,0 +1,53 @@
+{
+ "domain": "extraingredient.com",
+ "version": 1,
+ "notes": "Custom CMS (Atlantic Webworks), no JSON-LD on 163 of 163 pages. div.ingredients-container holds intro paragraph, the method ol, and ingredient ul lists under h6 headings, in pasted PDF markup (nested div.page/layoutArea). Photo in div.owl-theme-recipes img. Servings in h2#spotlight-image-caption ('SERVES ...'). No author, times or credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-container"
+  ],
+  "rows": "ul > li, h6 ~ p",
+  "headings": "h6",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-container ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.body-container h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.owl-theme-recipes img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.owl-theme-recipes img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredients-container h2#spotlight-image-caption"
+   ],
+   "strip": "(?i)^\\s*(?:SERVES|MAKES|YIELDS?)\\s*:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

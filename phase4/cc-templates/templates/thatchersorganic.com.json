@@ -1,0 +1,72 @@
+{
+ "domain": "thatchersorganic.com",
+ "version": 1,
+ "notes": "Rank Math recipe snippet inside div#rank-math-rich-snippet-wrapper; ingredients are the ul after the p 'Recipe Ingredients:', method the ul after 'Recipe Instructions:'. 59 of 64 pages carry the card; 5 are listings/blog posts with no card. One ingredient list per page, no group headings. 'Cuisine:' and 'Cooking Time:' on 0 of 64 pages; no image credit seen. Author 'Kynda' in the Elementor byline on 59 of 59 recipe pages. ginger-all-the-way-cocktail prints a sub-recipe (Gingersnap Syrup) inside a method step, not captured.",
+ "ingredients": {
+  "scope": [
+   "div.rank-math-review-data > p:-soup-contains('Recipe Ingredients') + ul"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.rank-math-review-data > p:-soup-contains('Recipe Instructions') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-element-3641cb5 p span a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.rank-math-review-data > p:-soup-contains('Recipe Yield')"
+   ],
+   "strip": "^Recipe Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.rank-math-review-data > p:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^Preparation Time:\\s*"
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.rank-math-review-data > p:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.rank-math-review-data > p:-soup-contains('Type:')"
+   ],
+   "strip": "^Type:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "html:has(div.rank-math-review-data p:-soup-contains('Recipe Ingredients')) meta[property='og:image']",
+    "div.rank-math-review-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

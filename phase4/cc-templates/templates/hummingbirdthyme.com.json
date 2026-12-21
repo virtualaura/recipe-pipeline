@@ -1,0 +1,93 @@
+{
+ "domain": "hummingbirdthyme.com",
+ "version": 1,
+ "notes": "Two recipe cards: Tasty Recipes (div.tasty-recipes-ingredients-body on 168 of 406 pages) and Simmer (div.simmer-recipe-ingredients on 96 of 406 pages). 142 pages have neither card (about, listings). Group headings are h4 inside the ingredient container on both cards. Tasty card has its own photo in div.tasty-recipes-image; Simmer card has an img inside div.simmer-embedded-recipe.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients-body",
+   "div.simmer-recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4, p:has(> strong:only-child)"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div.simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.tasty-recipes-title",
+    "h1.simmer-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.tasty-recipes-author-name",
+    "div.simmer-embedded-recipe span[itemprop=author]",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield",
+    "div.simmer-embedded-recipe span[itemprop=recipeYield]"
+   ],
+   "strip": "\\s*\\d*\\s*x$"
+  },
+  "image_url": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "div.simmer-embedded-recipe img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "div.simmer-embedded-recipe img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.tasty-recipes-prep-time",
+    "ul.simmer-recipe-timing li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.tasty-recipes-cook-time",
+    "ul.simmer-recipe-timing li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time",
+    "ul.simmer-recipe-timing li:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.tasty-recipes-category",
+    "div.simmer-embedded-recipe span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.tasty-recipes-cuisine"
+   ]
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "domain": "slimandfitsolutions.ca",
+ "version": 1,
+ "notes": "Elementor posts, no JSON-LD, no recipe plugin. Ingredients are free text in elementor text-editor widgets in three layouts: h2.small Ingredients + p with br lines in one widget; p>strong Ingredients + ul lists (with p>strong group headings) in one widget; or an h4 Ingredients heading widget in its own container followed by the next container's text-editor (p with br or ul).",
+ "ingredients": {
+  "scope": [
+   "body"
+  ],
+  "rows": ":is(h2, h3, h4, h5, p:has(> strong:-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ p:not(:has(> strong:only-child)):not(:is(:is(h2, h3, h4, h5):is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method')), p:has(> strong:-soup-contains('Instructions'))) ~ *):not(:is(:is(h2, h3, h4, h5):is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method')), p:has(> strong:-soup-contains('Instructions')))), :is(h2, h3, h4, h5, p:has(> strong:-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ ul:not(:is(:is(h2, h3, h4, h5):is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method')), p:has(> strong:-soup-contains('Instructions'))) ~ *) > li, div.e-parent:has(div.elementor-widget-heading :is(h2, h3, h4, h5):-soup-contains('Ingredients')) + div.e-parent div.elementor-widget-text-editor div.elementor-widget-container > p, div.e-parent:has(div.elementor-widget-heading :is(h2, h3, h4, h5):-soup-contains('Ingredients')) + div.e-parent div.elementor-widget-text-editor ul > li, div:has(> h2:-soup-contains('Ingredients')) ~ table tr",
+  "headings": ":is(h2, h3, h4, h5, p:has(> strong:-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ :is(p:has(> strong:only-child), h3, h4, h5, h6):not(:-soup-contains('Ingredients')):not(:is(:is(h2, h3, h4, h5):is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method')), p:has(> strong:-soup-contains('Instructions'))) ~ *):not(:is(:is(h2, h3, h4, h5):is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method')), p:has(> strong:-soup-contains('Instructions'))))",
+  "split_br": true,
+  "skip": "^(?:\\(?for \\d+ servings?\\)?|[.\\s]*)$",
+  "row_strip": "^✅\\s*"
+ },
+ "method": {
+  "css": [
+   ":is(:is(h2, h3, h4, h5):is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method')), p:has(> strong:-soup-contains('Instructions'))) ~ :is(p, ol), div.e-parent:has(div.elementor-widget-heading :is(h2, h3, h4, h5):is(:-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method'))) + div.e-parent div.elementor-widget-text-editor, div.block.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.xpro-post-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:has(> strong:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings\\s*:?\\s*"
+  },
+  "recipe_book": {
+   "css": [
+    "h6:-soup-contains('Source:')",
+    "p:has(> strong:-soup-contains('Source'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:principles (?:from|in)\\s+|Source(?: inspiration)?:\\s*(?![\\s\\S]*principles))|\\s+by\\s+[\\s\\S]*$|®|📖\\s*"
+  }
+ }
+}

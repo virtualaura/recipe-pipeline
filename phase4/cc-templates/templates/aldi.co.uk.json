@@ -1,0 +1,70 @@
+{
+ "domain": "aldi.co.uk",
+ "version": 3,
+ "notes": "No JSON-LD on 1647 pages. Recipe body is div.base-rich-text blocks: h2 Recipe, intro p, 'Serves: | Prep time: | Cooking time:' p, a cuisine-or-persona | course p, then ingredient ul lists, then h2 Method + ol. Standard pages keep it all in one div (1383 pages with <h2>Ingredients</h2>); MOB and Cardiff Mum pages split it into separate divs. Group headings are further h2 ('From The Cupboard', 'For The Chocolate Custard:') or p>b ('Fresh fruit suggestions'). Author shown only as persona 'Cardiff Mum' (90 pages) or 'MOB' (90 /recipes/aldi-mob/ pages) in the info line. Hero photo is img.base-picture__img from dm.emea.cms.aldi.cx/is/image/. 84 pages without ingredient h2 include listings such as /recipes/budget.",
+ "ingredients": {
+  "scope": [
+   "div.base-rich-text:has(> h2:-soup-contains('Ingredients'))",
+   "body:has(div.base-rich-text > h2:-soup-contains('Method')):has(div.base-rich-text p:-soup-contains('Serves')) div.base-rich-text:has(> ul):not(:has(> h2:-soup-contains('Method'))):not(:has(> ol))"
+  ],
+  "rows": "ul:not(h2:-soup-contains('Method') ~ ul) > li, h2:-soup-contains('Ingredients') ~ p:not(:has(> b, > strong)):not(h2:-soup-contains('Method') ~ p)",
+  "skip": "^\\s*$|^\\s*ingredients\\s*:?\\s*$|\\b(?:piping nozzles?|piping bags?)\\b",
+  "heading_regex": "^((?:to\\s+)?serve(?:\\s+with)?)\\s*:?\\s*$",
+  "headings": "h2:not(:-soup-contains('Ingredients'):not(:-soup-contains('For'))):not(:-soup-contains('Method')):not(:-soup-contains('Recipe')):not(h2:-soup-contains('Method') ~ h2), p:has(> b, > strong):not(h2:-soup-contains('Method') ~ p), ul > li:-soup-contains-own('Serve with'):not(:-soup-contains-own('Serve with '))"
+ },
+ "method": {
+  "css": [
+   "div.base-rich-text:has(> h2:-soup-contains('Method')) > ol",
+   "div.base-rich-text:has(> h2:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.base-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.base-rich-text:has(> h2:-soup-contains('Recipe')) p:-soup-contains('Cardiff Mum')",
+    "div.base-rich-text:has(> h2:-soup-contains('Recipe')) p:-soup-contains('MOB')"
+   ],
+   "strip": "^.*?(?=Cardiff Mum|\\bMOB\\b)|(?:(?<=Cardiff Mum)|(?<=MOB)).*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.base-rich-text p:-soup-contains('Serves')",
+    "div.base-rich-text p:-soup-contains('Makes:')"
+   ],
+   "strip": "^.*?(?:Serves|Makes):?\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.base-rich-text p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep time:?\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.base-rich-text p:-soup-contains('Cooking time')",
+    "div.base-rich-text p:-soup-contains('Bake Time')"
+   ],
+   "strip": "^.*?(?:Cooking time|Bake Time):?\\s*|\\s*\\|.*$"
+  },
+  "image_url": {
+   "css": [
+    "img.base-picture__img[src*='/is/image/']",
+    "img.base-picture__img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

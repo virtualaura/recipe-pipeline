@@ -1,0 +1,66 @@
+{
+ "domain": "letastingroom.com",
+ "version": 1,
+ "notes": "WordPress blog; no JSON-LD on 98 of 98 pages. Recipes are free-form p paragraphs in div.entry-content; ingredient paragraphs are mixed with prose and method paragraphs, so rows are every p with prose dropped by regex. Author appears only in meta author; 'by Cathy' on 0 of 98 pages, so author_name is declared not shown. 'Photo by' and 'photo credit' on 0 of 98 pages; the radish salad page prints 'Thanks to philippe collard for the image.'",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:not(.wp-caption-text):not(p:-soup-contains('Notes:') ~ p), li:not(p:-soup-contains('Notes:') ~ * li)",
+  "split_br": true,
+  "skip": "^(?!\\d|[A-Z][a-z]+ [–-] ).{140,}$|^\\*|^(?:What|Thanks)\\b|^\\d+\\s+(?:I|You|To|The|This|If|It)\\b|^\\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*,? \\d{4}$|^\\d+ (?:maybe|For)\\b|^Bon app|^(?:Method|Notes?|Tips?|Cheers|Enjoy|Et voila|Don’t|Try|Space|Sir|The mixture|Your|You have)\\b|^:$|^https?:|^(?!(?:And\\s+)?[Ff]or the\\b).{0,60}\\b(?:need|following):?\\s*$|^.{0,60}ingredients(?: are)?:?\\s*$|^(?:Add|Mix|Combine|Stir|Pour|Put|Cut|Bake|Fry|Cook|Heat|Serve|Remove|Place|Preheat|Pre-heat|Season|Bring|Transfer|Roast|Whisk|Beat|Brush|Blitz|Swirl|Garnish|Simmer|Melt|Drain|Sprinkle|Chop|Spread|Leave|Let|Take|Turn|Then|When|After|Once|Now|First|Finally|While|This|These|That|It|I|We|You can|You may|If|So|Check|Recipe|Tip|Peel|Be|Very|Packed|Meanwhile|Thread|Separate|Grate|Scatter|Sandwich|Massage|Drizzle|Toss|Wash|Dissolve|Boil|Pop|Allow|Keep|Use|Make|Rub|Sieve|Soak|Trim)\\b(?!.*\\b\\d+\\s*(?:g|ml|kg)\\b).*$|^Slice\\b(?! of\\b).*$",
+  "heading_regex": "^(?:(?:And\\s+)?[Ff]or\\s+|The ingredients for\\s+)(?!\\d|about\\b|around\\b)(?!.*\\bpeople\\b)([^.!?]{2,60}?)(?:\\s+you(?:'|’)ll need|\\s+you will need)?(?:\\s+the following)?\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title h1"
+   ],
+   "strip": "^(?:Recipes? from Le Tasting Room[’']s kitchen\\.?\\s*[-–—:]?\\s*)"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img.img-main",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('you will need'), :-soup-contains('you’ll need')):-soup-contains('people')"
+   ],
+   "strip": "^.*?\\b[Ff]or\\s+(?=\\d)|\\s*you(?: will|’ll|'ll) need.*$",
+   "drop": "^.{25,}$"
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:-soup-contains('for the image')"
+   ],
+   "strip": "^.*?[Tt]hanks to\\s+|\\s+for the image.*$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img.img-main"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('This recipe was inspired by')"
+   ],
+   "strip": "^.*?inspired by\\s+|\\s+which\\s.*$|\\s*\\.?\\s*$",
+   "many": true
+  }
+ }
+}

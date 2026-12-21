@@ -1,0 +1,74 @@
+{
+ "domain": "dodoni.com",
+ "version": 1,
+ "notes": "WordPress theme, no recipe plugin. Ingredients in div.recipe__ingredients as ul > li, with group headings as p/strong or h3.ingredients-title inside the block.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "li",
+  "headings": "p, h3:not(.ingredients-title), h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe__method",
+   "div.recipe__process"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-overview p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.sidebar-item:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.sidebar-item.prep-time"
+   ],
+   "strip": "^Preparation time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.sidebar-item.cook-time"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.image-banner span.recipe-category"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

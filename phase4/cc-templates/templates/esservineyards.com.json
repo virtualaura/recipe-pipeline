@@ -1,0 +1,50 @@
+{
+ "domain": "esservineyards.com",
+ "version": 1,
+ "notes": "101 static recipe pages, no JSON-LD, no plugin. Ingredients are li in one or more ul.ingredients inside article.container; group headings are p, h4 or h5 next to a ul.ingredients. Prose p can sit between lists, a p after the last list can be an ingredient (barbequed-oysters), and a ul.ingredients can follow the method (fillet-de-sole-marguery). Serves is printed in an h3 on 101 of 101 pages. No article.container img on 101 of 101 pages; only logos elsewhere. Author is in meta author only: no element text 'Peter Huwiler</' on 101 of 101 pages. Sources appear only in intro prose on a few pages, so recipe_source is not selected.",
+ "ingredients": {
+  "scope": [
+   "article.container"
+  ],
+  "rows": "ul.ingredients li, ul.ingredients + p:not(:has(+ ul.ingredients))",
+  "headings": "h3:-soup-contains('Ingredients') ~ p:has(+ ul.ingredients):not(:-soup-contains('.')):not(:-soup-contains('following')), ul.ingredients + h4, ul.ingredients + h5, h3:-soup-contains('Ingredients') + p, h3:-soup-contains('Ingredients') + h4, h3:-soup-contains('Ingredients') + h5",
+  "heading_regex": "^([^.:]{2,40}):$"
+ },
+ "method": {
+  "css": [
+   "article.container ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.container h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article.container h3:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

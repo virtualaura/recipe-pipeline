@@ -1,0 +1,54 @@
+{
+ "domain": "southwestdairyfarmers.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD. 105 saved pages: 104 recipe pages with div.recipe ul.ingredients and ol.instructions; 1 listing (/recipes) with no rows. Group headings are plain li rows in the one list, mostly ending in a colon, some bare (Glaze, Topping Ingredients, Blackberry Syrup). h1 carries the link text View Video and Print Recipe. Yield text appears on 5 of 105 pages, inside a method step. No visible author: meta author only, 'By ' on 0 of 105 pages. No image credit: 'credit' on 0 of 105 pages. Meta description says Recipe from Southwest Dairy Farmers; not visible, so recipe_source is not captured.",
+ "ingredients": {
+  "scope": [
+   "div.recipe ul.ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^(?:Ingredients\\s+for\\s+)?((?:Glaze|Frosting|Icing|Topping|Crust|Filling|Sauce|Dressing|Batter|Marinade|[A-Z][\\w ]{1,40} Ingredients|Blackberry(?: Caramel)? Syrup|For (?:the )?\\w+(?: \\w+){0,3}|[A-Z][A-Z &]{3,50})(?=\\s*$)|.{2,60}?(?=\\s*:\\s*$))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe ol.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe:has(ul.ingredients) h1"
+   ],
+   "strip": "\\s*(?:View Video\\s*)?Print Recipe\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe:has(ul.ingredients) img.img-responsive.photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe:has(ul.ingredients) img.img-responsive.photo"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe ol.instructions li:-soup-contains('Yield')"
+   ],
+   "strip": "^.*?\\bYields?\\b:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

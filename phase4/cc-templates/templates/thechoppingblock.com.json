@@ -1,0 +1,59 @@
+{
+ "domain": "thechoppingblock.com",
+ "version": 1,
+ "notes": "HubSpot blog, 174 pages. Most pages: span#hs_cos_wrapper_post_body with a Yield/Active Time table (129 pages), ingredient ul lists, group headings and extra ingredients as direct p children before the method ol. 26 pages carry a recipe card div#recipe.ccm-wrapper (div.ccm-section-title group headings, div.ccm-author author); it is used first. 8 pages have p ingredients after a 'Total time:' p and p method steps '1. ...'. No visible byline outside the card: meta author only ('Andrea</' on 0 of 174 pages), so author_name comes only from div.ccm-author. Class-promo lists ('... on Saturday, June 21 at 6pm') are skipped.",
+ "ingredients": {
+  "scope": [
+   "div#recipe.ccm-wrapper",
+   "span#hs_cos_wrapper_post_body"
+  ],
+  "rows": "div.ccm-section ul li:not(:has(li)), span#hs_cos_wrapper_post_body ul:not(ol ul):not(ol ~ ul:not(:has(~ ol))):not(p:-soup-contains('1. ') ~ ul):not(:has(~ :-soup-contains('Yield:'))) li:not(:has(li)), span#hs_cos_wrapper_post_body:has(> ol) > p:has(+ ul):not(ol ~ p), span#hs_cos_wrapper_post_body:has(> ol) > ul ~ p:not(ol ~ p), span#hs_cos_wrapper_post_body:not(:has(> ol)) > p:-soup-contains('Total time:') ~ p:not(p:-soup-contains('1. ') ~ p):not(:-soup-contains('1. '))",
+  "headings": "div.ccm-section-title",
+  "heading_regex": "^((?:For|To) .{1,60}):\\s*$",
+  "skip": "^\\s*$| on (?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, [A-Z][a-z]+ \\d{1,2} at \\d|: .*\\bat (?:Lincoln Square|Merchandise Mart|both locations)\\s*$"
+ },
+ "method": {
+  "css": [
+   "span#hs_cos_wrapper_post_body ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.ccm-author"
+   ],
+   "absent_if_unmatched": true,
+   "strip": "^\\s*Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.ccm-yield__amount",
+    "span#hs_cos_wrapper_post_body td:-soup-contains('Yield') + td",
+    "span#hs_cos_wrapper_post_body p:-soup-contains('Yield:'):not(:has(*:-soup-contains('Yield:')))",
+    "span#hs_cos_wrapper_post_body :-soup-contains('Yield:'):not(:has(*:-soup-contains('Yield:'))) + *"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.post-header__image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.post-header__image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

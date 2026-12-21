@@ -1,0 +1,56 @@
+{
+ "domain": "samiskitchen.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 65 of 65 pages. Ingredients are td cells in div.entry-ingredient table; some pages (e.g. chargrilled-lamb-spiced-chickpea) put extra sections as ul lists under bold 'Ingredients for X:' paragraphs in div.entry-description, placed before the table, so the table then gets an 'Ingredients' group. Headings inside td ('FOR SALMON', 'Ingredients - Filling:', 'Ingredients for Salad') are tagged by heading_regex. Name is h2.heading in the recipe header (og:title adds the chef name). Author is 'Post by Sami's Kitchen'. Chef credit 'by NAME' / 'Recipe by NAME' in the first description paragraph is recipe_source. Main photo is the post thumbnail; 40 of 58 recipe pages show the noimage.png placeholder, so image is absent there. Servings span.meta-serving on 3 of 65 pages. 6 fw-recipe-taxonomy-slug archive pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "section.hs-recipe div.hs-content"
+  ],
+  "rows": "div.entry-ingredient table td, div.entry-description ul li",
+  "headings": "div.entry-description p:has(> strong:-soup-contains('ngredients')), div.hs-content:has(div.entry-description ul li) div.entry-ingredient h4.entry-title",
+  "skip": "^Suitable for \\d",
+  "heading_regex": "^((?:Ingredients )?[Ff]or [^,\\d]{2,40}:?|Ingredients\\s*[-–:]\\s*[^,\\d]{2,40}|[A-Z][A-Z &'/-]{2,}:?)$"
+ },
+ "method": {
+  "css": [
+   "div.entry-instruction",
+   "div.entry-description"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.hs-recipe header.hs-header h2.heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.entry-meta.meta-author"
+   ],
+   "strip": "^Post by\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.meta-serving"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry.entry-media img.wp-post-image:not([src*='noimage'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-description > p:first-of-type:is(:-soup-contains('by '), :-soup-contains('By '))"
+   ],
+   "strip": "^(?:Recipe\\s+)?[Bb]y\\s+|,\\s.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

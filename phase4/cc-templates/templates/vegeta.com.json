@@ -1,0 +1,54 @@
+{
+ "domain": "vegeta.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD. Recipe pages: h1.single-recipe__inner__title, ingredients div.single-recipe__inner__details__ingredients__list__item, preparation steps under div.single-recipe__inner__details__preparation. Product pages (/products/) have no recipe card: 86 of 251 pages, 59 of 150 in try give no rows. No ingredient group heading markup on 165 of 165 recipe pages (count). No author and no image credit shown on sampled pages; hero photo has no img element, image_url from og:image (91/91). Product cards ('Buy now') inside the ingredient list are outside the row selector.",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe__inner__details__ingredients"
+  ],
+  "rows": "div.single-recipe__inner__details__ingredients__list__item"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe__inner__details__preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-recipe__inner__title"
+   ],
+   "strip": "\\s*Print\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single-recipe__inner__hero__content__details__detail:has(> p:-soup-contains('Portion')) p.single-recipe__inner__hero__content__details__detail__content"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.single-recipe__inner__hero__content__details__detail:has(> p:-soup-contains('Preparation')) p.single-recipe__inner__hero__content__details__detail__content"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main.single-recipe meta[property='og:image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "div.single-recipe__inner__hero__content__text__tag"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

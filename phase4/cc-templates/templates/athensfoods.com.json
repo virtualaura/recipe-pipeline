@@ -1,0 +1,73 @@
+{
+ "domain": "athensfoods.com",
+ "version": 1,
+ "notes": "Custom theme, no JSON-LD. div.recipe-main-content holds h6 headings Description, Ingredients, Directions, Nutrition, Tips (Ingredients and Directions on 443 of 443 pages); ingredients are ul > li between the Ingredients and Directions h6; group labels appear either as li ending in ':' (For Topping:) or as a p between lists (For serving:). Times and yield in div.recipe-meta spans. No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-main-content"
+  ],
+  "rows": "h6:-soup-contains('Ingredients') ~ :is(ul,ol):not(h6:-soup-contains('Directions') ~ *) > li, h6:-soup-contains('Ingredients') ~ li:not(h6:-soup-contains('Directions') ~ *), h6:-soup-contains('Ingredients') ~ :is(p,div):not(h6:-soup-contains('Directions') ~ *)",
+  "split_br": true,
+  "skip": "^\\s*Directions\\s*$",
+  "heading_regex": "^\\s*(.{2,40}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-main-content > h6:-soup-contains('Directions') ~ :is(p,ol,ul):not(h6:-soup-contains('Nutrition') ~ *):not(h6:-soup-contains('Tips') ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#white-box div.col-lg-6 h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#white-box div.col-lg-6 img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#white-box div.col-lg-6 img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta span:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*Makes:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta span.total-time"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta span.prep-time"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta span.cook-time"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  }
+ }
+}

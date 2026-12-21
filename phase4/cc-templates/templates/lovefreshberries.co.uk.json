@@ -1,0 +1,62 @@
+{
+ "domain": "lovefreshberries.co.uk",
+ "version": 1,
+ "notes": "Divi theme, no JSON-LD. Recipe text sits in div.et_pb_post_content as flat p/ul/h4 siblings: an Ingredients marker (p>b, p or h4; 'INGREDIENTS' on 10 cocktail pages, 'You will need' on 2), rows as li, one p each, or one p split at br, then a Method/METHOD/Directions/How to marker. 4 of 83 pages have no Ingredients marker: rows run from the Prep/Cook time line to the numbered steps. Group headings are h4, colon lines ('For the base:') or bold p (kept as rows). Author line 'Recipe created by' on 7 of 83 pages; servings on 28 of 83; no image credit on 83 of 83.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_post_content"
+  ],
+  "rows": ":is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('You will need')) ~ :is(p, ul > li):has(~ :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('How to'))), :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('You will need')) ~ ul:has(~ :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('How to'))) > li, div.et_pb_post_content:not(:has(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))) > :is(h4,p):is(:-soup-contains('Prep time'),:-soup-contains('Preparation time'),:-soup-contains('Prep:'),:-soup-contains('Cooking time'),:-soup-contains('Cook time')) ~ :is(p, ul > li):has(~ p:is(:-soup-contains('1.'),:-soup-contains('1)')))",
+  "headings": ":is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('You will need')) ~ :is(h3,h4,h5):has(~ :is(h2,h3,h4,h5,h6,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('How to'))), div.et_pb_post_content:not(:has(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))) > :is(h4,p):is(:-soup-contains('Prep time'),:-soup-contains('Preparation time'),:-soup-contains('Prep:'),:-soup-contains('Cooking time'),:-soup-contains('Cook time')) ~ :is(h3,h4,h5):has(~ p:is(:-soup-contains('1.'),:-soup-contains('1)')))",
+  "split_br": true,
+  "heading_regex": "^((?:For )?[A-Za-z][^.;:,0-9]{1,40})\\s*[:;]\\s*$",
+  "row_strip": "^(?:[•·\\-\\s]+|\\d+\\.\\s+)",
+  "skip": "^\\s*$|^(?:Prep|Preparation|Cook|Cooking) time|^Prep:|^You will need"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_post_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*Love Fresh Berries$"
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_title_featured_container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_pb_title_featured_container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.et_pb_post_content p:-soup-contains('Recipe created by')"
+   ],
+   "strip": "^.*Recipe created by\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_post_content p:has(> :is(b,strong):-soup-contains('Serves')) + p",
+    "div.et_pb_post_content :is(p,h4):-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:?\\s*",
+   "drop": "^(?!\\d).*|^.{25,}$|^$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

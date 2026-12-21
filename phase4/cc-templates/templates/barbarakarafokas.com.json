@@ -1,0 +1,66 @@
+{
+ "domain": "barbarakarafokas.com",
+ "version": 1,
+ "notes": "Weebly blog. Recipe posts are one div.blog-post with a comment form (#commentArea); archive pages list several posts and have no comment form. Ingredients are either ul > li or <br>-separated lines in div.paragraph, mixed with intro, method and notes in the same element. 98 of 158 pages are single posts, 60 are archive listings with no rows. A post-body /uploads/ photo on 7 of 98 posts; og:image is the Weebly placeholder. Author printed on 1 of 98 posts.",
+ "ingredients": {
+  "scope": [
+   "div#wsite-content:has(#commentArea) div.blog-content"
+  ],
+  "rows": "li, div.paragraph:not(:has(li)), div.paragraph :not(li, li *, :has(li))",
+  "headings": "div.paragraph strong, div.paragraph u, div.paragraph b",
+  "split_br": true,
+  "heading_regex": "^((?:ingredients?|directions?|method|instructions?|preparation|notes?|to serve|for the [^:]{1,40})|(?=[^a-z]*[A-Z])[^a-z:\\d]{3,40}|[^:\\d]{2,40}:)\\s*:?\\s*$",
+  "skip_groups": "^(?:directions?|method|instructions?|notes?|preparation|how to|overview|what.s good|did you know|tips?|variations?|nutrition|equipment|sources?|recipe compliments|credits?)",
+  "skip": "^\\W*$|^[\\d\\s\\-–½]+(?:minutes?|mins?|hours?|hrs?)(?:\\s+[\\d\\s]*(?:minutes?|mins?))?\\s*$|^\\d+\\s+(?:patties|servings?|people|portions?)\\s*$|^(?:serves|makes|yield|prep(aration)? time|cook(ing)? time|total time)\\b|^(?![\\d½¼¾⅓⅔⅛]).{100,}[.!?]\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#wsite-content:has(#commentArea) div.blog-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#wsite-content:has(#commentArea) h2.blog-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#wsite-content:has(#commentArea) div.blog-content"
+   ],
+   "strip": "^.*?\\b(?:serves|servings|makes)\\s*:?\\s*|(?<=\\d)\\b.*$",
+   "drop": "^(?!\\d{1,3}$)"
+  },
+  "author_name": {
+   "css": [
+    "div#wsite-content:has(#commentArea) div.blog-content span:-soup-contains-own('uthor') + span"
+   ],
+   "strip": "[\\s\\u200b]+$"
+  },
+  "recipe_source": {
+   "css": [
+    "div#wsite-content:has(#commentArea) div.blog-content *:-soup-contains-own('dapted from')"
+   ],
+   "strip": "^.*?\\b[Aa]dapted from\\s*:?\\s*(?:(?:an?|the)\\s+recipe\\s+(?:from|by)\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div#wsite-content:has(#commentArea) div.blog-content img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#wsite-content:has(#commentArea) div.blog-content img[src*='/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

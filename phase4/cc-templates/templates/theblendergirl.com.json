@@ -1,0 +1,91 @@
+{
+ "domain": "theblendergirl.com",
+ "version": 1,
+ "notes": "theblendergirl.com: WP Recipe Maker card on 473 of 473 pages, no JSON-LD, adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient; group headings h4.wprm-recipe-group-name (e.g. 'dressing:', 'salad:', 'optional boosters'). Name from h1.heroHeader (the WPRM card name differs on some pages, e.g. 'Creamy Vegan Pasta Carbonara' vs h1 'Vegan Carbonara'). Times and servings from WPRM detail containers with label stripped. Author span.wprm-recipe-author absent on 43 of 473 pages (site omission). Image og:image, filled 150 of 150 on try; the card image is a 150px thumbnail. Image credit from a recipe-notes paragraph 'Photo by NAME ...' on 82 of 150 try pages; other pages show no credit. No course or cuisine spans seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heroHeader",
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-servings-container"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container"
+   ],
+   "strip": "^Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container"
+   ],
+   "strip": "^Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container"
+   ],
+   "strip": "^Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.wprm-recipe-notes-container p:-soup-contains('Photo by')"
+   ],
+   "strip": "^[\\s\\S]*?Photo by\\s*|\\s+(and|with) (food )?styling[\\s\\S]*$|[.;|][\\s\\S]*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "domain": "ciccarello.me",
+ "version": 1,
+ "notes": "Jekyll h-recipe blog, 71 pages. Ingredients are li.p-ingredient in div.post-content (plain ul or cooklang ul.cooklang-ingredients); a few older pages have plain ul under h2 '... Ingredients' with no p-ingredient class. Group headings are h3 inside the ingredient list (3 pages) or h2 '<group> Ingredients' (pecan-tassies). Summary ul under h2#summary carries Prep/Cook/Total Time and Servings on most pages. Featured photo img.u-featured; author is the site title in the header. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "li.p-ingredient, h2[id$='ingredients'] + ul > li",
+  "headings": "h3, h2[id$='-ingredients']"
+ },
+ "method": {
+  "css": [
+   "div.post-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.p-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header a.title-link"
+   ]
+  },
+  "servings": {
+   "css": [
+    "h2#summary + ul li:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "h2#summary + ul li:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "h2#summary + ul li:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "h2#summary + ul li:-soup-contains('Total Time:')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.u-featured"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.u-featured"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.post-content > p:is(:-soup-contains('ecipe from'), :-soup-contains('nspired by'), :-soup-contains('dapted from')) a"
+   ],
+   "strip": "^[^“\"]*[“\"]|[”\"].*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

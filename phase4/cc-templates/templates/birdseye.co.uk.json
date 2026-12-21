@@ -1,0 +1,70 @@
+{
+ "domain": "birdseye.co.uk",
+ "version": 1,
+ "notes": "Sitecore recipe pages. Ingredients are div.ingredient rows inside div.ingredients-container div.ingredients-group; group headings are div.ingredient rows ending in ':' (pea-and-prawn-laksa). Times in div.preparation-time / div.cooking-time, servings in span.field-recipe-number-of-persons, hero photo img.image in div.hero-default. No visible author or image credit.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-container div.ingredients-group"
+  ],
+  "rows": "div.ingredient",
+  "heading_regex": "^(.{2,60}):$"
+ },
+ "method": {
+  "css": [
+   "div.preparation-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.field-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.field-recipe-number-of-persons"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-attributes div.preparation-time"
+   ],
+   "strip": "\\s*preparation$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-attributes div.cooking-time"
+   ],
+   "strip": "\\s*cooking$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero div.hero-default img.image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-hero div.hero-default img.image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "div.recipe-hero div.tag-container > *"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

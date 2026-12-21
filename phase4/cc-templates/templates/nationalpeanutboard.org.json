@@ -1,0 +1,77 @@
+{
+ "domain": "nationalpeanutboard.org",
+ "version": 1,
+ "notes": "Custom WordPress theme (USA Peanuts). Ingredients are li rows in div.recipe-ingredients, group headings are h3 children of that div (salmon-benedict), sub-recipe yield lines are p children (not rows). Author in div.card-text.color-soft-white in the hero card, prefixed 'By'/'By:'. Hero photo img.aspect.aspect-1x1. Times in ul.recipe__meta (prep and total only; no cook-time element on 160 pages by count). 'Total Servings' text is not in the visible HTML of sampled pages (JSON-LD only); no image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "div.recipe-ingredients > h3, div.recipe-ingredients > h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.card-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.card-body div.card-text.color-soft-white"
+   ],
+   "strip": "^(?:\\s*By:?\\s*)+|[.:]\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.card-img img.aspect.aspect-1x1"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.card-img img.aspect.aspect-1x1"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li.recipe__prep-time"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.recipe__cook-time"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.recipe__total-time"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.card-body div.card-tags.mb-4 a"
+   ],
+   "drop": "^(?:Easy|Intermediate|Expert)$",
+   "many": true
+  }
+ }
+}

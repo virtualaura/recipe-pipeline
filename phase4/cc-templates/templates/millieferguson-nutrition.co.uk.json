@@ -1,0 +1,70 @@
+{
+ "domain": "millieferguson-nutrition.co.uk",
+ "version": 1,
+ "notes": "133 pages: 96 ingredient-archive listings (body.tax-ingredient, no rows), 24 WP Ultimate Recipe pages (/recipe/, body.single-recipe; plugin prints the card twice, desktop and mobile, so scope is div.wpurp-responsive-desktop), 13 plain posts (body.single-post) with free-form section.entry: an Ingredients line (h3, h4 or p) followed by p rows or ul li rows up to a Method line, h5/h3 group headings on 2 posts. Servings only from the plugin input value; posts print 'Serves N' in a paragraph that is not captured. No image credit on 37 of 37 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "body.single-recipe div.wpurp-responsive-desktop",
+   "body.single-post section.entry"
+  ],
+  "rows": "li.wpurp-recipe-ingredient, :is(h3,h4,p):-soup-contains('Ingredients') ~ p:not(:-soup-contains('Method')):not(:is(h3,h4,p):-soup-contains('Method') ~ p), :is(h3,h4,p):-soup-contains('Ingredients') ~ ul:not(:is(h3,h4,p):-soup-contains('Method') ~ ul) li:not(:has(li))",
+  "headings": "div.wpurp-recipe-ingredient-group-name, :is(h3,h4,p):-soup-contains('Ingredients') ~ :is(h3,h4,h5):not(:-soup-contains('Method')):not(:is(h3,h4,p):-soup-contains('Method') ~ *)",
+  "skip": "^\\s*(?:Serves\\b.*|Have ready\\b.*)?\\s*$"
+ },
+ "method": {
+  "css": [
+   "body.single-recipe div.wpurp-responsive-desktop ul.wpurp-recipe-instruction-container",
+   "body.single-post section.entry"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body.single h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "body.single article span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "body.single-recipe div.wpurp-responsive-desktop span.wpurp-recipe-servings-changer input",
+    "body.single-post section.entry p:-soup-contains('Serves')"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "body.single-recipe div.wpurp-responsive-desktop img.wpurp-recipe-image",
+    "body.single-post section.entry img"
+   ],
+   "take": "img"
+  },
+  "prep_time": {
+   "css": [
+    "body.single-recipe div.wpurp-responsive-desktop :has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "body.single-recipe div.wpurp-responsive-desktop :has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "body.single-recipe div.wpurp-responsive-desktop :has(> span.wpurp-recipe-passive-time)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "body.single-recipe div.wpurp-responsive-desktop div.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

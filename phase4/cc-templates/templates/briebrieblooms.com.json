@@ -1,0 +1,46 @@
+{
+ "domain": "briebrieblooms.com",
+ "version": 1,
+ "notes": "WordPress blog (GeneratePress), no recipe card plugin markup and no JSON-LD on 75 of 75 pages. Ingredients are a plain ul in div.entry-content after an 'Ingredients:' paragraph; method is prose paragraphs. No byline on the article; author only in meta name=author. Lists whose every li holds a link are related-recipe lists (easy-pumpkin-spice-butter) and are excluded. 4 of 75 pages list ingredients as '-' lines in one br-split paragraph (octopus-snacks). Group headings are the p/h before each ul (pulled-pork: Supplies, Ingredients, Optional ingredients). No servings, times or image credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > ul:has(> li:not(:has(a))) > li, div.entry-content > p:-soup-contains('ngredients:'):has(br)",
+  "headings": "div.entry-content > :is(p, h2, h3, h4):has(+ ul:has(> li:not(:has(a)))):not(:has(br))",
+  "split_br": true,
+  "skip": "^\\s*(?:[\\w ]*ingredients\\s*:?)?\\s*$",
+  "row_strip": "^(?:[\\w ]*ngredients\\s*:\\s*)?[-–•]?\\s*"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

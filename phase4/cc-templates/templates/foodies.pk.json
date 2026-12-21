@@ -1,0 +1,71 @@
+{
+ "domain": "foodies.pk",
+ "version": 1,
+ "notes": "Wilcity listing theme, no JSON-LD on 85 of 85 pages. Ingredients are one div.ingredients.wil-wrapper-textarea-field with numbered lines split at <br>; group headings are uppercase lines ending in ':' (carrot-cake 'CREAM CHEESE FROSTING:'). Method in div.recipe_directions. Hero photo in div[class*=listing-detail_img] img. Only time shown is 'Ready In - N Minutes' tagline. No author element; 7 of 85 pages end the directions with 'Recipe by: NAME'. No servings, cuisine or category on the 85 pages counted.",
+ "ingredients": {
+  "scope": [
+   "div.row:has(> div.ingredients.wil-wrapper-textarea-field)"
+  ],
+  "rows": "div.ingredients.wil-wrapper-textarea-field",
+  "split_br": true,
+  "heading_regex": "^\\s*(?!\\d)([^:]{2,60}):\\s*$",
+  "row_strip": "^\\s*\\d{1,2}\\s*[.)]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recipe_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[class*=listing-detail_title]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[class*=listing-detail_img] img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[class*=listing-detail_img] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe_directions:-soup-contains('Recipe by')"
+   ],
+   "strip": "^[\\s\\S]*Recipe by\\s*:?\\s*|\\s*\\.?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span[class*=listing-detail_tagline]:-soup-contains('Ready In')"
+   ],
+   "strip": "^\\s*Ready In\\s*-\\s*"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

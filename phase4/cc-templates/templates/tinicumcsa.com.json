@@ -1,0 +1,49 @@
+{
+ "domain": "tinicumcsa.com",
+ "version": 1,
+ "notes": "WordPress (GeneratePress) blog, no JSON-LD and no recipe plugin on 144 of 144 pages. Recipe is free text in div.entry-content: an h2/h3 'Ingredients' heading followed by ul li, bare li, p with br, or ul holding br-separated text; method under a Directions/Preparation heading or as numbered p. Sidebar taxonomy list of produce is not the recipe. Author in span.byline. og:image is the site logo; the recipe photo is div.featured-image img. No servings, times or image credit markup.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ p, :is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ li, :is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ :is(ul,ol) li, :is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('NGREDIENT')) ~ ul:not(:has(li))",
+  "headings": ":is(h2,h3,h4)",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Z &]{2,30}):?$",
+  "skip": "^\\d{1,2}[.)]\\s+[A-Z]",
+  "skip_groups": "(?i)direction|instruction|method|preparation|steps|notes?\\b"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-hero h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.byline span.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

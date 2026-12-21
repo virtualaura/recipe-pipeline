@@ -1,0 +1,109 @@
+{
+ "domain": "grillmagazine.com.mx",
+ "version": 1,
+ "notes": "Newspaper theme blog; 93 pages, no JSON-LD. Recipe is free article text in div.tdb_single_content: ingredients follow a heading containing 'ingredientes', or a paragraph containing it directly before the list. Rows are ul items on most pages and <br>-split paragraphs on others (salmon-a-las-brasas-con-miel, receta-de-pulpo-a-la-parrilla-con-una-vinagreta-de-limon). Steps follow a later heading; some pages put steps in ul too. No recipe img in the article; tdb-featured-image-bg and a CSS background-image are in the raw HTML of 93 of 93 pages, so image_url takes og:image (filled 93 of 93; the og:image file was not compared with the background file).",
+ "ingredients": {
+  "scope": [
+   "div.tdb_single_content div.tdb-block-inner"
+  ],
+  "rows": ":is(:is(h1,h2,h3,h4,h5):-soup-contains('ngredientes'),p:-soup-contains('ngredientes'):is(:has(+ ul),:has(+ p br))) ~ ul:not(:is(:is(h1,h2,h3,h4,h5):-soup-contains('ngredientes'),p:-soup-contains('ngredientes'):is(:has(+ ul),:has(+ p br))) ~ :is(:is(h1,h2,h3,h4,h5):not(:-soup-contains('Ingredientes')):is(:-soup-contains('Paso'),:-soup-contains('paso'),:-soup-contains('Instrucciones'),:-soup-contains('Preparación'),:-soup-contains('preparación'),:-soup-contains('Procedimiento'),:-soup-contains('Elaboración'),:-soup-contains('Modo de'),:-soup-contains('Cómo'),:-soup-contains('Herramientas'),:-soup-contains('herramientas'),:-soup-contains('Utensilios'),:-soup-contains('Equipo'),:-soup-contains('Preguntas'),:-soup-contains('Conclusión'),:-soup-contains('Consejos'),:-soup-contains('Tips'),:-soup-contains('Recomendaciones'),:-soup-contains('¿')),p:has(> strong):is(:-soup-contains('Herramientas'),:-soup-contains('herramientas'),:-soup-contains('Utensilios'),:-soup-contains('Equipo'),:-soup-contains('Paso a paso'),:-soup-contains('Prepara'),:-soup-contains('Instrucciones'))) ~ *) > li, :is(:is(h1,h2,h3,h4,h5):-soup-contains('ngredientes'),p:-soup-contains('ngredientes'):is(:has(+ ul),:has(+ p br))) ~ p:has(br):not(:is(:is(h1,h2,h3,h4,h5):-soup-contains('ngredientes'),p:-soup-contains('ngredientes'):is(:has(+ ul),:has(+ p br))) ~ :is(:is(h1,h2,h3,h4,h5):not(:-soup-contains('Ingredientes')):is(:-soup-contains('Paso'),:-soup-contains('paso'),:-soup-contains('Instrucciones'),:-soup-contains('Preparación'),:-soup-contains('preparación'),:-soup-contains('Procedimiento'),:-soup-contains('Elaboración'),:-soup-contains('Modo de'),:-soup-contains('Cómo'),:-soup-contains('Herramientas'),:-soup-contains('herramientas'),:-soup-contains('Utensilios'),:-soup-contains('Equipo'),:-soup-contains('Preguntas'),:-soup-contains('Conclusión'),:-soup-contains('Consejos'),:-soup-contains('Tips'),:-soup-contains('Recomendaciones'),:-soup-contains('¿')),p:has(> strong):is(:-soup-contains('Herramientas'),:-soup-contains('herramientas'),:-soup-contains('Utensilios'),:-soup-contains('Equipo'),:-soup-contains('Paso a paso'),:-soup-contains('Prepara'),:-soup-contains('Instrucciones'))) ~ *), :is(h1,h2,h3,h4,h5):-soup-contains('ngredientes'):not(:-soup-contains('Preparación')):not(:-soup-contains('preparación')) + ol > li, :is(h1,h2,h3,h4,h5,p):-soup-contains('ngredientes'):not(:-soup-contains('Preparación')):not(:-soup-contains('preparación')) + ul > li",
+  "headings": ":is(:is(h1,h2,h3,h4,h5):-soup-contains('ngredientes'),p:-soup-contains('ngredientes'):is(:has(+ ul),:has(+ p br))) ~ :is(h3,h4,h5,p:has(> strong):has(+ ul),p:has(> strong):has(+ p br)):not(:-soup-contains('ngredientes')):not(:is(:-soup-contains('Paso'),:-soup-contains('paso'),:-soup-contains('Instrucciones'),:-soup-contains('Preparación'),:-soup-contains('preparación'),:-soup-contains('Prepara'),:-soup-contains('Procedimiento'),:-soup-contains('Elaboración'),:-soup-contains('Modo de'),:-soup-contains('Cómo'),:-soup-contains('Herramientas'),:-soup-contains('herramientas'),:-soup-contains('Utensilios'),:-soup-contains('Equipo'),:-soup-contains('Preguntas'),:-soup-contains('Conclusión'),:-soup-contains('Consejos'),:-soup-contains('Tips'),:-soup-contains('Recomendaciones'),:-soup-contains('¿')))",
+  "split_br": true,
+  "row_strip": "^[•·\\-–\\s]+",
+  "skip": "^(?:Porciones|Rinde|Tiempo (?:de|total)|Preparación|Cocción[^:]*)\\s*[^:]*:\\s*\\S*\\s*\\d",
+  "heading_regex": "^(Para\\s[^:]{2,60}):$"
+ },
+ "method": {
+  "css": [
+   "div.tdb_single_content div.tdb-block-inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.tdb-title-text"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.tdb_single_author a.tdb-author-name",
+    "a.tdb-author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "div.tdb-category a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.tdb_single_content :is(li,p):has(> strong:-soup-contains('Porciones'))",
+    "div.tdb_single_content :is(li,p):has(> strong:-soup-contains('Rinde'))",
+    "div.tdb_single_content :is(h2,h3,h4,h5):-soup-contains('ngredientes'):-soup-contains('personas')"
+   ],
+   "strip": "^(?:Porciones|Rinde)\\s*:\\s*|^.*?\\(\\s*|\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.tdb_single_content :is(li,p):has(> strong:-soup-contains('Tiempo de preparación'))",
+    "div.tdb_single_content :is(li,p):has(> strong:-soup-contains('Preparación:'))"
+   ],
+   "strip": "^[^:]+:\\s*",
+   "drop": "^\\D*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.tdb_single_content :is(li,p):has(> strong:-soup-contains('Tiempo de cocción'))",
+    "div.tdb_single_content :is(li,p):has(> strong:-soup-contains('Cocción'))"
+   ],
+   "strip": "^[^:]+:\\s*",
+   "drop": "^\\D*$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.tdb_single_content :is(li,p):has(> strong:-soup-contains('Tiempo total'))"
+   ],
+   "strip": "^[^:]+:\\s*",
+   "drop": "^\\D*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

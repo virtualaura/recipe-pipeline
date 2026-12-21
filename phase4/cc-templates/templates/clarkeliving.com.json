@@ -1,0 +1,62 @@
+{
+ "domain": "clarkeliving.com",
+ "version": 1,
+ "notes": "Beaver Builder UABB infobox layout, no JSON-LD Recipe. Ingredients in div.uabb-infobox whose title is 'Ingredients'; rows are li; group headings are heading tags inside the text block.",
+ "ingredients": {
+  "scope": [
+   "div.uabb-infobox:has(.uabb-infobox-title:-soup-contains('Ingredients')) div.uabb-infobox-text"
+  ],
+  "rows": "li, p:not(li p)",
+  "split_br": true,
+  "headings": "h1, h2, h3, h4, h5, h6",
+  "heading_regex": "^\\s*((?:For the |For )[A-Za-z][^0-9:,]{0,40}|[A-Za-z][^0-9:]{0,50}(?=:))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.uabb-infobox:has(.uabb-infobox-title:-soup-contains('Instructions')) div.uabb-infobox-text",
+   "div.uabb-infobox:has(.uabb-infobox-title:-soup-contains('Directions')) div.uabb-infobox-text",
+   "div.uabb-infobox:has(.uabb-infobox-title:-soup-contains('Method')) div.uabb-infobox-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.uabb-infobox-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.fl-photo-img.size-featured-vertical",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fl-rich-text p:-soup-contains('YIELD')"
+   ],
+   "strip": "^.*?YIELD\\s*:\\s*|\\s*(?:PREP TIME|COOK TIME|TOTAL TIME|LEVEL)\\s*:.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.fl-rich-text p:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^.*?PREP TIME\\s*:\\s*|\\s*(?:COOK TIME|TOTAL TIME|LEVEL|YIELD)\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.fl-rich-text p:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^.*?COOK TIME\\s*:\\s*|\\s*(?:PREP TIME|TOTAL TIME|LEVEL|YIELD)\\s*:.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

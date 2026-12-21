@@ -1,0 +1,71 @@
+{
+ "domain": "eskort.com",
+ "version": 1,
+ "notes": "WordPress + WPBakery recipe pages under /recipes/; no JSON-LD on 474 pages. Ingredients are li in the vc_col-sm-4 column on 473 of 474 pages (school-lunch page uses vc_col-sm-3, no rows); method in vc_col-sm-8. Group headings are li with <strong> (201 pages); Allergens/Substitutions groups on 98 pages are skipped. Equipment sometimes in a <p> after the list (braaied-pork-skewers). Hero photo img.object-cover.mb-10 on 473 of 474 pages. Serves/Prep/Cook/Total Time blocks (h3 label) on about 455 pages. No author or image credit shown (0 of 474 pages with 'Recipe by', 'Photo', 'Credit').",
+ "ingredients": {
+  "scope": [
+   "div.vc_col-sm-4"
+  ],
+  "rows": "li, p:not(li p)",
+  "headings": "li:has(strong)",
+  "skip_groups": "^\\s*(Allergens|Substitutions)\\b"
+ },
+ "method": {
+  "css": [
+   "div.vc_col-sm-8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.bg-recipes h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main img.object-cover.mb-10"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div:has(> div > h3:-soup-contains('Serves'))"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> div > h3:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> div > h3:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div:has(> div > h3:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main img.object-cover.mb-10"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

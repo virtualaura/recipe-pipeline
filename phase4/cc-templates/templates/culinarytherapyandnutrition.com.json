@@ -1,0 +1,72 @@
+{
+ "domain": "culinarytherapyandnutrition.com",
+ "version": 1,
+ "notes": "Plain WordPress posts, no recipe plugin markup and no JSON-LD recipe. Ingredients follow a p (sometimes wrapped in divs) that starts INGREDIENTS (71 of 75 pages; 1 page uses an italic 'Ingredients' p followed by a ul) and end at a DIRECTIONS or PREPARATION p or div. Rows are br-separated lines in one p (most pages), following p or div siblings, li items, or divs nested in a following div. Sub-group labels such as 'Topping:' appear as their own line on a few pages. 3 of 75 pages have an empty entry body (no ingredients, no method). No recipe photo credit, source or book on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:is(:-soup-contains('INGREDIENTS'), :-soup-contains('Ingredients')), :is(p, div):is(:-soup-contains('INGREDIENTS'), :-soup-contains('Ingredients')) ~ :is(p, div):not(:has(p, div)):not(:is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('PREPARATION'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD'))):not(:is(p, div):is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('PREPARATION'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD')) ~ *), :is(p, div):is(:-soup-contains('INGREDIENTS'), :-soup-contains('Ingredients')) ~ :is(ul, ol):not(:is(p, div):is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('PREPARATION'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD')) ~ *) > li, :is(p, div):is(:-soup-contains('INGREDIENTS'), :-soup-contains('Ingredients')) ~ div > :is(p, div):not(:has(p, div)):not(:is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('PREPARATION'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD'))):not(:is(p, div):is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('PREPARATION'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD')) ~ *)",
+  "split_br": true,
+  "row_strip": "^\\s*(?:INGREDIENTS|Ingredients)\\s*:?\\s*",
+  "skip": "^\\s*(?:(?:INGREDIENTS|Ingredients)\\s*:?)?\\s*$",
+  "heading_regex": "^\\s*(?!INGREDIENTS|Ingredients)([A-Z][A-Za-z ]{1,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(p, div):not(:has(p, div)):is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('PREPARATION'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD'))",
+   "div.entry-content :is(p, div):is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions'), :-soup-contains('PREPARATION'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('METHOD')) ~ :is(p, div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-meta span.meta-author"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Makes '), :-soup-contains('Serves '))"
+   ],
+   "drop": "^.{50,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

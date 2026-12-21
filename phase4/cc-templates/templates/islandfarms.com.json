@@ -1,0 +1,72 @@
+{
+ "domain": "islandfarms.com",
+ "version": 1,
+ "notes": "Drupal recipe pages. Ingredients are li rows in div.field--name-ingredients; method in the Preparation field. The recipe photo is a CSS background-image on a header element, not an img; header img elements are product badges. Times in field--name-time-preparation / field--name-time-cooking. Category in div.views-field-category. Servings ('Serves N') in #recipe-group-quickinfo on 58 of 106 pages. No author byline, no 'Recipe by', 'courtesy', 'dapted' or 'Cookbook' text on 106 of 106 pages; the author 'Island Farms' is in head metadata only. No group headings (no h3/h4 inside the ingredients field).",
+ "ingredients": {
+  "scope": [
+   "div.field--name-ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div[class*=field--name-instruct], div[class*=field--name-prepar]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header-block h2.views-field-title",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "[style*='background-image'][style*='/files/']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#recipe-group-quickinfo div.field:-soup-contains('Serves'):not(:has(div.field:-soup-contains('Serves')))"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.field--name-time-preparation"
+   ],
+   "strip": "^Preparation time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.field--name-time-cooking"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-header-block div.views-field-category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

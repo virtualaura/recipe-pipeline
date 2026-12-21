@@ -1,0 +1,55 @@
+{
+ "domain": "surfindia.com",
+ "version": 1,
+ "notes": "Static HTML, no JSON-LD (0 of 391 pages). Recipe body in div.space_features_price: first div.more_detail holds the Ingredients h2 and ul lists of '- amount: food' rows, h3/h4 group headings ('Ingredients for making Syrup:', 'For the Koftas:'); second div.more_detail holds Method. 5 pages have no Ingredients h2 (fallback on first child). Photo img in div.inner_banner_panel under images/recipes/ on 390 of 390 recipe pages. Servings only in 'Ingredients (Serves N)' heading, 52 of 390. No author, times or credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.space_features_price > div.more_detail:has(> h2:-soup-contains('Ingredient'))",
+   "div.space_features_price > div.more_detail:has(> :first-child:-soup-contains('Ingredient'))"
+  ],
+  "rows": "li",
+  "headings": "h3, h4",
+  "row_strip": "^\\s*-\\s*"
+ },
+ "method": {
+  "css": [
+   "div.space_features_price > div.more_detail:not(:has(> :first-child:-soup-contains('Ingredient')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.common_heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.inner_banner_panel img[src*='images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.inner_banner_panel img[src*='images/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.more_detail > h2:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves:?\\s*|\\)\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

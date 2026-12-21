@@ -1,0 +1,81 @@
+{
+ "domain": "grit.com",
+ "version": 1,
+ "notes": "Ogden Publications WordPress, no recipe plugin, two layouts. Current layout (155 of 184 pages have div#ingredient_list_wrap): h2.recipe_header 'Ingredients' then ul li rows; extra groups under h2.extra_ingredients (frosting; 'Equipment' group skipped); method ul#directions_list; photo div.single_article_image_wrap img with div.photo_credit; byline 'By <a>' in div.flex-1.items-center.my-4 (differs from meta author, e.g. meta 'Tonya Olson' vs byline 'Bruce and Elaine Ingram'); servings in div#prep_list as '<value> SERVINGS'. Old article layout (29 pages without ingredient_list_wrap): ingredients as li or as p blocks split at br inside div#gated_content, used only when such a block carries a unit word; related-article p blocks with links excluded; photos in a div.mySlides slideshow where book-excerpt pages put the book cover first and the recipe photo second; byline in div.mt-3.text-center a, sometimes followed by a job title. Image alt on the current layout is the generic 'article image'.",
+ "ingredients": {
+  "scope": [
+   "div#ingredient_list_wrap",
+   "div#gated_content:has(p:has(br):is(:-soup-contains(' cup'), :-soup-contains('teaspoon'), :-soup-contains('tablespoon'), :-soup-contains('pound'), :-soup-contains('ounce')), li:is(:-soup-contains(' cup'), :-soup-contains('teaspoon'), :-soup-contains('tablespoon'), :-soup-contains('pound'), :-soup-contains('ounce')))"
+  ],
+  "rows": "li, p:has(br):not(:has(a))",
+  "split_br": true,
+  "headings": "h2.extra_ingredients",
+  "skip_groups": "^\\s*Equipment\\s*$"
+ },
+ "method": {
+  "css": [
+   "ul#directions_list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.flex.flex-1.items-center.my-4.space-x-4 a",
+    "div.mx-auto.mt-3.text-center a",
+    "div.flex.flex-1.items-center.my-4.space-x-4"
+   ],
+   "many": true,
+   "strip": "^\\s*By\\s+",
+   "drop": "^(?:Senior |Associate |Assistant |Managing |Contributing )*(?:Editor|Editor-in-Chief)$"
+  },
+  "servings": {
+   "css": [
+    "div#prep_list > div:-soup-contains('SERVINGS')"
+   ],
+   "strip": "\\s*SERVINGS\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.single_article_image_wrap img",
+    "div.mySlides:nth-of-type(2) img",
+    "div.mySlides img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single_article_image_wrap img",
+    "div.mySlides:nth-of-type(2) img",
+    "div.mySlides img"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*article image\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.photo_credit"
+   ],
+   "strip": "^\\s*(?:photo(?:\\s+by)?\\s*:?|by)\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div#prep_list > div:-soup-contains('PREP')"
+   ],
+   "strip": "\\s*PREP( TIME)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#prep_list > div:-soup-contains('COOK')"
+   ],
+   "strip": "\\s*COOK( TIME)?\\s*$"
+  }
+ }
+}

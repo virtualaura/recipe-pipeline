@@ -1,0 +1,81 @@
+{
+ "domain": "bktrent.org",
+ "version": 1,
+ "notes": "Twenty Seventeen personal recipe site, 101 pages, JSON-LD 0. Hand-pasted layouts inside div.entry-content: ul li rows, p with br rows, one p per row between Ingredients and Instructions paragraphs (wp-block-paragraph pages), and address rows on one page. No recipe photo in div.entry-content on 100 of 100 recipe pages from try.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul:not(p:has(> strong:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Direction'), :-soup-contains('DIRECTION'))) ~ ul) li, address, p:has(br):not(p:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Direction'), :-soup-contains('DIRECTION')) ~ p), p:has(> strong:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ p:not(:has(br)):not(p:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Direction'), :-soup-contains('DIRECTION')) ~ p):not(:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Direction'), :-soup-contains('DIRECTION')))",
+  "headings": "p:has(+ ul):-soup-contains(':'):not(:-soup-contains('.')):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Yield')):not(:has(br))",
+  "skip_groups": "(?i)nutrition",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^.:]{1,50}):$",
+  "skip": "(?i)^(?:Ingredients:?|Instructions:?|Directions?:?|Preparation:?|Yields?\\b.*|\\d+ points.*|Nutrition Facts:?|Calories\\b.*|Fat: .*|Carbohydrates: .*|Protein: .*)$",
+  "row_strip": "^▢\\s*"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol, div.entry-content > p:not(:has(br)), div.entry-content p:has(> strong:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Direction'), :-soup-contains('DIRECTION'))) ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s*[+*]$"
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content li:-soup-contains('Yield')",
+    "div.entry-content p:-soup-contains('Yield')",
+    "div.entry-content p:-soup-contains('YIELD')",
+    "div.entry-content p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?(?:Yields?|YIELD)\\b\\s*:?\\s*",
+   "drop": "^.{120,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img:not([src*='clear.gif'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img:not([src*='clear.gif'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cat-tags-links a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from\\s*|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

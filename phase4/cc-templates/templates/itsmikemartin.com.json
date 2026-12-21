@@ -1,0 +1,87 @@
+{
+ "domain": "itsmikemartin.com",
+ "version": 1,
+ "notes": "Custom static site, no recipe plugin. Ingredients in aside.recipe-ingredients-col as li.ingredient-item (span.ingredient-qty + span.ingredient-name), groups headed by p.ingredient-group-title. Method in the non-aside column of div.recipe-columns. Hero photo /images/recipes/<slug>.jpg with empty alt. Author shown only as the nav logo 'Mike Martin'. Prep/Cook/Total/Serves appear in div.recipe-meta-item on a minority of pages (count: 'Serves' marker on 10 of 68 pages); the rest show only Category/Ingredients/Steps/Difficulty. 12 of 68 pages (e.g. 3-2-1-babybackribs) have an empty ingredient aside ('Ingredients 0').",
+ "ingredients": {
+  "scope": [
+   "aside.recipe-ingredients-col"
+  ],
+  "rows": "li.ingredient-item",
+  "headings": "p.ingredient-group-title"
+ },
+ "method": {
+  "css": [
+   "div.recipe-columns > *:not(aside)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-hero-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "nav#nav a.nav-logo"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-item:has(div.recipe-meta-label:-soup-contains('Serves')) div.recipe-meta-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta-item:has(div.recipe-meta-label:-soup-contains('Prep')) div.recipe-meta-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-item:has(div.recipe-meta-label:-soup-contains('Cook')) div.recipe-meta-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta-item:has(div.recipe-meta-label:-soup-contains('Total')) div.recipe-meta-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-hero img[src*='/images/recipes/']",
+    "meta[property='og:image'][content*='/images/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-hero img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-hero-cat"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

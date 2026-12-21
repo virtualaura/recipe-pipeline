@@ -1,0 +1,64 @@
+{
+ "domain": "swansdown.com",
+ "version": 1,
+ "notes": "WordPress custom theme. Ingredients in the first div.instructions-content (label 'Ingredients') > div.content-body as li rows; group headings are p>strong or a ul with no li (sometimes nested inside an li). Prep/Bake/Yield block on 123 of 165 pages, absent on 41 (/recipes/4481/ has none in text). One listing page (/recipes/) with no recipe. No author byline; the page shows only the Swans Down logo, so author is og:site_name. No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.instructions-content:has(> :first-child:-soup-contains('Ingredients')) div.content-body"
+  ],
+  "rows": "li:not(:has(ul))",
+  "headings": "p:not(:has(li)), ul:not(:has(li)):not(:-soup-contains('(Makes')), h2, h3, h4, h5, h6"
+ },
+ "method": {
+  "css": [
+   "div.instructions-content:not(:has(> :first-child:-soup-contains('Ingredients'))) div.content-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.prep_bake_yield-yield"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep_bake_yield-prep"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep_bake_yield-bake"
+   ],
+   "strip": "^\\s*Bake:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-hero_image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

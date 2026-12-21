@@ -1,0 +1,65 @@
+{
+ "domain": "thehealthychef.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 164 of 164 pages. Recipe card is div.metafield-rich_text_field blocks: INGREDIENTS, METHOD, NOTES. Ingredient rows are p elements, some holding several lines split by br. First p after the heading is the yield (Serves/Makes).",
+ "ingredients": {
+  "scope": [
+   "div.metafield-rich_text_field:has(> :first-child:-soup-contains('INGREDIENTS'))"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^\\s*(?:INGREDIENTS\\s*$|Serves\\b|Makes\\b|Yields?\\b)",
+  "heading_regex": "^\\s*([A-Z][A-Z0-9 ,&+/'’()\\-]{2,}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.metafield-rich_text_field:has(> :first-child:-soup-contains('METHOD'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header p > em.highlighted-text:-soup-contains('by ')",
+    "p > em.highlighted-text:-soup-contains('by ')"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.metafield-rich_text_field:has(> :first-child:-soup-contains('INGREDIENTS')) > p:is(:-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('Yield'))"
+   ],
+   "strip": "(?<=\\d)\\s+[\\d½¼¾].*$"
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-medium img",
+    "div[itemprop=image] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-medium img",
+    "div[itemprop=image] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.article-template__content :is(p, span):is(:-soup-contains('my cookbook'), :-soup-contains('my new cookbook'), :-soup-contains('my book')) a:is([href*='/products/'], [href*='/collections/books'])"
+   ],
+   "strip": "[\\s.]+$"
+  }
+ }
+}

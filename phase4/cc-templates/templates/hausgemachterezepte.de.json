@@ -1,0 +1,96 @@
+{
+ "domain": "hausgemachterezepte.de",
+ "version": 1,
+ "notes": "hausgemachterezepte.de, 83 saved pages, two recipe-card plugins: WP Recipe Maker on 58 (3 with WPRM group markup, names empty on lebkuchen-lasagne) and Tasty Recipes on 24; 1 page (ueber-mich) has no recipe. Tasty Recipes lists are malformed: rows sit as ul > li and ul > p (erdbeerkuchen-ohne-backen: 3 of 10 rows are p), so rows take both; Tasty group headings are h3 inside div.tasty-recipes-ingredients, excluding the 'Ingredients' header h3. Author 'Lena' printed in the post header span.entry-author-name on 82 of 82 recipe pages. Image: WPRM/Tasty card image, else the post featured image; 82 of 82 filled. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.tasty-recipes-ingredients-body",
+   "div.tasty-recipes-ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul > li, ul > p",
+  "headings": ".wprm-recipe-group-name, div.tasty-recipes-ingredients h3:not(:-soup-contains('Ingredients')), div.tasty-recipes-ingredients h4"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   ".tasty-recipes-instructions li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h2.tasty-recipes-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.tasty-recipes-yield"
+   ],
+   "strip": "\\s*\\d+\\s*x\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time:not([class*='-unit'])",
+    "span.tasty-recipes-prep-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time:not([class*='-unit'])",
+    "span.tasty-recipes-cook-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container .wprm-recipe-time",
+    "span.wprm-recipe-total_time:not([class*='-unit'])",
+    "span.tasty-recipes-total-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "span.tasty-recipes-category"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    "span.tasty-recipes-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    ".tasty-recipes-image img",
+    "img.featured-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    ".tasty-recipes-image img",
+    "img.featured-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

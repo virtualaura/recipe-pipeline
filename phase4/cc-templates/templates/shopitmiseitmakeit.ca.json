@@ -1,0 +1,46 @@
+{
+ "domain": "shopitmiseitmakeit.ca",
+ "version": 1,
+ "notes": "Elementor pages, 63 saved, all recipes. Ingredients come from the SHOP IT list, three markups: checkbox li in ul.shop-list/ul.checklist/ul.simm-checklist (54 pages), wp-block-list ul after #h-shop-it (2 pages), and on 7 older pages the Mise It wp-block-table figures whose first row holds a container image (rows without image are ingredient lines; TOOLS/DO tables start with a strong header and no image). The SHOP IT aisle headings (Produce, Pantry, Dairy) are store aisles, not recipe groups, and are not used as groups. The MISE IT section on 13 pages repeats foods with amounts grouped by bowl and mixes prep instructions ('Pat 5 lb beef ... dry'); it is not taken, which is what the try amount_after flag reports. No visible author on any page (Su/Suzanne in JSON-LD only); no image credit. Servings printed on 19 of 63 pages.",
+ "ingredients": {
+  "scope": [
+   "body"
+  ],
+  "rows": "li:has(input[type=checkbox]), figure.wp-block-table:has(tr:first-child img) tr:not(:has(img)) td:first-child, [id='h-shop-it'] ~ ul.wp-block-list:not([id^='h-mise'] ~ ul) > li"
+ },
+ "method": {
+  "css": [
+   "*:has(> h2:-soup-contains('MAKE IT'))",
+   "#MakeIt",
+   "[id^='h-make-it'] ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.attachment-large"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "*:-soup-contains('Servings:'):not(:has(*))",
+    "p:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*Servings:\\s*|\\s*Shop It\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

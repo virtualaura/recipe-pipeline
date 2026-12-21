@@ -1,0 +1,59 @@
+{
+ "domain": "snowdoniacheese.com",
+ "version": 1,
+ "notes": "Shopify blog recipes, no JSON-LD. Ingredient box holds two lists in div.article-recipes__ingredients-content-item: first is grams (active), second is ounces; only the first is taken. Header image div.article-recipes__header img is the recipe photo. Meta info gives Mins and People. No byline on 56 of 56 pages ('Snowdonia Cheese Co' only in header logo and meta); no photo credit, no group-heading markup. The ounces list after the grams list triggers amount_after on 45 of 56 pages; it duplicates the grams list.",
+ "ingredients": {
+  "scope": [
+   "div.article-recipes__ingredients-content-item:first-child"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div[class*=article-recipes__content] div.metafield-rich_text_field",
+   "div[class*=article-recipes__content]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-recipes__header-title",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-recipes__header img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article-recipes__header img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.article-recipes__meta-info-item--people"
+   ],
+   "drop": "^\\s*People\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "p.article-recipes__meta-info-item--time"
+   ],
+   "drop": "^\\s*Mins\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

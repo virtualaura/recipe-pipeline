@@ -1,0 +1,60 @@
+{
+ "domain": "chefmichaelsmith.com",
+ "version": 1,
+ "notes": "WordPress theme 'chef', no JSON-LD. Ingredients in div.tw-column.ingredients as <p> blocks split at <br>; group headings are <strong> at the start of a <p>. Method in div.tw-column.procedure. Yield in p.yield. Author byline span.author.vcard span.fn. Recipe photo in div.featuredimage img.wp-post-image.",
+ "ingredients": {
+  "scope": [
+   "div.postcontent div.ingredients"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the |a |an )?[^\\d,()]{2,50}?)|To finish|To serve|Topping|Garnish):?$"
+ },
+ "method": {
+  "css": [
+   "div.postcontent div.procedure"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.byline span.author span.fn"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.postcontent p.yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.featuredimage img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featuredimage img.wp-post-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.tagcloud.badge a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

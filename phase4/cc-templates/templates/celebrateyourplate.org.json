@@ -1,0 +1,73 @@
+{
+ "domain": "celebrateyourplate.org",
+ "version": 1,
+ "notes": "Custom (non-plugin) site, no JSON-LD on 205 of 205 pages. Ingredients are p rows (li rows for sub-lists, e.g. yogurt-ranch-dip) in div#ingredients; group heading is a p holding only strong (e.g. 'Optional toppings:' on apple-corn-chili, '<strong' anywhere on the page on 21 of 205 pages). Recipe photo in div.recipe-art on 205 of 205. No author, byline or photo credit markup on 205 of 205 pages ('class=\"author', 'Written by', 'Photo by', 'Photo credit' 0 hits). Servings and total time in div.recipe-top. Source 'Recipe sourced from X' on 14 of 205 pages, in div.serving-suggestions or a td. recipe_category holds the site's tag list (dish type plus diet tags).",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-page-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-top:-soup-contains('Serving')"
+   ],
+   "strip": "\\s*Servings?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-top:-soup-contains('Total Time')"
+   ],
+   "strip": "\\s*Total Time\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-art img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-art img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-categories a",
+    "div.recipe-categories span"
+   ],
+   "strip": "\\s*\\|\\s*$",
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "*:-soup-contains('Recipe sourced from'):not(:has(*:-soup-contains('Recipe sourced from')))"
+   ],
+   "strip": "^.*?Recipe sourced from\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  }
+ }
+}

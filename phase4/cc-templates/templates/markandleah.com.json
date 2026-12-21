@@ -1,0 +1,67 @@
+{
+ "domain": "markandleah.com",
+ "version": 1,
+ "notes": "Hand-built table layout, no JSON-LD. 53 saved pages: 45 single recipes (table.featurestext with td[itemprop=recipeIngredient] holding one span[itemprop=ingredient] per line; group headings are spans wrapping <b>), 8 category listing pages (masonry boxes, itemprop=ingredients) that give no rows. Author in td[itemprop=author] 'Submitted By'. Category in the row labelled 'Category:'. Recipe photo img[itemprop=image] on some pages only (/recipe/images/). prepTime/cookTime spans on a few pages. No servings, image credit, source or book markup seen.",
+ "ingredients": {
+  "scope": [
+   "td[itemprop=recipeIngredient]"
+  ],
+  "rows": "span[itemprop=ingredient]:not(:has(> b))",
+  "headings": "span[itemprop=ingredient]:has(> b)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "td[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "td.eventstop[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "td[itemprop=author]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "td.featurestextbold:-soup-contains('Category:') + td"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

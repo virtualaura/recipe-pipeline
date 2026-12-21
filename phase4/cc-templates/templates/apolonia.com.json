@@ -1,0 +1,57 @@
+{
+ "domain": "apolonia.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD (0 of 186 pages). Ingredients are div.ingredients ul > li on 186 of 186 pages; on 65 of 186 pages some rows link a shop product whose tooltip widget text ('Error Removed Added 0 in cart ...') sits inside the li and is cut by row_strip. Group headings are plain li rows ending in ':' on 3 of 186 pages. Servings ('Amount: N People') and time ('Duration: N min') are li items in div.recipe-details on 186 of 186 tried pages. No visible author (meta author only) and no photo credit.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "ul > li",
+  "row_strip": "\\s*Error\\s+Removed\\s+Added.*$",
+  "heading_regex": "^([^\\d½¼¾][^:]{1,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title-area h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details li:-soup-contains('Amount')"
+   ],
+   "strip": "^Amount:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details li:-soup-contains('Duration')"
+   ],
+   "strip": "^Duration:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.item figure img[src*='/fotos/receitas/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.item figure img[src*='/fotos/receitas/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

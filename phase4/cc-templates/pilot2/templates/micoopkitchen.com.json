@@ -1,0 +1,76 @@
+{
+ "domain": "micoopkitchen.com",
+ "version": 4,
+ "notes": "WordPress (Talisa theme). Ingredients are ul under #recipe_content_pro; ol is the method. Sidebar has a category menu that the stored join.db data captured as ingredients. v2: co-op (#add-on-subittle) as author; Prep/Cook/Servings from #time-more-pro; total from .time-pro; category selector is an id. Fix: nested ul groups (li > strong heading, or bare 'FILLING:' text split by lines), <br>-joined rows split, <p> heading before a ul, a <p> ingredient between the ul and the Directions h3; image_alt from the featured photo; featured img as image fallback.",
+ "ingredients": {
+  "scope": [
+   "#recipe_content_pro"
+  ],
+  "rows": "#recipe_content_pro > ul > li:not(:has(> strong + ul)), #recipe_content_pro > ul > li > ul > li, #recipe_content_pro > ul + p:has(+ h3)",
+  "headings": "#recipe_content_pro > h4, #recipe_content_pro > ul > li > strong:has(+ ul), #recipe_content_pro > p:has(+ ul)",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Z &]{1,30}):$",
+  "skip": "^Directions$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#page-title h1",
+    "h1:not(#logo)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "#featured-recipe-progression img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "#featured-recipe-progression img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "#add-on-subittle",
+    "#recipe_meta_information a[href*='/author/']"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "#category-talisa-pro a",
+    ".category-talisa-pro a"
+   ],
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "#time-more-pro:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "#time-more-pro:-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s*\\|.*$"
+  },
+  "servings": {
+   "css": [
+    "#time-more-pro:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*?Servings:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "#recipe_meta_information .time-pro"
+   ]
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "domain": "montchevre.com",
+ "version": 1,
+ "notes": "71 recipe pages, one layout, no JSON-LD. Ingredients are li rows in div.ingredients; group headings are p:has(strong) on 1 of 71 pages (h3 'Ingredients' is the box title, not a group). Author line in div.recipe-description p on 42 of 71 ('Photo & Recipe by: X', 'Recipe & Photo by: X', 'Recipe by X'); image credit only where the line names Photo. Servings label empty on 26 of 71. No cook time, cuisine, category, source or book on any page.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "p:has(strong), h4"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-description h1",
+    "div.recipe-description h2",
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*\\|\\s*Montchevre.*$"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-description p:-soup-contains('ecipe')"
+   ],
+   "strip": "^.*?\\bby\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-description p:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?\\bby\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-intro div.recipe-summary li:-soup-contains('Serving')"
+   ],
+   "strip": "^\\s*Serving\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-intro div.recipe-summary li:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-intro div.recipe-summary li:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-overview img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-overview img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

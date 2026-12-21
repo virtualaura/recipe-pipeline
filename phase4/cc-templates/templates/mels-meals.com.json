@@ -1,0 +1,88 @@
+{
+ "domain": "mels-meals.com",
+ "version": 1,
+ "notes": "WordPress receptar theme, no JSON-LD on 86 of 86 pages. Ingredients sit in figure.wp-block-table td cells on 84 of 86 pages by raw marker count, ul.wp-block-list li on 2, before the Instructions h2. Lists and tables after that h2 are method text. Group headings are cells with one non-empty strong, or cells ending in a colon. 37 of 85 tried pages have a wp-post-image photo; the others show the theme placeholder featured.jpg.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "figure.wp-block-table:not(h2:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ figure) td, ul.wp-block-list:not(h2:is(:-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS')) ~ ul) > li",
+  "headings": "td:has(> strong:only-child:not(:empty))",
+  "heading_regex": "^(For\\s+[A-Z][\\w ]{1,30}(?=:?$)|[^:]{2,40}(?=:$)):?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol.wp-block-list",
+   "div.entry-content h2:-soup-contains('Instructions') ~ ul.wp-block-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.post-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-category a"
+   ],
+   "drop": "^Uncategorized$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves')",
+    "div.entry-content h2:-soup-contains('Serves')",
+    "div.entry-content p:-soup-contains('Servings:')",
+    "div.entry-content p:-soup-contains('Yield')",
+    "div.entry-content p:-soup-contains('Makes ')"
+   ],
+   "strip": "^.*?(?:Serves|Servings|Yield|Makes)\\s*:?\\s*|\\.?\\s*(?:(?:Total Time|Prep|Chill)\\b.*)?$",
+   "drop": ".{41,}"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*(?:Chill\\b.*|\\.)?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time\\s*:?\\s*|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content h2:is(:-soup-contains('RECIPE FROM'), :-soup-contains('Recipe From'), :-soup-contains('Recipe from'), :-soup-contains('recipe from'), :-soup-contains('RECIPE OF'), :-soup-contains('Recipe of'), :-soup-contains('Recipe Of'))",
+    "div.entry-content p:is(:-soup-contains('RECIPE FROM'), :-soup-contains('Recipe From'), :-soup-contains('Recipe from'), :-soup-contains('RECIPE OF'), :-soup-contains('Recipe of'))"
+   ],
+   "strip": "^.*?RECIPE\\s+(?:FROM|OF)\\s*:?\\s*|[,\\s–-]*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?,?\\s*)?\\d{4}\\.?(?:\\s+Issue)?\\s*$|\\s*[–-]\\s*$",
+   "drop": "^Mel(\\s+Halfen)?$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

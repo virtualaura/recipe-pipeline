@@ -1,0 +1,50 @@
+{
+ "domain": "foodsofjane.com",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD, no recipe plugin. Recipe post = h2.blog-title + div.blog-content; ingredients are ul > li in the div.paragraph whose strong reads 'What you need' (or WHAT YOU NEED / What You Need / What you'll need), with em subheadings ('For the crust'); method is an ol. Tip lists ('HERE ARE MY TIPS') sit in a separate paragraph and are out of scope. Archive pages (title 'Blog Archives', 136 of 361), 'Blog Posts' pages (5) and multi-post pages give no rows: 143 of 361 pages no rows, 218 with rows on try. No author byline, servings or image credit on any of 218 recipe pages; image alt is always 'Picture'.",
+ "ingredients": {
+  "scope": [
+   "html:not(:has(title:-soup-contains('Blog Archives'))):not(:has(title:-soup-contains('Blog Posts'))) div#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.blog-content div.paragraph:has(strong:-soup-contains('What you need'), strong:-soup-contains('WHAT YOU NEED'), strong:-soup-contains('What You Need'), strong:-soup-contains('hat you’ll need'), strong:-soup-contains(\"hat you'll need\"))",
+   "html:not(:has(title:-soup-contains('Blog Archives'))):not(:has(title:-soup-contains('Blog Posts'))) div#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.blog-content"
+  ],
+  "rows": "ul > li",
+  "headings": "div.paragraph > em, div.paragraph > strong:not(:-soup-contains('What you need')):not(:-soup-contains('WHAT YOU NEED')):not(:-soup-contains('What You Need')):not(:-soup-contains(\"hat you'll need\")):not(:-soup-contains('hat you’ll need'))",
+  "row_strip": "^[\\s\\u200b]+"
+ },
+ "method": {
+  "css": [
+   "html:not(:has(title:-soup-contains('Blog Archives'))):not(:has(title:-soup-contains('Blog Posts'))) div#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.blog-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "html:not(:has(title:-soup-contains('Blog Archives'))):not(:has(title:-soup-contains('Blog Posts'))) div#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) h2.blog-title"
+   ],
+   "strip": "^[\\s\\ufeff\\u200b]+"
+  },
+  "image_url": {
+   "css": [
+    "html:not(:has(title:-soup-contains('Blog Archives'))):not(:has(title:-soup-contains('Blog Posts'))) div#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.blog-content img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "domain": "organicauthority.com",
+ "version": 1,
+ "notes": "WordPress theme tpd, no recipe plugin; 65 saved pages. Ingredients are ul.is-style-checkboxes lists inside article.article-content under h2/h3 headings (53 of 65 pages); tool lists use the same class under a Tool heading and are skipped by group. Older pages put ingredients in a p or plain ul after a p reading Ingredients (split by br). 4 pages are the homepage (no article, no rows). Times and servings are in div.wp-block-tpd-recipe-times; some pages print 0 Servings, dropped. Main photo is figure.tpd-post-thumbnail-container with span.credit-text.",
+ "ingredients": {
+  "scope": [
+   "article.article-content"
+  ],
+  "rows": "ul.is-style-checkboxes > li, p:is(:-soup-contains-own('Ingredients'), :has(> strong:-soup-contains('Ingredients')), :has(> b:-soup-contains('Ingredients'))) + p, p:is(:-soup-contains-own('Ingredients'), :has(> strong:-soup-contains('Ingredients')), :has(> b:-soup-contains('Ingredients'))) + ul:not(.is-style-checkboxes) > li",
+  "headings": "h2.wp-block-heading, h3.wp-block-heading, h4.wp-block-heading, p:has(> em:only-child):has(+ ul.is-style-checkboxes), p:has(> strong:only-child):has(+ ul.is-style-checkboxes)",
+  "skip_groups": "(?i)tool|equipment|utensil|you.ll need|supplies|instructions|directions|method",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "article.article-content ol.wp-block-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.article-content h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-meta span.author a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.wp-block-tpd-recipe-times div.sr-serv"
+   ],
+   "drop": "^0\\s*Servings?$"
+  },
+  "prep_time": {
+   "css": [
+    "div.wp-block-tpd-recipe-times div.sr-prep"
+   ],
+   "strip": "\\.?\\s*Prep$",
+   "drop": "^0?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.wp-block-tpd-recipe-times div.sr-cook"
+   ],
+   "strip": "\\.?\\s*Cook$",
+   "drop": "^0?$"
+  },
+  "total_time": {
+   "css": [
+    "div.wp-block-tpd-recipe-times div.sr-total"
+   ],
+   "strip": "\\.?\\s*Total$",
+   "drop": "^0?$"
+  },
+  "image_url": {
+   "css": [
+    "figure.tpd-post-thumbnail-container img",
+    "article.article-content figure.wp-block-image img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [
+    "figure.tpd-post-thumbnail-container span.credit-text",
+    "article.article-content figure.wp-block-image span.credit"
+   ],
+   "strip": "^[\\s–-]*Credit:\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "figure.tpd-post-thumbnail-container img",
+    "article.article-content figure.wp-block-image img"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

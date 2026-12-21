@@ -1,0 +1,72 @@
+{
+ "domain": "madelondon-bloomsbury.org",
+ "version": 1,
+ "notes": "WordPress (Themify) posts, no JSON-LD, no recipe plugin on 68 of 68 pages. Recipe is free text in div.entry-content: a bold 'Ingredients' paragraph, then ul>li rows or '– ' paragraphs (some joined by <br>), group headings as bold/em-only paragraphs or the first bold line of a <br> paragraph, then a bold 'Method' paragraph. Rows are taken only between those two markers. No author shown; image only on 1 page with 'article img'.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:has(:is(b,strong):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))), p:has(:is(b,strong):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))) ~ ul:not(p:has(:is(b,strong):is(:-soup-contains('Method'),:-soup-contains('METHOD'))) ~ *) > li, p:has(:is(b,strong):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))) ~ p:not(p:has(:is(b,strong):is(:-soup-contains('Method'),:-soup-contains('METHOD'))) ~ *):not(:has(:is(b,strong):is(:-soup-contains('Method'),:-soup-contains('METHOD'))))",
+  "headings": "p:has(:is(b,strong):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))) ~ p:not(p:has(:is(b,strong):is(:-soup-contains('Method'),:-soup-contains('METHOD'))) ~ *):has(> :is(b,strong,em)):not(:-soup-contains('–')):not(:has(br)):not(:has(:is(b,strong):is(:-soup-contains('Method'),:-soup-contains('METHOD'))))",
+  "split_br": true,
+  "heading_regex": "^((?:For the )?(?:Filling|Dough|Garnish|Special equipment|Sauce|Dressing|Topping|Salad)s?)\\s*:?$",
+  "row_strip": "^(?:(?:Ingredients|INGREDIENTS)\\s*:?\\s*)?[–-]?\\s*",
+  "skip": "^\\s*ingredients\\s*:?\\s*$",
+  "skip_groups": "^\\*?NOTES|equipment"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ],
+   "strip": "\\s*\\|\\s*Amino Mantra\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Meals served')"
+   ],
+   "strip": "^.*Meals served\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Total Time'),:-soup-contains('Total time'))"
+   ],
+   "strip": "^.*Total [Tt]ime\\s*:\\s*|\\s*Meals served.*$"
+  },
+  "image_url": {
+   "css": [
+    "article img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('ecipe credited to')"
+   ],
+   "strip": "^.*?credited to\\s*(?:Instagram\\s*[–-]\\s*)?|\\s+on Instagram.*$",
+   "many": true
+  }
+ }
+}

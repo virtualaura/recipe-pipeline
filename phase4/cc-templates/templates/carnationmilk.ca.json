@@ -1,0 +1,82 @@
+{
+ "domain": "carnationmilk.ca",
+ "version": 1,
+ "notes": "Custom CMS (Pimcore paths /dunkinathome/). 116 of 116 pages carry div.recipe-ingredients and Directions. Ingredients are li in div.recipe-ingredients; one ul per page, followed by a featured-product card outside the list. Group headings are li ending in ':' ('Filling:'); <b> also wraps brand names in ingredient rows ('Robin Hood'), so headings are matched by text. Method in section.recipe-guide [class*=instruction]. Prep, cook and serves in div.breakdown-block; no total-time block on 116 of 116 pages. No byline: the only 'Carnation' link is the product link inside an ingredient row. No photo credit, source or book markers on 116 of 116 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients ul"
+  ],
+  "rows": "li",
+  "heading_regex": "^([^\\d]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "section.recipe-guide [class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-name h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-overview img[src*='/recipes/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-overview img[src*='/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.breakdown-block.serving-size"
+   ],
+   "strip": "^Serves\\s*",
+   "drop": "^(?:N/?A|0)?$"
+  },
+  "prep_time": {
+   "css": [
+    "div.breakdown-block.prep-time"
+   ],
+   "strip": "^Prep Time\\s*",
+   "drop": "^(?:N/?A|0 mins?)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.breakdown-block.cook-time"
+   ],
+   "strip": "^Cook Time\\s*",
+   "drop": "^(?:N/?A|0 mins?)?$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

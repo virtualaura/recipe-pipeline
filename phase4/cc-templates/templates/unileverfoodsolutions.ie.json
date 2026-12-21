@@ -1,0 +1,55 @@
+{
+ "domain": "unileverfoodsolutions.ie",
+ "version": 1,
+ "notes": "AEM recipe pages (/recipe/...-R<id>.html). 137 of 222 saved pages carry span[itemprop=recipeIngredient]; 85 are listings, brand and chef-inspiration pages with no list. The visible list is one ul.ingredients per group, each li holding div.ingredient-row (name span + span.amount); the group heading is the h4 right before each ul. A hidden cost-calculator lightbox (div.costCalucator-content) inside the same div.content-section repeats the list with div.col-span-3.name lines; the rows selector excludes it. Photo: div.js-recipe-image-v2 img (134 pages), video still on 2. Author: h3.chef-name in div.recipe-v3-chef on 23 pages, otherwise none shown. Servings: the portion stepper value (input.js-portion), on every recipe page.",
+ "ingredients": {
+  "scope": [
+   "div.content-section.js-content-section:has(ul.ingredients)"
+  ],
+  "rows": "ul.ingredients > li > div.ingredient-row",
+  "headings": "h4:has(+ ul.ingredients)"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detailv3__description h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-v3-chef h3.chef-name"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.js-recipe-image-v2 img",
+    "div.video__still div.video__backdrop img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.js-recipe-image-v2 img",
+    "div.video__still div.video__backdrop img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.content-section input.js-portion"
+   ],
+   "take": "attr:value"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

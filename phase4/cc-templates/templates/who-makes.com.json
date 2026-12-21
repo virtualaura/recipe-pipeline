@@ -1,0 +1,58 @@
+{
+ "domain": "who-makes.com",
+ "version": 1,
+ "notes": "WordPress article layout, no JSON-LD, no recipe plugin. Ingredients are a plain ul after a p 'Ingredients:' inside div.entry-content (4 of 4 inspected pages); the first ul is 'Key Takeaways'. Method is h3 'Step N.' headings with p text. Hero image img.wp-post-image in the header overlay. Author in li.meta-author. No servings or times printed.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > p:-soup-contains('Ingredients') + ul",
+   "div.entry-content > h2#recipe ~ ul:has(~ h2:-soup-contains('Cooking Steps'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > h2:-soup-contains('Cooking Steps') ~ :is(p, ul, ol):has(~ h2:-soup-contains('Final Thoughts'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.entry-header li.meta-author",
+    "li.meta-author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.entry-header img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.entry-header img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.entry-header div.meta-category"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

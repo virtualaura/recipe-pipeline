@@ -1,0 +1,91 @@
+{
+ "domain": "tryketowith.me",
+ "version": 1,
+ "notes": "WordPress with the Simmer recipe plugin; no JSON-LD on 67 of 67 pages. Ingredients are li.simmer-ingredient in ul.simmer-ingredients on 67 of 67 pages; no simmer-ingredient-heading on any page. 8 pages are blog posts with an embedded Simmer card (h1.simmer-recipe-title). Featured photo img.alignleft.wp-post-image on 67 pages. Author span[itemprop=author] in the Simmer byline. div.simmer-recipe-source names the site itself (Try Keto With Me), dropped as not an outside origin.",
+ "ingredients": {
+  "scope": [
+   "div.simmer-recipe-ingredients"
+  ],
+  "rows": "li.simmer-ingredient",
+  "headings": "li.simmer-ingredient-heading"
+ },
+ "method": {
+  "css": [
+   "div.simmer-recipe-instructions",
+   "ol.simmer-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.simmer-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.simmer-recipe-byline span[itemprop='author']",
+    "span.meta-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop='recipeYield']"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Total Time')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.alignleft.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.alignleft.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.meta-category a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.simmer-recipe-source"
+   ],
+   "strip": "^Source:\\s*",
+   "drop": "^(?:Try Keto With Me|TryKetoWith\\.?Me)?$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

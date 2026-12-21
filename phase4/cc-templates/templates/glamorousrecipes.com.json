@@ -1,0 +1,83 @@
+{
+ "domain": "glamorousrecipes.com",
+ "version": 1,
+ "notes": "Custom layout: recipe card section#recipe-card with div.ingredients-section (one 'Ingredients:' heading, ul.ingredients-list li.ingredient-item) and div.instructions-section; 429 of 432 pages carry the card, 3 are /recipes/page-N/ listings. Times and servings in div.recipe-timing div.time-item; category and cuisine in span.rc-tag. No total time and no image credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card div.ingredients-section"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card div.instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-timing div.time-item:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timing div.time-item:-soup-contains('Preparation')"
+   ],
+   "strip": "^Preparation time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timing div.time-item:-soup-contains('Cooking')"
+   ],
+   "strip": "^Cooking time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-timing div.time-item:-soup-contains('Total')"
+   ],
+   "strip": "^Total time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Category')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

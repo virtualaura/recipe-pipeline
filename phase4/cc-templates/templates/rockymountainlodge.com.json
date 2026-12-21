@@ -1,0 +1,63 @@
+{
+ "domain": "rockymountainlodge.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (am-standard), no JSON-LD recipe; 193 of 193 pages are /recipe/ pages with div#recipe-data holding a times/servings block (div > span label), div#recipe-ingredients (ul > li) and div#recipe-instructions. Group headings are li rows in capitals or ending with a colon (':</li>' on 20 of 193 pages); sweet-potato-casserole nests the first group's li elements inside an unclosed li > strong heading, so rows are leaf li only and that one heading is lost. Hero photo is a CSS background (preloaded link, has-post-thumbnail on 193 of 193); og:image gives it on 193 of 193. No visible byline (meta author 'Client Admin' only), no image credit. Servings line absent on 11 of 193 pages.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients"
+  ],
+  "rows": "li:not(:has(li))",
+  "heading_regex": "^(?=[^a-z]*$|.*:$)([A-Z][A-Za-z0-9 &'/,()-]+?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div#recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.font-size-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#recipe-data div:not(:has(div)):-soup-contains('Serving')",
+    "div#recipe-data div:not(:has(div)):-soup-contains('Yield')"
+   ],
+   "strip": "^(?:Servings?|Yields?)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe-data div:not(:has(div)):-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe-data div:not(:has(div)):-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div#recipe-data div:not(:has(div)):-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

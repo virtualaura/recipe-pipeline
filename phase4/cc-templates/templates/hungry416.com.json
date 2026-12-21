@@ -1,0 +1,50 @@
+{
+ "domain": "hungry416.com",
+ "version": 1,
+ "notes": "Kadence WordPress blog; no JSON-LD on 112 of 112 pages; recipes are plain Gutenberg content: a heading 'What You'll Need' / 'Ingredients You'll Need' followed by ul lists, then ol/ul steps. Photo credit in figcaption 'Photo via ...'. 18 pages are restaurant listicles without ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":scope > ul:is(:is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('Need'),:-soup-contains(' need')) ~ *):not(:is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('Need'),:-soup-contains(' need')) ~ :is(h2,h3,h4):is(:-soup-contains('nstruction'),:-soup-contains('irection'),:-soup-contains('How to'),:-soup-contains('Method'),:-soup-contains('Preparation'),:-soup-contains('Step'),:-soup-contains('Tips')) ~ *) > li",
+  "headings": ":scope > :is(h3,h4,h5):not(:-soup-contains('Need')):is(:is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('Need'),:-soup-contains(' need')) ~ *):not(:is(h2,h3,h4):is(:-soup-contains('ngredient'),:-soup-contains('Need'),:-soup-contains(' need')) ~ :is(h2,h3,h4):is(:-soup-contains('nstruction'),:-soup-contains('irection'),:-soup-contains('How to'),:-soup-contains('Method'),:-soup-contains('Preparation'),:-soup-contains('Step'),:-soup-contains('Tips')) ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author.vcard",
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content figure img[data-src]"
+   ],
+   "take": "attr:data-src"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content figure figcaption"
+   ],
+   "strip": "^\\s*(?:Photo|Image)\\s*(?:via|by|credit)?\\s*:?\\s*/?\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

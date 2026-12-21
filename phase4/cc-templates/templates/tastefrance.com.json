@@ -1,0 +1,67 @@
+{
+ "domain": "tastefrance.com",
+ "version": 1,
+ "notes": "Drupal Tailwind site, 367 pages all with JSON-LD. Ingredients are li.paragraph--type--ingredient-* items (product-terroir, product-local, other) in one ul; product items carry a 'See the article' link. Group headings are either a non-ingredient li in that ul (croque-monsieur, kir-royal) or an ingredient-other item ending in ':' (crazy-french-meringue). Method sits under h3 'Preparation'. Hero photo in div.aspect-[1440/590]. Author byline p.text-author ('By X, Chef') on some pages only (131 of 367 have any text-caption; byline seen on asparagus-salad and provencal-fougasse-trio). The only white caption '© Taste France' is the footer copyright; p.text-caption credits sit on step photos under Preparation, so no main-photo credit. One unlabeled duration in the hero block, no servings.",
+ "ingredients": {
+  "scope": [
+   "ul:has(> li[class*='paragraph--type--ingredient'])"
+  ],
+  "rows": "li",
+  "headings": "li:not([class*='paragraph--type--ingredient'])",
+  "heading_regex": "^\\s*([^:]{2,80}):\\s*$",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div:has(> h3:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.text-author a",
+    "p.text-author"
+   ],
+   "strip": "^\\s*By\\s+|\\s*,.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div[class*='aspect-[1440/590]'] picture img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[class*='aspect-[1440/590]'] picture img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div:has(> div[class*='aspect-[1440/590]']) span:-soup-contains(' min')",
+    "div:has(> div[class*='aspect-[1440/590]']) span:-soup-contains(' h')"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.text-tag:not(.uppercase)"
+   ]
+  }
+ }
+}

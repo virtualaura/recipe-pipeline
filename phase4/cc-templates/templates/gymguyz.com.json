@@ -1,0 +1,62 @@
+{
+ "domain": "gymguyz.com",
+ "version": 1,
+ "notes": "Elementor WordPress posts, no JSON-LD and no recipe plugin on 68 of 68 pages. Ingredients are wp-block-list ul lists inside the post-content widget, under h3 or bold-paragraph headings; the method is a ul or ol after a HOW TO MAKE / WHAT TO DO / DIRECTIONS heading and is excluded from rows; a CATEGORIES list closes the post. 4 pages put ingredients in <br>-split paragraphs under an h2/h3 INGREDIENTS heading. 1 page lists cookware first (skipped by skip_groups). Hero photo in elementor-element-0b60210 on 68 of 68. No author, servings, times or photo credit printed on the 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content"
+  ],
+  "rows": "ul:not(:is(h2,h3,h4,p:has(+ :is(ul,ol))):is(:-soup-contains('HOW TO'),:-soup-contains('How to'),:-soup-contains('How To'),:-soup-contains('WHAT TO DO'),:-soup-contains('What to do'),:-soup-contains('What To Do'),:-soup-contains('DIRECTIONS'),:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('CATEGORIES')) ~ ul) > li, :is(h2,h3,h4):-soup-contains('INGREDIENTS') ~ p:not(:is(h2,h3,h4):-soup-contains('DIRECTIONS') ~ p)",
+  "split_br": true,
+  "headings": ":is(h3,h4,p):has(+ ul):not(:-soup-contains('NEED'), :-soup-contains('need'), :-soup-contains('Need'))",
+  "skip_groups": "(?i)cookware|equipment|tools|utensils"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content :is(h2,h3,h4,p:has(+ :is(ul,ol))):is(:-soup-contains('HOW TO'),:-soup-contains('How to'),:-soup-contains('How To'),:-soup-contains('WHAT TO DO'),:-soup-contains('What to do'),:-soup-contains('What To Do'),:-soup-contains('DIRECTIONS'),:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS')) ~ :is(ul,ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "^Recipe of the Week:\\s*|\\s+[-|]\\s+(GYMGUYZ|Gym Guyz)$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-0b60210 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-0b60210 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'), :-soup-contains('ecipe courtesy of'))"
+   ],
+   "strip": "^.*?(?:adapted from|Adapted from|ecipe from|nspired by|ecipe courtesy of)\\s*:?\\s*|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

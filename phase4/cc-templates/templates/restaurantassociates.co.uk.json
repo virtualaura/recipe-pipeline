@@ -1,0 +1,46 @@
+{
+ "domain": "restaurantassociates.co.uk",
+ "version": 1,
+ "notes": "77 pages, all /wellness/recipes/ pages with Ingredients and Method toggle columns (div.flexi-columns__col), each a ul.content-list; group headings are p.u-h2, rows p.u-h3; the first row is 'Serves N.' (76 of 77) and is taken as servings and skipped as a row; a nutrition line closes some lists and is skipped. No JSON-LD, no author, no photo credit on 77 of 77 pages; image from og:image (77 of 77). try: 77 of 77 pass.",
+ "ingredients": {
+  "scope": [
+   "div.flexi-columns__col:has(:-soup-contains('Toggle Ingredients')) ul.content-list"
+  ],
+  "rows": "li.content-list__item p.content-list__text-title",
+  "headings": "p.content-list__text-title.u-h2",
+  "skip": "^(?:Serves\\s|Makes\\s|Adults need|Typical values)",
+  "continuation": "^[a-z][^(]*\\)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.flexi-columns__col:has(:-soup-contains('Toggle Method')) ul.content-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.banner__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flexi-columns__col:has(:-soup-contains('Toggle Ingredients')) p.content-list__text-title:-soup-contains('Serves')"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

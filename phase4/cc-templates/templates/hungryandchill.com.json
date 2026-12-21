@@ -1,0 +1,55 @@
+{
+ "domain": "hungryandchill.com",
+ "version": 1,
+ "notes": "WordPress blog posts, no JSON-LD and no recipe plugin on 156 of 156 pages. Ingredients are wp-block-list ul elements in div.post-content between an 'Ingredients' (or 'What You'll Need') heading and the 'Instructions' heading. Group headings are h3/h4, p ('For the marinade:'), or a strong inside an outer li that holds a nested ul (traditional-irish-apple-cake, kalakukko-fish-pasty). Some pages append a second recipe after the first one's tips (classic-australian-pumpkin-scones, traditional-new-zealand-afghan-biscuits); only the first recipe, matching the h1, is taken. No visible author byline, servings or image credit on sampled pages (meta author only). The header category link names the cuisine.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "div.post-content > :is(h2,h3,h4,p):-soup-contains('Ingredient', 'What You') ~ ul:not(div.post-content > :is(h2,h3,h4,p):-soup-contains('Instruction', 'Method', 'Directions', 'Preparation', 'Preparing', 'How to Make', 'Steps') ~ ul) li:not(:has(li))",
+  "headings": "div.post-content > :is(h2,h3,h4,p):-soup-contains('Ingredient', 'What You') ~ ul > li:has(> ul) > :is(strong,b), div.post-content > :is(h2,h3,h4,p):-soup-contains('Ingredient', 'What You') ~ :is(h3,h4,h5,p:-soup-contains('For '),p:has(> strong:only-child)):not(:-soup-contains('Ingredient', 'What You')):not(div.post-content > :is(h2,h3,h4,p):-soup-contains('Instruction', 'Method', 'Directions', 'Preparation', 'Preparing', 'How to Make', 'Steps') ~ *):not(div.post-content > :is(h2,h3,h4,p):-soup-contains('Instruction', 'Method', 'Directions', 'Preparation', 'Preparing', 'How to Make', 'Steps'))",
+  "skip_groups": "^(?:Equipment|Tools)"
+ },
+ "method": {
+  "css": [
+   "div.post-content > :is(h2,h3,h4,p):-soup-contains('Instruction', 'Method', 'Directions', 'Preparation', 'Preparing', 'How to Make', 'Steps') ~ :is(ol,h3,h4,p):not(div.post-content > :is(h2,h3,h4,p):-soup-contains('Instruction', 'Method', 'Directions', 'Preparation', 'Preparing', 'How to Make', 'Steps') ~ :is(h2,h3,h4):-soup-contains('Ingredient') ~ *):not(div.post-content > :is(h2,h3):-soup-contains('Tips', 'Serving', 'Variation', 'Accompaniment', 'Cultural', 'Pairing', 'Storing', 'Storage', 'FAQ', 'Conclusion', 'Enjoy') ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.featured img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.the-post-header a[href*='/category/']"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

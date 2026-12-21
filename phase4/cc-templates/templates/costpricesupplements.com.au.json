@@ -1,0 +1,45 @@
+{
+ "domain": "costpricesupplements.com.au",
+ "version": 1,
+ "notes": "Shopify blog article (blogs/recipes/), no JSON-LD Recipe on 447 of 447 pages. Recipe is free text in div.article-template__content: an 'Ingredients' heading (h2 on 398 pages, other markup on 49) followed by sibling p (one row per p, or <br>-split) or ul > li rows, ending at a 'Method' / 'How to' heading. Some pages split the list with p lines ending in ':' (Base:, Filling:) or extra h3 headings (Muffin Ingredients / Cheesecake frosting). Byline 'By Cost Price Supplements' on every page; hero photo only as og:image. No servings element, no image credit, no times.",
+ "ingredients": {
+  "scope": [
+   "div.article-template__content"
+  ],
+  "rows": ":is(h2, h3, h4, p, div):-soup-contains('Ingredients') ~ p:not(:is(h2, h3, h4, div):-soup-contains('Method', 'Instructions', 'Directions', 'How to', 'How To', 'Steps', 'Preparation', 'Nutrition', 'Macros') ~ *), :is(h2, h3, h4, p, div):-soup-contains('Ingredients') ~ ul:not(:is(h2, h3, h4, div):-soup-contains('Method', 'Instructions', 'Directions', 'How to', 'How To', 'Steps', 'Preparation', 'Nutrition', 'Macros') ~ *) > li, :is(h2, h3, h4, p, div):-soup-contains('Ingredients') ~ :is(h3, h4):not(:-soup-contains('Method', 'Instructions', 'Directions', 'How to', 'How To', 'Steps', 'Preparation', 'Nutrition', 'Macros')):not(:is(h2, h3, h4, div):-soup-contains('Method', 'Instructions', 'Directions', 'How to', 'How To', 'Steps', 'Preparation', 'Nutrition', 'Macros') ~ *)",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Z][A-Za-z '&,()/-]{1,50}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article-template__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.b-main-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.caption.uppercase.t6:-soup-contains('By ')"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

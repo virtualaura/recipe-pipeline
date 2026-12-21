@@ -1,0 +1,57 @@
+{
+ "domain": "rickscookingschool.com",
+ "version": 1,
+ "notes": "Elementor pages, no JSON-LD. Recipe body is div.pf-content: an 'Ingredients' heading (h1/h3), ingredient rows as p or ul li siblings, then a 'Directions' heading. Group headings are p > strong (8 pages with 'For the ') or plain lines ending in ':'. Servings printed on 3 of 195 pages; no author byline, no image credit on 195 of 195.",
+ "ingredients": {
+  "scope": [
+   "div.pf-content"
+  ],
+  "rows": "div.pf-content > :is(h1,h2,h3,h4,h5):-soup-contains('Ingredients') ~ p:not(:is(h1,h2,h3,h4,h5):-soup-contains('Directions', 'Instructions', 'Method') ~ p), div.pf-content > :is(h1,h2,h3,h4,h5):-soup-contains('Ingredients') ~ ul:not(:is(h1,h2,h3,h4,h5):-soup-contains('Directions', 'Instructions', 'Method') ~ ul) > li",
+  "headings": "div.pf-content > p:has(> strong:only-child):not(:is(h1,h2,h3,h4,h5):-soup-contains('Directions', 'Instructions', 'Method') ~ p)",
+  "heading_regex": "^([A-Z][^\\d:]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.pf-content > :is(h1,h2,h3,h4,h5):-soup-contains('Directions', 'Instructions', 'Method') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.elementor-widget-theme-post-title h1",
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image img",
+    "div.elementor-element-ba3a8f1 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image img",
+    "div.elementor-element-ba3a8f1 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.pf-content > p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

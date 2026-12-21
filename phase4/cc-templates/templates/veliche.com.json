@@ -1,0 +1,50 @@
+{
+ "domain": "veliche.com",
+ "version": 1,
+ "notes": "Two recipe layouts. Layout A (older): one div.c-description under div.c-container--smaller.pb-12 with h2/h3 component headings, ul > li ingredient rows, ol/p method. Layout B (newer): div.c-recipesteps > div.c-recipestep cards, h4 card title, ingredient rows as p (or li) in div.c-recipestep__ingredients, method in the card's div.c-description. Technique pages (/techniques/, 20 of 63 carry a figure) show the ingredient list only as an image: no text rows. No JSON-LD on 63 of 63 pages; no servings element; author printed as 'Recipe by NAME' under the h1.",
+ "ingredients": {
+  "scope": [
+   "div.c-recipesteps",
+   "div.c-container--smaller.pb-12 div.c-description"
+  ],
+  "rows": "div.c-description ul > li, div.c-recipestep__ingredients p, div.c-recipestep__ingredients li",
+  "headings": "div.c-recipestep h4, div.c-description :is(h2, h3, h4):not(:-soup-contains('ngredients')):not(:-soup-contains('ethod')):not(:-soup-contains('rocess'))",
+  "skip": "^\\s*(?:Recipe for\\b|Molds?\\s*:|Ingredients\\s*:?\\s*$)",
+  "skip_groups": "(?i)^\\s*(?:I\\.\\s*INGREDIENTS|COMPOSITION|MATERIALS?|EQUIPMENT)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.c-recipesteps div.c-description",
+   "div.c-container--smaller.pb-12 div.c-description :is(ol, p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.flex.justify-center img.w-full"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.c-container--smaller.pt-8 :-soup-contains('Recipe by'):not(:has(:-soup-contains('Recipe by')))",
+    "div.c-description > p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

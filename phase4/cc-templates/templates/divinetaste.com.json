@@ -1,0 +1,68 @@
+{
+ "domain": "divinetaste.com",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD and no recipe plugin (169 pages). The recipe card is a blockquote in div.entry-content: h2 title, note p, then 'Ingredients:' and 'Method:' as h3 (117 of 169 pages) or as the first <br> line of a p (26 pages); rows are p or ul li, often several per p split at <br>. Multi-part recipes repeat Ingredients/Method pairs (paneer-and-pumpkin-tarts) or use 'For the X' lines. 'Serves'/'Makes' line near the card end on 93 of 149 tried pages. Main photo is div.text-center img.img-fluid (149 of 149); no photo credit. 1 page (okra-in-carom-spiced-tomato-sauce) has no ingredient text.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content blockquote:-soup-contains('ngredients')",
+   "div.entry-content"
+  ],
+  "rows": "h3 ~ p, h3 ~ ul > li, h3 ~ ol > li, p:-soup-contains('ngredients'), p:-soup-contains('ngredients') ~ p, p:-soup-contains('ngredients') ~ ul > li",
+  "headings": "h3, h4",
+  "split_br": true,
+  "heading_regex": "^((?:Ingredients|Method|Directions|Instructions|Preparation)\\b.*?|For (?:the )?[^,]{1,40}?)\\s*:?\\s*$",
+  "skip_groups": "^(?:Â|\\W)*(?:Method|Directions|Instructions|Preparation)"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author.vcard",
+    "span.author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content > div.text-center img.img-fluid"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content > div.text-center img.img-fluid"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "blockquote strong:-soup-contains('Serves')",
+    "blockquote b:-soup-contains('Serves')",
+    "blockquote span:-soup-contains('Serves')",
+    "blockquote p:-soup-contains('Serves')",
+    "blockquote strong:-soup-contains('Makes')",
+    "blockquote b:-soup-contains('Makes')",
+    "blockquote p:-soup-contains('Makes ')"
+   ],
+   "strip": "\\s*(?:Adapted|Recipe|Inspired)\\b.*$",
+   "drop": "^(?!(?:Serves|Makes)\\b)"
+  },
+  "recipe_source": {
+   "css": [
+    "blockquote p:-soup-contains('dapted from', 'ecipe from', 'nspired by', 'ourtesy of')"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by|[Cc]ourtesy of)\\s+(?:the recipe provided by\\s+|(?:an?|the)\\s+)?[\"“]?|[\"”]?\\s*\\.?\\s*$",
+   "drop": "^(?:here|this|this recipe|my \\w+)$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

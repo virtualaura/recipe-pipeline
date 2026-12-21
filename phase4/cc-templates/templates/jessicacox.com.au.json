@@ -1,0 +1,65 @@
+{
+ "domain": "jessicacox.com.au",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "dl.recipe-details ~ ul > li, div.panel-grid-cell:has(dl.recipe-details) ul > li",
+  "headings": "dl.recipe-details ~ :is(h2,h3,h4), div.panel-grid-cell:has(dl.recipe-details) :is(h2,h3,h4)",
+  "skip_groups": "(?i)nutrition|notes?\\b|tips",
+  "heading_regex": "^\\s*(?://\\s*(.+?)\\s*//|\\{\\s*(.+?)\\s*\\})\\s*$"
+ },
+ "method": {
+  "css": [
+   "dl.recipe-details ~ ol",
+   "dl.recipe-details ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "img.custom-logo"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "dl.recipe-details dt:-soup-contains('serves') + dd"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[alt]:not([alt='loader']):not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "dl.recipe-details dt:-soup-contains('preparation') + dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "dl.recipe-details dt:-soup-contains('cooking') + dd"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

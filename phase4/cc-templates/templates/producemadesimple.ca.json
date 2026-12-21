@@ -1,0 +1,59 @@
+{
+ "domain": "producemadesimple.ca",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 262 pages. Ingredients in section.wp-block-recipe-ingredients as li rows (amount in strong). Method in a section with an h2 'Instructions'. Hero photo is img.object-cover in section.wp-block-hero (lazy data: src, real URL via img take). Servings in the ingredients section button ('2 Servings' or bare 'Servings'). Author printed as 'Recipe by ...' on 35 of 262 pages. No times shown.",
+ "ingredients": {
+  "scope": [
+   "section.wp-block-recipe-ingredients"
+  ],
+  "rows": "ul li",
+  "headings": "div.mt-4 > :not(ul)"
+ },
+ "method": {
+  "css": [
+   "section:has(> div h2:-soup-contains('Instructions'))",
+   "section:has(h2:-soup-contains('Instructions')):not(:has(section))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.wp-block-hero h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article :-soup-contains('Recipe by'):not(:has(:-soup-contains('Recipe by')))"
+   ],
+   "strip": "^.*?Recipe by\\s+(?:our\\s+(?:partners?|brand ambassadors?|friends?)\\s*[:,]?\\s*)?|\\s*\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.wp-block-recipe-ingredients div.h4 button"
+   ],
+   "drop": "^Servings$"
+  },
+  "image_url": {
+   "css": [
+    "section.wp-block-hero img.object-cover",
+    "article figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.wp-block-hero img.object-cover",
+    "article figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

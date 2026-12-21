@@ -1,0 +1,77 @@
+{
+ "domain": "lifehomefamily.com",
+ "version": 1,
+ "notes": "JoomRecipe (Joomla) site; 191 of 193 pages carry span.ingredient[itemprop=recipeIngredient] rows in div.JBIngList table; no group headings markup (0 of 193 ingredientGroup/groupName). Photo in a.recipeThumb img, often the img-not-available.png placeholder. Author 'By janice' in div.joomrecipe-actions. Times in div.jrTimeBlock (Prep/Cook/Wait). Category in tr.rowCategory. /chef/43 and recipe/1021- have no ingredient rows.",
+ "ingredients": {
+  "scope": [
+   "div.JBIngList"
+  ],
+  "rows": "span.ingredient[itemprop=recipeIngredient]"
+ },
+ "method": {
+  "css": [
+   "div.recipe-more-info div:has(> ol) > ol",
+   "div.recipe-more-info div:has(> ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#RecipeListing div.page-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.joomrecipe-actions a.btn span.ms-2"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.jrTimeBlock > div:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s+"
+  },
+  "cook_time": {
+   "css": [
+    "div.jrTimeBlock > div:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook\\s+"
+  },
+  "additional_time": {
+   "css": [
+    "div.jrTimeBlock > div:-soup-contains('Wait')"
+   ],
+   "strip": "^Wait\\s+"
+  },
+  "image_url": {
+   "css": [
+    "a.recipeThumb img:not([src*='img-not-available'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "a.recipeThumb img:not([src*='img-not-available'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "tr.rowCategory"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

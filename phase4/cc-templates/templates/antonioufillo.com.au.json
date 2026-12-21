@@ -1,0 +1,63 @@
+{
+ "domain": "antonioufillo.com.au",
+ "version": 1,
+ "notes": "Squarespace blog; no JSON-LD on 283 pages. Ingredients are a div.sqs-html-content block with an 'Ingredients' h2, rows as p or br-separated lines; group headings are p > strong before a br. Servings as an em line 'Serves N' / 'Makes N' (Serves on 35 pages, Makes on 120 by count). Source and photo credit as em lines 'Recipe by ...' (26 pages) and '... Photography: ...' (14 pages).",
+ "ingredients": {
+  "scope": [
+   "div.sqs-html-content:has(> :is(h1,h2,h3,h4):-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "headings": "strong",
+  "heading_regex": "^(?=(?:For |To make )[^\\d]{2,40}$|[^\\d]{2,40}:\\s*$)(.+?)\\s*:?\\s*$",
+  "split_br": true,
+  "skip": "^(?:Makes|Serves)\\s+\\d[^,]{0,25}$"
+ },
+ "method": {
+  "css": [
+   "div.sqs-html-content:has(> :is(h1,h2,h3,h4):is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Serves '), :-soup-contains('Makes '))"
+   ],
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content div.image-block-wrapper img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:has(> em):-soup-contains('Photography')"
+   ],
+   "strip": "^.*?Photography\\s*:\\s*|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:has(> em):is(:-soup-contains('Recipe by'), :-soup-contains('Recipe, video'), :-soup-contains('Recipe &'), :-soup-contains('Recipe and'))"
+   ],
+   "strip": "(?i)^Recipe(?:,?\\s*(?:video|&|and|photography|photo|styling))*\\s*(?:by|:)\\s*|\\.\\s*$",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header span.entry-category"
+   ]
+  }
+ }
+}

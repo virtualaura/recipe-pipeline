@@ -1,0 +1,97 @@
+{
+ "domain": "johnnyscookbook.com",
+ "version": 1,
+ "notes": "johnnyscookbook.com: 93 English pages, WP Recipe Maker card on all: 45 post pages, 48 wprm_print pages. Post pages print the byline 'Posted by MontanaVike' in div.postdate (45 of 45) beside the card author; print pages have the card author only. Card author missing on some pages. Photo: .wprm-recipe-image img on 19 of 93, no other upload image on the 93 pages. Card name empty on grapefruit-margarita, so h2.title is the fallback. Notes hold a bare source URL on some pages, no link element. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div[id$='-ingredients']"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h2.title"
+   ],
+   "strip": "\\s*:\\s*$"
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author, div.postdate strong"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-time-label:-soup-contains('Prep')) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-time-label:-soup-contains('Cook')) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-time-label:-soup-contains('Total')) .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wprm-recipe-notes"
+   ],
+   "drop": "^(?!https?://)",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

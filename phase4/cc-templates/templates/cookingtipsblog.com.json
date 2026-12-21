@@ -1,0 +1,51 @@
+{
+ "domain": "cookingtipsblog.com",
+ "version": 1,
+ "notes": "GeneratePress WordPress article blog, no JSON-LD and no recipe plugin on 406 of 406 pages. Ingredient lists are plain ul/ol lists inside div.entry-content directly after a heading or paragraph containing 'Ingredients'. Author shown as byline span.author-name (webadmin). Featured image img[itemprop=image] in div.featured-image.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients', 'll Need', 'What You Need'):not(:-soup-contains('Substitut')) + :is(ul,ol) li, :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients', 'll Need', 'What You Need'):not(:-soup-contains('Substitut')) + p + :is(ul,ol) li",
+  "headings": ":is(ul,ol) > li:has(+ :is(ul,ol))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

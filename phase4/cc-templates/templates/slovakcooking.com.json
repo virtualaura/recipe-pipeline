@@ -1,0 +1,63 @@
+{
+ "domain": "slovakcooking.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD on 142 of 142 pages, no recipe card. Ingredients are one inline comma-separated sentence in div.post-content > p after a bold 'Ingredients:' label (132 of 142 by count of 'Ingredients:'; 10 more read 'Ingredients for 8 rolls:' or 'Ingredients</b>:'), followed by '<br/><b>Prep Time:</b>' prose. Author 'Posted by lubos' in div.post-details. Photos are step photos in p.recipe or p.image-box, no credit. Categories in div.post-details include the generic 'Recipes'.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "p.intro:has(> b:first-child), p.intro:has(> strong:first-child), p:has(> b:first-child:-soup-contains('ngredient')), p:has(> strong:first-child:-soup-contains('ngredient'))",
+  "split_br": true,
+  "heading_regex": "^(?!(?i:(?:prep|cook|cooking|baking|total)\\s*time\\s*:|ingredients\\s*:|ingredients for \\d))(?:Ingredients for )?([^\\d:][^:]{0,40}):",
+  "skip": "^(?:prep|cook|cooking|baking|total)\\s*time\\s*:",
+  "row_strip": "^(?i:ingredients)[^:]*:\\s*"
+ },
+ "method": {
+  "css": [
+   "div.post-content > p:not(.intro):not(:has(> b:first-child:-soup-contains('ngredient'))):not(:has(> strong:first-child:-soup-contains('ngredient')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post-content h1.h1-underline"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-details a[rel='author']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-content p.recipe img",
+    "div.post-content p.image-box img",
+    "div.post-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-content p.recipe img",
+    "div.post-content p.image-box img",
+    "div.post-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-details a[rel='category tag']:not([href$='/category/recipes/'])"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": []
+  }
+ }
+}

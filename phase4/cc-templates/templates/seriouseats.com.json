@@ -1,0 +1,94 @@
+{
+ "domain": "seriouseats.com",
+ "version": 1,
+ "notes": "Dotdash Meredith (mntl/mm-recipes) layout. Ingredients in div.mm-recipes-structured-ingredients as li rows; group headings p.mm-recipes-structured-ingredients__list-heading (on 3 of 4 sampled recipe pages). Details as label/value pairs (Prep, Cook, Total, Servings/Yield, extra times such as Chilling Time). Main photo img.primary-image__image, or the first body image when the page leads with a video (tacos al pastor). Many sample pages are articles, bios, listings and reviews with no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.mm-recipes-structured-ingredients"
+  ],
+  "rows": "li.mm-recipes-structured-ingredients__list-item",
+  "headings": "p.mm-recipes-structured-ingredients__list-heading"
+ },
+ "method": {
+  "css": [
+   "div.mm-recipes-steps",
+   "div#mm-recipes-steps_1-0"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.mntl-bylines__item a.mntl-attribution__item-name:not(div.mntl-author-tooltip__name a)",
+    "div.mntl-bylines__item span.mntl-attribution__item-name:not(div.mntl-author-tooltip__name span)"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Servings')) div.mm-recipes-details__value",
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Serves')) div.mm-recipes-details__value",
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Yield')) div.mm-recipes-details__value",
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Makes')) div.mm-recipes-details__value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Prep')) div.mm-recipes-details__value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Cook Time')) div.mm-recipes-details__value"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Time')):not(:has(div.mm-recipes-details__label:-soup-contains('Prep'))):not(:has(div.mm-recipes-details__label:-soup-contains('Cook Time'))):not(:has(div.mm-recipes-details__label:-soup-contains('Total'))) div.mm-recipes-details__value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mm-recipes-details__item:has(div.mm-recipes-details__label:-soup-contains('Total')) div.mm-recipes-details__value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.primary-image__image",
+    "img#mntl-sc-block-image_1-0"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.primary-image__image",
+    "img#mntl-sc-block-image_1-0"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "figure:has(img.primary-image__image) span.figure-article-caption-owner",
+    "figure:has(img#mntl-sc-block-image_1-0) span.figure-article-caption-owner"
+   ],
+   "strip": "^Credit:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": []
+  },
+  "recipe_cuisine": {
+   "css": []
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true
+  }
+ }
+}

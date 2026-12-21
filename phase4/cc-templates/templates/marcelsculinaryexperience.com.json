@@ -1,0 +1,77 @@
+{
+ "domain": "marcelsculinaryexperience.com",
+ "version": 1,
+ "notes": "Shopify blog with a Yumprint recipe card (li.blog-yumprint-ingredient-item on 238 of 238 pages); no JSON-LD on 238 of 238. Each div.blog-yumprint-ingredient-section opens with a div.blog-yumprint-subheader, 'Ingredients' for a single list or the group name. Card author div.blog-yumprint-author on 40 of 238 pages; other guest posts print 'Title by Name' in the h1. Infobar (cook time) on 3 of 238. No servings markup on 238 of 238. No recipe photo on most recipe pages (0 of 9 sampled /blogs/recipes/ pages); photos sit in div.article-template__content on long-form posts; og:image is the site logo.",
+ "ingredients": {
+  "scope": [
+   "div.blog-yumprint-recipe-contents"
+  ],
+  "rows": "li.blog-yumprint-ingredient-item",
+  "headings": "div.blog-yumprint-ingredient-section > div.blog-yumprint-subheader:not(:-soup-contains-own('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.blog-yumprint-method-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-yumprint-author",
+    "h1.article-template__title:-soup-contains(' by ')"
+   ],
+   "strip": "^(?:.*\\s)?by\\s+"
+  },
+  "servings": {
+   "css": [
+    ".blog-yumprint-infobar-section:has(.blog-yumprint-infobar-section-title:is(:-soup-contains('Serv'), :-soup-contains('Yield'))) .blog-yumprint-infobar-section-data"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".blog-yumprint-infobar-section:has(.blog-yumprint-infobar-section-title:-soup-contains('Prep')) .blog-yumprint-infobar-section-data"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".blog-yumprint-infobar-section:has(.blog-yumprint-infobar-section-title:-soup-contains('Cook')) .blog-yumprint-infobar-section-data"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".blog-yumprint-infobar-section:has(.blog-yumprint-infobar-section-title:-soup-contains('Total')) .blog-yumprint-infobar-section-data"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__content img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "[class*=yumprint-notes]:is(:-soup-contains('From '), :-soup-contains('from '), :-soup-contains('Based on'), :-soup-contains('Adapted'), :-soup-contains('adapted'), :-soup-contains('Inspired by'), :-soup-contains('courtesy'))"
+   ],
+   "strip": "^(?:recipe\\s+)?(?:based on|adapted from|inspired by|courtesy of|from)\\s+(?:(?:an?|the)\\s+)?|[’']s\\s.*$|\\.\\s*$",
+   "drop": "^.{60,}$",
+   "many": true
+  }
+ }
+}

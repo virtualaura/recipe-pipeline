@@ -1,0 +1,37 @@
+{
+ "domain": "little-ia.com",
+ "version": 1,
+ "notes": "Shopify blog, free-form article body in div.blog-post-content__inner; ingredients are ul lists, group labels are the p/h3/h4 directly before each ul, method in ol or p steps; 8 of 176 pages carry WPRM markup inside the body; 8 /blogs/prenatal/ pages are play activities, not recipes.",
+ "ingredients": {
+  "scope": [
+   "html:not(:has(link[rel='canonical'][href*='/blogs/prenatal/'])) div.blog-post-content__inner"
+  ],
+  "rows": "ul > li",
+  "headings": "h2, h3, h4, h5, p:has(+ ul):not(:-soup-contains('Ingredient'))",
+  "skip_groups": "^\\W*(?:Method|Instructions|Directions|Steps?\\b|How to make( it)?\\b)"
+ },
+ "method": {
+  "css": [
+   "div.blog-post-content__inner ol",
+   "div.blog-post-content__inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.blog-post-details__author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "domain": "kitchenjulie.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD and no recipe plugin on 107 pages. Ingredients sit in div#recipe-ingredients (Gutenberg column): an 'Ingredients' h-heading, group headings as p.wp-block-paragraph with strong ('For the stew'), rows as ul.wp-block-list li; footnote paragraphs ('*you can try...') follow some lists. Recipe intro div.block-recipe-intro holds a meta line: category text node, time span, servings span (last). Hero photo is img.js-parallax in section#intro. No visible author byline or photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "p:has(strong)"
+ },
+ "method": {
+  "css": [
+   "div#recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".block-recipe-intro div.uppercase.items-center > span:last-child"
+   ],
+   "drop": "^(?:\\d+\\s*(?:h|min)\\.?\\s*)+\\+?$"
+  },
+  "total_time": {
+   "css": [
+    ".block-recipe-intro div.uppercase.items-center > span:not(:empty):not(:last-child)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".block-recipe-intro div.uppercase.items-center"
+   ],
+   "strip": "\\s+\\d.*$"
+  },
+  "image_url": {
+   "css": [
+    "section#intro img.js-parallax"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section#intro img.js-parallax"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

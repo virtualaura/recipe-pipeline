@@ -1,0 +1,38 @@
+{
+ "domain": "tyling.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card div.recipe.printThis: div.preview div.text holds the name, div.details div.left the ingredients (ul li, group headings in strong or p), div.right the directions. Main photo in li.img0 img.",
+ "ingredients": {
+  "scope": [
+   "div.recipe.printThis div.details div.left"
+  ],
+  "rows": "li, strong, p",
+  "headings": "strong, p",
+  "skip": "^\\s*INGREDIENTS?\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe.printThis div.details div.right"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe.printThis div.preview div.text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe.printThis li.img0 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe.printThis div.details div:is(.left, .right):is(:-soup-contains('Recipe by'), :-soup-contains('Recipe By'), :-soup-contains('Credit:'))"
+   ],
+   "strip": "^[\\s\\S]*(?:Recipe [Bb]y|Credit)\\s*:?\\s+|\\s*@[\\s\\S]*$"
+  }
+ }
+}

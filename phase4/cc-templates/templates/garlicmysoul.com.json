@@ -1,0 +1,86 @@
+{
+ "domain": "garlicmysoul.com",
+ "version": 1,
+ "notes": "WordPress theme GMS2, no JSON-LD on 116 of 116 pages. 79 pages carry a recipe card div.Recipe_Ingredients (li rows) with Recipe_Author/Recipe_Type/Recipe_PrepTime/Recipe_CookTime/Recipe_Servings meta divs; about 31 older posts hold ingredients as <br>-separated lines in div.entry-content p after an 'Ingredients' heading; 6 pages have neither marker.",
+ "ingredients": {
+  "scope": [
+   "div.Recipe_Ingredients",
+   "div.GMS2_Post div.entry-content"
+  ],
+  "rows": "li, p:-soup-contains('Ingredients'):has(br), p:-soup-contains('Ingredients'):not(:has(br)) + p, p:-soup-contains('Ingredients'):not(:has(br)) + p:has(br) + p:has(br):not(:-soup-contains('Direction')):not(:-soup-contains('Instruction')), p:-soup-contains('Ingredients'):has(br) + p:has(br):not(:-soup-contains('Direction')):not(:-soup-contains('Instruction'))",
+  "headings": "p:-soup-contains('Ingredients'):not(:has(br))",
+  "split_br": true,
+  "heading_regex": "^(.{0,40}?)\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.GMS2_Recipe_Instructions > div:not(:has(div.Recipe_Ingredients))",
+   "div.GMS2_Post div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.GMS2_MetaTop h1"
+   ],
+   "strip": "^(?:Repost|30in30|PW)\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.Recipe_Author",
+    "div.GMS2_MetaTop span.author.vcard"
+   ],
+   "strip": "^Author\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.Recipe_Servings"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.Recipe_PrepTime"
+   ],
+   "strip": "^Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.Recipe_CookTime"
+   ],
+   "strip": "^Cook Time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.Recipe_Type"
+   ],
+   "strip": "^Type\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.GMS_RecipeSingle img",
+    "div.GMS2_Post div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.GMS2_Post div.entry-content img[class*='wp-image'][alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.GMS2_Post div.entry-content > p:is(:-soup-contains('Adapted'), :-soup-contains('Recipe from'), :-soup-contains('Recipe courtesy'))"
+   ],
+   "strip": "^.*?(?:Adapted(?:\\s+\\w+)?\\s+from|Recipe from|Recipe courtesy of)\\s*(?:the\\s+)?|\\s*Serves\\s*:.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

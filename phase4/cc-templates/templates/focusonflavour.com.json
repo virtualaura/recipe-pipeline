@@ -1,0 +1,85 @@
+{
+ "domain": "focusonflavour.com",
+ "version": 1,
+ "notes": "WordPress blog, three layouts: Yumprint recipe card (div.blog-yumprint-recipe, 49 of 59 pages), WPRM card (2 of 59), plain posts with ingredient ul lists in div.entry-content and no card (8 of 59). Yumprint groups are div.blog-yumprint-ingredient-section with a div.blog-yumprint-subheader heading. No JSON-LD recipe author; byline span.by-author on every page. Some posts hold several Yumprint cards (3 on the vegetable soup / smoked haddock / mocha page); all are read. Plain posts: ingredient ul lists directly in div.entry-content; a ul right after a 'Method' paragraph is method (golden-start page); one post (broad-bean salad) has a <br> list in the p after 'Ingredients:'. Servings filled on 49 of 59 pages, none on plain posts. No image credit, recipe source or book on 59 of 59 pages.",
+ "ingredients": {
+  "scope": [
+   "div.blog-yumprint-recipe-contents",
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.blog-yumprint-ingredient-item, li.wprm-recipe-ingredient, div.entry-content > ul:not(p:-soup-contains('Method') + ul) > li, div.entry-content > p:-soup-contains('Ingredients') + p",
+  "split_br": true,
+  "headings": "div.blog-yumprint-ingredient-section > div.blog-yumprint-subheader, .wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   "ol.blog-yumprint-methods",
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-yumprint-author",
+    "span.by-author span.author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.blog-yumprint-serves",
+    "span.wprm-recipe-servings"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.blog-yumprint-photo-top-large",
+    "div.wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=prepTime]",
+    "span.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=cookTime]",
+    "span.wprm-recipe-cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=totalTime]",
+    "span.wprm-recipe-total_time"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

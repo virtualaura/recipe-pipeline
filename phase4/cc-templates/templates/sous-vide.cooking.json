@@ -1,0 +1,52 @@
+{
+ "domain": "sous-vide.cooking",
+ "version": 1,
+ "notes": "WordPress (BeTheme) post layout, no JSON-LD. Recipe text sits in div.the_content_wrapper: h4 'Ingredients:' headings, p group labels ('For the hollandaise sauce:'), ul li ingredient rows, then preparation text. Author box div.author_wrapper on 4 of 54 pages (athlete series, 'Aitziber Aizpuru. Dietician and nutritionist'), none on the other 50. No servings field and no photo credit on 54 of 54 pages (count 'Serves'/'raciones'/'Personen' 0; 'servings'/'people' only in prose). Photo is og:image on 54 of 54.",
+ "ingredients": {
+  "scope": [
+   "div.the_content_wrapper"
+  ],
+  "rows": "ul li",
+  "headings": "h4, p:not(:has(img))"
+ },
+ "method": {
+  "css": [
+   "div.the_content_wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.author_wrapper"
+   ],
+   "strip": "\\.\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.category"
+   ],
+   "strip": "\\s+Recipes$"
+  }
+ }
+}

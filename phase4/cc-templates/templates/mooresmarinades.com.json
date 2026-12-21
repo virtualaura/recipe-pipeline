@@ -1,0 +1,73 @@
+{
+ "domain": "mooresmarinades.com",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD, no h1. 102 of 110 pages carry ul.fw-ingredients__list; 8 category listing pages (e.g. /recipes/beef/) carry none. Title is the h2 in div.wp-block-media-text__content; hero photo is figure.wp-block-media-text__media img. 2 of 110 pages have an h4 group heading (Slaw) followed by a plain ul after the fw-ingredients block. A 'Sauce:' h3 + ul names the Moore's product already listed in the rows and is not captured. No author or image credit shown on 5 of 5 inspected pages; 'Servings:' appears on 26 of 102 recipe pages. A meta ul lists Marinate Time, Servings, Course and Cuisine.",
+ "ingredients": {
+  "scope": [
+   "div.wp-block-column:has(> div.fw-ingredients)"
+  ],
+  "rows": "div.fw-ingredients li.fw-ingredient, h4 + ul > li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "ol.wp-block-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wp-block-media-text__content h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-media-text__media img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-block-media-text__media img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wp-block-column:has(> div.fw-ingredients) > ul li:-soup-contains('Servings:')"
+   ],
+   "strip": "^Servings:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.wp-block-column:has(> div.fw-ingredients) > ul li:has(strong:-soup-contains('Course')) a",
+    "div.wp-block-column:has(> div.fw-ingredients) > ul li:-soup-contains('Course:')"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wp-block-column:has(> div.fw-ingredients) > ul li:has(strong:-soup-contains('Cuisine')) a",
+    "div.wp-block-column:has(> div.fw-ingredients) > ul li:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div.wp-block-column:has(> div.fw-ingredients) > ul li:-soup-contains('Marinate Time')"
+   ],
+   "strip": "^Marinate Time:\\s*"
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "domain": "bloomfreshproduce.com",
+ "version": 1,
+ "notes": "Avada portfolio pages, no JSON-LD, 53 pages. Ingredients sit in the fusion column whose fusion-title says Ingredients, one p (or br line) per ingredient; no group headings seen. og:image on 53 of 53 pages is the recipe photo. Author shown only as 'Recipe created by ...' on 15 of 53 pages. Servings line on 11 of 53, times on 1 of 53. No image credit or JSON-LD author on any page.",
+ "ingredients": {
+  "scope": [
+   "div.fusion-column-content:has(div.fusion-title :-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.fusion-text p, div.fusion-text li",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.fusion-column-content:has(div.fusion-title :-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.fusion-text p:-soup-contains('created by')"
+   ],
+   "strip": "^.*?created by\\s+(?:Chef\\s+)?|\\s+for\\s+.*$|[.!]\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Serves')",
+    "div.fusion-text p:-soup-contains('Servings')",
+    "div.fusion-text p:-soup-contains('Yield')",
+    "div.fusion-text p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?=Serves)"
+  },
+  "prep_time": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*Cook Time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*Total Time.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time:\\s*|\\s*Serves.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

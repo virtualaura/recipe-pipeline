@@ -1,0 +1,57 @@
+{
+ "domain": "mitoku.com",
+ "version": 1,
+ "notes": "WordPress theme without JSON-LD. Recipe card is div.post-content dl: dt Ingredients + dd (ul li rows, p group headings), dt Preparation method + dd. Name in li.current breadcrumb (h1.title is empty). Photo in div.photo img. p.recipes-by names the authors.",
+ "ingredients": {
+  "scope": [
+   "div.post-content dt:-soup-contains('Ingredients') + dd"
+  ],
+  "rows": "li",
+  "headings": "p, h3, h4, h5",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.post-content dt:-soup-contains('Preparation') + dd"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.breadcrumb li.current"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-content p.recipes-by"
+   ],
+   "strip": "^Recipes? by\\s+|,?\\s+(?:co-)?authors? of\\b.*$"
+  },
+  "recipe_book": {
+   "css": [
+    "div.post-content p.recipes-by:-soup-contains('author of'), div.post-content p.recipes-by:-soup-contains('authors of')"
+   ],
+   "strip": "^.*?\\bauthors? of\\s+|\\s*[.(].*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-content div.photo img[src*='/uploads/']"
+   ],
+   "take": "attr:src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-content div.photo img[src*='/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-content span.badge-category"
+   ],
+   "many": true
+  }
+ }
+}

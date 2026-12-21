@@ -1,0 +1,50 @@
+{
+ "domain": "chezcora.com",
+ "version": 1,
+ "notes": "Oxygen WordPress theme, no JSON-LD on 50 of 50 pages. Recipe text sits in div#blogContent: older pages use ul > li rows, newer pages use one p per ingredient between an 'Ingredients:' p and a 'Preparation:' p; method is an ol or p after a Preparation/Directions/Method marker. Multi-part recipes repeat Ingredients/Preparation per part under an h2 or h4 title (pancake-donut, recette-de-burger-au-poulet-salsa-a-lananas-pour-le-barbecue); rows are taken from up to three Ingredients sections. A related-posts grid (div.oxy-posts-grid) repeats other recipes' excerpts after the recipe. Author only in meta[name=author], not shown on the page (baluchon-chocolate-aux-fruits). Servings shown as 'Servings:' or 'YIELD:' on 23 of 50 pages. No image credit, times, cuisine or category seen in sampled pages.",
+ "ingredients": {
+  "scope": [
+   "#blogContent"
+  ],
+  "rows": "p:not(:is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ p), p:is(:is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ p):not(:is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ :is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ p), p:is(:is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ :is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ p):not(:is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ :is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ :is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ p), ul:not(ol ul):not(:is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ ul) > li, ul:not(ol ul):is(:is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ ul):not(:is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ :is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ ul) > li, ul:not(ol ul):is(:is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ :is(:is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method'), ol) ~ :is(p, h2, h3, h4):-soup-contains('Ingredients') ~ ul) > li",
+  "headings": "h2:not(:-soup-contains('Ingredients', 'Preparation', 'Directions', 'Method')), h4:not(:-soup-contains('Ingredients', 'Preparation', 'Directions', 'Method'))",
+  "skip": "^(?:Servings\\s*:.*|Ingredients?\\b[^,]{0,30}|(?:Preparation|Directions|Instructions|Method)\\s*:?|Garnish\\s*:\\s*none\\.?|Bon app[ée]tit\\s*!?|Enjoy\\b.{0,40})$",
+  "heading_regex": "^(?!(?:Ingredients?|Preparation|Directions|Instructions|Method|Servings|Garnish)\\b)([A-Za-zÀ-ÿ’' &-]{3,40})\\s*:$"
+ },
+ "method": {
+  "css": [
+   "#blogContent ol",
+   "#blogContent :is(p, h2, h3, h4):-soup-contains('Preparation', 'Directions', 'Instructions', 'Method') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ct-headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.post-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#blogContent p:-soup-contains('Servings:')",
+    "#blogContent p:-soup-contains('YIELD:')"
+   ],
+   "strip": "^\\s*(?:Servings|YIELD)\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

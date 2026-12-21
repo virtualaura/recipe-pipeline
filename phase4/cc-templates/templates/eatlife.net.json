@@ -1,0 +1,70 @@
+{
+ "domain": "eatlife.net",
+ "version": 1,
+ "notes": "Hand-built PHP site, 62 pages. Three layouts: (a) div.margin with hr.divider INGREDIENTS then label.checkboxes ingredient names without amounts (43 of 62 pages); (b) a quoted source recipe with ul.blue ingredient lists before an Instructions heading, inside div.thoughts or blockquote.withlogo (3 pages: butterscotch-cookies, cast-iron-pan-cookie, snickerdoodle-cookies); (c) ingredients only in method prose or no list at all (about 16 pages, e.g. cupcakes, accordion-cucumber, checkerboard-cake): no rows. Author 'Rich Hodge' is JSON-LD only on all 62 pages, not shown. No visible servings; 'Recipe uses N Serving Sizes' is a nutrition count. Hero photo is img.cardheaderimagemain.",
+ "ingredients": {
+  "scope": [
+   "div.margin:has(> label.checkboxes)",
+   "blockquote.withlogo:has(b:-soup-contains('Ingredients'))",
+   "div.thoughts:has(> p:-soup-contains('Instructions'))"
+  ],
+  "rows": "label.checkboxes, ul.blue:not(p:-soup-contains('Instructions') ~ ul):not(div:-soup-contains('Instructions') ~ ul):not(hr.divider ~ ul) > li",
+  "headings": ":is(div.thoughts, blockquote.withlogo) > p:has(+ ul.blue):not(p:-soup-contains('Instructions') ~ p) > b[style]:not(:-soup-contains('Ingredients')), :is(div.thoughts, blockquote.withlogo) > b[style]:has(+ br + ul.blue):not(p:-soup-contains('Instructions') ~ b):not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.margin:has(> label.checkboxes) > ol.blue",
+   "div.margin:has(> label.checkboxes) > ul.blue",
+   "blockquote.withlogo ol.blue",
+   "div.instructionboxwrapper",
+   "div.thoughts"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.titlebar h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.cardheaderimagemain",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.cardheaderimagemain"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.cardcategory"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.ingreds p:-soup-contains('ecipe from')",
+    "div.thoughts:-soup-contains('ecipe from') > b + b",
+    "div.thoughts:-soup-contains('found this recipe on')",
+    "div.thoughts:-soup-contains('found over at')"
+   ],
+   "take": "text",
+   "strip": "^.*?(?:Original\\s+)?Recipe from\\s+|^.*?found this recipe on\\s+|^.*?found over at\\s+|\\s*\\[.*$|\\.\\s.*$|^Other\\s+|\\s+Citings$"
+  }
+ }
+}

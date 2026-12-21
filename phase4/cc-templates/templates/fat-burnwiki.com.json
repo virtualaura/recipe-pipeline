@@ -1,0 +1,85 @@
+{
+ "domain": "fat-burnwiki.com",
+ "version": 1,
+ "notes": "Single custom layout: card in section#recipe, ingredient panels in div.ingredients-section with h4 group headings and numbered li rows. The article above the card has its own ingredient explainer list and FAQ, not used. No 'Photo by', 'Credit', 'courtesy', 'Source:', 'Cookbook' or 'Reprinted' on 105 of 105 pages. 'inspired by' and 'adapted' occur on 5 of 105 pages; the 3 pages read are article prose naming no recipe origin.",
+ "ingredients": {
+  "scope": [
+   "section#recipe div.ingredients-section"
+  ],
+  "rows": "li span.text-lg",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "section#recipe div:has(> h3:-soup-contains('Instructions'))",
+   "section#recipe div.bg-white:has(h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section#recipe div:has(> span:-soup-contains('Author:')) > :last-child"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section#recipe div:has(> span:-soup-contains('Yield:')) > span:last-child"
+   ],
+   "strip": "\\s+Servings$"
+  },
+  "image_url": {
+   "css": [
+    "section#recipe img[src*='/uploads/recipes/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section#recipe img[src*='/uploads/recipes/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe div:has(> p:-soup-contains('Prep Time')) > p:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe div:has(> p:-soup-contains('Cook Time')) > p:last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section#recipe div:has(> p:-soup-contains('Total Time')) > p:last-child"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe div:has(> span:-soup-contains('Cuisine:')) > span:last-child"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe div:has(> span:-soup-contains('Category:')) > span:last-child"
+   ]
+  }
+ }
+}

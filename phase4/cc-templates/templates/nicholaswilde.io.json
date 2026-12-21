@@ -1,0 +1,72 @@
+{
+ "domain": "nicholaswilde.io",
+ "version": 1,
+ "notes": "MkDocs/Zensical static site. Recipe body is article.md-content__inner with h2 sections Ingredients (id^=ingredients), Cookware, Instructions (h3 Step N), Source. Ingredient tabs (div.tabbed-set) on 137 of 1150 pages put all tab labels in div.tabbed-labels before all blocks, so tab names cannot be bound to rows by document order; rows are captured without groups. No servings or times on sampled pages. Author shown in footer copyright and meta author (Nicholas Wilde). Photo is an img inside a p in the article, relative src.",
+ "ingredients": {
+  "scope": [
+   "article.md-content__inner"
+  ],
+  "rows": "h2[id^='ingred'] ~ :not(h2, h2[id^='ingred'] ~ h2:not([id^='ingred']) ~ *) li",
+  "headings": "h2[id^='ingred']:not([id='ingredients'])"
+ },
+ "method": {
+  "css": [
+   "h3[id^='step'] ~ :not(h3, h2, h2[id^='source'] ~ *, h2[id^='notes'] ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.md-content__inner h1"
+   ],
+   "strip": "\\s*¶\\s*$|^:[a-z_]+:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article.md-content__inner > p img[src*='assets/images']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.md-content__inner > p img[src*='assets/images']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "nav.md-tags span.md-tag"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

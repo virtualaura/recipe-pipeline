@@ -1,0 +1,60 @@
+{
+ "domain": "fooodlove.com",
+ "version": 1,
+ "notes": "206 pages, two layouts in equal halves: 103 regular /recipe/ pages (div#ingredients, li.p-ingredient with label per row, group headings as li.p-ingredient without label, img.recipe-photo, data.p-yield, bio box div.introduction 'Hi! I'm Sevi') and 103 AMP web-story /recipe/story/ pages (amp-story-page#recipe-ingredients div.ing-wrapper li, heading li empty, cover amp-img, no servings, no author box). No JSON-LD on 206 of 206. span.comment-author holds commenter names, not the author. Story pages are teasers and can list fewer rows than the regular page (gemista story 18 rows, regular 21). No 'credit' text on 206 of 206 pages.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients",
+   "amp-story-page#recipe-ingredients div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "li.p-ingredient:not(:has(label))"
+ },
+ "method": {
+  "css": [
+   "div#recipe",
+   "amp-story-page[id*='step']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title",
+    "amp-story-page#my-first-page h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-photo",
+    "amp-story-page#my-first-page amp-img"
+   ],
+   "take": "attr:src"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-photo"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.introduction"
+   ],
+   "strip": "^Hi!\\s*I[’']m\\s+|,.*$"
+  },
+  "servings": {
+   "css": [
+    "data.p-yield"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "li.attr-icon.ic_time"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

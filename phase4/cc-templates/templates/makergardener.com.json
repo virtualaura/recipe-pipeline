@@ -1,0 +1,62 @@
+{
+ "domain": "makergardener.com",
+ "version": 1,
+ "notes": "WordPress Astra blog by Kar-Ling (span.author-name on 65 of 65 pages). Recipe card is the WPRM fallback markup (div.wprm-fallback-recipe) on 45 of 65 pages, with group headings as h3/h4 inside div.wprm-fallback-recipe-ingredients; no servings or times in the card on 65 of 65. About 20 pages have no card: ingredients are p lines in div.entry-content after an 'Ingredients' heading or paragraph, ending at the next heading or a Method/Cooking/Instructions/Directions line; some such pages have no end marker, so method prose follows as rows. Featured image img.wp-post-image; pages without it use the first content image.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-fallback-recipe-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "div.wprm-fallback-recipe-ingredients li, div.entry-content > :is(:is(h1,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('ecipe')):not(:-soup-contains('ourcing')),p:-soup-contains('Ingredients')) ~ p:not(div.entry-content > :is(:is(h1,h2,h3,h4):is(:-soup-contains('ngredients'),:-soup-contains('ecipe')):not(:-soup-contains('ourcing')),p:-soup-contains('Ingredients')) ~ :is(h1,h2,h3,h4):not(:is(:-soup-contains('ngredients'),:-soup-contains('ecipe')):not(:-soup-contains('ourcing'))) ~ p):not(div.entry-content > p:is(:-soup-contains('Method'),:-soup-contains('Cooking'),:-soup-contains('Instructions'),:-soup-contains('Directions')) ~ p):not(:-soup-contains('Method')):not(:-soup-contains('Cooking')):not(:-soup-contains('Instructions')):not(:-soup-contains('Directions'))",
+  "headings": "div.wprm-fallback-recipe-ingredients :is(h3, h4)",
+  "split_br": true,
+  "skip": "^(?:[Mm]akes enough for|\\(?makes about|Ingredients\\W*$)"
+ },
+ "method": {
+  "css": [
+   "div.wprm-fallback-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "img.wprm-fallback-recipe-image",
+    "div.entry-content > :is(p,figure) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wprm-fallback-recipe-meta-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.wprm-fallback-recipe-meta-course"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

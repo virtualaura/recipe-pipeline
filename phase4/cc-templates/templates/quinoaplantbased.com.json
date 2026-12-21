@@ -1,0 +1,58 @@
+{
+ "domain": "quinoaplantbased.com",
+ "version": 1,
+ "notes": "Custom Bootstrap site, no JSON-LD on 215 of 215 pages. Recipe card in div.col-md-9: h1.mt-4 title, desktop photo as a CSS background-image in div.d-none.d-md-block.container, ingredients in div.col-md-12 with h2 'Ingredients' (li rows and p group headings such as 'For the dough/crust:'; on 2 of 215 pages, e.g. barritas-proteicas, all ingredients are <br> lines inside p), method in the div.col-md-12 with h2 'Preparation'. No servings, times or author byline in the card on 3 of 3 inspected pages; the only name is the sidebar 'Welcome' bio (Estefania Salazar / Steph).",
+ "ingredients": {
+  "scope": [
+   "div.col-md-12:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, :scope > p",
+  "split_br": true,
+  "heading_regex": "^([^0-9½¼¾⅓⅔]{2,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.col-md-12:has(> h2:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mt-4",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.d-none.d-md-block.container [style*='media/images/recipes']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

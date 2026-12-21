@@ -1,0 +1,99 @@
+{
+ "domain": "kristinademuth.com",
+ "version": 1,
+ "notes": "kristinademuth.com (81 pages): two recipe cards. WPRM card (div.wprm-recipe-ingredients-container, groups .wprm-recipe-group-name) and older Yumprint card (div.blog-yumprint-recipe, rows li.blog-yumprint-ingredient-item, groups .blog-yumprint-subheader e.g. 'Veggies', 'Cheese sauce'). Some pages carry no card (apple-sage-lentil-loaf: intro and Instagram embed only) and give no rows. Recipe photo: .wprm-recipe-image img on WPRM, else the first Avia content image img.avia_image (Veggie-Mac-N-Cheese.jpg). Author: .wprm-recipe-author or .blog-yumprint-author ('By Kristina DeMuth, MPH, RD, LD'). Yumprint source line names the site author itself, so recipe_source is not taken from it. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.blog-yumprint-recipe",
+   "div.avia_textblock:has(> ol)",
+   "div.avia_textblock:has(> :is(h2,h3,h4,h5,p):is(:-soup-contains('ngredients:'), :-soup-contains('NGREDIENTS')))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, .blog-yumprint-ingredient-section li, :scope > p:has(~ ol), :scope > p:has(~ :is(h2,h3,h4,h5,p):is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('Instructions')))",
+  "headings": ".wprm-recipe-group-name, .blog-yumprint-subheader, :scope > :is(h2,h3,h4,h5)",
+  "skip": "^\\s*(?i:method|directions|instructions|preparation)\\s*:?\\s*$",
+  "heading_regex": "^\\s*([^\\d½¼¾⅓⅔][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   ".blog-yumprint-method-item",
+   "div.avia_textblock:has(> ol) > ol > li",
+   "div.avia_textblock > :is(h2,h3,h4,h5,p):is(:-soup-contains('Method:'), :-soup-contains('METHOD'), :-soup-contains('Directions:'), :-soup-contains('Instructions:')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    ".blog-yumprint-recipe-title",
+    "h4.av-special-heading-tag[itemprop=headline]",
+    "h1",
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+Kristina DeMuth$"
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    ".blog-yumprint-author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    ".blog-yumprint-serves"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time",
+    ".blog-yumprint-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time",
+    ".blog-yumprint-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time",
+    ".blog-yumprint-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.avia-image-container img.avia_image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.avia-image-container img.avia_image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

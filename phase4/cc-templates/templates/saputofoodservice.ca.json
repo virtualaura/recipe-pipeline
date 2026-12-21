@@ -1,0 +1,75 @@
+{
+ "domain": "saputofoodservice.ca",
+ "version": 1,
+ "notes": "181 saved pages: 180 recipe pages with div.ingredients and div.directions, 1 product page (/en/saputo-mozzarella) with neither. No JSON-LD on 181 of 181. Ingredients: div.ingredients holds p group headings followed by ul/li rows (some pages wrap the li text in p; one group can be a bare div). Some pages put a whole group in one li split by <br> with a 'Name:' heading line (phyllo-wrapped-halloumi, mihlama-cheese-fondue), hence split_br and heading_regex; 'Yields:' lines skipped. h1.headline mixes the name with the intro paragraph in varying markup, so the name comes from og:title with the ' | Saputo Foodservice' suffix stripped. Photo in div.recipe-overview img (canto.com). The Prep/Total/Serving dl in div.recipe-summary has dt labels and no dd values on 181 of 181 pages, so times and servings are absent. No author, image credit, source or book shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li, div:not(:has(li))",
+  "headings": "div.ingredients > p",
+  "split_br": true,
+  "heading_regex": "^([A-Za-z][^:]{1,60}):\\s*$",
+  "skip": "^Yields?\\s*:"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "^[\\s\\u200b]+|\\s*\\|\\s*Saputo\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-overview img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-overview img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

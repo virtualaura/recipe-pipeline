@@ -1,0 +1,76 @@
+{
+ "domain": "myhealth-partner.com",
+ "version": 1,
+ "notes": "Next.js site with a CMS body in div.recipe-content; 96 pages, all recipes. Ingredients and instructions are both plain ul lists, separated by h2 headings. Body layouts: flat h2/ul siblings (45 pages without li.col); div.wrap_content with li.col rows (47); li.col without wrap_content (3, e.g. pea-soup, korean-bibimbap); bullet spans with br in div.col (1, pasta-frola). The hero img is a lazy-load data: GIF, so image_url comes from JSON-LD image (96 of 96). Portions is empty on 2 of 96 pages (e.g. cake-with-azuki-bean-paste). Source, Adapted and cookbook markers: 0 of 96 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content"
+  ],
+  "rows": "ul:has(~ h2:-soup-contains('Instruction')) > li, div.wrap_content > ul > li, div.wrap_content > div.col:has(> span.bullet), div.title:has(h2:-soup-contains('Ingredient')) ~ ul:not(div.title:has(h2:-soup-contains('Instruction')) ~ ul) > li:not(.instructions)",
+  "headings": "h2:-soup-contains('Ingredient') ~ p:has(~ h2:-soup-contains('Instruction')), div.col:has(~ ul), div.title:has(h2:-soup-contains('Ingredient')) ~ p:has(~ ul)",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Instruction') ~ ul, div.wrap_recipe_instructions > ul, div.maxContentPage > ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "ld:image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.rounded-2xl"
+   ],
+   "take": "attr:alt",
+   "strip": "image$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('Portions')) span.recipe-details__value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('Preparation time')) span.recipe-details__value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('Cooking time')) span.recipe-details__value"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('From')) span.recipe-details__value"
+   ]
+  }
+ }
+}

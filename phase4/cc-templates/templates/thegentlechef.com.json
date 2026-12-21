@@ -1,0 +1,76 @@
+{
+ "domain": "thegentlechef.com",
+ "version": 1,
+ "notes": "WordPress (Divi) with a WP Ultimate Recipe card. On 51 of 57 pages the card holds only title, rating and photo; ingredients are bullet lines (•) split by <br> inside body paragraphs, with headings such as 'Sauce Ingredients' or 'Ingredients for the aioli:' on their own line in the same paragraph and wrapped lines without a bullet. On 1 of 57 pages (classic-pumpkin-pie) the card has a full li.wpurp-recipe-ingredient list, repeated in a print table that is excluded. 5 of 57 pages say the recipe moved to the cookbook What's Cookin' Too and give no ingredients. 4 of 57 pages have no og:image and no body photo. No image credit on 57 of 57 pages; plugin servings empty on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "ul.wpurp-recipe-ingredient-container:not(table ul)",
+   "div.entry-content"
+  ],
+  "rows": "li.wpurp-recipe-ingredient, p:-soup-contains('•')",
+  "split_br": true,
+  "heading_regex": "^([^•]*Ingredients?[^•]*?)\\s*:?\\s*$",
+  "continuation": "^\\s*[a-z(]",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "ul.wpurp-recipe-instruction-container:not(table ul)",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.entry-content img[src*='/wp-content/uploads/']:not([src*='facebook']):not([src*='Instagram'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ":has(> span.wpurp-recipe-prep-time)"
+   ],
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    ":has(> span.wpurp-recipe-cook-time)"
+   ],
+   "drop": "^\\s*$"
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings"
+   ],
+   "drop": "^\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('can now be found in my new cookbook') em",
+    "div.entry-content p:-soup-contains('can now be found in my new cookbook')"
+   ],
+   "strip": "^.*cookbook,\\s*|\\.\\s*$"
+  }
+ }
+}

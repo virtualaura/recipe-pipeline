@@ -1,0 +1,77 @@
+{
+ "domain": "12fixes.com",
+ "version": 1,
+ "notes": "Squarespace blog with an embedded Cooked-style recipe card (div#ccm-recipe-card). Ingredients in div.ccm-section-ingredients, li rows, group titles in .ccm-section-title. Two authors printed: blog byline 'Written By' and card 'Author:'.",
+ "ingredients": {
+  "scope": [
+   "div.ccm-section-ingredients"
+  ],
+  "rows": "li",
+  "headings": ".ccm-section-title"
+ },
+ "method": {
+  "css": [
+   "div.ccm-section-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-item-wrapper div.blog-meta-item--author, div#ccm-recipe-card div.ccm-author"
+   ],
+   "strip": "^(?:Written By|Author:)\\s*",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.ccm-yield__amount"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.ccm-time-child:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.ccm-time-child:-soup-contains('Cook time')"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.ccm-time-child:-soup-contains('Total time')"
+   ],
+   "strip": "^Total time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.ccm-image img",
+    "article div.image-block-wrapper img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.ccm-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.blog-item-category-wrapper"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

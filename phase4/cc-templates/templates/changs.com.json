@@ -1,0 +1,67 @@
+{
+ "domain": "changs.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Ingredients in div.recipes-ingredients div.CGBlogDetailContent as ul/li with h-tag group headings (Ingredients:, Marinade:, ...); intro paragraphs precede the first heading inside the same div and are excluded by taking only p after a heading. Method in div.CGBlogMethod. Serves on 209 of 251 pages, Makes on 23, neither on 20. No author or image credit on any sampled page. Recipe photo in div.recipeDetailimage on 150 of 150 tried pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipes-ingredients div.CGBlogDetailContent"
+  ],
+  "rows": "li, h1 ~ p, h2 ~ p, h3 ~ p, h4 ~ p",
+  "headings": "h1, h2, h3, h4",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.CGBlogMethod"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipedetailtitle.hide-for-large h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipedetailserveprepdifficult:-soup-contains('Serves')",
+    "div.recipedetailserveprepdifficult:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*(?:Serves|Makes)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipeDetailimage img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeDetailimage img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipedetailserveprepdifficultbox > *:-soup-contains('Preparation time')"
+   ],
+   "strip": "^\\s*Prep(?:aration)?\\s+time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipedetailserveprepdifficultbox > *:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking\\s+time\\s*:?\\s*"
+  }
+ }
+}

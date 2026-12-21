@@ -1,0 +1,60 @@
+{
+ "domain": "argostarch.com",
+ "version": 1,
+ "notes": "Single WordPress theme on 296 of 296 pages: h1.entry-title, div.ingredients ul > li, div.directions, ul.cooking-details li for prep time and yield, hero image in div.featured-image (absent on 15 of 296 pages). Group headings are plain li rows ending in a colon ('PIE:', 'Ice Cream Filling:'). The only author-like text is the footer copyright '(c) 2026 ACH Food Companies Inc.'; no byline is shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*([^\\d][^:]{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.cooking-details li:-soup-contains('Yield')",
+    "ul.cooking-details li:-soup-contains('Serv')"
+   ],
+   "strip": "^\\s*(?:Yield|Servings?)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.cooking-details li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*",
+   "drop": "^(?:0+:0+)?$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

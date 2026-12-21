@@ -1,0 +1,71 @@
+{
+ "domain": "susanjoyfultable.com",
+ "version": 1,
+ "notes": "ProcessWire site, no JSON-LD on 321 pages. 319 recipe pages carry div.ingredients-container with ul.ingredients li > span[itemprop=ingredients]; group headings are ingredient spans in capitals ending in a colon (BASE:). Name in h2.recipe[itemprop=name]; photo img.rsImg[itemprop=image] in div.recipeSlider; yield and times in strong[itemprop] inside section.recipe-details; author in div.post-meta 'By Susan Joy'.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-container"
+  ],
+  "rows": "span[itemprop=ingredients]",
+  "heading_regex": "^([A-Z][A-Z0-9 &/,'()\\-]+):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-container > div:not(.ingredients-container)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-meta a[href*='/author'], div.post-meta a[rel=author]",
+    "div.post-meta a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "strong[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "strong[itemprop=prepTime]"
+   ],
+   "drop": "^0+:0+$"
+  },
+  "cook_time": {
+   "css": [
+    "strong[itemprop=cookTime]"
+   ],
+   "drop": "^0+:0+$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipeSlider img.rsImg[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeSlider img.rsImg[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.recipe-header li:last-child a"
+   ],
+   "drop": "^(?:Home|Recipes)$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

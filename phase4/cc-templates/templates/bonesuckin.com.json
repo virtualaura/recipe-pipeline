@@ -1,0 +1,100 @@
+{
+ "domain": "bonesuckin.com",
+ "version": 1,
+ "notes": "Inspiry food-recipes theme on recipes.bonesuckin.com, 102 pages. 100 pages list li.ingredient in div.info-left.instructions with Step h4s; bone-suckin-ribs-2 alone (1 of 102, marker wprm-recipe-ingredient-name) lists its rows in a WPRM card; recipe-submission-form has no recipe. No author, photo credit, source or book wording: 0 of 102 pages match Recipe by, Submitted by, Posted by, itemprop=author, Photo by, Photo credit, Credit:, Source:, Adapted, Courtesy, Reprinted from, Cookbook. Main photo sits in div.single-img-box; Group headings are plain li.ingredient rows, ending in a colon or all capitals, on 3 of 100 pages (Grits:, CHICKEN: and MAC & CHEESE SHELLS, OPTIONAL INGREDIENTS:). 5 of 101 recipe pages (yaki-turkey, bbq-pork, salmon-steaks, pellet-grill-ribs, cajun-turkey-brine) hold an iframe there and no img, so image_url stays absent rather than taking a related-recipe thumbnail. No servings printed on pellet-grill-ribs and cajun-turkey-brine.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredient-group",
+   "div.info-left.instructions"
+  ],
+  "rows": "li.ingredient, li.wprm-recipe-ingredient",
+  "heading_regex": "^\\s*([^:,]{2,40}(?=:)|[A-Z][A-Z &]{3,40})\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.info-left.instructions div:has(> h4)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title.fn"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.single-img-box img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-img-box img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "ul.recipe-info li:-soup-contains('Servings:')",
+    "ul.recipe-info li:-soup-contains('Yield:')"
+   ],
+   "strip": "^\\s*(?:Servings|Yield):\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Ready In:')"
+   ],
+   "strip": "^\\s*Ready In:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.recipe-cat-info li:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "ul.recipe-cat-info li:-soup-contains('Course:')"
+   ],
+   "strip": "^\\s*Course:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.info-left.instructions a[href*='recipe-type']"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

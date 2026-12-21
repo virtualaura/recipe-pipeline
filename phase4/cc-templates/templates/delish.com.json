@@ -1,0 +1,79 @@
+{
+ "domain": "delish.com",
+ "version": 4,
+ "notes": "delish.com: Hearst platform. Of 3,793 saved English pages, 2,531 are the 'Recipe Ideas' listing (redirected recipe URLs, no recipe), 129 a bot check ('Client Challenge'); about 1,132 hold a recipe with JSON-LD. Rows: ul.ingredient-lists li; group headings div.ingredients-body h3 ('For the base cookie dough'). Details: div.eopo4zh5 items (label + div.eopo4zh3 value) for Yields, Prep Time, Total Time (hashed emotion classes, stable on 12 of 12 sampled). Author: address a. Lead image: og:image (the body lead is a video embed). Image credit: the lead photo's figcaption (div.e1fodxfw3 figcaption; older layout: the figcaption beside the lead picture). Image alt: the lead img alt. Category and cuisine: JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-body"
+  ],
+  "rows": "ul.ingredient-lists li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.directions-body li, ol.directions-body li, ul.directions li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "address a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.eopo4zh5:-soup-contains('Yields') div.eopo4zh3"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.eopo4zh5:-soup-contains('Prep Time') div.eopo4zh3"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.eopo4zh5:-soup-contains('Total Time') div.eopo4zh3"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "div.e1fodxfw3 img[alt]",
+    "div.recipe-container picture img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.e1fodxfw3 figcaption",
+    "div.recipe-container *:has(> figcaption):has(picture img) > figcaption"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

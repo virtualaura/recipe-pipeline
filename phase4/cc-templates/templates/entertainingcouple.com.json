@@ -1,0 +1,66 @@
+{
+ "domain": "entertainingcouple.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (intuito), no JSON-LD on 199 of 199 pages. 150 of 199 pages have div.recipe: h2 'Recipe', a p 'Ingredients (serves N):', p blocks of <br>-separated rows (group labels in <em> at the block start, e.g. Cake/Frosting/Glaze on tuxedo-cake), a p 'Directions:', then a ul of steps. 49 of 199 pages are blog posts (articleBody, no div.recipe) and give no rows. No byline 'rel=author' and no photo credit on the 150 recipe pages; author shown only on blog posts. Photo from og:image. Servings only inside the 'Ingredients (...)' line (53 of 120 recipe pages in try).",
+ "ingredients": {
+  "scope": [
+   "div.recipe"
+  ],
+  "rows": "div.recipe > h2 ~ p:not(div.recipe > ul ~ p):not(div.recipe > ol ~ p):not(div.recipe > p:-soup-contains('Directions') ~ p), div.recipe > :is(ul, ol) ~ p:-soup-contains('Ingredients') ~ p:not(div.recipe > :is(ul, ol) ~ p:-soup-contains('Ingredients') ~ :is(ul, ol, p:-soup-contains('Directions')) ~ p)",
+  "split_br": true,
+  "heading_regex": "^(?!(?:Ingredients|Directions|Instructions|Method)\\b)((?:For the )?(?:[A-Z][a-z]+ )?(?:Cake|Cupcakes|Frosting|Glaze|Crust|Filling|Topping|Toppings|Dressing|Marinade|Sauce|Batter|Dough|Icing|Garnish|Streusel|Rub|Salad|Syrup|Meringue|Ganache|Shortcakes?)|[^:\\d]{2,40}(?=:$))\\s*:?$",
+  "skip": "^\\s*(?:Ingredients|Directions|Instructions|Method)\\b[^.]{0,60}$"
+ },
+ "method": {
+  "css": [
+   "div.recipe > ul",
+   "div.recipe > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-description h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe > p:-soup-contains('Ingredients (')"
+   ],
+   "strip": "^\\s*Ingredients\\s*\\(\\s*|\\)\\s*:?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.details-time"
+   ],
+   "strip": "^\\s*Total time:\\s*|\\s*\\|[\\s\\S]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.details-time"
+   ],
+   "strip": "^[\\s\\S]*?Prep:\\s*|\\s*\\|[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.details-time"
+   ],
+   "strip": "^[\\s\\S]*?Cook:\\s*",
+   "drop": "^(?:N/?A|none|0+|-+)?$"
+  }
+ }
+}

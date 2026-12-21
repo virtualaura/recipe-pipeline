@@ -1,0 +1,54 @@
+{
+ "domain": "redroundorgreen.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD and no recipe plugin. Recipe sits in div.post-content as plain <p> blocks split by <br>: a strong>em title line, an em intro line, ingredient lines, then method in the same or following <p>. Rows are every br line of the post paragraphs; multi-sentence prose lines (not starting with an amount, no early 'label:') are skipped. Photo in post-content on 47 of 82 pages; no author byline or photo credit on 82 of 82 (no 'Posted by', class author or rel=author); '(Serves N)' in the bold title on 2 of 82.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "p:not(.wp-caption-text)",
+  "split_br": true,
+  "skip": "^(?-i:(?![\\d½¼¾⅓⅔⅛])(?![^.:]{0,40}:).*[a-z\\)][.!?]\\s+[A-Z“\"].*[.!?\\)”]\\s*)$|^\\s*$|^\\(\\s*Serves\\s+\\d[^)]*\\)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.frame-full h2",
+    "meta[property='og:title']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.post-content strong:-soup-contains('(Serves')"
+   ],
+   "strip": "^.*\\(\\s*|\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-content img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

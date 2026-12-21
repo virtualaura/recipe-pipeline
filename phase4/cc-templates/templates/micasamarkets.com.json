@@ -1,0 +1,54 @@
+{
+ "domain": "micasamarkets.com",
+ "version": 1,
+ "notes": "YOOtheme/UIkit store recipe pages, no JSON-LD. Ingredients are li.el-item in the ul following h2 'Ingredients for N Servings' in div.uk-width-1-3@m; each li has an amount div.el-title and a name. Times in the next ul under h2 'Total Time'. Recipe photo is og:image.",
+ "ingredients": {
+  "scope": [
+   "h2.uk-h4:-soup-contains('Ingredients') + ul"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Method') + *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h2.uk-h4:-soup-contains('Ingredients') span.uk-text-primary"
+   ],
+   "strip": "\\s*Servings$"
+  },
+  "prep_time": {
+   "css": [
+    "h2:-soup-contains('Total Time') + ul li:-soup-contains('Preparation Time') > div > div:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "h2:-soup-contains('Total Time') + ul li:-soup-contains('Cooking Time') > div > div:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

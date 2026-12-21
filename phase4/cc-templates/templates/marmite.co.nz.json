@@ -1,0 +1,61 @@
+{
+ "domain": "marmite.co.nz",
+ "version": 1,
+ "notes": "Custom WordPress theme, 63 saved pages: 62 recipe pages, 1 listing (/recipes). Ingredients sit in div.recipe-ingredients-method div.ingredients: li rows on 60 pages, with <p> group headings ('To serve', 'For the avocado cream'); p rows on fennel-leek-and-marmite-tart (heading 'Filling:' is a row tagged by heading_regex); loose text with <br> on marmite-cheese-twirl-sticks (split_br). Recipe photo is a CSS background-image on the recipe-hero element (62/62). Header line 'Preparation: N | Cook time: N | Difficulty | Serves: N' gives prep, cook, servings. No author, photo credit, source or book on any page (marker count: 'Photo', 'author', 'Recipe by', 'Adapted from' on 0 of 63 pages).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients-method div.ingredients:has(li)",
+   "div.recipe-ingredients-method"
+  ],
+  "rows": "div.ingredients li, div.ingredients:not(:has(li)) > p, div.ingredients:not(:has(li, p))",
+  "headings": "div.ingredients:has(li) :is(p, h3, h5, strong)",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*$",
+  "heading_regex": "^\\s*([A-Z][A-Za-z ]{1,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-ingredients-method div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.header-recipe-info div.recipe-title h3"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.header-recipe-info p:-soup-contains('Serves:')"
+   ],
+   "strip": "^.*Serves:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "[class*='recipe-hero'][style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.header-recipe-info p:-soup-contains('Preparation:')"
+   ],
+   "strip": "^.*?Preparation:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.header-recipe-info p:-soup-contains('Cook time:')"
+   ],
+   "strip": "^.*?Cook time:\\s*|\\s*\\|.*$"
+  }
+ }
+}

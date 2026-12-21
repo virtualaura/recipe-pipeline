@@ -1,0 +1,56 @@
+{
+ "domain": "bellsbeer.com",
+ "version": 1,
+ "notes": "Divi theme, no JSON-LD on 62 of 62 pages. Recipe text sits in div.et_pb_post_content: an 'Ingredients' heading (p/h2/h3), then ul/ol lists or a p with <br> lines ('– 16 fresh chicken wings'), then a 'Directions'/'Instructions' heading and the method list. Rows are taken from lists after the Ingredients heading and before the Directions heading. Hero photo is div.et_pb_image_0_tb_body img (absent on the Michiganlada page). Author only in meta[name=author], not printed on the page. /beers/ pages are product pages with no recipe.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_post_content"
+  ],
+  "rows": ":is(p,h2,h3,h4):is(:-soup-contains('Ingredient'),:-soup-contains('What You')) ~ :is(ul,ol):not(:is(p,h2,h3,h4):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Method'),:-soup-contains('Preparation'),:-soup-contains('How to Make')) ~ *) > li, :is(p,h2,h3,h4):is(:-soup-contains('Ingredient'),:-soup-contains('What You')) ~ p:has(br):not(:is(p,h2,h3,h4):is(:-soup-contains('Direction'),:-soup-contains('Instruction'),:-soup-contains('Method'),:-soup-contains('Preparation'),:-soup-contains('How to Make')) ~ *)",
+  "headings": ":is(p,h2,h3,h4,h5):-soup-contains('For the'):not(:has(br))",
+  "split_br": true,
+  "row_strip": "^\\s*[–-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_post_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.et_pb_text_1_tb_body h1",
+    "h1"
+   ],
+   "strip": "^(?:Beer Cocktail )?Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_post_content p:-soup-contains('Serving Size')"
+   ],
+   "strip": "^Serving Size:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_image_0_tb_body img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_pb_image_0_tb_body img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

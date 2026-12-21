@@ -1,0 +1,58 @@
+{
+ "domain": "ketodot.com",
+ "version": 1,
+ "notes": "Wix site, Hebrew body text on /en/ URLs; no JSON-LD. Ingredients are p elements in the Ricos viewer that follows the h2 'מצרכים'; method is the Ricos viewer after h2 'אופן ההכנה'.",
+ "ingredients": {
+  "scope": [
+   "div[data-testid=richTextElement]:has(h2:-soup-contains('מצרכים')) + div div[data-hook=ricosviewer-wrapper]",
+   "div[data-testid=richTextElement]:has(> p:-soup-contains('מצרכים:'))"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "^[\\s\\u200b]*$",
+  "skip_groups": "^(הוראות|אופן|מקרוס)",
+  "heading_regex": "^([^\\d:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div[data-hook=ricosviewer-wrapper]:not(div[data-testid=richTextElement]:has(h2:-soup-contains('מצרכים')) + div div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div[data-testid=mesh-container-content]:has(h2:-soup-contains('מצרכים')) wow-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=richTextElement]:has(:-soup-contains-own('מנות')) + div[data-testid=richTextElement]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div[data-testid=richTextElement]:has(:-soup-contains-own('משך הכנה')) + div[data-testid=richTextElement]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div[data-testid=richTextElement]:has(:-soup-contains-own('משך בישול')) + div[data-testid=richTextElement]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

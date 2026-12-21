@@ -1,0 +1,72 @@
+{
+ "domain": "langbein.com",
+ "version": 1,
+ "notes": "Gatsby/styled-components site; class hashes are stable within the build. Ingredient card in recipeInnerTemplate__StickyContainer; each group is div.eWozhK whose first child div.dsEuYB holds the group heading (empty for the first group), rows are div.ihuDHI. Hero shows Prep Time / Cook Time / Serves blocks (recipeHero__CookTimeWrapper) and category tags. No visible author byline or image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "[class*='recipeInnerTemplate__StickyContainer']"
+  ],
+  "rows": "div.ihuDHI",
+  "headings": "div.eWozhK > div.dsEuYB:first-child"
+ },
+ "method": {
+  "css": [
+   "div:has(> h3[class*='methods__StyledH3'])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.ilfeUn img[src*='cdn.sanity.io']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.ilfeUn img[src*='cdn.sanity.io'][alt]"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[class*='recipeHero__CookTimeWrapper']:has(> p:-soup-contains('Serves'))"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "[class*='recipeHero__CookTimeWrapper']:has(> p:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "[class*='recipeHero__CookTimeWrapper']:has(> p:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "p[class*='recipeHero__Category']"
+   ],
+   "many": true
+  }
+ }
+}

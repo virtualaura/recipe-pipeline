@@ -1,0 +1,81 @@
+{
+ "domain": "bonapeti.com",
+ "version": 1,
+ "notes": "Recipe card in div#recContent: photo div#gall img (credit 'Image: X' in div#gall > div on some pages), times and servings in div.acin div.indi as div.icb-prep/icb-tot/icb-fak with a label child div, ingredients in section.products ul li (food in <b>, amount after ' - '), group headings li > span.sub, method div.text. Author in div.aub a. Category listing pages (/recipes/germansalads/) have no section.products.",
+ "ingredients": {
+  "scope": [
+   "div#recContent section.products"
+  ],
+  "rows": "ul > li:not(:has(> span.sub))",
+  "headings": "ul > li > span.sub"
+ },
+ "method": {
+  "css": [
+   "div#recContent div.text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recEntity h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.aub a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.indi div.icb-fak"
+   ],
+   "strip": "^\\s*Servings\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.indi div.icb-prep:has(> div:-soup-contains('Preparation'))"
+   ],
+   "strip": "^\\s*Preparation\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.indi div.icb-prep:has(> div:-soup-contains('Cooking'))"
+   ],
+   "strip": "^\\s*Cooking\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.indi div.icb-tot"
+   ],
+   "strip": "^\\s*[ТT]otal\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div#recContent div#gall > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recContent div#gall > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div#recContent div#gall > div:-soup-contains('Image:')"
+   ],
+   "strip": "^\\s*Image:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.brdc a:nth-last-of-type(1)"
+   ],
+   "drop": "^(?:Bonapeti\\.com|Recipes)$"
+  }
+ }
+}

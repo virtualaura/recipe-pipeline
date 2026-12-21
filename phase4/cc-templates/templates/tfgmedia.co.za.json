@@ -1,0 +1,74 @@
+{
+ "domain": "tfgmedia.co.za",
+ "version": 1,
+ "notes": "WordPress OceanWP magazine site, no JSON-LD and no h1 on any of 56 pages; many pages hold several recipes. Ingredients come in four layouts: a table with one td per line (some tables have two columns and are read row by row), a p whose first line is INGREDIENTS with br-separated lines, a p 'Ingredients' followed by one p per line up to a p 'Method', or an h3 'Ingredients' followed by p blocks up to an h3 'Method'. Each Ingredients line resets the group. No visible author byline on 56 of 56 pages; 'Recipe & styling:' credit on 1.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "table td, div.entry-content > :is(h2,h3,h4):-soup-contains('Ingredients'):not(:has(br)),div.entry-content > p:-soup-contains('INGREDIENTS'), div.entry-content > p:-soup-contains('Ingredients'), article:not(:has(table)) div.entry-content > p:-soup-contains('Ingredients'):not(:has(br)) ~ p:not(div.entry-content > p:-soup-contains('Method') ~ p), div.entry-content > :is(h2,h3,h4):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4):-soup-contains('Method') ~ p), div.entry-content > :is(h2,h3,h4):-soup-contains('Method') ~ :is(h2,h3,h4):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4):-soup-contains('Method') ~ :is(h2,h3,h4):-soup-contains('Method') ~ p), div.entry-content > :is(h2,h3,h4):-soup-contains('Method') ~ :is(h2,h3,h4):-soup-contains('Method') ~ :is(h2,h3,h4):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4):-soup-contains('Method') ~ :is(h2,h3,h4):-soup-contains('Method') ~ :is(h2,h3,h4):-soup-contains('Method') ~ p)",
+  "split_br": true,
+  "skip": "^\\s*(?:Recipe & styling|Photograph|Subscribe)",
+  "heading_regex": "^(?:(?:INGREDIENTS|Ingredients)\\s*:?\\s*$)?((?:For (?:the )?|To )[^0-9]{2,40}?)?\\s*:?\\s*$",
+  "continuation": "^(?:chopped|crumbled|into |seeds removed|to serve|sliced|diced|grated|peeled|finely|roughly|thinly|cut |halved|and |or )"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p",
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+TFG Media$"
+  },
+  "image_url": {
+   "css": [
+    "div.thumbnail img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "strip": "^You are currently viewing\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content p:-soup-contains('Recipe & styling')"
+   ],
+   "strip": "^[\\s\\S]*?Recipe & styling\\s*:\\s*|\\s*Photograph[\\s\\S]*$"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(p,h4):-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?(?=Serves)|(?<=\\d)(?:\\s[\\s\\S]*)?$"
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:-soup-contains('Photograph')"
+   ],
+   "strip": "^[\\s\\S]*?Photograph(?:s|y)\\s*:\\s*|\\s*(?:Recipe|Styling|Subscribe)[\\s\\S]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Prep time')"
+   ],
+   "strip": "^[\\s\\S]*?Prep time\\s*:?\\s*|\\s*(?:Cook|Serves|Makes)[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Cooking time')",
+    "div.entry-content p:-soup-contains('Cook time')"
+   ],
+   "strip": "^[\\s\\S]*?Cook(?:ing)? time\\s*:?\\s*|\\s*(?:Serves|Makes|Prep)[\\s\\S]*$"
+  }
+ }
+}

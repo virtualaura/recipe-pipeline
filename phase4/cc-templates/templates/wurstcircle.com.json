@@ -1,0 +1,44 @@
+{
+ "domain": "wurstcircle.com",
+ "version": 1,
+ "notes": "Thrive Themes WordPress blog, no recipe card plugin. Ingredients are Gutenberg ul.wp-block-list lists under h3 group headings (e.g. 'Ingredients per 1 kg', 'Spices per kg') inside section.tcb-post-content; some pages add variant recipes as further h3 + list groups (obatzda: 4 groups). Equipment and 'Tips & Tricks' groups are dropped. No visible author byline on 9 of 9 probed pages (Daniel appears only in JSON-LD and comments). Recipe photo is og:image (the finished-product photo) on 9 of 9 probed pages. No servings field on 154 of 154 pages ('Servings' count 0).",
+ "ingredients": {
+  "scope": [
+   "section.tcb-post-content"
+  ],
+  "rows": "ul.wp-block-list > li",
+  "headings": "h2.wp-block-heading, h3.wp-block-heading",
+  "skip_groups": "(?i)equipment|tips|tricks"
+ },
+ "method": {
+  "css": [
+   "section.tcb-post-content h2:-soup-contains('tep') ~ :is(p,ol,ul,h3):not(h2:-soup-contains('tep') ~ h2 ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

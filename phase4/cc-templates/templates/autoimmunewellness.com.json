@@ -1,0 +1,90 @@
+{
+ "domain": "autoimmunewellness.com",
+ "version": 1,
+ "notes": "EasyRecipe 3.5 card (div.easyrecipe) on 155 of 155 pages; no JSON-LD. Ingredients are li.ingredient in div.ERSIngredients, group headings are .ERSSectionHead (on 6 of 155 pages). Author in div.ERSAuthor span[itemprop=author]; yield span[itemprop=recipeYield]; times are time[itemprop=*].",
+ "ingredients": {
+  "scope": [
+   "div.ERSIngredients"
+  ],
+  "rows": "li.ingredient",
+  "headings": ".ERSSectionHead",
+  "heading_regex": "^([A-Za-z][^\\d,:]{2,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ERSInstructions",
+   "div.easyrecipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading",
+    "div.easyrecipe .ERSName",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe span[itemprop='author']",
+    "div#about_author h3"
+   ],
+   "strip": "^About\\s+|,\\s*(?:MSc|PhD|MS|RD|NTP|FNTP|CHC|MD)\\b.*$"
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe span[itemprop='recipeYield']"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop='prepTime']"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop='cookTime']"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop='totalTime']"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe span[itemprop='recipeCategory']"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe span[itemprop='recipeCuisine']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.post-body.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-body.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "domain": "familyfoodmagazine.co.uk",
+ "version": 1,
+ "notes": "WordPress with the ZipList (zlrecipe) plugin on 166 of 166 pages; no JSON-LD. Ingredients are li.ingredient in ul#zlrecipe-ingredients-list; method is ol#zlrecipe-instructions-list. Title in h1.title (og:title on some pages carries ' - Family Food Magazine'). Recipe photo is a wp-image-* img in the post body. No visible author (meta author only) and no image credit in sampled pages. Servings in span[itemprop=servingSize], times in itemprop prepTime/cookTime/totalTime spans where present.",
+ "ingredients": {
+  "scope": [
+   "ul#zlrecipe-ingredients-list"
+  ],
+  "rows": "li.ingredient",
+  "heading_regex": "^\\s*([^\\d\\s][^:]{0,50}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "ol#zlrecipe-instructions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "li.post h1.title",
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=servingSize]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "li.post img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "li.post img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

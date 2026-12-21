@@ -1,0 +1,84 @@
+{
+ "domain": "lofopantry.com",
+ "version": 1,
+ "notes": "Custom WordPress theme lofo-2018, no JSON-LD on 127 of 127 pages; every page is a recipe with img.pin-image and div.ingredient tiles inside div#recprocess. Ingredient groups are h3.brown headings before each div.clearfix (on 54 of 127 pages by count). Times, yield and serve size are h6/p pairs in div.preparation (Preparation, Baking/Cooking, Resting, Makes, Low FODMAP serve). Author is div.credit on 78 of 127 pages ('Recipe by' 51, 'Recipe developed by' 25, 'Recipe & Photography:' 2); no credit on 49. Photo credit only in the 'Recipe & Photography:' form.",
+ "ingredients": {
+  "scope": [
+   "#recprocess > div.col-lg-6:has(div.ingredient)"
+  ],
+  "rows": "div.ingredient > p",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.inner-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.bg-brand-teal h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.credit"
+   ],
+   "strip": "^\\s*Recipe\\s+(?:developed\\s+|created\\s+)?by\\s+|^\\s*Recipe\\s*&\\s*Photography\\s*:\\s*|\\s+@\\w+\\s*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.preparation div.item:has(> h6:-soup-contains('Makes')) > p",
+    "div.preparation div.item:has(> h6:-soup-contains('Serves')) > p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.preparation div.item:has(> h6:-soup-contains('Preparation')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.preparation div.item:has(> h6:-soup-contains('Baking')) > p",
+    "div.preparation div.item:has(> h6:-soup-contains('Cooking')) > p"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.preparation div.item:has(> h6:-soup-contains('Resting')) > p",
+    "div.preparation div.item:has(> h6:-soup-contains('Chilling')) > p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.pin-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.pin-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.credit:-soup-contains('Photography')"
+   ],
+   "strip": "^.*?Photography\\s*:\\s*|\\s+@\\w+\\s*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

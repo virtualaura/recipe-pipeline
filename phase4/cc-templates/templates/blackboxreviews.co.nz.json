@@ -1,0 +1,87 @@
+{
+ "domain": "blackboxreviews.co.nz",
+ "version": 1,
+ "notes": "WordPress rehub theme with an Elementor recipe card, no JSON-LD (0 of 185 pages). Ingredients are li in ul.ing-list inside div.ingredients-section; group headings are direct child p elements, the first-child p 'Ingredients' is a label. No in-body recipe photo in saved HTML (wp-post-image on 7 of 185); og:image is the photo. Author, source and image credit appear only as prose in div.recipe-other-notes ('created by' on 5, 'courtesy of' on 119, 'originally appeared on' on 12, 'Image from' on 3 of 185). Servings absent on 33 of 148 tried pages. 3 listing pages have no ingredients-section.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-section"
+  ],
+  "rows": "li",
+  "headings": "div.ingredients-section > p:not(:first-child:-soup-contains('Ingredients')), div.ingredients-section h4"
+ },
+ "method": {
+  "css": [
+   "div.method-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title_single_area h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "noimage|BB-Reviews|recipemicro"
+  },
+  "image_alt": {
+   "css": [
+    "meta[property='og:image:alt']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-other-notes:-soup-contains('created by')"
+   ],
+   "strip": "^[\\s\\S]*?created by\\s+(?:By\\s+)?|\\s+(?:at|for)\\s[\\s\\S]*$|\\.\\s[\\s\\S]*$|\\s*\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-other-notes:-soup-contains('Image from')"
+   ],
+   "strip": "^[\\s\\S]*?Image from\\s+|\\s*\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "li.recipe-yield"
+   ],
+   "strip": "^\\s*Yield\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.total-time"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.cuisine-meta li:has(> :-soup-contains('Course'))"
+   ],
+   "strip": "^\\s*Course\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-other-notes:is(:-soup-contains('courtesy of'), :-soup-contains('originally appeared on'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:courtesy of|originally appeared on)\\s+|[\\s|]*Image from[\\s\\S]*$|\\.\\s[\\s\\S]*$|\\s*\\.\\s*$",
+   "many": true
+  }
+ }
+}

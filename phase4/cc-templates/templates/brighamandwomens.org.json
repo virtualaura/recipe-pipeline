@@ -1,0 +1,50 @@
+{
+ "domain": "brighamandwomens.org",
+ "version": 1,
+ "notes": "One div.rich-text.component holds h2 Ingredients, ul rows, h2 Directions or Preparation, ol method, a Yield/Servings/Serves and Source paragraph, then one image under recipes/images. Group headings are h3 (Marinade, For the rice) or h2 (Topping Ingredients). No author on 98 of 98 pages by marker count. No Yield, Servings or Serves on 19 of 98 pages. The images are treated as nutrition labels and image_url is declared absent: alts name a label on most pages, and on 5 of 28 probed pages the alt names no label (avocado-dip, veggie-burger, turkey-roulade, sicilian-style-couscous-salad, turkey-picadillo-burritos). Those 5 are an inference from position, or from the folder, not from viewing the image.",
+ "ingredients": {
+  "scope": [
+   "div.rich-text.component:has(ol)"
+  ],
+  "rows": "ul:not(h2:is(:-soup-contains('Directions'), :-soup-contains('Preparation'), :-soup-contains('Method'), :-soup-contains('Instructions')) ~ ul) > li",
+  "headings": "h2:-soup-contains(' Ingredients'), h3, h4",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.rich-text.component ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rich-text.component p:is(:-soup-contains('Yield'), :-soup-contains('Servings'), :-soup-contains('Serves'))"
+   ],
+   "strip": "^.*?(?:Yield|Servings|Serves|Makes)\\s*:?\\s*|\\s*Serving [Ss]ize.*$|\\s*Source.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.rich-text.component p:-soup-contains('Source')"
+   ],
+   "strip": "^.*?Source\\s*:?\\s*|\\s*(?:Yield|Servings?|Serves)\\b.*$",
+   "many": true
+  }
+ }
+}

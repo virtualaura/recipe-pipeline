@@ -1,0 +1,76 @@
+{
+ "domain": "foodhero.org",
+ "version": 1,
+ "notes": "Drupal site. Recipe card is div.recipe-main; ingredient rows are div.ingredient inside div.field_ingredients; 16 of 283 pages also hold rows as <p> lines split by <br>. Group headings are all-caps or colon-ended row text, matched by heading_regex. Times and servings are labelled lines in div.summary_details (Chill time on 13/283, Total time on 0/283). No main photo on 1/283 (grape-salsa). Photo credit text on 0/283. Sidebar carries other recipes' yields, so fields are scoped to div.recipe-main / div.recipe-summary.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-main div.field_ingredients"
+  ],
+  "rows": "div.section > p, div.ingredient:not(:has(div.ingredient))",
+  "split_br": true,
+  "heading_regex": "^((?:[A-Z][A-Z &/'-]*[A-Z])|[^:]{2,60}(?=:$)):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-main div.field_instructions",
+   "div.recipe-main div.field_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title span.field.title",
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-summary div.summary_details:-soup-contains('Makes:')"
+   ],
+   "strip": "^.*?Makes:\\s*|\\s*(?:[A-Z][a-z]+ time|Nutrition Facts):.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary div.summary_details:-soup-contains('Prep time:')"
+   ],
+   "strip": "^.*?Prep time:\\s*|\\s*(?:[A-Z][a-z]+ time|Makes|Nutrition Facts):.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-summary div.summary_details:-soup-contains('Cook time:')"
+   ],
+   "strip": "^.*?Cook time:\\s*|\\s*(?:[A-Z][a-z]+ time|Makes|Nutrition Facts):.*$"
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-summary div.summary_details:-soup-contains('Chill time:')"
+   ],
+   "strip": "^.*?Chill time:\\s*|\\s*(?:[A-Z][a-z]+ time|Makes|Nutrition Facts):.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-main img[src*='recipe-imgs']",
+    "meta[property='og:image'][content*='recipe-imgs']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-main img[src*='recipe-imgs']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

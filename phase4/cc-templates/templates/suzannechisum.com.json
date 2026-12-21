@@ -1,0 +1,62 @@
+{
+ "domain": "suzannechisum.com",
+ "version": 1,
+ "notes": "Astra WordPress theme, no JSON-LD on 102 of 102 pages. Ingredient lines are dash-prefixed lines, split by br or in single p.wp-block-paragraph elements after an 'Ingredients' h3. Bold p > strong lines such as 'Sift together:' and 'Topping:' are group headings. Elementor pages hold one ingredient per p. Lines ending in a colon are group headings. Servings appear only inside method prose, on 19 of 99 pages with rows. No image credit printed; marker 'Photo' on 0 of 102 pages. 3 of 102 pages hold ingredients only in prose and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h3 ~ p.wp-block-paragraph, div.elementor-widget-container p",
+  "heading_regex": "^\\s*([^.:]{1,50}):\\s*$",
+  "split_br": true,
+  "skip": "^(?!\\s*[–—-])(?!\\s*[\\d½¼¾⅓⅔⅛])(?!\\s*Then add)(?![^.]{0,50}:\\s*$)",
+  "row_strip": "^\\s*[–—-]+\\s*"
+ },
+ "method": {
+  "css": [
+   "div.entry-content p.wp-block-paragraph:not(:has(br))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.ast-single-entry-banner span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('Yield'), :-soup-contains('servings'))"
+   ],
+   "strip": "^[\\s\\S]*?(?=\\b(?:Serves|Makes|Yields?)\\s+(?:about\\s+)?\\d|\\b\\d+(?:\\s*[–-]\\s*\\d+)?\\s+servings)|\\.\\s[\\s\\S]*$|\\.\\s*$",
+   "drop": "^(?![\\s\\S]*(?:Serves|Makes|Yield|servings))",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumb-img-content img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.ast-single-entry-banner .entry-meta a[href*='/category/']"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content h2:-soup-contains('Contributed by')"
+   ],
+   "strip": "^\\s*Contributed by\\s+|\\.\\s.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "domain": "filippoberio.ca",
+ "version": 1,
+ "notes": "WordPress WPBakery raw HTML layout, no JSON-LD on 104 of 104 pages. Title in h1.ricetta-title, ingredients in div.my-ul-recipe li, metadata in p.my-p-recipe. No visible author, image credit, source notice or book notice: count markers 'Author', 'Credit', 'Recipe from', 'Adapted', 'Reprinted', 'Cookbook', 'courtesy of' hit 0 of 104 pages. SERVES label is empty on 12 of 104 pages. Group headings are strong or b children of div.my-ul-recipe, or a non-li child of the ul on greek-moussaka.",
+ "ingredients": {
+  "scope": [
+   "div.my-ul-recipe"
+  ],
+  "rows": "li",
+  "headings": "div.my-ul-recipe > strong, div.my-ul-recipe > b, div.my-ul-recipe ul > :not(li):not(br)"
+ },
+ "method": {
+  "css": [
+   "ol.my-ol-recipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ricetta-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.vc_row:has(h1.ricetta-title) img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.vc_row:has(h1.ricetta-title) img[src*='/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.my-p-recipe:-soup-contains('SERVES')"
+   ],
+   "strip": "^SERVES:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p.my-p-recipe:-soup-contains('PREPARATION TIME')"
+   ],
+   "strip": "^PREPARATION TIME:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "p.my-p-recipe:-soup-contains('COOK')"
+   ],
+   "strip": "^COOK(?:ING)? TIME:\\s*"
+  }
+ }
+}

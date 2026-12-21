@@ -1,0 +1,62 @@
+{
+ "domain": "familymedia.com",
+ "version": 1,
+ "notes": "No JSON-LD and no known platform on 202 pages. Recipe body is a div.container--1000 holding h2 Ingredients, ul lists, h2 Directions, ol, optional h2 Notes. Ingredients and Directions h2 on all 202 pages. Poster image under recipe-poster-images on 184 of 202 pages. Time/Servings in one p on some pages.",
+ "ingredients": {
+  "scope": [
+   "article.entry div.container--1000:has(> h2:-soup-contains('Ingredients'))",
+   "article.entry"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Directions') ~ *) > li",
+  "headings": "h2:-soup-contains('Ingredients') ~ :is(p, h3, h4):not(h2:-soup-contains('Directions') ~ *)"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Directions') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.entry h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.entry p:-soup-contains('Servings:')",
+    "article.entry p:-soup-contains('Serving Size:')"
+   ],
+   "strip": "^.*Serving(?:s| Size):\\s*"
+  },
+  "total_time": {
+   "css": [
+    "article.entry p:-soup-contains('Time:'):not(:-soup-contains('Prep Time')):not(:-soup-contains('Cooking Time'))"
+   ],
+   "strip": "^\\s*(?:Total\\s+)?Time:\\s*|\\s*Servings:.*$"
+  },
+  "image_url": {
+   "css": [
+    "article.entry div.container--1200 img[src*='recipe-poster-images']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article.entry div.container--1000 > :first-child:not(h1)"
+   ]
+  }
+ }
+}

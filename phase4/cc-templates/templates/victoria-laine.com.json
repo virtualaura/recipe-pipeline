@@ -1,0 +1,82 @@
+{
+ "domain": "victoria-laine.com",
+ "version": 1,
+ "notes": "EasyRecipe 3.3 card (div.easyrecipe) on 71 of 78 pages, including easyrecipe-print pages; 7 pages have no card. Group headings are li.ingredient rows ending in a colon (DRY:, CRUST #1:) or li.ERSSectionHead.",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe",
+   "div.entry-content:has(> p > strong:-soup-contains('Ingredients', 'INGREDIENTS'))"
+  ],
+  "rows": "li.ingredient, li.ERSSectionHead, div.entry-content > p:has(> strong:-soup-contains('Ingredients', 'INGREDIENTS')) ~ p:not(:has(strong:-soup-contains('DIRECTIONS', 'Directions', 'Method', 'METHOD', 'Note'))):not(p:has(strong:-soup-contains('DIRECTIONS', 'Directions', 'Method', 'METHOD', 'Note')) ~ p)",
+  "split_br": true,
+  "heading_regex": "^([^a-z]{2,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe li.instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.easyrecipe .ERSName",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe span[itemprop=author]",
+    "div.et_post_meta_wrapper span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.easyrecipe img[itemprop=image][src]",
+    "div.et_post_meta_wrapper > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper > img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe span[itemprop=recipeCuisine]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "domain": "tflmag.com",
+ "version": 1,
+ "notes": "Drupal panels site (coneshealthfood.tflmag.com), no JSON-LD on 110 of 110 pages. Ingredients are li in div.field-ingredients; some li hold a bare-text label ('8 cups vegetables, such as', 'optional ingredients:') with a nested ul of items, so rows take leaf li only. Method in div.field-directions (108 of 110). Prep time on 97, yield on 104, no cook or total time fields on 110. Recipe Source field (20 pages) is a book citation: title in em, 'by AUTHOR ($price, Publisher, year)'; 2 pages add 'Photo by X.'. No author byline on 110 of 110 pages. 1 listing page (/recipes/vegan) and 1 more page give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(li))"
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source em"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s*\\|?\\s*\\(.*$|\\.?\\s*Photo(?:s|graph)? by .*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*Photo by\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

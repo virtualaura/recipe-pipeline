@@ -1,0 +1,52 @@
+{
+ "domain": "hormelfoodservice.com",
+ "version": 1,
+ "notes": "Custom WordPress foodservice site, no JSON-LD. Recipe card: div.recipe-title h1, div.recipe-image photo, div.recipe-data with table in div.recipe-ingredients (header rows use th; ingredient rows are tr with td name + td quantity), ol method list, p.servingsDesc portion size. Yields line 'Yields 50 Serving(s)'. Product and brand pages have no ingredient table.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "tr:has(td):not(.subtitle)",
+  "headings": "tr.subtitle"
+ },
+ "method": {
+  "css": [
+   "div.recipe-data ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-ingredients th:-soup-contains('Serving')"
+   ],
+   "strip": "^.*?Yields\\s*|\\s*Quantity.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img:not([src*=logo])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img:not([src*=logo])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

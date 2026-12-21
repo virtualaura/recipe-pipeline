@@ -1,0 +1,82 @@
+{
+ "domain": "ayana-gohan.com",
+ "version": 1,
+ "notes": "WordPress Cooked plugin with the Cookiteer theme; 86 of 86 pages are recipes. The page repeats the ingredient list in a full-screen panel (div.cooked-fsm-ingredients), so the scope must match only one copy; matching both doubles every row (24 labels for 12 rows on hamburger-steak). The recipe photo is a CSS background in div.ct-recipe-subheader, filled on 86 of 86 pages, with no img element or alt text; div.cooked-recipe-gallery holds no img on the 3 pages probed (a YouTube link on mapo-tofu). No 'Recipe from', 'Adapted from', 'Reprinted' or 'photo by' text in raw HTML on 86 of 86 pages. By raw-HTML marker count, category is absent on 1 of 86 pages and prep time on 36 of 86.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-ingredients:not(.cooked-fsm-ingredients *)"
+  ],
+  "rows": "label[itemprop=recipeIngredient]",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions:not(.cooked-fsm-directions *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title-md"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.cooked-left span.cooked-author"
+   ],
+   "strip": "^Author\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings > a"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s+"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s+"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s+"
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-taxonomy.cooked-category"
+   ],
+   "strip": "^Category\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.ct-recipe-subheader [style*='background-image:url']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(['\"]?|['\"]?\\).*$"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

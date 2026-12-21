@@ -1,0 +1,98 @@
+{
+ "domain": "blog.paleohacks.com",
+ "version": 1,
+ "notes": "Genesis theme with a custom recipe block div#schema_block.schema_new-recipe and no JSON-LD. itemprop recipeIngredient rows and schema_block on 101 of 103 pages; the other 2 are paleo-recipes (listing) and breakfast-recipes-to-boost-thyroid-health (round-up). Group headings are p elements inside the ingredient div.recipe-details-content. Photo by, credit, Adapted, Recipe from, courtesy and Reprinted match 0 of 103 pages. The cookbook marker on 102 pages was read on 1 page, an affiliate link, and is 0 of 4 probed inside the recipe block.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details-content:has(span[itemprop=recipeIngredient])"
+  ],
+  "rows": "span[itemprop=recipeIngredient]",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "#schema_block [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#schema_block h1[itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.schema_author span[itemprop=author]",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "#schema_block div.yield"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "#schema_block div.timeTotals span.time"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#schema_block div.prep-time"
+   ],
+   "strip": "^Prep Time:\\s*|\\s+\\d+\\s+(?:hours?|minutes?)(?:\\s+\\d+\\s+minutes?)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "#schema_block div.cook-time:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*|\\s+\\d+\\s+(?:hours?|minutes?)(?:\\s+\\d+\\s+minutes?)?\\s*$"
+  },
+  "additional_time": {
+   "css": [
+    "#schema_block div.cook-time:-soup-contains('Inactive Time')"
+   ],
+   "strip": "^Inactive Time:\\s*|\\s+\\d+\\s+(?:hours?|minutes?)(?:\\s+\\d+\\s+minutes?)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "#schema_block img[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "#schema_block img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-terms a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

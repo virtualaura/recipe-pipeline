@@ -1,0 +1,100 @@
+{
+ "domain": "recetasdecocinamundial.com",
+ "version": 1,
+ "notes": "recetasdecocinamundial.com: WP Delicious Recipes plugin (dr- classes), Spanish. Card list .dr-ingredients-list li with h3.dr-title group headings (2 of 5 probed pages). No visible author byline on probed pages (Admin is JSON-LD only), declared absent. Servings span.dr-sim-metaa.dr-yields 'Porciones: N'. Times span.dr-prep-time / dr-cook-time / dr-Rest-time / dr-total-time (span.dr-sim-metaa also carries dr-cook-time, excluded). Image figure.dr-feature-image img.wp-post-image. /recipe-key/ pages are listings with no card.",
+ "ingredients": {
+  "scope": [
+   ".dr-summary-holder .dr-ingredients-list",
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "span.wpdelicious-meta.dr-yields"
+   ],
+   "strip": "^Porciones:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Tiempo de preparaci[oó]n:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Tiempo de cocci[oó]n:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Tiempo de descanso:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time:not(.wpdelicious-meta)"
+   ],
+   "strip": "^Tiempo total:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".dr-summary-holder span.dr-cuisine"
+   ],
+   "strip": "^Cocina:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".dr-summary-holder span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Tipos de Platos:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

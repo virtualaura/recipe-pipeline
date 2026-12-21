@@ -1,0 +1,70 @@
+{
+ "domain": "demedici.com",
+ "version": 1,
+ "notes": "Magento shop recipe pages, no JSON-LD. Ingredients in div.recipe-view-ingredients-block ul > li.li-padding; product rows (li.form) hold a quantity span plus product link inside div.recipe-view-product-name, followed by an Add To Cart button. Time and Yield in div.recipe-view-preparation-panel. Recipe photo is the img under /media/demedici/resized/.../recipes (149 of 149 recipe pages on try). Group headings are plain li rows (caps, colon or '... Ingredients'). Unavailable products print only the quantity with no product name (site omission, 23 of 150 try pages flag a method food). 'Recipe by' on 2 of 294 pages, 'Adapted from' on 2 of 294; no image credit on any page (count 'Photo' 0 of 294).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-view-ingredients-block"
+  ],
+  "rows": "li.li-padding:not(.form), li.li-padding.form div.recipe-view-product-name",
+  "heading_regex": "^\\s*((?:[A-Z][A-Z&'\\-, ]{2,}[A-Z])|(?:For (?:the )?[^0-9:]{2,40}):?|(?:[A-Za-z][^0-9:]{1,40}):|(?:[A-Za-z][^0-9:]{1,50}\\s+[Ii]ngredients))\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-view-preparation-list-wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-view-top-left h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/media/demedici/'][src*='recipes']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/media/demedici/'][src*='recipes']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-view-preparation-panel div:has(> span:-soup-contains('Yield'))"
+   ],
+   "strip": "^\\s*Yield:\\s*",
+   "drop": "^(?:N/?A|-+|none)?$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-view-preparation-panel div:has(> span:-soup-contains('Time'))"
+   ],
+   "strip": "^\\s*Time:\\s*",
+   "drop": "^(?:N/?A|-+|none)?$"
+  },
+  "author_name": {
+   "css": [
+    "div.column.main p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s+|\\s*\\.?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-view-preparation-list-wrap li:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from\\s+|\\s*\\.?\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

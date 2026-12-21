@@ -1,0 +1,84 @@
+{
+ "domain": "ediblesmagazine.com",
+ "version": 1,
+ "notes": "WordPress magazine theme, no JSON-LD and no recipe plugin on 140 of 140 pages. The recipe is free text in div#content-main: a p starting 'Ingredients' (102 pages 'Ingredients:'), then either one p per ingredient or one p with <br> lines, then a p 'Instructions:' (108 pages) or 'Directions' (24 pages). Times appear as 'Prep Time: ...<br>Cook Time: ...' in one p on 12 pages; servings text on 2 pages.",
+ "ingredients": {
+  "scope": [
+   "div#content-main"
+  ],
+  "rows": "div#content-main > p:-soup-contains('Ingredients'), div#content-main > p:-soup-contains('Ingredients') + p:-soup-contains('For the'), div#content-main > p:-soup-contains('Ingredients') ~ p:not(:-soup-contains('Instructions', 'Directions', 'Ingredients')):not(:is(div#content-main > p:-soup-contains('Instructions', 'Directions') ~ p):not(div#content-main > p:-soup-contains('Instructions', 'Directions') ~ p:-soup-contains('Ingredients') ~ p)):not(:is(div#content-main > p:-soup-contains('Instructions', 'Directions') ~ p:-soup-contains('Ingredients') ~ p:-soup-contains('Instructions', 'Directions') ~ p):not(div#content-main > p:-soup-contains('Instructions', 'Directions') ~ p:-soup-contains('Ingredients') ~ p:-soup-contains('Instructions', 'Directions') ~ p:-soup-contains('Ingredients') ~ p))",
+  "split_br": true,
+  "heading_regex": "^(?!Ingredients\\s*:)((?:[A-Z][^:.]{1,60}\\s)Ingredients\\b[^:.]{0,60}|Ingredients\\s[^:.]{1,60}|For the [^:.]{1,60}|[A-Z][^:.,]{1,50}):\\s*$",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$|^\\s*(?:Prep Time|Cook Time|Ready In|Total Time)\\s*:",
+  "skip_groups": "^(?:Instructions|Directions)\\b",
+  "row_strip": "^\\s*Ingredients\\s*:\\s*(?=\\S)"
+ },
+ "method": {
+  "css": [
+   "div#content-main > p:-soup-contains('Instructions', 'Directions'), div#content-main > p:-soup-contains('Instructions', 'Directions') ~ p, div#content-main > p:-soup-contains('Instructions', 'Directions') ~ ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#post-feat-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#post-feat-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div#content-main > p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^[\\s\\S]*?Prep Time:?\\s*|\\s*(?:Cook Time|Ready In|Total Time)[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div#content-main > p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^[\\s\\S]*?Cook Time:?\\s*|\\s*(?:Ready In|Total Time)[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div#content-main > p:-soup-contains('Ready In')"
+   ],
+   "strip": "^[\\s\\S]*?Ready In:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

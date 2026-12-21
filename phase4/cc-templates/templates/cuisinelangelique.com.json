@@ -1,0 +1,66 @@
+{
+ "domain": "cuisinelangelique.com",
+ "version": 1,
+ "notes": "Static PHP site, microdata only (no JSON-LD on 296 of 296 pages). Recipe card in article.container: h3 group headings (ORGANIC INGREDIENTS, LIQUID/DRY INGREDIENTS, VARIATION) over ul li rows; extra component lists (e.g. Icing on carrot-cake muffins) are a p label + ol mislabelled itemprop=recipeInstructions, before the h3 PREPARATION method ol. NUTRITION FACTS ul and OTHER ICINGS link lists are skipped. Author div.auteur on 135 of 135 recipe pages; servings span[itemprop=recipeYield] on 122 of 135; no image credit on 135 of 135. English /recipes/ and French /recettes/ pages; /en/products/ and /fr/produits/ product pages give no rows (15 of 150 sampled).",
+ "ingredients": {
+  "scope": [
+   "article.container"
+  ],
+  "rows": "ul li, ul ~ p + ol:not(h3:is(:-soup-contains('PREPARATION'), :-soup-contains('PRÉPARATION')) ~ ol) li",
+  "headings": "h3, ul ~ p:has(+ ol:not(h3:is(:-soup-contains('PREPARATION'), :-soup-contains('PRÉPARATION')) ~ ol))",
+  "skip_groups": "(?i)nutri|^other\\b|^autres\\b"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ],
+   "strip": "\\s+(?:Recipe|Recette)\\s+(?:Gluten|Dairy|Vegan|Hypotoxic|Organic|Egg|Nut|sans|v[ée]g|biologique|hypotoxique).*$"
+  },
+  "author_name": {
+   "css": [
+    "div.auteur[itemprop=author]"
+   ],
+   "strip": "^(?:By|Par)\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ],
+   "strip": "^(?:PORTIONS|YIELD|RENDEMENT)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ],
+   "strip": "^(?:PREPARATION|PRÉPARATION)\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ],
+   "strip": "^(?:COOKING|CUISSON)\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img#photo-recette"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img#photo-recette"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

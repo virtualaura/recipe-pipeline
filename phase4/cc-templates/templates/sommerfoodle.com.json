@@ -1,0 +1,90 @@
+{
+ "domain": "sommerfoodle.com",
+ "version": 1,
+ "notes": "sommerfoodle.com: WP Delicious Recipes plugin (dr- classes). Card list is .dr-ingredients-list li.recipe-ingredient. The first group heading is the h2 in div.dr-ingrd-title-wrap, later ones are h3 in div.recipe-ingredients. try on all 85 saved pages: servings filled 72 of 82 recipe pages, image_url and author_name filled 82 of 82, no rows on 3 pages (/recipe/ listing, /en/recipe-key/vegan/ listing, meringues-vegan whose card has no ingredient list). Related-recipe cards also carry span.dr-category, so recipe_category is scoped to div.dr-summary-holder. Image credit: 0 of 85 pages carry 'Crédit' or a figcaption. Source and book names occur only in article prose on the few pages checked, so recipe_source and recipe_book are not templated.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li.recipe-ingredient",
+  "headings": "div.dr-ingrd-title-wrap h2, h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.dr-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wpdelicious-meta.dr-yields"
+   ],
+   "strip": "^Portions:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Temps de préparation:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Temps de cuisson:?\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Temps de repos:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Temps total:?\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.dr-summary-holder span.dr-category:not(.dr-recipe-keys):not(.dr-dietary)"
+   ],
+   "strip": "^Plats:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

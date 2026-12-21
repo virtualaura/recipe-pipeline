@@ -1,0 +1,102 @@
+{
+ "domain": "myweekendkitchen.in",
+ "version": 1,
+ "notes": "myweekendkitchen.in, 165 saved pages, three layouts (counted with tool.py count). WPRM card on 122: rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name. Older schema.org microdata card ([itemtype*=Recipe]) on 35: ingredients are <p> blocks split at <br> starting at the first p with [itemprop=ingredients] up to [itemprop=recipeInstructions]; groups are lines 'For the ...' (heading_regex). Plain blog posts on 6: one <p> per ingredient after a p containing 'Ingredients' or 'Preparation time' and before the method <ul>; servings from 'Serves N' in the Preparation time line. 2 pages are articles without a recipe (no rows). Author: WPRM pages show byline 'Ashima' (span.entry-author-name); microdata cards print 'By Ashima Goyal Siraj'. Image: .wprm-recipe-image img, img[itemprop=image], else first entry-content img on plain posts. No image credit on any page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "[itemtype*=Recipe]",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p:has(> [itemprop=ingredients]), p:has(> [itemprop=ingredients]) ~ p:has(~ [itemprop=recipeInstructions]), div.entry-content > p:is(:-soup-contains('Ingredients'), :-soup-contains('Preparation time')) ~ p:has(~ ul)",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "skip": "^(?:Method|Ingredients)\\s*:?$",
+  "heading_regex": "(?i)^((?:For (?:the )?|Ingredients for )[^\\d]{3,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "[itemtype*=Recipe] [itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "[itemtype*=Recipe] [itemprop=author]",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "[itemprop=recipeYield]",
+    "div.entry-content > p:-soup-contains('Preparation time'):-soup-contains('Serves')"
+   ],
+   "strip": "^.*Serves\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container .wprm-recipe-time, .wprm-recipe-prep-time-container .wprm-recipe-time",
+    "[itemprop=prepTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container .wprm-recipe-time, .wprm-recipe-cook-time-container .wprm-recipe-time",
+    "[itemprop=cookTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container .wprm-recipe-time, .wprm-recipe-total-time-container .wprm-recipe-time",
+    "[itemprop=totalTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "[itemprop=recipeCategory]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    "[itemprop=recipeCuisine]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "[itemtype*=Recipe] img[itemprop=image]",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "[itemtype*=Recipe] img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

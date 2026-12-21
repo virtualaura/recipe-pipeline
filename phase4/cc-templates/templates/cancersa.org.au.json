@@ -1,0 +1,64 @@
+{
+ "domain": "cancersa.org.au",
+ "version": 1,
+ "notes": "Craft-CMS recipe pages, no JSON-LD. Ingredients are <p> lines split by <br> in aside.bg-lightBlue after an 'Ingredients' h2; the first <p> is 'Serves N' (servings). Method is the sibling block after the aside. Main photo is the single img in div.inner.grid; og:image is a generic header on some pages (sticky-date-pudding, kale chips). No author, no image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "aside.bg-lightBlue"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^\\s*Serves\\b|^\\s*\\(Allergens in bold\\)\\s*$"
+ },
+ "method": {
+  "css": [
+   "aside.bg-lightBlue ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "aside.bg-lightBlue p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.inner.grid img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.inner.grid img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "i:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s+|\\s*,.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

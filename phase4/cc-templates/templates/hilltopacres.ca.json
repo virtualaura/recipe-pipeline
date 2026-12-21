@@ -1,0 +1,83 @@
+{
+ "domain": "hilltopacres.ca",
+ "version": 1,
+ "notes": "Ciniki platform, no JSON-LD. Ingredients are p elements with <br> lines in div.block-content after h2 'Ingredients'; method in the div.block-content with h2 'Instructions'. h1 carries the breadcrumb, so the name comes from og:title. Servings and times are <b> labels in div.block-details. Category and tag listing pages (35 of 268 by marker count) have no Ingredients block.",
+ "ingredients": {
+  "scope": [
+   "div.block-content:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?:Day \\d+|Pre-ferment|[A-Za-z ]*[Ii]ngredients|For the [^\\d]+|[A-Z][A-Za-z ]{0,30}:))\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.block-content:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "div.image-wrap img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image-wrap img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.block-details p:has(> b:-soup-contains('Servings'))"
+   ],
+   "strip": "^.*?Servings\\s*:\\s*|\\s*(?:Prep|Cook|Total|Roast|Bake)\\s+Time\\b.*$",
+   "drop": "^0*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.block-details p:has(> b:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^.*?Prep Time\\s*:\\s*|\\s*(?:Cook|Total|Roast|Bake)\\s+Time\\b.*$",
+   "drop": "^0*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.block-details p:has(> b:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^.*?Cook Time\\s*:\\s*|\\s*(?:Total|Roast|Bake)\\s+Time\\b.*$",
+   "drop": "^0*$"
+  },
+  "total_time": {
+   "css": [
+    "div.block-details p:has(> b:-soup-contains('Total Time'))"
+   ],
+   "strip": "^.*?Total Time\\s*:\\s*",
+   "drop": "^0*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.block-content p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|\\.\\s.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "mazola.ca",
+ "version": 1,
+ "notes": "WordPress Salient/WPBakery pages, no JSON-LD on 539 of 539 pages. Ingredients are li rows in the vc_col-sm-4 column headed h2 'Ingredients:'; group headings are p/h-elements inside that column (coconut-layered-cake, 1-dish-cheeseburger-bake, chicken-biryani). Method is the sibling column headed 'Instructions:'. Recipe photo is a hero background: data-nectar-img-src on 342 pages, inline style background-image on 197; both equal og:image on checked pages, so og:image is taken when either is present. No alt text on the background photo. Servings shown as 'N Servings' in a text column on 35 of 150 tried pages; the 'Total Time: 2 Hours | Yields: 6 Servings' block is identical sitewide and not used. No image credit or times shown. Author from the 'By NAME' byline.",
+ "ingredients": {
+  "scope": [
+   "div.vc_col-sm-4:has(h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "p, h3, h4, h5, h6"
+ },
+ "method": {
+  "css": [
+   "div.vc_column_container:has(h2:-soup-contains('Instructions')):not(:has(h2:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author.vcard.author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "html:has([style*='background-image: url(\"https://www.mazola.ca/wp-content/uploads/']) meta[property='og:image']",
+    "html:has(div[data-nectar-img-src*='/wp-content/uploads/']) meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wpb_text_column :-soup-contains-own('Servings'):not(:-soup-contains('Total Time'))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.meta-category"
+   ]
+  }
+ }
+}

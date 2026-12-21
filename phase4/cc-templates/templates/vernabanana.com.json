@@ -1,0 +1,72 @@
+{
+ "domain": "vernabanana.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Ingredients in div.ingredients-wrapper as li rows with p group headings on 308 of 308 pages (4 also carry easyrecipe markup, same layout). Method is the div[class*=instruction] block without the FAQ block; 10 of 308 pages have FAQ inside the only block and get no method. Author 'Verna Gao' from the footer credit on 308 of 308. No photo credit, recipe source or book shown on 308 of 308. Servings 'Feeds N', prep and cook time in div.cook-time_wrapper.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-wrapper"
+  ],
+  "rows": "li",
+  "headings": "p, h3, h4, h5, h6"
+ },
+ "method": {
+  "css": [
+   "div[class*=instruction]:not(:has(h3:-soup-contains('FAQ'), h4:-soup-contains('FAQ'), h2:-soup-contains('FAQ')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-header"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*=footer4_credit-text]"
+   ],
+   "strip": "^©\\s*\\d{4}\\s*|\\.?\\s*All rights reserved\\.?\\s*$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_time-wrapper.recipe-page"
+   ],
+   "strip": "^Feeds\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.cook-time_wrapper:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.cook-time_wrapper:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe_img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe_img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

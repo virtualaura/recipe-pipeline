@@ -1,0 +1,59 @@
+{
+ "domain": "capsicana.co.uk",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Ingredients in div[id^=w-node-_9f53ccfd] rich text, method in div[id^=w-node-_0eb7ee77]. Group headings are bold-only paragraphs (surf-and-turf-tacos, argentinian-chimichurri-burger); empty zero-width-joiner paragraphs are skipped. No author, no image credit on 67 of 67 pages. Servings and total time from the hero recipe-card-info boxes (67/67).",
+ "ingredients": {
+  "scope": [
+   "div[id^='w-node-_9f53ccfd'] div.w-richtext"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(> strong:only-child), h3, h4",
+  "split_br": true,
+  "skip": "^[\\s\\u200b\\u200c\\u200d\\u00a0]*$"
+ },
+ "method": {
+  "css": [
+   "div[id^='w-node-_0eb7ee77'] div.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-large"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.grid-recipe-hero div.recipe-card-info:-soup-contains('erves')",
+    "div.grid-recipe-hero div.recipe-card-info:-soup-contains('ERVES')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.grid-recipe-hero div.recipe-card-info:not(:-soup-contains('erves')):not(:-soup-contains('ERVES'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.hero-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.hero-recipe-image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "domain": "chefkatiechin.com",
+ "version": 1,
+ "notes": "Blog posts in div.dishinn, usually several recipes per page (93 pages). Ingredient layouts vary: ul > li (most pages), zlrecipe li.ingredient (33), wprm li (13), div.recipePartIngredient (2), p per line or p with br between an Ingredients marker and Directions, div.dishingrd p. Method text shares the same elements (ul > li and p), so method lines are removed by the skip regex (imperative start ending in a period, or 15+ words of sentences). Recipe titles are h1-h4; sub-sections are 'Sauce:' or 'MARINADE' lines, kept as tagged rows. No marker for prep, cook or total time, Category or Cuisine, Yield or Serves on 93 of 93 pages by count; no Photo by, Photo: or Photo credit on 93 of 93. Featured image div.dishimg on 93 of 93.",
+ "ingredients": {
+  "scope": [
+   "div.dishinn"
+  ],
+  "rows": "ul:not(.wprm-recipe-instructions) > li, div.recipePartIngredient, div.dishingrd p, div.dishinn > h1 ~ p, div.dishinn > h2 ~ p, div.dishinn > h3 ~ p, div.dishinn > h4 ~ p, div.dishinn > p:-soup-contains('ngredients') ~ p, div.dishinn > p:-soup-contains('INGREDIENTS') ~ p",
+  "headings": "h1:not(:-soup-contains('Cooped')):not(:-soup-contains('ngredients')):not(:-soup-contains('INGREDIENTS')), h2:not(:-soup-contains('ngredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('irections')):not(:-soup-contains('nstructions')), h3:not(:-soup-contains('ngredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('irections')):not(:-soup-contains('nstructions')), h4:not(:-soup-contains('ngredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('irections')):not(:-soup-contains('nstructions')), div#zlrecipe-title",
+  "split_br": true,
+  "heading_regex": "^(?!Ingredients?\\b|INGREDIENTS?\\b|Directions?\\b|DIRECTIONS?\\b|Instructions?\\b|INSTRUCTIONS?\\b|Method\\b|Note\\b)(?!METHOD\\b)([A-Z][A-Za-z'’&\\- ]{1,40}(?=:$)|[A-Z][A-Z'’&\\- ]{2,30}(?=$)):?$",
+  "skip": "^(?:Ingredients?|Directions?|Instructions?|Method|Preparation)\\s*:?\\s*$|^Pre-?heat\\b|^(?:\\d+[.)]\\s*)?(?:Add|Arrange|Assemble|Bake|Baste|Beat|Blanch|Blend|Boil|Broil|Brush|Chill|Coat|Combine|Cook|Cool|Cover|Cut|Discard|Dip|Dish|Dissolve|Divide|Drain|Drizzle|Enjoy|Fill|Finish|Flip|Fold|Form|Freeze|Fry|Garnish|Grate|Grease|Grill|Heat|In a|In the|Insert|Layer|Let|Line|Make|Marinate|Mash|Melt|Microwave|Mix|Once|Peel|Place|Pour|Pre-?heat|Prepare|Press|Puree|Put|Reduce|Refrigerate|Reheat|Remove|Repeat|Reserve|Return|Rinse|Roast|Roll|Rub|Saute|Sauté|Scoop|Sear|Season|Serve|Set|Simmer|Slice|Soak|Spoon|Spread|Sprinkle|Steam|Stir|Stuff|Strain|Take|Thread|Toast|Top|Toss|Transfer|Turn|Using|Warm|Wash|When|While|Whisk|Wrap)\\b.*[.!]\\s*$|^(?:\\S+\\s+){14,}.*[.!]\\s*$|^(?:\\S+\\s+){14,}.*[a-z]\\.\\s+[A-Z][a-z]"
+ },
+ "method": {
+  "css": [
+   "div.dishinn > p, div.dishinn ol, div.dishinst, div.dishinn > ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.tit_inn h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.dishimg p:has(i.fa-user)"
+   ],
+   "strip": "^\\s*Author:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.dishimg img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.dishimg img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

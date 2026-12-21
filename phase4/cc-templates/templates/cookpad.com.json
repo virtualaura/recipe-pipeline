@@ -1,0 +1,56 @@
+{
+ "domain": "cookpad.com",
+ "version": 3,
+ "notes": "Cookpad (own platform, Tailwind classes). Ingredients: li rows under #ingredients .ingredient-list, amount in bdi + name in span; group headings are li.font-semibold. One time shown (JSON-LD totalTime). No photo credit. recipe_category from the visible related_keywords section (search-keyword links). Recipes without a photo show assets/blank placeholder and a logo og:image.",
+ "ingredients": {
+  "scope": [
+   "#ingredients .ingredient-list"
+  ],
+  "rows": "li",
+  "headings": "li.font-semibold:has(> bdi:empty)"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='img-global']",
+    "#recipe_image img[src*='img-global']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "#recipe_image img[src*='img-global']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "a[href*='/users/'] span.text-cookpad-title-small"
+   ]
+  },
+  "servings": {
+   "css": [
+    "[id^=serving_recipe] span"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "[data-recipe-section-show-logger-section-name-value=related_keywords] a"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "[id^=cooking_time_recipe] span"
+   ]
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "domain": "beyerbeware.net",
+ "version": 1,
+ "notes": "beyerbeware.net: WP Recipe Maker card (wprm on 167 of 167 pages), adapted from the mydailymoment.com WPRM starter. All selectors are scoped to .wprm-recipe-container because roundup posts and related-recipe snippets carry extra .wprm-recipe-name / .wprm-recipe-image elements (20 snippet names on recipes-that-taste-better-the-next-day, which has no card). Author printed in the card as 'Leah @ Beyer Beware'. Group headings .wprm-recipe-group-name on 22 of 167 pages. No card author on 15 of 167 pages; the post header byline span.author.vcard ('Leah') is the fallback. No servings element in the card on 16 of 167 pages (abuelos-papas-con-chile, chipotle-shredded-beef-chili). Times print the unit twice ('20 minutes minutes'); strip removes the duplicate.",
+ "ingredients": {
+  "scope": [
+   ".wprm-recipe-container div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-container .wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-author",
+    "header.entry-header span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-servings-with-unit",
+    ".wprm-recipe-container span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s(hours?|minutes?|mins?)(?=\\s\\1\\b)"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s(hours?|minutes?|mins?)(?=\\s\\1\\b)"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s(hours?|minutes?|mins?)(?=\\s\\1\\b)"
+  },
+  "recipe_category": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".wprm-recipe-container span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

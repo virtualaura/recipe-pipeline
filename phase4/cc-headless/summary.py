@@ -1,0 +1,114 @@
+"""Regenerate phase4/cc-headless/SUMMARY.md: one page on the loop and the per-domain results. Read-only on the DB.
+
+    python3 phase4/cc-headless/summary.py        # called by cc_loop.py after each run, and by rerun_all.sh
+
+Per domain: the share of recipe pages at each level, and the share passing each field check, so a low level shows which
+field holds it back (PO, 17-OCT). For Cat2 and Cat3 fields the share the page does not show (absent / not found) is
+given separately from the share captured: absent passes, it is not an error.
+"""
+import collections
+import json
+import sqlite3
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+
+# field: (states that pass, of which: states meaning the page does not show it), as score.py qualifies the levels
+FIELDS = {
+    'name': ({'agrees_jsonld', 'differs_jsonld', 'no_jsonld', 'agrees_stored', 'differs_stored', 'no_stored'}, set()),
+    'image': ({'captured', 'absent_confirmed'}, {'absent_confirmed'}),
+    'author': ({'agrees_jsonld', 'captured', 'absent_confirmed', 'site_name', 'not_found'}, {'absent_confirmed', 'not_found'}),
+    'servings': ({'captured', 'absent_confirmed', 'not_found'}, {'absent_confirmed', 'not_found'}),
+    'image_credit': ({'captured', 'not_needed_no_image', 'absent_confirmed', 'not_found'}, {'not_needed_no_image', 'absent_confirmed', 'not_found'}),
+    'times': ({'captured', 'absent_confirmed', 'not_found'}, {'absent_confirmed', 'not_found'}),
+    'category_cuisine': ({'captured', 'not_found'}, {'not_found'}),
+    'image_alt': ({'captured', 'not_needed_no_image', 'not_found'}, {'not_needed_no_image', 'not_found'}),
+}
+BAD_ROWS = {'missing', 'none_and_no_jsonld', 'bad_shape'}
+WRONG = {'bad_shape', 'too_long'}          # a value was captured but it is invalid ('baba alal' as a cook time)
+MISSED = {'missed', 'missing'}             # the page shows the field, nothing was captured
+UNCHECKED = {'unassessed'}                 # no evidence either way
+COLS = [('Cat1', None), ('Name', 'name'), ('Ingredients', 'ingredients'), ('Image', 'image'),
+        ('Cat1–2', None), ('Author', 'author'), ('Servings', 'servings'), ('Credit', 'image_credit'),
+        ('Cat1–2–3', None), ('Times', 'times'), ('Category', 'category_cuisine'), ('Alt', 'image_alt')]
+
+
+def count(db):
+    """{domain: Counter} of recipe pages, levels, field passes ('ok:F') and field absents ('abs:F')."""
+    per = collections.defaultdict(collections.Counter)
+    q = ('SELECT domain, level, ' + ', '.join(f"json_extract(checks_json, '$.{f}')" for f in FIELDS) +
+         ", json_extract(checks_json, '$.ingredients'), json_extract(checks_json, '$.ingredients_pass') FROM current_page")
+    for row in db.execute(q):
+        d, level, states, ing, ing_pass = row[0], row[1], row[2:2 + len(FIELDS)], row[-2], row[-1]
+        c = per[d]
+        c[level] += 1
+        if level == 'none_no_recipe':
+            continue
+        c['n'] += 1
+        for f, s in zip(FIELDS, states):
+            ok, absent = FIELDS[f]
+            c['ok:' + f] += s in ok
+            c['abs:' + f] += s in absent
+            c['wrong:' + f] += s in WRONG
+            c['miss:' + f] += s in MISSED
+            c['unk:' + f] += s in UNCHECKED
+        good = bool(ing_pass) and ing not in BAD_ROWS
+        c['ok:ingredients'] += good
+        c['miss:ingredients'] += ing in ('missing', 'none_and_no_jsonld')
+        c['wrong:ingredients'] += ing == 'bad_shape'
+        c['inc:ingredients'] += not good and ing not in BAD_ROWS   # rows present, but the list end or the method check fails
+    return per
+
+
+def cell(c, label, f):
+    n = c['n']
+    if not n:
+        return '-'
+    if f is None:
+        k = {'Cat1': ('1', '1-2', '1-2-3'), 'Cat1–2': ('1-2', '1-2-3'), 'Cat1–2–3': ('1-2-3',)}[label]
+        return f'**{100 * sum(c[x] for x in k) / n:.0f}%**'
+    ok, ab = c['ok:' + f], c['abs:' + f]
+    out = f'{100 * ok / n:.0f}%' + (f' ({100 * ab / n:.0f})' if ab else '')
+    bad = [(k, c[f'{key}:{f}']) for k, key in (('no rows' if f == 'ingredients' else 'missed', 'miss'), ('wrong', 'wrong'),
+                                               ('incomplete', 'inc'), ('unchecked', 'unk')) if c[f'{key}:{f}']]
+    return out + (' *' + ' · '.join(f'{k} {v:,}' for k, v in bad) + '*' if bad else '')
+
+
+def main():
+    db = sqlite3.connect(f"file:{ROOT / 'state/cc-templates.db'}?mode=ro", uri=True)
+    per = count(db)
+    tot = collections.Counter()
+    for c in per.values():
+        tot.update(c)
+    try:
+        st = json.loads((HERE / 'loop/state.json').read_text())
+    except (OSError, ValueError):
+        st = {}
+    status = collections.Counter(v.get('status') for k, v in st.items() if isinstance(v, dict) and not k.startswith('_'))
+    fix = collections.Counter(v.get('status') for v in st.get('_fix', {}).values())
+    out = [f'# CC templates — summary ({time.strftime("%d %b %Y %H:%M")})', '',
+           'Generated by `phase4/cc-headless/summary.py` after each domain run. Detail: `reports/phase4/cc-templates/OVERNIGHT-STATUS.md`.', '',
+           f'- Domains with a run: {len(per)}; loop domains by status: {dict(status)}; fix round: {dict(fix)}',
+           f'- Recipe pages: {tot["n"]:,} (+{tot["none_no_recipe"]:,} no-recipe pages, listed in `reports/phase4/cc-templates/no-recipe/`)',
+           '',
+           'How to read a row: **bold** = share of recipe pages at that level. A level needs every field before it to pass on',
+           'the same page, so failures on different fields add up: Cat1–2–3 can be lower than every field column (cookpad.com',
+           '17-OCT: Category fails 22% of pages, Author 14%, partly the same pages; Cat1–2–3 61%).',
+           'The field columns = share of recipe pages passing that field check. `92% (40)` = 92% pass, of which 40',
+           'points are pages that do not show the field (absent / not found: looked for, not on the page, not an error).',
+           'The rest is split in *italics*, as page counts: *missed* = the page shows the field, nothing was captured;',
+           '*wrong* = a value was captured but is invalid (bad shape, e.g. a cook time that is not a time); *unchecked* = no evidence',
+           'either way. Ingredients pass = rows present, not one blob, list end confirmed, method check clean; *no rows*, *wrong*',
+           '(one blob or fragments) and *incomplete* (list end or method check fails) are the failing pages.',
+           '', '| Domain | Recipe pages | ' + ' | '.join(l for l, _ in COLS) + ' |',
+           '|---|---:|' + '---:|' * len(COLS),
+           '| **All** | ' + f'{tot["n"]:,} | ' + ' | '.join(cell(tot, l, f) for l, f in COLS) + ' |']
+    for d, c in sorted(per.items(), key=lambda x: -x[1]['n']):
+        out.append(f'| {d} | {c["n"]:,} | ' + ' | '.join(cell(c, l, f) for l, f in COLS) + ' |')
+    (HERE / 'SUMMARY.md').write_text('\n'.join(out) + '\n')
+
+
+if __name__ == '__main__':
+    main()

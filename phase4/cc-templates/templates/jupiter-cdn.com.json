@@ -1,0 +1,59 @@
+{
+ "domain": "jupiter-cdn.com",
+ "version": 1,
+ "notes": "Four Avocados (fouravocadoscom.jupiter-cdn.com), Elementor pages without JSON-LD. Ingredients and method share one text-editor widget as plain p lines (some br-separated); method paragraphs follow the last ingredient with no heading. Rows are split at br; the Ingredients:/Serves lines and long sentence paragraphs are skipped. Photo is an image widget or a gallery thumbnail.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-text-editor:has(p:-soup-contains('ngredients')) div.elementor-widget-container"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients?\\s*:?|Serves\\b.*|Gluten free\\s*(?:Serves.*)?|Note\\b.*)\\s*$|^(?![\\d½¼¾⅓⅔⅛])(?:.{70,}[.!]\\s*|.{120,})$",
+  "heading_regex": "^\\s*(?:For the\\s+)?([A-Z][A-Za-z’' &-]{2,40})\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-text-editor:has(p:-soup-contains('ngredients')) div.elementor-widget-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h4.elementor-heading-title.elementor-size-large",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s*\\|\\s*Four Avocados\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "span.m-neuron-post-info__item--type-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-text-editor p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*|\\.\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-image img",
+    "div.m-neuron-gallery__thumbnail img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-image img",
+    "div.m-neuron-gallery__thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

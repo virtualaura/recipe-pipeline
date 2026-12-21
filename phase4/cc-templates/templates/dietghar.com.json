@@ -1,0 +1,82 @@
+{
+ "domain": "dietghar.com",
+ "version": 1,
+ "notes": "Next.js recipe pages, no known platform. 1322 pages, all with a hero photo container (div.h-72) and og:image. One flat ingredient list in section:has(> ul li label); each li reads 'amount bullet food'. No group headings and one ul on 12 of 12 sampled pages; multi-part recipes print the part inside the row ('For dal - Toor dal'). No author byline on 3 of 3 checked pages: visible 'DietGhar' text is only the title and intro prose, and meta author is not shown, so author_name is declared absent. 'Recipe from', 'Adapted from', 'Recipe by', 'courtesy', 'Reprinted', 'Photo by', 'Photo credit' occur on 0 of 1322 pages.",
+ "ingredients": {
+  "scope": [
+   "section:has(> ul li label)"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "section:has(h2:-soup-contains('How to Make It'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.h-72 img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.h-72 img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section:has(> ul li label) > div span:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "section.relative.overflow-hidden div.inline-flex > *:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\W+|\\s*Prep Time\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "section.relative.overflow-hidden div.inline-flex > *:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\W+|\\s*Cook Time\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "section.relative.overflow-hidden div.inline-flex > *:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\W+|\\s*Total Time\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "section.relative.overflow-hidden div.flex.flex-wrap.gap-2 > *"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

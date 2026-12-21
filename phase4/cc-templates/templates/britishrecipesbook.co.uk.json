@@ -1,0 +1,84 @@
+{
+ "domain": "britishrecipesbook.co.uk",
+ "version": 1,
+ "notes": "WordPress blossom-recipe article pages, no recipe card plugin. Ingredients are ul lists after an h2 containing 'Ingredient'/'ingredient' inside div.recipe-description, div.ac-textBlock or div.ac-container; the list ends at the next non-ingredient h2 or at a Nutrition/Equipment/'You will also need'/FAQ label. Group headings are h3 (raspberry-and-coconut-cake, cottage-pie) or a strong label on an outer li wrapping a nested ul (cheese-and-onion-pie). Nutrition rows are skipped (soft-bread-rolls). Meta spans give servings and times; br-category and cuisine-links give category and cuisine; cuisine shown on a minority of pages. image_url is div.feat-image img, absent on 7 of 461 pages with rows (apple-chutney). No photo credit on any page inspected. try on all 483 pages: 461 with rows, 22 no rows (not identified).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content div:has(> h2:is(:-soup-contains('Ingredient'), :-soup-contains('ingredient')))"
+  ],
+  "rows": "h2:is(:-soup-contains('Ingredient'), :-soup-contains('ingredient')) ~ ul:not(h2:is(:-soup-contains('Ingredient'), :-soup-contains('ingredient')) ~ :is(h2:not(:-soup-contains('Ingredient'), :-soup-contains('ingredient')), :is(h3, h4, p):is(:-soup-contains('Nutrition'), :-soup-contains('Equipment'), :-soup-contains('You will also need'), :-soup-contains('FAQ'))) ~ ul) li:is(:not(:has(li)), :not(:has(> strong:first-child)))",
+  "skip": "^(Calories|Protein|Carbohydrates|Carbs|Fat|Saturated Fat|Fiber|Fibre|Sodium|Cholesterol)\\s*:\\s*[~\\d]",
+  "headings": "h2:is(:-soup-contains('Ingredient'), :-soup-contains('ingredient')) ~ h3:not(h2:is(:-soup-contains('Ingredient'), :-soup-contains('ingredient')) ~ :is(h2:not(:-soup-contains('Ingredient'), :-soup-contains('ingredient')), :is(h3, h4, p):is(:-soup-contains('Nutrition'), :-soup-contains('Equipment'), :-soup-contains('You will also need'), :-soup-contains('FAQ'))) ~ h3), h2:is(:-soup-contains('Ingredient'), :-soup-contains('ingredient')) ~ ul:not(h2:is(:-soup-contains('Ingredient'), :-soup-contains('ingredient')) ~ :is(h2:not(:-soup-contains('Ingredient'), :-soup-contains('ingredient')), :is(h3, h4, p):is(:-soup-contains('Nutrition'), :-soup-contains('Equipment'), :-soup-contains('You will also need'), :-soup-contains('FAQ'))) ~ ul) li:has(> ul) > strong"
+ },
+ "method": {
+  "css": [
+   "div.entry-content h2:is(:-soup-contains('Instruction'), :-soup-contains('Method'), :-soup-contains('How to'), :-soup-contains('Directions')) ~ :is(p, ul, ol):not(h2:is(:-soup-contains('Instruction'), :-soup-contains('Method'), :-soup-contains('How to'), :-soup-contains('Directions')) ~ h2:not(:-soup-contains('Instruction'), :-soup-contains('Method'), :-soup-contains('How to'), :-soup-contains('Directions')) ~ *)",
+   "div.entry-content h3:-soup-contains('Step') + :is(p, ul, ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.br-author-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.recipe_servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.recipe_prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.recipe_cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.recipe_total_time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.cuisine-links a",
+    "span.cuisine-links"
+   ],
+   "strip": "^Cuisine:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.br-category a",
+    "div.br-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.feat-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.feat-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

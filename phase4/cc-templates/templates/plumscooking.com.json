@@ -1,0 +1,70 @@
+{
+ "domain": "plumscooking.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card section.recipe: div.ingredients holds one or more div.ingredient-group, each with an h3 heading (empty on single-group pages) and ul > li rows. Method in div.instructions li. div.recipe-notes holds div.note blocks with h4 labels (Recipe created for, Cook time, Serving size). Author printed in div.recipe-intro div.post-meta as 'DATE by NAME'. Hero photo in div.recipe-image img, no alt, no credit. Count over 254 pages: Cook time 228, Serving size 239, Prep time 0, Total time 0. 4 easyrecipe-marked pages use the same card. tarte-flambee has an empty ingredients block (no rows).",
+ "ingredients": {
+  "scope": [
+   "section.recipe div.ingredients"
+  ],
+  "rows": "div.ingredient-group li",
+  "headings": "div.ingredient-group > h3"
+ },
+ "method": {
+  "css": [
+   "section.recipe div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-intro h1",
+    "span.recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-intro div.post-meta"
+   ],
+   "strip": "^.*?\\bby\\b\\s*",
+   "drop": "^\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-notes div.note:has(> h4:-soup-contains('Serving'))"
+   ],
+   "strip": "^\\s*Serving size\\s*"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-notes div.note:has(> h4:-soup-contains('Cook time'))"
+   ],
+   "strip": "^\\s*Cook time\\s*"
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

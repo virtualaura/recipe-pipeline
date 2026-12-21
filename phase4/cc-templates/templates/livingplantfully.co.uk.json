@@ -1,0 +1,90 @@
+{
+ "domain": "livingplantfully.co.uk",
+ "version": 1,
+ "notes": "WordPress Osnic theme, no JSON-LD on 78 of 78 pages. 77 of 78 pages build the recipe from Elementor text-editor widgets: divider widgets DETAILS / INGREDIENTS / METHOD (77 of 78 pages; some pages repeat INGREDIENTS + METHOD for a sub-recipe) followed by text-editor widgets. Rows are li in text-editor widgets directly after an INGREDIENTS divider; group headings as p > em or p > strong between lists, or as a li 'For the filling'. Some ingredient li wrap several p with br (diy-pot-noodles); some sub-recipe ingredient ul sit inside the METHOD widget after a p > strong heading (rudolph-reindeer-cake). 1 page (tofu-chilli-men) has plain div.entry-content with ul/ol and an h2 sub-recipe. Photo is img.single_thumb on every sampled page. No printed author byline (0 author elements on 6 probed pages). Book, book author and photo credit are printed in one p: 'Recipe adapted from BOOK by AUTHOR (...). Photography by NAME.'",
+ "ingredients": {
+  "scope": [
+   "article"
+  ],
+  "rows": ":is(div.elementor-widget-divider:-soup-contains('INGREDIENTS') + div.elementor-widget-text-editor, div.elementor-widget-divider:-soup-contains('INGREDIENTS') + div.elementor-widget-text-editor + div.elementor-widget-text-editor, div.elementor-widget-divider:-soup-contains('INGREDIENTS') + div.elementor-widget-text-editor + div.elementor-widget-text-editor + div.elementor-widget-text-editor) li:not(:has(> p + p)), :is(div.elementor-widget-divider:-soup-contains('INGREDIENTS') + div.elementor-widget-text-editor, div.elementor-widget-divider:-soup-contains('INGREDIENTS') + div.elementor-widget-text-editor + div.elementor-widget-text-editor, div.elementor-widget-divider:-soup-contains('INGREDIENTS') + div.elementor-widget-text-editor + div.elementor-widget-text-editor + div.elementor-widget-text-editor) li:has(> p + p) > p:not(:has(> em:only-child)), div.elementor-widget-divider:-soup-contains('METHOD') ~ div.elementor-widget-text-editor p:is(:has(> strong:only-child), :has(> em:only-child)) + ul > li:not(:has(p)), div.entry-content > ul > li:not(:has(p))",
+  "split_br": true,
+  "heading_regex": "^((?:For|To make) the [^,\\d()]{2,40}?)\\s*:?$",
+  "headings": "div.elementor-text-editor p:has(> em:only-child), div.elementor-text-editor p:has(> strong:only-child), div.elementor-text-editor h3, div.elementor-text-editor h4, div.entry-content > h2, div.elementor-widget-divider:not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('METHOD')):not(:-soup-contains('DETAILS')) span.elementor-divider__text",
+  "skip": "^(?:(?:Serves|Makes|Prep(?:aration)?(?: time)?|Cook(?:ing)?(?: time)?|Total(?: time)?)\\b\\s*:?\\s*(?:\\d|about|up to)|Cook.?s tips?\\s*:)",
+  "skip_groups": "(?i)tips?\\b|make it vegan"
+ },
+ "method": {
+  "css": [
+   "article div.elementor-text-editor ol",
+   "article div.elementor-text-editor ul:has(> li > p)",
+   "article div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post_title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article li:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "article li:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep(?:aration)?(?: time)?\\s*:?\\s*",
+   "drop": "^\\D"
+  },
+  "cook_time": {
+   "css": [
+    "article li:is(:-soup-contains('Cooking time'), :-soup-contains('Cook time'))"
+   ],
+   "strip": "^Cook(?:ing)?(?: time)?\\s*:?\\s*",
+   "drop": "^\\D"
+  },
+  "image_url": {
+   "css": [
+    "img.single_thumb"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.single_thumb"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:thumbnail)?$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "article p:-soup-contains('Photography by')"
+   ],
+   "strip": "^.*Photography by\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "article p:is(:-soup-contains('ecipe adapted from'), :-soup-contains('ecipe extracted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe taken from'))"
+   ],
+   "strip": "^.*?from\\s*:?\\s*|\\s+by\\s+.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article p:is(:-soup-contains('ecipe adapted from'), :-soup-contains('ecipe extracted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe taken from')):-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\s+by\\s+|\\s*[(.,].*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

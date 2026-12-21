@@ -1,0 +1,61 @@
+{
+ "domain": "sweetfreedom.co.uk",
+ "version": 3,
+ "notes": "Shopify blog. Ingredients in .recipe-ingredients; time and serves in .recipe-meta-item. Image URLs are protocol-relative.",
+ "ingredients": {
+  "scope": [
+   ".recipe-ingredients",
+   ".article__entry-content:has(h2:-soup-contains('ingredients'))"
+  ],
+  "rows": "ul > li, p",
+  "heading_regex": "^([^:]{2,50}):$",
+  "skip": "^(ingredients|make|method)$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".article-title-wrapper.is-desktop h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".article-image__container img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".article-image__container img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".is-desktop .recipe-meta-item:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".is-desktop .recipe-meta-item:-soup-contains('Time')"
+   ],
+   "strip": "^Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    ".blog-tags-wrapper a"
+   ],
+   "many": true
+  }
+ }
+}

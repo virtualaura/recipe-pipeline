@@ -1,0 +1,57 @@
+{
+ "domain": "scottybrand.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card is div.row.recipe-details: left column div.medium-4 holds h3 name, servings as bone icons (no text), 'Cooks In' span.red-large, div.category-list links, h4 Ingredients then <p> with <br> lines; right column ol#method. Recipe photo is the one div with inline background-image outside a link. No author or photo credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details div.medium-4:has(> h4)"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "row_strip": "^[\\u2060\\u200b\\s]+",
+  "heading_regex": "^((?:[A-Z][A-Z &']{2,30})|(?:For (?:the )?[A-Za-z &']{2,30})|(?:To (?:Top|Serve|Garnish|Finish))|(?:Soup|Croutons|Topping|Filling|Sauce|Dressing|Base|Pastry|Marinade|Glaze|Icing|Crumble|Batter|Salad|Garnish)|(?:[A-Za-z &']{2,30}:))\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "ol#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-details h3"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[style*=background-image]:not(a *)"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-box:has(> h5:-soup-contains('Cooks In')) span.red-large"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.category-list a[href*='/course/']"
+   ],
+   "many": true
+  }
+ }
+}

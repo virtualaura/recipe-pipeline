@@ -1,0 +1,58 @@
+{
+ "domain": "reasononeinc.com",
+ "version": 1,
+ "notes": "National Jewish Health staging site, free-form CMS body div.fr-view, no JSON-LD, 64 pages. Ingredient lists are ul directly in div.fr-view; every ul is taken and rows under Directions/Method/Nutrition/Per N Servings headings are dropped by skip_groups (kale-pesto-gnocchi has an ingredient ul under 'Gnocchi Preparation:'). Headings are h2/h3/h4 or a p holding only a strong (h4 groups on 8 pages). 4 cooking-with-troy pages put ingredients in a p 'Ingredients:' split at br, or one p per ingredient after an empty 'Ingredients:' p; their only fr-view image is a 'Eat. Drink. Donate.' campaign banner, excluded. recipe-makeovers is a 4-recipe article in p/br form: no rows. No author or image credit on 64 of 64 pages; servings printed on 12 of 62.",
+ "ingredients": {
+  "scope": [
+   "div.fr-view:has(> :is(h2,h3,h4,p):-soup-contains('Ingredient'))"
+  ],
+  "rows": "div.fr-view > ul > li, div.fr-view > p:-soup-contains('Ingredients:'), div.fr-view > p:-soup-contains('Ingredients:'):not(:has(br)) + p:not(:has(strong)), div.fr-view > p:-soup-contains('Ingredients:'):not(:has(br)) + p:not(:has(strong)) + p:not(:has(strong)), div.fr-view > p:-soup-contains('Ingredients:'):not(:has(br)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)), div.fr-view > p:-soup-contains('Ingredients:'):not(:has(br)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)), div.fr-view > p:-soup-contains('Ingredients:'):not(:has(br)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)), div.fr-view > p:-soup-contains('Ingredients:'):not(:has(br)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)), div.fr-view > p:-soup-contains('Ingredients:'):not(:has(br)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)), div.fr-view > p:-soup-contains('Ingredients:'):not(:has(br)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong)) + p:not(:has(strong))",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "row_strip": "^\\s*Ingredients\\s*:\\s*",
+  "headings": "div.fr-view > :is(h2, h3, h4), div.fr-view > p:has(> strong:only-child)",
+  "skip_groups": "(?i)direction|instruction|method|nutrition|per \\d+ serving|serving idea|^\\s*tips?\\b|^\\s*notes?\\b"
+ },
+ "method": {
+  "css": [
+   "div.fr-view > ol",
+   "div.fr-view > h2:is(:-soup-contains('Direction'), :-soup-contains('Instruction')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.subpage__header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fr-view img:not([alt*='Donate'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fr-view img:not([alt*='Donate'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fr-view li:-soup-contains('Serving'):not(:-soup-contains('Idea'))",
+    "div.fr-view p:-soup-contains('Serving'):not(:-soup-contains('Idea'), :-soup-contains('Per '))"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

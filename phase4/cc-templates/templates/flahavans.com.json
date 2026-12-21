@@ -1,0 +1,68 @@
+{
+ "domain": "flahavans.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. 172 pages: 170 recipe pages with div.recipe-ingredients and img.recipe-image-carousel-img, 2 listing pages (recipe-dietary-needs) with neither. Ingredients are p elements, some pages one p split at <br> (enchilada-bowl). Group headings are p lines 'For the ...:' (mini-oat-pizza-bases), sometimes without colon (vanilla-porridge...indy-power). Servings and time in one p 'Serves N | Takes T' (166 of 172 pages contain 'Serves'). Author printed only as ' by NAME' in the h3 title (31 of 149 try pages). No image credit seen on sampled pages. try: 147 of 149 recipe pages pass; 2 failures are toppings named only in the method.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?:For )?[^:]{1,40}):\\s*$|^(For the [^,.]{1,40})$",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.panel-content-ti-text > h3"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.panel-content-ti-text > h3:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.panel-content-ti-text > p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.panel-content-ti-text > p:-soup-contains('Takes')"
+   ],
+   "strip": "^.*?Takes\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image-carousel-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image-carousel-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "domain": "thesimpleparent.com",
+ "version": 1,
+ "notes": "thesimpleparent.com: WP Recipe Maker card on 109 of 114 pages. Top-of-post div.wprm-recipe-snippet holds a 100x100 thumbnail; the card image is taken from the non-snippet card. Group names .wprm-recipe-group-name on 7 of 114. No .wprm-recipe-author in the card; the page shows the author box h4.author-box-title 'About Mariah' on 114 of 114. Course on 9 of 114, cuisine on 6 of 114. Times are spans .wprm-recipe-prep_time / cook_time / total_time / custom_time. Old posts without a card list ingredients under an h3 'What You Need:'.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content:not(:has(.wprm-recipe-ingredient))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, h3:-soup-contains('What You Need') ~ ul:not(h3:-soup-contains('What You Do') ~ ul) > li",
+  "headings": ".wprm-recipe-group-name, h3:-soup-contains('What You Need') ~ p:not(h3:-soup-contains('What You Do') ~ p):has(+ ul)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content:not(:has(.wprm-recipe-ingredient)) ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe:not(.wprm-recipe-snippet) .wprm-recipe-name",
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h4.author-box-title span[itemprop='name']",
+    "h4.author-box-title"
+   ],
+   "strip": "^About\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-custom_time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe:not(.wprm-recipe-snippet) .wprm-recipe-image img",
+    "div.entry-content:not(:has(.wprm-recipe)) img.size-full"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe:not(.wprm-recipe-snippet) .wprm-recipe-image img",
+    "div.entry-content:not(:has(.wprm-recipe)) img.size-full"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

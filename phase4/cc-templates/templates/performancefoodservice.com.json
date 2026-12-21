@@ -1,0 +1,53 @@
+{
+ "domain": "performancefoodservice.com",
+ "version": 1,
+ "notes": "performancefoodservice.com: Sitecore foodservice site, no JSON-LD. div.recipe-container holds div.recipe-directions (ol, before the list) and div.recipe-ingredients ul li.recipe-ingredient. No group headings and no servings or yield on 20 of 20 sampled pages (servings declared absent). Photo: hero img.image-full on 15 of 20; the other 5 have no recipe photo (og:image is the site logo). Author: article tag link 'Chef NAME' on 3 of 20, else absent. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li.recipe-ingredient"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.rte-content.recipe > h2",
+    "h3.heading-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a.article-tag-link:-soup-contains('Chef ')"
+   ],
+   "strip": "^Chef\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.image-full"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.image-full"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

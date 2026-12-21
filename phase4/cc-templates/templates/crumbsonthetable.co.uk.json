@@ -1,0 +1,64 @@
+{
+ "domain": "crumbsonthetable.co.uk",
+ "version": 1,
+ "notes": "WordPress Genesis blog; no JSON-LD and no recipe plugin on 89 of 89 pages. Ingredients are plain ul lists in article div.entry-content on 87 of 89 pages; tuna-anchovy-and-caper-sauce uses p with br; mushrooms-make-a-meal has neither. Method is ol. Lists where every item is only a link are related posts, not ingredients. Lists directly after an Equipment, References, Stage one or From this point element are not ingredients (joys-seville, minas-napoli). Generic 'Ingredients' and 'Directions' labels are not used as groups so the sub-recipe heading before them stays. 3 of 89 pages (mikeys-moms, joys-seville, bongs-chicken) have no p.entry-meta and show no author.",
+ "ingredients": {
+  "scope": [
+   "main.content article div.entry-content"
+  ],
+  "rows": "ul:has(> li:not(:has(> a:only-child))):not(:is(p, h2, h3, h4):is(:-soup-contains('Equipment'), :-soup-contains('References'), :-soup-contains('Stage one'), :-soup-contains('From this point')) + ul) > li, div.entry-content:not(:has(ul)) > p:has(> br)",
+  "split_br": true,
+  "headings": "h2:not(:-soup-contains('Recipe')):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Directions')), h3:not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Directions')), h4:not(:-soup-contains('Ingredients')):not(:-soup-contains('Directions')), h5:not(:-soup-contains('Ingredients')):not(:-soup-contains('Directions')), p:has(> strong:only-child):not(:-soup-contains('. ')):not(:-soup-contains('Makes ')):not(:-soup-contains('Serves ')):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Directions')):not(:-soup-contains('Crumbs on the Table')):not(:-soup-contains('Equipment')), p:has(> span:only-child > strong:only-child):not(:-soup-contains('. ')):not(:-soup-contains('Makes ')):not(:-soup-contains('Serves ')):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Directions')):not(:-soup-contains('Crumbs on the Table')):not(:-soup-contains('Equipment')), p:has(+ ul):not(:-soup-contains('. ')):not(:-soup-contains('Makes ')):not(:-soup-contains('Serves ')):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Directions')):not(:-soup-contains('Crumbs on the Table')):not(:-soup-contains('Equipment'))"
+ },
+ "method": {
+  "css": [
+   "main.content article div.entry-content ol:has(> li:not(:has(> a:only-child)))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article header span.entry-author-name"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main.content article div.entry-content p:is(:-soup-contains('Makes '), :-soup-contains('Serves ')):has(> strong:only-child)",
+    "main.content article div.entry-content p:is(:-soup-contains('Makes '), :-soup-contains('Serves ')):has(> em:only-child)",
+    "main.content article div.entry-content p:is(:-soup-contains('Makes '), :-soup-contains('Serves ')):not(:-soup-contains('. '))"
+   ],
+   "drop": "^.{90,}$"
+  },
+  "image_url": {
+   "css": [
+    "main.content article div.entry-content img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "main.content article div.entry-content img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "main.content article div.entry-content p:-soup-contains('dapted from'):has(> em:only-child)"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|,\\s*with changes.*$|[,.]\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

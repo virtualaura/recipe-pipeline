@@ -1,0 +1,75 @@
+{
+ "domain": "chefkunalkapur.com",
+ "version": 4,
+ "notes": "Two ingredient layouts. Recipe-plugin table (div.single-ingredients table.ingredients-table, headings div.ingredient-heading) on about 290 of 857 pages; otherwise the list is free text in div.single-content-self after an 'Ingredients' line, as one p per line, p with <br> lines, or ul li. Method in div.single-steps. Servings only in the plugin box (input.ingredient-serves-num).",
+ "ingredients": {
+  "scope": [
+   "div.single-ingredients:has(table.ingredients-table tr)",
+   "div.single-content-self"
+  ],
+  "rows": "span.ingredient-name, span.ingredient-amount:not(:has(+ span.ingredient-name)), p:-soup-contains('Ingredient', 'INGREDIENT'), *:-soup-contains('Ingredient', 'INGREDIENT') ~ p,*:-soup-contains('Ingredient', 'INGREDIENT') ~ ul > li, *:-soup-contains('Ingredient', 'INGREDIENT') ~ ol > li",
+  "heading_regex": "^\\s*(For [^–\\-:\\d]{2,40}?)\\s*:?\\s*$",
+  "headings": "div.ingredient-heading",
+  "prefix": "span.ingredient-amount:has(+ span.ingredient-name)",
+  "split_br": true,
+  "skip": "^\\s*(<span data-mce-type.*|(?i:ingredients?)\\s*:?\\s*)$"
+ },
+ "method": {
+  "css": [
+   "div.single-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.social-bottom-author",
+    "h3.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.single-meta-serves",
+    "ld:recipeYield"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "li.single-meta-cooking-time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.single-recipe-cuisine-label"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-main-media-image-w img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-main-media-image-w img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

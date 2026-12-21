@@ -1,0 +1,86 @@
+{
+ "domain": "bluezones.com",
+ "version": 1,
+ "notes": "No JSON-LD on 214 of 214 pages. Two layouts: div.row.recipeinformation with ingredients in div.medium-4 (207 pages) and div.recipe-col-ingredients (6 pages); 1 page (recipes/food-guidelines) has neither and is not a recipe. Ingredient rows are p or li; some pages put all ingredients in one p split at br (tofu-musubi). Group headings are h2/h3 other than 'Ingredients'. Servings, author ('Recipe by'), image credit ('Photo credit'), source ('adapted from') and book ('Reprinted with permission from') are free-text paragraphs; servings on 109 of 213 recipe pages, author on 18, image credit on 9. Category only as ul.recipe-types on the newer layout.",
+ "ingredients": {
+  "scope": [
+   "div.recipeinformation div.medium-4",
+   "div.recipe-col-ingredients"
+  ],
+  "rows": "p, li, div.recipe-list > :not(h2):not(h3):not(ul):not(ol)",
+  "headings": "h2:not(:first-child):not(.recipe-heading), h3, h4",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "split_br": true,
+  "heading_regex": "^\\s*(?:For (?:the )?)?([A-Z][^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipeinformation div.medium-8",
+   "div.recipe-col-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.textcenter",
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.row div.medium-6.column img.wp-post-image",
+    "div.recipe-hero-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.row div.medium-6.column img.wp-post-image",
+    "div.recipe-hero-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Yield:')",
+    "p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?(?:Yield|Serves)\\s*:?\\s*|\\s*\\[sg_popup.*$"
+  },
+  "image_credit": {
+   "css": [
+    "p:-soup-contains('Photo credit')",
+    "p:-soup-contains('Photo:')"
+   ],
+   "strip": "^.*?Photo(?: credit)?\\s*:?\\s*"
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+|\\s+for\\s+.*$|,?\\s+c\\s+\\d{4}.*$|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('dapted from')",
+    "p:-soup-contains('ecipe from')",
+    "p:-soup-contains('ourtesy of')"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Cc]ourtesy of)\\s+(?:the\\s+)?(?:\\w+ edition of\\s+)?|\\s+(?:Photo by|©|[Cc]opyright|[Rr]eprinted)\\s.*$|,.*$|\\.(?:\\s.*)?$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "p:-soup-contains('eprinted')",
+    "p:-soup-contains('xcerpted')"
+   ],
+   "strip": "^.*?(?:Recipe|[Rr]eprinted|[Ee]xcerpted)(?: with permission)? from\\s+|\\s+(?:by|©|[Cc]opyright)\\s.*$|,.*$|\\.\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.recipe-types li"
+   ],
+   "many": true
+  }
+ }
+}

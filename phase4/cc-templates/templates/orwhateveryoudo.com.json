@@ -1,0 +1,95 @@
+{
+ "domain": "orwhateveryoudo.com",
+ "version": 1,
+ "notes": "Mediavine Create card (section.mv-create-card) on sampled pages; group headings are h4 inside div.mv-create-ingredients; times in div.mv-create-time-* with span.mv-create-time-format values; the active time is labelled Cook Time or Freeze Time; author from the post author box b.entry-author-name.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4",
+  "heading_regex": "^([A-Z][A-Za-z &'-]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title-primary",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "b.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".mv-create-yield"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".mv-create-time-prep .mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".mv-create-time-active:has(.mv-create-time-label:-soup-contains('Cook')) .mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".mv-create-time-active:not(:has(.mv-create-time-label:-soup-contains('Cook'))) .mv-create-time-format",
+    ".mv-create-time-additional .mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".mv-create-time-total .mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".mv-create-category"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".mv-create-cuisine"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    ".mv-create-notes-content p:is(:-soup-contains-own('dapted from'), :-soup-contains-own('ecipe from'))"
+   ],
+   "strip": "^.*?(?:adapted|recipe) from\\s+(?:.*?\\s+by\\s+)?|\\.(?:\\s.*)?$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

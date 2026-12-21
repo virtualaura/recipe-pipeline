@@ -1,0 +1,112 @@
+{
+ "domain": "peta.org",
+ "version": 1,
+ "notes": "Two card layouts. WP Zoom recipe card on 205 of 269 pages (group headings li.ingredient-item-group on 17); older itemprop section.recipe-section on 56 pages (ingredients li[itemprop=recipeIngredient], empty h4 before ul.ingredients); 8 pages have free paragraphs with no card. No visible author on any sampled page (JSON-LD author only).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients",
+   "section.recipe-section",
+   "article.recipe:not(:has(div.recipe-card-ingredients, section.recipe-section))"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group), li[itemprop=recipeIngredient], article.recipe > p:has(br):not(:-soup-contains('•'))",
+  "headings": "li.ingredient-item-group, h4",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-card-directions",
+   "section.recipe-section ol",
+   "article.recipe > p:-soup-contains('•')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Servings'))",
+    "ul.recipe-meta li:has(span:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Prep'))",
+    "ul.recipe-meta li:has(span:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep\\s+[Tt]ime\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Cook'))",
+    "ul.recipe-meta li:has(span:-soup-contains('Cook'))"
+   ],
+   "strip": "^Cook(?:ing)?\\s+[Tt]ime\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Total'))",
+    "ul.recipe-meta li:has(span:-soup-contains('Total'))"
+   ],
+   "strip": "^Total\\s+[Tt]ime\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wpzoom-recipe-card-image",
+    "section.recipe-section img.recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "li:-soup-contains('Photos –')",
+    "em:-soup-contains('Photography by')"
+   ],
+   "strip": "^.*?(?:Photos\\s*–\\s*|Photography by\\s+)|\\s*\\|.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.recipe-card-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-card-course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('Recipe courtesy of') a, p:-soup-contains('Adapted from a recipe by') a, ul.recipe-card-notes-list li:-soup-contains('Adapted from'):not(:-soup-contains('by ')) a, article.recipe p:-soup-contains('Adapted from'):not(:-soup-contains('by ')) a"
+   ],
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "ul.recipe-card-notes-list li:-soup-contains('Adapted from'):-soup-contains('by ') a",
+    "li:-soup-contains('extract from') em",
+    "em:-soup-contains('extract from')",
+    "div[itemprop=description] p:-soup-contains('book ‘')"
+   ],
+   "strip": "^.*?(?:extract from|book ‘)\\s*|\\s+by\\s.*$|\\.?’\\.?$|\\s+$"
+  }
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "domain": "kunalsfoodjourney.com",
+ "version": 1,
+ "notes": "WP Delicious Recipes plugin (dr- classes), adapted from foodblogrecipe.com. 105 saved pages: 23 recipe pages (/recipe/), 81 archive/listing pages (recipe-tag, recipe-key, recipe-cooking-method, recipe-badge) and 1 article with no recipe card; listings give no rows. Card list .dr-ingredients-list li; 4 of 23 recipes have h4 group headings inside the list. Servings span.dr-yields on 23 of 23. Author span.dr-byline on 23 of 23. Image figure.dr-feature-image img on 23 of 23. No photo credit on any sampled page. One page names an inspiration in an intro paragraph ('Recipe is inspired by ...').",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h4, h3"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "span.wpdelicious-meta.dr-yields"
+   ],
+   "strip": "^Servings?:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".dr-recipe-summary-inner span.dr-cuisine, span.dr-cuisine"
+   ],
+   "strip": "^Cuisines?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:-soup-contains('Course')"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p.wp-block-paragraph:-soup-contains('ecipe is inspired by')"
+   ],
+   "strip": "^.*?inspired by\\s+|['’]s\\s.*$|\\s*[.,;!].*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

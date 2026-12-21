@@ -1,0 +1,63 @@
+{
+ "domain": "raysnosugaradded.com",
+ "version": 1,
+ "notes": "Next.js brand site, no JSON-LD, no recipe plugin; 55 of 55 pages are recipes. Ingredients are one ul in div.recipe__ingredients with no group headings on 55 of 55 pages (no 'For the', strong or h4 inside the list); method is div.recipe__directions. Title is h2.recipe__title (h1 is the site logo). Recipe photo is only a CSS variable in a style attribute (--bg-image-sm:url(/images/recipes/...)) on 55 of 55 pages; the only img elements are the sauce bottle and the logo. Serves and Ready In are p elements in div.recipe__highlights. No byline, photo credit, source or book on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.recipe__directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe__highlights p:has(> strong:-soup-contains('Serves'))"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__highlights p:has(> strong:-soup-contains('Ready In'))"
+   ],
+   "strip": "^Ready In\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.divided-section [style*='/images/recipes/']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

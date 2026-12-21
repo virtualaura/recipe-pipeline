@@ -1,0 +1,56 @@
+{
+ "domain": "palacios.us",
+ "version": 1,
+ "notes": "Drupal recipe pages with schema.org microdata, no JSON-LD. Ingredients are li[itemprop=recipeIngredient] in div.recipe__body__ingredients; method in div.recipe__body__text. Author span[itemprop=author] sits inside a display:none span, so author is not shown. Servings in span[itemprop=recipeYield], total time in span.time. Ingredient block holds one h3 'Ingredients' and one list, no group headings on sampled pages; 65 of 65 pages pass try.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__body__ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3:not(:-soup-contains('Ingredients')), h4, p > strong, li > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div.recipe__body__text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__options span.time"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "domain": "seasonproducts.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in div.ingredients-block on 58 of 59 pages: li rows on 57, p rows on 1 (lemon-sardine-pasta); 1 product page (yellowfin-tuna) has no recipe. Group headings are h3/h4 inside the block (adobe-chili-tacos: Pico de Gallo). Author in h6.recipe-created-title on 11 of 59 pages. Prep/cook times and SERVES in ul.recipe-info li. Main photo is div.main-img img on 58 of 58 recipe pages; no photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-block"
+  ],
+  "rows": "li, p",
+  "headings": "h3:not(:-soup-contains('Ingredients')), h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.directions-block",
+   "div.left-col ol",
+   "div.recipe-main-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.main-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h6.recipe-created-title"
+   ],
+   "strip": "^Recipe created by:\\s*"
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('SERVES')"
+   ],
+   "strip": "^SERVES\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.main-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^PREP TIME\\s*|(?<=minutes)\\s+min$"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^COOK TIME\\s*|(?<=minutes)\\s+min$"
+  },
+  "image_alt": {
+   "css": [
+    "div.main-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

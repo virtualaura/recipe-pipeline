@@ -1,0 +1,54 @@
+{
+ "domain": "orasivegetale.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, same layout across /en/, /en-us/, /en-ca/, /apac/, /me/ and /ricette/ paths. Ingredient card div.ingredients holds div.row.ingredient rows (div.col-4 amount + div.col-8 food); group headings are rows with the name in col-4 and an em dash in col-8 ('PASTA —', strudel page), tagged by heading_regex. div.recipe-info holds three div.col-md-4 cells: time, category, servings (category cell empty on the Italian waffle page). Hero photo img.wp-post-image on 144 of 144 recipe pages in try. Author 'Silvia' only in JSON-LD, not shown on the page; no photo credit text (count 'Photo'/'Foto' 0 of 263). 'MADE WITH' product block (e.g. '1 Litre Plant Based Cooking Cream') is outside the card and not captured. Cookie policy and other non-recipe pages give no rows (6 of 150 in try).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "div.row.ingredient",
+  "heading_regex": "^(.+?)\\s*[—–-]\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.col-lg-8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "^(?:Recipe|Ricetta)\\s*[–-]\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info div.col-md-4:nth-of-type(1) p.title"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-info div.col-md-4:nth-of-type(2) p.title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info div.col-md-4:nth-of-type(3) p.title"
+   ]
+  }
+ }
+}

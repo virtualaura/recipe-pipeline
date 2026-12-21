@@ -1,0 +1,50 @@
+{
+ "domain": "delphinn.com",
+ "version": 1,
+ "notes": "Divi WordPress blog, French, no JSON-LD on 58 of 58 pages. Recipe sits in div.et_pb_post_content: an 'Ingrédients ...' heading (h3/h4, bold p or plain p) followed by ul lists with optional h3/h4/p group headings; method follows under 'ÉTAPE'/'Réalisation'/'Préparation' headings or prose paragraphs, often also as ul, so rows stop at the first method heading, prose paragraph or ol after the anchor; later 'Ingrédients' sections are taken by direct adjacency. Two pages without an 'Ingrédients' anchor use an h2/h3 'RECETTE' heading plus h4 groups (carpaccio, tarte-tropezienne; the latter wraps one list in div.listIngredients). 1 of 58 pages is a roundup with no recipe list (4-recettes-made-in-usa). Author 'Delphinn' in span.author.vcard on 57 of 57; photo from og:image; no image credit or recipe photo alt.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_post_content"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p:has(> strong:is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT'))),p:-soup-contains('Ingrédients'),p:-soup-contains('INGRÉDIENTS')):is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT')) ~ ul:not(:is(h2,h3,h4,h5,p:has(> strong:is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT'))),p:-soup-contains('Ingrédients'),p:-soup-contains('INGRÉDIENTS')):is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT')) ~ :is(ol, p:-soup-contains(' '):not(:has(> strong:first-child)):not(:-soup-contains(':')), :is(h2,h3,h4,h5):not(:-soup-contains('ngrédient')):not(:-soup-contains('NGRÉDIENT')):not(:-soup-contains('Pour')):not(:-soup-contains('POUR')):not(:-soup-contains('RECETTE')):not(:-soup-contains('Recette')):is(h2,h3,:-soup-contains('tape'),:-soup-contains('TAPE'),:-soup-contains('éalis'),:-soup-contains('ÉALIS'),:-soup-contains('répar'),:-soup-contains('RÉPAR'))) ~ ul) > li, :is(h2,h3,h4,h5,p:has(> strong:is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT'))),p:-soup-contains('Ingrédients'),p:-soup-contains('INGRÉDIENTS')):is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT')) + ul > li, :is(h2,h3,h4,h5,p:has(> strong:is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT'))),p:-soup-contains('Ingrédients'),p:-soup-contains('INGRÉDIENTS')):is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT')) + :is(h3,h4,h5) + ul > li, div.et_pb_post_content:not(:has(:is(h2,h3,h4,h5,p:has(> strong:is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT'))),p:-soup-contains('Ingrédients'),p:-soup-contains('INGRÉDIENTS')):is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT')))) > :is(h2,h3):-soup-contains('RECETTE') ~ :is(h4,h5):not(:-soup-contains('tape')):not(:-soup-contains('TAPE')):not(:-soup-contains('éalis')):not(:-soup-contains('ÉALIS')):not(:-soup-contains('répar')):not(:-soup-contains('RÉPAR')) + ul > li, div.listIngredients > ul > li",
+  "headings": ":is(h2,h3,h4,h5,p:has(> strong:is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT'))),p:-soup-contains('Ingrédients'),p:-soup-contains('INGRÉDIENTS')):is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT')) ~ :is(h3,h4,h5,p:has(> strong:first-child),p:-soup-contains(':')):has(+ ul):not(:is(h2,h3,h4,h5,p:has(> strong:is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT'))),p:-soup-contains('Ingrédients'),p:-soup-contains('INGRÉDIENTS')):is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT')) ~ :is(ol, p:-soup-contains(' '):not(:has(> strong:first-child)):not(:-soup-contains(':')), :is(h2,h3,h4,h5):not(:-soup-contains('ngrédient')):not(:-soup-contains('NGRÉDIENT')):not(:-soup-contains('Pour')):not(:-soup-contains('POUR')):not(:-soup-contains('RECETTE')):not(:-soup-contains('Recette')):is(h2,h3,:-soup-contains('tape'),:-soup-contains('TAPE'),:-soup-contains('éalis'),:-soup-contains('ÉALIS'),:-soup-contains('répar'),:-soup-contains('RÉPAR'))) ~ *), div.et_pb_post_content:not(:has(:is(h2,h3,h4,h5,p:has(> strong:is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT'))),p:-soup-contains('Ingrédients'),p:-soup-contains('INGRÉDIENTS')):is(:-soup-contains('ngrédient'),:-soup-contains('NGRÉDIENT')))) > :is(h2,h3):-soup-contains('RECETTE') ~ :is(h4,h5):not(:-soup-contains('tape')):not(:-soup-contains('TAPE')):not(:-soup-contains('éalis')):not(:-soup-contains('ÉALIS')):not(:-soup-contains('répar')):not(:-soup-contains('RÉPAR')):is(:has(+ ul), :has(+ div.listIngredients))"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_post_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_post_content :is(h2,h3,h4,h5,p):is(:-soup-contains('Ingrédients pour'),:-soup-contains('Ingrédients par'),:-soup-contains('INGRÉDIENTS POUR'))"
+   ],
+   "strip": "^(?:Ingrédients|INGRÉDIENTS)\\s+(?:pour|par|POUR)\\s+|\\s*:\\s*$",
+   "drop": "^(?:la|le|les|LA|LE|LES|l’|l'|L’)\\b"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

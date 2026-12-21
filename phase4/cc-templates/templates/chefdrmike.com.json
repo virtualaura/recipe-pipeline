@@ -1,0 +1,54 @@
+{
+ "domain": "chefdrmike.com",
+ "version": 1,
+ "notes": "Plain WordPress posts, JSON-LD on 0 of 115 pages. Ingredients are leaf li rows in div.content-inner, sometimes nested in a wrapper li (caribbean-jerk-pork-ribs). Group headings are p with only an em child ending ':' or only a strong child. A second recipe's list can follow the first Directions (a-perfect-spring-rack), so no group is skipped. Servings found on 11 of 101 pages with rows. 14 of 115 pages give no rows (narrative posts such as the ramen page).",
+ "ingredients": {
+  "scope": [
+   "div.post-content div.content-inner"
+  ],
+  "rows": "li:not(:has(ul, ol))",
+  "headings": "div.content-inner > p:has(> em:only-child):-soup-contains(':'), div.content-inner > p:has(> strong:only-child)"
+ },
+ "method": {
+  "css": [
+   "div.post-content div.content-inner > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author.vcard.author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.content-inner > p:-soup-contains('Serves')",
+    "div.content-inner > p:-soup-contains('Makes')",
+    "div.content-inner > p:-soup-contains('Yield')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.page-header-bg-image img.attachment-full",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.page-header-bg-image img.attachment-full"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "domain": "vitalchoice.com",
+ "version": 1,
+ "notes": "Two layouts. /articles/ pages (46 of 65): RecipeGenericCard recipe card; ingredient list with div ingredientsListHeading group headings on 11 pages; on 34 pages the card has an Ingredients title and method but no ingredient list in the saved HTML (ingredient text absent from the DOM), so no rows; 1 page (brine-salmon) has no card. Servings is the value of an input in servingsContainer; times are PREP/COOK/TOTAL TIME items in the timers div; author is AuthorHeader_articleAuthor; photo is the first article img. /v/recipes/ pages (19 of 65): MUI layout, one flat ingredient ul in MuiGrid-grid-md-5 with no headings, method in MuiGrid-grid-md-7, h1 name; no recipe photo (only header icons, og:image is the vc.png logo) and no author on 19 of 19; servings 'Serves N' text not captured because servings take is attr:value for the article input. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div[class*='RecipeGenericCard_ingredients__']",
+   "div.MuiGrid-grid-md-5"
+  ],
+  "rows": "li",
+  "headings": "div[class*='RecipeGenericCard_ingredientsListHeading__']"
+ },
+ "method": {
+  "css": [
+   "div[class*='RecipeGenericCard_instructions']",
+   "div.MuiGrid-grid-md-7"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div[class*='RecipeGenericCard_recipeTitle__']",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*='AuthorHeader_articleAuthor__']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[class*='RecipeGenericCard_servingsContainer__'] input[value]",
+    "div.MuiCardContent-root div:-soup-contains('Serves'):not(:has(div))"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "article img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div[class*='RecipeGenericCard_timers__'] > * > *:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^PREP TIME\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div[class*='RecipeGenericCard_timers__'] > * > *:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^COOK TIME\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div[class*='RecipeGenericCard_timers__'] > * > *:-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "^TOTAL TIME\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

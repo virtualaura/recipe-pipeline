@@ -1,0 +1,61 @@
+{
+ "domain": "bitemefinefoods.com.au",
+ "version": 1,
+ "notes": "WordPress recipe posts, 78 of 78 under /recipes/, no JSON-LD or recipe plugin. Recipe body is free text in div.recipe-details-content: an Ingredients or '...you'll need' heading (p/strong, h3, or in the same p as the rows), then ingredient p blocks split by br (most pages), a ul (16 pages with h3 headings), or pasted div[dir] lines (1 page), then a Method heading (sometimes wrapped in div.text_exposed_show, sometimes absent with numbered steps). Group headings are lines ending in ':' ('Cauliflower puree:', 'Queso:'). Name in section.inner-page-header h2 (div.recipe-details-header h2 differs on some pages, e.g. 'A Healthy Lunch'). Author: 'Posted By' span plus 'Recipe by / Recipe developed by' credit lines. Photo in div.recipe-image img (lazy data-src). No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details-content"
+  ],
+  "rows": "div.recipe-details-content > p:is(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('ll need')), :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('ll need')) ~ p):not(:is(p,h2,h3,h4,h5,h6,div):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ p):not(:is(:-soup-contains('Method'),:-soup-contains('METHOD')):not(:-soup-contains('Ingredients'))), div.recipe-details-content > ul:is(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('ll need')) ~ ul):not(:is(p,h2,h3,h4,h5,h6,div):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ ul) > li, div.recipe-details-content > div:is(div:-soup-contains('Ingredients') ~ div):not(:is(p,div):-soup-contains('Method') ~ div):not(:-soup-contains('Method')) > div, div.recipe-details-content div.column > ul:not(:is(h3,p):-soup-contains('Method') ~ ul) > li, div.recipe-details-content div.column > p:not(:is(h3,p):-soup-contains('Method') ~ p):not(:-soup-contains('Method'))",
+  "split_br": true,
+  "skip": "^(?:Ingredients|INGREDIENTS)\\s*:?\\s*(?:\\((?i:serves)[^)]*\\))?\\s*$|^\\((?i:serves)[^)]*\\)$|(?i:^(?:here is |here.s )?what you.ll need)\\s*:?\\s*$|^(?:Method|METHOD)\\s*:?\\s*$|^Recipe (?:by|developed by)\\b|^\\d{1,2}\\.\\s+[A-Z]|^To find our\\b|^HERE$",
+  "heading_regex": "^(?!(?i:here is |here.s )?(?i:what) you)([A-Za-z][^0-9½¼¾⅓]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-details-content :is(p,ol,ul):is(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ *)",
+   "div.recipe-details-content :is(p,div):-soup-contains('Method')",
+   "div.recipe-details-content > p:-soup-contains('1. ')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.inner-page-header h2",
+    "div.recipe-details-header h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-details-header p span, div.recipe-details-content > p:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe developed by'))"
+   ],
+   "strip": "^.*?Recipe (?:developed )?by\\s*|\\s*[–-]\\s*Nutritionist.*$",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details-content p:-soup-contains('Serves')",
+    "div.recipe-details-content p:-soup-contains('serves')"
+   ],
+   "strip": "^.*?\\(\\s*(?=[Ss]erves)|\\).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

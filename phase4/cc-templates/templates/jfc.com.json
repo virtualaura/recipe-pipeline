@@ -1,0 +1,60 @@
+{
+ "domain": "jfc.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Recipe body in div.recipe-detail: h1.heading-16 title, div.recipe-section blocks headed by div.recipe-section-header (duration, Servings, Ingredients, Directions). Ingredients are li in div.w-richtext; group headings are p elements ('Main Ingredients:', 'Broth:'). Main photo img.recipe-image in a.recipe-photos. No author, image credit or source printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-section:has(> .recipe-section-header:-soup-contains('Ingredients')) > div.w-richtext"
+  ],
+  "rows": "li, p",
+  "heading_regex": "^\\s*([^\\d][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-section:has(> .recipe-section-header:-soup-contains('Directions')) > div.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "a.recipe-photos img.recipe-image",
+    "img.recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "a.recipe-photos img.recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-section:has(> .recipe-section-header:-soup-contains('Servings')) > :not(.recipe-section-header)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-section:has(> .recipe-section-header:-soup-contains('duration')) > div.w-richtext"
+   ],
+   "strip": "^.*Total Time:\\s*|\\s*\\u200d.*$",
+   "drop": "(?i)prep|cook|active"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

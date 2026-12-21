@@ -1,0 +1,58 @@
+{
+ "domain": "cheapeats.ie",
+ "version": 1,
+ "notes": "WordPress block theme blog, no JSON-LD. Ingredients are ul lists in div.entry-content (most pages) or one p split at br (italian-vegetable-bake); method is an ol or a ul under a Method heading. Group headings are p or h2-h4 directly before a ul. 5 of 82 pages (the 2010 €2 Tuesday series) hold the ingredient list as an unrendered [TABLE=n] shortcode, so no ingredients exist in the saved HTML; scope excludes them. Author in div.wp-block-post-author-name. Photos are inline figure/img in the post body; captions credit sxc.hu stock, not recorded as credit.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content:not(:-soup-contains('[TABLE='))"
+  ],
+  "rows": "ul:not(ol ul) > li, p:has(br)",
+  "headings": ":is(p, h2, h3, h4, h5):has(+ ul)",
+  "split_br": true,
+  "skip_groups": "(?i)^\\s*(method|directions|instructions|preparation|how to|to make)",
+  "skip": "^\\d{1,2}\\.\\s+[A-Z][a-z]+\\b.{25,}|^(?i:preparation|baking|cooking|prep|cook) (?i:time)\\s*:|^(?i:heat|preheat|chop|add|remove|place|cook|bake|serve|mix|stir|put|in a|meanwhile|now|when|lift|combine|pour|fry|boil|bring|slice|season|leave|allow|whisk|blend|roast|drain|return|once|then|take|melt|spread|transfer|simmer)\\b.{50,}"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.wp-block-post-author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-category.wp-block-post-terms a"
+   ],
+   "many": true
+  }
+ }
+}

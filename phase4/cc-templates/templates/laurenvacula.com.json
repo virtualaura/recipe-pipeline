@@ -1,0 +1,107 @@
+{
+ "domain": "laurenvacula.com",
+ "version": 1,
+ "notes": "86 pages: EasyRecipe card on 50 (flat li.ingredient, group headings are plain li rows such as Salad or Tofu:), WPRM card on 19, no plugin on 17 (recipes as ul lists in the post body under h2/h3 headings, some pages with several recipes). No photo credit marker on 86 of 86 pages. Author printed on 51 of 86 pages (span.author in EasyRecipe, .wprm-recipe-author on 1 WPRM page); the other pages print a name only in the sidebar about block.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.ERIngredients",
+   "div.sie-post-content_0-text"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient, ul:has(> li:-soup-contains('1 ', '2 ', '3 ', '4 ', '5 ', '6 ', '1/', 'cup', 'tsp', 'tbsp')) > li",
+  "headings": ".wprm-recipe-group-name, :is(h2, h3, h4):not(.wprm-recipe-header):not(:-soup-contains('serves', 'Serves', 'makes', 'Makes', 'Tips', 'Notes', 'Benefits'))",
+  "heading_regex": "^((?!Salt|Water|Ice|Pepper|Stevia|Pinch|Dash)[A-Z][\\w'’&-]*(?: [A-Z&][\\w'’&-]*){0,3}(?: \\(optional\\))?):?$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "ul.wprm-recipe-instructions",
+   "div.ERInstructions",
+   "div.sie-post-content_0-text ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.sie-post-title_0-text",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "div.sie-post-content_0-text img:not([src*='amazon-adsystem'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span.author",
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "span.yield",
+    "div.sie-post-content_0-text:not(:has(h4:-soup-contains('erves', 'akes') ~ h4:-soup-contains('erves', 'akes'))) h4:-soup-contains('erves', 'akes')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]",
+    ".wprm-recipe-prep-time-container",
+    ".wprm-recipe-time-container:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]",
+    ".wprm-recipe-time-container:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]",
+    ".wprm-recipe-time-container:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.type"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.cuisine"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.ERNotes:-soup-contains('dapted from')",
+    "div.sie-post-content_0-text p:-soup-contains('inspired by') a"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image",
+    "div.sie-post-content_0-text img:not([src*='amazon-adsystem'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "domain": "howtomakerecipes.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe card div#recipe-card. Ingredients in div.recipe-ingredients: one label.ingredient_label per row (div.quantity + div.ingredient); group headings are h4 inside the ingredients div (momo-dumplings has 'For the Dough', 'For the Filling'). Times in a table in div.recipe-head-info (Prep, Cook, Rest, Total columns); servings in 'Servings: N person'. Hero photo img.wp-post-image in div.post-header div.post-image. Author in span.post-author (Elfy). Archive/recipe-key pages have no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-card div.recipe-ingredients"
+  ],
+  "rows": "label.ingredient_label",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div#recipe-card div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-card div.recipe-head-info h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-single:has(div#recipe-card) div.post-header span.post-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-head-info div.col-sm-4:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-head-info table tr:has(th:-soup-contains('Prep')) + tr td:nth-of-type(1)"
+   ],
+   "drop": "^\\s*-?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-head-info table tr:has(th:-soup-contains('Prep')) + tr td:nth-of-type(2)"
+   ],
+   "drop": "^\\s*-?\\s*$"
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-head-info table tr:has(th:-soup-contains('Prep')) + tr td:nth-of-type(3)"
+   ],
+   "drop": "^\\s*-?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-head-info table tr:has(th:-soup-contains('Prep')) + tr td:nth-of-type(4)"
+   ],
+   "drop": "^\\s*-?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-single:has(div#recipe-card) div.post-header div.post-image img",
+    "div#recipe-card div.recipe-head-info img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-single:has(div#recipe-card) div.post-header div.post-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe-head-info div.recipe-terms:-soup-contains('Cuisine:') a"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-head-info div.recipe-terms:-soup-contains('Courses:') a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

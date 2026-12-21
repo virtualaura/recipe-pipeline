@@ -1,0 +1,52 @@
+{
+ "domain": "maryberry.co.uk",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 117 of 117 pages. Ingredients in ul.IngredientsList inside div.RecipeInfoGrid; group headings are li.Heading h3 (lemon-meringue-pie). Recipe photo is a CSS background-image (/media/recipes/N_pageImage.jpg) on the header element, 117 of 117 pages; img tags with /media/recipes are carousel thumbnails. Servings in div.RecipeMeta ('Serves: 8'). Book in div.BookLink div.BookName on 115 of 117 pages. No byline, no times, no photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.RecipeInfoGrid ul.IngredientsList"
+  ],
+  "rows": "li:not(.Heading)",
+  "headings": "li.Heading"
+ },
+ "method": {
+  "css": [
+   "div.RecipeInfoGrid div.NumberedList"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.RecipeOverviewGrid h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[style*='/media/recipes/']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.RecipeMeta"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.BookLink div.BookName"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "domain": "sunbeamfoods.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 256 of 256 pages. Recipe card is div#printContentID: h1.single-title, banner img, div.cs-stuffs (Preparation / Cook / Serves), div#ingredients with p rows in div.recipe-ingredient-item, div#method. No author or category shown on sampled pages. 4 recipe-cat listing pages have no card.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients"
+  ],
+  "rows": "div.recipe-ingredient-item p",
+  "headings": "div.recipe-ingredient-item h4, div.recipe-ingredients-list h4"
+ },
+ "method": {
+  "css": [
+   "div#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#printContentID img"
+   ],
+   "take": "img",
+   "drop": "/Recipes-Banner-\\d*\\.\\w+$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#printContentID img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.cs-stuffs > *:-soup-contains('Serve')"
+   ],
+   "strip": "^Serves?\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.cs-stuffs > *:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep(?:aration)?\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.cs-stuffs > *:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook(?:ing)?\\s*:?\\s*"
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

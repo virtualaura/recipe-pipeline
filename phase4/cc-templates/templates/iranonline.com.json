@@ -1,0 +1,51 @@
+{
+ "domain": "iranonline.com",
+ "version": 1,
+ "notes": "Hand-written WordPress pages, no JSON-LD on 50 of 50. Ingredients are one <p> (on adas-polow a table <td>) of <span>+<br> lines after a b/strong/h3 'Ingredients' heading; method follows under h2/h3 'Recipe'. A sub-list heading is a <b> inside the list (Basting sauce on kabab-e-ozunborun) or a plain 'garnish' line (shollehzard). Author is a centered '(Recipe Prepared by ...)' line on 44 of 46 recipe pages. Servings is a centered 'Sufficient for ...' line on 8 of 46. No recipe photo in the content on 10 of 10 probed pages (only banner ads, PersianBazaar logo, Hafez/Khayyam banners).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > :is(b,strong,h2,h3,h4,p):-soup-contains('Ingredient') ~ p:has(> span + br):not(:is(h2,h3,h4,b,strong):-soup-contains('Recipe') ~ p), div.entry-content > table:-soup-contains('Ingredient') td:has(> span + br)",
+  "split_br": true,
+  "heading_regex": "(?i)^\\s*((?:for (?:the )?)?(?:garnish|topping|basting sauce|sauce|filling|syrup))\\s*:?\\s*$",
+  "row_strip": "^\\s*[–\\-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(h2,h3,b,strong):-soup-contains('Recipe') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "^Persian Cuisine Recipes:\\s*|\\s*».*$"
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content center:-soup-contains('Prepared')"
+   ],
+   "strip": "^\\s*\\(?\\s*Recipe\\s+Prepared\\s+by\\s*|\\)\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content center:-soup-contains('ufficient for')"
+   ],
+   "strip": "^\\W*Sufficient for\\s*|\\)\\s*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

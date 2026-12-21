@@ -1,0 +1,51 @@
+{
+ "domain": "grappa.com",
+ "version": 1,
+ "notes": "Nuxt site, 107 saved pages: 106 recipe pages under /en/recipes/ and 1 article (/en/grappa/affinity/grappa-in-cocktails, no ingredient list). Every recipe page has div.prose with h2 'Ingredients:' followed by one div holding all ingredients as <br>-separated lines (in an inner div on most pages, in a <p> on kid-cutlets-a-la-flame, in a <ul> on turbot-fillet-marinated-with-sarpa-oro-poli-and-quinoa), then h2 'Preparation:' and the method div. Group headings are plain lines 'For the ...:' (gubana, pear-and-chocolate-minicake, sweet-roll, white-chocolate-mousse, radicchio-minitarts). One photo per page from api.grappa.com/media in div.responsive-media_cover; its filename and alt often name a different dish (gubana shows spaghetti-grappa-tonno-e-pomodorini); 1 recipe page (kid-cutlets-a-la-flame) has none. No author, servings, times, image credit or source on the pages; JSON-LD has no author or yield on the 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.prose > h2:-soup-contains('Ingredients') + div"
+  ],
+  "rows": "li, p:not(:has(li)), div:not(:has(li, p))",
+  "split_br": true,
+  "heading_regex": "^((?:For|Per) (?:the )?[^,\\d]{1,40}?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.prose > h2:-soup-contains('Preparation') + div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.responsive-media_cover img[src*='api.grappa.com/media']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.responsive-media_cover img[src*='api.grappa.com/media']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

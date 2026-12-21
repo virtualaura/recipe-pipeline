@@ -1,0 +1,73 @@
+{
+ "domain": "healthyfoodnow.com",
+ "version": 1,
+ "notes": "Rails site with schema.org microdata, no JSON-LD (0 of 203 pages). Ingredients appear twice: the shown list li[itemprop=ingredients] (names only, in the order the page prints them) and the analyzer form #recipe_ingredients_div inside a display:none block (holds amounts and measure dropdowns; not used). Amounts and method sit behind a login prompt; the method is only in a hidden input, so no method text is readable by get_text. Upload placeholder in place of a photo on 9 of 203 pages. img[itemprop=image] alt empty on 20 of 20 sampled pages. No photo credit, source or book markers on 203 of 203 pages. No group headings in the shown list.",
+ "ingredients": {
+  "scope": [
+   "*:has(> li[itemprop=ingredients])"
+  ],
+  "rows": "li[itemprop=ingredients]"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]:not([src*='recipe-upload-placeholder'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "li:has(> strong:-soup-contains('Author:'))"
+   ],
+   "strip": "^Author:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li[itemprop=recipeYield]"
+   ],
+   "strip": "^Number of servings:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li[itemprop=prepTime]"
+   ],
+   "strip": "^PREP\\s*",
+   "drop": "^(?:0\\s*)?mins?$"
+  },
+  "cook_time": {
+   "css": [
+    "li[itemprop=cookTime]"
+   ],
+   "strip": "^COOK\\s*",
+   "drop": "^(?:0\\s*)?mins?$"
+  },
+  "total_time": {
+   "css": [
+    "li[itemprop=totalTime]"
+   ],
+   "strip": "^READY IN\\s*",
+   "drop": "^(?:0\\s*)?mins?$"
+  },
+  "recipe_category": {
+   "css": [
+    "li[itemprop=recipeCategory]"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

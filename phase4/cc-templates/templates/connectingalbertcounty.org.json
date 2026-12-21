@@ -1,0 +1,80 @@
+{
+ "domain": "connectingalbertcounty.org",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD (0 of 90 pages). 90 saved pages: 67 single recipe posts, 23 listing pages (archives and previous, 22 English titles plus previous/5 with a Chinese title) that give no rows. Recipe text is free text in div.blog-content div.paragraph with br-separated lines; Ingredients and Directions are bold lines inside the same element, so headings select the sections and rows under Directions are dropped. Author is printed as 'From the kitchen of X' on 53 of 67 recipes. Photo on 22 of 67 recipes; no content image on the other 8 of 8 probed pages. No image credit seen on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "html:not(:has(div.blog-post ~ div.blog-post)):not(:has(title:-soup-contains('Blog Archives'))):not(:has(title:-soup-contains('Blog Posts'))) div.blog-content"
+  ],
+  "rows": "div.paragraph",
+  "split_br": true,
+  "heading_regex": "^((?:Directions?|DIRECTIONS?|Method|Instructions?|Preparation)\\s*:?|DIRECTIONS?\\s*:.*|(?:[A-Z][\\w'’ -]{0,40}\\s)?[Ii]ngredients?(?:\\s*\\([^)]*\\)|\\s+for\\s+[^\\d.]{0,30})?\\s*:?|\\((?:TOPPING|SAUCE|CAKE|FILLING|ICING|GLAZE|CRUST)\\)|(?!The\\b)[A-Z][^\\d,.;:]{0,30}\\b(?:[Tt]opping|[Ss]auce|[Dd]ressing|[Ff]illing|[Ii]cing|[Gg]laze|[Cc]rust|[Mm]arinade|[Bb]atter|[Dd]ough|[Gg]arnish)(?:\\s*\\([^)]*\\))?\\s*:|(?:Topping|Sauce|Dressing|Filling|Icing|Glaze|Crust|Marinade|Batter|Dough|Garnish)\\s*\\([^)]*\\)\\s*:|For\\b[^\\d.,;:]{2,40}:?|Optional\\s*:|.{0,30}\\bdip for\\b.*)$",
+  "skip_groups": "(?i)^(?:directions?|method|instructions?|preparation)\\b",
+  "skip": "^(?:(?!.*;)[^\\d½¼¾⅓⅔⅛].{79,}[.!?\"”:]|[\"“].{30,}|From the kitchen of\\b.*|\\d\\) .*|\\*.{40,}|(?:Note|Recipe Source|Source|Article)\\s*:.*|\\(?(?:Makes|Serves)\\b.{0,40}|Preparation Time\\b.*|Recipe adapted\\b.*|[\\s\\u200b]+)$"
+ },
+ "method": {
+  "css": [
+   "html:not(:has(div.blog-post ~ div.blog-post)):not(:has(title:-soup-contains('Blog Archives'))):not(:has(title:-soup-contains('Blog Posts'))) div.blog-content div.paragraph"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "html:not(:has(div.blog-post ~ div.blog-post)):not(:has(title:-soup-contains('Blog Archives'))):not(:has(title:-soup-contains('Blog Posts'))) h2.blog-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.blog-content img.wsite-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.blog-content div.paragraph:-soup-contains('From the kitchen of')"
+   ],
+   "strip": "(?s)^.*?From the kitchen of[\\s\\u200b]*|[\\s\\u200b]*(?:Article\\s*:|Source\\s*:|Recipe\\b|To fully prepare).*$|[\\s\\u200b]+$"
+  },
+  "servings": {
+   "css": [
+    "div.blog-content div.paragraph:-soup-contains('Serves')",
+    "div.blog-content div.paragraph:-soup-contains('servings')",
+    "div.blog-content div.paragraph:-soup-contains('Makes')"
+   ],
+   "strip": "(?s)^.*?(?=\\bServes\\b|\\bMakes\\s+(?:about\\s+)?\\d|\\b\\d+\\s+servings)|(?<=servings)\\W.*$|\\.\\s.*$|\\.$|\\s+(?:Ingredients?|Directions?|Recipe|Article|Source|From the kitchen)\\b.*$",
+   "drop": "^(?!(?:Serves|Makes|\\d)).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-content div.paragraph:-soup-contains('Preparation Time')",
+    "div.blog-content div.paragraph:-soup-contains('Prep Time')",
+    "div.blog-content div.paragraph:-soup-contains('Prep time')"
+   ],
+   "strip": "(?s)^.*?Prep(?:aration)?\\s*[Tt]ime\\s*:?\\s*|[;.]\\s.*$|\\s+(?:Cook|Total|Serves|Ingredients)\\b.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-content div.paragraph:-soup-contains('Cook Time')",
+    "div.blog-content div.paragraph:-soup-contains('Cooking Time')",
+    "div.blog-content div.paragraph:-soup-contains('Cook time')"
+   ],
+   "strip": "(?s)^.*?Cook(?:ing)?\\s*[Tt]ime\\s*:?\\s*|[;.]\\s.*$|\\s+(?:Total|Serves|Ingredients)\\b.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.blog-content div.paragraph:-soup-contains('Total time')",
+    "div.blog-content div.paragraph:-soup-contains('Total Time')"
+   ],
+   "strip": "(?s)^.*?Total\\s*[Tt]ime\\s*:?\\s*|[;.]\\s.*$|\\s+(?:Serves|Ingredients)\\b.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.blog-content div.paragraph:-soup-contains('ource:')",
+    "div.blog-content div.paragraph:-soup-contains('dapted from')"
+   ],
+   "strip": "(?s)^.*?(?:(?:Recipe )?[Ss]ource\\s*:|[Aa]dapted from)\\s*(?:the\\s+dish\\s+served\\s+at\\s+)?|\\s*(?:Article\\s*:|From the kitchen|Ingredients?\\b).*$|\\.\\s.*$|\\s*\\.?[\\s\\u200b]*$",
+   "many": true
+  }
+ }
+}

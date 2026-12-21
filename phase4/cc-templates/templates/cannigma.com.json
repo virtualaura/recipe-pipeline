@@ -1,0 +1,79 @@
+{
+ "domain": "cannigma.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, EN/DE/ES pages. 80 of 84 pages carry div.ing__main with two copies of the list: div.selection.us.active (default display) and div.selection.metric (same rows, metric amounts); the US copy is taken, so the metric copy is what the amount_after check flags on about 49 pages. No group headings inside the list on 4 probed pages; lists mix equipment rows (Cheesecloth, Crock pot). Method in div[class*=instruction]. Hero photo div.post-image img on 80/80; no hero credit on 12 of 12 probed pages. Servings/times in div.recipe-services > div.service__out with labels per language (Yield/Ausbeute/RINDE; Prep Time/Zubereitungszeit/TIEMPO DE PREPARACION; Cook Time/Kochzeit/TIEMPO DE COCCION); de/rezepte/canabutter has no yield. 4 pages are articles without a recipe (no ing__main).",
+ "ingredients": {
+  "scope": [
+   "div.ing__main div.selection.us.active",
+   "div.ing__main div.selection.us",
+   "div.ing__main div.selection.metric",
+   "div.c-article__content :is(h2,h3,h4,p):-soup-contains('Ingredients') + ul"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   "div[class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.c-article__title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.c-article__author__name"
+   ],
+   "strip": "^(?:by|von|por|de)\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-services div.service__out:-soup-contains('Yield')",
+    "div.recipe-services div.service__out:-soup-contains('Ausbeute')",
+    "div.recipe-services div.service__out:-soup-contains('RINDE')",
+    "div.recipe-services div.service__out:-soup-contains('Rinde')"
+   ],
+   "strip": "^(?:Yield|Ausbeute|RINDE|Rinde)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-services div.service__out:-soup-contains('Prep Time')",
+    "div.recipe-services div.service__out:-soup-contains('Zubereitungszeit')",
+    "div.recipe-services div.service__out:-soup-contains('PREPARACI')",
+    "div.recipe-services div.service__out:-soup-contains('preparaci')"
+   ],
+   "strip": "^(?:Prep Time|Zubereitungszeit|TIEMPO DE PREPARACIÓN|Tiempo de preparación)\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-services div.service__out:-soup-contains('Cook Time')",
+    "div.recipe-services div.service__out:-soup-contains('Kochzeit')",
+    "div.recipe-services div.service__out:-soup-contains('COCCI')",
+    "div.recipe-services div.service__out:-soup-contains('cocci')"
+   ],
+   "strip": "^(?:Cook Time|Kochzeit|TIEMPO DE COCCIÓN|Tiempo de cocción)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

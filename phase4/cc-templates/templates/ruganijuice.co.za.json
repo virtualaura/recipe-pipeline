@@ -1,0 +1,81 @@
+{
+ "domain": "ruganijuice.co.za",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. 94 of 105 saved pages carry div.recipe-ingredients with div.select-item rows and non-select-item div headings in div.select-items-cont; 11 product, home and listing pages have none. Bylines open div.recipe-description as 'By X, ...' or 'Developed by X, ...'; many pages have an empty or prose description. div.recipe-yields read 'See Recipe' on every page tried (servings filled 0 of 94). No photo credit wording on the site ('Photo by' on 0 of 105). div.taxonomy-recipe_tags names the juice product, not a category. recipe_source is a closed list of the organisations printed in the bylines.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.select-items-cont"
+  ],
+  "rows": "div.select-item[itemprop=recipeIngredient]",
+  "headings": "div.select-items-cont > div:not(.select-item)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.posttype-container img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.posttype-container img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-description"
+   ],
+   "strip": "^(?!(?:Developed\\s+)?by\\s).*$|^(?:Developed\\s+)?by\\s+|(?:\\s*,|\\s+[–—-]\\s*|\\s*[–—]|\\s+from\\s|\\s*\\.(?:\\s|$)).*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.subsection-value[itemprop=prepTime]"
+   ],
+   "drop": "^0+\\s*mins?$"
+  },
+  "cook_time": {
+   "css": [
+    "span.subsection-value[itemprop=cookTime]"
+   ],
+   "drop": "^0+\\s*mins?$"
+  },
+  "total_time": {
+   "css": [
+    "span.subsection-value[itemprop=totalTime]"
+   ],
+   "drop": "^0+\\s*mins?$"
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-description"
+   ],
+   "strip": "^(?!(?:Developed\\s+)?by\\s[^.]*?(?:Crush Magazine|Yellow Papaya|Cultiv8|Health Alignment|The Big Feast|Life Lighter|Burpees and Biscuits|Home Bao)).*$|^.*?(?=Crush Magazine|Yellow Papaya|Cultiv8|Health Alignment|The Big Feast|Life Lighter|Burpees and Biscuits|Home Bao)|(?<=Crush Magazine).*$|(?<=Yellow Papaya).*$|(?<=Cultiv8).*$|(?<=Health Alignment).*$|(?<=The Big Feast).*$|(?<=Life Lighter).*$|(?<=Burpees and Biscuits).*$|(?<=Home Bao).*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

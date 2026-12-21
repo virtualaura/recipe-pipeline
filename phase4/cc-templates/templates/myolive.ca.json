@@ -1,0 +1,73 @@
+{
+ "domain": "myolive.ca",
+ "version": 1,
+ "notes": "OpenCart shop product pages used as recipes (58 pages, no JSON-LD). Recipe text is free HTML in div#tab-description: an 'Ingredients' marker (p or heading) followed by p rows (e.g. chicken parmesan) or ul > li rows (e.g. shrimp kebabs), then a method marker (Directions / Instructions / Preparation / Method). Rows are siblings after the Ingredients marker and before the method marker; on pages with no method marker (basil pesto) the method p lines follow the list and are taken as rows. Sub-group headings are lines ending in a colon ('Batter:', 'Raspberry Balsamic Frosting:'). Photo: first a.thumbnail in ul.thumbnails (href = full-size), on 58 of 58 pages. No author, credit, prep or cook time on 58 of 58 pages (count of 'author', 'Photo', 'Cook time'); servings on 4 pages ('Serves', 'Makes:'); total time on 1 page.",
+ "ingredients": {
+  "scope": [
+   "div#tab-description"
+  ],
+  "rows": ":is(:is(p,h2,h3,h4,div,ul):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ p, :is(p,h2,h3,h4,div,ul):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ :is(ul,ol) > li):not(:is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Preparation'),:-soup-contains('PREPARATION'),:-soup-contains('Method'),:-soup-contains('METHOD'))):not(:is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Preparation'),:-soup-contains('PREPARATION'),:-soup-contains('Method'),:-soup-contains('METHOD')) ~ *):not(:is(p,h2,h3,h4,div):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Preparation'),:-soup-contains('PREPARATION'),:-soup-contains('Method'),:-soup-contains('METHOD')) ~ * > li)",
+  "heading_regex": "^([A-Z][^.:]{0,40}):\\s*$",
+  "skip": "^(?:Ingredients|INGREDIENTS|Directions|DIRECTIONS|Instructions|Preparation|Method)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#tab-description"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#content h1"
+   ],
+   "strip": "^\\(?Recipe\\)?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "ul.thumbnails li:first-child a.thumbnail"
+   ],
+   "take": "attr:href",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "ul.thumbnails li:first-child a.thumbnail img"
+   ],
+   "take": "attr:alt",
+   "strip": "^\\(?Recipe\\)?\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#tab-description *:is(:-soup-contains('Serves'),:-soup-contains('Makes:')):not(:has(*:is(:-soup-contains('Serves'),:-soup-contains('Makes:'))))"
+   ],
+   "strip": "^.*?(?:Serves|Makes)\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div#tab-description *:-soup-contains('Total Time'):not(:has(*:-soup-contains('Total Time')))"
+   ],
+   "strip": "^.*?Total Time\\s*:?\\s*"
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

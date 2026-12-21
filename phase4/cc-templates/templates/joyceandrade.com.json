@@ -1,0 +1,68 @@
+{
+ "domain": "joyceandrade.com",
+ "version": 1,
+ "notes": "Cooked plugin inside Elementor; 64 of 66 pages have div.cooked-recipe-ingredients, which contains a nested copy of itself, so scope is the outer one only. Group headings are div.cooked-heading (8 of 66 pages). 23 of 66 pages have no h1; the name then comes from <title>. No post author shown on page (author only in head/JSON-LD; 'author vcard' is comment markup). No og:image and wp-post-image on 12 pages only; the recipe photo is the first large Elementor image widget.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-shortcode > div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.elementor-shortcode > div.cooked-recipe-directions",
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "title"
+   ],
+   "strip": "\\s*[–-]\\s*Joyce Andrade\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings > a"
+   ],
+   "strip": "^-"
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "div.elementor-widget-image img.size-large",
+    "div.elementor-widget-image img[src*='/wp-content/uploads/']:not([src*='Logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

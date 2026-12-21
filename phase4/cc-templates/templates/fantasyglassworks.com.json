@@ -1,0 +1,45 @@
+{
+ "domain": "fantasyglassworks.com",
+ "version": 1,
+ "notes": "Static glassware-shop drink pages. Recipe name in article.col-xs-12 > h2 (h1 is the category, e.g. 'Gin Recipes'). Ingredients are the ul after h3 'Ingredients'; a later h3 'Glass' ul holds the glass and is not taken. No recipe photo inside the article on 4 of 4 probed pages (only logos). No byline, servings, times or JSON-LD (JSON-LD 0 of 66). Listing pages (e.g. champagne-recipes.htm) have no h3 'Ingredients' and give no rows.",
+ "ingredients": {
+  "scope": [
+   "article.col-xs-12:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') + ul > li"
+ },
+ "method": {
+  "css": [
+   "article.col-xs-12 > h3:-soup-contains('Instructions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.col-xs-12:has(> h3:-soup-contains('Ingredients')) > h2"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article.col-xs-12:has(> h3:-soup-contains('Ingredients')) div.page-header h1"
+   ],
+   "strip": "\\s+Recipes$"
+  }
+ }
+}

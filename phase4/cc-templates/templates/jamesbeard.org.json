@@ -1,0 +1,71 @@
+{
+ "domain": "jamesbeard.org",
+ "version": 1,
+ "notes": "archive.jamesbeard.org recipe pages, no JSON-LD on 75 of 75 pages. Ingredients in div.c-recipe__section whose h4 is 'Ingredients', rows are li; group headings are p > strong ('Gazpacho:', 'To serve:'). Method is the following c-recipe__section. Chef name in div.c-chef > a, restaurant in a p beside it. Photo is a CSS background-image in section.c-carousel; og:image carries the same photo. Yield in the c-recipe__section titled 'Yield'. Book and photo credits appear only in reprint notes ('Reprinted with permission from <title>, by ...').",
+ "ingredients": {
+  "scope": [
+   "div.c-recipe__section:has(> h4.c-recipe__section-title:-soup-contains('Ingredients')) > div.c-wysiwyg"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^(?:For the\\s+)?([A-Z][^.\\d]{1,50}?)\\s*:\\s*$",
+  "headings": "p:has(> strong:only-child), p:has(> b:only-child), h3, h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.c-recipe__section:has(> h4.c-recipe__section-title:-soup-contains('Method')) > div.c-wysiwyg"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.c-page__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.c-chef a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.c-recipe__section:has(> h4.c-recipe__section-title:-soup-contains('Yield')) p.c-recipe__text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/production/recipe/']",
+    "meta[property='og:image'][content*='/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.p-details__main p:-soup-contains('Photography credit:')",
+    "div.p-details__main p:-soup-contains('Photographs copyright')",
+    "div.p-details__main p:-soup-contains('Recipe photo and food styling by')",
+    "div.p-details__main p:-soup-contains('Recipe photo by')"
+   ],
+   "strip": "^.*?(?:Photography credit:|Photographs copyright\\s*©?\\s*\\d{0,4}\\s*by|Recipe photo(?: and food styling)? by)[\\s|]*|[\\s|]*(?:©.*|\\.\\s.*|\\.)$"
+  },
+  "recipe_book": {
+   "css": [
+    "div.p-details__main p:-soup-contains('Reprinted with permission from')",
+    "div.p-details__main p:-soup-contains('Adapted from'):-soup-contains(' by '):not(:-soup-contains('original recipe'))"
+   ],
+   "strip": "^.*?(?:Reprinted with permission from|Adapted from)[\\s|]*|[\\s|]*,?\\s*(?:by|copyright)\\s.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.p-details__main p:-soup-contains('Adapted from'):-soup-contains('original recipe')"
+   ],
+   "strip": "^.*?Adapted from\\s*|(?:'s|’s)?\\s+original recipe.*$"
+  }
+ }
+}

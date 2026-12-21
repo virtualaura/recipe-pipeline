@@ -1,0 +1,91 @@
+{
+ "domain": "lifeandthyme.com",
+ "version": 1,
+ "notes": "92 pages, no JSON-LD, no plugin. Layouts across all 92: div.recipe-section-ingredients on 56 pages; div.wpb_text_column ul without that class on 23; div.dropcap ul on 4; div.journal_post ul on 2; ingredients in paragraphs on 4 cocktail pages; table cells on 3. image_url uses the first body img: [style*='/uploads/'] holds another story's image (toasts-featured-L.jpg on the naan page) and the naan page's og:image file is not in any checked body img or style. No body photo on 6 of 92 pages: 2 journal pages, neal-fraser-garden-pesto-pizza, and 3 pages whose only upload image is the art_woma file, excluded as a site graphic. servings filled on 48 of 92 pages. Author links reading Photography by are excluded from author_name.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-section-ingredients, div.wpb_text_column:has(ul):-soup-contains('Try it with')",
+   "div.wpb_text_column:has(ul):not(:-soup-contains('caring for your brew'))",
+   "div.dropcap:has(ul)",
+   "div.journal_post",
+   "div.wpb_text_column:not(:has(ul)):has(p:-soup-contains(' oz'))",
+   "div.dropcap:has(td)"
+  ],
+  "rows": "ul > li, div.wpb_text_column:not(:has(ul)) p:-soup-contains(' oz'), div.dropcap:not(:has(ul)) td p",
+  "headings": "p:has(> strong):not(:has(br)):not(:-soup-contains(' oz')):not(:-soup-contains('Missing')):not(:-soup-contains('Yield')), p:has(> b):not(:has(br)):not(:-soup-contains(' oz')):not(:-soup-contains('Missing')):not(:-soup-contains('Yield')), p:-soup-contains('ngredients'):not(:has(br)):not(:-soup-contains(' oz')):not(:-soup-contains('Missing')), p:-soup-contains('Garnishes:'):not(:has(br)), h3, h4, h5",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:]{2,40}):$",
+  "row_strip": "^[–—-]\\s*",
+  "skip": "^(?:Yields?|Serves|Prep Time|Method|Directions|Instructions)\\b\\s*:?"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe_title h1",
+    "div.page_featuredimage h1",
+    "h1.vc_custom_heading",
+    "h2.journal_title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.page_featuredimage img",
+    "img[src*='/uploads/']:not([src*='art_woma'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.author-link:not(:-soup-contains('Photography by')), div.author-link:-soup-contains('Words & Photography')",
+    "p:-soup-contains('Recipe by')",
+    "section.postauthor:-soup-contains('Posted by')"
+   ],
+   "strip": "^.*?\\bby\\b\\s*|\\s+Photo(?:s|graphy) by.*$|\\s+Recipe courtesy.*$|\\s+on\\s+[A-Z][a-z]+\\s+\\d.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "div.author-link:-soup-contains('Photography by')",
+    "p:-soup-contains('Photography by')",
+    "p:-soup-contains('Photos by')"
+   ],
+   "strip": "^.*?\\b(?:Photography|Photos) by\\b\\s*|\\s+Recipe (?:by|courtesy).*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-yield",
+    "p:-soup-contains('Serves:')",
+    "p:-soup-contains('Yields:')",
+    "p:-soup-contains('Makes')"
+   ],
+   "strip": "^(?:Yields?|Serves|Makes)\\s*:?\\s*|\\s*(?:Prep )?Time:.*$",
+   "drop": ".{60,}"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s+(?:Fermentation|Active Cook|Cook) Time.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-yield:-soup-contains('Time:')"
+   ],
+   "strip": "^.*Time:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('Recipe courtesy'), p:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*(?:Recipe courtesy of|Adapted from)\\s+|\\s+Yield:.*$|\\.\\s+[A-Z].*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "p:-soup-contains('From Eat This Poem')"
+   ],
+   "strip": "^From\\s+|\\s+by\\s+Nicole Gulotta.*$"
+  }
+ }
+}

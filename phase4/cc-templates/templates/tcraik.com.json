@@ -1,0 +1,73 @@
+{
+ "domain": "tcraik.com",
+ "version": 1,
+ "notes": "WordPress theme without recipe plugin or JSON-LD. Recipe card is div.right inside main#main: h2 Ingredients, then ul > li rows, with p elements as group headings between lists; some pages put rows in p elements. 'Recipe from X' paragraph after the card names the origin. Meta table: Preheat, Prep Time, Cook Time, Ready In, Servings. No author byline or photo credit on 77 of 77 pages (count: no author/byline markers). One page (classic-apple-pie-filling) embeds a WPRM card inside div.right; its p headings precede each ul. /wordpress/recipes is a listing and gives no rows.",
+ "ingredients": {
+  "scope": [
+   "main#main div.right"
+  ],
+  "rows": "div.right > ul:not(.post-categories) > li, div.right > p",
+  "headings": "div.right > p:has(+ ul:not(.post-categories))"
+ },
+ "method": {
+  "css": [
+   "main#main > ol",
+   "main#main > ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main#main > h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.right div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.post-categories li"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "main#main > p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^.*?\\b[Rr]ecipe from\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "main#main table td:-soup-contains('Prep Time') + td"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "main#main table td:-soup-contains('Cook Time') + td"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "main#main table td:-soup-contains('Ready In') + td"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main#main table td:-soup-contains('Serv') + td"
+   ]
+  }
+ }
+}

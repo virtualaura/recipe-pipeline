@@ -1,0 +1,47 @@
+{
+ "domain": "yoga4daily.com",
+ "version": 1,
+ "notes": "Newspaper-theme blog, no recipe plugin on 137 of 140 pages, no JSON-LD on 140 of 140. Recipes are free text in div.tdb_single_content: an 'Ingredients' line, the rows, then 'Directions'/'Instructions'. Some posts hold several recipes, each with its own Ingredients/Directions pair. Rows start at the first block element containing 'Ingredients' or 'you will need'; lines read as 'Directions', 'Instructions', 'Preparation', 'What you do' or 'How to prepare' open a group that is dropped. Beauty and life-hacks posts (hair masks, face packs, bug sprays) are not food and give no rows; 31 of 140 pages give no rows. No author on 2 of 2 inspected pages (no author element). Featured image div.tdb_single_featured_image on 109 of 109 pages with rows.",
+ "ingredients": {
+  "scope": [
+   "body:not(:has(div.tdb-category a[href*='/beauty/'], div.tdb-category a[href*='/life-hacks/'])) div.tdb_single_content div.tdb-block-inner"
+  ],
+  "rows": "div.tdb-block-inner > :is(p,h2,h3,h4,h5,ul,ol):-soup-contains('Ingredients','INGREDIENTS','ou will need','ou need:','ou’ll need','OU WILL NEED'), div.tdb-block-inner > :is(p,h2,h3,h4,h5,ul,ol):-soup-contains('Ingredients','INGREDIENTS','ou will need','ou need:','ou’ll need','OU WILL NEED') ~ :is(p,h2,h3,h4,h5,ul,ol)",
+  "split_br": true,
+  "heading_regex": "(?i)^((?:Ingredients?|Directions?|Instructions?|Method|Preparation|Steps?|What you do|How (?:to|do I|should I|do you) (?:prepare|make|consume|use|drink|serve|take)|[^.:?]{0,25}?\\byou(?: will|’ll|'ll)? need)\\b[^.:?]{0,40}?)\\s*[:?]?\\s*$",
+  "skip_groups": "^(directions?|instructions?|method|preparation|steps?|what you do|how)\\b",
+  "skip": "^shares$"
+ },
+ "method": {
+  "css": [
+   "div.tdb_single_content div.tdb-block-inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.tdb-title-text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.tdb_single_featured_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.tdb_single_categories div.tdb-category a"
+   ]
+  }
+ }
+}

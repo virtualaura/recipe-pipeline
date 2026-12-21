@@ -1,0 +1,76 @@
+{
+ "domain": "mamapaleo.com",
+ "version": 1,
+ "notes": "No JSON-LD on 80 of 80 pages. Recipe card (li[itemprop=recipeIngredient]) on 11 of 80 pages; 68 hold the recipe as free-form body text in article div.page-content, with an element containing 'Ingredientes' before the rows and an element containing 'Preparação' after them. Body rows are div, p with <br>, or ul > li. On some pages the same element holds the rows and the method. 1 of 80 (rolo-de-frango) has no ingredient list. Group headings are lines ending in a colon. No recipe_source or recipe_book notice: 'Adaptado', 'Fonte', 'Receita de' on 0 of 80 pages. No image credit: 'Foto' on 0 of 80 pages.",
+ "ingredients": {
+  "scope": [
+   "div.cuisine-recipe-ingredients",
+   "article.single-recipe-content div.page-content.clearfix"
+  ],
+  "rows": "li[itemprop=recipeIngredient], :is(p,div,h2,h3,h4,h5,h6):-soup-contains('Ingredientes'):not(:-soup-contains('Preparação') ~ *):not(:has(~ :-soup-contains('Ingredientes'))), :-soup-contains('Ingredientes') ~ :is(p,div,h2,h3,h4,h5,h6):not(:-soup-contains('Preparação')):not(:-soup-contains('Preparação') ~ *), :-soup-contains('Ingredientes'):not(:has(br)) + :is(p,div):-soup-contains('Preparação'), :-soup-contains('Ingredientes') ~ ul:not(:-soup-contains('Preparação') ~ *) > li",
+  "skip": "^Ingredientes\\s*:?\\s*$|^Preparação\\b|^\\((?:para|cerca|quantidade)\\b[^)]*\\)\\s*:?$|^(?:Corte|Bata|Misture|Junte|Coloque|Leve|Triture|Meter|Separe|Derreta|Esmague|Esmagar|Coza|Cozinhe)\\s.{30,}$",
+  "split_br": true,
+  "heading_regex": "^(?!Ingredientes\\s*:?\\s*$)(?!Preparação)(?!\\()([^\\d:][^:]{1,60}):\\s*$",
+  "row_strip": "^\\s*[–•-]+\\s*"
+ },
+ "method": {
+  "css": [
+   "ul.recipe-card-instructions",
+   "article.single-recipe-content div.page-content.clearfix > :-soup-contains('Preparação')",
+   "article.single-recipe-content div.page-content.clearfix > :-soup-contains('Preparação') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-post-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-type-image img",
+    "div.recipe-card-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.single-post-top-meta a[href*='/author/']",
+    "span.cuisine-recipe-meta-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.single-recipe-info p:has(> span:-soup-contains('Serve:'))"
+   ],
+   "strip": "^Serve:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.single-recipe-info p:has(> span:-soup-contains('Tempo:'))"
+   ],
+   "strip": "^Tempo:\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-type-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

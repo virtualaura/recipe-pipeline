@@ -1,0 +1,79 @@
+{
+ "domain": "bonicellicookingclub.com",
+ "version": 2,
+ "notes": "Custom Tailwind/Next.js recipe card (div.print-content). Ingredients in div.md:col-span-2 as li.print-ingredient-row (amount span + food span); group headings are h3 above each ul. Method in div.md:col-span-3. Quick-info grid holds Prep/Cook/Total/Servings, '—' when empty. Author line '© Chef Laura Bonicelli'. Hero photo in div.print-recipe-image img (cdn.sanity.io) on 439 of 443 pages; 4 pages have no photo. No photo credit on 443 of 443 pages ('Photo by' 0). h3 group headings on 102 of 443 pages.",
+ "ingredients": {
+  "scope": [
+   "div.print-content div.md\\:col-span-2:has(li.print-ingredient-row)"
+  ],
+  "rows": "li.print-ingredient-row",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.print-content div.md\\:col-span-3"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.print-content h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.mb-8 > p.mb-6:-soup-contains('©')"
+   ],
+   "strip": "^\\s*©\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.print-quick-info > div:has(p:-soup-contains('Servings')) p.font-semibold"
+   ],
+   "drop": "^\\s*—\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.print-quick-info > div:has(p:-soup-contains('Prep Time')) p.font-semibold"
+   ],
+   "drop": "^\\s*—\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.print-quick-info > div:has(p:-soup-contains('Cook Time')) p.font-semibold"
+   ],
+   "drop": "^\\s*—\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.print-quick-info > div:has(p:-soup-contains('Total Time')) p.font-semibold"
+   ],
+   "drop": "^\\s*—\\s*$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.print-content div.mb-8 > div.flex.gap-2.mb-3 span.rounded-full"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.print-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.print-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "meadowgolddairy.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (dfadairybrands), no JSON-LD. Recipe card: div.recipe-title-block (h2 title, prep/cook/serves spans) and two div.recipe-info-block, the first headed h4 'Ingredients' with li rows or one p split at br, group headings as p lines ending ':'; the second headed h4 'How to' holds the method. Photo is div.recipe-image img. No author, credit or source printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredient'))"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^\\s*(For the [A-Za-z ]{2,40}?(?=:?\\s*$)|(?:For|To)\\b[^:]{0,40}(?=:\\s*$)|[A-Z][^:,]{0,35}(?=:\\s*$)):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))",
+   "div.recipe-info-block:not(:has(> h4:-soup-contains('Ingredient')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Meadow Gold® Dairy$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span:-soup-contains('Serves') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span:-soup-contains('Prep Time') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span:-soup-contains('Cook Time') + *"
+   ]
+  }
+ }
+}

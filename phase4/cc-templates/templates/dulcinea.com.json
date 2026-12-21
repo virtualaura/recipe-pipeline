@@ -1,0 +1,83 @@
+{
+ "domain": "dulcinea.com",
+ "version": 1,
+ "notes": "Umbraco site, no JSON-LD. Recipe name is the p after an empty h1 in div.siteH1BodyCopy. Ingredients are ul li in div.rteCopy.ingredients, group headings h3 there; method is ol li in div.recipeInfo. Recipe photo is the img in div.recipeInfo div.right. No author, credit, cuisine or category printed.",
+ "ingredients": {
+  "scope": [
+   "div.rteCopy.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.recipeInfo ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.siteH1BodyCopy h1 + p",
+    "div.siteH1BodyCopy h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeInfo div.right img[src*='/media/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeInfo div.right img[src*='/media/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipePageContent :is(p, li, h3, h4, strong):is(:-soup-contains('Yield'), :-soup-contains('Servings'), :-soup-contains('Serves')):not(:has(*:is(:-soup-contains('Yield'), :-soup-contains('Servings'), :-soup-contains('Serves'))))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipePageContent :-soup-contains('Prep Time'):not(:has(*:-soup-contains('Prep Time')))"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipePageContent :-soup-contains('Cook Time'):not(:has(*:-soup-contains('Cook Time')))"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

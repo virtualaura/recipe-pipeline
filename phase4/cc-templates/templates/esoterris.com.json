@@ -1,0 +1,111 @@
+{
+ "domain": "esoterris.com",
+ "version": 1,
+ "notes": "esoterris.com: WP Delicious Recipes plugin (dr- classes), adapted from the foodblogrecipe.com starter. 124 saved pages, 122 with a .dr-ingredients-list card; 2 are the /recipe/ listing (no rows). Card group headings carry text like 'Ingredients for ...'. Some cards put the ingredient note in its own li starting 'Notes:' (Sichuan tacos page), dropped by skip. Servings in span.dr-yields on 82 of 122 card pages, absent on the rest. Author span.dr-byline (Marco DeLuca) on 122 of 122. Image figure.dr-feature-image img.wp-post-image on 122 of 122; a second 'pinit' img sits in the same figure. 'inspired by' (49 pages) is prose and 'recipe from' (1 page) is a related-recipe link; no recipe source, book or photo credit printed on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4",
+  "skip": "^\\s*Notes?\\s*:"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "span.wpdelicious-meta.dr-yields"
+   ],
+   "strip": "^Servings?:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisines?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image:not([alt=pinit])",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*pinit\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

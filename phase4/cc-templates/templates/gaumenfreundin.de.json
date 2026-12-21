@@ -1,0 +1,90 @@
+{
+ "domain": "gaumenfreundin.de",
+ "version": 1,
+ "notes": "gaumenfreundin.de: German WP Recipe Maker (WPRM) card, adapted from the mydailymoment.com starter. Each page carries a second copy of the ingredients container inside the cook-mode view ([class*=kochmodus]); scope excludes it, otherwise every row is doubled. Rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name (caesar-salad page has 'Zutaten für das Dressing'). Steps carry WPRM inline ingredient lists (.wprm-recipe-instruction-ingredients) that repeat card rows. Collection pages (dessert-im-glas) have a WPRM card with no ingredient rows; 10 of 150 try pages give no rows. Author: header line 'Zubereitet von Steffi' (div.recipe-top-meta-infos-lg-content a) on 140 of 140 recipe pages. Times by WPRM class: prep, cook (labelled 'Zubereitung'), custom (e.g. 'Backzeit') to additional_time. No course/cuisine on sampled pages. Image .wprm-recipe-image img on 3 of 3 probed pages. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container:not([class*=kochmodus] *)"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-top-meta-infos-lg-content a",
+    ".wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s*Min\\.$"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s*Min\\.$"
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container"
+   ],
+   "strip": "\\s*Min\\.$"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s*Min\\.$"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

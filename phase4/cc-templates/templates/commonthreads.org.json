@@ -1,0 +1,72 @@
+{
+ "domain": "commonthreads.org",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in div.Ingredientslist_points li; group headings as p elements (e.g. 'Bread:') inside the list block. Title in div.Recipesdetails_topbbarleft h5; servings in div.serving_difficultybox; photo in div.Recipesdetails_largeimg.",
+ "ingredients": {
+  "scope": [
+   "div.Ingredientslist_points"
+  ],
+  "rows": "li:not(:has(li))",
+  "split_br": true,
+  "headings": "p:not(li p)"
+ },
+ "method": {
+  "css": [
+   "div.Ingredients_rowlist:has(div.title:-soup-contains('Direc'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.Recipesdetails_topbbarleft h5",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Common Threads$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.serving_difficultybox"
+   ],
+   "strip": "\\s*Difficulty:.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.Recipesdetails_largeimg img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.Recipesdetails_largeimg img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.Recipesdetails_topbbarleft li:-soup-contains('COOK TIME')"
+   ],
+   "strip": "\\s*COOK TIME\\s*$",
+   "drop": "^0+\\s*MINUTES?$"
+  },
+  "total_time": {
+   "css": [
+    "div.Recipesdetails_topbbarleft li:-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "\\s*TOTAL TIME\\s*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.Recipesdetails_topbbarleft *:-soup-contains('PHOTO BY'):not(:has(*:-soup-contains('PHOTO BY')))"
+   ],
+   "strip": "^.*PHOTO BY\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

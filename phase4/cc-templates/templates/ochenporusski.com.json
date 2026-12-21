@@ -1,0 +1,48 @@
+{
+ "domain": "ochenporusski.com",
+ "version": 1,
+ "notes": "Mirror of longdistancebaking.com WordPress posts; no JSON-LD and no recipe plugin on 306 of 306 pages. Recipe is plain post HTML in div.entry-content: a 'Ingredients' paragraph, one ul per group (group name in a p > em before the ul), then an ol of directions. Author is a sign-off paragraph '-Kelly' or '~Stephanie' (signature on 296 of 306 pages). No servings or times markup. Some pages (slugs like dessert-/cookies-/coconut-long-distance-baking) are category archives with excerpts and sometimes one full post.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul > li",
+  "headings": "p:has(+ ul)",
+  "skip_groups": "^\\s*(Directions|Instructions|Method)\\b"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s*[–|-]\\s*Long Distance Baking\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('-Kelly'), :-soup-contains('~Kelly'), :-soup-contains('~Stephanie'), :-soup-contains('-Stephanie'))"
+   ],
+   "strip": "^\\s*[-~]\\s*",
+   "many": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img:not([src*='pinterest']):not([src*='/uploads/2026/']):not([src*='/sample/images/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

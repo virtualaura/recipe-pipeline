@@ -1,0 +1,77 @@
+{
+ "domain": "gaylea.com",
+ "version": 4,
+ "notes": "One custom WordPress theme. Recipe card in div.recipes-main-container: h1 name, div.serving ul with Yields / Preparation li, ingredients in div.ingredients-mob (ul li rows, h4 group headings), method in div.instructions, recipe photo in div#recipe-header img. No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-mob"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.instructions ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipes-main-container h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-header img",
+    "div#recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-header img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.serving li:-soup-contains('Yields')"
+   ],
+   "strip": "^\\s*Yields:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.serving li:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\s*Preparation:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

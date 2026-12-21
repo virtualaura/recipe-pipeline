@@ -1,0 +1,53 @@
+{
+ "domain": "kelloggs.co.uk",
+ "version": 1,
+ "notes": "Kellogg's AEM site; recipe pages under /en_GB/recipes/, product pages under /en_GB/products/ have no recipe card. Ingredients are li[itemprop=recipeIngredient] in ul#ingredients inside div.kstl-recipe-ingredients; group headings are plain li rows (vegetarian-pizza 'Base (...)'). Method in div.kstl-recipe-directions. Photo is img[itemprop=image] from images.kglobalservices.com, alt 'null'. Servings in span[itemprop=recipeYield] on some pages. No author, credit or time markup on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.kstl-recipe-ingredients ul#ingredients",
+   "div.kstl-recipe-ingredients"
+  ],
+  "rows": "li[itemprop=recipeIngredient]"
+ },
+ "method": {
+  "css": [
+   "div.kstl-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.kstl-recipe-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:null|)$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "domain": "tortelliniandco.com",
+ "version": 1,
+ "notes": "tortelliniandco.com (theme post_content, WPML en/it). Two layouts: WPRM card on 80 of 328 pages (rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name); free-form card in div.post_content on the others: a label p ('serves 4 / Ingredients', 'List of the Ingredients', 'Ingredienti', or only 'serves 4' between two hr), then ingredient p's split at br, group headings as h3-h6 between them, ended by a Method/Directions/Direction/Procedimento label (p or h5). 92 of 328 pages are image attachment pages (single-attachment) with no recipe and give no rows. Author span.post_author_name ('Monica') on every recipe page. Image: WPRM image, else og:image. Servings: WPRM, else the label text. Times, course, cuisine only in WPRM. No image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.post_content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.post_content > :is(p:-soup-contains('Ingredients', 'Ingredienti', 'INGREDIENTI', 'List of ingredients', 'List of the ingredients'), hr + p:has(+ hr)) ~ p:not(div.post_content > :is(p:-soup-contains('Ingredients', 'Ingredienti', 'INGREDIENTI', 'List of ingredients', 'List of the ingredients'), hr + p:has(+ hr)) ~ :is(p, h2, h3, h4, h5, h6):-soup-contains('Method', 'METHOD', 'Direction', 'DIRECTION', 'Preparation', 'Procedure', 'Instructions', 'Procedimento', 'Preparazione', 'PROCEDIMENTO', 'PREPARAZIONE') ~ *):not(:-soup-contains('Method', 'METHOD', 'Direction', 'DIRECTION', 'Preparation', 'Procedure', 'Instructions', 'Procedimento', 'Preparazione', 'PROCEDIMENTO', 'PREPARAZIONE'))",
+  "headings": ".wprm-recipe-group-name, div.post_content > :is(p:-soup-contains('Ingredients', 'Ingredienti', 'INGREDIENTI', 'List of ingredients', 'List of the ingredients'), hr + p:has(+ hr)) ~ :is(h3, h4, h5, h6):not(div.post_content > :is(p:-soup-contains('Ingredients', 'Ingredienti', 'INGREDIENTI', 'List of ingredients', 'List of the ingredients'), hr + p:has(+ hr)) ~ :is(p, h2, h3, h4, h5, h6):-soup-contains('Method', 'METHOD', 'Direction', 'DIRECTION', 'Preparation', 'Procedure', 'Instructions', 'Procedimento', 'Preparazione', 'PROCEDIMENTO', 'PREPARAZIONE') ~ *):not(:-soup-contains('Method', 'METHOD', 'Direction', 'DIRECTION', 'Preparation', 'Procedure', 'Instructions', 'Procedimento', 'Preparazione', 'PROCEDIMENTO', 'PREPARAZIONE'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.post_content > :is(p, h2, h3, h4, h5, h6):-soup-contains('Method', 'METHOD', 'Direction', 'DIRECTION', 'Preparation', 'Procedure', 'Instructions', 'Procedimento', 'Preparazione', 'PROCEDIMENTO', 'PREPARAZIONE') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.post_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.post_author_name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.post_content > p:-soup-contains('Ingredients', 'Ingredienti', 'INGREDIENTI', 'List of ingredients', 'List of the ingredients')",
+    "div.post_content > hr + p:has(+ hr)"
+   ],
+   "strip": "(?i)\\s*(lista degli |List of (the )?)?ingredient[is]\\b\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.post_content img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

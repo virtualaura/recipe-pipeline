@@ -1,0 +1,78 @@
+{
+ "domain": "tasteofmoms.com",
+ "version": 3,
+ "notes": "Custom site, one layout on all 881 pages: recipe card div.recipe__wrapper with ul#recipe-ingredients; rows are span.recipe__ingredient-text in li.recipe__ingredient; group headings are h4 inside a plain li (535 of 881 pages have an h4). Author shown as 'By: Ashley' link in div.recipe-hero-meta. Servings and times in dl.recipe-card__facts (dt label, dd value). Main photo is img.recipe-card__image (also first article figure); figcaptions are descriptions, no photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "ul#recipe-ingredients"
+  ],
+  "rows": "span.recipe__ingredient-text",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div#recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card__title",
+    "h1.landing__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-hero-meta a.recipe-hero-meta__item"
+   ],
+   "strip": "^By:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-hero-meta a[href*='/categories/']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-card__fact--servings dd"
+   ],
+   "drop": "^~?$|^Number depends"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card__fact:has(dt:-soup-contains('Prep Time')) dd"
+   ],
+   "drop": "^~?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card__fact:has(dt:-soup-contains('Cook Time')) dd"
+   ],
+   "drop": "^~?$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-card__fact:has(dt:-soup-contains('Total Time')) dd"
+   ],
+   "drop": "^~?$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "img.recipe-card__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-card__image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

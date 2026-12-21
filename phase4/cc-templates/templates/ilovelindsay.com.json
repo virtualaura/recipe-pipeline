@@ -1,0 +1,63 @@
+{
+ "domain": "ilovelindsay.com",
+ "version": 1,
+ "notes": "Custom MODX site, no JSON-LD; microdata recipe card. Ingredients are p[itemprop=recipeIngredient] inside li of div.primary div.content ul; method is [itemprop=recipeInstructions]. Hero photo img[itemprop=image]; prep/cook time time[itemprop]; yield span[itemprop=recipeYield]. No author byline shown.",
+ "ingredients": {
+  "scope": [
+   "div.primary div.content:has([itemprop=recipeIngredient])"
+  ],
+  "rows": "li",
+  "headings": "h3",
+  "heading_regex": "^((?:For the |For )?[A-Z][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

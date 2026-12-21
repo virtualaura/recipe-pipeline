@@ -1,0 +1,57 @@
+{
+ "domain": "publicdomainrecipes.org",
+ "version": 2,
+ "notes": "Hugo site, one layout on 2232 pages. Recipe card: main h1; div.related-info p 'Yield:' (61 of 150 tried pages); div.ingredients with an h2 'Ingredients' and one ul of li rows (no group headings on any probed page); div.directions; main > figure with img and figcaption credit, or the android-chrome-512x512 site logo when the recipe has no photo (36 of 150); main > div.taxo-display p 'Author:' (143 of 150; the rest show Contributor/Source only). Related-recipe cards below reuse div.taxo-display inside div.flex-container, so the author selector is anchored on main >.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "main > div.taxo-display p:-soup-contains('Author:') a"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.related-info p:-soup-contains('Yield:')"
+   ],
+   "strip": "^\\s*Yield:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "main > figure img:not([src*='android-chrome'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "main > figure:has(img:not([src*='android-chrome'])) figcaption"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main > figure img:not([src*='android-chrome'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

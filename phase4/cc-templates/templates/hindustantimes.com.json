@@ -1,0 +1,51 @@
+{
+ "domain": "hindustantimes.com",
+ "version": 1,
+ "notes": "News article layout (Next.js); no JSON-LD Recipe on 179 of 179 pages. Ingredient lists are ul in div.artContent > div.content, after an 'Ingredients' heading in the same block or as the first child of the next block (ad slots split blocks); lists after a Method/Instruction/Step heading are excluded. Multi-recipe pages use short bold p or h3 recipe names as groups. No servings element on sampled pages (0 of 117 filled); image credit is the trailing parenthesis of the lead figcaption (116 of 117). 33 of 150 try pages give no rows: listings (/page-N), health/food news, and some paragraph-only recipes.",
+ "ingredients": {
+  "scope": [
+   "div.artContent"
+  ],
+  "rows": "div.content > :is(h2,h3,h4,h5,p:has(> :is(strong,b):-soup-contains('ngredient'))):-soup-contains('ngredient') ~ ul:not(:is(h2,h3,h4,h5,p:has(> :only-child):not(:-soup-contains('. '))):is(:-soup-contains('Method'),:-soup-contains('Instruction'),:-soup-contains('Step'),:-soup-contains('How to'),:-soup-contains('Preparation')) ~ ul) > li, .content:has(> :is(strong,b,h2,h3,h4):-soup-contains('ngredient')):not(:has(> :is(h2,h3,h4,h5,strong,b,p:has(> :only-child)):is(:-soup-contains('Method'),:-soup-contains('Instruction'),:-soup-contains('Step'),:-soup-contains('How to'),:-soup-contains('Preparation')))) + div.content > ul:first-child > li, *:has(> :last-child:-soup-contains('ngredient'):not(:-soup-contains('.'))) + div.content > ul:first-child > li, .content:has(> :is(h2,h3,h4,h5,p:has(> :only-child):not(:-soup-contains('. '))):is(:-soup-contains('ngredient'),:-soup-contains('For '),:-soup-contains('For the'),:-soup-contains('Tadka'),:-soup-contains('Tempering'),:-soup-contains('Garnish'),:-soup-contains('Topping'))):not(:has(> :is(h2,h3,h4,h5,strong,b,p:has(> :only-child)):is(:-soup-contains('Method'),:-soup-contains('Instruction'),:-soup-contains('Step'),:-soup-contains('How to'),:-soup-contains('Preparation')))) + div.content > ul:first-child > li",
+  "headings": "div.content > h3, div.content > h4, div.content > p:has(> :only-child):not(:-soup-contains('.')):not(:-soup-contains('ngredient')):not(:-soup-contains('nstruction')):not(:-soup-contains('Method'))"
+ },
+ "method": {
+  "css": [
+   "div.artContent div.content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.artTitle"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "small.byLineAuthor"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "figure.leadImage img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.leadImage img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "figure.leadImage figcaption:-soup-contains(')')"
+   ],
+   "strip": "^.*\\(\\s*|\\s*\\)\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

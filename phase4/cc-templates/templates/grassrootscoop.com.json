@@ -1,0 +1,68 @@
+{
+ "domain": "grassrootscoop.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD. Recipe card: div.recipe-block.ingredients with one div.ingredient per row (div.name + div.measurement); group headings are div.ingredient rows ending in ':' (Brine:). Details block li 'makes:' / 'total time:'. Hero img.article-image. Author only as 'Recipe by ...' text in the intro (about 11 pages). Product, tag-listing and tips pages have no ingredient block.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-block.ingredients"
+  ],
+  "rows": "div.ingredient",
+  "heading_regex": "^([^\\d]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.content-wrapper:has(> * :-soup-contains('Instructions'))",
+   "div.content-wrapper:-soup-contains('Instructions')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.section-header__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article *:-soup-contains('Recipe by'):not(:has(*:-soup-contains('Recipe by')))"
+   ],
+   "strip": "^.*?Recipe by\\s+(?:Grass Roots Partner\\s+|Guest Chef\\s+)?|\\s*\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-block.details li:-soup-contains('makes:')"
+   ],
+   "strip": "^\\s*makes:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-block.details li:-soup-contains('total time:')"
+   ],
+   "strip": "^\\s*total time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.article-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.article-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article *:is(:-soup-contains('Recipe from'), :-soup-contains('adapted from')):not(:has(*:is(:-soup-contains('Recipe from'), :-soup-contains('adapted from'))))"
+   ],
+   "strip": "^.*?(?:Recipe from|adapted from)\\s+(?:the original recipe developed by\\s+)?|\\s*\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

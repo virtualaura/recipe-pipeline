@@ -1,0 +1,80 @@
+{
+ "domain": "cookingthemhealthy.com",
+ "version": 1,
+ "notes": "WordPress Genesis + EasyRecipe 3.3 on all 182 pages (div.easyrecipe), no JSON-LD. Ingredients are li.ingredient in div.ERSIngredients; li.ERSIngredientImage holds an ingredients photo, not a row. Byline span.entry-author-name on 4 of 4 probed pages; ERS Author line on 1 page. Times and recipe type only on some ERSDetails blocks (2 of 5 probed).",
+ "ingredients": {
+  "scope": [
+   "div.ERSIngredients"
+  ],
+  "rows": "li.ingredient, li.ERSSeparator, li.ERSSectionHead",
+  "headings": "li.ERSSeparator, li.ERSSectionHead",
+  "heading_regex": "^((?:For )?[A-Z][^:\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ERSInstructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "div.ERSName"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name, div.ERSDetails [itemprop=author]"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.ERSDetails [itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.ERSDetails [itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.ERSDetails [itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.ERSDetails [itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.ERSDetails [itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.ERSDetails [itemprop=recipeCuisine]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content > p img",
+    "div.entry-content > img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content > p img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

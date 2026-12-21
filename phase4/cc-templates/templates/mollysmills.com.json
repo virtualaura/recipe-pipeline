@@ -1,0 +1,57 @@
+{
+ "domain": "mollysmills.com",
+ "version": 1,
+ "notes": "WordPress block theme, no recipe plugin output, no JSON-LD on 71 of 71 pages. 43 of 71 pages hold only an unrendered [ingredients] shortcode (some with a few product-link lines) and give no rows. 28 pages list ingredients as p or ul > li siblings after an h2/h3 heading containing 'Ingredient', up to the next h2/h3 (Step 1 / Instructions); an intro h3 may precede it. No servings and no image credit on the 28 pages with rows; featured image figure.wp-block-post-featured-image on 28 of 28.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4):-soup-contains('Ingredient') ~ p:not(:is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(h2,h3,h4):not(:-soup-contains('Ingredient')) ~ p), :is(h2,h3,h4):-soup-contains('Ingredient') ~ ul > li:not(:is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(h2,h3,h4):not(:-soup-contains('Ingredient')) ~ ul > li)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.wp-block-post-author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-category.wp-block-post-terms"
+   ],
+   "strip": "^in\\s+",
+   "drop": "^Recipes$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

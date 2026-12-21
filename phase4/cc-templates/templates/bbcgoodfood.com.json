@@ -1,0 +1,92 @@
+{
+ "domain": "bbcgoodfood.com",
+ "version": 4,
+ "notes": "Immediate Media layout. Ingredients in section#ingredients-list, one section[data-testid^=ingredients-list] per group with h3.ingredients-list__heading; rows li.ingredients-list__item. Method ul.method-steps__list. Servings/prep/cook in div.recipe-cook-and-prep-details items. Author in div.post-header__body__author.",
+ "ingredients": {
+  "scope": [
+   "section#ingredients-list"
+  ],
+  "rows": "li.ingredients-list__item",
+  "headings": "h3.ingredients-list__heading"
+ },
+ "method": {
+  "css": [
+   "ul.method-steps__list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-header__body__author[data-testid=post-header-authors] div[data-testid=enhanced-authors-name]",
+    "div.post-header__body__author[data-testid=post-header-authors]"
+   ],
+   "strip": "\\s*Published:.*$"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=recipe-cook-and-prep-details-servings]:-soup-contains(\"0\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\")"
+   ],
+   "strip": "^Serves\\s+",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div[data-testid=recipe-cook-and-prep-details-prep-time]"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div[data-testid=recipe-cook-and-prep-details-cook-time]"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div[data-testid=recipe-cook-and-prep-details-total-time]"
+   ],
+   "strip": "^Total time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "[class*=post-header] picture img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "[class*=post-header] picture img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p.post__publication-link"
+   ],
+   "strip": "^\\s*Recipe from\\s+|,\\s*(January|February|March|April|May|June|July|August|September|October|November|December|Spring|Summer|Autumn|Winter|Christmas)?\\s*\\d{4}\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "domain": "safinstantdz.com",
+ "version": 1,
+ "notes": "WordPress recipe theme, French pages under /fr/recette/ (63 pages). Ingredients are li in ul.ingredients-list inside div.recipe-details; group headings are li.ingredient-title. Steps are in the second div.col-sm-6 and also use ul.ingredients-list (63 of 63 pages), so the ingredient scope is the first column only. Author shown as li.recipe-avatar 'By Saf-Instant' on 63 of 63. Recipe photo is the img inside div.single-item on 63 of 63; header logos are outside it. Sidebar widget li items carry Preparation Time and Cook Time (on part of the pages), Cuisine and Category links. No servings and no photo credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details > div.col-sm-6:first-of-type ul.ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "li.ingredient-title"
+ },
+ "method": {
+  "css": [
+   "div.recipe-details > div.col-sm-6:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.recipe-avatar"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.single-item img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-item img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.widget.white-block li:-soup-contains('Preparation Time:')"
+   ],
+   "strip": "^\\s*Preparation Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.widget.white-block li:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.widget.white-block li:-soup-contains('Cuisine:') a"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.widget.white-block li:-soup-contains('Category:') a"
+   ],
+   "many": true
+  }
+ }
+}

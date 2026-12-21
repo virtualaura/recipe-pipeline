@@ -1,0 +1,85 @@
+{
+ "domain": "thesinglegourmand.com",
+ "version": 1,
+ "notes": "Cooked plugin (cooked-recipe-ingredients) on every page; a second copy of the card sits in div.cooked-fsm (full-screen mode), so the scope is the direct child of div.the_content_wrapper. Group headings are div.cooked-single-ingredient.cooked-heading (21 of 257 pages). Recipe photo is div.image_wrapper img in the content section; prev/next nav thumbnails are wp-post-image and are excluded. No author, no servings printed on the page (author only in JSON-LD; 'Servings' text on 1 of 257 pages). Category and cuisine in span.cooked-taxonomy.",
+ "ingredients": {
+  "scope": [
+   "div.the_content_wrapper > div.cooked-recipe-ingredients",
+   "div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-single-ingredient.cooked-ingredient",
+  "headings": "div.cooked-single-ingredient.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.the_content_wrapper > div.cooked-recipe-directions",
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.section_wrapper div.image_wrapper img",
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.section_wrapper div.image_wrapper img",
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.the_content_wrapper > div.cooked-recipe-info span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.the_content_wrapper > div.cooked-recipe-info span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.the_content_wrapper > div.cooked-recipe-info span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.the_content_wrapper > div.cooked-recipe-info span.cooked-taxonomy.cooked-category"
+   ],
+   "strip": "^Category\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.the_content_wrapper > div.cooked-recipe-info span.cooked-taxonomy.cooked-cuisine"
+   ],
+   "strip": "^Cuisine\\s*"
+  }
+ }
+}

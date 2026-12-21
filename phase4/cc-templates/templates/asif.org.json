@@ -1,0 +1,64 @@
+{
+ "domain": "asif.org",
+ "version": 1,
+ "notes": "WordPress (Newspack) site, no JSON-LD. Two ingredient layouts: div.ingredients-content with one p per row and group headings as p > b; older posts use ul.is-style-asif-divided-list li with heading lines ending in a colon. Title in div.recipe-id-container h2; author in div.recipe-attribute 'Contributor X'; photo credit in p.thumbnail-caption.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-content",
+   "div.is-style-asif-sticky-left > div.wp-block-column:first-child"
+  ],
+  "rows": ":is(p, li)",
+  "skip": "^\\s*(?:Ingredients|مكونات|מצרכים)\\s*:?\\s*$",
+  "heading_regex": "^\\s*([^\\d½¼¾⅓⅔].{0,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.preparation-container:-soup-contains('Preparation')",
+   "div.is-style-asif-sticky-left > div.wp-block-column:nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-id-container h2",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-attribute:-soup-contains('Contributor')",
+    "div.recipe-attribute:-soup-contains('اعداد')"
+   ],
+   "strip": "^(?:Contributor|اعداد)\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-attribute:-soup-contains('Yield')",
+    "div.recipe-attribute:-soup-contains('كميه')"
+   ],
+   "strip": "^(?:Yield|كميه)\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-attribute:-soup-contains('Time')",
+    "div.recipe-attribute:-soup-contains('وقت')"
+   ],
+   "strip": "^(?:Time|وقت)\\s*"
+  },
+  "image_credit": {
+   "css": [
+    "p.thumbnail-caption:-soup-contains('Photo')",
+    "p.thumbnail-caption:-soup-contains('photo')",
+    "p.thumbnail-caption:-soup-contains('تصوير')"
+   ],
+   "strip": "(?i)^.*?(?:Photo(?:graphy)?(?: by)?|تصوير)\\s*[:;]?\\s*|\\s*[.,;|]\\s*(?:Styling|Food styling|تنسيق).*$|\\.\\s*$"
+  }
+ }
+}

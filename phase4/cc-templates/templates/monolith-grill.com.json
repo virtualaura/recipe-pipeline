@@ -1,0 +1,47 @@
+{
+ "domain": "monolith-grill.com",
+ "version": 1,
+ "notes": "Shopify blog, 80 saved pages, no JSON-LD on 80 of 80. Recipe card is ul.gap-x-theme with an Ingredients card (first li) and a Preparation card (second li), each div.card__rte holding p elements with <br> lines. Group headings are lines ending in ':' (beef cheek page: 3 groups plus 'To garnish:'). Servings only as the first ingredient line ('Ingredients for 4 portions:', 'Serves 6 - 8', 'Para 10 personas'), filled 15 of 80. No author byline on 80 of 80 (no [class*=author], no meta author; chef names only in URLs or a 'More from' link). No photo credit on 80 of 80. Banner photo div.image-banner__image img on 80 of 80.",
+ "ingredients": {
+  "scope": [
+   "ul.gap-x-theme > li:first-child div.card__rte"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^([^:\\d]{2,70}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "ul.gap-x-theme > li:nth-child(2) div.card__rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.text-overlay__heading"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ul.gap-x-theme > li:first-child div.card__rte p:first-child"
+   ],
+   "strip": "^(?:Ingredients for|Zutaten für|Serves|Para)\\s+|\\s+[A-ZÀ-Ý][a-zà-ÿ]+:.*$|:.*$",
+   "drop": "^\\D|^.{30,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.image-banner__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

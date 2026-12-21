@@ -1,0 +1,83 @@
+{
+ "domain": "slenderkitchen.com",
+ "version": 2,
+ "notes": "Drupal recipe nodes (1443 pages, all /recipe/). Ingredients in ul.ingredients > li.field-collection-item-field-ingredient-manual > div.item-ingredient on 1443 of 1443 pages; 69 pages also carry a tasty-recipes block. Servings is the value of the input in div.calculate-servings. Author in div.author a. Main photo in div.featured-image.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredients"
+  ],
+  "rows": "li.field-collection-item-field-ingredient-manual div.item-ingredient"
+ },
+ "method": {
+  "css": [
+   "div[class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-header",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.calculate-servings input"
+   ],
+   "take": "attr:value"
+  },
+  "total_time": {
+   "css": [
+    "div.cook-time.field div.timer:-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "^TOTAL TIME:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.cook-time.field div.timer:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^PREP TIME:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.cook-time.field div.timer:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^COOK TIME:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-single-meta div.category"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.resource-info"
+   ],
+   "many": true,
+   "strip": "^\\s*(Adapted|Inspired|Recipe|Reprinted)?\\s*(from|by|courtesy of)\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

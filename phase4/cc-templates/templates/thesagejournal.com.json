@@ -1,0 +1,78 @@
+{
+ "domain": "thesagejournal.com",
+ "version": 1,
+ "notes": "WordPress GenerateBlocks magazine, no JSON-LD on 122 of 122 pages. Recipe body is sibling blocks in div.gb-container-23f889e2 (div.sqs-html-content on Squarespace-import pages): h3 'Ingredients' (or 'INGREDIENTS —'), p rows, h4/h5 group headings, h3 'Method'; sub-recipes repeat the pair under an h2 title (up to 4 pairs on one page). Rows are selected per Ingredients-to-Method section. Book credit in an em h6 ('Recipe and words extracted from Easy Wins by Anna Jones') and a book block h4.gb-headline-fee51f4f; book photographer in the book block p ('Photography by ...'). Byline span.author-name.",
+ "ingredients": {
+  "scope": [
+   "div.gb-container-23f889e2:has(> :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS'))",
+   "div.sqs-html-content:has(> :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS'))",
+   "div:has(> :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS'))"
+  ],
+  "rows": ":is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p, ul > li):not(:is(h2,h3):-soup-contains('Method','METHOD') ~ *), :is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p, ul > li):not(:is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3):-soup-contains('Method','METHOD') ~ *), :is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p, ul > li):not(:is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3):-soup-contains('Method','METHOD') ~ *), :is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(p, ul > li):not(:is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3):-soup-contains('Method','METHOD') ~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3):-soup-contains('Method','METHOD') ~ *)",
+  "headings": ":is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h4,h5):not(:-soup-contains('—','Ingredients','INGREDIENTS','Method','METHOD')):has(~ :is(h2,h3):-soup-contains('Method','METHOD')), h2:not(:-soup-contains('—','Ingredients','INGREDIENTS','Method','METHOD')):has(~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS'))",
+  "split_br": true,
+  "skip": "^\\s*[—–-]*\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.gb-container-23f889e2",
+   "div.sqs-html-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "^\\s*Recipe\\s*[|:—–-]\\s*|\\s+by\\s+[A-Z][\\w'’.-]+(?:\\s+[A-Z][\\w'’.-]+){0,3}\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "h6:-soup-contains('Serves','Makes','SERVES','MAKES')",
+    "p:has(> em:-soup-contains('Serves','Makes'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.gb-image-774958ae",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.gb-image-774958ae"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.gb-container:has(> h4.gb-headline-fee51f4f) > p:-soup-contains('Photography by','Photographs by','Photography:','Photography –','Photography —')",
+    "div.gb-container-23f889e2 > :is(h6,p):-soup-contains('Photography by','Photographs by','Photography:')"
+   ],
+   "strip": "^.*?Photograph(?:y|s)\\s*(?:by|:|–|—)\\s*|\\s*[,.;(].*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "h6:has(em):-soup-contains('from')",
+    "h4.gb-headline-fee51f4f"
+   ],
+   "strip": "^.*?\\bfrom\\s+|\\s+by\\s+.*$|\\s*\\(.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "h6:has(em):-soup-contains('from'):-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\s+by\\s+|\\s*\\(.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

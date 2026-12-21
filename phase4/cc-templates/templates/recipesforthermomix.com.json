@@ -1,0 +1,71 @@
+{
+ "domain": "recipesforthermomix.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 165 of 165 pages; microdata. Ingredients are li.ingrediente in ul.ricetta-ingredienti; group headings are li.label in the same list (25 of 165 pages). Method in [itemprop=recipeInstructions]. Author in div.autore-nome (165 of 165, 'Recipes For Thermomix'). Only one time shown, labelled 'Cook time' (div.prop-tempo). Photo div.ricetta-img img[itemprop=image]. No image credit, cuisine, source or book markers.",
+ "ingredients": {
+  "scope": [
+   "ul.ricetta-ingredienti"
+  ],
+  "rows": "li.ingrediente, li.label",
+  "headings": "li.label"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.ricetta-fonte div.autore-nome"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.prop-text[itemprop=recipeYield]"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "cook_time": {
+   "css": [
+    "div.prop-tempo div.prop-text"
+   ],
+   "strip": "^\\+\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.ricetta-img img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.ricetta-img img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

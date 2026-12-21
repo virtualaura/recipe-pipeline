@@ -1,0 +1,76 @@
+{
+ "domain": "myjewishlearning.com",
+ "version": 1,
+ "notes": "59 saved pages: 52 recipes, 7 listing/roundup pages with no rows. Two layouts: older div#ingredients with p rows (some split at br; no groups seen) and Tasty Recipes div.tasty-recipes-ingredients (12 of 59 pages) with group lines like 'For the sauce:' inside rows, tagged by heading_regex. Hero photo div.m-hero__media img on 30 of 52 recipes, absent on the rest (e.g. stuffed-pumpkin). Photo credit in hero figcaption on 7. Servings and times only on Tasty pages and on older pages with a hero data table (11 of 52).",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients-body",
+   "div.tasty-recipes-ingredients",
+   "div#ingredients.m-content__recipe--ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "h4, p > strong:only-child",
+  "heading_regex": "^((?:For|To) (?:the )?[^,0-9]{1,40}?):?\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div#directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.m-content__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.m-content__meta-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield",
+    "table.table__secondary td:-soup-contains('serving')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.tasty-recipes-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.m-hero__media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.m-hero__media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.m-hero__media figcaption"
+   ],
+   "strip": "^\\s*Photo credit:?\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "domain": "everydaychiffon.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) card on 59 of 59 pages; the card renders twice (div.wpurp-responsive-desktop and div.wpurp-responsive-mobile), so every selector is scoped to the desktop copy. 2 pages also carry a wprm container class. Group headings are span.wpurp-recipe-ingredient-group. No author is printed in the card (author only in JSON-LD). Servings is input.adjust-recipe-servings value plus span.wpurp-recipe-servings-changer unit. Card tags: Course -> meal_type, Cuisine -> recipe_category (the site puts dish types there). Notes say 'Find the original recipe at X' on some pages.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-ingredients",
+   "div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-instructions",
+   "div.wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-title",
+    "span.wpurp-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wpurp-responsive-desktop input.adjust-recipe-servings",
+    "input.adjust-recipe-servings"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "div.wpurp-responsive-desktop img.wpurp-recipe-image",
+    "img.wpurp-recipe-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wpurp-responsive-desktop img.wpurp-recipe-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-prep-time-container",
+    "div.wpurp-responsive-desktop td:has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-cook-time-container",
+    "div.wpurp-responsive-desktop td:has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-passive-time-container",
+    "div.wpurp-responsive-desktop td:has(> span.wpurp-recipe-passive-time)"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.wpurp-responsive-desktop div.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.wpurp-responsive-desktop div.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpurp-recipe-notes:-soup-contains('original recipe at')"
+   ],
+   "strip": "^.*?original recipe at\\s+|\\.\\s.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

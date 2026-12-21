@@ -1,0 +1,80 @@
+{
+ "domain": "mealmatcher.co.uk",
+ "version": 1,
+ "notes": "Two saved layouts. rp layout on 515 of 1135 pages: article.rp, ul.rp-ing-list. Older layout on 607 pages: print-ingredients-section holds only animate-pulse skeletons, so the page shows no rows and no method in saved HTML. 13 listing pages have neither.",
+ "ingredients": {
+  "scope": [
+   "div.rp-ingredients"
+  ],
+  "rows": "ul.rp-ing-list > li"
+ },
+ "method": {
+  "css": [
+   "ol.rp-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rp-title",
+    "h1.recipe-title-hero",
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.rp-photo img",
+    "div.print-image-container img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.rp-photo img",
+    "div.print-image-container img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rp-servings"
+   ],
+   "strip": "^Servings\\s+"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "dl.rp-facts > div:has(> dt:-soup-contains('Total time')) > dd:not(.rp-fact-note)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "dl.rp-facts > div:has(> dt:-soup-contains('Total time')) > dd.rp-fact-note"
+   ],
+   "strip": "\\s*prep\\b.*$",
+   "drop": "cook"
+  },
+  "cook_time": {
+   "css": [
+    "dl.rp-facts > div:has(> dt:-soup-contains('Total time')) > dd.rp-fact-note"
+   ],
+   "strip": "^.*?,\\s*|\\s*cook\\b.*$",
+   "drop": "prep"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "nav.rp-crumbs a[href*='/recipes/cuisines/']"
+   ],
+   "strip": "\\s+recipes$"
+  }
+ }
+}

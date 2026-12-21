@@ -1,0 +1,57 @@
+{
+ "domain": "uglyfruits.ch",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 139 of 139 pages. Ingredients are li.contents in a ul.grid under the h2 'Ingredients' (129 of 139 pages); 10 pages have an empty list. Amount spans are empty in saved HTML (filled by script). Times are 'Prep time: N minutes' / 'Cook time: N minutes' blocks. Author only as meta author 'Uglyfruits'.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2:-soup-contains('Ingredients')) > ul.grid"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.grow.max-w-\\[800px\\]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.flex.flex-col-reverse img.object-cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div:has(> h2:-soup-contains('Ingredients')) > div"
+   ],
+   "strip": "^servings\\s*|\\s*servings$",
+   "drop": "^\\s*$|^servings$"
+  },
+  "prep_time": {
+   "css": [
+    "article :has(> :-soup-contains-own('Prep time'))"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "article :has(> :-soup-contains-own('Cook time'))"
+   ],
+   "strip": "^Cook time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

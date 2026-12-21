@@ -1,0 +1,60 @@
+{
+ "domain": "jmob.ie",
+ "version": 1,
+ "notes": "WordPress theme with a custom recipe post type, no JSON-LD and no recipe plugin (59 of 59 pages). Recipe card is div.recipe-details: h2 name in div.recipe-details-container, photo img inside div.recipe-details, ingredients as li in div.ingredients-box, method in div.instructions-box. Group headings are plain li rows ending in a colon ('For the Beef Burger:'). Servings in div.servebox ('Serves: 2') on 25 of 59 pages. No author, times or image credit printed on sampled pages; category from li.assinged-recipe-cats. The h1 reads 'Recipes' on every page.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-details div.ingredients-box"
+  ],
+  "rows": "li, p",
+  "skip": "^\\s*\\d+\\s*minutes?\\s+Serves\\s+\\d+\\s*$",
+  "heading_regex": "^\\s*([^\\d½¼¾⅓⅔].{1,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-details div.instructions-box"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-details-container h2",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-details img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-details img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details div.servebox"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "li.assinged-recipe-cats"
+   ],
+   "many": true
+  }
+ }
+}

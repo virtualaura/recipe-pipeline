@@ -1,0 +1,86 @@
+{
+ "domain": "huronperthdiabetes.com",
+ "version": 1,
+ "notes": "Divi builder, hand-typed recipe pages; no JSON-LD on 109 of 109 pages. Ingredients are p or li elements after the 'Ingredients' heading in the first et_pb_text module (rows found on 109 of 109); some pages put all rows in one p with br. Method is the second text module. Source, Serves/Yield and times are h6 or p lines above the ingredients; no yield marker on 40 of 109 pages. Recipe photo is in the ingredient text module (newer pages) or an et_pb_image module (older pages); 109 of 109 filled. No author or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_text_0 div.et_pb_text_inner"
+  ],
+  "rows": ":is(h6, h5, h4, h3, p):-soup-contains('Ingredients') ~ p, :is(h6, h5, h4, h3, p):-soup-contains('Ingredients') ~ :is(ul, ol) li",
+  "split_br": true,
+  "skip": "^\\s*(?:Source|Serves|Yield|Makes|Prep(?:aration)? Time|Cook(?:ing)? Time|Total Time|Chilling Time|Ingredients)\\b.*$|^\\s*:",
+  "heading_regex": "^([^\\d½¼¾⅓⅔⅛][^,]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_text_1 div.et_pb_text_inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_text_inner img[class*='wp-image-']",
+    "div.et_pb_image img:not([src*='logo']):not([src*='contactus']):not([src*='Print-button'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_text_0 div.et_pb_text_inner > :is(h6, p, h5, h4):is(:-soup-contains('Serves'), :-soup-contains('Yield'), :-soup-contains('Makes'), :-soup-contains('servings'))"
+   ],
+   "strip": "^\\s*(?:Yield|Serves|Makes)\\s*:\\s*|^\\s*Prep\\s*:[^|]*\\|\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.et_pb_text_0 div.et_pb_text_inner > :is(h6, p, h5, h4):-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep(?:aration)?(?:\\s+Time)?\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.et_pb_text_0 div.et_pb_text_inner > :is(h6, p, h5, h4):-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook(?:ing)?\\s+Time\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.et_pb_text_0 div.et_pb_text_inner > :is(h6, p, h5, h4):-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total\\s+Time\\s*:?\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div.et_pb_text_0 div.et_pb_text_inner > :is(h6, p, h5, h4):is(:-soup-contains('Chilling Time'), :-soup-contains('Chill Time'))"
+   ],
+   "strip": "^\\s*Chill(?:ing)?\\s+Time\\s*:?\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.et_pb_text_inner > :is(h6, p, h5, h4):is(:-soup-contains('Source'), :-soup-contains('Adapted from'), :-soup-contains('Recipe from'))"
+   ],
+   "strip": "^\\s*(?:Source[^:]*|Adapted from|Recipe from)\\s*:?\\s*",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.et_pb_text_inner > :is(h6, p, h5, h4):-soup-contains('Source'):is(:-soup-contains('(cookbook)'), :-soup-contains('Cookbook'))"
+   ],
+   "strip": "^\\s*Source[^:]*:\\s*|\\s*\\(cookbook\\).*$|\\s+by\\s+.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

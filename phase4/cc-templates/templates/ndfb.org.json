@@ -1,0 +1,83 @@
+{
+ "domain": "ndfb.org",
+ "version": 1,
+ "notes": "Two layouts. /recipe/ pages (66 of 113): div.recipeDetails with h2 name, ul.detailsList li.author / li.category, div.contentSection.ingredients div.textData holding li rows or p rows split at br; header image is the generic /image/cache/recipes.jpg placeholder, a recipe photo inside the card on 1 of 7 sampled. /recipes-old/ and blog pages: plain p / ul in main#main > div.col-sm-6 after an 'Ingredients' p, until an 'Instructions' p; h3 'By NAME'; header image is recipe-specific. No servings, times or image credit markup.",
+ "ingredients": {
+  "scope": [
+   "div.contentSection.ingredients div.textData",
+   "main#main div.col-sm-6:has(> p:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.textData p, div.textData li, div.col-sm-6 > p:-soup-contains('Ingredients') ~ p, div.col-sm-6 > p:-soup-contains('Ingredients') ~ ul > li",
+  "headings": "div.textData h2, div.textData h3, div.textData h4, div.col-sm-6 > p:-soup-contains('Ingredients'), div.col-sm-6 > p:-soup-contains('Instructions'), div.col-sm-6 > p:-soup-contains('Directions')",
+  "skip_groups": "^\\s*(?:Instructions|Directions|Method|Preparation|Steps|Notes?)\\b",
+  "split_br": true,
+  "heading_regex": "^\\s*(?:For the\\s+)?((?:Crust|Topping|Filling|Sauce|Glaze|Frosting|Icing|Dressing|Marinade|Streusel|Crumb Topping|Dough|Base|Batter|Garnish|Bars|Cake|Pie)s?)\\s*:?\\s*$",
+  "skip": "^\\s*(?:Ingredients\\s*:?|\\u00a0)?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.contentSection.instructions",
+   "main#main div.col-sm-6"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeDetails > h2",
+    "main#main h1",
+    "section.intro-bg-container h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ul.detailsList li.author",
+    "main#main div.col-sm-6 > h3:-soup-contains('By ')",
+    "main#main div.col-sm-6 > p:-soup-contains('By '):not(p:-soup-contains('Ingredients') ~ p)"
+   ],
+   "drop": ".{60,}",
+   "strip": "^\\s*By\\s+"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.detailsList li.category"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeDetails img",
+    "section.intro-bg-container img:not([src$='/recipes.jpg'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeDetails img",
+    "section.intro-bg-container img:not([src$='/recipes.jpg'])"
+   ],
+   "take": "attr:alt",
+   "strip": "^Page Header image for\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

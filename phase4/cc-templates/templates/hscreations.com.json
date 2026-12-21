@@ -1,0 +1,56 @@
+{
+ "domain": "hscreations.com",
+ "version": 1,
+ "notes": "Wix site, 81 pages: 80 recipe pages and 1 product page (/product-page/, no Ingredients box, no rows). Recipe body is a div.gpDCD5 box headed 'Ingredients' (rich text p or ul li p rows) and a second div.gpDCD5 box headed 'Directions'; a product card (div.BI6j0) sits in the Directions box, so method takes only its p. Group headings are plain rows 'For the Spice Blends' (3 pages contain 'For the '). Serves, Prep Time and Cook Time are label divs followed by a value div. No JSON-LD on 81 of 81 pages; no author or photo credit shown on sampled pages. Recipe photo is the og:image.",
+ "ingredients": {
+  "scope": [
+   "div.gpDCD5:has(div[data-testid=richTextElement]:-soup-contains('Ingredients')):not(:has(div[data-testid=richTextElement]:-soup-contains('Directions')))"
+  ],
+  "rows": "div.-tNkH p",
+  "skip": "^\\s*$",
+  "heading_regex": "^(For (?:the )?[A-Z][^,]{1,40}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.gpDCD5:has(div[data-testid=richTextElement]:-soup-contains('Directions')):not(:has(div[data-testid=richTextElement]:-soup-contains('Ingredients'))) div.-tNkH p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=richTextElement]:-soup-contains('Serves') + div[data-testid=richTextElement]"
+   ],
+   "drop": "^(?:N/?A\\b.*|-+|)$"
+  },
+  "prep_time": {
+   "css": [
+    "div[data-testid=richTextElement]:-soup-contains('Prep Time') + div[data-testid=richTextElement]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div[data-testid=richTextElement]:-soup-contains('Cook Time') + div[data-testid=richTextElement]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

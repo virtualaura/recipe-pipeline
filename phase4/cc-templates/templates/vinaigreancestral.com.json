@@ -1,0 +1,68 @@
+{
+ "domain": "vinaigreancestral.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 63 of 63 pages. Ingredients are li in aside.ingredients (63 of 63), method in div.preparation (63 of 63). Name in header#hero-title h1. Hero photo is img in header#hero-title (/uploads/recettes/*-original.jpg). p.recette-timer holds 'TIME • N servings' ('- • -' when empty). No author, image credit, cuisine or category shown on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "aside.ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header#hero-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header#hero-title img[src*='/uploads/recettes/']",
+    "aside.ingredients img.thumb"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header#hero-title img[src*='/uploads/recettes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.recette-timer"
+   ],
+   "strip": "^.*•\\s*",
+   "drop": "^-?$|\\b(?:hours?|minutes?|days?|weeks?|months?)\\b"
+  },
+  "total_time": {
+   "css": [
+    "p.recette-timer"
+   ],
+   "strip": "\\s*•.*$",
+   "drop": "^-?$|^[^0-9]*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

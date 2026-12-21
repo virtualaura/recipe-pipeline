@@ -1,0 +1,79 @@
+{
+ "domain": "spiceitupp.com",
+ "version": 1,
+ "notes": "Elementor + JetEngine site, no JSON-LD. Ingredients in div.elementor-shortcode with ul.sub-loop-elements, group headings h5.loop-title; method in ul.sub-instruction-loop-elements. Servings and times in jet-listing-dynamic-field ('Servings - 4', 'Preparation Time - 10 mins |'). Older zlrecipe pages (baked-beans-sausages-bruschetta) list ingredients in a plain ul carrying a ziprecipes tracking img. No author byline (only a sidebar bio and comment authors) on sampled recipe pages. Guide pages (garam-masala-benefits..., substitute-for-...) have no card.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-shortcode:has(ul.sub-loop-elements)",
+   "ul:has(img[src*='ziprecipes'])",
+   "div.elementor-widget-container:has(> p > span:-soup-contains('⇒'))"
+  ],
+  "rows": "ul.sub-loop-elements > li, ul:has(img[src*='ziprecipes']) > li, p:has(> span:-soup-contains('⇒'))",
+  "row_strip": "^\\s*⇒\\s*",
+  "split_br": true,
+  "headings": "h5.loop-title"
+ },
+ "method": {
+  "css": [
+   "div.elementor-shortcode:has(ul.sub-instruction-loop-elements)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.jet-listing-dynamic-field__content:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*-?\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.jet-listing-dynamic-field__content:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time\\s*-?\\s*|\\s*\\|\\s*$",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.jet-listing-dynamic-field__content:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*-?\\s*|\\s*\\|\\s*$",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.jet-listing-dynamic-field__content:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time to Cook\\s*-?\\s*|\\s*\\|\\s*$",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-4020be6 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-4020be6 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "domain": "injennieskitchen.com",
+ "version": 1,
+ "notes": "WordPress theme with WPRM cards on 96 of 115 pages (ul.wprm-recipe-ingredients, no group names on any page). 7 older pages carry a div.oldrecipe block with one unclassed div per line: yield, intro, ingredients and numbered or prose method lines mixed; ingredients are taken as short lines, method lines are skipped by length or numbering. About 12 pages have neither (e-book notices, how-to posts) and give no rows. No visible byline in the post header; span.wprm-recipe-author shows on 2 of 115 pages. Servings in span.wprm-recipe-servings on 49 pages. Photo credit only in one wp-caption ('Photo:').",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.oldrecipe"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.oldrecipe div:not(:has(div, p)), div.oldrecipe p",
+  "split_br": true,
+  "heading_regex": "^(?:For (?:the )?)?([^:]{2,40}):$",
+  "headings": "div.wprm-recipe-group-name",
+  "skip": "(?i)^(?:print|ingredients?|#+|(?:makes|serves|yields?)\\b.*|note:.*|\\d+\\.\\s.*|.{50,}[.!?][\"”’)]?\\s*)$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.oldrecipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author"
+   ],
+   "strip": "^(?i:by)\\s+",
+   "drop": "(?i)^adapted from\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.content img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.content > div.wp-caption:first-of-type p.wp-caption-text:-soup-contains('Photo:')"
+   ],
+   "strip": "^.*Photo:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "span.wprm-recipe-author:-soup-contains('dapted from')",
+    "div.wprm-recipe-container em:-soup-contains('Adapted from')"
+   ],
+   "strip": "^(?i:adapted from)\\s+|[’']s\\s.*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "span.wprm-recipe-author:-soup-contains('dapted from')"
+   ],
+   "strip": "^(?i:adapted from)\\s+.*?[’']s\\s+",
+   "absent_if_unmatched": true
+  }
+ }
+}

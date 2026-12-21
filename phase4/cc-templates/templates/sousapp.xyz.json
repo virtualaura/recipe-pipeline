@@ -1,0 +1,83 @@
+{
+ "domain": "sousapp.xyz",
+ "version": 1,
+ "notes": "Single custom Tailwind layout on 50 of 51 pages (count 'recipe-images'); 1 page (/pantry-tracking/) is an app article with no recipe. Ingredients are li > span inside the section whose h2 is 'Ingredients'; no h3 or group headings on any recipe page (count '<h3' 0 of 50). Meta row div.flex.flex-wrap.gap-3.mb-4 carries difficulty, cuisine, 'Prep: N minutes', 'Cook: N minutes', 'Serves N' (Prep 50 of 50, Serves 50 of 50, no Total on any page). Author 'Sous Team' is only in meta author, not shown on the page (0 visible elements on 2 probed pages). Hero photo is a Supabase recipe-images img; no photo credit.",
+ "ingredients": {
+  "scope": [
+   "article section:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li > span:last-child",
+  "skip": "^\\s*•\\s*$"
+ },
+ "method": {
+  "css": [
+   "article section:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex.flex-wrap.gap-3.mb-4 > :-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.flex.flex-wrap.gap-3.mb-4 > :-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.flex.flex-wrap.gap-3.mb-4 > :-soup-contains('Cook:')"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.flex.flex-wrap.gap-3.mb-4 > :nth-child(2):not(:-soup-contains('Prep:')):not(:-soup-contains('Cook:')):not(:-soup-contains('Serves'))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article img[src*='/recipe-images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img[src*='/recipe-images/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "domain": "shun-gate.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 75 of 75 pages. Recipe block div.post-recipes holds div.recipe-ingredients (h2 'Ingredients (Serves: N)', div.recipe-title group headings, ul.recipe-ingredient > li with div.recipe-ingredient-name + div.recipe-ingredient-amount) and div.post-recipe-directions. Some pages repeat div.post-recipes for a second component. Time in div.post-sub-title ('About 1 hours'). Source in p.recipe-source ('Recipe from : X') on most pages. No author byline, no image credit.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "div.recipe-ingredients ul.recipe-ingredient > li",
+  "headings": "div.recipe-ingredients div.recipe-title"
+ },
+ "method": {
+  "css": [
+   "div.post-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.post-thumbnail img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-ingredients h2.post-header:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*|\\)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.post-sub-title:has(span.post-recipe-time)"
+   ],
+   "strip": "^\\s*alarm\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p.recipe-source"
+   ],
+   "strip": "^\\s*Recipe\\s+(?:from|by)\\s*:\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

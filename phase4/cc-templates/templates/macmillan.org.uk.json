@@ -1,0 +1,75 @@
+{
+ "domain": "macmillan.org.uk",
+ "version": 1,
+ "notes": "Sitecore Coffee Morning pages. Recipe pages (/recipes/): ingredients in div.content-card-text cards inside the component whose h2 is 'Ingredients'; group headings are h3 cards; method in the component whose h2 starts 'How to'. Key information card prints Preparation time, Cooking time, Serves. Blog pages (hygge, fika) embed one recipe: an h3 recipe name in div.home-subtitle-modified and a div.row.mm-row.component with an h4 'Ingredients' card. Recipe photo is figure.figure img with a relative lazy data-src; og:image is the site badge on every page. No author byline on recipe pages (author only in the title/slug).",
+ "ingredients": {
+  "scope": [
+   "div.component:has(> div > h2:-soup-contains('Ingredients')) div.col-lg-8.offset-lg-2.px-md-12",
+   "div.component:has(> div > h2:-soup-contains('Ingredients'))",
+   "div.row.mm-row.component:has(h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.content-card-text p, div.content-card-text li",
+  "headings": "div.content-card-text :is(h3,h4,h5)"
+ },
+ "method": {
+  "css": [
+   "div.component:has(h2:-soup-contains('How to')):not(:has(h2:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:not(:has(h2:-soup-contains('Ingredients'))) div.home-subtitle-modified h3",
+    "h1.field-title"
+   ],
+   "strip": "\\s+recipe\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "figure.figure img[data-src*='dfsmedia']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.figure img[data-src*='dfsmedia']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.content-card-text :is(p,li,div,span):-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.content-card-text :is(p,li,div,span):-soup-contains('Preparation time')"
+   ],
+   "strip": "^.*?Preparation time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.content-card-text :is(p,li,div,span):-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*?Cooking time\\s*:?\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('original recipe by')"
+   ],
+   "strip": "^.*?original recipe by\\s*|\\s*\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

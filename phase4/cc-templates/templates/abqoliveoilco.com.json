@@ -1,0 +1,64 @@
+{
+ "domain": "abqoliveoilco.com",
+ "version": 1,
+ "notes": "WordPress Divi blog, no JSON-LD. Recipe in div.entry-content: an h4 'Ingredients' (or section heading) then ul lists, then an h4 'Directions' with p or ol steps. Section headings are h4 before each ul (croquettes, quiche pages); one page (dark-chocolate-orange-cake) has a one-line p under the h4 'Reduction Sauce' instead of a ul. Photo on 25 of 60 pages (matches og:image count 25); no visible photo credit on 60 of 60 (credit only in img alt). Servings as 'Serves N' or 'Yield:' line on 14 of 60. Author ABQOOC in post-meta on 60 of 60.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > ul > li, div.entry-content > h4:not(:-soup-contains('irection')):not(:-soup-contains('nstruction')):not(:-soup-contains('ethod')):not(:-soup-contains('Prep')) + p",
+  "headings": "div.entry-content > h3, div.entry-content > h4, div.entry-content > h5, div.entry-content > p:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p, div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.post-meta span.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > *:-soup-contains('Serves'):not(ul):not(ol)",
+    "div.entry-content > *:-soup-contains('Yield:'):not(ul):not(ol)"
+   ],
+   "strip": "^Yield:\\s*|\\s*\\|?\\s*(?:Prep|Cook|Total) Time.*$",
+   "drop": "^.{70,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content > *:-soup-contains('Prep Time'):not(ul):not(ol)"
+   ],
+   "strip": "^.*?Prep Time:?\\s*|\\s*\\|.*$",
+   "drop": "^.{40,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.et_post_meta_wrapper img",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper img",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

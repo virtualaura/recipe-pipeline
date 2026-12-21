@@ -1,0 +1,85 @@
+{
+ "domain": "simplycleaningredients.com",
+ "version": 1,
+ "notes": "simplycleaningredients.com: WP Delicious Recipes plugin (dr- classes), adapted from foodblogrecipe.com. 116 saved pages: 26 recipe pages (/recipe/<slug>/) with div.dr-ingredients-list, 89 archive/taxonomy listings (recipe-tag, recipe-key, recipe-cooking-method) and 1 ingredient-search page, none with dr-ingredients-list. Card rows are li.recipe-ingredient; no group headings found inside .dr-ingredients-list on sampled pages. Byline span.dr-byline a.fn prints 'All' (the site's WordPress display name) on sampled pages. Servings: span.dr-sim-metaa.dr-yields ('Servings: 8'). Times: span.dr-prep-time / dr-cook-time / dr-Rest-time / dr-total-time (span.dr-sim-metaa and span.wpdelicious-meta also carry dr-cook-time, so excluded). Image: figure.dr-feature-image img.wp-post-image.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li.recipe-ingredient",
+  "headings": ".dr-ingrd-title, h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline a.fn",
+    "span.dr-byline"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "span.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time"
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

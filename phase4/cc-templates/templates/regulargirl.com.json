@@ -1,0 +1,54 @@
+{
+ "domain": "regulargirl.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 111 of 111 pages; 16 tag listings (/blogs/recipes/tagged/) and article pages without an ingredient heading give no rows. Recipe text is free-form in div.article__content: an 'Ingredients' heading (h2-h5 or bold p), then ul/li lists (sometimes nested ul>ul>li) or one p per line, then a 'Directions'/'Instructions'/'How to Make' heading. Group headings are bold p ending in ':' or li text 'For the X:'. Newer pages use div.ingredient-card with h3 group headings and div.ingredient-row rows, followed by an h2 'Materials Needed' equipment list. No author shown (meta author absent, no byline). Servings printed on ~20 pages as 'Makes:', 'Serves', 'Servings:' or '(Makes N servings)'.",
+ "ingredients": {
+  "scope": [
+   "div.article__content"
+  ],
+  "rows": "div.ingredient-card div.ingredient-row:not(:is(h2,h3):is(:-soup-contains('Material'),:-soup-contains('Equipment')) ~ *):not(:is(h2,h3):is(:-soup-contains('Material'),:-soup-contains('Equipment')) ~ * *), :is(h2,h3,h4,h5,p):-soup-contains('Ingredient') ~ ul:not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Instruction'),:-soup-contains('Direction'),:-soup-contains('How to Make'),:-soup-contains('Method'),:-soup-contains('Material'),:-soup-contains('Equipment')) ~ ul) li:not(:has(li)), :is(h2,h3,h4,h5,p):-soup-contains('Ingredient') ~ ul ~ p:not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Instruction'),:-soup-contains('Direction'),:-soup-contains('How to Make'),:-soup-contains('Method'),:-soup-contains('Material'),:-soup-contains('Equipment')) ~ p):not(:has(> strong:only-child):-soup-contains(':')):not(:is(:-soup-contains('Instruction'),:-soup-contains('Direction'),:-soup-contains('How to Make'),:-soup-contains('Method'))), :is(h2,h3,h4,h5):-soup-contains('Ingredient') ~ p:not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Instruction'),:-soup-contains('Direction'),:-soup-contains('How to Make'),:-soup-contains('Method'),:-soup-contains('Material'),:-soup-contains('Equipment')) ~ p):not(:has(> strong:only-child):-soup-contains(':'))",
+  "headings": "div.ingredient-card h3, :is(h2,h3,h4,h5,p):-soup-contains('Ingredient') ~ p:has(> strong:only-child):-soup-contains(':'):not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Instruction'),:-soup-contains('Direction'),:-soup-contains('How to Make'),:-soup-contains('Method'),:-soup-contains('Material'),:-soup-contains('Equipment')) ~ p)",
+  "heading_regex": "^(For (?:the )?[^:]{1,40}):$",
+  "skip": "^\\(Makes [^)]*\\)$"
+ },
+ "method": {
+  "css": [
+   "div.article__content ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.section__title-text"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.rg-print-hero",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.rg-print-hero"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredient-intro",
+    "div.article__content :is(p,li,h3,h4,em,strong):is(:-soup-contains('Makes:'),:-soup-contains('Serves'),:-soup-contains('Servings:'),:-soup-contains('(Makes'))"
+   ],
+   "strip": "^\\(?\\s*(?:Makes|Serves|Servings)\\s*:?\\s*|\\)\\s*$"
+  }
+ }
+}

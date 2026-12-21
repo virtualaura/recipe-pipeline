@@ -1,0 +1,59 @@
+{
+ "domain": "argofoodservice.com",
+ "version": 1,
+ "notes": "ASP.NET recipe pages, no JSON-LD. Ingredients are li[itemprop=recipeIngredient] in div#recipeIngredients; group headings are li rows wrapping a font element (Coconut-Pecan-Bourbon-Cake: Cake:, Glaze). Method in div#recipeDirections. Photo URL from og:image; 6 of 220 pages have the placeholder Images/blankrecipe.png (dropped). Prep time and yield in itemprop spans; cookTime/totalTime itemprops on 0 of 220 pages. No author or photo credit on 20 of 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#recipeIngredients"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "headings": "li[itemprop=recipeIngredient]:has(font)"
+ },
+ "method": {
+  "css": [
+   "div#recipeDirections"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content",
+   "drop": "blankrecipe\\.png|/img/"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

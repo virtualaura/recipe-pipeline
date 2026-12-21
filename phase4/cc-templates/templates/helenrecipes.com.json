@@ -1,0 +1,83 @@
+{
+ "domain": "helenrecipes.com",
+ "version": 1,
+ "notes": "WordPress theme recipe card: div.ingredients-section with li.ingredient rows on 157 of 161 pages; 4 pages have the section but no li.ingredient and no recipe card (video posts). Group headings are li.ingredient rows whose text is literal '**For the broth**' (about 10 of 161 pages contain '**'). Featured photo img.wp-post-image in div.post-content on 161 of 161. No JSON-LD. Author span.post-meta-author 'by Helen Le'. Times and yield in ul.recipe-details spans; cuisine and course in ul.recipe-taxes.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-section"
+  ],
+  "rows": "li.ingredient",
+  "heading_regex": "^\\s*\\*{2,}\\s*([^*]+?)\\s*:?\\s*\\*{2,}\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop='headline']",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.post-meta-author"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.preptime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.cooktime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.readyin",
+    "ul.recipe-details li:-soup-contains('Ready In')"
+   ],
+   "strip": "^Ready In:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post-content img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-content img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.recipe-taxes li:-soup-contains('Cuisine')"
+   ],
+   "strip": "^Cuisine:?\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "ul.recipe-taxes li:-soup-contains('Course')"
+   ],
+   "strip": "^Course:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

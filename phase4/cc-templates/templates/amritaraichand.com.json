@@ -1,0 +1,72 @@
+{
+ "domain": "amritaraichand.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in the first tab pane div#pills-home as <p> blocks split by <br>; group headings are <strong> lines (own <p> or first line of a <p>). Method in div#pills-profile. Prep/Cook in one p, Total Time in another, Cuisine/Servings in one p. No author byline on 159 of 159 pages (no Posted by / Recipe by / author class). No recipe photo in the page body: the only /uploads/ images are related-recipe cards (1 of 159 pages); the recipe is shown as a YouTube embed (156 of 159); og:image is a share card only.",
+ "ingredients": {
+  "scope": [
+   "div#pills-home"
+  ],
+  "rows": "p, li",
+  "headings": "h2, h3, h4, h5, h6",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For|FOR|for)\\s[^\\d–]{2,40}?|[^\\d–]{2,40}?(?=\\s*:))\\s*:?\\s*-?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#pills-profile"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.product_detail_page h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.mb-0:-soup-contains('Servings')"
+   ],
+   "strip": "(?s)^.*Servings\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "p.mb-0:-soup-contains('Prep.')"
+   ],
+   "strip": "(?s)^\\s*Prep\\.\\s*:\\s*|\\s*Cook\\..*$"
+  },
+  "cook_time": {
+   "css": [
+    "p.mb-0:-soup-contains('Cook.')"
+   ],
+   "strip": "(?s)^.*Cook\\.\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "p.mb-0:-soup-contains('Total Time')"
+   ],
+   "strip": "(?s)^.*Total Time\\s*:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "p.mb-0:-soup-contains('Cuisine')"
+   ],
+   "strip": "(?s)^\\s*Cuisine\\s*:\\s*|\\s*Servings.*$"
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "domain": "happyherbivore.com",
+ "version": 1,
+ "notes": "Custom layout. Each recipe has two ul.h-ingredients lists: the interactive one and a printable copy (li.h-ingredient-printable); rows are taken from the interactive list only. Recipe photo in div.h-recipe-photo img; og:image matches it. Times in div.h-recipe-time ('– min' when unset). Servings from the nutrition box 'Servings per batch'. No visible author byline or photo credit on sampled pages (body a/p/div probes for 'Lindsay' found 0 on 2 of 2). No ingredient group headings: 0 strong/h5 inside ul.h-ingredients. 2 of 127 pages are listings (/blog/, /recipes/).",
+ "ingredients": {
+  "scope": [
+   "div.h-recipe-content"
+  ],
+  "rows": "ul.h-ingredients > li:not(.h-ingredient-printable)"
+ },
+ "method": {
+  "css": [
+   "div.h-instructions-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.h-recipes-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.h-recipe-photo img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.h-recipe-photo img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.h-recipe-time:-soup-contains('Total time')"
+   ],
+   "strip": "^Total time\\s*",
+   "drop": "^[–-]\\s*min$"
+  },
+  "prep_time": {
+   "css": [
+    "div.h-recipe-time:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time\\s*",
+   "drop": "^[–-]\\s*min$"
+  },
+  "cook_time": {
+   "css": [
+    "div.h-recipe-time:-soup-contains('Cook time')"
+   ],
+   "strip": "^Cook time\\s*",
+   "drop": "^[–-]\\s*min$"
+  },
+  "servings": {
+   "css": [
+    "div.h-nutrition-facts p:-soup-contains('Servings per batch')"
+   ],
+   "strip": "^Servings per batch:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.h-post-tags a"
+   ],
+   "many": true
+  }
+ }
+}

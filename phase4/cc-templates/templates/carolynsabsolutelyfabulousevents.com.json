@@ -1,0 +1,75 @@
+{
+ "domain": "carolynsabsolutelyfabulousevents.com",
+ "version": 1,
+ "notes": "WordPress. Layouts by raw-HTML marker count: Zip Recipes card (zrdn-ingredients-list) 32 of 90 pages; theme recipe block (div.lt-recipe with recipe-ingredients and recipe-directions) 23 of 90; one zlrecipe page (nordic-platter, li.ingredient nested in li); the rest free-form text in div.pf-content (ul li rows, or p rows after an Ingredients heading). Assorted-quiche has a recipe block plus free-form variations, so the non-card scope is div.entry-content. 3 of 90 pages have no div.internal-banner; the cheese-ham-and-apple page has no h1, so recipe_name falls back to title. Visible author only in the card and div.lt-recipe: no a[href*='/author/'] on 7 of 7 probed free-form pages; meta author is not shown and is not captured.",
+ "ingredients": {
+  "scope": [
+   "div.zrdn-block-wrap.zrdn-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "ul li:not(:has(ul)):not(.instruction):not(.recipe-directions li):not(li:-soup-contains('Method') ~ li):not(li:-soup-contains('Instructions') ~ li), :is(h2,h3,h4,h5,h6,p:has(> strong)):-soup-contains('ngredient') ~ p:not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Method') ~ p):not(:-soup-contains('Method'))",
+  "headings": "h4.zrdn-subtitle, div.pf-content > :is(h2,h3,h4,h5,h6):not(:-soup-contains('ngredient')):not(:-soup-contains('Method')):not(:-soup-contains('MEASUREMENT')):not(:-soup-contains('easurement'))",
+  "skip": "^(Method|Instructions|Directions|Ingredients)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.zrdn-block-wrap.zrdn-instructions",
+   "div.recipe-directions",
+   "div.pf-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "title"
+   ],
+   "strip": "\\s+-\\s+Carolyns Absolutely Fabulous Events$"
+  },
+  "image_url": {
+   "css": [
+    "div.zrdn-recipe-image img",
+    "div.internal-banner img",
+    "div.pf-content img:not(.pf-button-img):not(.ssba-img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.zrdn-recipe-image img",
+    "div.internal-banner img",
+    "div.pf-content img:not(.pf-button-img):not(.ssba-img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span.zrdn-element_author",
+    "div.lt-recipe :not(meta)[itemprop=author]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.zrdn-element_yield",
+    "div.recipe-info div.servings",
+    "div.pf-content > :is(h2,h3,h4,h5,h6):-soup-contains('ngredients'):-soup-contains('serves')"
+   ],
+   "strip": "^.*?\\bserves\\s*|^\\s*Servings\\s*:\\s*|\\).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.zrdn-element_category a",
+    "span.zrdn-element_category"
+   ],
+   "many": true
+  }
+ }
+}

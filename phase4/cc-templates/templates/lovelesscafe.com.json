@@ -1,0 +1,50 @@
+{
+ "domain": "lovelesscafe.com",
+ "version": 1,
+ "notes": "No JSON-LD on 175 pages. Recipe card is div.recipe-steps with one div.recipe-steps-item per component; a component title is an h2 directly in the item (2 on strawberry-cream-cheese-biscuits, 3 on apple-crumb-pie), single-part recipes have none. Rows are ul.ingredient-list li; method is div.directions. Servings in div.servings. Photo is the img in div.recipe-header. No author byline or photo credit markers on 175 of 175 pages. div.servings absent on 51 of 175 pages. One recipes-blog page lists ingredients in a p after an h4 'Ingredients:' inside div.post-content.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-steps",
+   "div.post-content:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.ingredients ul.ingredient-list > li, h4:-soup-contains('Ingredients') + p",
+  "headings": "div.recipe-steps-item > h2",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.left-top.recipe-header h1",
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.servings"
+   ],
+   "strip": "^Servings:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-header img",
+    "div.post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

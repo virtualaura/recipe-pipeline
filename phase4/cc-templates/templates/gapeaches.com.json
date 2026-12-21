@@ -1,0 +1,57 @@
+{
+ "domain": "gapeaches.com",
+ "version": 1,
+ "notes": "Shopify blog (Dickey Farms). Recipe is plain paragraphs in div.rte: optional 'INGREDIENTS:' line, ingredient paragraphs, then 'INSTRUCTIONS:' and method paragraphs; group headings are plain paragraphs, most ending in ':'. 4 of 284 pages carry pasted WPRM ingredient spans (no li per ingredient). No byline, no servings line, no photo credit in the article on the sampled pages (author/servings probes 0 of 3, servings only inside method prose).",
+ "ingredients": {
+  "scope": [
+   "div.article div.rte:has(span.wprm-recipe-ingredient-name)",
+   "div.article div.rte:has(> p:-soup-contains('INGREDIENTS'))",
+   "div.article div.rte:has(> p:-soup-contains('INSTRUCTIONS'))"
+  ],
+  "rows": "span.wprm-recipe-ingredient-name, div.rte:not(:has(span.wprm-recipe-ingredient-name)) > p:not(:-soup-contains('INSTRUCTIONS')):not(p:-soup-contains('INSTRUCTIONS') ~ p):not(:has(~ p:-soup-contains('INGREDIENTS')))",
+  "prefix": "span.wprm-recipe-ingredient-amount, span.wprm-recipe-ingredient-unit",
+  "split_br": true,
+  "skip": "^\\s*(?:INGREDIENTS\\s*:?|\\*?\\s*Recipe (?:from|by|courtesy).*)\\s*$",
+  "heading_regex": "^\\s*(?!INGREDIENTS)([^\\d½¼¾⅓⅔*].{0,40}?:)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article div.rte > p:-soup-contains('INSTRUCTIONS') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article-header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.article div.rte > p:-soup-contains('Recipe from')",
+    "div.article div.rte > p:-soup-contains('Recipe courtesy')"
+   ],
+   "strip": "^\\W*Recipe (?:from|courtesy of)\\s+|\\.\\s*$",
+   "drop": "^(?:.{80,}|.*\\b[Rr]ecipe (?:from|courtesy)\\b.*)$",
+   "many": true
+  }
+ }
+}

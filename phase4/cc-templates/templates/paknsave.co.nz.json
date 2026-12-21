@@ -1,0 +1,67 @@
+{
+ "domain": "paknsave.co.nz",
+ "version": 1,
+ "notes": "No JSON-LD; schema.org microdata (itemprop recipeIngredient/recipeInstructions/name/image). Group headings are non-ul children of the ingredient div. Serves on 260 of 260 recipe pages; prep and cook time share one element split by '|'; no total time on 266 of 266 pages. 'Recipe by:' author line on 117 of 260; 'Photo copyright' credit on 4 of 260. 6 of 266 pages are listings/articles with no rows.",
+ "ingredients": {
+  "scope": [
+   "div:has(> ul > li[itemprop=recipeIngredient])"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "headings": "h2, h3, h4, h5, p:not(li p)"
+ },
+ "method": {
+  "css": [
+   "li[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ":is(p,span,div,li,a):-soup-contains('Recipe by'):not(:has(*:-soup-contains('Recipe by'))):not(a *)"
+   ],
+   "strip": "^.*?Recipe by\\s*:?\\s*|\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [
+    ":is(p,span,div,li,figcaption,em,small):-soup-contains('Photo copyright'):not(:has(*:-soup-contains('Photo copyright'))):not(a *)"
+   ],
+   "strip": "^.*?Photo copyright\\s*:?\\s*(?:©\\s*)?|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    ":is(p,span,div,li):-soup-contains('Serves'):not(:has(*:-soup-contains('Serves'))):not(a *)"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ":is(p,span,div,li):-soup-contains('Prep time'):not(:has(*:-soup-contains('Prep time'))):not(a *)"
+   ],
+   "strip": "^.*?Prep time\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    ":is(p,span,div,li):-soup-contains('Cooking time'):not(:has(*:-soup-contains('Cooking time'))):not(a *)"
+   ],
+   "strip": "^.*?Cooking time\\s*:?\\s*|\\s*\\|.*$"
+  }
+ }
+}

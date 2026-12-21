@@ -1,0 +1,67 @@
+{
+ "domain": "ellaskitchen.co.uk",
+ "version": 1,
+ "notes": "Custom site. Ingredients in div.alt-tab-content ul.ul--ticks li, method in div.alt-tab-content ol li. Serves/Prep/Cook in ul.recipe__stats. Hero photo og:image.",
+ "ingredients": {
+  "scope": [
+   "div.alt-tab-content:has(ul.ul--ticks)"
+  ],
+  "rows": "ul.ul--ticks li",
+  "heading_regex": "^((?:For the|For|To) [A-Za-z ]{2,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.alt-tab-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe__stats li:has(span.recipe__icons--plate) span.recipe__icons--plate"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe__stats li:has(p:-soup-contains('Prep')) span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe__stats li:has(p:-soup-contains('Cook')) span"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-intro picture img",
+    "meta[property='og:image'][content*='/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-intro picture img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.tag.bump"
+   ]
+  }
+ }
+}

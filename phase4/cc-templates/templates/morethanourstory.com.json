@@ -1,0 +1,64 @@
+{
+ "domain": "morethanourstory.com",
+ "version": 1,
+ "notes": "Elementor pages, no JSON-LD on 90 of 90. Ingredients are ul lists in text-editor widgets, under heading widgets; method is ol or ul under Preparations; Tips and Related lists follow. Nested li rows hold sub-ingredients under a parent label or food. Credit markers 'Credit' and 'Photo by' on 0 of 90 pages.",
+ "ingredients": {
+  "scope": [
+   "body"
+  ],
+  "rows": "div.elementor-widget-text-editor:not(div.elementor-widget-heading:-soup-contains('Preparation') ~ *) ul li:not(:has(li)), div.elementor-widget-text-editor:not(div.elementor-widget-heading:-soup-contains('Preparation') ~ *) ul li:has(li) > span, div.elementor-widget-text-editor:not(div.elementor-widget-heading:-soup-contains('Preparation') ~ *) ul li:has(li) > b, div.elementor-widget-text-editor:not(div.elementor-widget-heading:-soup-contains('Preparation') ~ *) ul li:has(li) > strong, div.elementor-widget-text-editor:not(div.elementor-widget-heading:-soup-contains('Preparation') ~ *) ul li:has(li) > a",
+  "headings": "div.elementor-widget-container > h2, div.elementor-widget-container > h3, div.elementor-widget-container > h4, div.elementor-widget-container > h5, div.elementor-widget-container > h6",
+  "skip_groups": "^(Tips?|Notes?|Related.*|Preparations?|Directions|Instructions|Method|Inspiration|Links|Storing|Storage|Tools)\\b"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-heading:-soup-contains('Preparation') + div.elementor-widget-text-editor",
+   "div.elementor-widget-text-editor ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.elementor-post-info__item--type-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "td:-soup-contains('Serves')",
+    "td:-soup-contains('Servings')",
+    "td:-soup-contains('Yield')"
+   ],
+   "strip": "^(?:Serves|Servings|Yields?)\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "td:-soup-contains('Time:')"
+   ],
+   "take": "tight",
+   "strip": "^Total(?: Prep)? Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-caption img.attachment-full",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-caption img.attachment-full"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

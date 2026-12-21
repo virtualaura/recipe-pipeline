@@ -1,0 +1,59 @@
+{
+ "domain": "thedoctorskitchen.com",
+ "version": 1,
+ "notes": "Custom site, no recipe plugin; 474 recipe pages. Two ingredient layouts: on-screen div.ingredients-teaser (261 pages) and print-only div.d-none.d-print-block (213 pages); rows are div.row.mb-2.lh-sm in both; group headings ('For the chips', 'To serve') are plain divs that are direct children of the list container (113 pages have 'For the '). Amount column is empty in saved HTML (filled by script), so rows carry food and preparation only. Author is shown nowhere on the page (Dr Rupy Aujla only in JSON-LD; meta author is the site name, not shown). No photo credit on 474 pages. Prep/cook time row shown on about 262 of 474 pages. Recipe photo only in og:image (150 of 150 tried); on-page images are icons and step photos. An app promo banner '1000s of quick, balanced and delicious recipes' after the list trips amount_after on about 94 of 150 pages; it is not an ingredient.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-teaser:has(div.row.mb-2.lh-sm)",
+   "div.d-print-block:has(> div.row.mb-2.lh-sm)"
+  ],
+  "rows": "div.row.mb-2.lh-sm",
+  "headings": ":scope > div:not(.row):not(.d-flex):not(.grey)"
+ },
+ "method": {
+  "css": [
+   "div[id^='instruction_step_']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#ingredients-controls-container span.mx-2",
+    "div.d-print-block span.mx-2"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.row.mb-4 > div:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.row.mb-4 > div:-soup-contains('Cook time')"
+   ],
+   "strip": "^Cook time\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

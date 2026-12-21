@@ -1,0 +1,97 @@
+{
+ "domain": "scatteredthoughtsofacraftymom.com",
+ "version": 1,
+ "notes": "Tasty Recipes card on 139 of 162 pages (4 also carry a WPRM block; the Tasty card is used). Group headings are p/strong inside div.tasty-recipes-ingredients-body (death-by-chocolate-bundt-cake: Cake, Frosting). About 20 older posts have no card: ingredients follow an 'Ingredients' p/heading as a ul, a <br> p, or inline 'Ingredients:<br>' p; these are read from div.entry-content, excluding share lists and related-recipe lists after 'might also like' / 'A few more'. 3 roundup pages have no 'Ingredients' text and give no rows. Image: card image, else og:image. No image credit printed on any sampled page. Servings on 92 of 158 pages.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "div.tasty-recipes-ingredients-body li, :is(p,h2,h3,h4):-soup-contains('Ingredients') ~ ul:not([class*='social']):not([class*='dpsp']):not(:is(p,h2,h3,h4):-soup-contains('might also like', 'may also like', 'A few more', 'More ') ~ ul) > li, p:-soup-contains('Ingredients:'):has(br), p:-soup-contains('Ingredients:') + p:not(:-soup-contains('Directions', 'Instructions'))",
+  "skip": "^(?:Ingredients:?|.*\\bIngredients:)$",
+  "headings": "div.tasty-recipes-ingredients-body :is(p,h3,h4)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.tasty-recipes-author-name",
+    "li.author a",
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield"
+   ],
+   "strip": "\\s*\\d*\\s*x\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "span.tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": []
+  },
+  "recipe_source": {
+   "css": []
+  },
+  "recipe_book": {
+   "css": []
+  }
+ }
+}

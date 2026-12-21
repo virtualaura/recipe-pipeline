@@ -1,0 +1,70 @@
+{
+ "domain": "texaskidneyinstitute.com",
+ "version": 1,
+ "notes": "No JSON-LD on 92 of 92 pages. Ingredients are ul li rows under an h3/h4 'Ingredients' heading in main#main; a 'Helpful hints' ul is on 66 of 92 pages by marker count and is not ingredient rows. No author, servings or time line: markers 'Written by', 'Author', 'Serves', 'Servings', 'Yield', 'Prep Time', 'Cook Time', 'Total Time' on 0 of 92 pages. 'Recipe from davita.com' on 41 of 92 pages, in a p or a heading. One main#main img on each of 6 inspected pages; image_url filled on 92 of 92.",
+ "ingredients": {
+  "scope": [
+   "main#main"
+  ],
+  "rows": "ul li",
+  "headings": "h2, h3, h4, h5, h6, p strong",
+  "skip_groups": "(?i)^\\s*helpful"
+ },
+ "method": {
+  "css": [
+   "main#main ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main#main h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main#main img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main#main img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "main#main :is(p,h2,h3,h4,h5,h6):-soup-contains('Recipe from')"
+   ],
+   "strip": "^\\s*Recipe from\\s+",
+   "many": true
+  }
+ }
+}

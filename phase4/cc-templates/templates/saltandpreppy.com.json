@@ -1,0 +1,77 @@
+{
+ "domain": "saltandpreppy.com",
+ "version": 1,
+ "notes": "WordPress Genesis site with the Yumprint recipe card (div.blog-yumprint-recipe), no JSON-LD on 179 of 179 pages. Ingredients are li.blog-yumprint-ingredient-item inside div.blog-yumprint-ingredient-section; each section has a div.blog-yumprint-subheader heading ('Ingredients' or a group name such as 'Crab Cakes'). The card footer div.blog-yumprint-recipe-source prints 'SALT & PREPPY https://www.saltandpreppy.com/'; no post byline on 3 of 3 probed pages. Servings in div.blog-yumprint-serves: 'Yields N' (itemprop recipeYield) on 84 pages, 'Serves N' on 93, none on 2 of 179 (bacon-wrapped-dates). 'Adapted from X' in div.blog-yumprint-adapted on 163 of 179 pages. No photo credit marker ('Photo by', 'photo credit', 'Photo:') on 179 of 179 pages.",
+ "ingredients": {
+  "scope": [
+   "div.blog-yumprint-recipe"
+  ],
+  "rows": "div.blog-yumprint-ingredient-section li.blog-yumprint-ingredient-item",
+  "headings": "div.blog-yumprint-ingredient-section div.blog-yumprint-subheader"
+ },
+ "method": {
+  "css": [
+   "div.blog-yumprint-method-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-yumprint-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-yumprint-recipe-source"
+   ],
+   "strip": "\\s*https?://\\S*\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.blog-yumprint-serves"
+   ],
+   "strip": "^\\s*(?:Serves|Yields)\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.blog-yumprint-photo-top-large",
+    "div.entry-content img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.blog-yumprint-adapted"
+   ],
+   "strip": "^\\s*Adapted from\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.entry-meta a"
+   ],
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "domain": "zamnesia.com",
+ "version": 1,
+ "notes": "Zamnesia shop site; recipes under /recipes/. Count on 143 pages: 108 structured recipe pages (div#ingredients.items-list li, div#equipments separate), 4 article-style recipe pages without div#ingredients (ingredients as div.content-wrap ul li, group headings as p before each ul), 31 shop/category pages with no recipe. One recipe photo per page, img src /modules/recipes/img/recipes/; og:image is the site logo. Author in div.author-name; portions in div#portions b; difficulty | category | time in div.recipe-properties.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients",
+   "div#recipe-content div.content-wrap:has(h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-step",
+   "div#recipe-content div.content-wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#portions span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-properties > *:-soup-contains('min')"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-properties > *:nth-child(3):not(:-soup-contains('min'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/recipes/img/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/recipes/img/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

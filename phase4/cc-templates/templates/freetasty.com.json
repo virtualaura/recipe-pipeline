@@ -1,0 +1,73 @@
+{
+ "domain": "freetasty.com",
+ "version": 1,
+ "notes": "Custom CMS, one recipe card per page. ul#ingredients-list present on 362 of 362 pages; img.rsImg slider photo on 362 of 362; 'For the ' heading text on 48 of 362. Group headings are plain li label rows ('For the Cupcakes:', 'For the Riblets', numbered '1. French Martini (~180 cal)'), tagged by heading_regex. Times are shown as 'Prepare Time: 5 minutes mins'; the doubled ' mins' is stripped. No photo credit shown on 150 of 150 try pages. Author is the visible author-box name.",
+ "ingredients": {
+  "scope": [
+   "ul#ingredients-list"
+  ],
+  "rows": "li label",
+  "heading_regex": "^(For [^:]{1,40}|[^:]{1,40}(?=:$)|\\d+\\.\\s+[A-Z][^:]{1,60})(?::)?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content ol",
+   "div.recipe-content div.recipe-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title-recipe-content h1",
+    "span.recipe-breadcrumb-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-box span.name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.recipe-details li:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.recipe-details li:-soup-contains('Prepare Time')"
+   ],
+   "strip": "^Prepare Time:\\s*|(?<=s) mins$"
+  },
+  "cook_time": {
+   "css": [
+    "section.recipe-details li:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^Cooking Time:\\s*|(?<=s) mins$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipeSlider img.rsImg"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeSlider img.rsImg"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-cat a",
+    "div.recipe-cat"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

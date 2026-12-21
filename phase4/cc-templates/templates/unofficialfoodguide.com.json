@@ -1,0 +1,65 @@
+{
+ "domain": "unofficialfoodguide.com",
+ "version": 1,
+ "notes": "Google Sites pages, no JSON-LD. Labels ('Ingredients:', 'Base:', 'Procedures:') are p elements holding an underlined span or strong; ingredient paragraphs follow the label inside a div.tyJCtd.mGzaTb text tile. The rows selector handles up to two recipes per tile; a tile can hold no Ingredients label ('Hummus' on chickpeas, 'Topping:' on new-york-cheesecake) and a section can hold an unlabelled tile with the list (cookies, chicken-and-shrimp-dumplings). Paragraphs hold comma-separated ingredients; the template format has no comma split. Italic p elements are intros.",
+ "ingredients": {
+  "scope": [
+   "div.tyJCtd.mGzaTb"
+  ],
+  "rows": "p:has(:is(span[style*='underline'], strong):-soup-contains('ngredient')) ~ p:not(p:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Tip:'), :-soup-contains('Notes'))) ~ p):not(:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Tip:'), :-soup-contains('Notes')))), p:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Tip:'), :-soup-contains('Notes'))) ~ p:has(:is(span[style*='underline'], strong):-soup-contains('ngredient')) ~ p:not(p:has(:is(span[style*='underline'], strong):-soup-contains('ngredient')) ~ p:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Tip:'), :-soup-contains('Notes'))) ~ p:has(:is(span[style*='underline'], strong):-soup-contains('ngredient')) ~ p:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Tip:'), :-soup-contains('Notes'))) ~ p):not(:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions'), :-soup-contains('Tips'), :-soup-contains('Tip:'), :-soup-contains('Notes')))), div.tyJCtd.mGzaTb:not(:has(> p:has(:is(span[style*='underline'], strong):-soup-contains('ngredient')))):has(> p:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions')))) > p:not(p:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions'))) ~ p):not(:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions')))):not(:has(em)):not(:has(strong)), section:has(span[style*='underline']:-soup-contains('Procedure')) div.tyJCtd.mGzaTb:not(:has(span[style*='underline'], strong)) > p:not(:has(em))",
+  "heading_regex": "^((?:For (?:the )?[^:]{2,60})|[A-Z][^.,:]{1,40}):(?:$|\\s)",
+  "skip": "^\\d{1,2}[.)]\\s+[A-Z]"
+ },
+ "method": {
+  "css": [
+   "div.tyJCtd.mGzaTb > p:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions'))) ~ p",
+   "div.tyJCtd.mGzaTb > p:has(:is(span[style*='underline'], strong):is(:-soup-contains('Procedure'), :-soup-contains('Instructions'))) ~ ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.duRjpb"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.t3iYD img.CENy8b"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:has(:is(span[style*='underline'], strong):-soup-contains('ngredient')):-soup-contains('Yield')",
+    "p:has(em):-soup-contains('Yield')",
+    "p:has(strong):-soup-contains('Yield')"
+   ],
+   "strip": "^.*?\\bYields?:?\\s*|\\)?\\s*:?\\s*$",
+   "drop": "^.{60,}$"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Preparation time:')"
+   ],
+   "strip": "^Preparation time:\\s*",
+   "drop": "^.{40,}$"
+  },
+  "cook_time": {
+   "css": [
+    "p:-soup-contains('Baking time:')",
+    "p:-soup-contains('Cooking time:')"
+   ],
+   "strip": "^(?:Baking|Cooking) time:\\s*",
+   "drop": "^.{40,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

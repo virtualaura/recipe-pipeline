@@ -1,0 +1,74 @@
+{
+ "domain": "nicktech.org",
+ "version": 1,
+ "notes": "Drupal 8 Bartik recipe module, no JSON-LD. Ingredients are div.field__item rows in div.field--name-recipe-ingredient; instructions in the text-formatted field labelled Instructions; optional photo in div.field--name-field-pictures; optional Source field.",
+ "ingredients": {
+  "scope": [
+   "div.field--name-recipe-ingredient"
+  ],
+  "rows": "div.field__item"
+ },
+ "method": {
+  "css": [
+   "div.text-formatted.field:has(> div.field__label:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field--name-recipe-yield-amount div.field__item"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field--name-recipe-prep-time div.field__item"
+   ],
+   "drop": "^0+$"
+  },
+  "cook_time": {
+   "css": [
+    "div.field--name-recipe-cook-time div.field__item"
+   ],
+   "drop": "^0+$"
+  },
+  "image_url": {
+   "css": [
+    "div.field--name-field-pictures img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field--name-field-pictures img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.field--name-field-recipe-tags div.field__item"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.text-formatted.field:has(> div.field__label:-soup-contains('Source')) div.field__item"
+   ],
+   "many": true
+  }
+ }
+}

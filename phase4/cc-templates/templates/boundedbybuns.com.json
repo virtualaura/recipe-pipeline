@@ -1,0 +1,87 @@
+{
+ "domain": "boundedbybuns.com",
+ "version": 3,
+ "notes": "Two layouts: /recipes/r/ (div.all-ingredients, div.yield-time with upper-case labels) and /recipes/p/ printable (lists inside div.post.format-image, strong labels Yield/Prep Time). Ingredient rows are li.ingredient; only some carry recipeIngredient (2 of 8 on /p/classic-margarita-on-the-rocks). Group headings are a strong directly before each ul (3 groups on nashville-hot-pork-chop-sandwiches and chicken-torta-ahogada). Main photo is img.photo.image[itemprop=image] on 149 of 149 recipe pages in try; no photo credit shown on sampled pages. Author shown in span[itemprop=author] on 149 of 149.",
+ "ingredients": {
+  "scope": [
+   "div.all-ingredients",
+   "div.post.format-image"
+  ],
+  "rows": "li.ingredient",
+  "headings": "div:has(> ul > li.ingredient) > strong"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]",
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title.fn span[itemprop=name]",
+    "h1.fn"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.yield-time > div:-soup-contains('YIELD')",
+    "*:has(> strong:-soup-contains('Yield'))"
+   ],
+   "strip": "(?i)^\\s*yield\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.yield-time > div:-soup-contains('PREP TIME')",
+    "*:has(> strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "(?i)^.*?schedule\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.yield-time > div:-soup-contains('COOK TIME')",
+    "*:has(> strong:-soup-contains('Cook Time'))",
+    "ld:cookTime"
+   ],
+   "strip": "(?i)^.*?schedule\\s*",
+   "absent_if_unmatched": true,
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "div.yield-time > div:-soup-contains('TOTAL TIME')",
+    "*:has(> strong:-soup-contains('Total Time'))"
+   ],
+   "strip": "(?i)^.*?schedule\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.photo.image[itemprop=image]",
+    "div.post.format-image figure.icon-overlay img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.photo.image[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.type.recipeCategory"
+   ]
+  }
+ }
+}

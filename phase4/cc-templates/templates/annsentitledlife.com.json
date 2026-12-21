@@ -1,0 +1,96 @@
+{
+ "domain": "annsentitledlife.com",
+ "version": 1,
+ "notes": "Two layouts. Newer posts: Mediavine Create card (section.mv-create-card) on 115 of 172 pages; craft cards among them (title 'Materials', 2 pages in try on 172) give no rows. Older posts: hand-written schema.org/Recipe microdata block (div[itemtype*='schema.org/Recipe']) on 48 pages, one span[itemprop=ingredients] per row, group headings as plain p lines ('Sauce Ingredients:'). 9 pages have neither (tips, DIY hand cream) and give no rows. Equipment lists ('● 9\" Springform Pan') sit in the post body outside both cards. Card yield header often prints 'Yield: 1'; nutrition yield is taken first. Author 'Ann' on every page (byline span.entry-author-name). No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card:not(:has(.mv-create-ingredients-title:-soup-contains('Materials'))) div.mv-create-ingredients",
+   "div[itemtype*='schema.org/Recipe']"
+  ],
+  "rows": "li, span[itemprop=ingredients]",
+  "headings": "div.mv-create-ingredient-group-header h4, div[itemtype*='schema.org/Recipe'] > p:not(:has(span)):-soup-contains('ngredients')",
+  "heading_regex": "^(?:For (?:the )?)?([A-Z][^0-9]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions",
+   "div[itemtype*='schema.org/Recipe'] [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card .mv-create-title",
+    "div[itemtype*='schema.org/Recipe'] [itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article span.entry-author-name",
+    "section.mv-create-card div.mv-create-copy",
+    "div[itemtype*='schema.org/Recipe'] [itemprop=author]"
+   ],
+   "strip": "^(?:©\\s*|By\\s+)+|\\.?\\s*Content and photographs.*$"
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card .mv-create-nutrition-yield",
+    "section.mv-create-card .mv-create-yield",
+    "div[itemtype*='schema.org/Recipe'] [itemprop=recipeYield]"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-prep .mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-active .mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-additional .mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card .mv-create-time-total .mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card .mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card .mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "div[itemtype*='schema.org/Recipe'] img[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

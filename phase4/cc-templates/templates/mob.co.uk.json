@@ -1,0 +1,77 @@
+{
+ "domain": "mob.co.uk",
+ "version": 3,
+ "notes": "One layout on 996 pages: div.Recipe__ingredients holds div.Ingredients__ingredient rows; 984 pages show ingredient names without amounts in saved HTML, 12 show amounts and no chef link (no author shown). No group-heading element on 996 pages. Hero img is a lazy data:gif placeholder, so image_url comes from og:image (996/996). Store-cupboard salt, pepper and oil are often named only in the method (57 of 150 try pages), a site omission. No image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.Recipe__ingredients"
+  ],
+  "rows": "div.Ingredients__ingredient"
+ },
+ "method": {
+  "css": [
+   "div.Recipe__method",
+   "div.Method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.MainHeading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.RecipeHero__details a[href*='/chefs/']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.ServingSizeControl__servingSize"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.RecipeHero_meta :-soup-contains-own('cook')"
+   ],
+   "strip": "\\s*cook$"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.MediaPanel__image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.RecipeHero__details div.line-clamp-2:-soup-contains('recipe from'):not(:-soup-contains('the ingredients for'))"
+   ],
+   "strip": "(?i)^.*?\\brecipe from\\s+(?:Mob Contributor,\\s*)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

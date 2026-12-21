@@ -1,0 +1,101 @@
+{
+ "domain": "themoodyblonde.com",
+ "version": 1,
+ "notes": "Mediavine Create card (section.mv-create-card) on 5 of 5 probed pages. Ingredients are li in div.mv-create-ingredients; group headings are h3/h4 in some cards and a plain li ending in ':' in others (apple crisp 'Crumb topping:'). Card footer div.mv-create-copy prints the author ('© Moody Blonde') on 65 of 69 card pages; the post byline span.entry-author-name is the fallback. 10 of 79 pages have no card: 7 carry the list as <br> lines in p elements after an h2 'Ingredients...' (split_br; p range ends at the next h2; affiliate notice skipped), 3 legacy posts carry it as bare text in div.entry-content and give no rows. Total time on 1 of 5 probed card pages, category on 2 of 5. No image credit printed.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.entry-content:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.mv-create-ingredients li, div.entry-content > h2:-soup-contains('Ingredients') ~ p:not(div.entry-content > h2:-soup-contains('Ingredients') ~ h2 ~ p)",
+  "split_br": true,
+  "skip": "(?i)^this post may use affiliate links",
+  "headings": "h3, h4",
+  "heading_regex": "^([A-Z][^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h1.mv-create-title",
+    "section.mv-create-card h2.mv-create-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.mv-create-card div.mv-create-copy",
+    "header.entry-header span.entry-author-name"
+   ],
+   "strip": "^\\s*©\\s*"
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "body:not(:has(section.mv-create-card)) div.entry-content figure.wp-block-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

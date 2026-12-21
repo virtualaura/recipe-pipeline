@@ -1,0 +1,68 @@
+{
+ "domain": "doctorsfornutrition.org",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD. Recipe name in div.middle-section h2 (h1 is 'Our Recipes'). Ingredients in div.ingredients-wrapper ul li, group headings as p between lists. Times and serves in ul.cook-times. Photo in div.left-col div.image-wrapper img, credit in div.photo-credit.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-wrapper"
+  ],
+  "rows": "ul > li",
+  "headings": "p:not(:empty), h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.middle-section ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h2",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s*\\|\\s*Our Recipes?$"
+  },
+  "image_url": {
+   "css": [
+    "div.image-wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image-wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.photo-credit"
+   ],
+   "strip": "^Photo(?:graph)?\\s*(?:©|by|credit)?\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.cook-times li:-soup-contains('Serves')",
+    "ul.cook-times li:-soup-contains('Makes')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.cook-times li:nth-of-type(1):-soup-contains('min')"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ul.cook-times:not(.no-cook-time) li:nth-of-type(2):-soup-contains('min')"
+   ]
+  }
+ }
+}

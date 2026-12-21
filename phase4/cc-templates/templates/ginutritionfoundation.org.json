@@ -1,0 +1,71 @@
+{
+ "domain": "ginutritionfoundation.org",
+ "version": 1,
+ "notes": "Webflow site. Ingredients in div.ingredients_tabs-content tabs (US / Metric); the active US tab is taken. Rows are li or p inside div.w-richtext; group headings are h1-h6, a p holding only a strong, or h3:first-child of a sub-recipe div.w-dyn-item. No author shown on 114 of 114 pages; recipe photo in the intro section on 106 of 114.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_ingredients div.ingredients_tabs-content.w--tab-active"
+  ],
+  "rows": "div.w-richtext li, div.w-richtext p",
+  "headings": "div.w-richtext :is(h1, h2, h3, h4, h5, h6), div.w-richtext p:has(> strong:only-child):not(:-soup-contains-own(' ')), div.w-dyn-item div.wrapper-all > h3:first-child",
+  "skip": "^[\\s\\u200d]*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe_instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe_intro h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": []
+  },
+  "servings": {
+   "css": [
+    "div.recipe_info-container:has(> img.recipe_info-icon) > div.display-inline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.section_recipe-intro img[src*='/6682ad647d71ff9a4ed5a566/']:not(.w-condition-invisible)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.section_recipe-intro img[src*='/6682ad647d71ff9a4ed5a566/']:not(.w-condition-invisible)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div[data-prep-time]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div[data-cook-time]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe_acknowledgements > div.wrapper-all:not(.w-condition-invisible):has(> div:-soup-contains('Used with permission')) > a:not(.w-dyn-bind-empty)",
+    "div.recipe_acknowledgements > div.wrapper-all:not(.w-condition-invisible):has(> div:-soup-contains('Used with permission')) > div.display-inline:not(.w-condition-invisible)"
+   ],
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe_acknowledgements > div.wrapper-all:not(.w-condition-invisible):has(> div:-soup-contains('originally published')) > a"
+   ]
+  }
+ }
+}

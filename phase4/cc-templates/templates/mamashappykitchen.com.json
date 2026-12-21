@@ -1,0 +1,88 @@
+{
+ "domain": "mamashappykitchen.com",
+ "version": 1,
+ "notes": "Custom Astro site, two layouts. Main layout (154 of 158 saved pages): section#recipe.recipe-card-inline with ul.ingredient-checks li span[data-ingredient], method ol of li.no-time, facts div.recipe-card-facts (Total time; Prep + cook as '20m + 48m'), hero div.recipe-hero img. Alternate layout (2 pages): div.recipe-info__body ul.recipe-info__ingredient-checks span.recipe-info__ingredient, dl.recipe-info__facts. 2 pages carry no recipe card (roundup lists).",
+ "ingredients": {
+  "scope": [
+   "section#recipe ul.ingredient-checks",
+   "div.recipe-info__body"
+  ],
+  "rows": "label > span[data-ingredient], span.recipe-info__ingredient",
+  "heading_regex": "^(?:For\\s+(?:the\\s+)?)([A-Z][^\\d]{2,60}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "ol:has(> li.no-time)",
+   "div.recipe-info__body ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title",
+    "h1.txt-h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h2#author-card-title",
+    "span.post-sidebar__author-name"
+   ],
+   "strip": "^Hi,\\s*I['’]m\\s+|!\\s*$"
+  },
+  "servings": {
+   "css": [
+    "strong.yield-controls",
+    "dd.recipe-info__yield"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-card-facts > div:has(> span:-soup-contains('Total time')) > strong",
+    "div.recipe-info__fact:has(dt:-soup-contains('Total')) dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card-facts > div:has(> span:-soup-contains('Prep')) > strong",
+    "div.recipe-info__fact:has(dt:-soup-contains('Prep')) dd"
+   ],
+   "strip": "\\s*\\+.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card-facts > div:has(> span:-soup-contains('cook')) > strong",
+    "div.recipe-info__fact:has(dt:-soup-contains('Cook')) dd"
+   ],
+   "strip": "^.*\\+\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe-info__fact:has(dt:-soup-contains('Cuisine')) dd"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "header.recipe-header p.eyebrow"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero img",
+    "figure.post-body__figure img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-hero img",
+    "figure.post-body__figure img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

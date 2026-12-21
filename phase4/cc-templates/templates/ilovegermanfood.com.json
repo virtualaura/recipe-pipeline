@@ -1,0 +1,71 @@
+{
+ "domain": "ilovegermanfood.com",
+ "version": 1,
+ "notes": "Talisa WordPress theme, no JSON-LD on 203 pages. Ingredients are ul lists directly inside div#recipe_content_pro between h3 Ingredients and h3 Directions (ol); group headings are p elements before the Directions h3 (erdbeerkuchen). Meta line div#time-more-pro holds 'Prep: | Cook: | Servings:' as label text plus strong values; Servings label on 187 of 203 pages, absent on 16. div.time-single-pro total time on 191 of 203. Author line 'Recipe by admin' on 203 of 203. Featured photo in div#featured-recipe-progression.",
+ "ingredients": {
+  "scope": [
+   "div#recipe_content_pro"
+  ],
+  "rows": "div#recipe_content_pro > ul:not(h3:-soup-contains('Directions') ~ ul) > li",
+  "headings": "div#recipe_content_pro > p:not(h3:-soup-contains('Directions') ~ p)"
+ },
+ "method": {
+  "css": [
+   "div#recipe_content_pro > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#page-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#author-single-pro"
+   ],
+   "strip": "^\\s*Recipe by\\s*|\\s*Comments Off.*$"
+  },
+  "servings": {
+   "css": [
+    "#time-more-pro"
+   ],
+   "strip": "^(?:(?!Servings:)[\\s\\S])*$|^[\\s\\S]*Servings:\\s*|\\s*\\|[\\s\\S]*$"
+  },
+  "prep_time": {
+   "css": [
+    "#time-more-pro"
+   ],
+   "strip": "^(?:(?!Prep:)[\\s\\S])*$|^[\\s\\S]*?Prep:\\s*|\\s*\\|[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "#time-more-pro"
+   ],
+   "strip": "^(?:(?!Cook:)[\\s\\S])*$|^[\\s\\S]*?Cook:\\s*|\\s*\\|[\\s\\S]*$"
+  },
+  "total_time": {
+   "css": [
+    "div.time-single-pro"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#featured-recipe-progression img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#featured-recipe-progression img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

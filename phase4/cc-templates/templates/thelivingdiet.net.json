@@ -1,0 +1,63 @@
+{
+ "domain": "thelivingdiet.net",
+ "version": 1,
+ "notes": "GeneratePress article pages with no recipe plugin and no JSON-LD (317 of 317). Most pages are long SEO articles; a recipe list, when present, is a ul after an 'Ingredients' heading (h2/h3 span id 'Ingredients...', p>strong 'Ingredients:', or li>strong 'Ingredients:' with a nested ul per component). Pages without such a heading give no rows. Featured photo in div.inside-article > figure.",
+ "ingredients": {
+  "scope": [
+   ":is(h2,h3,h4):has(> span:is([id='Ingredients'], [id^='Ingredients_You'], [id^='Ingredients_Needed'], [id^='Ingredients_List'])) ~ ul:not(:is(h2,h3,h4):has(> span:is([id='Ingredients'], [id^='Ingredients_You'], [id^='Ingredients_Needed'], [id^='Ingredients_List'])) ~ :is(h2,h3,ol) ~ ul)",
+   "p:has(> strong:-soup-contains('Ingredients:')) + ul, p:has(> strong:-soup-contains('Ingredients:')) + p + ul",
+   "ul:has(> li:has(> ul) > strong:-soup-contains('Ingredients:'))",
+   "li:has(> strong:-soup-contains('Ingredients:')) + ul, li:has(> strong:-soup-contains('Ingredients:')) + p + ul",
+   ":is(h2,h3,h4):has(> span[id*='Ingredients']) + ul:has(> li:is(:-soup-contains(' cup'), :-soup-contains('tablespoon'), :-soup-contains('teaspoon'), :-soup-contains(' tbsp'), :-soup-contains(' tsp'), :-soup-contains(' oz'), :-soup-contains(' grams'))), :is(h2,h3,h4):has(> span[id*='Ingredients']) + p + ul:has(> li:is(:-soup-contains(' cup'), :-soup-contains('tablespoon'), :-soup-contains('teaspoon'), :-soup-contains(' tbsp'), :-soup-contains(' tsp'), :-soup-contains(' oz'), :-soup-contains(' grams')))"
+  ],
+  "rows": ":scope > li:not(:has(> ul)), :scope > li > ul > li",
+  "headings": ":scope > li:has(> ul) > strong",
+  "skip_groups": "(?i)^\\s*(method|instructions?|directions?|steps?|preparation|how to)\\b"
+ },
+ "method": {
+  "css": [
+   ":is(h2,h3,h4):has(> span[id^='Instructions']) + ol, :is(h2,h3,h4):has(> span[id^='Instructions']) + p + ol",
+   "li:has(> strong:-soup-contains('Method:')) > ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.inside-article > figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.inside-article > figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article span.post-term-item"
+   ],
+   "drop": "^\\d+$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "cleanlivingguide.com",
+ "version": 1,
+ "notes": "Simmer recipe plugin embedded in clg_recipe posts; no JSON-LD on 137 of 137 pages. Ingredients are li.simmer-ingredient in ul.simmer-ingredients; byline 'Created by Patryce Kinga Bak' in span[itemprop=author]; Serves in span[itemprop=recipeYield]; card footer 'Source: Clean Living Guide' is the site name.",
+ "ingredients": {
+  "scope": [
+   "div.simmer-recipe-ingredients"
+  ],
+  "rows": "li.simmer-ingredient",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.simmer-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.simmer-recipe-byline span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ul.simmer-recipe-extras li:-soup-contains('Serves') [itemprop=recipeYield]",
+    "ul.simmer-recipe-extras li:-soup-contains('Yield')"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "p.simmer-recipe-description img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

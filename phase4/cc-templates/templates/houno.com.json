@@ -1,0 +1,57 @@
+{
+ "domain": "houno.com",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.recipe-cover__recipe-block.ingredients div.recipe-cover__recipe-block-content",
+   "div.recipe-cover__short-description:has(strong:-soup-contains('Ingredients'))"
+  ],
+  "rows": "label, p:has(br):not(:has(> strong:is(:-soup-contains('Preparation'), :-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions')))):not(p:has(> strong:is(:-soup-contains('Preparation'), :-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'))) ~ p)",
+  "headings": "p:has(br):not(p:has(> strong:is(:-soup-contains('Preparation'), :-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'))) ~ p) > strong:not(:-soup-contains('Preparation'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-cover__recipe-block.methods div.recipe-cover__recipe-block-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-cover__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.mtt-single-content__author-title",
+    "div.recipe-cover__author p.title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-cover__cooking-time p:-soup-contains('Approx', 'approx', 'Makes', 'portion', 'pcs', 'serv', 'Serv')",
+    "div.recipe-cover__recipe-block.ingredients div.recipe-cover__recipe-block-header:-soup-contains('(')"
+   ],
+   "strip": "^Ingredi\\w*\\s*\\(|\\)\\s*$",
+   "drop": "^\\D*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-cover__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-cover__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

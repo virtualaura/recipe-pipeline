@@ -1,0 +1,51 @@
+{
+ "domain": "simpol.ph",
+ "version": 1,
+ "notes": "WordPress (Impreza) post body div.simpolpostcontent; no WPRM card in the body. Two ingredient layouts: ul > li lists under p > strong set headings (pork-sisig, arroz-caldo), or one p per set with <br> lines and 'Set A:' / 'For the Batter:' lines (bonchon, adobong-manok). Method is an ol. No JSON-LD recipe on the sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.simpolpostcontent"
+  ],
+  "rows": "ul > li, p:has(> br):not(:has(iframe)):not(:has(strong:-soup-contains('Serves', 'Prep Time', 'Cook Time', 'Yield')))",
+  "headings": "p > strong:only-child, h2, h3, h4, h5",
+  "skip_groups": "(?i)benefit|\\bnotes?\\b|\\btips?\\b|perfect with|instructions|procedure|directions|variation|serving sugg|why |what makes",
+  "split_br": true,
+  "heading_regex": "^((?:Set\\s+[A-Z0-9]\\b|For\\s+(?:the\\s+)?[A-Za-z])[^\\d]{0,60}?|[A-Za-z][^\\d:,]{0,40}(?=:$))\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.simpolpostcontent ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post_title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post_custom_field.type_text:not(article *)"
+   ],
+   "strip": "^\\s*By\\s+|\\s*\\|\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.simpolpostcontent p:has(> strong:-soup-contains('Serves'))"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*|\\s*(?:Prep|Cook|Total)\\s+Time.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.w-image:not(.ush_image_2) a.w-image-h img.size-full",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

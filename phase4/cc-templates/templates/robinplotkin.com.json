@@ -1,0 +1,72 @@
+{
+ "domain": "robinplotkin.com",
+ "version": 1,
+ "notes": "WordPress Bridge theme blog, no recipe plugin and no JSON-LD on 82 of 82 pages. Recipes are free-form p/li lines inside div.post_text_inner, mixed with prose; rows are every p/li in the post, prose and method lines are dropped by the skip regex (long lines without a leading amount, lines ending in a full stop/!/?, numbered method steps). Scope only matches posts with a measurement word, so 36 of 82 pages give no rows, 18 of them carry an unrendered [yumprint-recipe] shortcode with no recipe text. Short prose lines and in-post recipe titles can remain as rows. Title is h2.entry_title minus the date span and a {Recipe...} prefix. Author is the printed 'by' link. Servings printed on 13 of 46 scoped pages. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.post_text_inner:has(p:-soup-contains(' cup', 'cups', 'teaspoon', 'tablespoon', 'tsp', 'Tbsp', 'tbsp', 'ounce', ' oz', 'pound', 'gram', 'Ingredients', 'INGREDIENTS'), li:-soup-contains(' cup', 'cups', 'teaspoon', 'tablespoon', 'tsp', 'Tbsp', 'tbsp', 'ounce', ' oz', 'pound', 'gram'))"
+  ],
+  "rows": "p, li:not(:has(p))",
+  "split_br": true,
+  "heading_regex": "^(?![\\d½¼¾⅓⅔⅛])(?!(?:Ingredients?|Directions|Instructions|Method|Preparation|Notes?|Tips?)\\s*:)((?:For )?[^.!?:]{2,40}):\\s*$",
+  "skip": "^(?:Ingredients?|INGREDIENTS?|Directions|DIRECTIONS|Instructions|INSTRUCTIONS|Method|Preparation)\\s*:?\\s*$|^(?![\\d½¼¾⅓⅔⅛]).{80,}$|^.{180,}$|^(?![\\d½¼¾⅓⅔⅛]).{15,}\\.\\s*$|^(?![\\d½¼¾⅓⅔⅛]).*[!?]\\s*$|^(?:Notes?|Tips?)\\s*:?\\s*$|^For more\\b|^(?:19|20)\\d\\d\\b|^\\d+\\.\\s+[A-Z]|^\\d{1,2}\\.?\\s+(?:Make|Add|While|Combine|Mix|Stir|Place|Heat|Bake|Pour|Serve|Preheat|Cook|Using|Remove|Let|Cut|Blend|Whisk|Pulse|Transfer|Top|Chill|Refrigerate|Freeze|Spread|Fill|Line|Once|When|Bring|Simmer|Drain|Season|Toss|Arrange)\\b.{20,}$|^\\[yumprint|^Servings?\\s*:|^(?:Yield|Makes|Serves)\\b.*$|^Share$|^(?:Adapted from|Recipe (?:from|by|courtesy)|Inspired by)\\b"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.entry_title"
+   ],
+   "strip": "^\\s*(?:\\d{1,2}\\s+[A-Z][a-z]{2}\\s+)?(?:\\{[^}]*\\}\\s*)?"
+  },
+  "author_name": {
+   "css": [
+    "span.post_author a.post_author_link"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post_image img.wp-post-image",
+    "div.post_text_inner img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post_image img.wp-post-image",
+    "div.post_text_inner img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post_text_inner :is(p, li, span, div, strong):-soup-contains('Servings', 'Serves', 'Makes ', 'Yield'):not(:has(:-soup-contains('Servings', 'Serves', 'Makes ', 'Yield')))"
+   ],
+   "strip": "^\\s*(?:Servings|Serves|Yields?)\\s*:?\\s*",
+   "drop": "^.{40,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post_info a[rel~='category']"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.post_text_inner :-soup-contains('Adapted from'):not(:has(:-soup-contains('Adapted from')))"
+   ],
+   "strip": "^.*?Adapted from\\s+",
+   "drop": "^.{80,}$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

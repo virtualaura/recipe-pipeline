@@ -1,0 +1,66 @@
+{
+ "domain": "myhealthpartner.co.za",
+ "version": 1,
+ "notes": "Next.js site (Servier). Ingredients sit in three layouts: div.wrap_recipe_ingredients div.col with bullet text split at <br>; div.wrap_recipe_instructions maxContentPage block titled 'Ingredients:' with div.col bullets; or a plain ul li list in div.prose. Saved HTML has only data:image/gif placeholders in img tags; the recipe photo URL (res.cloudinary.com) is only in JSON-LD image. Prep, cook and portions are in div.recipe-details__container blocks. No author, credit or source printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.wrap_recipe_ingredients",
+   "div.wrap_recipe_instructions div.maxContentPage:has(div.title:-soup-contains('Ingredients'))",
+   "div.prose"
+  ],
+  "rows": "div.col, ul li, div.title > p",
+  "headings": "p:has(+ ul)",
+  "split_br": true,
+  "row_strip": "^\\s*[•·]\\s*",
+  "skip": "^(?:Instructions|Method|Preparation|The nutritionist's advice|Nutrition[^:]*)\\s*:\\s*$",
+  "skip_groups": "^(?:Instructions|Method|Preparation|The nutritionist|Nutrition)",
+  "heading_regex": "^((?:For )?[^•\\d][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wrap_recipe_instructions",
+   "div.prose ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "ld:image"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('Portions')) span.recipe-details__value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('Preparation time')) span.recipe-details__value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details__container:has(span:-soup-contains('Cooking time')) span.recipe-details__value"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  }
+ }
+}

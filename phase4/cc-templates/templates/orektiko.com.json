@@ -1,0 +1,66 @@
+{
+ "domain": "orektiko.com",
+ "version": 1,
+ "notes": "AI-generated WordPress posts (627 pages, no JSON-LD, no WPRM card despite wprm marker). Ingredient markup varies per post: ul li (most), nested ul under h3 'For the ...' groups, li.ingredient in an ol (5 of 627 pages), table td cells (11 of 627), an ol right after an 'Ingredients' heading, or one p 'Ingredients:' with <br> lines prefixed by a dash. Header nav ul inside entry-content is excluded. No author byline on 626 of 627 pages; 'Servings:' on 5 of 627; no featured image on 96 of 627 pages, fallback to the first in-content image.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul li:not(:has(li)):not(header li), li.ingredient, table td, :is(h2,h3,h4,p):-soup-contains('ngredients') + ol > li, p:-soup-contains('Ingredients:'):has(br)",
+  "headings": ":is(h3,h4):not(:-soup-contains('ngredients')):has(+ ul), li > :is(strong,b):has(+ ul)",
+  "split_br": true,
+  "heading_regex": "^\\s*(For (the )?[^,\\d]{2,40}?)\\s*:?\\s*$",
+  "row_strip": "^\\s*[–—-]\\s*",
+  "skip": "^\\s*((Prep|Cook|Total|Cooking|Preparation)\\s*Time|Servings|Serves|Yield)\\s*:|^\\s*Ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol",
+   "div.entry-content p:-soup-contains('Instructions:')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-media-section img.wp-post-image",
+    "div.entry-content p > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-media-section img.wp-post-image",
+    "div.entry-content p > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content li:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header div.cat-links a"
+   ],
+   "many": true
+  }
+ }
+}

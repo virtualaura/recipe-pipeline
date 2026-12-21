@@ -1,0 +1,80 @@
+{
+ "domain": "militaryproduce.com",
+ "version": 1,
+ "notes": "Drupal recipe nodes; fields are div.field-name-field-* inside div.l-product-content. Ingredients in div.field-name-field-ingredients div.field__item as li rows; some pages put group headings in p/strong. No JSON-LD, no author or servings field.",
+ "ingredients": {
+  "scope": [
+   "div.field-name-field-ingredients div.field__item"
+  ],
+  "rows": "li, p",
+  "skip": "^\\s*$",
+  "split_br": true,
+  "row_strip": "^\\s*[•·]\\s*",
+  "heading_regex": "^([^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.field-name-field-insturctions div.field__item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.l-product-content h1.title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-name-field-recipe-image img",
+    "div.l-product img.thumbnail"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-name-field-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.field-name-field-prep-time div.field__item"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.field-name-field-cook-time div.field__item"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.field-name-field-recipe-category div.field__item"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-name-field-recipe-source div.field__item"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

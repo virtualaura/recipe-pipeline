@@ -1,0 +1,76 @@
+{
+ "domain": "schreiberfoodsproducts.com",
+ "version": 1,
+ "notes": "Whipstir-hosted recipe pages: ingredients in div.tabbed.desktop-only section#section-ingredients ol.ingredient-list, each li = step number + div.ingredient-list__amount + div.ingredient-list__item (mobile copy outside div.tabbed.desktop-only is ignored). Method in section#section-steps. Author is the visible 'Chef X' line (div.recipe__header-chef). div.recipe__stats lists Servings on 59 of 60 pages and a Prep range on 20 of 60; no Cook or Total label on 60 of 60 pages. JSON-LD times (PT15M/PT15M/PT30M) contradict the visible Prep range and are not used. 1 listing page (/recipes/) gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.tabbed.desktop-only section#section-ingredients"
+  ],
+  "rows": "ol.ingredient-list > li div.ingredient-list__item",
+  "prefix": "ol.ingredient-list > li div.ingredient-list__amount"
+ },
+ "method": {
+  "css": [
+   "div.tabbed.desktop-only section#section-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hero__headline"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe__header-chef"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe__stats li:-soup-contains('Servings')"
+   ],
+   "strip": "\\s*Servings\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__stats li:-soup-contains('Prep')"
+   ],
+   "strip": "\\s*Prep\\s*$"
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "section.hero--recipe img[src*='whipstir.imgix.net']",
+    "section.hero--recipe img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.hero--recipe img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

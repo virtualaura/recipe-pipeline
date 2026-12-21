@@ -1,0 +1,77 @@
+{
+ "domain": "tipplemans.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe in div#recipe-content: h2 name, div.recipe-meta 'Contributor: NAME', div.recipe-card with div.ingredients (first p 'INGREDIENTS', then p blocks split at <br>), div.directions, and the recipe photo img. og:image is a site share card. Of 50 pages: 39 show a recipe photo, 11 none (no wp-content/uploads image); 48 show a Contributor, 6 add 'Bar: NAME' (taken as recipe_source); no servings, times or photo credit on 50 of 50.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-content div.recipe-card div.ingredients"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^\\s*INGREDIENTS\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#recipe-content div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-content > h2",
+    "div#recipe-content h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe-content div.recipe-meta p:-soup-contains('Contributor')"
+   ],
+   "strip": "^\\s*Contributor\\s*:\\s*|\\s*Bar\\s*:.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div#recipe-content div.recipe-meta p:-soup-contains('Bar:')"
+   ],
+   "strip": "^[\\s\\S]*?Bar\\s*:\\s*",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-content div.recipe-card img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-content div.recipe-card img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

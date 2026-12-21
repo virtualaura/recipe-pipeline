@@ -1,0 +1,57 @@
+{
+ "domain": "aldi.com.au",
+ "version": 1,
+ "notes": "aldify.aldi.com.au recipe pages (66 English pages, no known platform). Ingredients in section#ingredients as ul > li with name span then amount span; group headings are h3 'For the ...' on 3 of 66 pages; other pages carry one h3 'Shop at an ALDI price' over the list, which is not a group. Prepping / Cooking / Makes in one header block on 66 of 66 pages; no Serves label. No author byline or photo credit found in the markup; hero photo is og:image.",
+ "ingredients": {
+  "scope": [
+   "section#ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3:not(:-soup-contains('Shop at'))"
+ },
+ "method": {
+  "css": [
+   "section#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "*:has(> *:-soup-contains-own('Makes'))"
+   ],
+   "strip": "^.*?Makes\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "*:has(> *:-soup-contains-own('Prepping'))"
+   ],
+   "strip": "^.*?Prepping\\s*|\\s*Cooking.*$"
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> *:-soup-contains-own('Cooking'))"
+   ],
+   "strip": "^.*?Cooking\\s*|\\s*Makes.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

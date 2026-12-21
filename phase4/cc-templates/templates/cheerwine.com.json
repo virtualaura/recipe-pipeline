@@ -1,0 +1,109 @@
+{
+ "domain": "cheerwine.com",
+ "version": 1,
+ "notes": "WordPress (Divi) + older Tasty Recipes card (div.tasty-recipe-ingredients, no 's') on 209 of 210 pages; contact-sales page has no card. Recipe name is the post h1.entry-title; the card has no title element. Photo is the post image in div.et_post_meta_wrapper. Card details show only Author (3 of 210 pages) and Category (3 of 210); no yield or times markup on the card (0 of 209 filled). Group headings are h4 in the ingredient block; p there is empty or a note ('Tip: make your batter the night before'), not a heading. Recipe origin ('courtesy of X', 8 pages) and photo credit ('Photo courtesy of X' / 'Photo by X', 2 pages) sit in the card description prose.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.et_post_meta_wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-author-name"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-description p:-soup-contains('courtesy of'):not(:-soup-contains('hoto courtesy'))"
+   ],
+   "strip": "^.*?courtesy of\\s+(?:the\\s+)?|\\.\\s+[A-Z].*$|(?<!\\b\\w)\\.\\W*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    ".tasty-recipes-description p:-soup-contains('hoto courtesy of')",
+    ".tasty-recipes-description p:-soup-contains('Photo by')"
+   ],
+   "strip": "^.*?[Pp]hoto (?:courtesy of|by)\\s+|(?<!\\b\\w)\\.\\W*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

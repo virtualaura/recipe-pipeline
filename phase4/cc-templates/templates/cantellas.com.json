@@ -1,0 +1,55 @@
+{
+ "domain": "cantellas.com",
+ "version": 1,
+ "notes": "Astra WordPress site, no JSON-LD. Recipe pages (/recipe/) hold div.recipe-wrapper with div.recipe-title, div.recipe-ingredients (one ul, amount in li strong) and div.recipe-directions. Main photo is img.wp-post-image. /product/ pages have no recipe-wrapper and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-wrapper div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, p > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div.recipe-wrapper div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-wrapper :-soup-contains-own('Serves')",
+    "div.recipe-wrapper :-soup-contains-own('Servings')",
+    "div.recipe-wrapper :-soup-contains-own('Makes')"
+   ],
+   "strip": "^\\s*(?:Serves|Servings\\s*:|Makes)\\s*",
+   "drop": "^.{50,}$"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

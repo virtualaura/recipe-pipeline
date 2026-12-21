@@ -1,0 +1,70 @@
+{
+ "domain": "flavorithm.com",
+ "version": 1,
+ "notes": "React Native Web pages with hashed classes (css-g5y9jx, r-*). Ingredients are sibling divs between h2 'Ingredients' and h2 'Instructions' in one container; no group headings seen on sampled pages. No <img> elements in saved HTML; the recipe photo is only in og:image (cloudfront). No visible author, servings or image credit found on sampled pages; JSON-LD carries no author or yield.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ div.css-g5y9jx:not(h2:-soup-contains('Instructions') ~ *)"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Instructions') ~ div.css-146c3p1:not(h2:-soup-contains('Instructions') ~ h2 ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "domain": "friedrecipes.com",
+ "version": 1,
+ "notes": "friedrecipes.com: WP Delicious Recipes plugin (dr- classes), adapted from foodblogrecipe.com. Card list is .dr-ingredients-list li (47 of 64 saved pages); 15 pages are recipe-badge/tag/key listings and /recipe/ is the archive (no card list). chamoy-pickle-kits has a recipe card with no ingredient list. No byline (span.dr-byline on 0 of 64 pages; author only in header site title and meta), so author declared absent. Servings scaler input holds value 1 on sampled pages (scale default, not a printed yield), so servings declared absent. Times in span.dr-prep-time / dr-cook-time / dr-Rest-time / dr-total-time; course span.dr-category; cuisine span.dr-cuisine. figure.dr-feature-image img is the plugin placeholder (wp-content/plugins/delicious-recipes) on sampled pages; the recipe photo is the banner image (.wpdelicious-recipe-banner img), 5 of 5 sampled.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys):not(.dr-dietary)"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisines?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wpdelicious-recipe-banner img:not([src*='/plugins/'])",
+    "figure.dr-feature-image img:not([src*='/plugins/']):not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wpdelicious-recipe-banner img:not([src*='/plugins/'])",
+    "figure.dr-feature-image img:not([src*='/plugins/']):not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

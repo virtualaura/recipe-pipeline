@@ -1,0 +1,76 @@
+{
+ "domain": "cookingmanager.com",
+ "version": 1,
+ "notes": "WordPress Genesis blog by Hannah Katsman, no JSON-LD on 55 of 55 pages. 51 of 55 pages are plain posts: ingredients in a ul inside div.entry-content, method in an ol; 4 use EasyRecipe (div.easyrecipe, li.ingredient, p.yield). Group headings are the p/h element right before each ul ('For the sauce', 'Sauce ingredients'); a ul after 'Directions' (spanish-rice-variations) is dropped by skip_groups. No photo on 2 of 55 pages (rye-sourdough-bread, ratatouille-eggplant-zucchini). Image credit is a visible Flickr link 'image: NAME' or caption 'Courtesy of NAME via Flickr' on 5 of 55. Servings only on EasyRecipe pages (3 of 55).",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe",
+   "div.entry-content"
+  ],
+  "rows": "li.ingredient, ul li",
+  "headings": "div.entry-content :is(p, h2, h3, h4, h5, div):has(+ ul)",
+  "skip_groups": "(?i)direction|instruction|method|preparation|variation|note|tip|garnish|serving|uses|how to"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-info span.author.vcard",
+    "span.author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p.wp-caption-text:-soup-contains('ourtesy')",
+    "div.entry-content a[href*='flickr.com/photos']:-soup-contains('image:')"
+   ],
+   "strip": "^(?:image:\\s*|Courtesy of\\s+)|\\s+via Flickr$"
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe .yield"
+   ],
+   "strip": "^Number of servings \\(yield\\):\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe span.preptime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe span.cooktime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe span.duration"
+   ]
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "domain": "groupelink.com",
+ "version": 1,
+ "notes": "WordPress (Blocksy) blog. 29 of 65 pages carry a WPZoom recipe card (div.recipe-card-ingredients, li.ingredient-item, group titles on 16); the rest are free-form posts whose ingredients are ul.wp-block-list lists in div.entry-content after an ingredient heading (h2/h3 or short p) and before the instructions heading. Card byline 'Recipe by X'; posts without a card show no byline (author only in meta and a sidebar bio).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group), div.entry-content > :is(h2, h3, h4, p:not(:-soup-contains('.'))):-soup-contains('ngredient') ~ ul:not(div.entry-content > :is(h2, h3, h4, p:not(:-soup-contains('.'))):is(:-soup-contains('nstruction'), :-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Step 1'), :-soup-contains('How to Make'), :-soup-contains('Preparation')) ~ ul) li:not(:has(> ul))",
+  "headings": ".ingredient-item-group-title, div.entry-content > :is(h2, h3, h4, p:not(:-soup-contains('.'))):-soup-contains('ngredient') ~ ul:not(div.entry-content > :is(h2, h3, h4, p:not(:-soup-contains('.'))):is(:-soup-contains('nstruction'), :-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Step 1'), :-soup-contains('How to Make'), :-soup-contains('Preparation')) ~ ul) > li:has(> ul) > strong,div.entry-content > :is(h2, h3, h4, p:not(:-soup-contains('.'))):-soup-contains('ngredient') ~ p:has(> strong):not(:-soup-contains('.')):not(div.entry-content > :is(h2, h3, h4, p:not(:-soup-contains('.'))):is(:-soup-contains('nstruction'), :-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Step 1'), :-soup-contains('How to Make'), :-soup-contains('Preparation')) ~ p)",
+  "skip": "^[A-Za-z/ ]{0,30}\\bTime\\s*:",
+  "heading_regex": "^([^:\\d]{2,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-card-directions",
+   "div.entry-content > ol",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".recipe-card-author"
+   ],
+   "strip": "^Recipe by\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.ct-featured-image img",
+    "div.recipe-card-image img",
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.ct-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Servings')) p.detail-item-value"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Prep')) p.detail-item-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Cook')) p.detail-item-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Total')) p.detail-item-value"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".recipe-card-course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".recipe-card-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header li.meta-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

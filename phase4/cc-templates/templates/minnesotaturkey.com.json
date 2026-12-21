@@ -1,0 +1,70 @@
+{
+ "domain": "minnesotaturkey.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Recipe card has two div.recipe-list-block: the first (labelled Ingredients) usually holds the equipment list and the second holds the ingredients; on some pages the second is empty and the first holds the ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-list-block:nth-of-type(2) div.recipe_list:has(p, li)",
+   "div.recipe-list-block:nth-of-type(1) div.recipe_list"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child))",
+  "headings": "h1, h2, h3, h4, h5, h6, p:has(> strong:only-child)",
+  "row_strip": "^[·•\\-\\s]+",
+  "skip": "^[\\s\\u200b\\u200c\\u200d\\u00a0]*$"
+ },
+ "method": {
+  "css": [
+   "div.w-richtext:not(.recipe_list)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.section.is--blue-hero h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe_img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_detail_wrapper:has(:-soup-contains('Servings')) div.recipe-detail-small"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe_detail_wrapper:has(:-soup-contains('Prep Time')) div.recipe-detail-small"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe_detail_wrapper:has(:-soup-contains('Cook Time')) div.recipe-detail-small"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.w-richtext p:-soup-contains-own('courtesy of')"
+   ],
+   "strip": "^(?:This\\s+)?recipe\\s+is\\s+courtesy\\s+of\\s+|^Recipe\\s+courtesy\\s+of\\s+|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_detail_wrapper:has(:-soup-contains('Total Time')) div.recipe-detail-small"
+   ]
+  }
+ }
+}

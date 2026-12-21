@@ -1,0 +1,58 @@
+{
+ "domain": "bickfords.net",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 93 of 93 pages. 39 recipe pages under /recipes/ use a heading widget 'Ingredients' followed by a list; 54 product pages use div.drop-down-title and give no rows. Method heading is 'Method' or 'Directions'. 'Serves' appears on 2 of 93 pages, as the first list item. No author, source or image credit markers found: 'Recipe by', 'Adapted from', 'Recipe from' on 0 of 93 pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-wrap:has(> div.elementor-widget-heading:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "p b, p strong",
+  "skip": "^Serves\\s+\\d",
+  "heading_regex": "^(Coffee Brandy Snaps):?$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-wrap:has(> div.elementor-widget-heading:-soup-contains('Method'))",
+   "div.elementor-widget-wrap:has(> div.elementor-widget-heading:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-9af6d4b img",
+    "div.elementor-widget-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-9af6d4b img",
+    "div.elementor-widget-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-wrap:has(> div.elementor-widget-heading:-soup-contains('Ingredients')) li:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

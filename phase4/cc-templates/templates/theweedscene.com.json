@@ -1,0 +1,93 @@
+{
+ "domain": "theweedscene.com",
+ "version": 1,
+ "notes": "Two layouts. 30 of 73 pages have section#recipe-card with div.recipe-section (h3 Ingredients, then ul/li, p with <br>, or div rows with span[data-decimal] and div group headings) and div.recipe-meta (span label + strong value). The other pages are an older div.article-body: an Ingredients / What You Need heading (h2/h3/p) followed by ul/li or a p whose lines are split by newlines or <br>, then a Directions/Steps/Method heading. No byline on any page; div.recipe-kicker 'The Weed Scene Recipe' on 30 card pages. No photo credit, source or book text on 73 of 73 pages (count of 'Photo by', 'Credit', 'Adapted', 'courtesy').",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card div.recipe-section:has(> :is(h2,h3,h4):-soup-contains('Ingredients'))",
+   "div.article-body"
+  ],
+  "rows": ":is(:is(h2,h3,h4,p):is(:-soup-contains('Ingredients'),:-soup-contains('What You Need'),:-soup-contains('Need For'),:-soup-contains('ll Need')) ~ ul:not(:is(h2,h3,h4,p):is(:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('Method'),:-soup-contains('Instructions'),:-soup-contains('How to make'),:-soup-contains('How To Make'),:-soup-contains('Preparation')) ~ *) > li, :is(h2,h3,h4,p):is(:-soup-contains('Ingredients'),:-soup-contains('What You Need'),:-soup-contains('Need For'),:-soup-contains('ll Need')) ~ p:not(:is(h2,h3,h4,p):is(:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('Method'),:-soup-contains('Instructions'),:-soup-contains('How to make'),:-soup-contains('How To Make'),:-soup-contains('Preparation')) ~ *):not(:-soup-contains('Directions'),:-soup-contains('Steps'),:-soup-contains('Method'),:-soup-contains('Instructions'),:-soup-contains('How to make'),:-soup-contains('How To Make')), p:is(:-soup-contains('Ingredients'),:-soup-contains('What You Need')), div.recipe-section div:has(> span))",
+  "headings": "div.recipe-section div:not(:has(*))",
+  "split_br": true,
+  "row_strip": "^.*?(?:Ingredients|What You Need[^:]*|Need For[^:]*)\\s*:?\\s*",
+  "skip": "^\\s*$|^[^:]{0,60}(?:Ingredients|What You Need[^:]*)\\s*:?\\s*$|^Tap an ingredient|^(?:Time Required|Yields?|Ready [Ii]n|Prep [Tt]ime|Cook(?:ing)? [Tt]ime|Serves|Servings)\\b"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card div.recipe-section:has(> :is(h2,h3,h4):-soup-contains('Instructions'))",
+   "div.article-body > :is(p,ol,ul,h2,h3,h4)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section#recipe-card div.recipe-kicker"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta div:has(> span:-soup-contains('Yield')) > strong",
+    "div.article-body > p:-soup-contains('Serves:')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta div:has(> span:-soup-contains('Prep')) > strong"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta div:has(> span:-soup-contains('Cook')) > strong"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta div:has(> span:-soup-contains('Total')) > strong"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta div:has(> span:-soup-contains('Course')) > strong"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.featured-image img",
+    "article img[src*='/wp-content/uploads/']",
+    "article img[src*='/assets/tws-editorial/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.featured-image img",
+    "article img[src*='/wp-content/uploads/']",
+    "article img[src*='/assets/tws-editorial/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

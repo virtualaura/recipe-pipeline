@@ -1,0 +1,81 @@
+{
+ "domain": "albertamilk.com",
+ "version": 1,
+ "notes": "WordPress theme alberta-milk-theme, no JSON-LD. Ingredients are tr[itemprop=recipeIngredient] rows in tables inside div.ingredients__group blocks in div.recipe__ingredients; each group may open with an h6 heading (INGREDIENTS, MARINADE, Cheeses). Method in div.recipe__directions. Times and yield in div[itemprop=prepTime|cookTime|recipeYield] with label text. Origin line is an h6 'Source: ...' after h1. Categories in div.categories links.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "tr[itemprop=recipeIngredient]",
+  "headings": "div.ingredients__group h6",
+  "skip_groups": "^\\s*(?:Equipment|Tools)\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipe__directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[itemprop=recipeYield]"
+   ],
+   "strip": "^Yields\\s*",
+   "drop": "^(?:N/?A|-+)?$"
+  },
+  "prep_time": {
+   "css": [
+    "div[itemprop=prepTime]"
+   ],
+   "strip": "^Prep Time\\s*",
+   "drop": "^(?:N/?A|-+|0)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div[itemprop=cookTime]"
+   ],
+   "strip": "^Cook Time\\s*",
+   "drop": "^(?:N/?A|-+|0)?$"
+  },
+  "image_url": {
+   "css": [
+    "div.image img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "h1[itemprop=name] ~ h6:-soup-contains('Source')"
+   ],
+   "strip": "^\\s*Source\\s*:\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "domain": "foodafactoflife.org.uk",
+ "version": 1,
+ "notes": "Umbraco site, no JSON-LD. Recipe body is div.content-block blocks headed by h3 (Ingredients, Equipment, Method, Top tips, Food skills). Ingredient rows are p elements split at <br>. Photo is div.recipe__image img (310 of 310 pages). Servings in li.iconList__item--user on 138 of 310 pages; total time in li.iconList__item 'Time'. No author or image credit shown; no JSON-LD on 310 of 310 pages. Group headings are plain lines (For the marinade, Filling, Optional), caught by heading_regex.",
+ "ingredients": {
+  "scope": [
+   "div.content-block:has(> h3:-soup-contains('Ingredients'))",
+   "div.content-block:has(h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "^\\s*$",
+  "heading_regex": "^((?:For (?:the )?[A-Za-z ,&-]+|Optional(?: extras?| toppings?)?|To serve|To decorate|Topping|Filling|Sauce|Dough|(?:Short ?crust )?[Pp]astry))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.content-block:has(h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.hero-banner__header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.iconList__item--user"
+   ],
+   "strip": "^Serves\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "li.iconList__item:-soup-contains('Time')"
+   ],
+   "strip": "^Time\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

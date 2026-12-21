@@ -1,0 +1,91 @@
+{
+ "domain": "jollytomato.com",
+ "version": 1,
+ "notes": "jollytomato.com: WordPress post with a WP Recipe Maker (WPRM) card (wprm on 80 of 80). Rows li.wprm-recipe-ingredient; group headings .wprm-recipe-group-name (on 2 of 10 sampled pages: zucchini meatballs 4, squash bars 5; pizza dough 1). Author: post byline span.author 'Jeanne' on 9 of 10; the /recipes/ WPRM page has no byline; WPRM author span on 3 of 10, once as 'Adapted from Chef ...' (a source, not an author). Photo: .wprm-recipe-image img on 5 of 10; posts without a card photo carry photos in div.entry (wp-content/uploads); /recipes/basic-pizza-dough/ has no photo. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-meta span.author",
+    ".wprm-recipe-author:not(:-soup-contains('dapted from')):not(:-soup-contains('ecipe from')):not(:-soup-contains('nspired by'))"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-author:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^(?:Adapted from|Recipe from|Inspired by)\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry:has(.wprm-recipe-container) img[src*='/wp-content/uploads/']:not([src*='easyindex'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry:has(.wprm-recipe-container) img[src*='/wp-content/uploads/']:not([src*='easyindex'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

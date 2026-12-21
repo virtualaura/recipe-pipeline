@@ -1,0 +1,73 @@
+{
+ "domain": "hakubaku.com.au",
+ "version": 1,
+ "notes": "Beaver Builder pages, no JSON-LD (0 of 139). Recipe pages carry ingredients in rich-text module fl-node-7a4ezkr3o5i9 (132 of 139 pages); rows are <br> lines in one <p> or <li> items; the last line is a '|Somen' style product tag. SERVES / DIFFICULTY / COOKING TIME sit in module fl-node-782kv69oc0eq. Hero photo is the landscape fl-photo; pages without a photo show the bb-plugin pixel.png placeholder. No author byline shown.",
+ "ingredients": {
+  "scope": [
+   "div.fl-node-7a4ezkr3o5i9 div.fl-rich-text"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "^\\s*\\|",
+  "heading_regex": "^([A-Z][A-Za-z ,&/()-]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.fl-node-usjt574eodpm ~ div.fl-module-rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-heading span.fl-heading-text",
+    "h1.fl-heading"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fl-node-782kv69oc0eq p:-soup-contains('SERVES')"
+   ],
+   "strip": "^.*?SERVES:?\\s*|\\s*DIFFICULTY.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.fl-node-782kv69oc0eq p:-soup-contains('COOKING TIME')"
+   ],
+   "strip": "^.*COOKING TIME:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.fl-photo-crop-landscape img.fl-photo-img:not([src*='pixel.png'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fl-photo-crop-landscape img.fl-photo-img:not([src*='pixel.png'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

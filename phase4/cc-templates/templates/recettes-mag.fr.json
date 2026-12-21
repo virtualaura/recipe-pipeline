@@ -1,0 +1,78 @@
+{
+ "domain": "recettes-mag.fr",
+ "version": 1,
+ "notes": "WordPress theme. div.recipe-card with li[itemprop=recipeIngredient] on 86 of 92 pages. The other 6: 1 ingredient listing page, 1 article with no visible ingredient list (Beignets au Nutella, JSON-LD only), and 4 articles with the list in ul.wp-block-list under an h2 or h3 Ingredients heading. Main photo in div.thumb-wrapper: picture on 87 pages, img on 4. Group headings are li rows ending in a colon on card pages, h3 on article pages. Printed clock time equals time[itemprop=prepTime] on 3 of 3 checked pages; cook and total times exist only in empty time elements with a datetime attribute. Credit markers: 0 of 92 pages contain Photo :, Credit photo or the copyright sign, so image_credit is declared absent.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card div.inner",
+   "article.post"
+  ],
+  "rows": "li[itemprop=recipeIngredient], h2:is(:-soup-contains('Ingrédients'), :-soup-contains('ingrédients nécessaires')) ~ ul:not(h2:is(:-soup-contains('Ingrédients'), :-soup-contains('ingrédients nécessaires')) ~ h2 ~ ul) > li, h3:-soup-contains('Ingrédients') ~ ul:not(h3:-soup-contains('Ingrédients') ~ :is(h2,h3) ~ ul) > li",
+  "headings": "h2:is(:-soup-contains('Ingrédients'), :-soup-contains('ingrédients nécessaires')) ~ :is(h3,h4):not(h2:is(:-soup-contains('Ingrédients'), :-soup-contains('ingrédients nécessaires')) ~ h2 ~ :is(h3,h4))",
+  "heading_regex": "^(Pour\\s.{1,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.main-title-wrapper div.date a",
+    "span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=yield]",
+    "article.post :is(h2,h3):-soup-contains('Ingrédients (pour')"
+   ],
+   "strip": "^Ingrédients\\s*\\(pour\\s*|\\)\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "span.heading-info:has(i.fa-clock)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ],
+   "take": "attr:datetime"
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ],
+   "take": "attr:datetime"
+  },
+  "image_url": {
+   "css": [
+    "div.thumb-wrapper picture",
+    "div.thumb-wrapper img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.thumb-wrapper img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.main-title-wrapper div.category"
+   ]
+  }
+ }
+}

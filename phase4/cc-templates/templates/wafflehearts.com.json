@@ -1,0 +1,82 @@
+{
+ "domain": "wafflehearts.com",
+ "version": 1,
+ "notes": "Hand-built site, no JSON-LD on 178 of 178 pages. Recipe is in article: h2 title, div#itemImage img, first ul = ingredients, ol = method, last ul = diet tags. Makes/Preparation time/Cooking time/Total time are p>strong labels separated by br. No byline; footer '<b>© 2011 - 2025 Anne (Beaubien) Jensen</b>' on 178 of 178 pages. No image credit, no source markers found.",
+ "ingredients": {
+  "scope": [
+   "article"
+  ],
+  "rows": ":scope > ul:first-of-type > li"
+ },
+ "method": {
+  "css": [
+   "article > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article > h2",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "\\s*\\|\\s*WaffleHearts$"
+  },
+  "author_name": {
+   "css": [
+    "b:-soup-contains('©')"
+   ],
+   "strip": "^©\\s*[\\d\\s\\-–]*"
+  },
+  "servings": {
+   "css": [
+    "article p:has(> strong:-soup-contains('Makes:'))"
+   ],
+   "strip": "^\\s*Makes:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "article p:has(> strong:-soup-contains('Preparation time'))"
+   ],
+   "strip": "^.*?Preparation time:\\s*|\\s*(?:Cooking|Total) time:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "article p:has(> strong:-soup-contains('Cooking time'))"
+   ],
+   "strip": "^.*?Cooking time:\\s*|\\s*Total time:.*$"
+  },
+  "total_time": {
+   "css": [
+    "article p:has(> strong:-soup-contains('Total time'))"
+   ],
+   "strip": "^.*?Total time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div#itemImage img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#itemImage img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

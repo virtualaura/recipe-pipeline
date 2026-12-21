@@ -1,0 +1,56 @@
+{
+ "domain": "thesweetrebellion.co.za",
+ "version": 1,
+ "notes": "WordPress (Qode theme) blog, no recipe plugin and no JSON-LD on 57 of 57 pages. Ingredients are <p> blocks inside div.post_text_inner with one ingredient per <br> line; group headings are the first line of a block, ending in ':' (often <em>). Every page has a 'Directions' heading; no <ol> method lists. Intro prose paragraphs sometimes contain <br> and are dropped by the skip regex (long lines ending in sentence punctuation). Yield is printed as '(Serves 8-10)' / '(Makes 12)' on 25 of 57 pages. Name is h2.entry_title with a date span prefix. Author is span.post_author 'by Astrid' on 57 of 57. Main photo is div.post_image img.wp-post-image on 57 of 57. No image credit on 57 of 57 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.post_text_inner"
+  ],
+  "rows": "p:has(br)",
+  "split_br": true,
+  "heading_regex": "^([^:]{2,60}):\\s*$",
+  "skip": "^(?=.{50,}$).*[.!?]\\s*$|^(?=.{90,}$).*\\)\\s*$|^[`\\s]*$|^\\((?:[Ss]erves|[Mm]akes)[^)]*\\)$"
+ },
+ "method": {
+  "css": [
+   "div.post_text_inner :is(h2,h3,h4,h5,h6,p):-soup-contains('Directions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.entry_title",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "^\\d{1,2}\\s+[A-Za-z]{3}\\s+|\\s+-\\s+The Sweet Rebellion$"
+  },
+  "author_name": {
+   "css": [
+    "span.post_author"
+   ],
+   "strip": "^by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.post_text_inner p:-soup-contains('(Serves'):has(br)",
+    "div.post_text_inner p:-soup-contains('(Makes'):has(br)",
+    "div.post_text_inner p:-soup-contains('(makes'):has(br)",
+    "div.post_text_inner p:-soup-contains('(serves'):has(br)",
+    "div.post_text_inner p:is(:-soup-contains('(Serves'), :-soup-contains('(Makes'), :-soup-contains('(makes'), :-soup-contains('(serves'))"
+   ],
+   "strip": "^[\\s\\S]*?\\((?=[Ss]erves|[Mm]akes)|\\)[\\s\\S]*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.post_image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

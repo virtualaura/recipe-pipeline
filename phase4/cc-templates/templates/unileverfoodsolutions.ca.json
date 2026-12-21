@@ -1,0 +1,66 @@
+{
+ "domain": "unileverfoodsolutions.ca",
+ "version": 2,
+ "notes": "Recipe card under div.recipe-layout-wrapper: one ul of li.js-accordion-desktop rows per group, group name in a sibling h4 (cholent-with-kishka: Kishka, Cholent; most pages use step names such as 'Prepare the Salad'). Rows read name then quantity. A cost-calculator popup repeats every quantity after the card, so the end check flags amount_after on nearly every page (111 of 114 recipe pages in try); the rows are complete. Hero photo in div.recipe-image-v2, or a video still (div.js-video-still) on about 36 of 484 pages. No visible author (footer brand only) and no image credit on 20 of 20 sampled pages. /en/recipes/ listing pages (128 of 484) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-layout-wrapper :has(> ul > li.js-accordion-desktop)"
+  ],
+  "rows": "li.js-accordion-desktop div.ingredient-row",
+  "headings": ":scope > h4"
+ },
+ "method": {
+  "css": [
+   "li[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detailv3__description h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image-v2 img",
+    "div.js-video-still img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image-v2 img"
+   ],
+   "take": "attr:alt",
+   "strip": "\\s*[–-]\\s*-\\s*Recipe$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.numberof-serving [value]"
+   ],
+   "take": "attr:value"
+  },
+  "prep_time": {
+   "css": [
+    "span.preparation-time[itemprop=prepTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory",
+    "div.recipe-delivery-season div.recipe-tag-yellow"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

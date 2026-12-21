@@ -1,0 +1,71 @@
+{
+ "domain": "barracudadiner.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD, 115 pages all /recipe/N. 57 pages are 'Free recipe' with the full list in div#method ul.ingredient-list; 58 are 'Members recipe' where the list shows 2 rows plus 'plus N more ingredients' inside div.panel.fade-locked and a div.paywall. Locked pages are scoped out (no rows) because their list is truncated. Hero photo in div.rd-hero-img; servings and minutes in div.meta-tile; category in breadcrumbs; no author, no credit, no group headings on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#method.rd-body:not(:has(.fade-locked)):not(:has(~ div.paywall))"
+  ],
+  "rows": "ul.ingredient-list > li",
+  "skip": "^plus \\d+ more ingredients?$"
+ },
+ "method": {
+  "css": [
+   "div#method.rd-body ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rd-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rd-hero-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rd-hero-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.meta-tile:has(> div.k:-soup-contains('Servings')) > div.v"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.meta-tile:has(> div.k:-soup-contains('Minutes'))"
+   ],
+   "drop": "^0+ Minutes$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.crumbs a:last-of-type"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

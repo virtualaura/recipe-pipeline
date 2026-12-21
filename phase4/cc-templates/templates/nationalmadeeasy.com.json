@@ -1,0 +1,61 @@
+{
+ "domain": "nationalmadeeasy.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 82 of 82 pages. Ingredients are li rows in div.rec-desc.recipe-ingredients, group headings as h2/h3/h4/strong inside it (nanaimo-cake 'For Base:', custard-cream-filled-donuts 'CUSTARD FILLING:'). Method in the other div.rec-desc. Servings and Ready In in ul.serving-cont. Photo is img.featured-video-image. No author, credit, source or book shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.rec-desc.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h2:not(:-soup-contains('Ingredients')), h3, h4, h5, p > strong, p:not(:has(li))",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.rec-desc:not(.recipe-ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pg-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.serving-cont li:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.serving-cont li:-soup-contains('Ready In')"
+   ],
+   "strip": "^\\s*Ready In\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.featured-video-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

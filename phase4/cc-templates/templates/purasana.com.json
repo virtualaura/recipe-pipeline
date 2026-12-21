@@ -1,0 +1,65 @@
+{
+ "domain": "purasana.com",
+ "version": 1,
+ "notes": "Next.js blog, no JSON-LD. Recipe body in div.rich-text-block-tailwind: a label (h2/h3/div[data-slot=txt]/bold p) reading Ingredients, Ingrédients, What do you need or following ingredients, then ul lists or p split at br, then a method label (Preparation, Préparation, Instructions, Méthode, Follow the steps). Method may be ul, ol or p. Author paragraph in the article header is empty on 20 of 20 sampled pages. Marker Photo on 0 of 103 pages. og:image is the site logo, so the photo comes from article img; golden-milk-overnight-oats (en and fr) has no article img. Servings and duration appear as Number: and Duration: lines on 1 page. No recipe rows on 21 pages: 10 listing, 9 product category, 2 articles.",
+ "ingredients": {
+  "scope": [
+   "div.rich-text-block-tailwind:has(ul, br, p)"
+  ],
+  "rows": ":is(h2,h3,h4,h5,div[data-slot=txt],p:has(b),p:-soup-contains('following ingredients','ingrédients suivants')):-soup-contains('ngredient','ngrédient','NGREDIENT','NGRÉDIENT','What do you need','What you need','dont vous avez besoin','Ce qu','De quoi') ~ ul:not(:is(h2,h3,h4,h5,div[data-slot=txt],p:has(b)):-soup-contains('repar','répar','nstruction','éthode','ethod','REPAR','RÉPAR','NSTRUCTION','Follow the steps','Suivez','étapes') + ul) > li, :is(h2,h3,h4,h5,div[data-slot=txt],p:has(b)):-soup-contains('ngredient','ngrédient','NGREDIENT','NGRÉDIENT','What do you need','What you need','dont vous avez besoin','Ce qu','De quoi') ~ p:is(:has(br),:-soup-contains('•'),:has(> a)):not(:has(> b)):not(:is(h2,h3,h4,h5,div[data-slot=txt],p:has(b)):-soup-contains('repar','répar','nstruction','éthode','ethod','REPAR','RÉPAR','NSTRUCTION','Follow the steps','Suivez','étapes') ~ p)",
+  "headings": "h2:is(:has(~ h2), h2 ~ h2), :is(h2,h3,h4,h5,div[data-slot=txt],p:has(b)):-soup-contains('ngredient','ngrédient','NGREDIENT','NGRÉDIENT','What do you need','What you need','dont vous avez besoin','Ce qu','De quoi') ~ :is(h3,h4,h5,div[data-slot=txt],p:not(:has(br)):not(:-soup-contains('•')):not(:has(> a))):not(:-soup-contains('ngredient','ngrédient','NGREDIENT','NGRÉDIENT','What do you need','What you need','dont vous avez besoin','Ce qu','De quoi','repar','répar','nstruction','éthode','ethod','REPAR','RÉPAR','NSTRUCTION','Follow the steps','Suivez','étapes')), div[data-slot=txt]:-soup-contains('dough','filling','pâte','garniture','intérieur')",
+  "split_br": true,
+  "skip": "^[\\W_]*$",
+  "row_strip": "^[•·\\s]+",
+  "heading_regex": "^((?:For|Pour) (?!\\d)[^:]{3,60})\\s*:\\W*$"
+ },
+ "method": {
+  "css": [
+   ":is(h2,h3,h4,h5,div[data-slot=txt],p:has(b)):-soup-contains('repar','répar','nstruction','éthode','ethod','REPAR','RÉPAR','NSTRUCTION','Follow the steps','Suivez','étapes') ~ :is(ol,ul,p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article header h1"
+   ],
+   "strip": "\\s*\\|\\s*(?:Recipes?|Recettes?)(?: faciles)?\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "article img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rich-text-block-tailwind p:-soup-contains('Number:')"
+   ],
+   "strip": "^.*Number:\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.rich-text-block-tailwind p:-soup-contains('Duration:')"
+   ],
+   "strip": "^.*?Duration:\\s*|\\s*Number:.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

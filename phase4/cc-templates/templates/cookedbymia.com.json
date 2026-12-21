@@ -1,0 +1,105 @@
+{
+ "domain": "cookedbymia.com",
+ "version": 1,
+ "notes": "WordPress + Tasty Recipes card on 92 of 93 pages. Card ingredient rows are p elements, not li; group headings are plain rows with no separate markup. 2 pages have an empty card and 1 page has no card; those 3 carry the list as ul under an Ingredients h2 in the post body. Adapted from, Recipe from, Inspired by, Reprinted, courtesy of, cookbook and Photo by count 0 of 93 pages in raw HTML; lowercase 'recipe from' counts 1 (ground-beef-tacos), with no match in that page's element text. The card's method value is a cooking method (Searing, Slow Cooker), so it is not taken as meal_type.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients:has(p, li)",
+   ".entry-content"
+  ],
+  "rows": ".tasty-recipes-ingredients p, .tasty-recipes-ingredients li, h2:-soup-contains('Ingredient') ~ ul > li",
+  "heading_regex": "^(?:→\\s*)?(?=.*:$|(?:Main Ingredients|Equipment|Poultry|Cheese|Fruit|Sweeteners & Flavorings|Seasonings|Fats|Topping & Garnish|Beef Tenderloin Roast|Garlic Herb Butter)$)([^:]{1,60}):?$",
+  "row_strip": "^→\\s*",
+  "skip": "^\\(Full ingredient list",
+  "skip_groups": "^Equipment",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions:has(p, li)",
+   ".entry-content h2:-soup-contains('Direction') ~ ol",
+   ".entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name",
+    "span.author.vcard a"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

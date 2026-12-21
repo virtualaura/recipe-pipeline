@@ -1,0 +1,71 @@
+{
+ "domain": "hobbit.be",
+ "version": 1,
+ "notes": "93 saved pages, all div.recipe-content-block layout with h6 Ingredients/Ingredienten then h6 Usage. JSON-LD on 0 of 93. Ingredients sit in one p as source lines; many lines hold several ingredients separated by commas, which apply.py cannot split. No author marker (Author, Auteur 0 of 93). Photo credit printed as 'Pictures:' on 5 of 93; Foto, Photo 0 of 93. Image alt empty on 4 of 4 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content-block:has(> h6:-soup-contains('Ingredi'))"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "(?i)^(?=ingredi.*\\b(?:the|de|het)\\b|(?!ingredi).*:\\s*$)(?:ingredi\\S* (?:for|voor) )?(.{2,60}?):?\\s*$",
+  "skip": "^(?:ingredi[eë]nt(?:s|en)?(?:\\s+(?:for|to serve|voor)\\s+.*\\d.*)?:?|(?:serves?|makes|voor)\\s+\\d.*|\\d+\\s*pers\\w*|vegan,\\s*gluten-?(?:free|vrij))$",
+  "row_strip": "^\\s*[-–•·●]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content-block:not(:has(> h6:-soup-contains('Ingredi'))):has(> h6)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-content-title h3"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-content-block p:-soup-contains('Pictures:')"
+   ],
+   "strip": "^.*?\\bPictures:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content-block:has(> h6:-soup-contains('Ingredi')) p:-soup-contains('serves ', 'Serves ', 'Makes ', 'makes ', ' pers', ' people', 'serve 2', 'serve 4', 'serve 6')"
+   ],
+   "strip": "^.*?\\b(?=\\d+\\s*(?:pers\\b|personen|persons|people))|^.*?\\b(?:serves?|makes)\\s+(?=\\d)|(?<=\\d)\\s.*$",
+   "drop": "^\\D"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-content-title h6"
+   ],
+   "strip": "\\s*●.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-content-block p:is(:-soup-contains('Recipe:'), :-soup-contains('Recept:'))"
+   ],
+   "strip": "^.*?\\bRec(?:ipe|ept):\\s*|\\s*(?:book:|uit het kookboek|Pictures:).*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe-content-block p:is(:-soup-contains('Recipe:'), :-soup-contains('Recept:')):is(:-soup-contains('book:'), :-soup-contains('uit het kookboek'))"
+   ],
+   "strip": "^.*?(?:\\bbook:|uit het kookboek)\\s*"
+  }
+ }
+}

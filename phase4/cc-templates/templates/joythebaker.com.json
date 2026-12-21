@@ -1,0 +1,59 @@
+{
+ "domain": "joythebaker.com",
+ "version": 1,
+ "notes": "Elementor WordPress blog. 325 of 340 pages hold the recipe in one or more div.printable blocks of plain <p> lines (title in <strong>, yield line, Print button, ingredient lines, then method paragraphs in the same block, no markup difference); 15 pages carry a Tasty Recipes card (div.tasty-recipes-ingredients), 1 of them also has div.printable. 7 pages have neither (recipe as bare <p> in the post body) and give no rows. No JSON-LD author on sampled pages; byline 'By Joy the Baker' shown.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients",
+   "div.elementor-widget-container:has(> div.printable)"
+  ],
+  "rows": "div.printable p, li",
+  "headings": "div.printable p:has(> strong):not(:has(a.printthis)), h4, h3",
+  "heading_regex": "^\\s*(For (?:the )?.{2,40}?):\\s*$",
+  "split_br": true,
+  "skip": "^\\s*$|(?i:^print this recipe|^(makes|serves|yields?|adapted|recipe (from|adapted)|from)\\b|copy and paste this recipe|^to make\\b.*:\\s*$)|^\\d+\\.\\s+[A-Z]|^(?![\\d½¼¾⅓⅔⅛])(?:.*[a-z\\)]\\.\\s+[A-Z]|.{140,}|.{50,}[.!]\\s*$)"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div.printable"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.elementor-post-info__item--type-author"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield",
+    "div.printable > p:-soup-contains('makes ', 'Makes', 'serves', 'Serves', 'Yield')"
+   ],
+   "strip": "\\s+\\d+\\s*x\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-info a"
+   ],
+   "many": true
+  }
+ }
+}

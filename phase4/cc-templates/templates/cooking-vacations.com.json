@@ -1,0 +1,90 @@
+{
+ "domain": "cooking-vacations.com",
+ "version": 1,
+ "notes": "WP Delicious recipe plugin on 99 of 100 saved pages; the other page (/789/limoncello-italian-summer-cooler/) is a 2005 article with a free-text recipe and no dr-ingredients-list, so it gives no rows. Group headings are h3 inside div.recipe-ingredients (present on 6 of 16 probed pages). Author is JSON-LD only (Chloe): no page element contains the name on 16 of 16 probed pages. Servings printed on 56 of 100 pages. No recipe source, book or credit marker: 'courtesy', 'Reprinted', 'Source:', 'Credit' on 0 of 100 pages.",
+ "ingredients": {
+  "scope": [
+   "div.dr-ingredients-list div.recipe-ingredients"
+  ],
+  "rows": "li.recipe-ingredient",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.dr-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wpdelicious-recipe-info-metas span.dr-yields"
+   ],
+   "strip": "^\\s*Servings:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-sim-metaa.dr-cook-time:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*|\\s*(?:Cook|Total|Additional) Time.*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-sim-metaa.dr-cook-time:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time\\s*|\\s*(?:Total|Additional) Time.*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-sim-metaa.dr-cook-time:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category.dr-recipe-keys a"
+   ],
+   "strip": "^[A-Z]\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

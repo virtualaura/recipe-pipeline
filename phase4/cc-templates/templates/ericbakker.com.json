@@ -1,0 +1,52 @@
+{
+ "domain": "ericbakker.com",
+ "version": 1,
+ "notes": "Blog article pages without a recipe card; ingredients sit in div.singl_text after an Ingredients heading (h2-h6 or p > strong), as ul/li or as p with br lines. Further sections follow the Method heading on some pages (bruschetta, Maranui fritters, red cabbage), so lists after Method are kept and method steps are dropped by skip. Pages with no Ingredients heading (sesame-biscuits, couscous-and-eggplant-salad) use the list or br paragraph directly before the Method heading. No image credit marker on 105 of 105 pages.",
+ "ingredients": {
+  "scope": [
+   "div.singl_text"
+  ],
+  "rows": ":is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient'),p:has(> :is(strong,b):-soup-contains('ngredient'))):not(:-soup-contains('Avoid','Shopping','Mix Ingredients')) ~ ul > li, :is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient'),p:has(> :is(strong,b):-soup-contains('ngredient'))):not(:-soup-contains('Avoid','Shopping','Mix Ingredients')) ~ div li, :is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient'),p:has(> :is(strong,b):-soup-contains('ngredient'))):not(:-soup-contains('Avoid','Shopping','Mix Ingredients')) ~ p:has(br), :is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient'),p:has(> :is(strong,b):-soup-contains('ngredient'))):not(:-soup-contains('Avoid','Shopping','Mix Ingredients')) ~ p:not(:is(h2,h3,h4,h5,h6):-soup-contains('ethod','irections'):not(:-soup-contains('ngredient')) ~ p):not(ul ~ p):not(:has(> :is(strong,b):-soup-contains('ngredient'))), p:has(> :is(strong,b):-soup-contains('ngredient')):has(br):not(:-soup-contains('Avoid','Shopping','Mix Ingredients')), div.singl_text:not(:has(> :is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient'),p:has(> :is(strong,b):-soup-contains('ngredient'))))) ul:has(+ :is(h2,h3,h4,h5,h6):-soup-contains('ethod','irections')) > li, div.singl_text:not(:has(> :is(:is(h2,h3,h4,h5,h6):-soup-contains('ngredient'),p:has(> :is(strong,b):-soup-contains('ngredient'))))) p:has(br):has(+ :is(h2,h3,h4,h5,h6):-soup-contains('ethod','irections'))",
+  "headings": ":is(h3,h4,h5):not(:-soup-contains('ethod','irections'))",
+  "split_br": true,
+  "row_strip": "^\\s*[–—•·*-]\\s*",
+  "skip": "^\\s*[–—•·*-]?\\s*(?:\\d+\\.\\s|(?:Preheat|Pre-heat|Heat|Place|Mix|Add(?!\\s+(?:two|about|some|\\d))|Gently|Roast|Top\\s+with|By the way|Don.t|The flavour|Cook|Boil|Drain|Serve|Combine|Whisk|Stir|Bake|Slice(?!\\s+in\\b)|Cut|Rub|Grill|Put|Pour|Blend|Bring|Remove|Transfer|Sift|Sieve|Toss|Fry|Saute|Season|Spread|Spoon|Line|Grease|Beat|Fold|Allow|Let|Cover|Quarter|Simmer|Steam|Soak|Rinse|Wash|Peel|Chop|Shred|Shake|Arrange|Roll|Garnish|Store|Refrigerate|Chill|Enjoy|Note|Now|Repeat|Turn|Make|Process|Puree|Pulse|Use|Try|Keep|Prepare|Finally|Then|Begin|Start|In a|Once|When|While|If|This|These|You|It|I(?!\\s+add))\\b)|^\\s*(?:Ingredients?|Method|Directions|Instructions)\\b[^.]{0,40}$|^(?!Dilute|Slice in|Add\\s+(?:two|about|some|\\d)|I add)[A-Z].{59,}\\.\\s*$",
+  "skip_groups": "^\\d+\\.\\s"
+ },
+ "method": {
+  "css": [
+   "div.singl_text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.articles_single_page h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.articles_single_page_img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.articles_single_page span.user_name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.singl_text p > em:-soup-contains('Makes')",
+    "div.singl_text p > em:-soup-contains('Serves')",
+    "div.singl_text span:-soup-contains('Serves ')",
+    "div.singl_text em:-soup-contains('Makes ')"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

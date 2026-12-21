@@ -1,0 +1,80 @@
+{
+ "domain": "navs-online.org",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 70 of 70 pages. Ingredients are li in div.ingredient-listing under h4 'Ingredients for X:' headings (group per h4; multi-group e.g. triple-citrus-cupcakes, chazwich). Servings and Prep/Cook/Total Time are span.recipe-fact ('Serves/Yields:' on 59 of 70). Author, book and photo credit come from the last child of div.push--top: 'This recipe is from the book TITLE [by NAME] and is provided courtesy of the author(s) NAME. [Photo credit: © X | Photos are courtesy of X]'; author on 66 of 70, credit on 9 of 70. chazwich prints book 'xxxxxxx' (dropped). sharp-cheddar has no notice. No recipe_source beyond the book notice. Photo from og:image, 70 of 70.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content"
+  ],
+  "rows": "div.ingredient-listing li",
+  "headings": "div.ingredient-listing h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content > div:not(.ingredient-listing)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header#masthead h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.push--top > :last-child:-soup-contains('courtesy of the author')",
+    "div.push--top > :last-child:-soup-contains('from the book'):-soup-contains(' by ')"
+   ],
+   "strip": "^.*?courtesy of the authors?\\s+|^.*? by\\s+|\\s+and (?:is provided|publisher)\\b.*$|\\.?\\s*(?:Photos? (?:are courtesy|credit)|Used with|©).*$|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "span.recipe-fact:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves/Yields:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.recipe-fact:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.recipe-fact:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.recipe-fact:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.push--top > :last-child:is(:-soup-contains('Photo credit'), :-soup-contains('Photos are courtesy'))"
+   ],
+   "strip": "^.*Photo(?:s are courtesy of| credit:?)\\s*(?:©\\s*)?|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.push--top > :last-child:-soup-contains(' the book')"
+   ],
+   "strip": "^.*? the book\\s*|\\s+(?:by\\s.*|and is provided.*)$",
+   "drop": "^x+$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

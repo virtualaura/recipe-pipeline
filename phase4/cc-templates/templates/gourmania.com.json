@@ -1,0 +1,74 @@
+{
+ "domain": "gourmania.com",
+ "version": 1,
+ "notes": "Custom WordPress bs_recipe post type, no JSON-LD on 151 of 151 pages. Ingredients are one p.recipe__ingredients split at <br>; method in div.recipe__instructions. Header has p.recipe__subtitle with category links and an optional second p.recipe__subtitle with Yield/Makes/Serves. Recipe photo img.recipe__image in figure.recipe__figure on 7 of 151 pages; other images are logos, plate.png and book/article covers in the 'featured in these books & articles' hovercards. Photo credit in figcaption.recipe__caption ('Photo Courtesy of ...') on 1 page. No author byline: Norene Gilletz appears only in the footer copyright on 151 of 151 pages. 'Source: ...' as the first method paragraph on 2 pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p.recipe__ingredients",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Za-z ,&'’-]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__title"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "p.recipe__subtitle:has(a) a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "p.recipe__subtitle:not(:has(a))"
+   ],
+   "strip": "^Yield\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.recipe__figure img.recipe__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.recipe__figure img.recipe__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "figure.recipe__figure figcaption.recipe__caption:-soup-contains('Courtesy')"
+   ],
+   "strip": "^.*?Photo\\s+Courtesy\\s+of\\s+",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe__instructions p:-soup-contains('Source:')"
+   ],
+   "strip": "^\\s*Source\\s*:\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

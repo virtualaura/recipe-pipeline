@@ -1,0 +1,100 @@
+{
+ "domain": "clover.co.za",
+ "version": 1,
+ "notes": "WordPress theme clovercorporate, 101 pages, no JSON-LD. 100 recipe pages at /recipe/, 1 listing (/recipe_category/snacks/) gives no rows. Ingredients sit in div.ingredients as li, p per row, or one p split at br. Group headings are strong or em lines; bold product names (Olive Pride) inside a row are not headings. h1 is truncated on long titles (ends '...'), so recipe_name comes from og:title, with the TV episode label removed. Yield and times appear in div.recipe-prep p or as bare text in div.content-text. Author is 'Recipe by' text in div.content-text; on Olive Pride Chef's Tour pages it is a bare 'Name | Place' line after the h1. No image credit and no alt text on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li, p",
+  "headings": "strong:not(:-soup-contains('Olive Pride')), p > em:not(:-soup-contains('Olive Pride'))",
+  "split_br": true,
+  "row_strip": "^\\s*[•·*-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*[-–]\\s*(?:Ep|Episode)\\.?\\s*\\d+(?=\\s*(?:\\||$))|\\s*\\|\\s*Clover Corporate\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe_img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.content-text:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe By'))",
+    "div.content-text:is(:-soup-contains('Jan Braai'), :-soup-contains('Reuben Riffel'), :-soup-contains('Luyanda Mafanya'))"
+   ],
+   "strip": "(?s)^.*?Recipe by\\s*:?\\s*|^.*?(?=Jan Braai|Reuben Riffel|Luyanda Mafanya)|\\s*\\|.*$|\\s+(?-i:Serves|Makes|Preparation|Cooking)\\b.*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-prep p:-soup-contains('SERVES')",
+    "div.recipe-prep p:-soup-contains('Serves')",
+    "div.recipe-prep p:-soup-contains('Makes')",
+    "div.content-text:-soup-contains('Serves')",
+    "div.content-text:-soup-contains('Makes')"
+   ],
+   "strip": "(?s)^.*?\\b(?-i:SERVES|Serves|Makes)\\b\\s*:?\\s*|\\s+(?:Preparation|Prep|Cooking|Baking|Recipe by)\\b.*$|\\s+(?-i:[A-Z][a-z]*)\\s+(?-i:[a-z]+)\\s.*$",
+   "drop": "^.{40,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-prep p:-soup-contains('PREP')",
+    "div.recipe-prep p:-soup-contains('Prep')",
+    "div.content-text:-soup-contains('Prep')"
+   ],
+   "strip": "(?s)^.*?(?i:\\bprep(?:aration)?(?:\\s*time)?)\\s*:?\\s*|\\s+(?i:cooking|baking|serves|makes|recipe by)\\b.*$|\\s+(?-i:[A-Z][a-z]*)\\s+(?-i:[a-z]+)\\s.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-prep p:-soup-contains('COOK')",
+    "div.recipe-prep p:-soup-contains('Cook')",
+    "div.recipe-prep p:-soup-contains('Baking')",
+    "div.content-text:-soup-contains('Cooking time')",
+    "div.content-text:-soup-contains('Baking time')"
+   ],
+   "strip": "(?s)^.*?(?i:\\b(?:cooking|cook|baking)(?:\\s*time)?)\\s*:?\\s*|\\s+(?i:preparation|prep|serves|makes|recipe by)\\b.*$|\\s+(?-i:[A-Z][a-z]*)\\s+(?-i:[a-z]+)\\s.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-prep p:-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe_detail_top [class*=cat] a",
+    "div.recipe_detail_top [class*=cat] > *"
+   ],
+   "many": true
+  }
+ }
+}

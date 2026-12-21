@@ -1,0 +1,74 @@
+{
+ "domain": "shefsid.com",
+ "version": 1,
+ "notes": "Two layouts. 95 of 110 pages: pivoo theme, ingredients are free p or ul/li lines inside div.pivoo-post--main-content after an 'Ingredients' h1-h6 (67 pages with id h-ingredients), a 'What You'll Need' heading, or a p>strong 'Ingredients:' paragraph; the list ends at the next heading not starting 'For ' / containing 'Optional', or a p>strong 'Instructions:' paragraph. Group headings are 'For the X:' p or h2-h6 lines. 15 of 110 pages: sx theme, ul.sx-checklist li in section#recipe. Servings and times: div.pivoo-recipe-box carries hidden 'Prep Time'/'Serves' markup with no visible text on 3 of 3 checked pages; sx pages show only ingredient/step counts (2 of 2). No image credit on any page (count 'Photo:'/'Photo by' 0 of 110).",
+ "ingredients": {
+  "scope": [
+   "section#recipe div.sx-ing",
+   "div.pivoo-post--main-content"
+  ],
+  "rows": "ul.sx-checklist li, :is(:is(h1,h2,h3,h4,h5,h6):is(:-soup-contains('ngredients'),:-soup-contains('Need')), p:has(> strong:only-child):-soup-contains('ngredients')) ~ :is(p, :is(h2,h3,h4,h5,h6):-soup-contains('For ')):not(:is(:is(h1,h2,h3,h4,h5,h6):is(:-soup-contains('ngredients'),:-soup-contains('Need')), p:has(> strong:only-child):-soup-contains('ngredients')) ~ :is(:is(h1,h2,h3,h4,h5,h6):not(:-soup-contains('For ')):not(:-soup-contains('ngredient')):not(:-soup-contains('Optional')):not(:-soup-contains('Need')), p:has(> strong:only-child):is(:-soup-contains('nstruction'),:-soup-contains('irections'),:-soup-contains('ethod'))) ~ *):not(p:has(> strong:only-child):is(:-soup-contains('nstruction'),:-soup-contains('irections'),:-soup-contains('ethod'))), :is(:is(h1,h2,h3,h4,h5,h6):is(:-soup-contains('ngredients'),:-soup-contains('Need')), p:has(> strong:only-child):-soup-contains('ngredients')) ~ :is(ul,ol):not(:is(:is(h1,h2,h3,h4,h5,h6):is(:-soup-contains('ngredients'),:-soup-contains('Need')), p:has(> strong:only-child):-soup-contains('ngredients')) ~ :is(:is(h1,h2,h3,h4,h5,h6):not(:-soup-contains('For ')):not(:-soup-contains('ngredient')):not(:-soup-contains('Optional')):not(:-soup-contains('Need')), p:has(> strong:only-child):is(:-soup-contains('nstruction'),:-soup-contains('irections'),:-soup-contains('ethod'))) ~ *) > li",
+  "headings": ":is(h2,h3,h4,h5,h6):-soup-contains('For ')",
+  "split_br": true,
+  "heading_regex": "^((?:For|To make|To serve) [^.!?]{1,50}):$"
+ },
+ "method": {
+  "css": [
+   "section#recipe ol",
+   "div.pivoo-post--main-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.sx-recipe__title",
+    "h1.pivoo-single-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.sx-byline__by",
+    "span.byline"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "figure.sx-recipe__hero img",
+    "div.pivoo-single-post-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.sx-recipe__hero img",
+    "div.pivoo-single-post-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.sx-recipe__chips",
+    "li.recipe-meta-typography"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

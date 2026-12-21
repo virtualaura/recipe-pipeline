@@ -1,0 +1,78 @@
+{
+ "domain": "jamieoliver.com",
+ "version": 3,
+ "notes": "Astro site. Ingredients are p.type-body rows in div.ingredients-rich-text (682 of 696 pages); group headings are plain p rows ending in ':' ('For the bechamel:', 185 pages carry 'For the '). 13 pages are category listings redirected from recipe URLs (no ingredients-rich-text, no recipe-facts). Author shown only in div.original-source 'Recipe From <book> By <author>' (418 of 696). Servings and total time in div.recipe-fact__item; no prep/cook split. Recipe photo in div.recipe-page__image-wraper img.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-rich-text"
+  ],
+  "rows": "p",
+  "headings": "p.type-h5",
+  "heading_regex": "(?i)^(For (?:the )?[^\\d,]{1,50}?:?|[^:]{2,60}:)$"
+ },
+ "method": {
+  "css": [
+   "#method-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.detail-panel__page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.original-source__content-body p.type-body-sm span.capitalize",
+    "div.original-source"
+   ],
+   "strip": "^.*?\\bBy\\s+|\\s*BUY THE BOOK.*$|\\s+(?:FIND OUT MORE|Find out more|About our recipes|Jamieoliver\\.com)\\b.*$",
+   "drop": "^Recipe From(?!.*\\bBy\\b)",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-fact__item:-soup-contains('serves')",
+    "div.recipe-fact__item:-soup-contains('makes')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-facts__container div.recipe-fact__item:first-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-page__image-wraper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-page__image-wraper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "a[data-event-label=\"recipes_pdp_tags_click\"]"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "forksoverknives.com",
+ "version": 5,
+ "notes": "906 pages, one custom layout. Recipe card section.not-prose > section.mb-20 holds the ingredients (ul.font-serif > li) and, after an 'Instructions' heading, the method in the same ul.font-serif class, so rows exclude lists after 'Instructions'. Group headings are h3 on 46 of 906 pages. ul.add-info carries 'Prep-time: X / Ready In: Y' in one li, a 'Makes'/'Serves' yield li (yield on 844 of 906; 'Serving size' alone on 61) and 'Serving size'. Author is the visible byline link (300 of 300 tried). No photo credit on the site ('Photo:' only once, inside an author bio); image_url from og:image, filled 300 of 300. 2 listing pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "section.not-prose section.mb-20"
+  ],
+  "rows": "ul.font-serif > li:not(:-soup-contains-own('Instructions') ~ * li)",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "section.not-prose section.mb-20 :-soup-contains-own('Instructions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ul.breadcrumbs > li:nth-child(2)"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.not-prose p.not-prose a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ul.add-info > li:-soup-contains('Makes')",
+    "ul.add-info > li:-soup-contains('Serves')",
+    "ul.add-info > li:not(:-soup-contains('Prep-time')):not(:-soup-contains('Serving size'))",
+    "ld:recipeYield"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul.add-info > li:-soup-contains('Ready In')",
+    "ld:totalTime"
+   ],
+   "strip": "^.*Ready In:\\s*",
+   "drop": "^\\s*$|^PT(0D)?0H0M$"
+  },
+  "prep_time": {
+   "css": [
+    "ul.add-info > li:-soup-contains('Prep-time')",
+    "ld:prepTime"
+   ],
+   "strip": "^Prep-time:\\s*|\\s*/\\s*Ready In:.*$",
+   "drop": "^\\s*$|^PT(0D)?0H0M$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

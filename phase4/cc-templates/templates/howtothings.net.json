@@ -1,0 +1,49 @@
+{
+ "domain": "howtothings.net",
+ "version": 1,
+ "notes": "Thrive Architect pages with a stat strip (Ingredients, Steps, Serves, Cook Time) and an Ingredients content box; 95 of 102 pages carry the box, the other 7 are articles and give no rows. Group headings are text elements between styled lists. No JSON-LD. The only img elements on 6 of 6 probed recipe pages are the site logo, and section.tcb-post-content holds no img on 4 of 4 probed pages, so image_url and image_credit are declared absent. Author appears only in meta[name=author], not in the visible page (0 visible matches on 5 of 5 probed pages), so author_name is declared absent.",
+ "ingredients": {
+  "scope": [
+   "div.tve-cb:has(> div.thrv-styled_list):has(> div.thrv_text_element > p:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.thrv-styled-list-item",
+  "headings": "div.thrv_text_element:not(:first-child) > p"
+ },
+ "method": {
+  "css": [
+   "div.tve_shortcode_rendered > ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1 span.thrive-shortcode-content"
+   ],
+   "strip": "^How to make\\s+|\\s*-\\s*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.thrv_text_element:has(> p > strong:-soup-contains('Serves')) + div"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.tcb-flex-col:has(strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^Cook Time\\s*",
+   "drop": "^0+-0+ Min$"
+  }
+ }
+}

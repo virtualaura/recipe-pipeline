@@ -1,0 +1,83 @@
+{
+ "domain": "sunfedranch.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin. 44 of 56 saved pages carry div#recipe-ingredients; 12 are cooking-style listings with no rows. Rows are li, except autumn-beef-bolognese (one p of bullet lines split at br). Group headings are div > strong or p > strong (2 of 44 sampled recipe pages). Servings and times sit in ul#recipe-variables as value text before a b label. Author is the header site name on 44 of 44; no photo credit, recipe source or book on 44 of 44 ('Recipe from:' is a print footer followed by the page URL).",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients"
+  ],
+  "rows": "li, p:-soup-contains('•')",
+  "headings": "div:has(> strong), p:has(> strong)",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "div#recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#grid-hero-left h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#titles a span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ul#recipe-variables li p:-soup-contains('SERVING')"
+   ],
+   "strip": "\\s*SERVINGS?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "ul#recipe-variables li p:-soup-contains('PREP TIME')"
+   ],
+   "strip": "\\s*PREP TIME\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "ul#recipe-variables li p:-soup-contains('COOK TIME')"
+   ],
+   "strip": "\\s*COOK TIME\\s*$",
+   "drop": "^(?:N/?A|none|0+|-+)$"
+  },
+  "total_time": {
+   "css": [
+    "ul#recipe-variables li p:-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "\\s*TOTAL TIME\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div#grid-hero-right img.image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#grid-hero-right img.image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

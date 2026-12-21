@@ -1,0 +1,82 @@
+{
+ "domain": "shawneemilling.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 107 pages. Ingredients are li in section.recipe-ingredients ol (span.ingredient-amt + span.ingredient-name), flat list with no group headings on sampled pages. Method in div.entry-content after a 'Directions' heading. Photo in div.recipe-main-image. Prep and Yield in div.recipe-detail; no author shown.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-ingredients"
+  ],
+  "rows": "ol > li"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h1",
+    "article.recipe h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-detail:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-detail:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-header a[href*='/recipes/']:not([href$='.com/recipes/'])"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('ecipe compliments of'), :-soup-contains('ecipe courtesy of'), :-soup-contains('ecipe from'), :-soup-contains('dapted from'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe (?:compliments of|courtesy of|from)|[Aa]dapted from)\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

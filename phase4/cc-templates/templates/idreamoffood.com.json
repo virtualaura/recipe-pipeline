@@ -1,0 +1,54 @@
+{
+ "domain": "idreamoffood.com",
+ "version": 1,
+ "notes": "WordPress post, no JSON-LD, no recipe card; div.thecontent repeats the recipe in several versions, each starting at an h2 containing 'ngredient'; rows are taken from the first version only (up to the next h2), nested li split; 12 of 150 tried pages are listings with no rows; servings and image credit not shown (0 of 138 recipe pages); author is the post header byline 'iDreamOfFood.com' on 138 of 138.",
+ "ingredients": {
+  "scope": [
+   "div.thecontent"
+  ],
+  "rows": "h2:-soup-contains('ngredient') ~ ul:not(h2:-soup-contains('ngredient') ~ h2 ~ ul) li:not(:has(li))",
+  "headings": "h3, h4",
+  "skip_groups": "(?i)equipment|\\btools?\\b|variation|\\btips?\\b|^\\W*(serving|storage)|substitution|\\bsteps?\\b|instruction|preparation|method|nutrition|pairing|\\bfaqs?\\b"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('ngredient') ~ ol:not(h2:-soup-contains('ngredient') ~ ol ~ ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/uploads/']:not([content*='idreamoffood-com-'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.single_post header span.theauthor a",
+    "div.single_post header span.theauthor"
+   ],
+   "strip": "^by\\s+"
+  },
+  "image_alt": {
+   "css": [
+    "div.single_post img[src*='/uploads/']:not(div.thecontent img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

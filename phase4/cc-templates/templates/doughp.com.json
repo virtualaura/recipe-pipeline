@@ -1,0 +1,46 @@
+{
+ "domain": "doughp.com",
+ "version": 1,
+ "notes": "Shopify blog; no JSON-LD on 182 pages. Recipe in article.article main.rte: p headings, ul > li ingredients, ol > li method.",
+ "ingredients": {
+  "scope": [
+   "article.article main.rte:-soup-contains('ngredient')"
+  ],
+  "rows": "p:-soup-contains('ngredient'):not(:-soup-contains('. ', '? ', '! ', ', ')) ~ ul > li, p:-soup-contains('ngredient'):not(:-soup-contains('. ', '? ', '! ', ', ')) ~ p:not(ol ~ p):has(~ ol):not(:has(+ ul)), p:-soup-contains('ngredient'):not(:-soup-contains('. ', '? ', '! ', ', ')) ~ p:not(p:-soup-contains('nstruction', 'irection') ~ p):has(~ p:-soup-contains('nstruction', 'irection')):not(:has(+ ul))",
+  "headings": "p:has(+ ul)",
+  "skip": "(?i)^\\s*(ingredients?|directions?|instructions?|method)\\s*:?\\s*$|(?i)^[\\w &]{0,30}\\bmethod\\s*:\\s*$",
+  "skip_groups": "(?i)instruction|direction|method|steps|tips|ideas|notes"
+ },
+ "method": {
+  "css": [
+   "article.article main.rte ol",
+   "article.article main.rte p:-soup-contains('nstructions:', 'irections:') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.article h1._h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.article img[src*='/cdn/shop/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

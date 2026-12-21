@@ -1,0 +1,69 @@
+{
+ "domain": "thepeppercook.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 111 of 111 pages. Recipe text sits in div.pf-content: ingredient ul lists, method ol lists. Group headings are p elements with strong/b ('For dough:'), inside div.ingredients on some pages and directly in div.pf-content on others. No visible recipe title (h1 is the site logo), so recipe_name comes from <title> minus ' | ThePepperCook'. Main photo is div.post-type-image img. Prep time, cook time and servings are p lines in div.single-recipe-info. No byline on sampled pages; meta author only (not shown), so author_name is absent. No image credit, source or book notice seen. recipes-no-sidebar is a listing page and gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.pf-content"
+  ],
+  "rows": "ul > li",
+  "headings": "p:has(strong), p:has(b)"
+ },
+ "method": {
+  "css": [
+   "div.pf-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "title"
+   ],
+   "strip": "\\s*\\|\\s*ThePepperCook.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.post-type-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single-recipe-info p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.single-recipe-info p:-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.single-recipe-info p:-soup-contains('Cook time')"
+   ],
+   "strip": "^\\s*Cook time\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

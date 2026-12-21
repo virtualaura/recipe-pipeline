@@ -1,0 +1,74 @@
+{
+ "domain": "chriskresser.com",
+ "version": 1,
+ "notes": "WordPress post, no recipe plugin, JSON-LD 0 of 83 pages. Recipe is plain block content in div.content--post: label paragraphs (Type of dish:, Equipment:, Servings:, Ingredients:, Directions:), ingredients in ul.wp-block-list, directions in ol, or in ul after a Directions: label (recipe-chilorio, so rows stop at that label). Labels are p or h2. Group headings are 'For the ...:' paragraphs (6 of 83 pages contain 'For the ') or bold names in multi-recipe posts (recipe-smoothies). Hero image figure.header__image on 82 of 83 pages; recipe-plantain-fritters has photos in the body only. Visible byline a[rel=author] on 83 of 83. Servings label on 62 of 83. Image credit: only the site-wide stock-photo footer ('All photos on this page are courtesy of iStockphoto.com, ...'), not a credit of the recipe photo. 'Adapted from'/'Recipe from'/'Reprinted' on 0 of 83 pages.",
+ "ingredients": {
+  "scope": [
+   "div.content--post"
+  ],
+  "rows": "ul:not(:is(p, h2, h3, h4):is(:-soup-contains('Directions:'), :-soup-contains('Instructions:')) ~ ul) > li",
+  "headings": ":is(p:has(> strong:only-child), p:has(> b:only-child), p:-soup-contains('For the '), h3, h4):not(:-soup-contains('Ingredients')):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions')):not(:-soup-contains('Type of dish')):not(:-soup-contains('Equipment')):not(:-soup-contains('Servings'))"
+ },
+ "method": {
+  "css": [
+   "div.content--post > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading--page"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "header.header--post a[rel=author]",
+    "a[rel=author]"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.content--post > p:-soup-contains('Servings:')",
+    "div.content--post > p:-soup-contains('Servings')"
+   ],
+   "drop": "^\\W*$",
+   "strip": "(?s)^.*?Servings\\s*:?\\s*|\\s*(?:Type of dish|Equipment|Ingredients|Prep time|Cook time)s?:.*$"
+  },
+  "image_url": {
+   "css": [
+    "figure.header__image img.wp-post-image",
+    "div.content--post img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.header__image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.content--post > p:-soup-contains('Type of dish')"
+   ],
+   "strip": "(?s)^.*?Type of dish\\s*:?\\s*|\\s*(?:Servings|Equipment|Ingredients|Prep time|Cook time)s?:.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

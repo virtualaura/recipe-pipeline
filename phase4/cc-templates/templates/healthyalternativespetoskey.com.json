@@ -1,0 +1,83 @@
+{
+ "domain": "healthyalternativespetoskey.com",
+ "version": 1,
+ "notes": "Drupal panels site, no JSON-LD, 110 pages. Ingredients in div.field-ingredients (109 of 110 pages) as ul/li; some li carry a nested ul of options and are taken as group headings. Directions in div.field-directions (108 of 110). Yield in div.field-yield (103 of 110), prep time in div.field-prep-time; no cook or total time field on any page. No author byline on any page (field-author 0 of 110). Recipe Source pane (20 of 110) prints 'Book Title by Author ($price, Publisher, year)', sometimes with 'Photo by X'.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(> h3, > h4))",
+  "split_br": true,
+  "headings": "h3, h4",
+  "heading_regex": "^(.{3,60}?)\\s*:$"
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photo(?:graph)?s?\\s*(?:credits?\\s*:|by|courtesy of|:)\\s*|\\.?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^From\\s+|\\s+by\\s+.*$|,?\\s*\\(.*$|\\.?\\s*Photo.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('by')"
+   ],
+   "strip": "^.*?\\s+by\\s+|,?\\s*\\(.*$|\\.?\\s*Photo.*$",
+   "many": true
+  }
+ }
+}

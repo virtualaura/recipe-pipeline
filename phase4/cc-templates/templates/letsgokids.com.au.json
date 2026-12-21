@@ -1,0 +1,55 @@
+{
+ "domain": "letsgokids.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, no recipe plugin (69 of 69 pages). Recipe in div.food-txt: ingredient column div.col-xl-3 (ul li on some pages, one p split at br on others), method column div.col-xl-6; 66 of 69 pages have the column. spaghetti-bread-baskets has no columns: an Ingredients heading followed by one p split at br. Group headings are all-caps lines inside the list (MALTED THICKSHAKE on the freakshake page). No author, servings or photo credit printed on 69 of 69 pages (rice-paper-rolls shows 'Makes' with no number). A '© <owner>' line in div.food-txt on 8 of 69 pages names the recipe origin. Hero photo in div.food-video img. A nutrition line (Calories: ... Protein: ...) sits in the ingredient column on 5 of 69 pages and is skipped.",
+ "ingredients": {
+  "scope": [
+   "div.food-txt div.col-xl-3",
+   "div:has(> :is(h2,h3,h4,h5):-soup-contains('Ingredients') + p)"
+  ],
+  "rows": "li, div.col-xl-3 p, :is(h2,h3,h4,h5):-soup-contains('Ingredients') + p",
+  "split_br": true,
+  "skip": "\\b(?:Calories|Carbohydrates|Protein|Saturated Fat|Cholesterol|Sodium|Serving):\\s*[\\d.]+\\s*(?:kcal|g|mg|IU|%)",
+  "heading_regex": "^([A-Z][A-Z &'/-]{3,}):?$"
+ },
+ "method": {
+  "css": [
+   "div.food-txt div.col-xl-6",
+   "div:has(> :is(h2,h3,h4,h5):-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.subpage_heading h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.food-video img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.food-txt p:-soup-contains('©')"
+   ],
+   "strip": "^\\s*©\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

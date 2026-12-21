@@ -1,0 +1,97 @@
+{
+ "domain": "tomatowellness.com",
+ "version": 1,
+ "notes": "Divi WordPress site, three recipe layouts: Mediavine Create card (43 of 74 pages, ul.mv-create-ingredient-list), Divi blurb modules on /recipe/ pages (20 of 74, a blurb titled Ingredients holding ul li), and a Red Gold reprint with span.ingredients-text split at <br> (1 of 74). 10 of 74 pages carry none of these markers (roundups, articles). Author shown as span.author.vcard 'Tomato Wellness'.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "div.et_pb_blurb:has(h4:-soup-contains('Ingredients')) div.et_pb_blurb_description",
+   "p:has(> span.ingredients-text)",
+   "div.et_pb_text_inner:has(:is(h2,h3,h4,h5,p,strong):is(:-soup-contains-own('Ingredients'),:-soup-contains-own('INGREDIENTS'))) ol",
+   "div.et_pb_text_inner:has(:is(h2,h3,h4,h5,p,strong):is(:-soup-contains-own('Ingredients'),:-soup-contains-own('INGREDIENTS'))):has(p:has(br))"
+  ],
+  "rows": "li, span.ingredients-text, p:has(br)",
+  "split_br": true,
+  "headings": "h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "div.et_pb_blurb:has(h4:-soup-contains('Preparation Steps')) div.et_pb_blurb_description",
+   "div.et_pb_blurb:has(h4:-soup-contains('Instructions')) div.et_pb_blurb_description",
+   "div.et_pb_blurb:has(h4:-soup-contains('Directions')) div.et_pb_blurb_description",
+   "div.sfTxtContent"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title",
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format",
+    "div.et_pb_blurb:has(h4:-soup-contains('Prep Time')) div.et_pb_blurb_description"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format",
+    "div.et_pb_blurb:has(h4:-soup-contains('Cook Time')) div.et_pb_blurb_description"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format",
+    "div.et_pb_blurb:has(h4:-soup-contains('Total Time')) div.et_pb_blurb_description"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image",
+    "div.et_post_meta_wrapper > img",
+    "div.et_pb_title_featured_container img",
+    "div.et_pb_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('Recipe courtesy of')"
+   ],
+   "strip": "^.*?Recipe courtesy of\\s*(?:the\\s+)?|\\s*\\.\\s*$",
+   "many": true
+  }
+ }
+}

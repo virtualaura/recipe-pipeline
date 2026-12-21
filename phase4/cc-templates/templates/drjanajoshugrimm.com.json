@@ -1,0 +1,47 @@
+{
+ "domain": "drjanajoshugrimm.com",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD. Ingredients are <br>-separated lines in div.paragraph blocks of div.blog-content, under caps headings ending in a colon (INGREDIENTS:, DRESSING:, WET INGREDIENTS:); method follows in the same or later paragraphs under INSTRUCTIONS:/DIRECTIONS: etc. recipes.html is a listing that prints full posts and gives no rows.",
+ "ingredients": {
+  "scope": [
+   "div.blog-body:not(:has(div.blog-post ~ div.blog-post)) div.blog-post div.blog-content"
+  ],
+  "rows": "div.paragraph:-soup-contains('INGREDIENTS', 'Ingredients', 'ingredients'), div.paragraph:has(strong:-soup-contains(':')), div.paragraph:has(b:-soup-contains(':'))",
+  "split_br": true,
+  "heading_regex": "^\\W*([^:]{2,45}?)\\s*:\\s*$",
+  "skip": "^\\W*(?:NOTE|PREP|Pro-?tip|Try this)\\b",
+  "skip_groups": "INSTRUCTION|DIRECTION|METHOD|NOTE|TIP|TOSS|STEPS|ASSEMBL|TO MAKE|PREPAR|TOOLS|EQUIPMENT"
+ },
+ "method": {
+  "css": [
+   "div.blog-body:not(:has(div.blog-post ~ div.blog-post)) div.blog-post div.blog-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-body:not(:has(div.blog-post ~ div.blog-post)) h2.blog-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "body:has(div.blog-body:not(:has(div.blog-post ~ div.blog-post))) span.wsite-logo"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.blog-body:not(:has(div.blog-post ~ div.blog-post)) div.blog-content div.wsite-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

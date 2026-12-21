@@ -1,0 +1,61 @@
+{
+ "domain": "rawl.net",
+ "version": 1,
+ "notes": "Custom ASP.NET recipe pages (div.singleRecipePage > div.recipeInformation); no JSON-LD on 188 of 188 pages. Ingredients in div.ingredients under 'What You Need', either li rows or p with <br>-separated '•' lines; group headings in strong/b/h3. Method in div.directions, often ending 'Recipe courtesy of X'. Servings in div.serves. Related-recipe cards (div.recipe) carry their own images and are excluded.",
+ "ingredients": {
+  "scope": [
+   "div.recipeInformation div.ingredients"
+  ],
+  "rows": "li, div.content > p, div.content > div",
+  "headings": "h3, h4, p > strong:only-child, p > b:only-child",
+  "split_br": true,
+  "skip": "^\\s*What You Need\\s*$",
+  "row_strip": "^\\s*[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recipeInformation div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeInformation h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeInformation div.serves"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.singleRecipePage img[src^='/media/']:not(div.recipe img)",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipeInformation div.categories"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.directions p:-soup-contains('ecipe courtesy of')"
+   ],
+   "strip": "^.*?[Rr]ecipe courtesy of\\s*|\\.\\s*Read the full.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

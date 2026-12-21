@@ -1,0 +1,81 @@
+{
+ "domain": "greendale.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD (0 of 223 pages). 215 of 223 pages carry the recipe card; 8 are tag listings or tips articles with no rows. Ingredients appear as li, one p per row, or one p split at br; groups are inline 'For the X:' lines or h-tag sub-recipe headings. Meta block prints Serves/Course/Prepare/Cook/Total time, '-' when empty. No author and no image credit on 215 of 215 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients div.metafield-rich_text_field"
+  ],
+  "rows": "li, p",
+  "headings": "h2, h3, h4, h5, h6",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For\\s+(?:the\\s+)?[^:]{1,60}|To [Ss]erve|To [Gg]arnish))\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article--recipe-items-wrapper [class*=method]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article--title",
+    "h1.stacked-text--title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "picture.featured-content--image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "picture.featured-content--image img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.article--recipe-meta > *:has(> :-soup-contains('Serves')) > :nth-child(2)"
+   ],
+   "drop": "^(?:-*|0)$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.article--recipe-meta > *:has(> :-soup-contains('Course')) > :nth-child(2)"
+   ],
+   "drop": "^-*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article--recipe-meta > *:has(> :-soup-contains('Prepare')) > :nth-child(2)"
+   ],
+   "strip": "\\s*\\+\\s*$",
+   "drop": "^-*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.article--recipe-meta > *:has(> :-soup-contains('Cook')) > :nth-child(2)"
+   ],
+   "strip": "\\s*\\+\\s*$",
+   "drop": "^-*$"
+  },
+  "total_time": {
+   "css": [
+    "div.article--recipe-meta > *:has(> :-soup-contains('Total time')) > :nth-child(2)"
+   ],
+   "strip": "\\s*\\+\\s*$",
+   "drop": "^-*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

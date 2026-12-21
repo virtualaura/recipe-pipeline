@@ -1,0 +1,59 @@
+{
+ "domain": "justspices.co.uk",
+ "version": 1,
+ "notes": "Custom Magento recipe pages. The ingredient list is rendered twice (two div.ingredients-container per page); the one inside div.panel-body is used. Each row is an li with an amount div and a name div; group headings are li > h3 ('For the curry:', 'To serve:'). Servings is the value of the servings spinner input[type=number]. Author is the head-chef byline in div.user. Times show only 'Cooking Time' in div.recipe-info.",
+ "ingredients": {
+  "scope": [
+   "div.panel-body div.ingredients-container"
+  ],
+  "rows": "li:not(:has(h3))",
+  "headings": "li > h3"
+ },
+ "method": {
+  "css": [
+   "div.instruction-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s*\\|\\s*Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "div.user span.font.bold"
+   ]
+  },
+  "servings": {
+   "css": [
+    "input[type=number]"
+   ],
+   "take": "attr:value"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info > *:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^Cooking Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.img-container img[src*='/media/recipe/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.img-container img[src*='/media/recipe/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

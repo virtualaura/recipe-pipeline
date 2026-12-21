@@ -1,0 +1,53 @@
+{
+ "domain": "speakingofwomenshealth.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe in article.prose: h1.text-orange name, p.mt-0 'Recipe from ...' credit line, figure img photo, h2 Ingredients, optional h3 group headings with ul lists, h2 Preparation with ol, p 'N servings per recipe.', h2 Nutritional Analysis.",
+ "ingredients": {
+  "scope": [
+   "article.prose"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Preparation') ~ ul):not(h2:-soup-contains('Nutrition') ~ ul) > li",
+  "headings": "h2:-soup-contains('Ingredients') ~ :is(h3, h4):not(h2:-soup-contains('Preparation') ~ *):not(h2:-soup-contains('Nutrition') ~ *)"
+ },
+ "method": {
+  "css": [
+   "article.prose > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.prose h1.text-orange"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.prose > p.mt-0:-soup-contains('ecipe')"
+   ],
+   "strip": "^[\\s\\S]*?Recipe\\s+(?:submitted\\s+by|from|courtesy\\s+of|by)\\s+|\\s*(?:,|•|\\(|\\n)[\\s\\S]*$"
+  },
+  "servings": {
+   "css": [
+    "h2:-soup-contains('Preparation') ~ p:is(:-soup-contains('erving'), :-soup-contains('Makes'), :-soup-contains('Serves'), :-soup-contains('Yield'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.prose figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.prose figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

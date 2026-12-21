@@ -1,0 +1,65 @@
+{
+ "domain": "pams.co.nz",
+ "version": 1,
+ "notes": "Contentstack/Tailwind site, no JSON-LD on 110 of 110 pages. Recipe card: an 'Ingredients' heading followed by one ul of li > p rows; no group headings on 12 of 12 probed pages. The ingredient block's outer grid differs between pages (col-span-2 on some, not others), so scope keys on the heading plus the ul > li > p structure. Stats row: 'Makes N servings' (absent on some pages, e.g. two-ingredient-pancakes), 'Prep time: X', 'Cooking time: X'. Hero photo is img.object-cover. No author, photo credit or source shown. recipe-finder and recipes/sweet-treats are listings; the 16 pages titled 'Women’s Refuge' carry recipe cards.",
+ "ingredients": {
+  "scope": [
+   "div:has(> :-soup-contains('Ingredients')):has(> div > div > ul > li > p)"
+  ],
+  "rows": "ul > li",
+  "headings": "div[class*='first:mt-0'] > :is(p, h2, h3, h4, h5, h6)"
+ },
+ "method": {
+  "css": [
+   "div:has(> div > ol > li[class*='text-p3'])",
+   "ol:has(> li[class*='text-p3'])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[class*='object-cover']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[class*='object-cover']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "*:has(> * > :-soup-contains('Prep time'):not(:has(*))) > * :is(:-soup-contains('serving'), :-soup-contains('Serves'), :-soup-contains('Makes')):not(:has(*))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ":-soup-contains('Prep time'):not(:has(*))"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ":-soup-contains('Cooking time'):not(:has(*))"
+   ],
+   "strip": "^Cooking time:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

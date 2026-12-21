@@ -1,0 +1,68 @@
+{
+ "domain": "noramurphycountryhouse.com",
+ "version": 1,
+ "notes": "WordPress Beaver Builder theme, no JSON-LD, no recipe plugin (111 of 111 pages). Recipe body is div.fl-post-content: h3 Ingredients, one p per ingredient, h3 Directions, p steps (111 of 111 pages carry both h3 headings). Group headings are p lines ending in a colon ('Dough Ingredients:', 4 pages with strong). No author, servings or times printed on sampled pages; header shows Course and an ingredient tag list. Main photo in div.fl-post-thumb.",
+ "ingredients": {
+  "scope": [
+   "div.fl-post-content"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Directions') ~ p)",
+  "split_br": true,
+  "heading_regex": "^\\s*([^:]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.fl-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fl-post-thumb img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fl-post-thumb img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fl-post-content p:not(h3:-soup-contains('Ingredients') ~ p):is(:-soup-contains('akes '), :-soup-contains('erves '))"
+   ],
+   "strip": "^.*?(?=\\b(?:[Mm]akes|[Ss]erves)\\b)|\\.\\s.*$|[.)]\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.recipe-course a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.fl-post-content p:is(:-soup-contains('Adapted from'), :-soup-contains('Recipe from'), :-soup-contains('recipe from'), :-soup-contains('Recipe courtesy'), :-soup-contains('Inspired by'))"
+   ],
+   "strip": "^.*?(?:Adapted from|[Rr]ecipe from|Recipe courtesy of|Inspired by)\\s+(?:(?:an?|the)\\s+recipe\\s+(?:by|from)\\s+)?|\\.\\s.*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

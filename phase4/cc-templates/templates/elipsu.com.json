@@ -1,0 +1,51 @@
+{
+ "domain": "elipsu.com",
+ "version": 1,
+ "notes": "WordPress WPBakery (Stockie theme), no JSON-LD, English (/en/) and Spanish pages. Ingredients are li in the div.wpb_text_column whose h3 is 'Ingredients'/'Ingredientes'; method is the column with h3 'Elaboration'/'Elaboración'. Byline 'By X'/'Por X' in div.stockie-text-sc p on 127 of 169 pages; /recipes/ pages (37) show no byline and only an iconos-*.png dish icon (og:image is the site logo), so no recipe photo there. No servings markers ('servings','personas','raciones','people') on 169 of 169 pages; no time fields shown.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_text_column:has(h3:-soup-contains('Ingredient'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.wpb_text_column:has(h3:-soup-contains('Elabora'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.titulo-tipo1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.stockie-text-sc p:is(:-soup-contains('By '), :-soup-contains('Por '))"
+   ],
+   "strip": "^\\s*(?:By|Por)\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.wpb_single_image img:not([src*='iconos-']):not([src*='elipsu-saladmaster'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wpb_single_image img:not([src*='iconos-']):not([src*='elipsu-saladmaster'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

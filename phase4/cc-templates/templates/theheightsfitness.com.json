@@ -1,0 +1,91 @@
+{
+ "domain": "theheightsfitness.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 124 pages. Recipe card is div.recipe-content with h3 Ingredients / Instructions / Notes, each followed by a div.recipe-rtb rich-text block. Name in h2 inside div.heading-wrapper.recipe; photo img.hero-image; details block div.recipe-details holds Course, Prep Time, Cook Time, Total Time labels, often empty. No author, image credit or recipe source on 124 of 124 pages (marker count); 'Servings:' only in a Notes paragraph on 2 of 124 pages. Group headings are p/strong lines inside the ingredients block (quinoa-chickpea-bowls). One page (chicken-curry-with-roasted-cashews) puts a Sauce ingredient list inside the Instructions block; not captured.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content > h3:-soup-contains('Ingredients') + div.recipe-rtb"
+  ],
+  "rows": "li",
+  "headings": "h4, h5, h6, p strong, p:has(> strong:only-child)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content > h3:-soup-contains('Instructions') + div.recipe-rtb"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.heading-wrapper.recipe h2",
+    "h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img.hero-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img.hero-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content p:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*|\\s*:.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details > div:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details > div:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details > div:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-details > div:-soup-contains('Course')"
+   ],
+   "strip": "^\\s*Course\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

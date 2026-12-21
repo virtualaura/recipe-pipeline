@@ -1,0 +1,76 @@
+{
+ "domain": "lifeextension.com",
+ "version": 1,
+ "notes": "Sitecore blog, no JSON-LD on 105 of 105 pages. Recipe sits in article body, mostly div.bg-light-blue, after an h2/h3/h4 or p>strong Ingredients heading; rows are ul li, one p per row, or one p split at br. Some pages hold several recipes. Marker 'Photo credit' on 0 of 105 pages.",
+ "ingredients": {
+  "scope": [
+   "div.col-lg-9:has(> div.pageTitle)"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p:has(> strong:-soup-contains('ngredients'))):-soup-contains('ngredients') ~ ul > li, :is(h2,h3,h4,h5,p:has(> strong:-soup-contains('ngredients'))):-soup-contains('ngredients') ~ p",
+  "headings": "h2, h3, h4, h5, p:has(> strong:only-child):not(:has(br))",
+  "split_br": true,
+  "skip_groups": "(?i)^(?!.*ingredient)(?:.*\\?\\s*$|.*\\b(?:prepar\\w*|directions?|instructions?|method|how to|steps?|nutrition\\w*|options?|notes?|tips?|variations?|storage|serves|yield|benefits?)\\b)",
+  "skip": "(?i)^\\s*(?:(?:serves|yield|prep time|cook time|total time|total servings|calories|protein|carbohydrates|fat|fiber|sodium|sugar)\\s*:|makes\\s+\\d)"
+ },
+ "method": {
+  "css": [
+   "div.col-lg-9:has(> div.pageTitle) :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'), :-soup-contains('Preparation'), :-soup-contains('Instructions'), :-soup-contains('Method')) ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.zilla"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.blog-author-name > p:first-child"
+   ],
+   "strip": "^By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.pageSectionInner p:is(:-soup-contains('Serves:'), :-soup-contains('Yield:'), :-soup-contains('Servings:'), :-soup-contains('Total Servings'))",
+    "div.pageSectionInner :is(h3,h4):-soup-contains('Serves')",
+    "div.pageSectionInner p:-soup-contains('Makes ')"
+   ],
+   "strip": "(?s)^.*?(?:Serves|Yield|Servings|Makes)\\s*:?\\s*|(?:\\s+(?:Prep|Cook|Chill|Baking|Total|Nutrition|Calories)\\b.*)$",
+   "drop": "(?s)^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "img[src*='_lead']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='_lead']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.pageSectionInner p:is(:-soup-contains('Prep time:'), :-soup-contains('Prep Time:'))"
+   ],
+   "strip": "(?s)^.*?Prep [Tt]ime\\s*:\\s*|\\s+[A-Z][a-z]+ [Tt]ime\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.pageSectionInner p:is(:-soup-contains('Cook time:'), :-soup-contains('Cook Time:'))"
+   ],
+   "strip": "(?s)^.*?Cook [Tt]ime\\s*:\\s*|\\s+[A-Z][a-z]+ [Tt]ime\\s*:.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.pageSectionInner p:is(:-soup-contains('Total time:'), :-soup-contains('Total Time:'))"
+   ],
+   "strip": "(?s)^.*?Total [Tt]ime\\s*:\\s*"
+  }
+ }
+}

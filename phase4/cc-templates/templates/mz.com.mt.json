@@ -1,0 +1,70 @@
+{
+ "domain": "mz.com.mt",
+ "version": 1,
+ "notes": "94 of 94 pages are recipes with no JSON-LD. The photo is a hero CSS background, repeated in og:image; no img element in main on the 3 pages probed, so image_alt is absent. Times and servings are unclassed text in div.lead ('Prep: 45 mins | Cook: 20 mins | Serves: 3'); servings filled on 60 of 94 pages. Author is the 'Recipe by' button, a brand name, on 85 of 94 pages. Ingredient rows are leaf li elements: some pages nest all rows in one outer li with p headings between ul lists; others use flat li rows with a heading line ending in a colon.",
+ "ingredients": {
+  "scope": [
+   "div.container.section-md div.col-md-4:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "li:has(li) > p",
+  "heading_regex": "^(.{3,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.container.section-md div.col-md-6:has(> h2:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hero-banner h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "main.main a.btn:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.hero-banner div.lead:-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*Serves\\s*:\\s*|\\s*\\|[\\s\\S]*$",
+   "drop": "\\d\\s*mins?$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.hero-banner div.lead:-soup-contains('Prep')"
+   ],
+   "strip": "^[\\s\\S]*Prep\\s*:\\s*|\\s*\\|[\\s\\S]*$",
+   "drop": "^(?:N/?A|-+)$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.hero-banner div.lead:-soup-contains('Cook')"
+   ],
+   "strip": "^[\\s\\S]*Cook\\s*:\\s*|\\s*\\|[\\s\\S]*$",
+   "drop": "^(?:N/?A|-+)$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

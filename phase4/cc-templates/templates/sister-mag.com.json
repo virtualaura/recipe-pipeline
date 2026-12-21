@@ -1,0 +1,64 @@
+{
+ "domain": "sister-mag.com",
+ "version": 1,
+ "notes": "No JSON-LD on 129 of 129 pages; every recipe page carries a hidden schema.org/Recipe microdata div (128 of 129 have itemprop=ingredients). The visible card is free-form WordPress wysiwyg: ul li rows, p>strong group headings ending in ':', ol method. The visible card is scope 1 because the microdata drops rows on some pages (recipe-warm-crumble-cake loses vanilla extract and salt). Microdata is the fallback for pages without a visible ul+ol card (recipe-hazelnut-babka, PDF-download pages). 7 pages (empanadas, stuffed peppers, chickpea stew and others) carry a German copy of the eclairs microdata ('450 ml Wasser') and no visible card; they are excluded and give no rows. Author and image credit come from ul.credits li ('Recipe & Photos: X', 'Recipes: X', 'Photos: X', 'Contributor: TEFAL'); no credits block on 15 of 121 recipe pages in try. Servings and total time only from microdata. No image_alt shown.",
+ "ingredients": {
+  "scope": [
+   "div.module-long-copy div.wysiwyg:has(> ul > li):has(> ol > li)",
+   "div[itemtype='http://schema.org/Recipe']:not(:has(span[itemprop=ingredients]:-soup-contains('450 ml Wasser')))"
+  ],
+  "rows": "div.wysiwyg > ul > li, div.wysiwyg > p:has(> strong:only-child):not(ol ~ p):not(:-soup-contains(':')), span[itemprop=ingredients]",
+  "headings": "div.wysiwyg > p:has(> strong:only-child):not(ol ~ p):-soup-contains(':'):not(:-soup-contains('ow it')):not(:-soup-contains('Ingredients')):not(:-soup-contains('Preparation')):not(:-soup-contains('Method')):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions')), div.wysiwyg > h3:not(ol ~ h3), div.wysiwyg > h4:not(ol ~ h4)",
+  "skip": "^(?:Serves|Makes|Portions?|Yield|Prep(?:aration)? time|Baking time|Cooking time|Total time|Ingredients|Zutaten|How it.s done|Preparation|Zubereitung|Method|Directions|Instructions)(?:\\s*:|\\s|$)",
+  "heading_regex": "^((?:For|Für) [^:]{1,60}|Topping|Garnish|Decoration):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.module-long-copy div.wysiwyg ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ul.credits li:is(:-soup-contains('Recipe'), :-soup-contains('Rezept'), :-soup-contains('Contributor'))"
+   ],
+   "strip": "^[^:]*:\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[itemtype='http://schema.org/Recipe'] span[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div[itemtype='http://schema.org/Recipe'] span[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[itemtype='http://schema.org/Recipe'] img[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "ul.credits li:is(:-soup-contains('Photo'), :-soup-contains('Foto'))"
+   ],
+   "strip": "^[^:]*:\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

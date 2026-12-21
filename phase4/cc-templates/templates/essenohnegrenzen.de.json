@@ -1,0 +1,63 @@
+{
+ "domain": "essenohnegrenzen.de",
+ "version": 1,
+ "notes": "WordPress blog (Executive theme), German, no JSON-LD and no recipe plugin on 55 of 55 pages. h1 is the site title; the post title is in <title> and div.hero-title h2. Ingredients are free-form lines in div.entry-content after a 'Zutaten' line (55 of 55 pages), as one <address> per line or <p> with <br>, followed by method prose in the same elements. No author byline on 55 of 55 pages (author vcard is comments only).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(address, p):-soup-contains('Zutaten'), :is(address, p):-soup-contains('Zutaten') ~ :is(address, p, ul, ol)",
+  "split_br": true,
+  "heading_regex": "^((?:Zutaten|Für|Für)\\b[^.]{0,70}?):?\\s*$",
+  "skip": "^\\s*$|^(?=.{55,}).*[.!?)]\\s*$|^.{100,}$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "title"
+   ],
+   "strip": "\\s+[–-]\\s+Essen ohne Grenzen\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content span:-soup-contains('Zutaten für')",
+    "div.entry-content address:-soup-contains('Zutaten für')",
+    "div.entry-content p:-soup-contains('Zutaten für')",
+    "div.entry-content :is(span, address, p):-soup-contains('Zutaten (für')"
+   ],
+   "strip": "^.*?Zutaten\\s*\\(?für\\s*|\\)?\\s*:?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

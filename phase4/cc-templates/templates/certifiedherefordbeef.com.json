@@ -1,0 +1,62 @@
+{
+ "domain": "certifiedherefordbeef.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 126 pages. Ingredients in section.recipe-ingredients as ul li or as one p split at br. Method in section.recipe-instructions. Snapshot div.recipe-snapshot holds Cook Time and Servings; div.recipe-servings holds Protein (mislabelled class). Photo img.featured-img. No author shown (article:author meta only).",
+ "ingredients": {
+  "scope": [
+   "section.recipe-ingredients"
+  ],
+  "rows": "li, p",
+  "headings": ":is(h2, h3, h4, h5, strong, b):not(:-soup-contains('Ingredients'))",
+  "heading_regex": "^([A-Z][^:\\d]{1,40}):$",
+  "split_br": true,
+  "skip": "^Ingredients?$"
+ },
+ "method": {
+  "css": [
+   "section.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.shortcode-post-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.featured-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.featured-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-snapshot > div:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

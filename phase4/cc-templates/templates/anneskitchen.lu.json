@@ -1,0 +1,80 @@
+{
+ "domain": "anneskitchen.lu",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD (0 of 50 pages). Recipe card = an e-con with an h2 'Ingredients' widget and a div.elementor-shortcode holding <p> blocks split by <br>; group headings are <em> lines ending in ':' (e.g. escher-pizza). The yield/time line ('Serves 4 – Prep: 15 min – Oven: 25 min', 'Makes 5 big muffins') is the first <p> of the ingredients shortcode or of the Method shortcode (chocolate-charlotte). Title h1 in elementor-element-7d8bef30 (other h1s, up to 13 per page, are a related-recipe slider). Main photo in elementor-element-f12a661 on 50 of 50 pages. No byline on the page; meta author 'Anne' (site persona of Anne's Kitchen). No photo credit, recipe source or book on 50 pages.",
+ "ingredients": {
+  "scope": [
+   "div.e-con:has(> div > h2:-soup-contains('Ingredients')) div.elementor-shortcode"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^\\s*(?:Serves|Makes)\\s+\\d",
+  "heading_regex": "^\\s*(.{2,70}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.e-con:has(> div > h2:-soup-contains('Method')) div.elementor-shortcode"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.elementor-element-7d8bef30 h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.e-con:has(> div > h2:-soup-contains('Ingredients')) div.elementor-shortcode p:first-child:is(:-soup-contains('Serves'), :-soup-contains('Makes'))",
+    "div.e-con:has(> div > h2:-soup-contains('Method')) div.elementor-shortcode p:first-child:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ],
+   "strip": "\\s+[–/-]\\s+.*$|\\n.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.e-con:has(> div > h2:-soup-contains('Ingredients')) div.elementor-shortcode p:first-child:-soup-contains('Prep:')",
+    "div.e-con:has(> div > h2:-soup-contains('Method')) div.elementor-shortcode p:first-child:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s+[–/]\\s+.*$|\\n.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.e-con:has(> div > h2:-soup-contains('Ingredients')) div.elementor-shortcode p:first-child:-soup-contains('Oven:')",
+    "div.e-con:has(> div > h2:-soup-contains('Method')) div.elementor-shortcode p:first-child:-soup-contains('Oven:')"
+   ],
+   "strip": "^.*?Oven:\\s*|\\s+[–/]\\s+.*$|\\n.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-f12a661 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-f12a661 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "domain": "kikkoman.com.au",
+ "version": 1,
+ "notes": "WordPress theme optimo, no JSON-LD. Recipe card: div.recipe-ingredients#ingredients > div.recipe-info-main holds one or more ul lists; group headings are p (strong) between lists. Method in div.recipe-method. Times and servings in div.recipe-data as li.recipe-visual-item (p.recipe-visual-title + p value); some pages show none. Hero photo is the first uploads img in div.recipe-main; og:image is the site logo. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.recipe-info-main"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child):not(:-soup-contains('Kikkoman'))):not(:has(> span:only-child > strong:only-child)), div:not(:has(*))",
+  "headings": "p:has(> strong:only-child):not(:-soup-contains('Kikkoman')), p:has(> span:only-child > strong:only-child), h2, h3, h4, h5",
+  "skip": "^[\\s\\u00a0]*$",
+  "split_br": true,
+  "heading_regex": "^【\\s*(.+?)\\s*】$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method div.recipe-info-main"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-main img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-main img[src*='/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.recipe-visual-item:has(p.recipe-visual-title:-soup-contains('SERVES')) p:not(.recipe-visual-title)",
+    "li.recipe-visual-item:has(p.recipe-visual-title:-soup-contains('MAKES')) p:not(.recipe-visual-title)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "li.recipe-visual-item:has(p.recipe-visual-title:-soup-contains('PREP')) p:not(.recipe-visual-title)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "li.recipe-visual-item:has(p.recipe-visual-title:-soup-contains('COOK')) p:not(.recipe-visual-title)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-visual-time p:not(.recipe-visual-title)"
+   ]
+  }
+ }
+}

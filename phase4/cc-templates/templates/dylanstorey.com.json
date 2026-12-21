@@ -1,0 +1,61 @@
+{
+ "domain": "dylanstorey.com",
+ "version": 1,
+ "notes": "Static site, no JSON-LD, no plugin. Each recipe is article.post with h1.post__title, a meta table (Prep Time, Cook Time, sometimes Serving Size and Servings), optional h6 'Macros:' plus table, h6 'Ingredients:' plus a two-column table (Amount, Ingredient; header row in th), then h6 'Recipe:' and div.post__content with an ol of steps. No img element on 60 of 60 pages; no author byline; Servings on 21 of 60.",
+ "ingredients": {
+  "scope": [
+   "article.post > h6:-soup-contains('Ingredients') + table"
+  ],
+  "rows": "tr:has(> td)",
+  "take": "text"
+ },
+ "method": {
+  "css": [
+   "div.post__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.post > table tr:has(> :first-child:-soup-contains('Servings:')) > :last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "article.post > table tr:has(> :first-child:-soup-contains('Prep Time:')) > :last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "article.post > table tr:has(> :first-child:-soup-contains('Cook Time:')) > :last-child"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.post__header a"
+   ],
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "domain": "eatmindblown.com",
+ "version": 1,
+ "notes": "Shopify blog; no recipe card; recipe text sits in div.rte[itemprop=articleBody] as p or ul>li, directly or one div deeper (she-crab soup, berry salad). A Direction(s)/Instructions line ends the list; some pages have several Ingredients headings (SALAD INGREDIENTS, DRESSING INGREDIENTS) or p with br lines. /blogs/news/ pages (2 of 102) are not recipes and are excluded by canonical URL. Marker counts over 102 pages: 'Recipe by' on 1 (Chef Spike Mendelsohn), 'Recipe from', 'dapted from', 'Photo by', 'Photo credit', 'Written by' on 0. Author absent on all other pages.",
+ "ingredients": {
+  "scope": [
+   "html:has(link[rel=canonical][href*='/blogs/recipes/']) div.rte[itemprop=articleBody]"
+  ],
+  "rows": "div.rte > :is(p, div, h2, h3, h4, h5, h6):not(:has(> p, > ul)):not(:not(:-soup-contains('Ingredients', 'INGREDIENTS') ~ *):not(:-soup-contains('Ingredients', 'INGREDIENTS')):has(~ :-soup-contains('Ingredients', 'INGREDIENTS'))):not(:-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS') ~ *):not(:-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS')), div.rte > ul:not(:not(:-soup-contains('Ingredients', 'INGREDIENTS') ~ *):has(~ :-soup-contains('Ingredients', 'INGREDIENTS'))):not(:-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS') ~ *) > li, div.rte > :-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS') ~ p:-soup-contains('Homemade'):-soup-contains(':'), div.rte > :-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS') ~ p:-soup-contains('Homemade'):-soup-contains(':') ~ p, div.rte > div:not(:-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS') ~ *) > p:not(:not(:-soup-contains('Ingredients', 'INGREDIENTS') ~ *):not(:-soup-contains('Ingredients', 'INGREDIENTS')):has(~ :-soup-contains('Ingredients', 'INGREDIENTS'))):not(:-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS') ~ *):not(:-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS')), div.rte > div:not(:-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS') ~ *) > ul:not(:-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS') ~ *) > li",
+  "split_br": true,
+  "skip": "(?i)^[\\s\\u2060]*(?:ingredients[\\s\\u2060]*:?|\\(\\s*(?:makes\\b|\\d+\\s+servings).*\\))[\\s\\u2060]*$",
+  "heading_regex": "(?i)^\\s*\\*?\\s*(?!ingredients[\\s\\u2060]*:)([^\\d\\s¼½¾⅓⅔][^:]{0,50}):[\\s\\u2060]*$"
+ },
+ "method": {
+  "css": [
+   "div.rte[itemprop=articleBody]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page--title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article--image-wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article--image-wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rte[itemprop=articleBody] > p:-soup-contains('servings', 'Servings', '(makes', '(Makes', 'Serves'):not(:-soup-contains('Direction', 'DIRECTION', 'Instructions', 'INSTRUCTIONS') ~ *)"
+   ],
+   "strip": "^[^\\d]*|[\\s)\\u2060]*$",
+   "drop": "^.{40,}$"
+  },
+  "author_name": {
+   "css": [
+    "div.rte[itemprop=articleBody] p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*:?\\s*",
+   "drop": "^.{60,}$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

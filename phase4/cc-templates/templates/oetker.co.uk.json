@@ -1,0 +1,63 @@
+{
+ "domain": "oetker.co.uk",
+ "version": 2,
+ "notes": "Dr. Oetker Next.js layout. Ingredients in div.ingredientWrapper; group headings are div.ingredientText.text-gray-500, rows are the other div.ingredientText. h1 holds the name; og:image the hero photo (682 of 683 pages; witches-breakfast-pancakes has only the hero img). Author 'Dr. Oetker Content Kitchen' is in JSON-LD only, not shown on the page. Servings span and total time ('N Minutes') sit in the header strip on 150 of 150 sampled pages. Rows matched on 150 of 150 sampled pages; headings on 683 of 683.",
+ "ingredients": {
+  "scope": [
+   "div.ingredientWrapper"
+  ],
+  "rows": "div.ingredientText:not(.text-gray-500)",
+  "headings": "div.ingredientText.text-gray-500"
+ },
+ "method": {
+  "css": [
+   "[class*=step]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "img[src*='/assets/recipes/assets/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex.flex-wrap.justify-center span.inline-block.pl-1"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.flex.flex-wrap.justify-center > div:-soup-contains('Minutes', 'minutes', 'Hour', 'hour')"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/assets/recipes/assets/'][alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "li[itemprop=itemListElement] a[href*='/recipes/c/'] [itemprop=name]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

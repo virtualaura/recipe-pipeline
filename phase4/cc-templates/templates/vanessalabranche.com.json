@@ -1,0 +1,50 @@
+{
+ "domain": "vanessalabranche.com",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD. Post pages carry div#commentArea (36 of 62 pages); listing/archive pages do not (26). Each post keeps intro, servings, ingredients and method as <br>-separated lines in div.blog-content div.paragraph; group headings are lines like '(Salad Dressing)' or '(Marinade)'. Author is printed only in the sidebar Author box.",
+ "ingredients": {
+  "scope": [
+   "body:has(#commentArea) div.blog-post div.blog-content"
+  ],
+  "rows": "div.paragraph:not(:has(li)), div.paragraph li",
+  "split_br": true,
+  "row_strip": "^[\\s\\u200b]+",
+  "heading_regex": "^[\\s\\u200b]*\\((?!Serves)([^()]{1,40})\\)$",
+  "skip": "^[\\s\\u200b]*$|^[\\s\\u200b]*(?:\\(?Serves|Makes|Yields?|Ingredients|Directions|Instructions|Method|Enjoy|A little tip)\\b|^[\\s\\u200b*]+$|per serving|^[\\s\\u200b]*[^\\d½¼¾⅓⅔\\s\\u200b].*[.!?:]\\s*$|^[\\s\\u200b]*[^\\d½¼¾⅓⅔\\s\\u200b].{99,}$"
+ },
+ "method": {
+  "css": [
+   "body:has(#commentArea) div.blog-post div.blog-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(#commentArea) h2.blog-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h2.blog-author-title + *"
+   ],
+   "strip": "\\s*/.*$"
+  },
+  "servings": {
+   "css": [
+    "body:has(#commentArea) div.blog-content div.paragraph:-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?\\bServes\\s+|(?<=\\d)[^\\d\\-–][\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "body:has(#commentArea) div.blog-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

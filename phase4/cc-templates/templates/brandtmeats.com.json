@@ -1,0 +1,51 @@
+{
+ "domain": "brandtmeats.com",
+ "version": 1,
+ "notes": "WordPress/GenerateBlocks, no JSON-LD on 106 of 106 pages. div.dynamic-entry-content holds h2 'Ingredients'/'Ingrédients' (106 of 106), then p (rows split at <br>) and/or ul lists, optional group h2 or strong-only p headings, then an h2 'Direction(s)'/'Preparation'/'Instructions' method heading. No author byline or photo credit on the 6 pages read; 'Serves' appears on 20 pages only inside method prose, so servings is not captured.",
+ "ingredients": {
+  "scope": [
+   "div.dynamic-entry-content"
+  ],
+  "rows": "h2:-soup-contains('Ingr') ~ ul:not(h2:is(:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('repar'),:-soup-contains('répar'),:-soup-contains('nstruction'),:-soup-contains('ethod'),:-soup-contains('Étapes')) ~ *) > li, h2:-soup-contains('Ingr') ~ p:not(h2:is(:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('repar'),:-soup-contains('répar'),:-soup-contains('nstruction'),:-soup-contains('ethod'),:-soup-contains('Étapes')) ~ *):not(:has(> strong:only-child):not(:has(br)))",
+  "headings": "h2:-soup-contains('Ingr') ~ p:not(h2:is(:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('repar'),:-soup-contains('répar'),:-soup-contains('nstruction'),:-soup-contains('ethod'),:-soup-contains('Étapes')) ~ *):has(> strong:only-child):not(:has(br)), h2:-soup-contains('Ingr') ~ h2:not(:-soup-contains('Ingr')):not(h2:is(:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('repar'),:-soup-contains('répar'),:-soup-contains('nstruction'),:-soup-contains('ethod'),:-soup-contains('Étapes')) ~ *):not(:is(:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('repar'),:-soup-contains('répar'),:-soup-contains('nstruction'),:-soup-contains('ethod'),:-soup-contains('Étapes')))",
+  "split_br": true,
+  "heading_regex": "^([^\\d–\\-][^:,]{0,40}):$",
+  "continuation": "^(?:thinly |finely )?(?:sliced|diced|chopped|minced|drained|cubed|grated|shredded|crumbled|melted|softened|peeled|halved|cooked)[,.]?$",
+  "row_strip": "^[–\\-•]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.dynamic-entry-content > h2:is(:-soup-contains('irection'),:-soup-contains('IRECTION'),:-soup-contains('repar'),:-soup-contains('répar'),:-soup-contains('nstruction'),:-soup-contains('ethod'),:-soup-contains('Étapes')) ~ :is(p, ol, ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.gb-headline",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.dynamic-featured-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.dynamic-featured-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "domain": "organicallyoptimistic.com",
+ "version": 1,
+ "notes": "organicallyoptimistic.com: WP Recipe Maker card, adapted from the mydailymoment.com WPRM starter. 52 pages: 50 with a WPRM ingredient list; 1 (rosemary-breakfast-potatoes) a plain post with ul ingredients and ol method, read by a fallback scope on articles without div.wprm-recipe; 1 (instant-pot-how-to-dried-beans) a card with instructions only and no ingredient list. Group names (.wprm-recipe-group-name) on 2 pages are taken as rows; heading_regex tags 'Dressing:' as a heading and keeps the burrito-bowls group name, which is an ingredient line ('Choice of grain or veggie bedding...'), as a row. Author: post byline li.meta-author a on all pages plus the WPRM card author 'Jordan Clapp - Organically Optimistic' where shown; both captured. Image: post featured image div.thumbnail img.wp-post-image on 51 of 52; recipe-easy-italian-dressing shows no photo. Servings on 30 of 51. No image credit. homemade-lara-bars lists its foods only in the method (flavour variants); site layout, not fixed.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "article:not(:has(div.wprm-recipe)) div.entry-content"
+  ],
+  "rows": ".wprm-recipe-group-name, li.wprm-recipe-ingredient, div.entry-content ul > li",
+  "heading_regex": "^([^,.]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "article:not(:has(div.wprm-recipe)) div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h2.single-post-title"
+   ],
+   "strip": "^Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "li.meta-author a, .wprm-recipe-author"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article div.thumbnail img.wp-post-image",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

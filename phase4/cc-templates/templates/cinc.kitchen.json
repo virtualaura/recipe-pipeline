@@ -1,0 +1,85 @@
+{
+ "domain": "cinc.kitchen",
+ "version": 5,
+ "notes": "Cinc user-recipe platform, one layout on all 1274 pages (row-ingredient-li on 1274). Ingredients in div#ssr-ingredients inside div.desktop-view-ewerwer; group headings are ul > li without the row class (e.g. 'For the seafood'). A separate Equipment section follows and is not captured. Banner photo img.banner-image-oshdbfoshbdf on 426 of 1274 pages, og:image on the same 426; other pages show no recipe photo, only similar-recipe thumbnails. Author is the username link in div.author-and-action-row. No image credit element ('Photo by' on 1 page, text only).",
+ "ingredients": {
+  "scope": [
+   "div.desktop-view-ewerwer div#ssr-ingredients",
+   "div#ssr-ingredients"
+  ],
+  "rows": "li.row-ingredient-li-wehbrwohebr",
+  "headings": "ul > li:not(.row-ingredient-li-wehbrwohebr)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-step-text-instructions-f02bvhgv"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.page-heading-02ubfgr h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-and-action-row-1bb0ty2b a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header-details-9y2v4i2g li:-soup-contains('Yield:') > span:last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.time-details-div-owjbdo > span:first-child"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.tags-row-sodh0b1 span"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.banner-image-oshdbfoshbdf"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.banner-image-oshdbfoshbdf"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-introduction-19yv8g1c2 p, div.notes-section-ohv2o87 p"
+   ],
+   "many": true,
+   "strip": "^(?!(?:.*\\b(?:adapted\\s+from|source\\s*:|recipe\\s+from|courtesy\\s+of)|from\\s(?!the\\s+book))).*$|^(?:from|.*?\\b(?:adapted\\s+from|source\\s*:|recipe\\s+from|courtesy\\s+of))\\s*[-:]?\\s*|\\s*(?:[\"(]|(?<!\\.)[.;!?](?!\\.)(?:\\s|$)|\\s\\d{4}\\b).*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe-introduction-19yv8g1c2 p, div.notes-section-ohv2o87 p"
+   ],
+   "strip": "^(?!.*\\bfrom\\s+the\\s+book\\b).*$|^.*?\\bfrom\\s+the\\s+book\\s+|\\s+by\\s.*$|\\s*[.;].*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

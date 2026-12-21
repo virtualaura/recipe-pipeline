@@ -1,0 +1,84 @@
+{
+ "domain": "loveysmarket.com",
+ "version": 1,
+ "notes": "Drupal panels layout, no JSON-LD on 110 of 110 pages; 109 recipe pages, 1 listing (/recipes/vegan) without div.pane-node-title. Ingredients in div.field-ingredients as ul > li; some li hold a nested ul of examples (detox-broth, ginger-thermos-tea), split_br splits the parent li into its own line plus one row per nested item. Group headings as h3 (kale salad) or p > strong (lettuce wraps, strawberry shortcakes). No author byline on 110 of 110 pages. div.field-recipe-source (20 pages) is a book notice 'Title by Author ($price, Publisher, year)': title to recipe_book, author to recipe_source; one page adds 'Photo by' (image_credit). Servings in div.field-yield on 103 of 108; prep time only, no cook/total time panes on 110 of 110.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h2, h3, h4, p:has(strong), p:has(b)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.field-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^\\s*From\\s+|[\\s|,]+by\\s[\\s\\S]*$|\\s*\\([\\s\\S]*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('by ')"
+   ],
+   "strip": "^[\\s\\S]*?\\bby\\s+|\\s*\\([\\s\\S]*$|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo by')"
+   ],
+   "strip": "^[\\s\\S]*Photo by\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

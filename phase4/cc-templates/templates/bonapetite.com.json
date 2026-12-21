@@ -1,0 +1,63 @@
+{
+ "domain": "bonapetite.com",
+ "version": 2,
+ "notes": "bonapetite.com: custom UIkit site, no JSON-LD, content scraped from another site. Ingredients: ul.single-ingredients li; each li holds several '- ' lines (split_br), and the site split rows at commas, so a li starts with the tail of the previous row ('drained', 'softened'); continuation joins a line not starting with '- ' to the previous row. Header: h1.single-title, then the submitter name in an h5 with img.verify-badge (taken as author), then single-features blocks h5 label + p value (Prep Time, Dificult, Servings). Photo URL from meta og:image; the same photo is an img in div.tas-single whose alt is the recipe title (image_alt). Method: ul.single-instructions. The site's Servings block sometimes holds a time ('8 hrs 25 mins' on lebanese-chicken-shawarma); time-like servings values are dropped, and servings has no absent_if_unmatched, so those pages read not_captured (label present), not a wrong value or a confirmed absence.",
+ "ingredients": {
+  "scope": [
+   "ul.single-ingredients"
+  ],
+  "rows": "li",
+  "split_br": true,
+  "continuation": "^(?!-)",
+  "row_strip": "^-\\s*"
+ },
+ "method": {
+  "css": [
+   "ul.single-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.tas-single h5:has(> img.verify-badge)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single-features h5:-soup-contains('Servings') + p"
+   ],
+   "drop": "\\b(hrs?|mins?|minutes?|hours?)\\b|^N/?A$"
+  },
+  "prep_time": {
+   "css": [
+    "div.single-features h5:-soup-contains('Prep Time') + p"
+   ],
+   "absent_if_unmatched": true,
+   "drop": "^N/?A$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.tas-single img[alt]:not(.verify-badge)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

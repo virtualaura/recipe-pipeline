@@ -1,0 +1,45 @@
+{
+ "domain": "rolandfoods.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD. Ingredients in div.ingredients div.list-of-items: one ul per group, h2 group headings ('For the Chili'), first h2 is 'Ingredients'. Method in div.directions. Photo only in og:image.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "div.list-of-items li",
+  "headings": "h2:not(:-soup-contains-own('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.md\\:flex.pb-4 h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.md\\:flex.pb-4:has(h1) :-soup-contains-own('Makes')"
+   ],
+   "strip": "^.*Makes:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

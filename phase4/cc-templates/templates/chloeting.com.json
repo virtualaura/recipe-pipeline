@@ -1,0 +1,73 @@
+{
+ "domain": "chloeting.com",
+ "version": 1,
+ "notes": "React recipe pages with hashed styled-component classes; stable class names used: ingredient-list-container, ingredient-group-container (one per group, first span = group heading such as 'Sauce:', empty for the first group), ingredient-item-container (one per row). Times in div.recipe-time; category is the second breadcrumb span in div.recipe-header. No visible author or image credit on sampled pages (author only in JSON-LD); no image alt text (alt is the image URL).",
+ "ingredients": {
+  "scope": [
+   "div.ingredient-list-container"
+  ],
+  "rows": "div.ingredient-item-container",
+  "headings": "div.ingredient-group-container > span"
+ },
+ "method": {
+  "css": [
+   "div[class*='instruction']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title span.font-weight--600",
+    "div.recipe-header span.font-weight--600"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredient-list-container > div > *:first-child"
+   ],
+   "strip": "^Ingredients\\s*\\(\\s*|\\s*servings?\\s*\\)\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-time > div:-soup-contains('Prep Time')"
+   ],
+   "strip": "\\s*Prep Time$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-time > div:-soup-contains('Cook Time')"
+   ],
+   "strip": "\\s*Cook Time$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-time > div:-soup-contains('Total Time')"
+   ],
+   "strip": "\\s*Total Time$"
+  },
+  "image_url": {
+   "css": [
+    "div.main-image-wrapper img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-header span:-soup-contains('Recipes') + span"
+   ]
+  }
+ }
+}

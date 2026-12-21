@@ -1,0 +1,73 @@
+{
+ "domain": "ginsbergs.com",
+ "version": 1,
+ "notes": "Two layouts. 199 of 209 pages are WooCommerce product pages under /recipes/: ingredients in div.woocommerce-product-details__short-description p, one line per br with a bullet prefix, group headings as upper-case strong lines (MARINADE, TURKEY); method in div.dtwpb-woocommerce-product-description li; servings, course, cuisine, category in the product attributes table (Serving Size on 130 of 209 pages). 10 of 209 pages under /recipe/ use WP Ultimate Recipe (wpurp): li.wpurp-recipe-ingredient rows, no group names, servings in an input value. No visible author on either layout; no image credit.",
+ "ingredients": {
+  "scope": [
+   "div.woocommerce-product-details__short-description",
+   "div.wpurp-responsive-desktop div.wpurp-recipe-ingredients"
+  ],
+  "rows": "p, li.wpurp-recipe-ingredient",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Z0-9 &'/,()-]{2,}):?$",
+  "row_strip": "^\\s*[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.dtwpb-woocommerce-product-description",
+   "div.wpurp-responsive-desktop div.wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-in-name"
+   ],
+   "take": "text",
+   "strip": "\\s+-\\s+Ginsberg's Foods$"
+  },
+  "image_url": {
+   "css": [
+    "div.single-product-main-image img.wp-post-image",
+    "img.wpurp-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-product-main-image img.wp-post-image",
+    "img.wpurp-recipe-image"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "tr.woocommerce-product-attributes-item--attribute_pa_serving-size td"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "tr.woocommerce-product-attributes-item--attribute_pa_course td"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "tr.woocommerce-product-attributes-item--attribute_pa_cuisine td"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "tr.woocommerce-product-attributes-item--attribute_pa_category-2 td"
+   ]
+  }
+ }
+}

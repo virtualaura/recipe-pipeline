@@ -1,0 +1,64 @@
+{
+ "domain": "calpoly.edu",
+ "version": 1,
+ "notes": "healthykids.calpoly.edu Drupal pages; no JSON-LD on 53 of 53 pages. Recipe body is flat in div.field-name-body div.field-item: p.subtitle labels (Prep Time, Servings, Ingredients:, Directions:, Nutrition Information:) followed by ul/ol. Group headings are plain p (e.g. 'Sauce:', 'Tacos:') between ingredient uls. No recipe photo inside the body on 6 of 6 probed pages; only header rotator and sidebar widget images. No author byline.",
+ "ingredients": {
+  "scope": [
+   "div.field-name-body div.field-item"
+  ],
+  "rows": "p.subtitle:-soup-contains('Ingredients') ~ ul:not(p.subtitle:-soup-contains('Directions') ~ ul):not(p.subtitle:-soup-contains('Nutrition') ~ ul) li",
+  "headings": "p.subtitle:-soup-contains('Ingredients') ~ p:not(.subtitle):not(p.subtitle:-soup-contains('Directions') ~ p):-soup-contains(':')"
+ },
+ "method": {
+  "css": [
+   "div.field-name-body p.subtitle:-soup-contains('Directions') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-name-body p.subtitle:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.field-name-body p.subtitle:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.field-name-body p.subtitle:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.field-name-body img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-name-body img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

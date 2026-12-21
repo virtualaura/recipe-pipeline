@@ -1,0 +1,69 @@
+{
+ "domain": "befitbodymind.org",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD, no recipe plugin. div.entry-content holds an 'Ingredients' heading, ul li rows, an 'Instructions' heading and p or li steps.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul:not(:-soup-contains('Instructions') ~ ul) > li",
+  "heading_regex": "^For (?:the )?(.{2,40}?)\\s*:\\s*$",
+  "headings": ":is(h2, h3, h4, p > strong):not(:-soup-contains('Ingredients')):not(:-soup-contains('Instructions') ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves '):not(:has(p))",
+    "div.entry-content :is(p, span, em, strong):-soup-contains('Makes '):not(:has(*:-soup-contains('Makes ')))"
+   ],
+   "drop": "^(?!\\s*(?:Serves|Makes)\\s+\\d)",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content :-soup-contains('dapted from'):not(:has(*:-soup-contains('dapted from')))"
+   ],
+   "strip": "^\\(?\\s*[Aa]dapted from\\s+(?:.+?\\s+by\\s+)?|\\)\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content :-soup-contains('dapted from'):not(:has(*:-soup-contains('dapted from')))"
+   ],
+   "drop": "^(?!.*\\sby\\s)",
+   "strip": "^\\(?\\s*[Aa]dapted from\\s+|\\s+by\\s+.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

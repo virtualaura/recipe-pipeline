@@ -1,0 +1,86 @@
+{
+ "domain": "bbc.co.uk",
+ "version": 4,
+ "notes": "BBC Food. Hashed ssrcss classes, so class-name fragments ([class*=-X]) and data-testid. Section headers can be empty; empty headers are skipped. Times are BBC bands (e.g. 'less than 30 mins'), not exact.",
+ "ingredients": {
+  "scope": [
+   "[data-testid=recipe-ingredients]"
+  ],
+  "rows": "li",
+  "headings": "[class*=SectionHeader]"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#main-heading",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[data-testid=hero-image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[data-testid=hero-image]"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "[class*=-Author] a",
+    "[class*=-Author]"
+   ],
+   "strip": "^By\\s+|\\s+From\\s.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "[class*=-Author] p:nth-of-type(2)"
+   ],
+   "strip": "^From\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "dl[class*=-Wrapper] > div:-soup-contains('Serve') > dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "dl[class*=-Wrapper] > div:-soup-contains('Prepare') > dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "dl[class*=-Wrapper] > div:-soup-contains('Cook') > dd"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "dl[class*=-Wrapper] > div:-soup-contains('Dietary') > dd a",
+    "dl[class*=-Wrapper] > div:-soup-contains('Dietary') > dd li"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "many": true
+  },
+  "meal_type": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "note": "No per-image credit on this site; only a site copyright line (checked on 4 learning pages)."
+  }
+ }
+}

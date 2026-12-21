@@ -1,0 +1,70 @@
+{
+ "domain": "dublincookeryschool.ie",
+ "version": 1,
+ "notes": "Custom CMS, 79 recipe pages, no listing pages in the store. Ingredients sit in div.recipe-method__ingredients div.formatted.recipe-method__list on 79 of 79 pages, in three markups: ul/li per row with h3 group headings (september-slow-cooked-beef-curry), p blocks split at <br> with <b><u> group headings captured as rows (leg-of-lamb-w-spiced-yoghurt), or a mix. 'Serves N'/'Makes N' lines, 'Equipment:' groups, 'Note:' lines, oven 'Preheat'/'180C' lines and a cake-tin line are skipped. Servings shown on 49 of 79 pages, taken from the Serves/Makes element anywhere in div.recipe-method. Author and recipe_book come only from the italic notice in p.recipe-intro__summary ('Extract from Fearless Food © Lynda Booth 2017'), present on 26 of 79 pages; no other author byline. Intro photo div.recipe-intro__image img on 79 of 79 pages, alt empty on sampled pages. No photo credit text on 0 of 79 pages ('Photo by', 'Photograph', 'Credit:'). No recipe_source wording on 79 pages ('Recipe from', 'courtesy' 0; the 'Adapted from' hit is the book notice).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-method__ingredients div.recipe-method__list"
+  ],
+  "rows": "li, p",
+  "headings": "h2, h3, h4, h5",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?.+|.+):)\\s*$",
+  "skip_groups": "(?i)^equipment",
+  "skip": "(?i)^(?:serves|makes)\\b|^preheat|^\\d{2,3}\\s*°?C\\b|^equipment\\s*:|^note\\s*:|^\\d+\\s*x\\s*\\d+\\s*cm\\s*/.*\\btin\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-intro__heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-intro__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-intro__image img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-method :is(b,strong,u,em,i,span,li,p,h3,h4):-soup-contains('Serves'):not(:has(:-soup-contains('Serves')))",
+    "div.recipe-method :is(b,strong,u,em,i,span,li,p,h3,h4):-soup-contains('Makes'):not(:has(:-soup-contains('Makes')))"
+   ],
+   "strip": "\\s+\\d[\\d.,½¼¾]*\\s*(?:kg|g|ml|l)\\b.*$",
+   "drop": "^.{50,}$"
+  },
+  "author_name": {
+   "css": [
+    "p.recipe-intro__summary :is(i,em):-soup-contains('©')"
+   ],
+   "strip": "^.*©\\s*|\\s*\\d{4}\\s*$"
+  },
+  "recipe_book": {
+   "css": [
+    "p.recipe-intro__summary :is(i,em):-soup-contains('©')"
+   ],
+   "strip": "^(?:Extract|Adapted|Taken|Reprinted)\\s+from\\s+|\\s*©.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

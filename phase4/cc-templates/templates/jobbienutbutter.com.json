@@ -1,0 +1,56 @@
+{
+ "domain": "jobbienutbutter.com",
+ "version": 1,
+ "notes": "Shopify-style blog, 57 pages, no JSON-LD. Recipe is free text in div.fr-view: ul lists for ingredients, ol or ul for method. Two heading layouts: h3 section name + h4 INGREDIENTS/PREPARATION (pizza), or h3 INGREDIENTS/PREPARATION + h4 group names (pesto pasta). h4 INGREDIENTS is ignored as a heading; h3 INGREDIENTS stays as a group (it ends a skipped group). Rows under PREPARATION, USEFUL ITEMS (equipment, 15 pages), TIPS (16 pages), INSTRUCTIONS are dropped. Lei Cha has one group as a <p> with <br> after an h4. Servings printed as 'Recipe makes/Recipe for/N servings' on 12 of 57 pages. No photo credit on 57 of 57 pages ('Photo' 0 hits). Author in span[itemprop=author] on 57 of 57.",
+ "ingredients": {
+  "scope": [
+   "div.rte[itemprop=articleBody] div.fr-view"
+  ],
+  "rows": "ul > li, h4 + p:has(br)",
+  "split_br": true,
+  "headings": "h3, h4:not(:-soup-contains('INGREDIENTS'))",
+  "skip_groups": "(?i)^\\W*(PREPARATION|USEFUL ITEMS|TIPS|INSTRUCTIONS|METHOD|STEPS|DIRECTIONS|NOTES?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.rte[itemprop=articleBody] div.fr-view ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.section-header__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.meta-sep[itemprop=author]"
+   ],
+   "strip": "^\\W+"
+  },
+  "servings": {
+   "css": [
+    "div.fr-view p:-soup-contains('Recipe makes'), div.fr-view p:-soup-contains('Recipe for'), div.fr-view p:-soup-contains('servings')"
+   ],
+   "strip": "^\\s*Recipe\\s+(?:makes|for)\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div[itemprop=image] img.article__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[itemprop=image] img.article__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

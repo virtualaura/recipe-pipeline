@@ -1,0 +1,85 @@
+{
+ "domain": "vivalaolive.com",
+ "version": 1,
+ "notes": "Custom UIkit theme, no JSON-LD on 78 of 78 pages. Ingredients: div[data-uk-grid] after h3 'Ingredients', one or two div.uk-width-1-2@m columns, rows separated by <br>; a column may open with a 'Topping:' style heading line. Directions in div.directions-list ol. Photo img.recipe-photo inside div.photos-list on 24 of 78 pages; the rest show no photo (og:image only). Servings in p.uk-text-center em under the h1 on about 40 of 78 pages. Author only in the h1 on 2 pages ('**Recipe by Cindy Fortune**', '*Recipe and photo credit Mamma C*'). No times, cuisine or printed category.",
+ "ingredients": {
+  "scope": [
+   "article div:has(> h3:-soup-contains('Ingredients')) > div[data-uk-grid]"
+  ],
+  "rows": "div.uk-width-1-2\\@m",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:\\d]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.directions-list ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s*\\*+\\s*Recipe\\b.*$"
+  },
+  "author_name": {
+   "css": [
+    "h1.entry-title:-soup-contains('Recipe by')",
+    "h1.entry-title:-soup-contains('photo credit')"
+   ],
+   "strip": "^.*?\\*+\\s*Recipe (?:and photo credit|by)\\s+|\\s*\\*+\\s*$"
+  },
+  "servings": {
+   "css": [
+    "article > p.uk-text-center em"
+   ],
+   "strip": "^Serves\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.photos-list img.recipe-photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.photos-list img.recipe-photo[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

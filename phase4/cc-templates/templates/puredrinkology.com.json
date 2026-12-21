@@ -1,0 +1,54 @@
+{
+ "domain": "puredrinkology.com",
+ "version": 1,
+ "notes": "Hugo-style static cocktail site, one layout: h1[itemprop=name] and div.ingredients with one div.ingredient[itemprop=recipeIngredient] per row inside div.recipe-content; no group headings on 149 of 149 tried pages; cover photo img[itemprop=image] on 149 of 149. Author (span[itemprop=author]), recipeYield, recipeCategory and recipeCuisine spans all carry class d-none (hidden) on sampled pages, so author, servings and cuisine are not shown; the visible tag badges start with the drink type (cocktail/mocktail), used as category. No image credit. Listing pages such as /recipes/spirit/tequila/ have no div.ingredients and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content div.ingredients"
+  ],
+  "rows": "div.ingredient[itemprop=recipeIngredient]"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content div.ingredient[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p:has(span[itemprop=author]) .badge:not(.d-none)"
+   ]
+  }
+ }
+}

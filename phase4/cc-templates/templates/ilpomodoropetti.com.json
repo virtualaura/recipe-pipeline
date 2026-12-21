@@ -1,0 +1,58 @@
+{
+ "domain": "ilpomodoropetti.com",
+ "version": 1,
+ "notes": "WPBakery recipe pages in en/it/fr, no JSON-LD. Ingredients are one div after an h3 'Ingredients'/'Ingredienti'/'Ingrédients' (inside div.ingre_ricetta on most pages, inside div.prep_ricette on older ones), lines split at <br>, some prefixed with a bullet. Method in div.prep_ricette. Recipe photo sits in div.img_ricetta; on newer pages that is an AJAX grid with no <img> in saved HTML, so og:image is the fallback. div.col-img-ric holds a Petti product image, not the recipe photo. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_wrapper:has(> h3:-soup-contains('ngr'))"
+  ],
+  "rows": "h3:-soup-contains('ngr') + div",
+  "split_br": true,
+  "continuation": "^\\(",
+  "row_strip": "^\\s*[•·\\-–]\\s*",
+  "heading_regex": "^(?=.*:\\s*$|(?:For|Per|Pour) |Ingr\\w+ (?:for|per|pour) )([^,\\d:]{2,45}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.prep_ricette"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.img_ricetta img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h3:-soup-contains('ngr'):is(:-soup-contains('0'),:-soup-contains('1'),:-soup-contains('2'),:-soup-contains('3'),:-soup-contains('4'),:-soup-contains('5'),:-soup-contains('6'),:-soup-contains('8'))"
+   ],
+   "strip": "^\\D*?(?=\\d)"
+  },
+  "total_time": {
+   "css": [
+    "div.time-ric-ico"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.piatto-ric-ico"
+   ]
+  }
+ }
+}

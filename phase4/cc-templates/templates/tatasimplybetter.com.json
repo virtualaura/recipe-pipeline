@@ -1,0 +1,62 @@
+{
+ "domain": "tatasimplybetter.com",
+ "version": 1,
+ "notes": "Shopify blog, 79 saved pages, no JSON-LD. 12 /blogs/recipe/ pages carry a recipe card (section.sec-recipe) with ingredients in div#recipeIngredient li, instructions in the next column, meta list ul.recipe-meta (Prep Time, Cook Time, Serving), byline 'By TATA Simply Better <date>' in header p. 67 /blogs/news/ pages are articles; 13 of them embed one or more recipes as prose 'Ingredients:' lists and get no rows. No group headings seen in sampled recipe cards.",
+ "ingredients": {
+  "scope": [
+   "div#recipeIngredient"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "section.sec-recipe div.recipe-ingrd ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.sec-recipe header.section-header--article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.sec-recipe header.section-header--article p"
+   ],
+   "strip": "^\\s*By\\s+|\\s*\\|?\\s*[A-Z][a-z]+ \\d{1,2}, \\d{4}\\s*$"
+  },
+  "servings": {
+   "css": [
+    "section.sec-recipe ul.recipe-meta li:-soup-contains('Serving') div.recipe-meta-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.sec-recipe ul.recipe-meta li:-soup-contains('Prep') div.recipe-meta-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.sec-recipe ul.recipe-meta li:-soup-contains('Cook') div.recipe-meta-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.sec-recipe div.sec-recipe-img img",
+    "div.sec-recipe-img img"
+   ],
+   "take": "img",
+   "strip": "_\\{width\\}x(?=\\.)"
+  },
+  "image_alt": {
+   "css": [
+    "div.sec-recipe-img img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

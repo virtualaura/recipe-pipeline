@@ -1,0 +1,58 @@
+{
+ "domain": "slman.com",
+ "version": 1,
+ "notes": "SL.Man magazine (Drupal layout builder), no JSON-LD. Recipe articles hold several recipes each. Two ingredient layouts: structured recipe-ingredient bundles (field--name-field-ingredients, span.tw-mt-0 rows, a sub-heading div per bundle) and free-text formatted-text blocks with ul ingredients and an ol method or a ul under a METHOD label. 6 of 59 saved pages give no rows (section/listing pages and recipe-free articles). No author byline element on 3 of 3 probed pages.",
+ "ingredients": {
+  "scope": [
+   "body:has(div.field--name-field-ingredients)",
+   "body:has(div.block-inline-blockformatted-text ul > li:-soup-contains('tbsp', 'tsp', 'g of', 'ml of'))"
+  ],
+  "rows": "div.field--name-field-ingredients div.field__item span.tw-mt-0, body:not(:has(div.field--name-field-ingredients)) div.block-inline-blockformatted-text ul > li",
+  "headings": "div.layout__region h2, div.block-inline-blockformatted-text h3, div.block-inline-blockformatted-text *:has(+ ul):is(:-soup-contains('EQUIPMENT'), :-soup-contains('Equipment'), :-soup-contains('METHOD'), :-soup-contains('Method')), article.layout-builder-bundles--recipe-ingredient > div:not(.tw-space-y-2)",
+  "skip_groups": "^\\s*(?:EQUIPMENT|Equipment|METHOD|Method)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.field--name-field-instructions, div.field--name-field-method, div.block-inline-blockformatted-text ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.chosen-heading-size--extra-large",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "image_url": {
+   "css": [
+    "[class*=article-intro] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.article-intro__image-credit"
+   ],
+   "strip": "^(?:Main\\s+)?(?:Image|Images|Photography|Photograph|Photo|Photos)\\s*(?:by)?\\s*[:|]?\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field--name-field-yield"
+   ],
+   "strip": "^(?:Serves|Yield)\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.field--name-field-recipe-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  }
+ }
+}

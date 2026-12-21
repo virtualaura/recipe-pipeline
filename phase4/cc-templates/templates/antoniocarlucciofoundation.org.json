@@ -1,0 +1,55 @@
+{
+ "domain": "antoniocarlucciofoundation.org",
+ "version": 1,
+ "notes": "Own WordPress theme, no JSON-LD on 88 pages; 87 recipes plus the /recipe/ listing, which has no rows. Ingredients are ul.recipe__ingredients lists in div.recipe__setup__inner, with h3.recipe__ingredients__group-title headings. Method is ol.recipe__method. Book notice 'This recipe is from <title>' on 81 of 87 recipes, closing the method. ' by Antonio Carluccio' is on 19 of 87 recipes, in that notice; the other 68 show no author. og:image is the full size of the photo in div.recipe__setup, whose img gives a 160x145 thumbnail. strong.recipe__serving-size holds the Italian name on cured-herring-with-apples, so values not starting Serves or Makes are dropped. No photo credit on any of 88 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__setup__inner"
+  ],
+  "rows": "ul.recipe__ingredients > li",
+  "headings": "h3.recipe__ingredients__group-title"
+ },
+ "method": {
+  "css": [
+   "ol.recipe__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe__name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "article.layout-block--global-recipe p:-soup-contains('This recipe is from'):-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "strong.recipe__serving-size"
+   ],
+   "drop": "^(?!Serves|Makes)"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "article.layout-block--global-recipe p:-soup-contains('This recipe is from') a",
+    "article.layout-block--global-recipe p:-soup-contains('This recipe is from')"
+   ],
+   "strip": "^This recipe is from\\s*|\\s+by\\s+.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

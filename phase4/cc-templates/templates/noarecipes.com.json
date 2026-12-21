@@ -1,0 +1,84 @@
+{
+ "domain": "noarecipes.com",
+ "version": 1,
+ "notes": "Custom site. All 104 saved pages carry section#recipe-card with li.ingredient-item and figure.main-image. The card list is flat: no group heading element in the ingredients section on 20 of 20 sampled pages. No photo credit, recipe source or book notice: markers 'dapted from', 'nspired by', 'courtesy of', 'Source:', 'Credit:', 'Copyright 1' on 0 of 104 pages; 'Recipe from' is on 10 pages (1 read: a related-recipe description); 'ookbook' is on 3 pages (1 read: prose). No total time label in the card on 20 of 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-card .ingredients-section"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "section#recipe-card .instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "servings": {
+   "css": [
+    "section#recipe-card div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Category:')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section#recipe-card span.rc-tag:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  }
+ }
+}

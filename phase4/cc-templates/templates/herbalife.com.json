@@ -1,0 +1,84 @@
+{
+ "domain": "herbalife.com",
+ "version": 1,
+ "notes": "Herbalife AEM recipe pages across regional /en-xx/ locales. Ingredients sit in a div.cmp-text-header whose header reads Ingredients; method in the one whose header reads Instructions. Byline p.cmp-recipe-detail-article-info prints 'Herbalife <date>'. Serving, prep, cook and total time in div.cmp-recipe-detail-details-card.* cards with an optional uppercase label.",
+ "ingredients": {
+  "scope": [
+   "div.cmp-text-header:has(> div.cmp-text-header__header:-soup-contains('Ingredient')) div.cmp-text-header__body"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.cmp-text-header:has(> div.cmp-text-header__header:-soup-contains('Instruction')) div.cmp-text-header__body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.cmp-recipe-detail-title"
+   ],
+   "strip": "\\u200b+"
+  },
+  "author_name": {
+   "css": [
+    "p.cmp-recipe-detail-article-info"
+   ],
+   "strip": "\\s+(?:\\d{1,2}\\s+\\w+\\s+\\d{4}|\\w+\\s+\\d{1,2},\\s*\\d{4})\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.cmp-recipe-detail-details-card.serve-size"
+   ],
+   "strip": "^\\s*SERVING SIZE\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.cmp-recipe-detail-details-card.prep-time"
+   ],
+   "strip": "^\\s*PREPARATION TIME\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.cmp-recipe-detail-details-card.cook-time"
+   ],
+   "strip": "^\\s*COOK(?:ING)? TIME\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.cmp-recipe-detail-details-card.total-time"
+   ],
+   "strip": "^\\s*TOTAL TIME\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.cmp-image img.cmp-image__image[src*='/images/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.cmp-image img.cmp-image__image[src*='/images/']"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "p.cmp-recipe-detail-category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

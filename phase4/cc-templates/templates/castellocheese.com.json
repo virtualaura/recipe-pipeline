@@ -1,0 +1,56 @@
+{
+ "domain": "castellocheese.com",
+ "version": 1,
+ "notes": "Arla-platform recipe pages (/en/, /en-gb/, /en-au/, /en-ca/, /en-us/ recipes). Ingredient card div.c-recipe-ingredients with div.c-recipe-ingredients__row rows and h3.c-recipe-ingredients__list__heading group headings (headings on 1 of 4 count groups). Method follows div.recipe-content__headline-wrapper ('Preparation'). Only visible time is 'Total ...' in span.recipe__cooking-time. No visible servings, author, image credit, cuisine or source on sampled pages (servings appear only in JSON-LD). Hero photo in div.split-wrapper__image; img.recipe-qr-code there is a QR code, excluded.",
+ "ingredients": {
+  "scope": [
+   "div.c-recipe-ingredients"
+  ],
+  "rows": "div.c-recipe-ingredients__row",
+  "headings": "h3.c-recipe-ingredients__list__heading"
+ },
+ "method": {
+  "css": [
+   "div:has(> div.recipe-content__headline-wrapper)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-page__heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.split-wrapper__image img:not(.recipe-qr-code)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.split-wrapper__image img:not(.recipe-qr-code)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.recipe__cooking-time"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

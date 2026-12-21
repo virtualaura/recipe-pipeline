@@ -1,0 +1,74 @@
+{
+ "domain": "fishbox.co.uk",
+ "version": 1,
+ "notes": "Umbraco site, no JSON-LD. Recipe body in div.column-9.content: flat siblings h2 Ingredients, then p or ul/li rows, then hr and h2 Method. Group headings are plain p lines ('For salad') or strong. Sidebar div.section blocks: Serves, Time (Prep/Cook/Ready in li), Difficulty. Contributor shown in div.fishboxer-content ('Fishboxer NAME from PLACE').",
+ "ingredients": {
+  "scope": [
+   "div.column-9.content"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ p:not(h2:-soup-contains('Method') ~ p, hr ~ p), h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Method') ~ ul, hr ~ ul) > li",
+  "heading_regex": "^((?:For |To )[^0-9]{0,50}?|[A-Z][^0-9,.]{0,40}?(?=:))\\s*:?\\s*$",
+  "skip": "^\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.column-9.content > h2:-soup-contains('Method') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.top-content h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fishboxer img.large"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fishboxer img.large"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.fishboxer-content"
+   ],
+   "strip": "(?s)^\\s*Fishboxer\\s+|\\s+from\\b.*$"
+  },
+  "servings": {
+   "css": [
+    "div.section:has(> span.heading.serves) li"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.section:has(> span.heading.time) li:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.section:has(> span.heading.time) li:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.section:has(> span.heading.time) li:-soup-contains('Ready')"
+   ],
+   "strip": "^\\s*Ready in:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

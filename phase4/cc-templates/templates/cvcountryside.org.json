@@ -1,0 +1,72 @@
+{
+ "domain": "cvcountryside.org",
+ "version": 1,
+ "notes": "Free-text recipe posts in div.post-body: p or div elements with lines split by br, some pages ul li; ingredient lines are not marked up, so one element is split into lines and sections are read from heading lines. No JSON-LD on 87 of 87 pages. Name in div.blog-post h2. Photo inside the post on 9 of 87 pages per try. No author: markers '>By ', 'Author', 'Posted by' on 0 of 87 pages; 'Courtesy' and 'Recipe by' lines are the source.",
+ "ingredients": {
+  "scope": [
+   "div.blog-post"
+  ],
+  "rows": "div.post-body",
+  "split_br": true,
+  "heading_regex": "(?i)^((?:[^\\d\\s]\\S*\\s+){0,5}(?:ingredients?|directions?|instructions?|preparation|method))\\s*:?(?:\\s*$|\\s+\\d.*$)",
+  "skip_groups": "(?i)\\b(?:directions?|instructions?|preparation|method)\\b",
+  "skip": "^(?:courtesy|adapted\\s+from|recipe\\s+(?:courtesy|adapted|from|by)|source|souce|notes?\\b|photo\\b|image\\s+courtesy|this\\s+recipe)|^[^\\d¼½¾⅓⅔⅛].*!$|^[^\\d¼½¾⅓⅔⅛](?:\\S+\\s+){7,}\\S+[.?]$|^[^\\d¼½¾⅓⅔⅛](?:\\S+\\s+){14,}\\S+$",
+  "continuation": "^(?:(?:chopped|diced|sliced|minced|peeled|seeded|drained|divided|grated|shredded|trimmed|crushed|halved|quartered|rinsed|teaspoons?|tablespoons?)\\b[^.]{0,40}$|\\))"
+ },
+ "method": {
+  "css": [
+   "div.post-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-post > h2"
+   ],
+   "strip": "\\u200b"
+  },
+  "image_url": {
+   "css": [
+    "div.post-body img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-body img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-body"
+   ],
+   "strip": "^.*\\b(?=(?:serves|makes|yields?:?)\\s+(?:about\\s+)?(?:\\d|one\\b|two\\b|three\\b|four\\b|six\\b|eight\\b|ten\\b|twelve\\b))|\\.\\s.*$|\\.$",
+   "drop": "^(?!(?:serves|makes|yields?)\\b).*$|^.{60,}$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.post-body:has(img) :is(em,i,strong,span):-soup-contains('Photo:','hoto courtesy','mage courtesy')"
+   ],
+   "strip": "^\\s*(?:photo(?:\\s+courtesy(?:\\s+of)?)?|image\\s+courtesy(?:\\s+of)?)\\s*:?\\s*",
+   "drop": "^.{80,}$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.post-body :is(em,i,strong,b,span,p:not(:has(br))):-soup-contains('ourtesy','dapted from','ource:','ouce:','ecipe from','ecipe by'):not(:-soup-contains('mage courtesy','hoto courtesy'))"
+   ],
+   "strip": "^\\s*(?:(?:recipe\\s+)?(?:courtesy(?:\\s+of)?|adapted(?:\\s+slightly)?\\s+from|from|by|source|souce)\\s*:?\\s*)+(?:the\\s+)?|,?\\s+by\\b.*$|\\s+(?:\\w+\\s+)?ingredients\\b.*$|\\s*\\(.*$|,\\s*$",
+   "drop": "^\\(|^.{100,}$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

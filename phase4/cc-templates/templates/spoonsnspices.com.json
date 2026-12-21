@@ -1,0 +1,81 @@
+{
+ "domain": "spoonsnspices.com",
+ "version": 1,
+ "notes": "Webflow recipe pages, 101 of 101 with the same card. Two div.ingredients-wrapper blocks per page: the first has h6 Ingredients with li rows in div.w-richtext, the second has h6 Instructions. Group headings are bare p elements between the ul lists. The recipe photo is a CSS background on div.recipe-feature-image, so it has no alt text; img elements in div.recipe-content are not used and are absent on 7 of 101 pages. Servings are not printed on the page and come from JSON-LD recipeYield. No photo credit, source or book markers on 101 of 101 pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-wrapper:has(h6:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.w-richtext li",
+  "headings": "div.w-richtext > p"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-wrapper:has(h6:-soup-contains('Instructions')) div.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.centre.recipe"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-feature-image[style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^background-image:\\s*url\\([\"']?|[\"']?\\)\\s*;?\\s*$"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timings > *:-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timings > *:-soup-contains('cook:')"
+   ],
+   "strip": "^cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-timings > *:-soup-contains('total:')"
+   ],
+   "strip": "^total:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta-wrapper a"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

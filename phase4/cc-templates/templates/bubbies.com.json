@@ -1,0 +1,81 @@
+{
+ "domain": "bubbies.com",
+ "version": 1,
+ "notes": "Webflow site, 174 recipe pages, 0 listings. Ingredients: div.left-div div.ingridients-wrapper holds an 'Ingredients' h4 block then richtext ul(s). Group headings are <p> or <li> lines ending in ':' (40 of 174 pages have <p>For / <li>For the lines). Method: div.right-div. Times in div.timing-text label/value pairs. Hero photo img.image-2 on 174/174. No servings, yield or photo credit printed on 174/174 ('Serves', 'Servings', 'Yield:', 'Photo by' 0 hits; 'Makes' only in method). Author shown only as 'A special recipe from Bubbie' on 3 pages; recipe_source 'Recipe courtesy' on 1 page.",
+ "ingredients": {
+  "scope": [
+   "div.left-div div.ingridients-wrapper"
+  ],
+  "rows": "li, p",
+  "heading_regex": "^\\s*([A-Za-z][^\\d:]{0,50}?)\\s*:\\s*$",
+  "skip": "^\\s*(Ingredients:?)?[\\s\\u200d]*$"
+ },
+ "method": {
+  "css": [
+   "div.right-div div.ingridients-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.top-page-banner-div h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.image-2"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.image-2"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.top-margin-3rem p:-soup-contains('recipe from Bubbie')"
+   ],
+   "strip": "^.*?recipe from\\s+|\\s*[.!]\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.top-margin-3rem p:-soup-contains('ecipe courtesy')"
+   ],
+   "strip": "^.*?[Rr]ecipe courtesy\\s+(?:o[rf]\\s+)?|\\s*[.!]\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.timing-text:-soup-contains('Prep time') + div.timing-text"
+   ],
+   "drop": "^\\s*0\\s*minutes?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.timing-text:-soup-contains('Cook time') + div.timing-text"
+   ],
+   "drop": "^\\s*0\\s*minutes?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.timing-text:-soup-contains('Total time') + div.timing-text"
+   ],
+   "drop": "^\\s*0\\s*minutes?\\s*$"
+  }
+ }
+}

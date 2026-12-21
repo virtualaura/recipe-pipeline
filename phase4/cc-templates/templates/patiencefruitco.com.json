@@ -1,0 +1,68 @@
+{
+ "domain": "patiencefruitco.com",
+ "version": 1,
+ "notes": "No JSON-LD on 137 pages. Recipe pages under /recipes/ hold ingredients as p in div#ingredients.ingredients; group headings are p elements whose only content is a strong. Article, product and category pages give no rows.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients.ingredients:has(> h3)",
+   "div#ingredients.ingredients:has(h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p",
+  "headings": "p:has(> strong):not(:has(> :not(strong)))",
+  "split_br": true,
+  "row_strip": "^\\s*[–-]\\s*",
+  "heading_regex": "^((?:For (?:the |The )?[^\\d½¼¾⅓]{2,60}?|Garnish|Topping|Decoration|Dressing):?)$"
+ },
+ "method": {
+  "css": [
+   "div.col-btb-8 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1 span.title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "span.portions"
+   ],
+   "strip": "^Portions\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "*:has(> span.portions) > *:-soup-contains('Preparation time')"
+   ],
+   "strip": "^Preparation time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> span.portions) > *:-soup-contains('Cooking time')"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.tag"
+   ]
+  }
+ }
+}

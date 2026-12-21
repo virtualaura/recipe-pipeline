@@ -1,0 +1,73 @@
+{
+ "domain": "valrhona.us",
+ "version": 1,
+ "notes": "Custom CMS (ezrichtext), no JSON-LD on 414 pages. Each component is a div.recipe_step with an h3 heading and div.ingredients; rows are either one <p> with <br> lines or one <p> per ingredient (both seen in 3 sampled pages). Author and servings share the second <p> of div.recette_info, often run together without a space; author filled 121/150, servings 66/150 on try. No times or image credit shown on 20 of 20 sampled pages. Hero image is div#recette_intro img; the a.push images are partner promos.",
+ "ingredients": {
+  "scope": [
+   "div.grid-container:has(div.recipe_step div.ingredients)",
+   "body"
+  ],
+  "rows": "div.recipe_step div.ingredients p",
+  "headings": "div.recipe_step h3",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe_step div.howto"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recette_info h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recette_intro img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div#recette_intro img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.recette_info p + p"
+   ],
+   "strip": "(?i)^\\s*(an\\s+)?(original\\s+)?recipe\\s+(created\\s+)?(by|from)\\s+(the\\s+)?|[,.;]?\\s*(makes|fills|yields?|serves|recipe made)\\b.*$"
+  },
+  "servings": {
+   "css": [
+    "div.recette_info p + p"
+   ],
+   "strip": "(?i)^.*?(?=(makes|fills|yields?|serves)\\b)",
+   "drop": "(?i)^(?!.*(makes|fills|yields?|serves)\\b)"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recette_info span"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

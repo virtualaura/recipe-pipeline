@@ -1,0 +1,65 @@
+{
+ "domain": "cirio1856.com",
+ "version": 1,
+ "notes": "Oxygen builder, no JSON-LD. Recipe pages under /recipes/; /products/ pages carry no recipe card. Ingredients sit in two div.recipe_ingredient columns, either as ul li or as p with br-separated lines; group headings are em or strong lines such as 'For the Crepes' or 'To Serve'. Method in the block titled 'Preparation'. Course, type, difficulty, time and servings sit in code blocks next to icon images with alt 'course', 'recipe tipology', 'difficulty', 'preparation time', 'servings'. Hero photo is img#image-12-280 with empty alt.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_ingredient"
+  ],
+  "rows": "span.ct-span",
+  "split_br": true,
+  "continuation": "^\\(",
+  "heading_regex": "^((?:For|To)\\s[^0-9]{2,40}?|[A-Z][A-Z ]{3,40}[A-Z])\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.ct-div-block:has(> div.titlesubprod:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ct-headline"
+   ],
+   "strip": "\\s+by\\s+[A-Z][\\w.' -]+$"
+  },
+  "image_url": {
+   "css": [
+    "div.ct-new-columns > div.ct-div-block > img.ct-image[src*='/uploads/']:not([src$='.svg'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ct-div-block:has(> img[alt='servings']) div.ct-code-block"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.ct-div-block:has(> img[alt='preparation time']) div.ct-code-block"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    "div.ct-div-block:has(> img[alt='course']) div.ct-code-block"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.ct-div-block:has(> div.ct-code-block img[alt='recipe tipology']) div.ct-code-block"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h1.ct-headline:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\s+by\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

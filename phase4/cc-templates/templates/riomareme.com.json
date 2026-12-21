@@ -1,0 +1,47 @@
+{
+ "domain": "riomareme.com",
+ "version": 1,
+ "notes": "62 saved pages: 61 /recipe/ pages, 1 /product/ page (no recipe, no rows). Ingredients are text lines separated by <hr> inside div.plutoregular in the column whose heading p.uppercase reads Ingredients; split_br splits them. First line 'for N servings' on 53 of 62 pages gives servings and is skipped as a row. 'For the dressing' sub-heading on 2 pages. No JSON-LD, no author byline and no photo credit on 61 of 61 recipe pages (site name only in logo and og:site_name). Recipe photo in div.img-inner on 61 of 61 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.columntexture:has(> div.col-inner > p.uppercase)"
+  ],
+  "rows": "div.plutoregular",
+  "split_br": true,
+  "skip": "^(?i:for\\s+\\d+\\s+(?:servings|people|persons|portions)\\s*:?)$",
+  "heading_regex": "^(For (?:the )?[A-Za-z][^\\d]{1,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "p.rowmethodrecipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.titoloricettasfiziosa"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "body:has(h1.titoloricettasfiziosa) div.img-inner img"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.columntexture div.plutoregular"
+   ],
+   "strip": "(?is)^\\s*for\\s+|\\s*(?:servings|people|persons|portions).*$",
+   "drop": "^(?!\\d+$).*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

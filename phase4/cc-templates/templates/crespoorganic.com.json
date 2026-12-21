@@ -1,0 +1,54 @@
+{
+ "domain": "crespoorganic.com",
+ "version": 1,
+ "notes": "WordPress Visual Composer layout, no JSON-LD on 157 of 157 pages. Ingredients are plain lines split by <br> in p inside div.recing (strong 'Ingredients' label first). Group headings are plain lines ('For the madras curry mix'), tagged by heading_regex. div.mangotitle blocks: 1st = category list, 2nd = yield ('Serves 4-6', 'Makes 2 Cups'). Hero photo is div.wpb_single_image.vc_align_left img.attachment-full. No author name printed (only a green author-splat graphic) and no photo credit on the 20 sampled pages; 'Adapted from Martha Stewart' on danish-style-mango-butter-cookies.",
+ "ingredients": {
+  "scope": [
+   "div.recing"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "heading_regex": "^((?:For (?:the )?)[^\\d½¼¾⅓]{2,50}?)\\s*:?\\s*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#single_blog_title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wpb_single_image.vc_align_left img.attachment-full",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.mangotitle:nth-of-type(2)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.mangotitle:first-of-type"
+   ],
+   "strip": ",\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpb_text_column :-soup-contains-own('Adapted from'), div.wpb_text_column :-soup-contains-own('Recipe from'), div.wpb_text_column :-soup-contains-own('Recipe courtesy')"
+   ],
+   "strip": "^.*?(?:Adapted from|Recipe from|Recipe courtesy of)\\s+|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "traveltrim.com",
+ "version": 1,
+ "notes": "611 pages: 500 /ingredient/ archive pages (h1.loop-title, several recipe excerpts each) and 111 /recipe/ pages (h1.entry-title). Scope requires h1.entry-title, so archive pages give no rows. 107 recipe pages carry a WP Ultimate Recipe card rendered twice (div.wpurp-responsive-desktop and div.wpurp-responsive-mobile); only the desktop copy is read. Group headings are span.wpurp-recipe-ingredient-group (18 of 111 pages have named groups). 4 recipe pages have no card: ingredients are plain p elements in div.entry-content (peaches-and-cream-smoothie), read with the 'Ingredients:'/'Directions:' labels as rows. Card photo img.wpurp-recipe-image on 39 of 111 recipe pages; on the other 72 the only uploads image is the site logo. No photo credit or alt text seen. Author is the byline span.author.vcard.",
+ "ingredients": {
+  "scope": [
+   "body:has(h1.entry-title) div.wpurp-responsive-desktop div.wpurp-recipe-ingredients",
+   "body:has(h1.entry-title) div.entry-content"
+  ],
+  "rows": "li.wpurp-recipe-ingredient, :scope > p",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "body:has(h1.entry-title) div.wpurp-responsive-desktop div.wpurp-recipe-instructions",
+   "body:has(h1.entry-title) div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.byline span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.wpurp-responsive-desktop input.adjust-recipe-servings",
+    "input.adjust-recipe-servings"
+   ],
+   "take": "attr:value"
+  },
+  "prep_time": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wpurp-responsive-desktop span.wpurp-recipe-cook-time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wpurp-responsive-desktop div.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "article span.category"
+   ],
+   "strip": "^Posted in\\s+"
+  },
+  "image_url": {
+   "css": [
+    "body:has(h1.entry-title) div.wpurp-responsive-desktop img.wpurp-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

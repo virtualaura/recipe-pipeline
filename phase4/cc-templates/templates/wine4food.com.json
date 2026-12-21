@@ -1,0 +1,44 @@
+{
+ "domain": "wine4food.com",
+ "version": 1,
+ "notes": "WordPress theme grve, no JSON-LD and no recipe plugin on 112 of 112 pages. The recipe is free paragraphs inside div[itemprop=articleBody] > div.grve-container: an 'Ingredients' heading (h2/h3/h4/h5 or p), then p or ul>li rows, then a 'Directions' heading. Some pages hold 2-3 Ingredients/Directions blocks (coffee-liqueur, knitted-butterflies); rows selectors cover up to 3 blocks. Group headings are h3/h4/h5, p>strong, or p ending in ':'. Some pages put the list in one p with <br> (vegan-chili), handled by split_br. Servings line ('Serves: 4', 'Makes: 1 cake', 'Yields: 8') on 53 of 98 recipe pages. 14 of 112 pages are wine articles with no Ingredients heading and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=articleBody] > div.grve-container"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ :is(p,h3,h4,h5):not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ *), :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ *) > li, :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ :is(p,h3,h4,h5):not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ *), :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ *) > li, :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ :is(p,h3,h4,h5):not(:is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ *)",
+  "headings": "h3, h4, h5, p > strong:only-child",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?)?[A-Z][^.:,0-9]{0,40}):$",
+  "skip": "^\\s*(?:(?:Directions|Instructions|Preparation|Method)\\s*:?\\s*$|(?:Serves|Makes|Yields?|Servings)\\s*:?\\s*\\d|Suggested Pairing|Wine Pairing)"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=articleBody] > div.grve-container > :is(h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('Instructions'),:-soup-contains('Preparation'),:-soup-contains('Method')) ~ :is(p,ol,ul):not(:is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.grve-single-simple-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.grve-post-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[itemprop=articleBody] > div.grve-container > p:is(:-soup-contains('Serves'),:-soup-contains('Yield'),:-soup-contains('Servings'),:-soup-contains('Makes:'))"
+   ],
+   "strip": "^.*?(?:Serves|Makes|Yields?|Servings)\\s*:\\s*|\\s*(?:Prep|Cook|Total) [Tt]ime.*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

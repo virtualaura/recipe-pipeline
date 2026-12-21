@@ -1,0 +1,64 @@
+{
+ "domain": "chefscomplements.co.nz",
+ "version": 1,
+ "notes": "Custom WordPress/WooCommerce theme, no JSON-LD. 41 of 53 saved pages are /recipes/ pages with div.chefs-recipe-single-badge (h1 + span.category-tag); 12 are product, category, policy or /general/ article pages with no recipe. Ingredients are li.list-group-item in div.col-md-3 ul.list-unstyled.py-3.list-group; group headings are plain li rows in capitals ('FOR THE GREMOLATA', 'PASTA SHEETS'). ul.chefs-recipe-info carries Main Ingredient, Prep Time, Cook Time, Serves and, on some pages, 'Recipe by:'. meta author holds a site account not shown on the page. Photo from og:image.",
+ "ingredients": {
+  "scope": [
+   "div.col-md-3 ul.list-unstyled.py-3.list-group:not(.share-tags)"
+  ],
+  "rows": "li",
+  "heading_regex": "^(?!\\d)((?:FOR\\s+)?[A-Z][A-Z'’&/,\\-\\s()]{2,}):?$"
+ },
+ "method": {
+  "css": [
+   "div.chefs-recipe-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.chefs-recipe-single-badge h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ul.chefs-recipe-info li:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.chefs-recipe-info li:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.chefs-recipe-info li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.chefs-recipe-info li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "div.chefs-recipe-single-badge span.category-tag"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

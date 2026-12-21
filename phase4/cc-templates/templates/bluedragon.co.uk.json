@@ -1,0 +1,73 @@
+{
+ "domain": "bluedragon.co.uk",
+ "version": 1,
+ "notes": "No known platform; 100 of 100 saved pages are recipe pages, 0 give no rows on try. Ingredients sit in the tab whose button says Ingredients. Most pages use div.serving-size li; 5 of 100 have no li and use p rows, one of them (sriracha-prawns) with bare text lines split by br inside an inner div. Group headings have three forms: strong as a direct child of the list wrapper (char-siu-bau), strong inside li (red-curry-salmon), strong inside p (sweet-chilli-blt-1), so the last two are tagged by heading_regex and stay as rows. split_br also splits p rows at source line wraps on tender-beef-broccoli-stir-fry and aromatic-fragrant-chicken-thai-green-curry; continuation rejoins those lines. The recipe photo is a CSS background image with no img element, so image_url reads og:image, same file name on the 2 pages compared. No author or photo credit element on 4 probed pages; 'Photo', 'Recipe from', 'dapted from', 'courtesy of', 'Reprinted', 'By Blue Dragon' on 0 of 100 pages.",
+ "ingredients": {
+  "scope": [
+   "li.tab-header-and-content:has(button:-soup-contains('Ingredients')) div.tab-content"
+  ],
+  "rows": "div.tab-content div:has(> br), :is(li, p):not(div.tab-content div:has(> br) *)",
+  "headings": "div.serving-size > strong, div.tab-content > strong",
+  "split_br": true,
+  "heading_regex": "^((?:For|To)\\s[^:]{1,40}?|[^:]{2,40}(?=:))\\s*:?\\s*$",
+  "continuation": "^(?:take it out of the fridge.*|finish|Sauce|sliced into strips|chilli to garnish)$"
+ },
+ "method": {
+  "css": [
+   "li.tab-header-and-content:has(button:-soup-contains('Method')) div.tab-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-metric:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-metric:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-metric:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  }
+ }
+}

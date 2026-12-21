@@ -1,0 +1,74 @@
+{
+ "domain": "sonomamarket.net",
+ "version": 3,
+ "notes": "Nugget Markets platform (same as nuggetmarket.com), no JSON-LD; microdata recipe card in section#main. Each li[itemprop=recipeIngredient] repeats the row in three unit spans; span.by-volume is taken. Group headings are h4 inside the card. Photo is img[itemprop=image]. No author or photo credit shown. Times are visible dd text with a PT code appended.",
+ "ingredients": {
+  "scope": [
+   "section#main"
+  ],
+  "rows": "li[itemprop=recipeIngredient] span.by-volume",
+  "headings": "ul > li.heading, h4"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "dd[itemprop=recipeYield]"
+   ],
+   "strip": "^\\s*Varies\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "dd:has(span[itemprop=prepTime])"
+   ],
+   "strip": "\\s*PT\\S*$"
+  },
+  "cook_time": {
+   "css": [
+    "dd:has(span[itemprop=cookTime])"
+   ],
+   "strip": "\\s*PT\\S*$"
+  },
+  "image_url": {
+   "css": [
+    "section#main img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section#main img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div[itemprop=description] p:-soup-contains(\"recipe from\") em",
+    "div[itemprop=description] p:-soup-contains(\"courtesy of\")"
+   ],
+   "strip": "^.*?courtesy of (the )?|\\.(\\s.*)?$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

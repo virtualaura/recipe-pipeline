@@ -1,0 +1,71 @@
+{
+ "domain": "astro.ca",
+ "version": 1,
+ "notes": "Custom WordPress theme (brand site of Astro yogurt), 68 English pages, all with ul#Ingredients-List inside section#Ingredients-Preparation-Wrap and ol#Preparation-List. Hero photo img#banner-image-desktop in section#full-width-banner-image-wrap on 68 of 68 pages; og:image is the site logo. Intro shows category, 'Serving Size: N', 'Prep Time', 'Cooking Time' (51 of 68) as span.nowrap. No author, no image credit, no total time on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "ul#Ingredients-List"
+  ],
+  "rows": "li",
+  "headings": "li:has(> strong:only-child), li:has(> b:only-child), h3, h4"
+ },
+ "method": {
+  "css": [
+   "ol#Preparation-List"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#Recipe-Details-Introduction-Wrap h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img#banner-image-desktop",
+    "section#full-width-banner-image-wrap img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img#banner-image-desktop"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section#Recipe-Details-Introduction-Wrap span.nowrap:-soup-contains('Serving Size')"
+   ],
+   "strip": "^\\s*Serving Size\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section#Recipe-Details-Introduction-Wrap span.nowrap:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "section#Recipe-Details-Introduction-Wrap span.nowrap:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section#Recipe-Details-Introduction-Wrap span.nowrap:first-of-type:not(:-soup-contains(':'))"
+   ]
+  }
+ }
+}

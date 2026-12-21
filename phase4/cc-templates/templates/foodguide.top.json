@@ -1,0 +1,60 @@
+{
+ "domain": "foodguide.top",
+ "version": 1,
+ "notes": "Next.js site (English translations of mestredofogao.com.br). Ingredients render three times (md:hidden mobile copy, then two desktop div.p-4.border.rounded); the copy directly before the Directions block is taken. Rows are li.items-center > p.flex-1, numbered by a span. Group headings are plain rows ('For the Tofu', 'Dough') with no markup; 'For the ...' lines are tagged by heading_regex. Directions follow in the next div as li.items-start. Visible page shows no author, servings, times or photo credit on 2 of 2 inspected pages (author only in JSON-LD).",
+ "ingredients": {
+  "scope": [
+   "div.p-4.border.rounded:has(+ div li.items-start)",
+   "div.md\\:hidden section:has(ul.space-y-4)"
+  ],
+  "rows": "ul.space-y-4 > li.items-center > p.flex-1",
+  "heading_regex": "^(For (?:the )?[^,\\d]{2,40}?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.p-4.border.rounded + div ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[class*='lg:h-[400px]']",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[class*='lg:h-[400px]']"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "nav ol > li:nth-last-child(2) a"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

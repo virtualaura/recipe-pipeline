@@ -1,0 +1,47 @@
+{
+ "domain": "hollandandbarrett.com",
+ "version": 1,
+ "notes": "Health Hub articles (Next.js CSS modules). Ingredients in div.IngredientBox-module_container > ul > li, group headings as h3 inside the box. Author printed as 'Recipe by NAME' in the HealthHubArticleHeaderExpert block; a 'Reviewed by' reviewer (spicy-tofu-bites) is not the author. No visible servings, times or image credit on any of the 32 recipe pages (text 'Serves' not found in page elements on sampled pages). Pages without IngredientBox in the saved HTML are JSON-LD-only shells with no visible recipe.",
+ "ingredients": {
+  "scope": [
+   "div[class*='IngredientBox-module_container']"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "[class*='HealthHubArticleHeaderExpert'] :-soup-contains-own('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "picture[class*='featuredImage'] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "picture[class*='featuredImage'] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

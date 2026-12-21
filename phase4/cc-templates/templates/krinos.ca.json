@@ -1,0 +1,69 @@
+{
+ "domain": "krinos.ca",
+ "version": 1,
+ "notes": "WordPress theme with microdata, no JSON-LD. 93 of 151 saved pages are recipe pages (div.single-recipe-page, span[itemprop=ingredients]); 58 are /products/ pages with no recipe card and give no rows. Ingredient rows are span[itemprop=ingredients] in div.details div.left, prefixed by '-' or a bullet; the left column text repeats the list but the spans occur once. Group headings are spans without a bullet, some ending in ':' ('Fillo Crisps:'), some not ('Dip', 'Poaching liquid'). No author, image credit, recipe source or book on any sampled recipe page ('Recipe by', 'Photo', 'courtesy' 0 of 93). Times are h4 labels in div.recipe-meta followed by the value; no total time (0 of 93). English and French (/fr/) pages share the layout.",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe-page div.details div.left"
+  ],
+  "rows": "span[itemprop=ingredients]",
+  "row_strip": "^\\s*[-•–]\\s*",
+  "heading_regex": "^\\s*([A-Za-zÀ-ÿ][^:]{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe-page div.details div.right"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-text-container span[itemprop=name]"
+   ],
+   "strip": "\\s+-\\s+Krinos$"
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta h4:is(:-soup-contains('Prep Time'), :-soup-contains('Temps de préparation')) + *"
+   ],
+   "drop": "^\\s*0+\\s*(?:min|Min|minutes?)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta h4:is(:-soup-contains('Cooking Time'), :-soup-contains('Temps de cuisson')) + *"
+   ],
+   "drop": "^\\s*0+\\s*(?:min|Min|minutes?)?\\s*$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

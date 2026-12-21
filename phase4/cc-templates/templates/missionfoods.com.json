@@ -1,0 +1,64 @@
+{
+ "domain": "missionfoods.com",
+ "version": 1,
+ "notes": "WordPress custom theme. Ingredients are div.ingredient rows (div.ingredient-number + div.ingredient-info) inside div.recipe-ingredients; no group headings on sampled pages. Method under h2 Instructions. Prep/cook time and 'Makes N servings' in section.recipe-metrics div.metric-container. Recipe photo is a lazy img in section.recipe-description outside div.featured-product. No visible author byline (the 'Mission Foods' hit is a nav menu item).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "div.ingredient"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-description h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.recipe-metrics div.metric-container:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*Makes\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "section.recipe-metrics div.metric-container:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s+"
+  },
+  "cook_time": {
+   "css": [
+    "section.recipe-metrics div.metric-container:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s+"
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-description img:not(div.featured-product img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-description img:not(div.featured-product img)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

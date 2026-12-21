@@ -1,0 +1,83 @@
+{
+ "domain": "recipelocal.com",
+ "version": 1,
+ "notes": "No JSON-LD recipe and no WPRM card. The recipe sits in div.dynamic-entry-content as plain lists. Newer layout (63 of 75 pages): h2 'Ingredients' + ul, h2 'Equipment' + ul, h2 'Instructions' + ul. Older aioli layout (10 pages): a p 'Ingredients:' + ul, method as following paragraphs. sage-aioli has one ul after a prose paragraph. umami-garlic-aioli and rosemary-truffle-aioli also carry a WPRM card (the only servings and times, 2 of 75); the plain list is taken first because the card on rosemary-truffle-aioli prints 'Garli'. No group headings on 75 of 75 pages. Author shown in the author box h2 'Hi! I am NAME'. Hero photo img.gb-media-74a2c9c6.",
+ "ingredients": {
+  "scope": [
+   "div.dynamic-entry-content > h2:-soup-contains('Ingredients') + ul",
+   "div.dynamic-entry-content > :is(p,h3,h4):-soup-contains('Ingredients') + ul",
+   "div.wprm-recipe-ingredients-container",
+   "div.dynamic-entry-content:not(:has(> :-soup-contains('Ingredients') + ul)) > ul:first-of-type"
+  ],
+  "rows": "li",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.dynamic-entry-content > h2:-soup-contains('Instructions') + :is(ul,ol)",
+   "div.dynamic-entry-content:not(:has(div.wprm-recipe-instructions-container)) > :is(p,h3,h4):-soup-contains('Ingredients') + ul ~ p",
+   "div.dynamic-entry-content:not(:has(div.wprm-recipe-instructions-container)):not(:has(> :-soup-contains('Ingredients') + ul)) > ul:first-of-type ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "h2.gb-text:-soup-contains('Hi! I am')"
+   ],
+   "strip": "^Hi! I am\\s+"
+  },
+  "image_url": {
+   "css": [
+    "img.gb-media-74a2c9c6"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.gb-media-74a2c9c6"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-servings-container"
+   ],
+   "strip": "^Servings:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-time-container:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time\\s*|\\s+(?:minutes|hours?)(?=\\s+(?:mins|hrs?)\\b)",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-time-container:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*|\\s+(?:minutes|hours?)(?=\\s+(?:mins|hrs?)\\b)",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-time-container:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time\\s*|\\s+(?:minutes|hours?)(?=\\s+(?:mins|hrs?)\\b)",
+   "absent_if_unmatched": true
+  }
+ }
+}

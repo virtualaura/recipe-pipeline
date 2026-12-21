@@ -1,0 +1,57 @@
+{
+ "domain": "wtfork.com",
+ "version": 1,
+ "notes": "Next.js/Tailwind site, 59 pages, no JSON-LD. Recipe card: h1 title, div.flex.space-x-20 with TIME and SERVES, div.mb-12 with INGREDIENTS ul; a following div holds SHOPPING LIST and EQUIPMENT (not taken). Method in div.flex.flex-col blocks with 'STEP n'. In-page img are base64 placeholders; the recipe photo is og:image (datocms-assets).",
+ "ingredients": {
+  "scope": [
+   "div.mb-12:has(> :-soup-contains('INGREDIENTS'))",
+   "div.mb-12"
+  ],
+  "rows": "ul > li",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Z0-9 &+'/-]{2,}):?$"
+ },
+ "method": {
+  "css": [
+   "div.flex.flex-col:-soup-contains('STEP 1'):not(:has(div.flex.flex-col:-soup-contains('STEP 1')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='datocms-assets']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex.space-x-20 > div:-soup-contains('SERVES')"
+   ],
+   "strip": "^SERVES\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.flex.space-x-20 > div:-soup-contains('TIME')"
+   ],
+   "strip": "^TIME\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

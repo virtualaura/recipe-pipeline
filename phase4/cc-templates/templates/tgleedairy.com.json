@@ -1,0 +1,68 @@
+{
+ "domain": "tgleedairy.com",
+ "version": 1,
+ "notes": "All 94 pages have section.recipe-info-section with div.recipe-info-block for Ingredients and How to. No JSON-LD on 94 of 94 pages. Rows are li on most pages and p on others; group headings are a p before a ul, or a p holding only u or strong. Some blocks hold all rows in one p split at br (8 unlocated pages before split_br). 'provided by' on 18 of 94 pages and 'courtesy of' on 1 of 94, all naming Half & Half magazine on the pages read. 'Recipe by' on 0 of 94 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(+ ul):not(:-soup-contains('Makes ')), p:has(> u), p:has(> strong), h3, h5, h6",
+  "skip": "^Makes \\d[\\d/ ]*cups?$",
+  "split_br": true,
+  "heading_regex": "^((?:For the [^\\d,:]{2,40})|(?:[^\\d,:]{2,40}(?=:))):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) span.prep-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep')) span.prep-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook')) span.prep-value"
+   ],
+   "drop": "^N/?A$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('image provided by')"
+   ],
+   "strip": "^.*image provided by\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block p:is(:-soup-contains('provided by'), :-soup-contains('courtesy of'))"
+   ],
+   "strip": "^.*(?:provided by|courtesy of)\\s*|,\\s+a food magazine.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

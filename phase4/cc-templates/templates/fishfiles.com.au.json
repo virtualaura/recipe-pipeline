@@ -1,0 +1,72 @@
+{
+ "domain": "fishfiles.com.au",
+ "version": 1,
+ "notes": "Sitecore site, no JSON-LD on 129 of 129 pages. Ingredients sit in aside.aside after an h2 (119 pages) or h3 (8 pages) or strong-wrapped (1 page) 'Ingredients' heading, as p lines (some one p split at br) or ul>li; method follows an h2/h3 'Method'. Group headings are h3/h4 on some pages, plain br-lines on others (kept as rows). Stats row prints 'Serves:' and 'Preparation:'/'Cooking:' in strong; Serves empty on 13 of 128 try pages. No author shown on any page. 'Recipe courtesy of ...' line gives recipe_source; 'photo credit' on 2 of 129 pages gives image_credit. Hero image is img.-large under /recipe-images/ on 128 of 128.",
+ "ingredients": {
+  "scope": [
+   "aside.aside:has(> :is(h2,h3):-soup-contains('Ingredients'))"
+  ],
+  "rows": "aside.aside > :is(h2,h3):-soup-contains('Ingredients') ~ p:not(:is(h2,h3):-soup-contains('Method') ~ p), aside.aside > :is(h2,h3):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3):-soup-contains('Method') ~ ul) > li",
+  "headings": "aside.aside > :is(h2,h3):-soup-contains('Ingredients') ~ :is(h3,h4):not(:-soup-contains('Ingredients'), :-soup-contains('Method'), :is(h2,h3):-soup-contains('Method') ~ *)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "aside.aside > :is(h2,h3):-soup-contains('Method') ~ :is(p, ol, ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.-large[src*='/recipe-images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.-large[src*='/recipe-images/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.stats__row span:-soup-contains('Serves:') strong"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.stats__row span:-soup-contains('Preparation:') strong"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.stats__row span:-soup-contains('Cooking:') strong"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "main p:-soup-contains('ecipe courtesy of')"
+   ],
+   "strip": "(?s)^.*?courtesy of\\s+(?:the\\s+)?|,?\\s+(?:-\\s+)?photo credit.*$|,\\s*www\\..*$|\\s+from (?:episode|series|FRDC|the TV).*$|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "main p:-soup-contains('photo credit')"
+   ],
+   "strip": "(?s)^.*photo credit\\s*:?\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

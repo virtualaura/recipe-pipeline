@@ -1,0 +1,54 @@
+{
+ "domain": "luxuryrestaurantguide.com",
+ "version": 1,
+ "notes": "WordPress block pages, no JSON-LD, no recipe plugin (74 of 74). Recipe card is a wp-block-columns row in div.l-content__body: a 'Serves' column, an 'Ingredients' column (h3 + ul.wp-block-list, group headings as p > strong) and a 'Method' column. Recipe photo is a wp-image in the body on 15 of 74 pages; the other 59 show only site chrome (logo, app promo). No byline element: the chef or restaurant is printed in the h1 after 'by'/'from' (73 of 74). No photo credit on 74 of 74 (the only (c) is the footer). Servings absent on 2 of 74 (lamb hotpot has no Serves column).",
+ "ingredients": {
+  "scope": [
+   "div.l-content__body div.wp-block-column:has(> h3:-soup-contains('Ingredients'))",
+   "div.l-content__body div.wp-block-column:has(> :-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "p:has(> strong), h4, h5"
+ },
+ "method": {
+  "css": [
+   "div.l-content__body div.wp-block-column:has(> h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.l-content__header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.l-content__header h1"
+   ],
+   "strip": "^.*?[\\s,]+(?:by|from(?: the kitchen of)?)\\s+|^.*$"
+  },
+  "servings": {
+   "css": [
+    "div.l-content__body div.wp-block-column > *:-soup-contains('Serves') + *"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.l-content__body img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.l-content__body img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

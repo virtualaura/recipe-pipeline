@@ -1,0 +1,74 @@
+{
+ "domain": "cuisine.journaldesfemmes.fr",
+ "version": 1,
+ "notes": "Two recipe-card layouts under /recette/: new section.app_recipe_section_ingredients with div.app_recipe_ing_title rows (name then quantity; 54 of 176 pages) and old ul.bu_cuisine_ingredients > li (22 of 176; a second ul holds nutrition, a trailing 'N kcal' li is skipped). 100 of 176 pages (idees-recettes, astuces, encyclopedie) have no recipe card and give no rows. No ingredient group headings found in either layout in the sample. Times from div.app_recipe_timings; photo img.bu_cuisine_img_noborder.photo; no image credit shown.",
+ "ingredients": {
+  "scope": [
+   "section.app_recipe_section_ingredients",
+   "ul.bu_cuisine_ingredients"
+  ],
+  "rows": "div.app_recipe_ing_title, ul.bu_cuisine_ingredients > li",
+  "skip": "^\\d+\\s*kcal$",
+  "headings": "h3, h4, .app_recipe_ing_group, li.bu_cuisine_ingredients_title"
+ },
+ "method": {
+  "css": [
+   "section.app_recipe_section:has(li.bu_cuisine_recette_prepa)",
+   "li.bu_cuisine_recette_prepa"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.app_recipe_title_page"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.bu_cuisine_main_recipe h3.app_recipe_author_name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.app_recipe_ing_nb",
+    "span.bu_cuisine_title_3--subtitle"
+   ],
+   "strip": "^/?\\s*pour\\s+"
+  },
+  "image_url": {
+   "css": [
+    "article.bu_cuisine_main_recipe img.bu_cuisine_img_noborder.photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.bu_cuisine_main_recipe img.bu_cuisine_img_noborder.photo"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.app_recipe_timings > :-soup-contains('Préparation')"
+   ],
+   "strip": "^\\s*Préparation\\s*:?\\s*",
+   "drop": "^0 mn$"
+  },
+  "cook_time": {
+   "css": [
+    "div.app_recipe_timings > :-soup-contains('Cuisson')"
+   ],
+   "strip": "^\\s*Cuisson\\s*:?\\s*",
+   "drop": "^0 mn$"
+  },
+  "total_time": {
+   "css": [
+    "div.app_recipe_timings > :-soup-contains('Temps total')"
+   ],
+   "strip": "^\\s*Temps total\\s*:?\\s*",
+   "drop": "^0 mn$"
+  }
+ }
+}

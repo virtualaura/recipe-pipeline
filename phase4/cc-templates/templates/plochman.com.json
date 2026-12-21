@@ -1,0 +1,60 @@
+{
+ "domain": "plochman.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 115 pages. Ingredients sit in div.ingredients span[itemprop=ingredients] as ul/li; group headings are bare text nodes or <b> between the lists ('For the dressing:'). 20 of 115 pages have div.recipe-image.no-photo, which shows a product bottle instead of a recipe photo. No author byline on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "span[itemprop=ingredients]",
+  "split_br": true,
+  "heading_regex": "^([A-Za-z][^:]{0,60}):\\s*$",
+  "skip": "^\\s*Ingredients\\s*$"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image:not(.no-photo) img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image:not(.no-photo) img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "p[itemprop=totalTime]"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

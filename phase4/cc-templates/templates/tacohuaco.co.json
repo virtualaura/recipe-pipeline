@@ -1,0 +1,86 @@
+{
+ "domain": "tacohuaco.co",
+ "version": 1,
+ "notes": "88 recipe pages, static build, no JSON-LD. Ingredients in section > div.recipe-ingredients (ul > li, optional h3 group headings); the second div.recipe-ingredients under h3 'You will need' is equipment and is not in scope. Page title 'X recipe by Tacohuaco' is the only author print. Origin and book notices are in p.prose.typo-small under Directions.",
+ "ingredients": {
+  "scope": [
+   "section > div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "section:has(> header h2:-soup-contains('Directions'))",
+   "section:has(h2:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "title:-soup-contains('recipe by')"
+   ],
+   "strip": "^.*\\brecipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "section > header > p.italic"
+   ],
+   "strip": "^Yields\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "main > div:first-child > div > div.gap-2 > p"
+   ],
+   "strip": ",\\s*requires preparation.*$"
+  },
+  "image_url": {
+   "css": [
+    "main > div:first-child > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "main > div:first-child a[href^='/tags/'][href$='-cuisine/']"
+   ],
+   "strip": "\\s+cuisine$",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "main > div:first-child a[href^='/tags/']:not([href$='-cuisine/'])"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "p.prose.typo-small:-soup-contains('This recipe'):is(:-soup-contains('based on'), :-soup-contains('inspired by'))"
+   ],
+   "strip": "^.*\\bby\\s+(?:the recipes in\\s+)?|^This recipe (?:is|was) based on\\s+(?:(?:a|two) recipes? from\\s+)?|’s(?=\\s+and\\s)|’s\\s+(?:book\\b|recipe\\b|“|[A-Z].*\\brecipe\\b).*$|:\\s.*$|\\.\\s*$",
+   "drop": "^the\\s.*\\brecipe$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "p.prose.typo-small:-soup-contains('“'):is(:-soup-contains('book'), :-soup-contains('from “'), :-soup-contains('’s “'))"
+   ],
+   "strip": "^.*“|”[^“]*$"
+  }
+ }
+}

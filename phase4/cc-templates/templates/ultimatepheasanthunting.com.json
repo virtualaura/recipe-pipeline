@@ -1,0 +1,49 @@
+{
+ "domain": "ultimatepheasanthunting.com",
+ "version": 1,
+ "notes": "Static site, 92 pages, no JSON-LD. Recipe in div#content: h1, bold Ingredients:, ul, bold Directions:, p. Multi-section pages have direct-child b headings between ul lists (pheasant-nuggets, pheasant-baked-in-a-blanket, roast-pheasant-in-orange-gravy). No img in div#content on 91 of 91 pages with rows. No author text on 92 of 92 pages (markers 'Submitted by', 'By ': 0). pheasant-vegetable-soup has an empty Ingredients section, prose only.",
+ "ingredients": {
+  "scope": [
+   "div#content"
+  ],
+  "rows": "ul li",
+  "headings": "div#content > b:not(:-soup-contains('Ingredients:')):not(:-soup-contains('Directions:'))"
+ },
+ "method": {
+  "css": [
+   "div#content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#content > p:-soup-contains('Serves ')",
+    "div#content > p:-soup-contains(' servings.')",
+    "div#content li:-soup-contains(', serves ')",
+    "div#content li:-soup-contains('Serves ')"
+   ],
+   "strip": "^.*?\\.\\s+(?=\\d+ servings)|\\s+servings\\.?$|^.*?[Ss]erves\\s+|\\.\\s.*$|\\.$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

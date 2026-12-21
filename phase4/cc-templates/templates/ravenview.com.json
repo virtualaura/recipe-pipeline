@@ -1,0 +1,56 @@
+{
+ "domain": "ravenview.com",
+ "version": 1,
+ "notes": "Self-hosted WordPress multisite, no JSON-LD on 115 pages. Recipe in div.hrecipe: h1.title.fn, div.shortcode-ingredients (h3 'Ingredients' then li rows; later h3 = group heading, e.g. 'Tomatoe Jam'; on 13 of 115 pages the first h3 is itself a group name, e.g. 'Chicken'),div.shortcode-directions. Recipe photo is an uploads image inside div.hrecipe on some pages only (none on chicken-souvlaki, fava-bean-cakes); related-post thumbnails sit outside div.hrecipe. No author, servings, times or image credit shown. /recipes index page has no shortcode-ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.hrecipe div.shortcode-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3 ~ h3, h3:not(:-soup-contains-own('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "div.hrecipe div.shortcode-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hrecipe h1.title.fn"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hrecipe img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hrecipe img[src*='/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.hrecipe a[rel='category tag']"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "domain": "nuttelex.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 129 pages. Ingredients are label.c-recipe-single__checkbox rows in div > ul blocks, each block optionally headed by an h3 (Base, Cup cakes, Tools). Banner li items carry Prep/Cook/Total and Difficulty; 'Serves: N' sits in a banner div on some pages only. No author or photo credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div > ul > li > label.c-recipe-single__checkbox)"
+  ],
+  "rows": "label.c-recipe-single__checkbox",
+  "headings": "h3",
+  "skip_groups": "^\\s*(Tools?|Equipment)\\b"
+ },
+ "method": {
+  "css": [
+   "[id*='ethod'] ol",
+   "[id*='ethod']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.c-recipe-single__banner h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.c-recipe-single__banner img.c-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.c-recipe-single__banner img.c-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ":is(li,div,span,p):-soup-contains('Serves:'):not(:has(*:-soup-contains('Serves:')))"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('Recipe by') a"
+   ],
+   "strip": "\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.c-recipe-single__banner li:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.c-recipe-single__banner li:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.c-recipe-single__banner li:-soup-contains('Total:')"
+   ],
+   "strip": "^\\s*Total\\s*:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

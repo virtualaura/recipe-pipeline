@@ -1,0 +1,84 @@
+{
+ "domain": "thecookscook.com",
+ "version": 2,
+ "notes": "Next.js site. Ingredients in div.highlight-box--text as li.highlight-box__list-item with span.highlight-box__text; group headings are h4.highlight-box__subheading (on about 150 of 627 pages). Main photo in div.media-section; p.image-credit holds either 'Photo: NAME' or a caption. Yield in div.recipe-details span.icon-text__unit. Times and servings in div.recipe-details div.icon-stat by title (Prep Time / Cook Time / Total Time / Servings). Category from the article-tags links. div.highlight-box__note holds mostly prose notes, equipment or metric tables, sometimes a sub-recipe list; not captured as rows.",
+ "ingredients": {
+  "scope": [
+   "div.highlight-box--text"
+  ],
+  "rows": "li.highlight-box__list-item span.highlight-box__text",
+  "headings": "h4.highlight-box__subheading",
+  "skip_groups": "^(Equipment|Tools)\\b"
+ },
+ "method": {
+  "css": [
+   "ol:has(> li.preparation-step)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.main-heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-byline__name a b",
+    "span.recipe-byline__name",
+    "div.article-author__name"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details div.icon-stat[title=\"Servings\"] span.icon-text"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.article-tags__tags a.article-tags__tag"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.media-section img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.media-section img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.media-section p.image-credit:-soup-contains('Photo:')"
+   ],
+   "strip": "^Photos?(\\s+credit)?\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details div.icon-stat[title=\"Prep Time\"] span.icon-text"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details div.icon-stat[title=\"Cook Time\"] span.icon-text"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details div.icon-stat[title=\"Total Time\"] span.icon-text"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

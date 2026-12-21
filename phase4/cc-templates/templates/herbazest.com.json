@@ -1,0 +1,72 @@
+{
+ "domain": "herbazest.com",
+ "version": 1,
+ "notes": "Custom CMS. Ingredient list ul.list_grid-ingredients > li.item inside div.section-ingredients; an image grid of the same foods (ul.list_grid-ingredients-images-list) is not used. Quick facts ul.box-items-recipe: category first li, total time, servings li ending 'servings'. Hero photo in div.main-figure figure img. No author shown on the page; JSON-LD names HerbaZest only. Index pages under /recipes/ (healthy-dessert, healthy-snacks) have no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.section-ingredients"
+  ],
+  "rows": "ul.list_grid-ingredients > li"
+ },
+ "method": {
+  "css": [
+   "div.section-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hero-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.box-items-recipe li:-soup-contains('serving')",
+    "ul.box-items-recipe li:last-child"
+   ],
+   "drop": "^[^0-9]*$"
+  },
+  "total_time": {
+   "css": [
+    "ul.box-items-recipe li:-soup-contains('minute')",
+    "ul.box-items-recipe li:-soup-contains('hour')"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ul.box-items-recipe li:first-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.main-figure figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.main-figure figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

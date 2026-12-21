@@ -1,0 +1,81 @@
+{
+ "domain": "countryvitamins.com",
+ "version": 1,
+ "notes": "Drupal panels layout, no JSON-LD on 110 of 110 pages. Ingredients in div.field-ingredients ul; some items hold a nested ul of options ('such as' lists). Prep time, yield and recipe source in div.field-* panes.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(ul:not(.two)))",
+  "headings": "h2, h3, h4, li:has(> ul:not(.two)) > :not(ul)"
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.field-instructions",
+   "div.field-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^\\s*(?:Recipe\\s+)?(?:Reprinted\\s+|Excerpted\\s+|Adapted\\s+)?(?:from\\s+)?|\\s+by\\s+.*$|\\s*[(,]\\s*(?:\\$|Copyright|©).*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains(' by')"
+   ],
+   "strip": "^.*?\\sby\\s+|\\s*\\(.*$|\\s*,?\\s*(?:Copyright|©).*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

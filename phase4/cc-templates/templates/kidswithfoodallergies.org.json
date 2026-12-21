@@ -1,0 +1,97 @@
+{
+ "domain": "kidswithfoodallergies.org",
+ "version": 3,
+ "notes": "WP Delicious Recipes theme (starter foodblogrecipe.com). Two ingredient layouts: 646 of 666 pages have a free-form div.recipe-info with h3 'Ingredients' / 'Directions' / 'Notes' / 'Substitutions' and one class-less div per ingredient (rows bounded to the divs between the Ingredients and Directions h3, so the Substitutions divs with bold allergen names are excluded); 12 pages use the plugin list .dr-ingredients-list li with h3 group headings ('Cake Ingredients', 'Swirl Ingredients'). 7 recipes-diet/ pages have no recipe. Placeholder photo KFA-Generic_Recipe_Image (lazy data-src) is excluded from image_url; real photo on 42 of 147 try pages. Servings: div '# of Servings: N' on 184 of 666 pages. Author: span.dr-byline on all recipe pages ('Recipe Created By' is a separate line, not used). No image credit.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div.recipe-info"
+  ],
+  "rows": "li, div.recipe-info > h3:-soup-contains('Ingredients') ~ div:not([class]):not(div.recipe-info > h3:-soup-contains('Directions') ~ div)",
+  "headings": ".dr-ingredients-list h3, .dr-ingredients-list h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction",
+   "div.recipe-info > h3:-soup-contains('Directions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "strip": "^Author:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info > div:-soup-contains('# of Servings')",
+    "span.dr-yield"
+   ],
+   "strip": "^.*?Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time|^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img:not([alt=pinit]):not([data-src*='KFA-Generic']):not([src*='KFA-Generic'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img:not([alt=pinit]):not([data-src*='KFA-Generic']):not([src*='KFA-Generic'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

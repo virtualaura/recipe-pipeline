@@ -1,0 +1,116 @@
+{
+ "domain": "joyoushome.com",
+ "version": 1,
+ "notes": "Two recipe cards: Tasty Recipes (49 of 71 pages) and Mediavine Create (22 of 71). Tasty group headings are p > strong or h4. Some Tasty cards put ingredients in a p with br lines. 11 of 71 pages give no rows; probed ones are old posts with a plain-paragraph recipe and no card. Card image on 48 of 60 recipe pages. No image credit, source or book seen.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients-body",
+   "div.tasty-recipes-ingredients",
+   "div.mv-create-ingredients"
+  ],
+  "rows": "li, p:not(li p):not(:has(> strong))",
+  "headings": "p:not(li p):has(> strong), h4",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.tasty-recipes-title",
+    "h2.mv-create-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.tasty-recipes-author-name",
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield",
+    "span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*|\\s*\\d*\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    "span.tasty-recipes-prep-time",
+    "div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.tasty-recipes-cook-time",
+    "div.mv-create-time-active span.mv-create-time-format"
+   ],
+   "drop": "^0+\\s*(hours?|minutes?|mins?)?$"
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time",
+    "div.mv-create-time-total span.mv-create-time-format"
+   ],
+   "drop": "^0+\\s*(hours?|minutes?|mins?)?$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.tasty-recipes-cuisine",
+    "span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.tasty-recipes-category",
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "span.tasty-recipes-method"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "img.mv-create-image",
+    "div.mv-create-image-container img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "img.mv-create-image",
+    "div.mv-create-image-container img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

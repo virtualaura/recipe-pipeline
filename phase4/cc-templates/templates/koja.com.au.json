@@ -1,0 +1,50 @@
+{
+ "domain": "koja.com.au",
+ "version": 1,
+ "notes": "Shopify blog articles (/blogs/recipes, /blogs/news), free-form body in article.single-article; no JSON-LD, no recipe plugin on 62 of 62 pages. Ingredient sections start at a heading containing Ingredients / What you need / You will need, written as h2-h6, p>strong, div>strong, a short p with a colon, or a plain short p ('Ingredients' on roasted-chickpeas); rows are following p/div siblings or ul>li, or br-separated lines inside one p (banana-bread, pita-chips, haloumi). Pages without an ingredient heading start after the first heading (buddha-bowl). Method/How to/What to do/Go Time/Notes groups are dropped. Author shown only as a 'Recipe created/prepared by' or 'This recipe was developed/created by' line on 9 of 62 pages; no byline element on 62 of 62. No servings element (only inline text such as 'Serves 1' on some pages). No photo credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "article.single-article"
+  ],
+  "rows": ":is(h2,h3,h4,h5,h6,p:has(> strong:only-child),p:has(> b:only-child),div:has(> strong:only-child),p:-soup-contains(':'):not(:has(br)):not(:-soup-contains(',')),p:not(:has(br)):not(:-soup-contains('.',','))):-soup-contains('ngredients','NGREDIENTS','need','NEED','Need') ~ :is(p,h2,h3,h4,h5,h6,div:not(:has(div,p,ul,ol))), :is(h2,h3,h4,h5,h6,p:has(> strong:only-child),p:has(> b:only-child),div:has(> strong:only-child),p:-soup-contains(':'):not(:has(br)):not(:-soup-contains(',')),p:not(:has(br)):not(:-soup-contains('.',','))):-soup-contains('ngredients','NGREDIENTS','need','NEED','Need') ~ :is(ul,ol) > li, article:not(:has(:is(h2,h3,h4,h5,h6,p:has(> strong:only-child),p:has(> b:only-child),div:has(> strong:only-child),p:-soup-contains(':'):not(:has(br)):not(:-soup-contains(',')),p:not(:has(br)):not(:-soup-contains('.',','))):-soup-contains('ngredients','NGREDIENTS','need','NEED','Need'))) :is(h2,h3,h4,h5,h6,p:has(> strong:only-child),p:has(> b:only-child),div:has(> strong:only-child),p:-soup-contains(':'):not(:has(br)):not(:-soup-contains(','))) ~ :is(p,h2,h3,h4,h5,h6,div:not(:has(div,p,ul,ol))), article:not(:has(:is(h2,h3,h4,h5,h6,p:has(> strong:only-child),p:has(> b:only-child),div:has(> strong:only-child),p:-soup-contains(':'):not(:has(br)):not(:-soup-contains(',')),p:not(:has(br)):not(:-soup-contains('.',','))):-soup-contains('ngredients','NGREDIENTS','need','NEED','Need'))) :is(h2,h3,h4,h5,h6,p:has(> strong:only-child),p:has(> b:only-child),div:has(> strong:only-child),p:-soup-contains(':'):not(:has(br)):not(:-soup-contains(','))) ~ :is(ul,ol) > li, p:-soup-contains('⁃'), p:has(br):-soup-contains('ngredients:','NGREDIENTS:'), p:has(br):has(> strong:first-child:-soup-contains('ngredients','NGREDIENTS','need','NEED','Need')), p:has(br):-soup-contains('need:','NEED:'):not(:has(+ ul, + p + ul)), p:has(br):-soup-contains('ngredients:','NGREDIENTS:','need:','NEED:') ~ :is(ul,ol) > li",
+  "headings": "h2, h3, h4, h5, h6, p:has(> strong:only-child), p:has(> b:only-child), div:has(> strong:only-child), p:-soup-contains(':'):not(:has(br)):not(:-soup-contains(','))",
+  "heading_regex": "^((?i:[^:.]{0,40}ingredients|what you.{0,12}need|you.{0,8}need|instructions|method|how to|directions)[^:.]{0,20}):?\\s*$",
+  "skip_groups": "(?i)^\\W*(method|how to|directions|instructions|notes?|tips?|to make|constructing|steps?|preparation|enjoy|what to do|go time|allergy)",
+  "skip": "(?i)buy single bar|buy cartons|stockists|share it with us|#kojahealth|shop now",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "article.single-article"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.single-article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "article.single-article :is(p,div):-soup-contains('Recipe prepared by','Recipe created by','recipe was developed by','recipe was created by'):not(:has(p,div))"
+   ],
+   "strip": "^.*?(?:prepared|created|developed) by\\s+(?:our KOJA founder\\s+|(?:[\\w/]+\\s+){0,5}[\\w/]*(?:Nutritionist|Journalist|Dietitian|Blogger)\\b,?\\s+)?|,.*$|\\s+in collaboration.*$|\\.(?:\\s.*)?$"
+  },
+  "servings": {
+   "css": []
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": []
+  }
+ }
+}

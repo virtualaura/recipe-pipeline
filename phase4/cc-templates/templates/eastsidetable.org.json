@@ -1,0 +1,59 @@
+{
+ "domain": "eastsidetable.org",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 104 of 104 pages. 44 of 104 pages have the recipe card in div.specs; 60 of 104 are PDF-only (empty card, no rows). The two side blocks 'From Your Home' and 'What You Need' swap labels between pages (seared-chicken vs khao-poon), so both are read and equipment lines are dropped by skip. Spice-blend and sauce sub-recipes sit in the Tips sidebar. No author, servings or image credit shown: 'class=\"author' 0 of 104, 'Posted by' 0 of 104, 'Serves' only in prose, 'redit' 0 of 104.",
+ "ingredients": {
+  "scope": [
+   "div.specs:has(div.ingredients li)"
+  ],
+  "rows": "div.ingredients li, div.col-md-3 div.col-12.border-blue p, #recipe-sidebar p:-soup-contains('tsp'), #recipe-sidebar p:-soup-contains('Tbsp'), #recipe-sidebar p:-soup-contains('tbsp'), #recipe-sidebar p:-soup-contains('cup')",
+  "headings": "ul.tips li:has(p:-soup-contains('tsp')) > a, ul.tips li:has(p:-soup-contains('Tbsp')) > a",
+  "split_br": true,
+  "heading_regex": "^(?=.*(?::|\\s(?:Spices|Blend|Mix))$)([A-Z][^:\\d]{2,35}):?$",
+  "skip": "(?i)^(?!\\d+(?:[ /]\\d+)*\\s*(?:each|cups?|tbsp|tsp|oz|pounds?|lbs?|stems?|sprigs?|fl)\\b).*\\b(?:pots?|skillets?|saucepans?|bowls?|baking (?:dish|sheet|pan)s?|casserole dish|dutch oven|blender|food processor|whisk|grater|colander|strainer|tongs|cutting board|knife|(?:saut[eé]|large|medium|small|sheet|baking) pans?|ollas?|sart[eé]n(?:es)?|cacerolas?|bandejas?|^bol)\\b|^[^\\d]{70,}$|^(?:This|Using|Follow|Swap|Try|If|You|To|When|For|Use)\\b.{40,}|^[a-z].*\\b(?:your|use as|stir into|for a little|cut back on|this blend|a fan of|to spice up)\\b|^pepper flakes when$"
+ },
+ "method": {
+  "css": [
+   "div.row.steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "#recipe-sidebar p:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^.*COOK TIME:\\s*|\\s+[A-Z].*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.post p:-soup-contains('is courtesy of'), #recipe-sidebar p:-soup-contains('is courtesy of')"
+   ],
+   "strip": "^.*courtesy of\\s+|[!.].*$",
+   "many": true
+  }
+ }
+}

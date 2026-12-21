@@ -1,0 +1,64 @@
+{
+ "domain": "sousvide.ie",
+ "version": 1,
+ "notes": "Magento store with a Tool Shed recipe blog. Recipe card div.singrec holds div.recbox.ingred (li[itemprop=recipeIngredient] rows, group headings as <p><strong>) and div.recbox.method. recbox.ingred on 564 of 584 pages; 20 how-to articles (/toolshed/how-to-...) have no card and give no rows. Author shown as 'Post by NAME' in div#author-description. Yield, prep and cook times in span.cusit microdata.",
+ "ingredients": {
+  "scope": [
+   "div.recbox.ingred"
+  ],
+  "rows": "li, p:not(:has(strong, b))",
+  "headings": "p:has(strong, b)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recbox.method",
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title span.base"
+   ],
+   "strip": "\\s*\\|\\s*(Recipe by.*|The Tool Shed)\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "div#author-description a"
+   ],
+   "strip": "^Post by\\s+"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.preptime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.cooktime"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.singrec img[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.singrec img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

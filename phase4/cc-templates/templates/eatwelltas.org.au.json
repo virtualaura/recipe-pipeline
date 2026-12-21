@@ -1,0 +1,84 @@
+{
+ "domain": "eatwelltas.org.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 112 of 112 pages. The ingredient block div.recipe-ingredients is printed twice (desktop and tab-pane copy); scope takes the tab-pane copy. Rows are li.recipe-ingredients__item. Servings span.recipe-ingredients__serving on 19 of 112 pages. Prep and cook times in div.recipe-categories__note. Author printed only as 'Recipe by ...' in the headnote on 2 of 112 pages. Banner photo picture.recipe-banner__image img.",
+ "ingredients": {
+  "scope": [
+   ".tab-pane div.recipe-ingredients",
+   "div.recipe-ingredients"
+  ],
+  "rows": "li.recipe-ingredients__item"
+ },
+ "method": {
+  "css": [
+   ".tab-pane ol.recipe-directions__steps",
+   "ol.recipe-directions__steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.content-recipe__heading",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "picture.recipe-banner__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "picture.recipe-banner__image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    ".tab-pane div.recipe-content__content p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+|\\s+from the .*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.recipe-ingredients__serving"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-categories__note:not(.recipe-categories__note--cook):-soup-contains('Prep')"
+   ],
+   "strip": "^Prep time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-categories__note--cook"
+   ],
+   "strip": "^Cook time:\\s*",
+   "drop": "^0+\\s*mins?$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".tab-pane div.recipe-content__content p:-soup-contains('Recipe by'):-soup-contains(' from the ')"
+   ],
+   "strip": "^.*?\\sfrom the\\s+|\\s*\\.\\s*$",
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "domain": "simplefrugalbasic.ca",
+ "version": 1,
+ "notes": "Shopify blog with the Recipe Kit card (div.rk_card). 53 saved pages, all with div.rk_ingredients and ul#recipe-ingredients li rows. Meta block: h2.rk_meta labels (Category, Cuisine, Servings, Prep Time, Cook Time) with p values; ingredient group headings h4.rk_group_heading inside ul#recipe-ingredients on 4 of 53 pages; no Total Time on 53 of 53 pages. Recipe photo (images.getrecipekit.com) on 7 of 53 pages; og:image and the header img are the site logo. Author in span.article__author ('by Jesi Lopez').",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients"
+  ],
+  "rows": "ul#recipe-ingredients > li",
+  "headings": "ul#recipe-ingredients > .rk_group_heading"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.article__author"
+   ],
+   "strip": "^by\\s+|\\s*\\(.*\\)\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains('Servings')) > p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains('Prep Time')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains('Cook Time')) > p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div:has(> h2.rk_meta:-soup-contains('Total Time')) > p"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "h2.rk_meta:-soup-contains('Category') ~ p:not(:empty)"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "h2.rk_meta:-soup-contains('Cuisine') ~ p:not(:empty)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_card img[src*='getrecipekit.com'], div.rk_card img[data-src*='getrecipekit.com']",
+    "div.rk_card img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_card img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "span.article__author:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?\\(\\s*adapted from\\s+|\\s*\\)\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

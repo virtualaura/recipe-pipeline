@@ -1,0 +1,66 @@
+{
+ "domain": "diktio.co",
+ "version": 1,
+ "notes": "Static site, no JSON-LD on 255 pages. Ingredients in aside#js-sidebar form.sidebar-ingredients, one div.sidebar-ingredient per row with span.sidebar-name. Method in div.content-recipe after h2 'X Instructions', as ol li or p. 'Credit: X' line after the method on 255 of 255 pages (Foodista on 222): recipe_source. Photo in div.content-recipe intro p under /assets/images/aposts/. No byline, no servings; footer '© 2021 Ms. Pickles' is site copyright.",
+ "ingredients": {
+  "scope": [
+   "form.sidebar-ingredients"
+  ],
+  "rows": "div.sidebar-ingredient span.sidebar-name"
+ },
+ "method": {
+  "css": [
+   "div.content-recipe > h2 ~ :is(p, ol, ul):not(:-soup-contains('Credit:')):not(:-soup-contains('Share me!'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hero-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.content-recipe img[src*='/aposts/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content-recipe img[src*='/aposts/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.meta-text.meta-tags"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.meta span.meta-text:not(.meta-tags):-soup-contains('minute')"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.content-recipe > p:-soup-contains('Credit:')"
+   ],
+   "strip": "^\\s*Credit:\\s*|\\s+[–-]\\s+The Cooking Encyclopedia.*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

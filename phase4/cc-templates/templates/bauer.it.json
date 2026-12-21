@@ -1,0 +1,75 @@
+{
+ "domain": "bauer.it",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD on 69 of 69 pages. Ingredients in div.ricetta-colonna-ingredienti: <p> blocks split at <br>, group headings as <p><strong>..</strong></p>. Method in the sibling wp-block-column. Group headings also as 'For the ...'/'To serve' lines inside <br> paragraphs (heading_regex); <strong> is also used for product names in rows, so headings only match a <p> holding a single <strong>. Title in h2.wp-block-post-title (the only h1 is an accessibility dialog). Author as a 'By X' paragraph in the ingredient column on 17 of 68 pages, 'Recipe by X' on 2; skipped as rows. No servings, times or image credit on 68 of 68 recipe pages. Photo: featured image on 67 of 68; carote-glassate-ricetta has none. /en/recipes is a listing (no rows).",
+ "ingredients": {
+  "scope": [
+   "div.ricetta-colonna-ingredienti"
+  ],
+  "rows": "p",
+  "headings": "p:has(> strong:only-child)",
+  "split_br": true,
+  "skip": "^(?:Recipe )?[Bb]y\\s+\\S",
+  "heading_regex": "^((?:For (?:the )?|To )[^\\d]{2,60}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ricetta-colonna-ingredienti ~ div.wp-block-column"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wp-block-post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wp-block-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wp-block-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-recipe_type a"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [
+    "div.ricetta-colonna-ingredienti p:-soup-contains('By ')",
+    "p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^(?:Recipe )?[Bb]y\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

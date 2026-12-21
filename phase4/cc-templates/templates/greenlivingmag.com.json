@@ -1,0 +1,60 @@
+{
+ "domain": "greenlivingmag.com",
+ "version": 1,
+ "notes": "Newspaper-theme WordPress magazine, 57 pages, no JSON-LD, no recipe plugin. The recipe is free text in div.tdb_single_content: an 'Ingredients' marker (h3/h4, bold-only p, or the first line of a <br> paragraph) followed by p lines, <br> lines or ul/ol items, then a 'Directions'/'Preparation'/'Instructions' marker; multi-part and multi-recipe pages repeat the pair. Rows start at the first Ingredients marker; every marker is a group heading and rows under a Directions-type heading are dropped (skip_groups), so the nearest preceding marker decides. Variants: div.hrecipe wrapper (also with curly-quote class), table cells (recipes-warm-spring-beets). No visible author byline on any page (/author/ link only outside visible text, 57 of 57); no servings field. Photo and recipe credits are 'Recipe and image courtesy of X' lines in the body (31 of 55 pages with a photo credit). recipes-july-2019 and recipes-september-2019 roundups have no Ingredients marker and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.tdb_single_content div.tdb-block-inner > div[class*='hrecipe']",
+   "div.tdb_single_content div.tdb-block-inner td",
+   "div.tdb_single_content div.tdb-block-inner"
+  ],
+  "rows": ":scope > p:-soup-contains('INGREDIENTS','Ingredients'), :scope > :-soup-contains('INGREDIENTS','Ingredients') ~ p, :scope > :-soup-contains('INGREDIENTS','Ingredients') ~ :is(ul,ol) > li",
+  "headings": ":scope > :is(h2,h3,h4,h5,h6), :scope > p:has(> :is(b,strong):only-child), :scope > p:has(> span:only-child > :is(b,strong):only-child)",
+  "split_br": true,
+  "row_strip": "^[•·]\\s*",
+  "heading_regex": "^(?:[Ff]or (?:[Tt]he )?|FOR (?:THE )?)?((?:[^\\d¼½¾⅓⅔⅛:]{2,50}?(?=\\s*:$))|(?:[^\\d¼½¾⅓⅔⅛:]{0,40}\\s)?(?:INGREDIENTS|Ingredients|ingredients|DIRECTIONS|Directions|directions|INSTRUCTIONS|Instructions|PREPARATION|Preparation|METHOD|Method))\\s*:?$",
+  "skip_groups": "(?i)directions|instructions|preparation|method|^(?:making|prepare|preparing|cook|cooking|bake|baking|assemble|assembly|to (?:make|serve|assemble))\\b",
+  "continuation": "^[a-z][^()]*\\)",
+  "skip": "^(?:recipes?|photos?|images?)\\b.{0,25}\\b(?:courtesy|provided|by)\\b|^courtesy of\\b|^(?:serves|makes|yields?)\\b|^note\\s*:|^for more recipes|^(?!\\d|[¼½¾⅓⅔⅛])[A-Z][^.]{10,}\\.\\s+[A-Z].{30,}"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.tdb-title-text"
+   ],
+   "strip": "^Recipes?(?: and Blog)?\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.tdb_single_content div.tdb-block-inner img[class*='wp-image-']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.tdb_single_content div.tdb-block-inner :is(p,figcaption):-soup-contains('Photo','photo','Image','image'):is(:-soup-contains('courtesy'),:-soup-contains('Courtesy'),:-soup-contains('provided by'),:-soup-contains(' by '),:-soup-contains('credit'),:-soup-contains('Credit'))"
+   ],
+   "strip": "^.*?\\b(?:images?|photos?|photography)\\b\\s*(?:courtesy(?:\\s+of)?|provided\\s+by|by|credit\\s*:?)\\s*(?:the\\s+)?|\\.\\s*$",
+   "drop": "^.{70,}$|\\b(?:recipe|courtesy|image|photo)\\b",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.tdb_single_content div.tdb-block-inner :is(p,figcaption):is(:-soup-contains('Recipe'),:-soup-contains('recipe'),:-soup-contains('Courtesy of')):is(:-soup-contains('courtesy'),:-soup-contains('Courtesy'),:-soup-contains('provided by'),:-soup-contains('Recipe by'),:-soup-contains('Recipe from'))"
+   ],
+   "strip": "^.*?\\b(?:recipes?\\b(?:\\s+and\\s+(?:photos?|images?))?\\s*(?:courtesy(?:\\s+of)?|provided\\s+by|by|from)|courtesy\\s+of)\\s*(?:the\\s+)?|\\s*[.|]?\\s*(?:images?|photos?|photography)\\s+(?:by|courtesy|credit).*$|\\.\\s*$",
+   "drop": "^.{90,}$|\\b(?:recipes?|courtesy)\\b",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

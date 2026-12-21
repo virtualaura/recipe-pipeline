@@ -1,0 +1,57 @@
+{
+ "domain": "inkatour.com",
+ "version": 1,
+ "notes": "Static site, no JSON-LD, no recipe plugin (122 pages). div.content holds h1 'Category: Name', h2 'Ingredients' (optionally '(for N people)'), one or more ul lists with h3 group headings between them, then h2 'Preparation' and p steps. No recipe photo: only site logo, flag and language images (og:image is logo-1200.jpg). No author, credit or source printed.",
+ "ingredients": {
+  "scope": [
+   "div.content"
+  ],
+  "rows": "ul li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.content p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.content h1"
+   ],
+   "strip": "^[^:]+:\\s+"
+  },
+  "recipe_category": {
+   "css": [
+    "div.content h1"
+   ],
+   "strip": ":.*$"
+  },
+  "servings": {
+   "css": [
+    "div.content h2:-soup-contains('people')"
+   ],
+   "strip": "^.*\\(for\\s+|\\s+people\\).*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

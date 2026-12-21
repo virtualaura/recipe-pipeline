@@ -1,0 +1,87 @@
+{
+ "domain": "thefoodpharmacy.com",
+ "version": 1,
+ "notes": "Weebly blog. 76 of 90 pages hold one recipe card (div.recipe), 38 recipes at http and https. 12 of 90 are listings (/recipes.html, /recipes/previous/*) with 13 to 25 cards in several div.blog-post; they give no rows. 2 of 90 (pasteles-de-yuca, http and https) have no card: one div.paragraph split at br, with the method in the same paragraph. Card group headings are bold p.line rows; heading_regex takes a colon ending and names the colon-free headings found on the 38 cards on the two listing pages. Author is span[itemprop=author], printed under the label Author or Source. Servings absent on 9 of 38 cards (p.metadata has no Servings label). No credit, adapted-from, reprint or book text in div.blog-content on the 38 listing cards.",
+ "ingredients": {
+  "scope": [
+   "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe div.ingredients.text",
+   "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.blog-content:not(:has(div.recipe))"
+  ],
+  "rows": "p.line, div.paragraph:has(strong u)",
+  "split_br": true,
+  "heading_regex": "^([^:]{2,40}(?=:$)|Toppings|Cumin-Lime Dressing|Sushi Bowl Rice|Ginger Miso Dressing|Suggested Toppings|.Chicken. Seasoning Makes.*|Masa de Yuca|Relleno|Sofrito Fresco|Agua de Semillas de Linaza.*|Otros ingredientes|Instrucciones):?$",
+  "skip_groups": "^Instrucciones$",
+  "skip": "^(Pasteles de Yuca al Estilo Puertorrique.o|Evelisse Cap.*|Rinde .*)$"
+ },
+ "method": {
+  "css": [
+   "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe div.directions",
+   "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.blog-content:not(:has(div.recipe)) li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe h1.name",
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) h2.blog-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe span[itemprop=author]",
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.blog-content:not(:has(div.recipe)) div.paragraph strong font:-soup-contains('PharmD')"
+   ],
+   "strip": ",\\s*PharmD\\s*$"
+  },
+  "servings": {
+   "css": [
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe span[itemprop=recipeYield]",
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.blog-content:not(:has(div.recipe)) div.paragraph strong font:-soup-contains('Rinde')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe span[itemprop=prepTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe span[itemprop=cookTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe span[itemprop=totalTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe p.categories"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.recipe img[itemprop=image]",
+    "#wsite-content:not(:has(> div.blog-post ~ div.blog-post)) div.blog-content div.wsite-image img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

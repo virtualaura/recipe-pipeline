@@ -1,0 +1,85 @@
+{
+ "domain": "deltapride.com",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD. Ingredients in div.elementor-element-661f1c2 (li rows, h4 group headings); method in the following color_dots element.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-661f1c2"
+  ],
+  "rows": "li, p",
+  "headings": "h2, h3, h4, h5",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Z &]+):?$"
+ },
+ "method": {
+  "css": [
+   "div.color_dots:not(.elementor-element-661f1c2):not(.elementor-element-a7c86ba)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+Delta Pride$"
+  },
+  "author_name": {
+   "css": [
+    "h3:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-a7c86ba p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-element-a7c86ba p:-soup-contains('Courtesy of')"
+   ],
+   "strip": "^.*?Courtesy of\\s+(?:our friends at\\s+)?|\\s*,.*$",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-62b42e9 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-62b42e9 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-element-a7c86ba p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time:?\\s*|\\s*(Cook|Total) Time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-element-a7c86ba p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:?\\s*|\\s*Total Time.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.elementor-element-a7c86ba p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time:?\\s*"
+  }
+ }
+}

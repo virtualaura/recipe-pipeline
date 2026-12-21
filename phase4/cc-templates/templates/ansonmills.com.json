@@ -1,0 +1,59 @@
+{
+ "domain": "ansonmills.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD, 172 recipe pages. Ingredients in section.ingredients > ul > li groups, each with an h3 heading (empty on single-group pages such as /recipes/459) and a nested ul of rows; leaf li elements are the rows. Title is the h1 inside div.content (the sidebar h1 reads 'recipes'). Recipe photo in section.photo img on 104 of 105 probed pages; /recipes/563 shows step photos only. Yield in section.yield, time in section.time on 150 of 150 try pages. No author, image credit, source or book shown: the markers 'adapted', 'courtesy', 'reprinted' occur on 0 of 172 pages and no byline element exists. Method text contains '(fig. N)' step-photo references, which the method check reads as the food 'fig'.",
+ "ingredients": {
+  "scope": [
+   "section.ingredients"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "section.steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.content > h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.photo img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.yield"
+   ],
+   "strip": "^\\s*yield:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "section.time"
+   ],
+   "strip": "^\\s*time:\\s*"
+  }
+ }
+}

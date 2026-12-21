@@ -1,0 +1,44 @@
+{
+ "domain": "labelaure.fr",
+ "version": 1,
+ "notes": "WordPress GenerateBlocks blog, no recipe plugin, 144 pages. Ingredients are a ul (sometimes nested, li > strong sub-heading) or a 3-column table after the first h2/h3 containing 'ngrédient', inside div.dynamic-entry-content; an h2 section runs to the next h2 (h3 inside are groups), an h3 section to the next h2/h3. Table skipped when the section already has a ul (salade-pommes-de-terre repeats the list as a table). Author in p.gb-headline-edf06ed5 on all pages; image from og:image; no servings/credit element.",
+ "ingredients": {
+  "scope": [
+   "div.dynamic-entry-content"
+  ],
+  "rows": "h3:-soup-contains('ngrédient'):not(:is(h2,h3):-soup-contains('ngrédient') ~ *) ~ ul:not(h3:-soup-contains('ngrédient') ~ :is(h2,h3) ~ ul) li:not(:has(li)), h2:-soup-contains('ngrédient'):not(:is(h2,h3):-soup-contains('ngrédient') ~ *) ~ ul:not(h2:-soup-contains('ngrédient') ~ h2 ~ ul) li:not(:has(li)), h3:-soup-contains('ngrédient'):not(:is(h2,h3):-soup-contains('ngrédient') ~ *) ~ :is(table, :has(table)):not(h3:-soup-contains('ngrédient') ~ :is(h2,h3) ~ *):not(h3:-soup-contains('ngrédient') ~ ul ~ *) tr:not(:has(th)), h2:-soup-contains('ngrédient'):not(:is(h2,h3):-soup-contains('ngrédient') ~ *) ~ :is(table, :has(table)):not(h2:-soup-contains('ngrédient') ~ h2 ~ *):not(h2:-soup-contains('ngrédient') ~ ul ~ *) tr:not(:has(th))",
+  "headings": "h2:-soup-contains('ngrédient'):not(:is(h2,h3):-soup-contains('ngrédient') ~ *) ~ h3:not(h2:-soup-contains('ngrédient') ~ h2 ~ h3), :is(h2,h3):-soup-contains('ngrédient'):not(:is(h2,h3):-soup-contains('ngrédient') ~ *) ~ ul li:has(li) > strong",
+  "skip_groups": "(?i)mat[ée]riel|ustensile|[ée]quipement"
+ },
+ "method": {
+  "css": [
+   "div.dynamic-entry-content > :is(h2,h3):-soup-contains('ngrédient') ~ :is(p, ol, ul, h3, h4)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.gb-headline-edf06ed5"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

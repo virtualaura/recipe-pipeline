@@ -1,0 +1,46 @@
+{
+ "domain": "indianakitchen.com",
+ "version": 1,
+ "notes": "Custom WordPress theme. Recipe card is section#recipe_details div.left_side: h2 name, h4 'Ingredients', flat p rows with optional h4 group headings, div.serving, h4 'Instructions', numbered p steps. Photo in div.figure_wrap figure img. Author only in JSON-LD (legacyadmin), not shown.",
+ "ingredients": {
+  "scope": [
+   "section#recipe_details div.left_side"
+  ],
+  "rows": "h4:-soup-contains('Ingredients') ~ p:not(h4:-soup-contains('Instructions') ~ p)",
+  "headings": "h4:-soup-contains('Ingredients') ~ h4:not(:-soup-contains('Instructions')):not(h4:-soup-contains('Instructions') ~ h4)"
+ },
+ "method": {
+  "css": [
+   "section#recipe_details div.left_side h4:-soup-contains('Instructions') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#recipe_details div.left_side h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section#recipe_details div.figure_wrap figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section#recipe_details div.serving"
+   ],
+   "strip": "^\\s*Serving\\s*:\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

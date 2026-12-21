@@ -1,0 +1,88 @@
+{
+ "domain": "thefrypans.com",
+ "version": 1,
+ "notes": "Custom mrp-recipe plugin layout. Ingredients are li rows in div.mrp-recipe__ingredients ul; method in div.mrp-recipe__instructions. Times and servings in div.mrp-recipe__meta-item label/value pairs; cuisine (🍽) and categories (🗒) in div.mrp-recipe__taxonomies. Author in the author bio box (h4.mrp-author-bio__name). Recipe photo is img.wp-post-image in div.mrp-recipe__media; it has empty alt. One ingredient ul and no group headings on 8 of 8 probed pages; no Total Time on 8 of 8. Two /tool/ calculator pages have no recipe.",
+ "ingredients": {
+  "scope": [
+   "div.mrp-recipe__ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.mrp-recipe__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mrp-recipe__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h4.mrp-author-bio__name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.mrp-recipe__meta-item:has(> span.mrp-recipe__meta-label:-soup-contains('Servings')) span.mrp-recipe__meta-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.mrp-recipe__meta-item:has(> span.mrp-recipe__meta-label:-soup-contains('Prep Time')) span.mrp-recipe__meta-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mrp-recipe__meta-item:has(> span.mrp-recipe__meta-label:-soup-contains('Cook Time')) span.mrp-recipe__meta-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mrp-recipe__meta-item:has(> span.mrp-recipe__meta-label:-soup-contains('Total Time')) span.mrp-recipe__meta-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.mrp-recipe__media img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.mrp-recipe__media img.wp-post-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.mrp-recipe__taxonomies > *:-soup-contains('🍽')"
+   ],
+   "strip": "^\\W+",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.mrp-recipe__taxonomies > *:-soup-contains('🗒')"
+   ],
+   "strip": "^\\W+",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

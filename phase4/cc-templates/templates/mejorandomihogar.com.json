@@ -1,0 +1,82 @@
+{
+ "domain": "mejorandomihogar.com",
+ "version": 1,
+ "notes": "GeneratePress blog by Brenda Cisneros, Spanish and English posts. 29 of 155 pages carry a WPRM card with li.wprm-recipe-ingredient (6 with group names); 126 are plain posts where the list follows a p/h element containing 'Ingredientes'/'Ingredients' as one p per line, a p with <br>, or ul > li. Fallback rows run from that marker to the first div/figure/ol/h2/table, a method heading or a 'Check out'/'recetas' paragraph; link-only ul lists are related posts. Long sentences without a leading amount are skipped as method prose. Servings only in WPRM cards (23 of 142 on try). Featured image div.featured-image on 155 of 155 pages. No image credit seen in samples.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient'):has(br), div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient') ~ p:has(br):not(div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient') ~ :is(div,figure,ol,h2,table,p:-soup-contains('Check out','recetas','recipes'),:is(p,h3,h4):-soup-contains('Preparación','Preparacion','Procedimiento','Instrucciones','Instructions','Directions','Modo de','Preparation','Elaboración','Method')) ~ p), div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient'):not(:has(br)) ~ p:not(div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient') ~ :is(div,figure,ol,h2,table,p:-soup-contains('Check out','recetas','recipes'),:is(p,h3,h4):-soup-contains('Preparación','Preparacion','Procedimiento','Instrucciones','Instructions','Directions','Modo de','Preparation','Elaboración','Method')) ~ p), div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient'):has(br) + p:-soup-contains('Para ','For '), div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient'):has(br) + p:-soup-contains('Para ','For ') ~ p:not(div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient') ~ :is(div,figure,ol,h2,table,p:-soup-contains('Check out','recetas','recipes'),:is(p,h3,h4):-soup-contains('Preparación','Preparacion','Procedimiento','Instrucciones','Instructions','Directions','Modo de','Preparation','Elaboración','Method')) ~ p), div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient') ~ ul:not(div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredient') ~ :is(div,figure,ol,h2,table,p:-soup-contains('Check out','recetas','recipes'),:is(p,h3,h4):-soup-contains('Preparación','Preparacion','Procedimiento','Instrucciones','Instructions','Directions','Modo de','Preparation','Elaboración','Method')) ~ ul):has(> li:not(:has(a))) > li",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "skip": "^Ingredientes?\\b\\s*:?\\s*$|^(?![\\d½¼¾⅓⅔]).{120,}$|^(?![\\d½¼¾⅓⅔])(?:\\S+\\s+){6,}\\S*[.!]$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "span.byline span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container span.wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container span.wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container span.wprm-recipe-time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "domain": "aussieapples.com.au",
+ "version": 1,
+ "notes": "WordPress Visual Composer pages, no JSON-LD (66 pages, all with a strong 'Ingredients' label). Recipe text sits in one div.wpb_wrapper: a p with strong 'Ingredients', then ingredient p elements split at br or ul lists, bold p group headings (kanzi scrolls, kale salad, cupcakes), then a strong 'Method'/'METHOD'/'Preparation'/'Instructions' p or an ol with the steps. Prep time, Cook, Serves/Makes sit in separate centred columns as p > strong label + br + value. Credits: 'Recipe by X' and 'Recipes and images by X' (author), 'Recipe courtesy of X' (source); no credit on most pages.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_wrapper:has(> p strong:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))"
+  ],
+  "rows": "p:has(strong:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))), p:has(strong:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ p:not(:is(p:has(strong:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('Instructions'), :-soup-contains('Directions'))), ol) ~ *):not(:has(strong:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('Instructions'), :-soup-contains('Directions')))):not(:has(strong):not(:has(br))), p:has(strong:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ ul:not(:is(p:has(strong:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('Instructions'), :-soup-contains('Directions'))), ol) ~ *) > li",
+  "headings": "p:has(strong:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) ~ p:has(strong):not(:has(br)):not(:is(p:has(strong:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('Instructions'), :-soup-contains('Directions'))), ol) ~ *):not(:has(strong:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('Instructions'), :-soup-contains('Directions'))))",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients?|INGREDIENTS?|Method|METHOD)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wpb_wrapper:has(> p strong:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) > ol",
+   "p:has(strong:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Preparation'), :-soup-contains('Instructions'), :-soup-contains('Directions'))) ~ :is(ul, p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.vc_single_image-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.vc_single_image-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.wpb_wrapper p:is(:-soup-contains('Recipe by'), :-soup-contains('Recipes by'), :-soup-contains('Recipes and images by'), :-soup-contains('Recipe and images by'))"
+   ],
+   "strip": "^.*?Recipes?\\s+(?:and\\s+images\\s+)?by\\s+|,?\\s+for\\s+Aussie\\s+Apples\\.?\\s*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.wpb_wrapper p:is(:-soup-contains('and images by'), :-soup-contains('Photography by'), :-soup-contains('Photo by'))"
+   ],
+   "strip": "^.*?(?:and\\s+images|Photography|Photo)\\s+by\\s+|,?\\s+for\\s+Aussie\\s+Apples\\.?\\s*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpb_wrapper p:is(:-soup-contains('Recipe courtesy'), :-soup-contains('Adapted from'), :-soup-contains('adapted from'))"
+   ],
+   "strip": "^.*?(?:Recipe\\s+courtesy\\s+of|[Aa]dapted\\s+from)\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:has(> strong:is(:-soup-contains('Serves'), :-soup-contains('Makes')))"
+   ],
+   "strip": "^\\s*(?:Serves|Makes)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p:has(> strong:-soup-contains('Prep time')):not(:has(> strong:-soup-contains('Cook')))"
+   ],
+   "strip": "^\\s*Prep\\s+time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "p:has(> strong:-soup-contains('Cook')):not(:has(> strong:-soup-contains('Prep')))"
+   ],
+   "strip": "^\\s*Cook(?:ing)?(?:\\s+time)?\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "p:has(> strong:-soup-contains('Prep/Cook time'))"
+   ],
+   "strip": "^\\s*Prep/Cook\\s+time\\s*:?\\s*"
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "domain": "recipeswrappedwithlove.com",
+ "version": 1,
+ "notes": "Chickasaw Nation recipe site (Kentico), no JSON-LD on 162 of 162 pages. Recipe card div.recipe_content: div.left holds two ol lists, the ingredient ol (amount in b) and the method ol (no b). Hero photo is a CSS background-image in div.recipe-header (162 of 162 pages). Overview div.recipe_overview_wrapper: Prep / Cook / Total and servings. No author, no image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_content div.columns > div.left"
+  ],
+  "rows": "ol:has(b) > li"
+ },
+ "method": {
+  "css": [
+   "div.recipe_content div.columns > div.left > ol:not(:has(b))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe_title h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_overview_wrapper :-soup-contains('servings'):not(:has(:-soup-contains('servings')))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-header [style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe_overview_wrapper :-soup-contains('Prep'):not(:has(*)) + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe_overview_wrapper :-soup-contains('Cook'):not(:has(*)) + *"
+   ],
+   "drop": "^0 minutes?$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_overview_wrapper :-soup-contains('Total'):not(:has(*)) + *"
+   ]
+  }
+ }
+}

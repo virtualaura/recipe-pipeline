@@ -1,0 +1,53 @@
+{
+ "domain": "oncoalicia.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 238 of 238 pages. Recipe card is section.recetas: h1.title-receta, div.subtitle-receta 'Ingredients (serves N)', div.text-receta ul li rows, then a Method block. Photo is an img inside div.img-receta; that div is empty on some pages (no photo). Some rows carry a leading bullet character. Group headings are plain li rows ('For the pumpkin sauce:', 'Apple, spinach, and fennel:'), on about 25 of 238 pages.",
+ "ingredients": {
+  "scope": [
+   "section.recetas div.col-md-7 div.text-receta"
+  ],
+  "rows": "li",
+  "row_strip": "^[\\s•·\\-–]+",
+  "heading_regex": "^(?=For\\s|[^\\d:]{2,60}:\\s*$)(.+?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.recetas div.row:-soup-contains('Method')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recetas h1.title-receta"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.recetas div.subtitle-receta:-soup-contains('serves')"
+   ],
+   "strip": "^.*?\\(\\s*serves\\s*|\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "section.recetas div.img-receta img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recetas div.img-receta img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "domain": "naturesapothecary.net",
+ "version": 1,
+ "notes": "Drupal panels site, no JSON-LD on 110 of 110 pages. Ingredients are li in div.field-ingredients; group headings are li > h3 (spiced-maca-cacao tea, springtime salad) or p > strong (veggie lettuce wraps); some rows hold a nested 'such as' ul kept inside the parent row (detox broth). No author shown. div.field-recipe-source holds either a book notice 'Title by Author ($price, Publisher, year). Photo by X' or 'Recipe courtesy of X'; most pages show 'This content originally appeared on tasteforlife.com'. 2 of 110 pages are category listings with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(> h2, > h3, > h4))",
+  "headings": "li > h2, li > h3, li > h4, div.field-ingredients > h3, div.field-ingredients > h4, p > strong"
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.pane-node-field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-node-field-image img:not([src*='logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-node-field-image img:not([src*='logo'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('courtesy of')",
+    "div.pane-original-address:-soup-contains('originally appeared on')"
+   ],
+   "strip": "^.*?(?:courtesy of|originally appeared on)\\s+|[.,]?\\s*Photo(?:graph)?s? (?:by|courtesy of).*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source:not(:-soup-contains('courtesy of'))"
+   ],
+   "strip": "\\s+by\\s.*$|,?\\s*\\(.*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photo(?:graph)?s?\\s*(?:credit\\s*:|by|courtesy of|:)\\s*|\\.\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

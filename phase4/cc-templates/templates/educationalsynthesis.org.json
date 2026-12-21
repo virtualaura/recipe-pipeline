@@ -1,0 +1,60 @@
+{
+ "domain": "educationalsynthesis.org",
+ "version": 1,
+ "notes": "Static pages under /cook/recipes/, 96 pages, no JSON-LD, no <img> on 96 of 96 pages. Ingredients are ul li after an 'Ingredients:' paragraph; 95 of 96 pages have a ul. A ul after the 'Directions:' paragraph is method text, not ingredients. The signature paragraph starts with '~' and mixes persons, books and words such as Traditional.",
+ "ingredients": {
+  "scope": [
+   "body"
+  ],
+  "rows": "ul:not(p:-soup-contains('Directions') ~ ul) li",
+  "skip": "^Directions:?$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('~'):not(:-soup-contains('Servings'))"
+   ],
+   "strip": "^~\\s*(?:Source:\\s*)?(?:.*?\\bby\\s+|Adapted from .*?\\d{4}\\s+)?|\\s+in\\s+.*$|\\s+-\\s+http.*$|\\s+from the .*$|,?\\s*(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s+(?:\\d{1,2},\\s*)?)?\\d{4}\\.?\\s*$",
+   "drop": "(?i)^(?:traditional|unknown|various|source|.*Cookbook.*|.*Virginia\\s+Seasons.*|.*Quaker.*)$"
+  },
+  "recipe_book": {
+   "css": [
+    "p:-soup-contains('~'):is(:-soup-contains('Cookbook'), :-soup-contains('Seasons, 1984'))"
+   ],
+   "strip": "^~\\s*(?:Adapted from\\s+)?|,\\s*\\d{4}.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('~'):is(:-soup-contains('(from package'), :-soup-contains('from the Fifty'))"
+   ],
+   "strip": "^~\\s*(?:.*?from the\\s+)?|,\\s*\\d{4}\\s*$|\\s*\\(from package.*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Serves')",
+    "p:-soup-contains('Makes')",
+    "p:-soup-contains('~Servings')"
+   ],
+   "strip": "^~\\s*",
+   "drop": "^(?!(?:Serves|Makes|Servings)\\b).*$"
+  }
+ }
+}

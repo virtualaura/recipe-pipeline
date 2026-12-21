@@ -1,0 +1,74 @@
+{
+ "domain": "centralgrazingco.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 59 of 59 pages. 49 recipe pages, 10 lamb-box/listing pages without a recipe card. Ingredients are <p> in div.recipe-holder div.w-col-5 div.w-richtext; group headings are bold <p> lines (rice-pilaf page); 2 pages put all rows in one <br>-split <p>. Recipe photo is a background-image div in div.recipe-holder (49 of 49). Servings, prep and cook time sit in the w-col after their label (49 of 49). No author shown on any sampled page. Image credit on 3 of 49 pages, recipe source on a few pages, recipe book on 1.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-holder div.w-col-5 div.w-richtext"
+  ],
+  "rows": "p, li",
+  "headings": "h2, h3:not(:-soup-contains('Ingredients')), h4, h5, h6, p:has(> strong)",
+  "skip": "^[\\s\\u200d\\u00a0]*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-holder div.w-col-7 div.w-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-page",
+    "h3.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-holder div[style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*[\"']?|[\"']?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.w-col:has(> div.text-block-9:-soup-contains('Serving')) + div.w-col"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.w-col:has(> div.text-block-9:-soup-contains('Prep Time')) + div.w-col"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.w-col:has(> div.text-block-9:-soup-contains('Cook Time')) + div.w-col"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-holder p:-soup-contains('image are provided by')",
+    "div.recipe-holder p:-soup-contains('Photograph of')"
+   ],
+   "strip": "^.*\\s(?:provided )?by\\s+(?:the\\s+)?|\\s*\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-holder p:-soup-contains('are provided by'), div.recipe-holder p:has(em:-soup-contains('dapted from')), div.recipe-holder p:-soup-contains('This recipe comes from')"
+   ],
+   "strip": "^.*?(?:provided by|adapted from|recipe comes from)\\s+(?:the\\s+)?(?:visionary chef\\s+)?|\\s+created\\b.*$|\\s*\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.w-container p:-soup-contains('cookbook, \"')"
+   ],
+   "strip": "^.*?cookbook,\\s*\"|,?\".*$"
+  }
+ }
+}

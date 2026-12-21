@@ -1,0 +1,97 @@
+{
+ "domain": "bulknutrients.com.au",
+ "version": 1,
+ "notes": "Next.js/Sanity blog. Recipe pages: main#main-content > h2 'Ingredients', then one div per ingredient group (optional p heading + ul of li), then h2 'Instructions' and a div with ol. Meta line p.text-center.italic holds Makes / Calories / Difficulty / Preparation time / Cook time / Total time spans. Author in aside.mb-4 strong a. Hero photo is main#main-content > figure img.",
+ "ingredients": {
+  "scope": [
+   "main#main-content h2:-soup-contains('Ingredients') ~ div:has(> ul)"
+  ],
+  "rows": "li",
+  "headings": "div > p"
+ },
+ "method": {
+  "css": [
+   "main#main-content h2:-soup-contains('Instructions') ~ div:has(> ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main#main-content h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "main#main-content > aside.mb-4 strong a",
+    "main#main-content > aside.mb-4 strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p.text-center.italic > span:-soup-contains('Makes')"
+   ],
+   "strip": "^\\s*Makes\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p.text-center.italic > span:-soup-contains('Preparation time')"
+   ],
+   "strip": "^\\s*Preparation time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "p.text-center.italic > span:-soup-contains('Cook time')"
+   ],
+   "strip": "^\\s*Cook time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "p.text-center.italic > span:-soup-contains('Total time')"
+   ],
+   "strip": "^\\s*Total time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "main#main-content > figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main#main-content > figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

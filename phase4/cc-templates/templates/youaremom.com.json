@@ -1,0 +1,45 @@
+{
+ "domain": "youaremom.com",
+ "version": 1,
+ "notes": "Multi-recipe articles (styled-components, no recipe plugin; JSON-LD on 6 of 143). The article body is printed twice (div.article-content.show__only-mobile and .show__only-desktop); scope takes the desktop copy only. Each recipe is a numbered h2/h3 title, then an 'Ingredients' h3/h4/p (or a div/p sentence 'The ingredients ... following:'), then ul > li rows; sub-lists follow a short 'For the cake:' / 'For your toppings' p. Recipe titles and 'For ...' lines are the group headings. Tip lists (ul after prose) are not captured. Author: 'Written and verified by' a[href*='/author/'] link on 13 of 125 row pages. No servings, times or photo credit seen. 18 of 143 pages give no rows (prose-only articles such as candy-cakes).",
+ "ingredients": {
+  "scope": [
+   "div.article-content.show__only-desktop",
+   "div.article-content"
+  ],
+  "rows": ":is(h2,h3,h4,p:-soup-contains('Ingredients'),:is(p,div:not(:has(ul,ol,h2,h3,h4))):-soup-contains('ngredients'):-soup-contains(':')):-soup-contains('ngredients') + ul > li, :is(h2,h3,h4,p:-soup-contains('Ingredients')):-soup-contains('ngredients') + p + ul > li, p:-soup-contains('For '):not(:-soup-contains('. ')) + ul > li",
+  "headings": ":is(h2,h3,h4):not(:-soup-contains('ngredients')):not(:-soup-contains('tep')):not(:-soup-contains('reparation')):not(:-soup-contains('nstructions')), p:-soup-contains('For '):not(:-soup-contains('. ')):has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.article-content.show__only-desktop ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "a[href*='/author/']"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

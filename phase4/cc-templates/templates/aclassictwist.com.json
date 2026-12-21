@@ -1,0 +1,94 @@
+{
+ "domain": "aclassictwist.com",
+ "version": 1,
+ "notes": "Mediavine Create recipe card (section.mv-create-card). Group headings are the first child of div.mv-create-ingredient-group-header, next to a toggle button. Card footer prints '© A Classic Twist' as author. Category archive pages have no card and give no rows.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "div.mv-create-ingredient-group-header > :not(button)",
+  "heading_regex": "^(?:For (?:the )?)?([A-Za-z][A-Za-z &'-]{2,40}):$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h2.mv-create-title-primary",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.mv-create-card div.mv-create-copy"
+   ],
+   "strip": "^\\s*©\\s*"
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

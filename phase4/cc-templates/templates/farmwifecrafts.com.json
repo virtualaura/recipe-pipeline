@@ -1,0 +1,101 @@
+{
+ "domain": "farmwifecrafts.com",
+ "version": 1,
+ "notes": "farmwifecrafts.com: WP Recipe Maker card on 92 of 92 pages (wprm-recipe-container marker count). Group headings .wprm-recipe-group-name on 21 of 92 pages by marker count. Author: card .wprm-recipe-author where shown, otherwise the post byline span.entry-author-name (card author marker missing on 4 of 92). Servings marker on 4 of 92 pages, so servings is declared absent otherwise. Image: card image class on 84 of 92 pages; the other 8 fall back to og:image, which matched a post photo filename on the 2 of those 8 probed (marthas-brownie-bars, apple-pie-in-a-bag). No image credit: 'photo by' marker on 1 of 92 pages, in a comment trackback on lbs-crockpot-beer-brats. recipe_source and recipe_book come from Gooseberry Patch cookbook notices in the post text; other origin wording is not captured.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container .wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-author",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('Gooseberry Patch') a:not([href*='gooseberrypatch'])"
+   ],
+   "strip": "^.*?cookbook,?\\s*|\\.\\s*$",
+   "drop": "^(?:Gooseberry Patch(?:[’']s)?)?$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p a[href*='gooseberrypatch'], div.entry-content p a:-soup-contains('Gooseberry Patch')"
+   ],
+   "strip": "[’']s\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "domain": "creamlanddairy.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 89 of 89 pages. The div.recipe-info-block with h4 'Ingredients' holds the list as separate p, br-separated p, or ul li. Group headings are p directly before ul (only 2 of 89 pages have such a p with prose, excluded by the comma and period test) or lines ending in a colon, starting 'For', or ending 'Variation'. 'Author' marker on 0 of 89 pages and no byline text on 2 pages searched. 'Recipe and image provided by' occurs on 19 of 89 pages and gives recipe_source and image_credit. Hero photo is the print-only img on 89 of 89 pages. No Total Time, Additional Time, Cuisine or cookbook marker on 89 of 89 pages. Cook Time value is empty on some pages. Servings absent on 1 of 89 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(+ ul):not(:-soup-contains(',')):not(:-soup-contains('.'))",
+  "skip": "^Recipe for adult consumption",
+  "split_br": true,
+  "heading_regex": "^((?:For\\b.*|.*:|.*\\bVariation))$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-title-section h2.underlined"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) span.prep-value"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep Time')) span.prep-value"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook Time')) span.prep-value"
+   ],
+   "drop": "^(?:N/?A|none|0+|-+)$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image.print-only img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block:has(> h4:-soup-contains('How to')) p:-soup-contains('provided by')"
+   ],
+   "strip": "^.*?provided by\\s+|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-info-block:has(> h4:-soup-contains('How to')) p:-soup-contains('image provided by')"
+   ],
+   "strip": "^.*?provided by\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "domain": "happyhealthymama.com",
+ "version": 1,
+ "notes": "WordPress (Kadence) + Tasty Recipes card on 157 of 157 pages; one card per page. Card markup present on 154 of 157; the 3 without are listing posts (e.g. 50 healthy dessert recipes) and give no rows. Card image is a 100x150 thumbnail, so image_url takes og:image first; 4 of 157 cards have no card image (og:image used). 2 of 154 cards list ingredients as span children of an unclassed div instead of li (baked bone-in chicken with '•' bullets, buffalo chicken dip). Group headings are h4 in the ingredient block (cranberry sauce 4 ways, brioche casserole). Card Author line reads 'Maryea Flaherty of Happy Healthy Mama' or 'Maryea'. Origin appears only in post prose 'This recipe was adapted from X' (3 of 157 pages contain 'dapted from'). No image credit or book notice seen.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li, div:not([class]) > span",
+  "skip": "^Ingredients:?$",
+  "headings": "h4, p",
+  "row_strip": "^•\\s*",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details li.author .tasty-recipes-author-name",
+    ".tasty-recipes-details li.author",
+    "span.author.vcard a"
+   ],
+   "strip": "^Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".entry-content p:-soup-contains('dapted from')"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\brecipe (was|is) adapted from\\s).*$|^.*?\\brecipe (was|is) adapted from\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

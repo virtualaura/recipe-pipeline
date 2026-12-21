@@ -1,0 +1,57 @@
+{
+ "domain": "1001fondues.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin. Ingredients sit in the first div.baseFont after the span 'Ingredients'; most pages use ul > li, some use one p with '·' bullets split at br. Group headings are p > strong (beef-bourguignon 'Bourguignon Garnish'). A 'KEY POINTS' p followed by a ul of selling points and em tip paragraphs follow the list and are excluded. Prep, cook and servings sit in div.sliderText as three divs in fixed order (prep, cook, servings; svg icons distinguish them on the page). No author byline on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "span:-soup-contains('Ingredients') + div.baseFont"
+  ],
+  "rows": "ul:not(p:-soup-contains('KEY POINTS') ~ ul) > li, p:not(:has(strong)):not(:has(em)):not(:-soup-contains('KEY POINTS')):not(p:-soup-contains('KEY POINTS') ~ p)",
+  "headings": "p:has(> strong):not(:-soup-contains('KEY POINTS')):not(p:-soup-contains('KEY POINTS') ~ p)",
+  "split_br": true,
+  "row_strip": "^[·•]\\s*",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "span:-soup-contains('Preparation') + div.baseFont"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.slideTitre"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.bg-cover img.w-full",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.sliderText > div.flex > div:nth-of-type(3)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.sliderText > div.flex > div:nth-of-type(1) > span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.sliderText > div.flex > div:nth-of-type(2) > span"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

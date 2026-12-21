@@ -1,0 +1,79 @@
+{
+ "domain": "defijemangelocal.ca",
+ "version": 1,
+ "notes": "87 pages, no JSON-LD, one theme: each recipe block is a div.mk-single-content with an h3 or h4 label (Ingrédients, Préparation, Nombre de portions, Temps de préparation, Temps de cuisson). Ingredient rows vary by post: ul/li, p, p with br, one table, one Cooked-plugin div list, one WPRM list. Recipe photo is the hero background; og:image carried the same URL on bagels-maison, the one page compared in full. No author element (mk-blog-author, rel=author) on 87 of 87 pages; meta author is not captured. No servings label on 13 of 87 pages.",
+ "ingredients": {
+  "scope": [
+   "div.mk-single-content:has(> h3:-soup-contains('Ingrédients'))"
+  ],
+  "rows": "li, p:not(li p):not(td p), td:last-child p, div.cooked-single-ingredient",
+  "prefix": "td:first-child p",
+  "row_strip": "^\\s*[•–·]\\s*",
+  "headings": "h4, h5, h6, p:has(> strong:only-child)",
+  "heading_regex": "^((?:[^:\\d]{2,70}?(?=\\s*:$))|(?:Pour (?:assembler|l[ae] |l['’]|les )[^:\\d]{0,60}))\\s*:?$",
+  "skip": "^sans \\w+ \\|",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.mk-single-content:has(> h3:-soup-contains('Préparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.the-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.mk-single-content:has(> h4:-soup-contains('Nombre de portions')) > p"
+   ]
+  },
+  "image_credit": {
+   "css": [
+    "article p:is(:-soup-contains('Crédit photo'), :-soup-contains('Photo:'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:Crédit photo|Photo)\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.mk-single-content:has(> h4:-soup-contains('Temps de préparation')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mk-single-content:has(> h4:-soup-contains('Temps de cuisson')) > p"
+   ]
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article.mk-blog-single i a[rel~='category']"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "article p:is(:-soup-contains('Recette de '), :-soup-contains('ecette proposée par'), :-soup-contains('ecette est proposée par'), :-soup-contains('pour la recette'))"
+   ],
+   "strip": "^(?:Cette )?[Rr]ecette (?:de|(?:est )?proposée par)\\s+(?:(?:la|le)\\s+)?(?:chef(?:fe)?\\s+)?(?:propriétaire,\\s*)?|^Merci à\\s+|\\s+pour la recette[\\s\\S]*$|\\.\\s+[A-Z][\\s\\S]*$|\\.\\s*$",
+   "drop": "^(?:Voici|Les asperges|La Pizza)",
+   "many": true
+  }
+ }
+}

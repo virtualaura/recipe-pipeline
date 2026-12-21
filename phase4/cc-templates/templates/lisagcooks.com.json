@@ -1,0 +1,77 @@
+{
+ "domain": "lisagcooks.com",
+ "version": 1,
+ "notes": "Two recipe card layouts. WP Ultimate Recipe (div.wpurp-recipe-ingredients) on 127 of 133 pages; Tasty Recipes (div.tasty-recipes-ingredients, rows as p) on 5 of 133 pages. 1 listing page (/recipe/) has neither card. wpurp groups use span.wpurp-recipe-ingredient-group. Lazy-load images: src is a transparent gif, so image_url uses og:image.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients",
+   "div.tasty-recipes-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient, li, p",
+  "headings": "span.wpurp-recipe-ingredient-group, h4",
+  "skip": "^\\s*Ingredients\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions",
+   "div.tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span.wpurp-recipe-title",
+    "h2.tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.tasty-recipes-author-name",
+    "li.author",
+    "span.entry-author-name"
+   ],
+   "strip": "^Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings",
+    "span.tasty-recipes-yield"
+   ],
+   "strip": "\\s*\\d+\\s*x\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    ":has(> span.wpurp-recipe-prep-time)",
+    "span.tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ":has(> span.wpurp-recipe-cook-time)",
+    "span.tasty-recipes-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

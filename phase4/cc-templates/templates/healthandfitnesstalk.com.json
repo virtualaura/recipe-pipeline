@@ -1,0 +1,86 @@
+{
+ "domain": "healthandfitnesstalk.com",
+ "version": 1,
+ "notes": "WordPress Extra theme posts, no JSON-LD, no recipe plugin. Two layouts in div.post-content.entry-content: newer posts have h3 'Ingredients' + ul/li (21 of 67 pages with h3 Ingredients); older posts have p>strong 'Ingredients' then ul/li or p lines split by br (33 of 67 with strong Ingredients). Rows before the first heading and lists under tips, nutrition, serving suggestions, references, instructions or preparation headings are dropped. No author byline on pages: post-meta shows categories only.",
+ "ingredients": {
+  "scope": [
+   "div.post-content.entry-content"
+  ],
+  "rows": "ul li, p:has(> br), p:has(> br) + p:not(:has(> strong:only-child)), p:-soup-contains('Ingredients'):not(:-soup-contains('.')) ~ p:not(:has(> strong:only-child)):not(:has(> em:only-child > strong:only-child)):not(:is(:-soup-contains('Preparation'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method')):not(:-soup-contains('.')):not(:has(br)))",
+  "split_br": true,
+  "headings": "h2:not(:has(span[style*='underline'])), h3, h4, p > strong:only-child:is(:-soup-contains(':'), :-soup-contains('Ingredients'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Method'), :-soup-contains('Preparation'), :-soup-contains('Tips'), :-soup-contains('Nutrition'), :-soup-contains('Serving')), p > b:only-child, p > em:only-child > strong:only-child, p:has(> br) > strong:is(:-soup-contains('Preparation'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method')),p > em:only-child:has(> span[style*='underline']), p:is(:-soup-contains('Preparation'), :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('Method')):not(:-soup-contains('.')):not(:has(br))",
+  "skip_groups": "(?i)^\\s*$|\\b(tips|swaps|safety|sides|nutrition|references|instructions|directions|method)\\b|^\\W*(flavou?r|nutritional|serving suggestion|serving idea|to serve|how to serve|references|sources?\\b|instructions|directions|method|preparation|steps|notes|how to|health|benefits|why|variations|storage|equipment|tools|faq|conclusion|related|(?:prep|cook(?:ing)?|total|soak) time|servings?\\s*:|serves\\b|yield)",
+  "heading_regex": "^\\s*(Preparation|Directions|Instructions|Method)\\s*:?\\s*$",
+  "skip": "^\\s*https?://|^\\s*Ingredients\\s*:?\\s*$|^\\s*(?:Prep|Cook|Cooking|Soak|Total) [Tt]ime\\s*:|^\\s*Serv(?:ings?|es)\\s*:"
+ },
+ "method": {
+  "css": [
+   "div.post-content.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-content :is(h3, h4, p):-soup-contains('Servings:')",
+    "div.post-content :is(h3, h4, p):-soup-contains('Serves:')"
+   ],
+   "strip": "^.*?Serv(?:ings|es):\\s*|\\s*(?:Prep|Cook|Total|Soak)\\w*\\s+Time.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.post-content :is(h3, h4, p):-soup-contains('Prep Time:')",
+    "div.post-content :is(h3, h4, p):-soup-contains('Prep time:')"
+   ],
+   "strip": "^.*?Prep [Tt]ime:\\s*|\\s*(?:Cook|Total|Soak|Serv)\\w*.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.post-content :is(h3, h4, p):-soup-contains('Cook Time:')",
+    "div.post-content :is(h3, h4, p):-soup-contains('Cooking time:')",
+    "div.post-content :is(h3, h4, p):-soup-contains('Cooking Time:')"
+   ],
+   "strip": "^.*?Cook(?:ing)? [Tt]ime:\\s*|\\s*(?:Prep|Total|Soak|Serv)\\w*.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.post-content :is(h3, h4, p):-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?Total Time:\\s*|\\s*(?:Prep|Cook|Soak|Serv)\\w*.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail.header img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail.header img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-header .post-meta a[rel*='category']",
+    "div.post-header .post-meta a[href*='/category/']"
+   ],
+   "many": true,
+   "drop": "^(?:Chef Ed|Food|Recipes|Articles|Uncategorized)$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

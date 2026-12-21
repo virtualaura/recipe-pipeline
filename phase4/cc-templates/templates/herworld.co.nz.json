@@ -1,0 +1,93 @@
+{
+ "domain": "herworld.co.nz",
+ "version": 1,
+ "notes": "herworld.co.nz: Avada theme with a WP Recipe Maker (WPRM) card; adapted from the mydailymoment.com WPRM starter. Rows li.wprm-recipe-ingredient inside div.wprm-recipe-ingredients-container; groups h4.wprm-recipe-ingredient-group-name (e.g. 'Cake', 'For the filling'). Method .wprm-recipe-instruction-text. Image .wprm-recipe-image img. Author: only in span.vcard.rich-snippet-hidden (hidden) and JSON-LD; no visible author, so declared absent. Related-post grid (pt-cv) is outside the card and ignored. 108 of 122 pages carry the WPRM card. 11 older posts have no card: 'Ingredients:' paragraph, then <br>-split p lines or ul li rows, sub-headings as 'Name:' lines, then ol method; covered by the second scope, image from .fusion-flexslider img, servings from a 'Serves N' p. 3 pages have no recipe (no rows).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.post-content:has(> p:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.post-content > p:-soup-contains('Ingredients') ~ p:not(ol ~ p):not(p:-soup-contains('Method')):not(p:-soup-contains('Method') ~ p), div.post-content > p:-soup-contains('Ingredients') ~ ul:not(ol ~ ul):not(p:-soup-contains('Method') ~ ul) > li",
+  "headings": ".wprm-recipe-ingredient-group-name",
+  "split_br": true,
+  "skip": "^(?:Directions|Method|Instructions)\\s*:?\\s*$",
+  "heading_regex": "^([^\\d½¼¾][^:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.post-content > ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.post-content:not(:has(.wprm-recipe)) > p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*",
+   "drop": "^.{30,}$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    ".fusion-flexslider img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    ".fusion-flexslider img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

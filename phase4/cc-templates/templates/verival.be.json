@@ -1,0 +1,45 @@
+{
+ "domain": "verival.be",
+ "version": 1,
+ "notes": "Shopify shop and blog. 111 saved pages: 16 blog articles carry WPRM-style recipe cards (div.wprm-recipe, li.wprm-recipe-ingredient, h2 card title, no group names), 27 more articles print plain lists ('Ingredients:' heading or paragraph followed by ul); the rest are product pages and nutrition articles with no recipe. Articles often hold several recipes (blueberry-slimming: 6 lists; 15-superaliments: 3 cards), all lists are taken in order. Some articles mix both (recette-porridge-5-tips-maison: 1 card plus 8 plain-list rows of other recipes), so one article scope is used; 15-superaliments prints 2 recipes both as plain list and card, giving duplicate rows. Card titles (div.wprm-recipe h2) are the group headings; plain lists have no group. Image from the article hero (product pages have none). No JSON-LD recipe.",
+ "ingredients": {
+  "scope": [
+   "article [itemprop=articleBody]"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h2,h3,h4,h5,p):-soup-contains('ngredient') + ul > li",
+  "headings": "div.wprm-recipe h2"
+ },
+ "method": {
+  "css": [
+   "article [itemprop=articleBody] :is(.wprm-recipe-instructions, :is(h3,h4,h5,p):-soup-contains('ngredient') + ul + :is(h3,h4,h5,p) + :is(ol,ul,p))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ],
+   "strip": "^Recipe\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "article span.author[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe .wprm-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.article-template__hero-container img[src*='/shop/articles/']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

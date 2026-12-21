@@ -1,0 +1,71 @@
+{
+ "domain": "mowisalmon.us",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 50 of 50 screened pages. Ingredients sit in div.recipe-content__items as p elements split by <br> (some pages one p per line, some one p per group starting 'For X:') or as li items. The sidebar product card (p.recipe-content__name) is excluded. Method is div.recipe-content__body. One time value in header data-bar labelled 'Cooking'. Category is the eyebrow above h1. No author, servings or image credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content__lists"
+  ],
+  "rows": "div.recipe-content__items > p, div.recipe-content__items li, div.recipe-content__items > div",
+  "row_strip": "^\\s*[•·]\\s*",
+  "headings": "h3.h4",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?)?[A-Z][^:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content__body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.header-recipe__content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.header-recipe div.header-recipe__poster img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header.header-recipe div.header-recipe__poster img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "header.header-recipe div.data-bar__item:has(> div.data-bar__label:-soup-contains('Cooking')) > div.data-bar__value"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.header-recipe__content h1:-soup-contains('nspired by')"
+   ],
+   "strip": "^.*?\\b[Ii]nspired by\\s+",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.header-recipe__content > :not(h1)"
+   ]
+  }
+ }
+}

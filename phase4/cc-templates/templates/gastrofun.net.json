@@ -1,0 +1,106 @@
+{
+ "domain": "gastrofun.net",
+ "version": 3,
+ "notes": "gastrofun.net: WPRM, from the mydailymoment.com starter. Author .wprm-recipe-author on 10 of 10 (removed the starter's absent declaration). Group headings .wprm-recipe-group-name on 3 of 10. Times: WPRM time spans repeat the unit ('15 minutes minutes'); strip removes a unit word followed by another unit word. Image: .wprm-recipe-image img, else the GeneratePress featured image. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".gastrofun-meta > span > a[href*=\"/author/\"], .wprm-recipe-author, .entry-content p:-soup-contains(\"recipe from\", \"Recipe from\", \"from the book\"):-soup-contains(\"written by\", \"the author \")"
+   ],
+   "strip": "^.*?\\b(?:written by|the author)\\s+|\\s*(?:,|;|\\(|\\s(?:writes|says|wrote|who)\\b|\\.(?:\\s|$)).*$",
+   "drop": "^(?:\\S+\\s+){5,}",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    ".entry-content p:-soup-contains(\"recipe from\", \"Recipe from\", \"from the book\"):-soup-contains(\"“\")"
+   ],
+   "strip": "^.*?[“\"]\\s*|\\s*[”“\"].*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".entry-content p:-soup-contains(\"recipe from\", \"Recipe from\", \"from the book\"):-soup-contains(\"“\")",
+    ".entry-content p:-soup-contains(\"recipe from\", \"Recipe from\")"
+   ],
+   "strip": "^.*?[“\"]\\s*|^.*?\\brecipe from\\s+|\\s*[”“\"].*$|\\s*(?:,|;|\\(|\\.(?:\\s|$))(?![^“”\"]*[”“\"]).*$",
+   "drop": "^(?:a|an|my|our|his|her|this|that|one)\\b|^(?:\\S+\\s+){16,}",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true,
+   "strip": "\\b(minutes|hours|days|minute|hour|day|mins|min) (?=(minutes|hours|days|minute|hour|day|mins|min)\\b)"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true,
+   "strip": "\\b(minutes|hours|days|minute|hour|day|mins|min) (?=(minutes|hours|days|minute|hour|day|mins|min)\\b)"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true,
+   "strip": "\\b(minutes|hours|days|minute|hour|day|mins|min) (?=(minutes|hours|days|minute|hour|day|mins|min)\\b)"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.featured-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

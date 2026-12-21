@@ -1,0 +1,74 @@
+{
+ "domain": "mrstspierogies.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card div.col.recipe-info: h1.entry-title, time/servings boxes (div with label text + span.time), div.ingredients > div.ingred-list li[itemprop=recipeIngredient]; method [itemprop=recipeInstructions]. Photo img[itemprop=image] in div.recipe-image. No author shown; site name only in logo/og.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients div.ingred-list",
+   "div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "p, h3, h4, strong"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-info h1.entry-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.time[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-info *:has(> span.time):-soup-contains('TOTAL TIME')"
+   ],
+   "strip": "^TOTAL TIME\\s*",
+   "drop": "^\\s*(MINUTES?|HOURS?)?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-info *:has(> span.time):-soup-contains('PREP TIME')"
+   ],
+   "strip": "^PREP TIME\\s*",
+   "drop": "^\\s*(MINUTES?|HOURS?)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-info *:has(> span.time):-soup-contains('COOK TIME')"
+   ],
+   "strip": "^COOK TIME\\s*",
+   "drop": "^\\s*(MINUTES?|HOURS?)?\\s*$"
+  }
+ }
+}

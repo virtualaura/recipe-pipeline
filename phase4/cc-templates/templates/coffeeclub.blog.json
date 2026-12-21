@@ -1,0 +1,86 @@
+{
+ "domain": "coffeeclub.blog",
+ "version": 1,
+ "notes": "WordPress Extra theme with an hrecipe card (div.hrecipe, ul.ingredient-list, li.ingredient, li.ingredHeading group headings, ul.duration-list times, span.yield). Card present on 66 of 68 pages; immaculate-double-chocolate-cookies and pamelas-gluten-free-cupcakes have no card. The card photo is hidden (display:none); the visible photo is div.post-thumbnail img. Author is the 'Posted by' link in div.post-meta (span.author 'Nat' is a commenter). Origin sentence ('Today's recipe is from ...', 'The source for today's recipe is ...') in the intro on most pages.",
+ "ingredients": {
+  "scope": [
+   "div.hrecipe ul.ingredient-list"
+  ],
+  "rows": "li.ingredient",
+  "headings": "li.ingredHeading"
+ },
+ "method": {
+  "css": [
+   "div.hrecipe .instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "div.hrecipe h2.fn"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-header div.post-meta a[rel='author']",
+    "div.post-meta a[rel='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.hrecipe span.yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.hrecipe li.duration:has(span.value-title:-soup-contains('Preparation'))"
+   ],
+   "strip": "^\\s*Preparation time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.hrecipe li.duration:has(span.value-title:-soup-contains('Cook'))"
+   ],
+   "strip": "^\\s*Cook time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.hrecipe li.duration:has(span.value-title:-soup-contains('Total'))"
+   ],
+   "strip": "^\\s*Total time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img",
+    "div.hrecipe img.u-photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.post-content p:is(:-soup-contains('recipe is from'), :-soup-contains('recipe is adapted from'), :-soup-contains('source for today')):not(:-soup-contains('cookbook'))"
+   ],
+   "strip": "^.*?(?:recipe is (?:adapted )?from|source for today.s recipe is)\\s+|\\.\\s+[A-Z].*$|\\.?\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.post-content p:is(:-soup-contains('recipe is from'), :-soup-contains('source for today')):-soup-contains('cookbook')"
+   ],
+   "strip": "^.*?(?:recipe is from|source for today.s recipe is)\\s+(?:the\\s+)?|\\s+cookbook\\b.*$"
+  }
+ }
+}

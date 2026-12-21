@@ -1,0 +1,55 @@
+{
+ "domain": "sheko.com",
+ "version": 1,
+ "notes": "Shopify blog; recipe card in recipe-portions.recipe-rail with ul.recipe-ingredients lists and div.recipe-rail__group sections titled h3.recipe-rail__group-title; product rows carry a price block, so rows are taken from qty/name/product-title spans.",
+ "ingredients": {
+  "scope": [
+   "recipe-portions.recipe-rail div.recipe-rail__inner",
+   "div.recipe-rail__inner"
+  ],
+  "rows": "span.recipe-ingredients__qty, span.recipe-ingredients__name, a.recipe-ingredients__product-title",
+  "prefix": "span.recipe-ingredients__qty",
+  "headings": "h3.recipe-rail__group-title, p.recipe-rail__subheading"
+ },
+ "method": {
+  "css": [
+   "ol.recipe-steps",
+   "li.recipe-steps__step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-header__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article-chip.article-author"
+   ],
+   "strip": "^(from|von)\\s+"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "p.recipe-nutrition__subheading"
+   ],
+   "strip": "^(Makes|Ergibt)\\s+(a total of\\s+|insgesamt\\s+)?|[.:].*$",
+   "drop": "(?i)nutritional|n.hrwert"
+  },
+  "total_time": {
+   "css": [
+    "div.article-chip:-soup-contains('Min')"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "flavorgod.com",
+ "version": 1,
+ "notes": "Shopify blog articles, no JSON-LD on 298 pages. Ingredients are li in div.ingredients-articuls ul.ingredients-list; group headings are li rows ending in a colon (keto-croque-monsieur 'Bechamel sauce:'). Method in div.post-instructions. Recipe photo is og:image (cdn/shop/articles/). Author is meta author 'Flavor God'.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-articuls"
+  ],
+  "rows": "ul.ingredients-list > li, div.new-ingredients-articuls ul > li",
+  "headings": "div.new-ingredients-articuls p",
+  "heading_regex": "^([^\\d].{0,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.post-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/articles/']",
+    "div.article-template__hero-medium img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-medium img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.difficulty-post-wrapper li:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^\\s*PREP TIME\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.difficulty-post-wrapper li:-soup-contains('COOK TIME')"
+   ],
+   "strip": "^\\s*COOK TIME\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

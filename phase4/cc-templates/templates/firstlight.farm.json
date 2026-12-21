@@ -1,0 +1,54 @@
+{
+ "domain": "firstlight.farm",
+ "version": 1,
+ "notes": "WordPress theme first-light, no JSON-LD. Ingredients in div.article__sidebar: an intro ul (p.article__introduction), h4 Ingredients, then one or more ul lists; group headings are h6 between lists or a li holding only <strong>. Method and photo in div.article__content. Shop pages (/shop/) have no sidebar and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.article__sidebar"
+  ],
+  "rows": "li:not(:has(p.article__introduction)):not(:has(> p > strong:only-child)):not(:has(li))",
+  "headings": "h6, li:has(> p > strong:only-child)",
+  "skip": "^Serves\\s+\\d"
+ },
+ "method": {
+  "css": [
+   "div.article__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article__head h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article__content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article__content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article__sidebar li:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

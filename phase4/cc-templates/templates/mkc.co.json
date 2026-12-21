@@ -1,0 +1,77 @@
+{
+ "domain": "mkc.co",
+ "version": 1,
+ "notes": "Shopify blog with a Recipe Kit card (div.rk_card). Ingredients are span.rk_ingredient_content inside div.rk_ingredients; every group heading h3.rk_group_heading prints the literal word 'blank' (108 of 121 pages carry it), so no real group names exist and headings are not captured. Meta grid div.rk_column holds div.rk_meta label + p value (Servings, Prep Time, Cook Time, Cuisine, Category). Author line is div.rk_subheading ('This recipe comes to us from X, title' or the site name). Recipe photo is div.rk_image img.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients"
+  ],
+  "rows": "span.rk_ingredient_content"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rk_heading",
+    "h1.article__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rk_subheading"
+   ],
+   "strip": "^.*?\\b(?:comes|come)\\s+(?:to\\s+us\\s+)?from\\s+|,.*$|\\s*\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Servings')) > p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Prep Time')) > p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Cook Time')) > p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Total Time')) > p"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Cuisine')) > p:not(:empty)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_column:has(> div.rk_meta:-soup-contains('Category')) > p:not(:empty)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_image img",
+    "img.article__image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

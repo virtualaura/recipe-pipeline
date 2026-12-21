@@ -1,0 +1,57 @@
+{
+ "domain": "markaddison.com",
+ "version": 1,
+ "notes": "Two layouts, no JSON-LD on 142 of 142 pages. WordPress div.post-wrapper on 127 pages: h4 Ingredients, then p elements split at br, then h4 Directions or Tools & Materials; yield in dl dt/dd. Shopify div.Article__Body on 15 pages: ul li under a p or h2 heading; Tools & Materials list is equipment.",
+ "ingredients": {
+  "scope": [
+   "div.Article__Body",
+   "div.post-wrapper"
+  ],
+  "rows": "div.Article__Body ul > li, div.post-wrapper > h4:-soup-contains('Ingredients') ~ p:not(div.post-wrapper > :is(h3, h4, h5):not(:-soup-contains('Ingredients')) ~ p), div.post-wrapper > h4:-soup-contains('Ingredients') ~ ul:not(div.post-wrapper > :is(h3, h4, h5):not(:-soup-contains('Ingredients')) ~ ul) > li",
+  "skip": "(?i)^\\s*(click here\\b.*|comments?|\\d+ (?:years?|months?|days?) ago)\\s*$",
+  "headings": "div.Article__Body > :is(p, h2, h3, h4):has(+ ul):not(:-soup-contains-own('Ingredients'))",
+  "skip_groups": "(?i)tools|materials|equipment|supplies",
+  "split_br": true,
+  "heading_regex": "^([^\\d½¼¾⅓⅔⅛:]{2,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.Article__Body ol",
+   "div.post-wrapper > h4:-soup-contains('Directions') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.Article__Title",
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s*▶️\\s*$|\\s+-\\s+Watch\\s*$|\\s+-\\s+Mark Addison\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content",
+   "strip": "^Shop\\s+"
+  },
+  "servings": {
+   "css": [
+    "dt:-soup-contains('Yield') + dd",
+    "div.Article__Body p:-soup-contains('Yield:')"
+   ],
+   "strip": "^.*?Yield:\\s*|\\s*Prep Time.*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

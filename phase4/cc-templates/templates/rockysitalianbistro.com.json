@@ -1,0 +1,50 @@
+{
+ "domain": "rockysitalianbistro.com",
+ "version": 4,
+ "notes": "Custom Tailwind site, 742 pages, one layout: div.entry-content has h2 Tools Needed, h2 Ingredients + one ul.list-disc ('Food: amount' rows), h2 Step-by-Step Instructions with h4 steps and ul. Ingredients h2 on 742 of 742 pages; 20 of 150 tried pages have an empty Ingredients section (h2 followed directly by the steps h2), giving no rows. No h3 on any page. Step figures carry only ../images/default.svg placeholders with empty data-src on 731 of 742 pages and no img on the rest; no og:image content. The recipe photo URL is in JSON-LD image (img.rockysitalianbistro.com/yt/.../shot.jpg), so image_url reads ld:image. No visible author, servings or credit on sampled pages. h1 is an SEO title; the strip keeps the part before ':' / ' - ' and a trailing 'Recipe'.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul > li:not(h2:-soup-contains('Ingredients') ~ h2 ~ ul > li)",
+  "headings": "h2:-soup-contains('Ingredients') ~ :is(h3, h4, h5, p):not(h2:-soup-contains('Ingredients') ~ h2 ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > h2:-soup-contains('Step') ~ ul:not(h2:-soup-contains('Step') ~ h2 ~ ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.article-inner h1"
+   ],
+   "strip": "(?:\\s+Recipe)?(?:\\s*[:|–]\\s+.*|\\s+-\\s+.*)?$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "ld:image.url",
+    "ld:image"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

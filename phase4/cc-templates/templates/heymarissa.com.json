@@ -1,0 +1,101 @@
+{
+ "domain": "heymarissa.com",
+ "version": 1,
+ "notes": "106 pages. Cookbook plugin card (div.cookbook-recipe) on 56 pages: 49 use ul li.cookbook-ingredient with p.cookbook-ingredient-item as group heading (a p with a digit is an ingredient line: snickerdoodle, fried green tomatoes); 7 use p.cookbook-ingredient-item for every line. 50 pages have no card and give no rows: 48 print an unrendered [tasty-recipe id] shortcode, 1 is a roundup, 1 has an inline recipe in prose. No cuisine marker on 106 of 106 pages.",
+ "ingredients": {
+  "scope": [
+   "div.cookbook-recipe div.cookbook-container-ingredients"
+  ],
+  "rows": "li.cookbook-ingredient, div.cookbook-container-ingredients:not(:has(li.cookbook-ingredient)) p.cookbook-ingredient-item, div.cookbook-container-ingredients:has(li.cookbook-ingredient) p.cookbook-ingredient-item:is(:-soup-contains('0'), :-soup-contains('1'), :-soup-contains('2'), :-soup-contains('3'), :-soup-contains('4'), :-soup-contains('5'), :-soup-contains('6'), :-soup-contains('7'), :-soup-contains('8'), :-soup-contains('9'))",
+  "headings": "div.cookbook-container-ingredients:has(li.cookbook-ingredient) p.cookbook-ingredient-item:not(:-soup-contains('0'), :-soup-contains('1'), :-soup-contains('2'), :-soup-contains('3'), :-soup-contains('4'), :-soup-contains('5'), :-soup-contains('6'), :-soup-contains('7'), :-soup-contains('8'), :-soup-contains('9'))",
+  "heading_regex": "^(Custard Mixture|Topping|For the Sauce)$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.cookbook-container-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.cookbook-recipe h2",
+    "h1.st-m-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.cookbook-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.cookbook-element-content-servings-yield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "div.cookbook-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cookbook-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.cookbook-element-content-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.cookbook-element-content-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "span.cookbook-element-content-inactive-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.cookbook-element-content-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.cookbook-courses"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "em:-soup-contains('dapted from')",
+    "p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

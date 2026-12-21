@@ -1,0 +1,72 @@
+{
+ "domain": "shiftnutrition.com.au",
+ "version": 1,
+ "notes": "WordPress Genesis site, no JSON-LD. Most recipes are free text in div.entry-content: an 'Ingredients (serves N):' paragraph, then rows as <br> lines or ul li, then a 'Method' paragraph and the steps. 5 of 59 pages use a cookbook plugin card (li.cookbook-ingredient, itemprop=recipeYield). Author printed in span.entry-author-name.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "li.cookbook-ingredient, div.entry-content > p:-soup-contains('Ingredients'), div.entry-content > p:-soup-contains('Ingredients') ~ p:not(:-soup-contains('Method')):not(p:-soup-contains('Method') ~ *), div.entry-content > p:-soup-contains('Ingredients') ~ :is(ul, ol):not(p:-soup-contains('Method') ~ *) > li",
+  "split_br": true,
+  "skip": "(?i)Ingredients\\b[^:]{0,80}:?\\s*$",
+  "heading_regex": "^(?!Ingredients)([A-Z][^\\d:]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "ul.cookbook-instructions-list",
+   "div.entry-content > p:-soup-contains('Method') ~ :is(ul, ol, p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]",
+    "div.entry-content strong:-soup-contains('Ingredients (')",
+    "div.entry-content > p:-soup-contains('Ingredients (')"
+   ],
+   "strip": "^[^(]*\\(\\s*|\\).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "[itemprop=totalTime]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

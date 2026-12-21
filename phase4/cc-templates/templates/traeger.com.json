@@ -1,0 +1,71 @@
+{
+ "domain": "traeger.com",
+ "version": 1,
+ "notes": "Two layouts. 274 of 277 pages use the tw- prefixed recipe page: ingredient groups are div.tw-mt-3 blocks, each an h6 group heading plus ul of li[itemprop=recipeIngredient] (amount span + name span); a single-group recipe has the h6 heading 'main' (traeger-brisket, holiday-ham). 3 /learn/ pages carry inline recipes (#inline-recipe-container) with unprefixed classes, li.contents rows under div.pb-6. The hero img src is a data: placeholder on 3 of 3 probed pages, so the photo comes from JSON-LD / og:image; 35 of 277 pages have the generic og:image Timberline2021_Lifestyle_018. Byline is 'By Traeger Kitchen' / 'By Traeger Grills' in p.tra-text-web-body-s.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div.tw-mt-3 li[itemprop=recipeIngredient])",
+   "div.pb-6:has(> ul > li.contents)"
+  ],
+  "rows": "li[itemprop=recipeIngredient], li.contents",
+  "headings": "div.tw-mt-3 > h6:not(:-soup-contains-own('main')), div.pb-6 > h6:not(:-soup-contains-own('main'))"
+ },
+ "method": {
+  "css": [
+   ":has(> :-soup-contains-own('Steps'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.tra-text-web-heading-3",
+    "#inline-recipe-container h5.tra-text-web-heading-5"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.tra-text-web-body-s.tw-pt-2"
+   ],
+   "strip": "^By\\s+",
+   "drop": "no longer available|^\\*"
+  },
+  "servings": {
+   "css": [
+    ":-soup-contains-own('Yields'):not(:has(*))",
+    "div:has(> div.tw-mt-3) > :-soup-contains('Yields')"
+   ],
+   "strip": "^Yields:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ":has(> :-soup-contains-own('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*",
+   "drop": "^\\D"
+  },
+  "cook_time": {
+   "css": [
+    ":has(> :-soup-contains-own('Cook Time'))"
+   ],
+   "strip": "^Cook Time\\s*",
+   "drop": "^\\D"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='Timberline2021_Lifestyle'])",
+    "ld:image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.md\\:tw-grid-cols-\\[5fr_4fr\\] img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

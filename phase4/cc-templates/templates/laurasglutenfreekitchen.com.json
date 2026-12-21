@@ -1,0 +1,100 @@
+{
+ "domain": "laurasglutenfreekitchen.com",
+ "version": 1,
+ "notes": "WP Delicious Recipes plugin (dr- classes), adapted from foodblogrecipe.com. 116 saved pages: 87 with a card ingredient list (.dr-ingredients-list li), 27 listing pages (recipe-badge/tag/key archives, no card), 2 cards without any ingredient list (gluten-free-orange-scones, gluten-free-taco-rice-casserole). No h1: name is the card title in .dr-title-wrap h2. Group headings are h3 inside the list (gluten-free-chicken-big-mac-fries: 'FOR THE BIG MAC SAUCE', 'For the Fries'). Servings from the scaler input value (values 1, 4, 9 seen). Fields read inside .dr-summary-holder to avoid related-recipe cards. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".dr-title-wrap h2, .dr-title-wrap h1",
+    "h2.wp-block-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".dr-summary-holder span.dr-byline",
+    "span.dr-byline"
+   ],
+   "strip": "^Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    ".dr-summary-holder .dr-ingredients-scale input"
+   ],
+   "take": "attr:value"
+  },
+  "prep_time": {
+   "css": [
+    ".dr-summary-holder span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".dr-summary-holder span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".dr-summary-holder span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".dr-summary-holder span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".dr-summary-holder span.dr-cuisine",
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    ".dr-summary-holder span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".dr-summary-holder img.wp-post-image",
+    ".dr-summary-holder img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".dr-summary-holder img.wp-post-image",
+    ".dr-summary-holder img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

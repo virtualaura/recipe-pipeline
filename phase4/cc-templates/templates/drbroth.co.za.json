@@ -1,0 +1,63 @@
+{
+ "domain": "drbroth.co.za",
+ "version": 1,
+ "notes": "Webflow site, 89 recipe pages, no JSON-LD. One div.rich-text-block holds intro, ingredient paragraphs or ul lists, and method; the ingredient section opens with a You will need / Ingredients paragraph and closes with a Method / Recipe: paragraph, which some pages omit. A page can hold a second ingredient section after a method (buttermilk-cheddar-dumplings-with-easy-oxtail). Some pages hold the list in one paragraph split by br (baked-prawn-risotto), or print the first food on the opening line (spicy-peanut-soup). Images on the pages are site chrome only (social icons, logo, herb icons).",
+ "ingredients": {
+  "scope": [
+   "div.rich-text-block"
+  ],
+  "rows": "p:is(:-soup-contains('You will need'), :-soup-contains('you will need'), :-soup-contains('You Will Need'), :-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')):not(p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ p), p:is(:-soup-contains('You will need'), :-soup-contains('you will need'), :-soup-contains('You Will Need'), :-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ p:not(:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')), p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ p), p:is(:-soup-contains('You will need'), :-soup-contains('you will need'), :-soup-contains('You Will Need'), :-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ ul:not(p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ ul) > li, p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ p:is(:-soup-contains('You will need'), :-soup-contains('you will need'), :-soup-contains('You Will Need'), :-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ p:not(:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')), p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ p:is(:-soup-contains('You will need'), :-soup-contains('you will need'), :-soup-contains('You Will Need'), :-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ p), p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ p:is(:-soup-contains('You will need'), :-soup-contains('you will need'), :-soup-contains('You Will Need'), :-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ ul:not(p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ p:is(:-soup-contains('You will need'), :-soup-contains('you will need'), :-soup-contains('You Will Need'), :-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ ul) > li",
+  "split_br": true,
+  "skip": "^[\\s\\u200d]*$|^(?:you will need|ingredients)\\s*:?\\s*$",
+  "skip_groups": "^(?:Method|Recipe)$",
+  "row_strip": "^(?:[\\s\\u200d·•*]|[Yy]ou [Ww]ill [Nn]eed\\s*:?|Ingredients\\s*:?|INGREDIENTS\\s*:?)+",
+  "heading_regex": "^(?![Yy]ou [Ww]ill [Nn]eed|Ingredients|INGREDIENTS)([^:]{2,40}(?=:\\s*$)|[A-Z][A-Z &'/-]{4,40}(?=\\s*$)):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.rich-text-block > p:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Recipe:')) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-heading"
+   ],
+   "strip": "^\\*+|\\*+$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "p.heading-recipe:is(:-soup-contains('Recipe by'), :-soup-contains('Recipes by'))"
+   ],
+   "strip": "^Recipes? by\\s+|\\s+from\\s.*$|\\s*[-–.]\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "p.heading-recipe:-soup-contains('from Brunch')"
+   ],
+   "strip": "^.*?\\bfrom\\s+|\\s*[-–.]\\s.*$|\\.$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rich-text-block > p:is(:-soup-contains('Serves'), :-soup-contains('serves'))"
+   ],
+   "strip": "^.*?[Ss]erves\\s+|\\s+and should.*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

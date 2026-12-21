@@ -1,0 +1,80 @@
+{
+ "domain": "nationaltrust.org.uk",
+ "version": 1,
+ "notes": "Custom styled-components layout, no JSON-LD. Title h1[data-testid=recipe-banner--title]; times, servings and category are li items in the recipe-banner--summary ul; hero photo and credit in section[data-testid=recipe-page-hero]; ingredients in section[data-testid=recipe-ingredients] with h3 group headings; steps in recipe-steps--step. No author printed on the page.",
+ "ingredients": {
+  "scope": [
+   "section[data-testid=recipe-ingredients]"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "[data-testid=recipe-steps--step]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[data-testid=recipe-banner--title]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[data-testid=recipe-banner--summary] li:-soup-contains('Serves')",
+    "[data-testid=recipe-banner--summary] li:-soup-contains('Makes')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "[data-testid=recipe-banner--summary] li:-soup-contains('prep')"
+   ],
+   "strip": "\\s*prep\\.?\\s*time\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "[data-testid=recipe-banner--summary] li:-soup-contains('cooking time')"
+   ],
+   "strip": "\\s*cooking time\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "[data-testid=recipe-banner--summary] li:not(:-soup-contains('time')):not(:-soup-contains('Serves')):not(:-soup-contains('Makes'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section[data-testid=recipe-page-hero] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section[data-testid=recipe-page-hero] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "section[data-testid=recipe-page-hero] figcaption span:-soup-contains('©'):not(:has(span))"
+   ],
+   "strip": "^.*©\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "domain": "giftofhealth.org",
+ "version": 1,
+ "notes": "Beaver Builder pages, no JSON-LD on 150 of 150 pages. Ingredients are <p> lines split at <br> in the div after h2.title-ingredients; group headings are lines ending in a colon (malai-kofta). Recipe photo is the non-logo img in the h1 column on 148 of 148 recipe pages. Servings is a 'Servings:'/'Serves'/'Makes' paragraph on 31 of 148 pages. Author is a 'Recipe by'/'Recipe Credit:' paragraph on 6 of 148 pages; no image credit seen. 2 of 150 pages have no rows: holiday-menu (menu page) and eggplant-appetizer (empty Ingredients section).",
+ "ingredients": {
+  "scope": [
+   "h2.title-ingredients + div"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^(.{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.fl-col-content:has(> h2.title-ingredients) div.fl-rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.fl-col-content:has(> h2.title-ingredients) p:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe Credit'))"
+   ],
+   "strip": "^.*?Recipe (?:by|Credit\\s*:)\\s*|\\s*,\\s*(?:adapted from|www\\.).*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fl-col-content:has(> h2.title-ingredients) p:is(:-soup-contains('Serv'), :-soup-contains('Yield'), :-soup-contains('Makes'))"
+   ],
+   "drop": "^(?!Makes\\b|\\d)",
+   "strip": "^(?:Servings?|Serves|Yields?)\\s*:?\\s*|\\s*[,.]\\s*(?:prep|cook)(?:ing)? time.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.fl-col-content:has(> h2.title-ingredients) p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?dapted from\\s*|\\s+Book\\b.*$|\\s+by\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.fl-col-content:has(> h1) img:not([alt*=logo i])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fl-col-content:has(> h1) img:not([alt*=logo i])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": []
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

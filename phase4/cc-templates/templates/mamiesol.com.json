@@ -1,0 +1,61 @@
+{
+ "domain": "mamiesol.com",
+ "version": 1,
+ "notes": "Hand-built Angular site, no JSON-LD on 84 of 84 pages. Recipe body is free text in div.recipe-content (84 of 84): p paragraphs with ul lists of ingredients (79 of 84); on 5 of 84 pages the ingredients are one p split by <br>, starting 'Ingredients' or following a p 'Ingredients'; on multi-part recipes a p like '1) The broth' precedes each ul. No <img> on 84 of 84 pages; og:image is the site logo /sol.jpg. No author byline, no times; 'Serves' on 1 of 84 pages. Category in span.recipe-category.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content"
+  ],
+  "rows": "ul > li, div.recipe-content:not(:has(ul)) > p:has(br):-soup-contains('Ingredients'), div.recipe-content:not(:has(ul)) > p:-soup-contains('Ingredients') + p:has(br)",
+  "split_br": true,
+  "heading_regex": "^(Ingredients\\b.*?):?$",
+  "headings": "div.recipe-content > p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content > p:-soup-contains('Serves')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-category"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-content > p:-soup-contains('ecipe from')"
+   ],
+   "strip": "^.*?[Rr]ecipe from\\s+|\\)\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

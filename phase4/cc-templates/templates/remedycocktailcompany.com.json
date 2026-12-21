@@ -1,0 +1,52 @@
+{
+ "domain": "remedycocktailcompany.com",
+ "version": 1,
+ "notes": "Cornerstone (x-) theme, no JSON-LD on 118 of 118 pages. Ingredients are <p> elements with <br> lines inside the x-div whose headline reads 'Ingredients'; method in the 'Instructions' x-div. On 2 pages (creamed-dangerous, mulled-and-manifested) a sub-recipe ingredient list sits in the Instructions block as a <p> with <br> lines whose first line names the sub-recipe; those <p>:has(br) are taken as rows and the first line is a group heading. Photo in span.x-image inside the article on 117 of 117 recipe pages; no author, servings, times or photo credit shown on 20 of 20 sampled pages. 1 listing page (/recipes/) gives no rows.",
+ "ingredients": {
+  "scope": [
+   "article div.x-col:has(> div.x-div > div.x-text-headline:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.x-div:has(> div.x-text-headline:-soup-contains('Ingredients')) div.x-content p, div.x-div:has(> div.x-text-headline:-soup-contains('Instructions')) div.x-content p:has(br)",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Za-z ]{2,30}?(?=\\s*:)|[A-Z][A-Za-z ]{1,25} [Mm]ix)\\s*:?\\s*$",
+  "skip": "^\\s*$|^\\d+\\.\\s+[A-Z]"
+ },
+ "method": {
+  "css": [
+   "article div.x-div:has(> div.x-text-headline:-soup-contains('Instructions')) div.x-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1.x-text-content-text-primary"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article span.x-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article span.x-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

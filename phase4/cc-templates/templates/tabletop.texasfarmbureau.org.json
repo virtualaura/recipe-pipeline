@@ -1,0 +1,75 @@
+{
+ "domain": "tabletop.texasfarmbureau.org",
+ "version": 1,
+ "notes": "55 saved pages. 50 use a WP Ultimate Recipe card; it prints the ingredient list twice (div.wpurp-responsive-desktop and div.wpurp-responsive-mobile), so the scope takes the desktop copy only. Group headings are span.wpurp-recipe-ingredient-group (1 page: texas-sheet-cake-cookies, cookies/icing). 3 older pages (2015) have no card: ingredients in the ul of the first div in div.post-content, servings in p.yield (not captured: servings take is attr:value of the card input). 2 pages (e.g. cranberry-salsa) hold ingredients in one p after a strong 'you will need' line, split at br. Author is the 'By NAME' paragraph on 55 of 55. Photo is img.wp-post-image on 55 of 55. No image credit, no recipe source or book seen. Servings number is the card input value; the unit word (dozen, waffles) is not included.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-ingredients",
+   "div.post-content > div:first-of-type ul",
+   "div.post-content"
+  ],
+  "rows": "li, p:has(> strong:-soup-contains('you will need'))",
+  "split_br": true,
+  "skip": "you will need",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions",
+   "div.post-content > div:nth-of-type(2) ul",
+   "div.post-content p:has(> strong:-soup-contains('you will need')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-content p:-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.wpurp-responsive-desktop input.adjust-recipe-servings",
+    "div.wpurp-responsive-desktop input"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "div.wpurp-responsive-desktop *:has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wpurp-responsive-desktop *:has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.wpurp-responsive-desktop *:has(> span.wpurp-recipe-passive-time)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

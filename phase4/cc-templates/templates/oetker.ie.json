@@ -1,0 +1,76 @@
+{
+ "domain": "oetker.ie",
+ "version": 1,
+ "notes": "Next.js Dr. Oetker site. One div.ingredientWrapper holds all groups; each group heading is a div.m-0.p-0.block outside div.ingredientText (For the Cake, For the Macarons; Ingredients when one group). Rows are div.ingredientText.flex.flex-col. Meta strip div.flex.flex-wrap.justify-center: servings, difficulty, time; shown twice on the page. Author is JSON-LD only (Dr. Oetker Content Kitchen), not shown on 3 of 3 inspected pages. 18 of 350 pages have og:image fallback_image (no recipe photo). 9 of 350 pages end with a nutrition line '1 cupcake = 92g' after the list.",
+ "ingredients": {
+  "scope": [
+   "div.ingredientWrapper"
+  ],
+  "rows": "div.ingredientText.flex.flex-col",
+  "headings": "div.m-0.p-0.block:not(div.ingredientText div)"
+ },
+ "method": {
+  "css": [
+   "[class*=step]:not([class*=step] *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex.flex-wrap.justify-center > div:nth-of-type(1)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.flex.flex-wrap.justify-center > div:nth-of-type(3)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='fallback_image'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.bg-cover:not([src*='fallback_image'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  }
+ }
+}

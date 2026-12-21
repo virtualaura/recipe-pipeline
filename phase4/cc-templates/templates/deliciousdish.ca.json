@@ -1,0 +1,79 @@
+{
+ "domain": "deliciousdish.ca",
+ "version": 1,
+ "notes": "Next.js site, no recipe plugin. Ingredients are li > span:last-child rows in section#recipe-ingredients; group headings are plain rows ('For the Moroccan Spicy Sauce'); the source split long ingredients into several li rows, the tail lines start lowercase ('lengthwise and sliced', 'optional'). Method is the next section's ol li p. Author in header 'By <a>'. Category links in header p.uppercase. Servings appear only inside method prose ('Serves 4'), no time fields. Hero photo is div.aspect-[16/9] img.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-ingredients"
+  ],
+  "rows": "li > span:last-child",
+  "heading_regex": "^For (?:the )?([A-Za-z][^\\d,]{1,60}?)\\s*:?$",
+  "continuation": "^(?:[a-z(]|or\\b|and\\b)"
+ },
+ "method": {
+  "css": [
+   "section:has(> h2:-soup-contains('Instructions')) li p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "header span:-soup-contains('By') > a"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article div[class*='aspect-[16/9]'] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article div[class*='aspect-[16/9]'] img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header p.uppercase a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

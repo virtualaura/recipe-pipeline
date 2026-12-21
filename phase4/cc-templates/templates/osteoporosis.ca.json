@@ -1,0 +1,76 @@
+{
+ "domain": "osteoporosis.ca",
+ "version": 1,
+ "notes": "YOOtheme recipe pages, no JSON-LD. The left column div.uk-width-3-5@m holds h2 Ingredients and h2 Preparation, each followed by a div.uk-panel. Ingredients are ul li on most pages, one p with br on some, one p per ingredient on spicy-hot-chocolate and chicken-and-squash-stroganoff. Group headings are p after a ul or p with strong. egg-tartines prints three recipes and is read from div.hide-recipe-item. 6 recipe_category listing pages give no rows. Author filled on 84 of 95 recipe pages; the marker 'Recipe by' is absent on 10. Servings come from the SERVES block, else the 'Yield:' line; filled on 93 of 95. Markers 'Photo', 'Adapted from', 'courtesy of', 'Reprinted' and 'From ' occur on 0 of 101 pages.",
+ "ingredients": {
+  "scope": [
+   "div.uk-width-3-5\\@m > h2:first-of-type + div.uk-panel",
+   "div.hide-recipe-item:has(li)"
+  ],
+  "rows": "li:not(p:-soup-contains('recipes featured') + ul li), p:has(br), h2 + div.uk-panel:not(:has(li, br)) > p:not(:first-child)",
+  "split_br": true,
+  "skip": "^(?:Prep time|Cook time|Serves):",
+  "headings": "ul ~ p:not(:-soup-contains('*')):not(:-soup-contains('You can freeze')):not(:has(br)), p:not(:first-child):has(> strong), h3.uk-heading-bullet"
+ },
+ "method": {
+  "css": [
+   "div.uk-width-3-5\\@m > h2:nth-of-type(2) + div.uk-panel",
+   "div.uk-width-1-2\\@m:has(> h2:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.uk-h2.uk-heading-bullet",
+    "h1.el-title.uk-h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.uk-width-expand:has(div.el-meta:-soup-contains('Recipe by')) .el-title"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.uk-width-expand:has(> div.el-title:-soup-contains('SERVES')) > div.el-meta",
+    "div.uk-width-3-5\\@m > h2:first-of-type + div.uk-panel > p:-soup-contains('Yield:')"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.uk-width-expand:has(> div.el-title:-soup-contains('PREP TIME')) > div.el-meta"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.uk-width-expand:has(> div.el-title:-soup-contains('COOK TIME')) > div.el-meta"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "picture img.el-image:not(a img):not(div.uk-width-auto\\@m img)"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "picture img.el-image:not(a img):not(div.uk-width-auto\\@m img)"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "domain": "faundez.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. 52 pages: 39 listing pages (/recetas/por_producto/) with no div.fichica_receta; 13 recipe pages (-rN slug). Recipe page: title in h3.titulo.sub prefixed 'Receta: '; photo in div.foto_principal img. div.texto_contenido.ingredientes holds both lists: div.rotulador 'Ingredients', then pasted Facebook-editor blocks div._1mf, then a second div.rotulador 'Preparation mode' and the method blocks. Ingredient blocks carry a check-mark span._ncl, method blocks a pointing-hand span._ncl; group headings ('For the base', 'To decorate') are blocks without span._ncl; product-link blocks are bare URLs. 3 of 13 recipe pages have both lists empty (site omission). No author, servings, times, credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.texto_contenido.ingredientes"
+  ],
+  "rows": "div._1mf:has(span._ncl:-soup-contains('✔')):not(div.rotulador ~ div.rotulador ~ div div._1mf)",
+  "headings": "div._1mf:not(:has(span._ncl)):not(:-soup-contains('http')):not(div.rotulador ~ div.rotulador ~ div div._1mf)",
+  "row_strip": "^\\s*✔️?\\s*"
+ },
+ "method": {
+  "css": [
+   "div.texto_contenido.ingredientes div.rotulador ~ div.rotulador ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.fichica_receta h3.titulo.sub"
+   ],
+   "strip": "^Receta:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.foto_principal img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

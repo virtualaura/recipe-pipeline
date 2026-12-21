@@ -1,0 +1,50 @@
+{
+ "domain": "taffersbrownedbutterbourbon.com",
+ "version": 1,
+ "notes": "Contentful/Tailwind site, no recipe plugin. Recipe column div.w-full holds h1 name, h2 Ingredients + div ul li, h2 Preparation + div, h2 Glassware + ul, h2 Garnish + ul. Garnish items are kept as a group. Recipe photo is the non-bottle img in div.flex.flex-col.sm:flex-row; a bottle img (alt 'bottle') sits in the same row. No author, servings, times or credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.w-full:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') + div li, h2:-soup-contains('Garnish') + ul li",
+  "headings": "h2:-soup-contains('Garnish')"
+ },
+ "method": {
+  "css": [
+   "div.w-full > h2:-soup-contains('Preparation') + div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.w-full:has(> h2:-soup-contains('Ingredients')) > h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.flex.flex-col.sm\\:flex-row img:not([alt='bottle'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.flex.flex-col.sm\\:flex-row img:not([alt='bottle'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "domain": "remedies-and-recipes.com",
+ "version": 1,
+ "notes": "Drupal 7 site, no JSON-LD, 60 saved pages, all recipe pages. Ingredients in div.field-name-field-ingredients div.field-item as ul > li (alternatives sometimes in a nested ul inside the li; li text keeps them in one row); no group headings on 60 of 60 pages. Photo in article body (img under /files/recipe/) on 60 of 60. No author shown on 60 of 60. 'Recipe Source:' field on 59 of 60: a plain origin (Eden Foods, Honey.com, American Cancer Society) or a book reprint notice (book title in em/i on some pages, plain text on others; photo credit 'Photograph...' in the same notice on 7 pages). Prep time field mixes Prep and Cook times.",
+ "ingredients": {
+  "scope": [
+   "div.field-name-field-ingredients div.field-item"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "section.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-name-field-image img",
+    "img[src*='/files/recipe/']:not([src*='/styles/thumbnail/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-name-field-image img",
+    "img[src*='/files/recipe/']:not([src*='/styles/thumbnail/'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-name-field-number-of-servings div.field-item"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-name-field-recipe-source div.field-item:not(:-soup-contains('eprinted')):not(:-soup-contains('©')):not(:-soup-contains('opyright'))"
+   ],
+   "strip": "^(?:Recipe\\s+)?(?:[Cc]ourtesy of|[Pp]rovided by|[Aa]dapted from|[Ff]rom|[Bb]y)\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-name-field-recipe-source div.field-item:is(:-soup-contains('eprinted'), :-soup-contains('©'), :-soup-contains('opyright')) :is(em,i)",
+    "div.field-name-field-recipe-source div.field-item:is(:-soup-contains('eprinted'), :-soup-contains('©'), :-soup-contains('opyright'))"
+   ],
+   "strip": "^.*?(?:[Rr]eprinted with permission from|[Rr]ecipe from|[Rr]eprinted from)\\s+|,\\s*(?:by|©|[Cc]opyright)\\b.*$|\\s+by\\s.*$|\\s*\\(.*$|\\s*©.*$|[.,;]\\s*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.field-name-field-recipe-source div.field-item:is(:-soup-contains('Photograph'), :-soup-contains('Photo Credit'), :-soup-contains('Photo by'))"
+   ],
+   "strip": "^.*?Photo(?:graph(?:y|s|ed)?)?\\s*(?:[Cc]redit\\s*)?(?:by\\s+|:\\s*)?|\\s*copyright.*$|\\s*©.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.field-name-field-prep-time div.field-item"
+   ],
+   "strip": "^Prep(?: Time)?:\\s*|,?\\s*Cook(?: Time)?:.*$|\\s*Storage Time:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.field-name-field-prep-time div.field-item:-soup-contains('Cook')"
+   ],
+   "strip": "^.*?Cook(?: Time)?:\\s*|\\s*Storage Time:.*$"
+  }
+ }
+}

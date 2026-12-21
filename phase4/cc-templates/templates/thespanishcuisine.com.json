@@ -1,0 +1,85 @@
+{
+ "domain": "thespanishcuisine.com",
+ "version": 1,
+ "notes": "Drupal recipe module. 81 of 92 pages have div.recipe-ingredients; the other 11 (food-type and recipe-type listings) have none and give no rows. Rows are div[rel='schema:ingredient'] with amount and name in one row. Author name appears in JSON-LD only: no visible 'Valerio' on 4 of 4 probed pages. No source, book or credit wording on 92 of 92 pages by marker count.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.section"
+  ],
+  "rows": "div[rel='schema:ingredient']"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions div.section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.field-name-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.node-recipe img[src*='styles/recipe/public']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.node-recipe img[src*='styles/recipe/public']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "input#edit-custom-yield"
+   ],
+   "take": "attr:value"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary tr:has(th:-soup-contains('Prep time')) td"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-summary tr:has(th:-soup-contains('Cooking time')) td"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-summary tr:has(th:-soup-contains('Total time')) td"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.field-name-field-cuisine div.field-item"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.field-name-field-food-type div.field-item"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

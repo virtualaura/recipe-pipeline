@@ -1,0 +1,53 @@
+{
+ "domain": "kimball.com.my",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card is div.row.print-content: div.col-sm-5 holds the ingredient ul, the other column the method ol. Title in h1 of div.row.hide-in-print. Recipe photo is the one img with src under /wp-content/uploads/; related-recipe thumbnails use data-src.",
+ "ingredients": {
+  "scope": [
+   "div.print-content div.col-sm-5"
+  ],
+  "rows": "li",
+  "headings": "p, h3, h4, h5",
+  "heading_regex": "^((?:Bahan|Ingredients?)\\s+[A-Z]\\b[^0-9]*)$"
+ },
+ "method": {
+  "css": [
+   "div.print-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hide-in-print h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/wp-content/uploads/']:not([data-src])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/wp-content/uploads/']:not([data-src])"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:Product Image|Recipe)?$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

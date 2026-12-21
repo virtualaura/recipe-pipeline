@@ -1,0 +1,85 @@
+{
+ "domain": "countryham.org",
+ "version": 1,
+ "notes": "WordPress (BeTheme) association site, no JSON-LD, no h1; recipe body is free HTML in div.the_content_wrapper in several layouts: div.recipe-ingredients ul (Burgers'/Edwards), div.recipe-block-title + ul, Toolset tb-grid ul after an INGREDIENTS: label (Clifty Farm), and plain p lines between an Ingredients heading and an Instructions heading (Hobe's). Recipe photo in div.image_frame img; name from og:title minus brand prefix.",
+ "ingredients": {
+  "scope": [
+   "div.the_content_wrapper"
+  ],
+  "rows": "div.recipe-ingredients li, :is(h2,h3,h4,p,div.recipe-block-title):-soup-contains('Ingredients','INGREDIENTS') ~ ul:not(:is(h2,h3,h4,p,div):-soup-contains('Method','Instructions','Directions','DIRECTIONS','INSTRUCTIONS','Preparation:') ~ ul) > li, div.tb-fields-and-text:-soup-contains('INGREDIENTS') + div.tb-grid div.tb-field > ul > li, :is(h2,h3,h4,p):-soup-contains('Ingredients','INGREDIENTS') ~ p:not(:is(h2,h3,h4,p,div):-soup-contains('Instructions','Directions','Method','DIRECTIONS','INSTRUCTIONS','Preparation:') ~ p):not(:-soup-contains('Instructions','Directions','Method','DIRECTIONS','INSTRUCTIONS','Preparation:')):not(:has(> strong:only-child, > b:only-child)), div.the_content_wrapper:not(:-soup-contains('Ingredients','INGREDIENTS')) > p:nth-of-type(2):has(br)",
+  "split_br": true,
+  "headings": ":is(h2,h3,h4,p):-soup-contains('Ingredients','INGREDIENTS') ~ p:has(> strong:only-child, > b:only-child):not(:is(h2,h3,h4,p,div):-soup-contains('Instructions','Directions','Method','DIRECTIONS','INSTRUCTIONS','Preparation:') ~ p):not(:-soup-contains('Instructions','Directions','Method','DIRECTIONS','INSTRUCTIONS','Preparation:','Notes'))",
+  "heading_regex": "^([A-Z][^:\\d]{1,40}):\\s*$",
+  "skip": "^\\s*$|^Source:|[Ss]tore [Ll]ocator"
+ },
+ "method": {
+  "css": [
+   "div.the_content_wrapper ol",
+   "div.the_content_wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "^.*?\\s[–-]\\s+|\\s+[–-]\\s+National Country Ham Association$"
+  },
+  "image_url": {
+   "css": [
+    "div.image_frame img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.image_frame img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.the_content_wrapper p:-soup-contains('Serves')",
+    "div.the_content_wrapper p:-soup-contains('Servings')",
+    "div.the_content_wrapper p:-soup-contains('Yield')"
+   ],
+   "strip": "^.*?(?:Serves|Servings|Yield)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.the_content_wrapper p:-soup-contains('Preparation Time')",
+    "div.the_content_wrapper p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?(?:Preparation|Prep) Time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.the_content_wrapper p:-soup-contains('Cooking Time')",
+    "div.the_content_wrapper p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?(?:Cooking|Cook) Time\\s*:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.post-categories li:not(:-soup-contains('All Recipes','Smokehouse','Country Ham','Farm','Hamery')):last-child"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.the_content_wrapper > p:-soup-contains('Source:') a"
+   ],
+   "many": true
+  }
+ }
+}

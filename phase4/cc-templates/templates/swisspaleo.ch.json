@@ -1,0 +1,60 @@
+{
+ "domain": "swisspaleo.ch",
+ "version": 1,
+ "notes": "WordPress Elegant Themes blog, no JSON-LD. 77 of 161 pages carry a ZipList card (#zlrecipe-container, li.ingredient, div.ingredient-label headings); the rest are free post text with ul lists or p lines. Category listings (body.page, /recipes/...) show full posts and are excluded by body.single-post.",
+ "ingredients": {
+  "scope": [
+   "body.single-post #zlrecipe-container",
+   "body.single-post div.entry.post"
+  ],
+  "rows": "li.ingredient, ul:not(.children) > li",
+  "headings": "div.ingredient-label, h2, h3, h4, p:has(+ ul) > strong"
+ },
+ "method": {
+  "css": [
+   "body.single-post ol#zlrecipe-instructions-list",
+   "body.single-post div.entry.post > ol",
+   "body.single-post div.entry.post > p:not(.meta-info)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body.single-post #zlrecipe-title",
+    "body.single-post h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "body.single-post div.post-meta a[rel='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "body.single-post #zlrecipe-container [itemprop='recipeYield']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "body.single-post div.entry.post img.single-thumb"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "body.single-post div.entry.post img.single-thumb"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "body.single-post div.post-meta a[rel~='category']"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

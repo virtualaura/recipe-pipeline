@@ -1,0 +1,81 @@
+{
+ "domain": "kitchenguide101.com",
+ "version": 1,
+ "notes": "AI-styled custom HTML with several card layouts: div#kg101-rc (inline-styled card, h3 Ingredients + ul), div.kg-rc / div.kg-recipe (ul.kg-ing, amounts in b.svA-svD for four serving sizes), div#rc (.sec-lbl + ul.il), plain Ingredients h3 + ul in multi-recipe posts (brownies 7 recipes), div.sp-cols, div.ing-grid (1 page). og:image on 20 of 90 pages; on 6 of 6 sampled pages without og:image the entry has only a.kgr-card related-post images, so image_url is absent there. 16 of 90 pages give no rows on try (listicle or prose posts).",
+ "ingredients": {
+  "scope": [
+   "div#rc",
+   "div.entry-content"
+  ],
+  "rows": "div.ing-grid > div.ing-row, ul.kg-ing > li, .sec-lbl:-soup-contains('Ingredients') + ul > li, :is(h2,h3,h4,h5):-soup-contains('Ingredients'):not(:-soup-contains('Key')) + ul > li, :is(h2,h3,h4,h5):-soup-contains('Ingredients'):not(:-soup-contains('Key')) ~ p:has(> strong:-soup-contains('For ')) + ul > li",
+  "headings": "div.kg-rc-body > h4:has(+ ul.kg-ing), .sec-lbl:-soup-contains('Ingredients'):has(+ ul), :is(h2,h3,h4,h5):-soup-contains('Ingredients'):not(:-soup-contains('Key')) ~ p:has(> strong:-soup-contains('For ')):has(+ ul), p:has(> strong:-soup-contains('For ')) ~ :is(h2,h3,h4,h5):-soup-contains('Ingredients'):not(:-soup-contains('Key')), :is(h2,h3,h4,h5):-soup-contains('Ingredients'):not(:-soup-contains('Key')):has(~ p > strong:-soup-contains('For '))"
+ },
+ "method": {
+  "css": [
+   "div.kg-rc-body ol",
+   "div#rc ol",
+   "div.recipe-card ol",
+   "div.entry-content :is(h2,h3,h4,h5):is(:-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('Directions')) + ol",
+   "div.entry-content :is(h2,h3,h4,h5):is(:-soup-contains('Instructions'), :-soup-contains('Method'), :-soup-contains('Directions')) + ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#kg101-rc div:has(> p:-soup-contains('Serves')) > p:last-child",
+    "ul.kg-meta li:has(> span:-soup-contains('Serves')) > b.svA",
+    ".kg-rc-meta div:has(> .k:is(:-soup-contains('Makes'), :-soup-contains('Serves'))) > .v",
+    "div#rc .mi:has(> .mi-lbl:-soup-contains('Serves')) > .mi-val"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div#kg101-rc div:has(> p:-soup-contains('Prep')) > p:last-child",
+    ".kg-rc-meta div:has(> .k:-soup-contains('Prep')) > .v",
+    "div#rc .mi:has(> .mi-lbl:-soup-contains('Prep')) > .mi-val"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div#kg101-rc div:has(> p:-soup-contains('Cook')) > p:last-child",
+    ".kg-rc-meta div:has(> .k:is(:-soup-contains('Cook'), :-soup-contains('Bake'))) > .v",
+    "div#rc .mi:has(> .mi-lbl:-soup-contains('Cook')) > .mi-val"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div#kg101-rc div:has(> p:-soup-contains('Total')) > p:last-child",
+    "div#rc .mi:has(> .mi-lbl:-soup-contains('Total')) > .mi-val"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

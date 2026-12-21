@@ -1,0 +1,64 @@
+{
+ "domain": "whatdadcooked.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, microdata only. 142 saved pages: 113 recipe pages with div#ingredients-anchor and img[itemprop=image], 29 recipecategory listing pages without either. Ingredients are p[itemprop=recipeIngredient]; group headings are the same p with a strong child (40 of 113 pages) or plain lines such as 'For the dressing' / 'To serve'. No author element on any page (itemprop=author 0 of 142).",
+ "ingredients": {
+  "scope": [
+   "div#ingredients-anchor"
+  ],
+  "rows": "p[itemprop=recipeIngredient]",
+  "split_br": true,
+  "heading_regex": "^((?:For|To) (?:the |make |serve|decorate|garnish|finish)[^,]{0,60}?|Equipment(?: needed)?|Store cupboard)\\s*:?$",
+  "skip_groups": "(?i)^equipment"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "li[itemprop=recipeCategory]"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "domain": "rily.co",
+ "version": 4,
+ "notes": "Next.js streamed page: the ingredient list is split across hidden div#S:n chunks, so rows are taken from the whole body (enchilada soup: 7 rows under the Ingredients h3, 18 in the body, card says 18). Each row is div.box-border.flex.w-[318px] with amount, unit and food in separate p elements. Author is the 'Recipe by' link. Tiles show Ingredients, Time and Serves; Serves absent on 1 of 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "body"
+  ],
+  "rows": "div.box-border.flex.w-\\[318px\\], div[id^='S:'] > div.flex.min-w-0, div[id^='S:'] > p.break-words"
+ },
+ "method": {
+  "css": [
+   "div:has(> h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.self-end.font-neueHaas a",
+    "div[id^='S:'] > a[href^='/author/']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-tiles-grid div.flex.flex-col.gap-2 > :-soup-contains('Serves')",
+    "div[id^='S:'] *:has(> :-soup-contains('Serves'):not(:has(*)))"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-tiles-grid div.flex.flex-col.gap-2 > :-soup-contains('Time')"
+   ],
+   "strip": "^\\s*Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-media-sizer img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-media-sizer img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

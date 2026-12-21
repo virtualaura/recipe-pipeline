@@ -1,0 +1,62 @@
+{
+ "domain": "balancednutritionalenergy.com",
+ "version": 1,
+ "notes": "Uncode theme, 93 recipe pages, no JSON-LD. Recipe text sits in div.uncode_text_column (92 of 93 pages) as paragraphs with br-separated lines: an Ingredients heading (own paragraph or first line of the list paragraph), ingredient paragraphs, then an Instructions or Directions paragraph. On polish-red-cabbage and potato-leek-fennel-soup the method heading is the last line of the ingredient paragraph. grapefruit-avocado-prosciutto-salad uses the post template: h1.post-title and paragraphs directly in div.row-parent. carrot-cake prints a Cream Cheese Frosting section after the cake method. No visible author or image credit found on the pages read; meta author is the account 'admin', not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.uncode_text_column:has(p:-soup-contains('Ingredients','INGREDIENTS'))",
+   "div.row-parent:has(> p:-soup-contains('Ingredients','INGREDIENTS'))"
+  ],
+  "rows": "p:has(strong:-soup-contains('Frosting')), p:has(strong:-soup-contains('Frosting')) + p, p:-soup-contains('Ingredients','INGREDIENTS'), p:-soup-contains('Ingredients','INGREDIENTS'):not(:has(br)) + p:has(br):-soup-contains('Instructions','INSTRUCTIONS','Directions','DIRECTIONS'):not(:-soup-contains('1.')), p:-soup-contains('Ingredients','INGREDIENTS') ~ p:not(:-soup-contains('Instructions','INSTRUCTIONS','Directions','DIRECTIONS','Method','METHOD','Preparation','PREPARATION')):not(p:-soup-contains('Instructions','INSTRUCTIONS','Directions','DIRECTIONS','Method','METHOD','Preparation','PREPARATION') ~ p)",
+  "split_br": true,
+  "skip": "(?i)^\\s*(?:ingredients?|instructions?|directions?)\\s*:?\\s*$",
+  "heading_regex": "^((?:For (?:the )?)?[A-Za-z ]*(?:Dressing|Sauce|Salad|Topping|Toppings|Crust|Filling|Frosting|Dough|Curd|Wet|Dry))(?:\\s+Ingredients)?\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.uncode_text_column p:-soup-contains('Instructions','INSTRUCTIONS','Directions','DIRECTIONS','Method','METHOD','Preparation','PREPARATION'), div.uncode_text_column p:-soup-contains('Instructions','INSTRUCTIONS','Directions','DIRECTIONS','Method','METHOD','Preparation','PREPARATION') ~ p, div.uncode_text_column ol",
+   "div.row-parent > p:-soup-contains('Instructions','INSTRUCTIONS','Directions','DIRECTIONS') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.heading-text h1",
+    "h1.post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.uncode-single-media-wrapper > img",
+    "div.row-parent > p img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.uncode_text_column p:-soup-contains('Serves','Servings','Serving','Makes')"
+   ],
+   "strip": "(?s)^.*?(?:Serves|Servings?|Makes)\\s*:?\\s*|\\s*(?:\\||Prep|Cook|Total).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.uncode_text_column p:-soup-contains('Prep time','Prep Time')"
+   ],
+   "strip": "(?s)^.*?Prep [Tt]ime\\s*:?\\s*|\\s*(?:\\||Cook|Serv|Total).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.uncode_text_column p:-soup-contains('Cook time','Cook Time','Cooking time','Cooking Time')"
+   ],
+   "strip": "(?s)^.*?Cook(?:ing)? [Tt]ime\\s*:?\\s*|\\s*(?:\\||Prep|Serv|Total).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

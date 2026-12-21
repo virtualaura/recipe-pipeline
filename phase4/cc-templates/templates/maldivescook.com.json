@@ -1,0 +1,78 @@
+{
+ "domain": "maldivescook.com",
+ "version": 1,
+ "notes": "Cooked plugin (cp_recipe). 122 pages: 114 recipe pages, 8 recipe-category listings. Ingredients are div.cooked-ingredient rows in div.cooked-recipe-ingredients; the full-screen-mode copy inside div.cooked-fsm is excluded. No ingredient group headings on 122 of 122 pages (no cooked-heading class). Featured photo div.cooked-post-featured-image on 100 pages, absent on 14 recipe pages. Servings printed in span.cooked-servings ('1 Serving' on 112 pages). No image credit, source or book seen.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-ingredients:not(.cooked-fsm *)"
+  ],
+  "rows": "div.cooked-ingredient"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions:not(.cooked-fsm *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.cp_recipe header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.cooked-author a",
+    "span.cooked-author"
+   ],
+   "strip": "^Author\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings > a"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-taxonomy.cooked-category a"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

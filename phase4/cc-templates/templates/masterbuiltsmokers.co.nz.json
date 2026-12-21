@@ -1,0 +1,49 @@
+{
+ "domain": "masterbuiltsmokers.co.nz",
+ "version": 1,
+ "notes": "ASP.NET recipe pages. Ingredients are one p inside #recipe-leftcol split at <br>, after an h2 'Ingredients'. Method is li in #recipe-rightcol. Hero photo is a CSS background-image under /Images/Recipes/Main/. Servings in a dl dt/dd on 1 of 153 pages; no times, byline or recipe source on 153 of 153 pages ('Masterbuilt' is the header logo only). 'Suggested wood chips' line on 25 of 153 pages, skipped as equipment. Group headings are unmarked lines ('For the top') on 2 of 153 pages.",
+ "ingredients": {
+  "scope": [
+   "#recipe-leftcol"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^\\s*(?:Suggested|Recommended)(?: wood)? chips?\\s*:",
+  "heading_regex": "^\\s*(For the [^\\d,]+?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "#recipe-rightcol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#ctl00_ContentPlaceHolder1_title"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "image_url": {
+   "css": [
+    "[style*='/Images/Recipes/Main/']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "dt:-soup-contains('Servings') + dd"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

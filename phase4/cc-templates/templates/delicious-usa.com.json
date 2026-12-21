@@ -1,0 +1,57 @@
+{
+ "domain": "delicious-usa.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 643 of 643 pages. Ingredients are table.menu_parts tr.ingredient rows in div.recipe-ingredients on 643 of 643 pages; group headings are tr.menu_part h4 on 251 pages; some h4 hold 'Makes ...' yield text (11 pages with 'Makes'), excluded from headings and used as servings. Header photo img.no-zoom-parallax on 643 of 643 pages. Servings only as a 'Serves N' intro paragraph or 'Makes' h4 (8 of 150 tried pages). No author byline shown (author only in occasional prose); image credit only as 'Recipe and photography by X' on 5 pages. try 150: 148 clean, 2 site omissions.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "tr.ingredient",
+  "headings": "tr.menu_part h4:not(:-soup-contains('Makes'))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post-header-inset-container h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-header-image img.no-zoom-parallax"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-header-image img.no-zoom-parallax"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-header-introduction p:-soup-contains('Serves')",
+    "div.recipe-ingredients tr.menu_part h4:-soup-contains('Makes')"
+   ],
+   "drop": "^(?!\\s*(Serves|Makes)\\b)",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.post-header-introduction p:-soup-contains('photography by')"
+   ],
+   "strip": "^.*?photography by\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

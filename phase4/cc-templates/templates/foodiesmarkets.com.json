@@ -1,0 +1,78 @@
+{
+ "domain": "foodiesmarkets.com",
+ "version": 1,
+ "notes": "Cooked plugin layout (div#cooked-plugin-page) on 189 of 189 pages. Ingredients are p.product-entry rows in div#tab-ingredients div.recipe-hints; no heading elements, sub-recipe titles are plain rows. Byline span.vcard span.fn shows 'admin' on 4 of 4 probed pages; the h1 names 'Chef Laura Brennan'. Timing list div.timing li holds Prep, Cook and Servings when present (2 of 4 probed pages). Recipe photo img.fullscreen-img.photo.",
+ "ingredients": {
+  "scope": [
+   "div#tab-ingredients div.recipe-hints",
+   "div#tab-ingredients"
+  ],
+  "rows": "p.product-entry",
+  "heading_regex": "^\\s*((?:[A-Za-z’' &-]{1,40}\\s)?(?:Ingredients|INGREDIENTS)|[^\\d,:()]{2,40}(?=:\\s*$))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#tab-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title.fusion-post-title",
+    "h1.entry-title"
+   ],
+   "strip": "\\s+-\\s+Foodies Markets$"
+  },
+  "author_name": {
+   "css": [
+    "h1.entry-title.fusion-post-title:-soup-contains(' by ')",
+    "span.vcard span.fn"
+   ],
+   "strip": "^.*\\sby\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.timing li:-soup-contains('Serving')",
+    "div.timing li:-soup-contains('Yield')"
+   ],
+   "strip": "^Yields?:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.timing li:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.timing li:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.timing li:-soup-contains('Total')"
+   ],
+   "strip": "^Total:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.fullscreen-img.photo[data-orig-src]",
+    "img.print-image[data-orig-src]"
+   ],
+   "take": "attr:data-orig-src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.fullscreen-img.photo[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

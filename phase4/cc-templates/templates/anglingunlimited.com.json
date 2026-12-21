@@ -1,0 +1,46 @@
+{
+ "domain": "anglingunlimited.com",
+ "version": 1,
+ "notes": "63 pages, no JSON-LD. Two layouts: 2013-2016 blog posts with the ingredients in div.post-content <p> blocks split by <br>, and newer WPBakery pages (div.wpb_text_column, one <p> or <ul><li> per ingredient, h4 Ingredients/Instructions on 1 page). Method is plain <p> on most pages, so method paragraphs also become rows. A rich-snippet box prints 'Published On YYYY-MM-DD' after the recipe; it causes the amount_after flag on 6 of 63 pages. Halibut-and-rice-with-cheese-sauce shows its recipe only as an image (no text ingredients). Photos on lazy-loaded pages carry the URL only in nitro-lazy-src, which take img does not read: image_url 31 of 62.",
+ "ingredients": {
+  "scope": [
+   "div.post-content",
+   "div.wpb_text_column"
+  ],
+  "rows": "p, ul > li, h4",
+  "split_br": true,
+  "skip": "^(?:Let’s begin|Let's begin|Thanks for reading|If you|Oops!|Enjoy!?$|Tags:)"
+ },
+ "method": {
+  "css": [
+   "div.post-content p, div.post-content ol",
+   "div.wpb_text_column p, div.wpb_text_column ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1.vc_custom_heading",
+    "title"
+   ],
+   "strip": "\\s*\\|\\s*Angling Unlimited$|\\s+-\\s+Angling Unlimited$|^Recipe of the (?:week|month):\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post-content img[class*='wp-image']:not([src^='data:'])",
+    "div.snippet-image img[itemprop=image]:not([src^='data:'])",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]",
+    "span.meta-author"
+   ],
+   "strip": "^By\\s+",
+   "drop": "^.{50,}$"
+  }
+ }
+}

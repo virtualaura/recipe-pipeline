@@ -1,0 +1,110 @@
+{
+ "domain": "eatdrinkbetter.com",
+ "version": 1,
+ "notes": "92 saved pages, 88 under /recipes/ with article.type-recipes; 2 /articles/ and 2 /guides/ give no rows. Three recipe layouts share div.entry-content: WPZoom card (li.ingredient-item, 9 pages by the recipe-card-author marker), li.ingredient (37 pages by the class marker), and untyped lists or br paragraphs after an 'Ingredients' or 'For the X:' label. Rows follow the label through sibling lists and sub-labels until a Direction/Method/Instruction/Preparation label, at most 10 siblings for lists and 4 for br paragraphs. Servings filled on 34 of 87 pages with rows; photo credit is a page-level text line on 7 of 87.",
+ "ingredients": {
+  "scope": [
+   "article.type-recipes div.entry-content"
+  ],
+  "skip": "^(?:Directions?|Method|Instructions?|Preparation)\\s*:?\\s*$",
+  "rows": "li.ingredient, li.ingredient-item:not(.ingredient-item-group), p:has(> strong:only-child):-soup-contains('For the ') + ul > li,:is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS')) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + ul > li:not(.ingredient-item-group), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS'), :is(:is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS')) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + :is(ul,:is(p,h2,h3,h4,h5,h6):not(:-soup-contains('Direction','Method','Instruction','Preparation','Procedure','Steps')))) + p:has(br)",
+  "headings": "li.ingredient-item-group, :is(h2,h3,h4,h5,h6,p:has(> strong:only-child),p:has(> em:only-child)):has(+ ul):not(:-soup-contains('Ingredients','INGREDIENTS','Direction','Method','Instruction','Preparation','Procedure','Steps','Tools','Equipment')),:is(h2,h3,h4,h5,h6):has(+ :is(p,h2,h3,h4,h5,h6,div):-soup-contains('Ingredients','INGREDIENTS')):not(:-soup-contains('Ingredients','INGREDIENTS'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "ul.directions-list",
+   "div.entry-content > :is(p,h2,h3,h4,h5,h6):-soup-contains('Direction','Method','Instruction','Preparation') ~ :is(ol,ul,p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-card-author",
+    "span.posted-by span.author-name"
+   ],
+   "strip": "^Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Servings'))",
+    "span.yield",
+    "div.entry-content p:-soup-contains('Yield:','Serves:','Makes:')",
+    "div.entry-content p > em:-soup-contains('Serves ')"
+   ],
+   "strip": "^(?:Servings|Yield:|Serves:?|Makes:)\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Prep time'))"
+   ],
+   "strip": "^Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Cooking time'))"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.detail-item:has(> span.detail-item-label:-soup-contains('Total time'))"
+   ],
+   "strip": "^Total time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wpzoom-recipe-card-image",
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpzoom-recipe-card-image",
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:-soup-contains('Photo:','Photo credit','Photo by','Photo and recipe courtesy','photo courtesy')"
+   ],
+   "strip": "^.*?(?:Photo credit:?|Photo:|Photo by|courtesy of)\\s*|(?<=[a-z]{2})\\.(?:\\s.*)?$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-card-course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.recipe-card-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('dapted from','Recipe from','recipe courtesy','courtesy of'):not(:-soup-contains('©','Excerpted','Reprinted'))"
+   ],
+   "strip": "^.*?(?:dapted from|Recipe from|courtesy of)\\s+|(?<=[a-z]{2})\\.(?:\\s.*)?$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('Excerpted from','Reprinted from','©')"
+   ],
+   "strip": "^.*?(?:Excerpted from|Reprinted from|Recipe from)\\s+|\\s*(?:[,©]|by\\s).*$"
+  }
+ }
+}

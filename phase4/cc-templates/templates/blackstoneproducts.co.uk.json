@@ -1,0 +1,64 @@
+{
+ "domain": "blackstoneproducts.co.uk",
+ "version": 1,
+ "notes": "Shopify blog (blogs/recipes); no JSON-LD on 474 pages. Recipe body is free-form HTML inside div.article-description: three ingredient layouts: ul li (most pages), one p per line between an 'Ingredients' heading and a 'Directions' heading (~30 pages), bullet p split at br (2 pages). Method is ol li, or ul li under a Directions heading (dropped via skip_groups). Group headings are h2/h3/h4. Hero photo in div.top-banner.article-image on 472 of 472 pages with rows; author li.article-author ('Blackstone Team') on 472 of 472; 'Serves N Time: X' line on 165 of 472; no image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.article-description"
+  ],
+  "rows": "ul li, p:-soup-contains('•'), :is(h1,h2,h3,h4,h5,h6,p):-soup-contains('Ingredients'):not(:-soup-contains('Ingredients Used')) ~ p:not(:is(h1,h2,h3,h4,h5,h6,p):-soup-contains('Directions', 'Instructions', 'Method') ~ p):not(:-soup-contains('Directions', 'Instructions', 'Method'))",
+  "split_br": true,
+  "row_strip": "^\\s*[•⁃]\\s*",
+  "headings": "h2, h3, h4, p > strong:only-child, p > b:only-child",
+  "skip_groups": "(?i)^\\s*(directions|instructions|method|steps|preparation)\\b"
+ },
+ "method": {
+  "css": [
+   "div.article-description ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.article-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.article-description p:-soup-contains('Serves')",
+    "div.article-description p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(Serves|Makes)\\s*:?\\s*|\\s*(Time|Difficulty|Prep|Cook)\\s*:.*$",
+   "drop": "^$"
+  },
+  "total_time": {
+   "css": [
+    "div.article-description p:-soup-contains('Time:')"
+   ],
+   "strip": "^.*?Time:\\s*|\\s*Difficulty\\s*:.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.top-banner.article-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.top-banner.article-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

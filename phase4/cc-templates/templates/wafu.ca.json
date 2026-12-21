@@ -1,0 +1,62 @@
+{
+ "domain": "wafu.ca",
+ "version": 1,
+ "notes": "Hand-coded site, no JSON-LD, EN and FR. Recipe pages have div.texture-dark > div.recipe-content with h2 name, h5 INGREDIENTS + ul, h5 DIRECTIONS + ol, then a p with span.red14 labels SERVES / PREP TIME / COOKING TIME. Photo in div.recipe-image. Listing pages (/recipes/N/) have no div.recipe-content. No author, credit, cuisine shown.",
+ "ingredients": {
+  "scope": [
+   "div.texture-dark div.recipe-content"
+  ],
+  "rows": "ul li",
+  "headings": "h5:not(:-soup-contains('INGR')):not(:-soup-contains('DIRECTIONS')):not(:-soup-contains('PRÉPARATION')), p > strong, p > b"
+ },
+ "method": {
+  "css": [
+   "div.texture-dark div.recipe-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.texture-dark div.recipe-content h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.texture-dark div.hidden-phone div.recipe-image img",
+    "div.texture-dark div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content p:has(span.red14:is(:-soup-contains('SERVES'), :-soup-contains('DONNE'), :-soup-contains('PORTION')))"
+   ],
+   "strip": "(?s)^.*?(?:SERVES|PORTIONS?|DONNE)\\s*:?\\s*|\\s*(?:PREP|PRÉP|TEMPS|COOK|CUISSON).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-content p:has(span.red14:is(:-soup-contains('PREP TIME'), :-soup-contains('PRÉPARATION')))"
+   ],
+   "strip": "(?s)^.*?(?:PREP TIME|PRÉPARATION)\\s*:?\\s*|\\s*(?:COOK|TEMPS DE CUISSON|CUISSON).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-content p:has(span.red14:is(:-soup-contains('COOKING TIME'), :-soup-contains('CUISSON')))"
+   ],
+   "strip": "(?s)^.*?(?:COOKING TIME|CUISSON)\\s*:?\\s*"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

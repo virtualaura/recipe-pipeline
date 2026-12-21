@@ -1,0 +1,87 @@
+{
+ "domain": "doliska.com",
+ "version": 1,
+ "notes": "WordPress Cooked plugin, one layout. Ingredients div.cooked-recipe-ingredients > div.cooked-ingredient, group headings div.cooked-heading (spicy-salmon-bowl, augustus-ceasar); the full-screen-mode block repeats the list, so scope is the article copy. Source line in div.cooked-recipe-excerpt ('Source: X<br>Rating: n/10'). Featured photo div.cooked-post-featured-image img is absent on some pages (augustus-ceasar, bangkok-salad); those pages show the site default header image half-dome-wp.jpg, not a recipe photo. No author byline: header tagline 'Dan' Website' is site branding. Prep/cook/total times only on some pages (1277, spicy-salmon-bowl).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > div.cooked-recipe-ingredients",
+   "div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-ingredient",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > div.cooked-recipe-directions",
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.cooked-servings > a"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.cooked-prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.cooked-cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.cooked-total-time"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cooked-category a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.cooked-recipe-excerpt p:-soup-contains('Source:')"
+   ],
+   "strip": "^[\\s\\S]*?Source:\\s*|\\s*\\|?\\s*(?:Rating|Region|Serves|Notes?)\\s*:[\\s\\S]*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

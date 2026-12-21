@@ -1,0 +1,67 @@
+{
+ "domain": "bettercocktail.com",
+ "version": 1,
+ "notes": "Astro site, 207 recipe pages under /recipes/. Ingredients are a table inside astro-island; a 'Garnish' row with td[colspan] heads the garnish rows. Hero photo is article figure img (absent on salty-dog). Author printed in footer as 'By Better Cocktail'. Servings from the scaler box 'Servings 1'. Category is the spirit breadcrumb link.",
+ "ingredients": {
+  "scope": [
+   "astro-island table"
+  ],
+  "rows": "tr:not(:has(td[colspan]))",
+  "headings": "tr td[colspan]"
+ },
+ "method": {
+  "css": [
+   "section.mb-10:has(h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.mb-10 h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article footer.border-t span:-soup-contains('By ')"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "astro-island div:has(> span:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article figure img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.mb-10 div.mb-4 a:nth-of-type(2)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

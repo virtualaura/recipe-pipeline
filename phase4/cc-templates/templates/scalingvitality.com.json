@@ -1,0 +1,57 @@
+{
+ "domain": "scalingvitality.com",
+ "version": 1,
+ "notes": "Astro site, no JSON-LD on 87 of 87 pages. Recipe body is article.paper-style div.content: bold p intro, italic p group headings, ul ingredient lists, then ol method (or bold numbered p steps on the salmon recipe), then tips and scientific sources. Author and image credit markers absent on 87 of 87 pages.",
+ "ingredients": {
+  "scope": [
+   "article.paper-style div.content"
+  ],
+  "rows": "div.content > ul:not(ol ~ ul):not(p:has(> strong) ~ p:has(> strong) ~ ul) > li",
+  "headings": "div.content > p:has(> i):not(ol ~ p):not(p:has(> strong) ~ p:has(> strong) ~ p)",
+  "skip": "^\\s*(?:Zutaten für|Ingredients for)\\b.*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.paper-style div.content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.paper-style h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.paper-style img.recipe-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.paper-style img.recipe-image"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.paper-style div.content > p:has(> strong):is(:-soup-contains('Ingredients for'), :-soup-contains('Zutaten für'))",
+    "article.paper-style div.content > ul > li:is(:-soup-contains('Ingredients for'), :-soup-contains('Zutaten für'))"
+   ],
+   "strip": "^\\s*(?:Ingredients|Zutaten)\\s+(?:for|für)\\s+|\\s*:\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "article.paper-style div.matched-categories"
+   ]
+  }
+ }
+}

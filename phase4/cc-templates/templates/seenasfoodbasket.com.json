@@ -1,0 +1,87 @@
+{
+ "domain": "seenasfoodbasket.com",
+ "version": 1,
+ "notes": "seenasfoodbasket.com: WP Delicious Recipes theme, but no .dr-ingredients-list card on 173 of 173 pages; the recipe is blog prose in div.dr-entry-content, one <p> per block with <br> lines. Ingredients run from the <p> with a strong 'Ingredients for ...' heading (sometimes the heading and the list share one <p>) to the first later <p> whose first element starts 'How to/How I/Method/Directions', or to 'Recipe Notes'/'N.B'/'Pictorial' when no method heading exists. Sub-headings ('For Rice:') are lines ending in ':'. Feature img src is a lazy-load data: GIF in saved HTML; og:image holds the real photo URL. Servings appear only in prose on some pages (no element). Author span.dr-byline on 169 of 169 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.dr-entry-content"
+  ],
+  "rows": "p:has(strong:-soup-contains('ngredient')):not(p:has(strong:-soup-contains('ngredient')) ~ p:has(> :first-child:is(:-soup-contains('How '), :-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Recipe Notes'), :-soup-contains('N.B'), :-soup-contains('Pictorial')))):not(p:has(strong:-soup-contains('ngredient')) ~ p:has(> :first-child:is(:-soup-contains('How '), :-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Recipe Notes'), :-soup-contains('N.B'), :-soup-contains('Pictorial'))) ~ p), p:has(strong:-soup-contains('ngredient')) ~ p:not(p:has(strong:-soup-contains('ngredient')) ~ p:has(> :first-child:is(:-soup-contains('How '), :-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Recipe Notes'), :-soup-contains('N.B'), :-soup-contains('Pictorial')))):not(p:has(strong:-soup-contains('ngredient')) ~ p:has(> :first-child:is(:-soup-contains('How '), :-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Recipe Notes'), :-soup-contains('N.B'), :-soup-contains('Pictorial'))) ~ p)",
+  "split_br": true,
+  "heading_regex": "^([^–:\\d]{2,70}):\\s*$",
+  "skip_groups": "^(?:How (?:to|I)|Method|Directions)\\b"
+ },
+ "method": {
+  "css": [
+   "div.dr-entry-content p:has(strong:-soup-contains('ngredient')) ~ p:has(> :first-child:is(:-soup-contains('How '), :-soup-contains('Method'), :-soup-contains('Directions'))), div.dr-entry-content p:has(strong:-soup-contains('ngredient')) ~ p:has(> :first-child:is(:-soup-contains('How '), :-soup-contains('Method'), :-soup-contains('Directions'))) ~ p:not(p:has(> :first-child:is(:-soup-contains('Notes'), :-soup-contains('N.B'), :-soup-contains('Happy Cooking'))) ~ p):not(:has(> :first-child:is(:-soup-contains('Notes'), :-soup-contains('N.B'), :-soup-contains('Happy Cooking'))))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": []
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys)"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

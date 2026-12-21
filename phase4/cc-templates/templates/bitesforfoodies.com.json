@@ -1,0 +1,68 @@
+{
+ "domain": "bitesforfoodies.com",
+ "version": 1,
+ "notes": "329 pages, no JSON-LD. 224 pages have a div.recipe-ingredients card, where the first ingredient is a bare text node before the first li and is not captured. 105 pages list ingredients in plain entry-content p blocks split at br. Servings on 106 of 150 try pages. No image credit on the sampled pages. Author is p.recipe-author on 150 of 150.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients ul",
+   "div.entry-content"
+  ],
+  "rows": "li, p:has(br)",
+  "split_br": true,
+  "heading_regex": "(?i)^((?:Ingredients|For the .+|.+ preparation|.+ ingredients)):?$",
+  "skip": "^\\(?(?:Yields?|Makes|Serves)\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.recipe-author span[itemprop=author]",
+    "p.recipe-author"
+   ],
+   "strip": "^By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.servings"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-time"
+   ],
+   "strip": "^Prep\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.cook-time"
+   ],
+   "strip": "^Cook\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-thumb img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-thumb img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

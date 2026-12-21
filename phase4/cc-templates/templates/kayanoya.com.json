@@ -1,0 +1,59 @@
+{
+ "domain": "kayanoya.com",
+ "version": 1,
+ "notes": "Shopify blog. 120 of 127 pages carry the recipe card in div.ingredient--sidebar (h2 Ingredients, h4 servings, ul of li rows); the method is in div.one-whole.column.content under an Instructions heading. A row of icon boxes gives Cook time, Portions, Season, Cuisine. 7 pages (cooking-stories, product-guides) have no sidebar card; 4 of them carry an article recipe as a ul after a p 'Ingredients (Serves ...)', sometimes as malformed nested lists, so rows are leaf li only. 3 product-guide pages have no recipe and give no rows. Ingredient sub-groups are marked inline as [A]/[B], kept in the row. No visible author: meta author only, 0 of 127 pages show a byline.",
+ "ingredients": {
+  "scope": [
+   "div.ingredient--sidebar",
+   "div.one-whole.column.content p:-soup-contains('Ingredients (') + ul"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "h3, h5, p strong"
+ },
+ "method": {
+  "css": [
+   "div.one-whole.column.content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.banner__heading span.is-hidden-small-down",
+    "h1.article__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[class*=ai-text-content]:has([class*=ai-heading]:-soup-contains('Portions')) [class*=ai-subheading]",
+    "div.ingredient--sidebar h4",
+    "div.one-whole.column.content p:-soup-contains('Ingredients (')"
+   ],
+   "strip": "^Ingredients\\s*\\(|\\)\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "[class*=ai-text-content]:has([class*=ai-heading]:-soup-contains('Cook')) [class*=ai-subheading]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "[class*=ai-text-content]:has([class*=ai-heading]:-soup-contains('Cuisine')) [class*=ai-subheading]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

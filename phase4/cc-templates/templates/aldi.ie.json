@@ -1,0 +1,78 @@
+{
+ "domain": "aldi.ie",
+ "version": 1,
+ "notes": "AEM rich-text recipe body: h2 Recipe, intro p, 'Serves: N | Prep time: X | Cooking time: Y' p, 'Cuisine | Course | Diet' p, h2 Ingredients, ul, h2 Method, ol. Group headings are p > b paragraphs between ul lists (vegan-meringue-tower). No JSON-LD on 392 of 392 pages. Hero photo is img.base-picture__img--cover. No author or photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.base-rich-text:has(> ul)"
+  ],
+  "rows": "ul:not(h2:-soup-contains('Method') ~ ul) > li",
+  "headings": "p > b, p > strong, h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.base-rich-text ol, div.base-rich-text h2:-soup-contains('Method') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.base-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.base-picture__img--cover"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.base-picture__img--cover[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.base-rich-text p:-soup-contains('Serves:')"
+   ],
+   "strip": "^.*?Serves:\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.base-rich-text p:-soup-contains('Prep time:')"
+   ],
+   "strip": "^.*?Prep time:\\s*|\\s*\\|.*$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.base-rich-text p:-soup-contains('Serves:') + p"
+   ],
+   "drop": "^.{30,}$|[!:]",
+   "strip": "\\s*\\|.*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.base-rich-text p:-soup-contains('Serves:') + p"
+   ],
+   "strip": "^[^|]*$|^[^|]*\\|\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.base-rich-text p:-soup-contains('Cooking time:')"
+   ],
+   "strip": "^.*?Cooking time:\\s*|\\s*\\|.*$"
+  }
+ }
+}

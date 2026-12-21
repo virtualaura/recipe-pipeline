@@ -1,0 +1,50 @@
+{
+ "domain": "genier.com",
+ "version": 1,
+ "notes": "HubSpot site, 57 English pages, no JSON-LD. Ingredients are li rows in the section.ingredients_listing whose h3 contains 'Ingredients' (56 'Ingredients for 100 kg', 1 'Ingredients - portions for' on fudge); the other section.ingredients_listing blocks are cooking program and steps, used as method. No group headings seen. Recipe photo is a CSS background hero equal to og:image (checked rice-pudding, beef-rendang). No visible author or photo credit; meta author 'Dieta' not shown. Servings is the batch size from the ingredients heading; total_time from p.process_time.",
+ "ingredients": {
+  "scope": [
+   "section.ingredients_listing:has(h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "section.ingredients_listing:not(:has(h3:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe_title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.ingredients_listing h3:-soup-contains('Ingredients')"
+   ],
+   "strip": "^Ingredients\\s*(?:-\\s*portions\\s*)?for\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "p.process_time"
+   ],
+   "strip": "^Process Time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

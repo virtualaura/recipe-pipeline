@@ -1,0 +1,44 @@
+{
+ "domain": "dansplan.com",
+ "version": 1,
+ "notes": "Static pages, no JSON-LD. Recipe body in div#content > div: h2 title, optional uploads photo, h4 Ingredients, one ul list, method paragraphs, div.tools share block. 3 of 67 pages instead put one ingredient per p between h3 'Ingredients:' and the next h3. Photo (wp-content/uploads) on 54 of 67 pages. 'Serves N' on 45 of 67 pages. No author, image credit, source or book shown on any page; no group headings found.",
+ "ingredients": {
+  "scope": [
+   "div#content"
+  ],
+  "rows": "ul:not(.tools ul) > li, h3:-soup-contains('ngredients') ~ p:has(~ h3)"
+ },
+ "method": {
+  "css": [
+   "div#content > div > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#content h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#content img[src*='wp-content/uploads']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#content :-soup-contains-own('Serves')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

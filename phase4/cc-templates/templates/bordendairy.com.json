@@ -1,0 +1,80 @@
+{
+ "domain": "bordendairy.com",
+ "version": 1,
+ "notes": "Next.js site, 100 recipe pages, 100 of 100 with JSON-LD. Ingredient card: div.space-y-6 with one block per section, each an h3 and a ul of li label rows; the h3 counts as a group only when the page has 2 or more blocks. Times sit in the At a Glance card as dt and dd, and the hero badge repeats the total; chicken-rice-casserole shows no time in either place. No byline, photo credit, source or book notice: raw-HTML markers 'By ', 'Photo', 'Recipe from', 'Adapted from', 'courtesy', 'Reprinted' on 0 of 100 pages. 'Borden Dairy' appears only as a header brand and meta author.",
+ "ingredients": {
+  "scope": [
+   "div.space-y-6:has(label.cursor-pointer)"
+  ],
+  "rows": "li label.cursor-pointer",
+  "headings": "div.space-y-6:has(> div:nth-of-type(2)) > div > h3"
+ },
+ "method": {
+  "css": [
+   "div.space-y-4:has(> div.flex.gap-4.p-4)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.relative.text-white h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.w-48.h-48 img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.w-48.h-48 img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.relative.text-white div.flex-wrap > span:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> div > dt:-soup-contains('Prep Time')) > dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> div > dt:-soup-contains('Cook Time')) > dd"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div:has(> div > dt:-soup-contains('Total')) > dd",
+    "section.relative.text-white div.flex-wrap > span:is(:-soup-contains(' min'), :-soup-contains(' hr'), :-soup-contains(' hour'))"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.relative.text-white div.flex-wrap > span:not(:-soup-contains(' min')):not(:-soup-contains(' hr')):not(:-soup-contains(' hour')):not(:-soup-contains('Serves'))"
+   ]
+  }
+ }
+}

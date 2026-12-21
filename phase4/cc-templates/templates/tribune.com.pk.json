@@ -1,0 +1,66 @@
+{
+ "domain": "tribune.com.pk",
+ "version": 1,
+ "notes": "food.tribune.com.pk, en and ur recipe pages. Card in div.recipe-detail-body; ingredients in div.ingredients as li (span.ingredient-name + span.ingredient-qty), groups as outer li with a heading element before a nested ul (nachos: 3 groups). Servings 'N person(s)' and total time 'N Mins' in div.wrapper-slider-detail; photo is the img in div.wrapper-slider-detail. Author name is JSON-LD only, not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-detail-body div.ingredients"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "div.ingredients > ul > li > :not(ul)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail-body h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wrapper-slider-detail *:-soup-contains('person(s)'):not(:has(*:-soup-contains('person(s)')))",
+    "div.wrapper-slider-detail *:-soup-contains('افراد'):not(:has(*:-soup-contains('افراد')))"
+   ],
+   "strip": "\\s*(?:person\\(s\\)|افراد)\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.wrapper-slider-detail *:-soup-contains('Mins'):not(:has(*:-soup-contains('Mins')))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wrapper-slider-detail img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wrapper-slider-detail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

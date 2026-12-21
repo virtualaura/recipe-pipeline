@@ -1,0 +1,97 @@
+{
+ "domain": "nourishedrootsrd.com",
+ "version": 1,
+ "notes": "nourishedrootsrd.com: WP Recipe Maker (older markup), 60 pages, all with a WPRM card. Rows li.wprm-recipe-ingredient; group names .wprm-recipe-group-name on 3 of 60 pages. Card image .wprm-recipe-image img on 60 of 60, but on 24 of 60 pages it is the site logo placeholder (Logo-Website-Master-recipe), which is excluded: those pages show no recipe photo. Times in .wprm-recipe-*-time-container (label stripped). Author span on 3 pages: 'Nourished Roots Nutrition' on 2, 'Recipe Inspired by Good Food' on 1 (a source, not an author). Recipe source as 'Recipe inspired by: X' in .wprm-recipe-summary, or in the author span. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author:not(:-soup-contains('nspired'))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container"
+   ],
+   "strip": "^Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container"
+   ],
+   "strip": "^Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container"
+   ],
+   "strip": "^Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img:not([src*='Logo-Website-Master'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img:not([src*='Logo-Website-Master'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-summary:-soup-contains('nspired')",
+    ".wprm-recipe-author:-soup-contains('nspired')",
+    ".wprm-recipe-notes-container:-soup-contains('nspired')"
+   ],
+   "strip": "^.*?[Ii]nspired (?:by|from)\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "domain": "fivi.gg",
+ "version": 1,
+ "notes": "Three layouts on 70 pages: ai-recipe-info column (24 pages), Bloggle blocks (44 pages), plain article rte (2 pages). Author printed on the 2 rte pages only (li[itemprop=author]). Servings absent on the 2 rte pages. Bloggle nutrition blocks (Kalorien), the intro list (Diese Zutaten) and step lists (Schritt heading) are excluded from scope. No image credit, recipe source or book on 70 pages: marker matches checked were prose or alt/meta attributes.",
+ "ingredients": {
+  "scope": [
+   "div[class*='ai-recipe-info__column']:has(> h3:-soup-contains('Zutaten'))",
+   "div#bloggy--article > div:has(ul):not(:-soup-contains('Kalorien')):not(:-soup-contains('Diese Zutaten')):not(:has(:is(h2,h3,h4):-soup-contains('Schritt')))",
+   "div.rte[itemprop=articleBody] > h2:-soup-contains('Zutaten') ~ ul:not(:-soup-contains('Kalorien'))"
+  ],
+  "rows": "li",
+  "headings": ":is(p, h3, h4):not(li p):not([class*='column-title']):not(:-soup-contains('Zutaten'):not(:-soup-contains('Zutaten für d')))"
+ },
+ "method": {
+  "css": [
+   "div.rich-text:has(> h3:-soup-contains('Ablauf')) div.rte",
+   "div#bloggy--article > div.bggle--block:has(h3:-soup-contains('Schritt'))",
+   "div.rte[itemprop=articleBody]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=headline]",
+    "h1#bloggle--article-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.bloggle--blog-item-img",
+    "media-element.article__image picture[itemprop=image] img",
+    "media-element.banner__media picture[itemprop=image] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.bloggle--blog-item-img",
+    "media-element.article__image picture[itemprop=image] img",
+    "media-element.banner__media picture[itemprop=image] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "li[itemprop=author]"
+   ],
+   "strip": "^von\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.fd--row.bggl--recipe > div:-soup-contains('Portionen')",
+    "div[class*='ai-recipe-info__meta-content']:has(span[class*='meta-label']:-soup-contains('Portionen')) span[class*='meta-value']"
+   ],
+   "strip": "^Portionen\\s+"
+  },
+  "cook_time": {
+   "css": [
+    "div.fd--row.bggl--recipe > div:-soup-contains('Kochzeit')"
+   ],
+   "strip": "^Kochzeit\\s+"
+  },
+  "total_time": {
+   "css": [
+    "div.fd--row.bggl--recipe > div:-soup-contains('Gesamt')",
+    "div[class*='ai-recipe-info__meta-content']:has(span[class*='meta-label']:-soup-contains('Gesamtzeit')) span[class*='meta-value']"
+   ],
+   "strip": "^Gesamt\\s+"
+  },
+  "recipe_category": {
+   "css": [
+    "div.fd--row.bggl--recipe > div:-soup-contains('Kategorie')"
+   ],
+   "strip": "^Kategorie\\s+"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

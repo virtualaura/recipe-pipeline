@@ -1,0 +1,77 @@
+{
+ "domain": "camelliabrand.com",
+ "version": 1,
+ "notes": "Custom WordPress h-recipe layout on www. and static. hosts. Ingredients are li.ingredient in div.ingredients, group headings are h4 inside it (h4 groups on ~12 of 171 pages by marker count). Yield/prep/cook/total are dt/dd pairs in section.ingredients-meta; the end check flags those dd values as amount_after (54 of 150), not ingredient rows. Visible author span[itemprop=author] on 85 of 171 pages; meta author 'user-submission' is not shown. 'courtesy of' lines on 16 of 171 pages (mostly Taste of the South magazine); 'recipe and image are courtesy' gives the photo credit. Hero photo div.recipe-hero-img on 150 of 150 tried pages.",
+ "ingredients": {
+  "scope": [
+   "div.h-recipe div.ingredients"
+  ],
+  "rows": "li.ingredient",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.h-recipe [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.p-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.h-recipe span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.ingredients-meta dt:-soup-contains('Yield') + dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.ingredients-meta dt:-soup-contains('Prep') + dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.ingredients-meta dt:-soup-contains('Cook') + dd"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.ingredients-meta dt:-soup-contains('Total') + dd"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero-img img.u-photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-hero-img img.u-photo"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "article.primary p:-soup-contains('image are courtesy of')"
+   ],
+   "strip": "^.*?courtesy of\\s+|\\s+magazine.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article.primary p:-soup-contains('ourtesy of')"
+   ],
+   "strip": "^.*?[Cc]ourtesy of\\s+|\\s*\\|.*$|\\s+(?:magazine|and was|Founder)\\b.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

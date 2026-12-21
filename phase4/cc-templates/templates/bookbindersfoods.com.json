@@ -1,0 +1,71 @@
+{
+ "domain": "bookbindersfoods.com",
+ "version": 1,
+ "notes": "Custom CMS (JB Systems), no JSON-LD. 134 saved pages: 133 /recipe/ pages, 1 product listing (/products/all/specialty-mustards/, no rows). Card is div#recipe-info div.flexbox: first child div holds h2 'Ingredients:', list, h2 'Directions:', ol. 129 of 133 pages list rows as ul li (one page nests ul > ul); 4 pages (chicken-nachos, sriracha-sauce-stuffed-tomatoes, tartar-sauce-beer-battered-fish, spicy-football-cheese-ball) put rows as <br> text directly in the div, so the second scope splits that div at <br>, tags 'X:' lines as group headings and drops lines under 'Directions'; the last ingredient there is glued to 'Directions:' in source and kept as a tagged row. Group headings are h4 in ul pages (e.g. 'Salad:', 'VINAIGRETTE:'). Recipe photo is a CSS background-image in div.top-banner div.flexbox on 133 of 133 recipe pages; img tags on the page are logos and product shots. Prep/Total/Servings/'Recipe by' in a td table; chicken-nachos prints an empty 'Recipe by:'. No photo credit text ('Photo' absent on 134 of 134 pages).",
+ "ingredients": {
+  "scope": [
+   "div#recipe-info div.flexbox > div:has(> h2:-soup-contains('Ingredients'))",
+   "div#recipe-info div.flexbox"
+  ],
+  "rows": "div:has(> h2) > ul li, div.flexbox > div:has(> h2:-soup-contains('Ingredients')):not(:has(ul))",
+  "headings": "h3, h4, p:not(li p), h2:not(:-soup-contains('Ingredients')):not(:-soup-contains('Directions'))",
+  "split_br": true,
+  "heading_regex": "^(?:(?:.*\\s)?(?=Directions:$)|(?=[^:]{2,30}:$)(?!Ingredients:))([^:]+):$",
+  "skip": "^Ingredients:$",
+  "skip_groups": "^Directions$"
+ },
+ "method": {
+  "css": [
+   "div#recipe-info div.flexbox > div > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.top-banner div.item-description h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.top-banner div.flexbox > [style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(['\"]?|['\"]?\\).*$"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "td:-soup-contains('Recipe by')"
+   ],
+   "strip": "^Recipe by\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div#recipe-info td:has(> span:-soup-contains('Servings')) > strong"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe-info td:has(> span:-soup-contains('Prep')) > strong"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe-info td:has(> span:-soup-contains('Cook')) > strong"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div#recipe-info td:has(> span:-soup-contains('Total')) > strong"
+   ]
+  }
+ }
+}

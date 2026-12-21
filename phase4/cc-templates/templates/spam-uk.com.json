@@ -1,0 +1,44 @@
+{
+ "domain": "spam-uk.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 108 of 108 pages. Ingredients are one ul in section.recipeDetails div.col-lg-6 under an h2 'Ingredients'; the method is the sibling div.col-lg-6 list. Name in h1.recipeHeader__heading. Recipe photo only in meta og:image. No author, servings, times or credits shown.",
+ "ingredients": {
+  "scope": [
+   "section.recipeDetails div.col-lg-6:has(h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "skip": "(?i)^Preheat\\s+oven\\b",
+  "heading_regex": "^For (?:the )?([^:]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.recipeDetails div.col-lg-6:not(:has(h2:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipeHeader__heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

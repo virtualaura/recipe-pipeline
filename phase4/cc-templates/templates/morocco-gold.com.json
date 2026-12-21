@@ -1,0 +1,61 @@
+{
+ "domain": "morocco-gold.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin on 180 of 183 pages. Main recipe card: section.recipe-ingredients with li.recipe-ingredients__feature rows; the HTML leaves div.recipe-ingredients__wrapper unclosed, so the instructions section and the roundup extras (section.recipe-extras, a second recipe per block) nest inside it and are excluded by :not. No group headings in sampled cards (lamb tagine: 3 unlabelled lists). Servings from the hero 'Amount' card (empty on some pages); hero 'Time' card empty on 5 of 5 probed pages; 'Course' card gives category. No author byline on the page (0 author elements on 5 of 5 probed pages). 1 non-recipe page (/polyphenols/) has no rows.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-ingredients"
+  ],
+  "rows": "li.recipe-ingredients__feature:not(section.recipe-extras li)"
+ },
+ "method": {
+  "css": [
+   "li.recipe-instructions__feature:not(section.recipe-extras li)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.hero-recipe h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.hero-recipe__featured-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.hero-recipe__featured-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.hero-recipe__feature-card:has(h3:-soup-contains('Amount')) p.hero-recipe__feature-card-body-text"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "li.hero-recipe__feature-card:has(h3:-soup-contains('Time')) p.hero-recipe__feature-card-body-text"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "li.hero-recipe__feature-card:has(h3:-soup-contains('Course')) p.hero-recipe__feature-card-body-text"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

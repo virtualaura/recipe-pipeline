@@ -1,0 +1,118 @@
+{
+ "domain": "cottageatthecrossroads.com",
+ "version": 1,
+ "notes": "cottageatthecrossroads.com: Genesis/Feast blog, 91 saved pages. WP Recipe Maker card on 65 of 91; rows li.wprm-recipe-ingredient, group headings .wprm-recipe-group-name. No card on 26: 7 listing pages (numbered h2/h3 entries, or a category index) and 19 older recipe posts. 6 of the 19 print a plain ul directly in div.entry-content, used as rows; 13 give no rows: ingredients in prose, a comma-separated paragraph or single-line paragraphs, and no amount text found on 4 of them. Listing posts with numbered h2/h3 are excluded from the plain-list scope because sides-that-go-with-fried-chicken prints 29 ingredient bullets for listed recipes. Author: card .wprm-recipe-author when printed, else header byline span.entry-author-name.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content:not(:has(.wprm-recipe-container)):not(:has(> h2:-soup-contains('1. '), > h3:-soup-contains('1. ')))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :scope > ul > li",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-prep_time) span.wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:hrs?|mins?)\\b",
+   "drop": "^0 minutes?$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-cook_time) span.wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:hrs?|mins?)\\b",
+   "drop": "^0 minutes?$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-custom_time) span.wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:hrs?|mins?)\\b",
+   "drop": "^0 minutes?$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-total_time) span.wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:hrs?|mins?)\\b",
+   "drop": "^0 minutes?$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content figure img[class*='wp-image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content figure img[class*='wp-image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content *:-soup-contains('Adapted from'):not(:has(*))"
+   ],
+   "strip": "^Adapted from\\s+(?:a recipe by\\s+)?",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('Reprinted with publisher')"
+   ],
+   "strip": "^Recipe courtesy of\\s+|\\s+by\\s+[A-Z].*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

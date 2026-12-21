@@ -1,0 +1,89 @@
+{
+ "domain": "cuisinegenial.com",
+ "version": 2,
+ "notes": "Custom site, one recipe card per page (div.recipe__wrapper). Ingredients are one ul#recipe-ingredients with li.recipe__ingredient-group headings inline; the article body has an earlier ingredient-explainer ul that is not the card list. Facts in dl.recipe-card__facts as dt/dd pairs. Author link 'By: Ferdaous' in the hero meta. Hero photo has a figcaption that repeats the alt text, no credit.",
+ "ingredients": {
+  "scope": [
+   "ul#recipe-ingredients"
+  ],
+  "rows": "li.recipe__ingredient-group, li.recipe__ingredient span.recipe__ingredient-text",
+  "headings": "li.recipe__ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.recipe__wrapper div[id^='instruction-']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card__title",
+    "h1.landing__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-hero-meta a.recipe-hero-meta__item[href*='author']",
+    "div.recipe-hero-meta a.recipe-hero-meta__item"
+   ],
+   "strip": "^\\s*By:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-card__fact--servings dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card__fact:has(dt:-soup-contains('Prep')) dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card__fact:has(dt:-soup-contains('Cook')) dd"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-card__fact:has(dt:-soup-contains('Total')) dd"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-hero-meta a[href*='categor']",
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.article__wrapper p:-soup-contains('source') a[href^='http']:not([href*='cuisinegenial.com'])",
+    "div.article__wrapper p:-soup-contains('Source') a[href^='http']:not([href*='cuisinegenial.com'])"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/assets/images/']",
+    "img.recipe-card__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-card__image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

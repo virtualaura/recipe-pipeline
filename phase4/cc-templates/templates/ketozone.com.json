@@ -1,0 +1,63 @@
+{
+ "domain": "ketozone.com",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD on 140 of 140 pages; 4 pages carry WPRM cards, 1 zlrecipe, the rest free-form post bodies in div.post-content. Ingredients follow an 'Ingredients'/'INGREDIENTS' label (h2-h6 or p>strong) as one p split at <br>, one p per row, or a ul; instructions sit in an ol or after an 'Instructions'/'Directions' label. Rows are p/ul siblings after the ingredient label that are not after the instructions label or an ol. span.author prints only 'Posted by' with no name on 4 of 4 sampled pages, so author_name is declared absent. Servings appear as a short 'Yields'/'Serves' paragraph on some pages. Hero photo is div.post-image img.wp-post-image on 129 of 129 recipe pages in try.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h2,h3,h4,h5,h6,p:has(:is(strong,b):-soup-contains('Ingredients','INGREDIENTS'))):-soup-contains('Ingredients','INGREDIENTS') ~ p:not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Instructions','INSTRUCTIONS','Directions','DIRECTIONS','Method') ~ p, ol ~ p):not(:-soup-contains('Instructions','INSTRUCTIONS','Directions','DIRECTIONS','Method')), :is(h2,h3,h4,h5,h6,p:has(:is(strong,b):-soup-contains('Ingredients','INGREDIENTS'))):-soup-contains('Ingredients','INGREDIENTS') ~ ul:not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Instructions','INSTRUCTIONS','Directions','DIRECTIONS','Method') ~ ul, ol ~ ul) > li, :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients','INGREDIENTS') + ul > li",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.post-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-title-box h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.post-content p:-soup-contains('Yield','Serves','Servings')"
+   ],
+   "strip": "^(?:Yields?|Serves|Servings)\\s*:?\\s*",
+   "drop": "^.{40,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

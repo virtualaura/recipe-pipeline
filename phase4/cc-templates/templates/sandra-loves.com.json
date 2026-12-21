@@ -1,0 +1,64 @@
+{
+ "domain": "sandra-loves.com",
+ "version": 1,
+ "notes": "WordPress (Flatsome theme), no JSON-LD and no recipe plugin on 63 of 63 pages. Ingredients are plain p > em lines inside div.entry-content, between an 'Ingredients' marker (h4, or p with underlined span) and a 'Method' marker; group headings are lines ending in ':' ('For the batter:'). The marker p sometimes carries the first ingredient after a br (braised-beef-in-lemon-sauce). Rows also come as ul.ingr-list > li (lavender-cookies) and div > em in a wrapper div (my-favourite-roast-leg-of-lamb). Servings as p > em 'Serves N'/'Makes N' on 31 of 63 pages; no times, photo credit or byline on 63 of 63 pages; site name 'Sandra Loves' is the only author shown. Category from h6.entry-category; main photo in div.entry-image.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > :is(p, h3, h4, h5):-soup-contains('Ingredients'):not(:is(h3, h4, h5, p):-soup-contains('Method') ~ *), :-soup-contains('Ingredients') ~ :is(p, ul, ol):not(:-soup-contains('Ingredients')):not(:is(h3, h4, h5, p):-soup-contains('Method') ~ *):not(:is(h3, h4, h5, p):-soup-contains('Method')), ul.ingr-list > li, div.entry-content > :-soup-contains('Ingredients') ~ div:not(:is(h3, h4, h5, p):-soup-contains('Method') ~ *) > div:has(> em):not(:-soup-contains('Method')):not(:-soup-contains('Method') ~ *)",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients\\s*:?|(?:Serves|Makes)\\s+\\d.*)\\s*$",
+  "heading_regex": "^(?!Ingredients|Method)([^\\d½¼¾⅓⅔][^,]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > p:has(> em:-soup-contains('Serves'))",
+    "div.entry-content > p:has(> em:-soup-contains('Makes'))"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-image img.wp-post-image",
+    "div.entry-content img.attachment-large"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-image img.wp-post-image[alt]:not([alt=''])",
+    "div.entry-content img.attachment-large"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "h6.entry-category a"
+   ],
+   "many": true
+  }
+ }
+}

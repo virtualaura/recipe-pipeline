@@ -1,0 +1,89 @@
+{
+ "domain": "deansdairy.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (dfadairybrands), no JSON-LD on 81 of 81 pages. Title, Prep Time, Cook Time and Serves in div.recipe-title-block (81 of 81). Ingredients are plain <p> rows, or one <p> split by <br>, in the div.recipe-info-block holding h4 'Ingredients'; the second recipe-info-block is the method. Group headings are <p> lines ending in ':' or <p><u>..</u></p> (4 pages). Recipe photo in div.recipe-image. No author shown. 'Recipe and image provided by ...' on 15 pages, 'Courtesy of: ...' on 5 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(> u), p:has(> b), p:has(> strong), p:has(+ ul)",
+  "split_br": true,
+  "heading_regex": "^\\s*(.{2,60}?):\\s*$",
+  "skip": "^\\s*$|registered trademark|^\\s*Ingredients\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:not(:has(> h4:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) span.prep-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep')) span.prep-value"
+   ],
+   "drop": "^(?:N/?A|none|-+|0)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook')) span.prep-value"
+   ],
+   "drop": "^(?:N/?A|none|-+|0)$"
+  },
+  "total_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Total')) span.prep-value"
+   ],
+   "drop": "^(?:N/?A|none|-+|0)$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('image provided by')"
+   ],
+   "strip": "^.*?image provided by\\s*(?:the\\s+)?|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('provided by')",
+    "div.recipe-info-block p:-soup-contains('ourtesy')"
+   ],
+   "strip": "^.*?(?:provided by|[Cc]ourtesy of)\\s*:?\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "domain": "olddutchfoods.ca",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD (0 of 108 pages). 42 recipe pages under /recipes/view/N with div#recipe-ingredients; 66 product-flavour pages have no recipe and give no rows. Ingredients are either one <p> per row (33 pages) or one <p> with <br> lines; 9 pages have text group headings like 'Crust:' with '- ' row prefixes (recipes/view/69). Servings in div.servings on 42 of 42. No author, image credit or byline on any sampled recipe page. Photo is the div.span4 img inside div.recipe-view on 42 of 42.",
+ "ingredients": {
+  "scope": [
+   "#recipe-ingredients"
+  ],
+  "rows": "div.accordion-inner > p, div.accordion-inner > ul > li",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Z][^:\\d]{0,40}):\\s*$",
+  "row_strip": "^\\s*[-\\u2013\\u2022*]\\s*"
+ },
+ "method": {
+  "css": [
+   "#recipe-preparation .accordion-inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-view h2.media-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-view div.servings"
+   ],
+   "strip": "^.*Servings:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-view div.span4 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-view div.span4 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

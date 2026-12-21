@@ -1,0 +1,67 @@
+{
+ "domain": "ahealthiermichigan.org",
+ "version": 1,
+ "notes": "Sanity/MUI site, hashed classes. Recipe card is div#recipe-content: 'Ingredients' label, one ul of li rows, method ul of 'Step N' li rows. Serving Amount is a 2/4/6 scaler shown identically on every recipe page (tostadas JSON-LD yield 4, rice 2), so no printed yield. Photo credit is an em 'Photo credit: ...' in the article body on 13 of 85 pages. Articles without a card (3-budget-friendly-recipes, 8-essential-ingredients stir-fry) give no rows.",
+ "ingredients": {
+  "scope": [
+   "#recipe-content"
+  ],
+  "rows": "ul:not(:-soup-contains('Step 1')) li"
+ },
+ "method": {
+  "css": [
+   "#recipe-content ul:-soup-contains('Step 1')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.MuiStack-root a.MuiLink-root[href*='/author']"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [
+    ":has(> em:-soup-contains('Photo credit'))"
+   ],
+   "strip": "^\\s*Photo credit\\s*:\\s*",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "#recipe-content :-soup-contains-own('Total Time:') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#recipe-content :-soup-contains-own('Prep Time:') + *"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "#recipe-content :-soup-contains-own('Cook Time:') + *"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.MuiTypography-category"
+   ]
+  }
+ }
+}

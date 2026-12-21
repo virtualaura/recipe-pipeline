@@ -1,0 +1,91 @@
+{
+ "domain": "creativehomemaking.com",
+ "version": 1,
+ "notes": "Two layouts. WPRM card on about 136 of 614 pages (marker count); the rest are free-form WordPress posts in div.entry-content with an 'Ingredients:' label (p, strong or h2-h4) followed by a ul, a br-split p, or a promo div.code-block then a ul; later sections use labels such as 'For the', 'Glaze', 'Optional Add-ins'. split_br is on for the br paragraphs; it also splits WPRM li spans at source lines, so continuation rejoins lines starting lowercase or punctuation (rows read '4, cups, fresh strawberries'). Author shown only as h4.author-heading 'Written by' (199 of 251 recipe pages on try 300); no WPRM author. Servings and times only in the WPRM card (servings 61 of 251). No image credit seen. try 300: 49 pages without rows (listings such as /recipes/breakfast/, articles such as avocado-toast, a few multi-mix pages with unlabelled h2 + ul).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "split_br": true,
+  "continuation": "^[a-z(,–-]",
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredients', 'For the ', 'Filling', 'Frosting', 'Topping', 'Glaze', 'Crust', 'Drizzle', 'Icing', 'Sauce', 'Dressing', 'Add-ins', 'Add-Ins', 'Optional', 'Streusel', 'Marinade', 'Garnish'):not(:-soup-contains('Key Ingredients', 'Choosing', 'Equipment')) + ul > li, div.entry-content > :is(p,h2,h3,h4):-soup-contains('Ingredients', 'For the ', 'Filling', 'Frosting', 'Topping', 'Glaze', 'Crust', 'Drizzle', 'Icing', 'Sauce', 'Dressing', 'Add-ins', 'Add-Ins', 'Optional', 'Streusel', 'Marinade', 'Garnish'):not(:-soup-contains('Key Ingredients', 'Choosing', 'Equipment')) + div.code-block + ul > li, div.entry-content > :is(h2,h3,h4):-soup-contains('Ingredients'):not(:-soup-contains('Key Ingredients', 'Choosing', 'Equipment')) + p + ul > li, div.entry-content > :is(h2,h3,h4):-soup-contains('Ingredients'):not(:-soup-contains('Key Ingredients', 'Choosing', 'Equipment')) + * + p:has(br), div.entry-content > p:-soup-contains('Ingredients:', 'For the '):not(:has(br)) + p:has(br)",
+  "headings": "div.wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content > p, div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h4.author-heading"
+   ],
+   "strip": "^Written by\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-servings-container span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-time-container:has(span.wprm-recipe-prep_time) div.wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-time-container:has(span.wprm-recipe-cook_time) div.wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-time-container:has(span.wprm-recipe-total_time) div.wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "header.entry-header img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header.entry-header img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

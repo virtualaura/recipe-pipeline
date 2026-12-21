@@ -1,0 +1,65 @@
+{
+ "domain": "evergreenfoods.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. Ingredients are p elements in the rich text block of div.container_column.ingredients; the method is the rich text block of the other div.container_column. Two hero variants repeat the name and the photo in each page. No photo credit marker on 100 of 100 pages; main photo alt empty on 11 of 11 checked pages. Some pages hold all rows in one p separated by br, and group headings are h3 or a bold p.",
+ "ingredients": {
+  "scope": [
+   "div.container_column.ingredients div.rich-text-block"
+  ],
+  "rows": "p",
+  "headings": "h3",
+  "heading_regex": "^[\\s\\u200d]*(For\\s.{1,40}?)\\s*:?\\s*$",
+  "split_br": true,
+  "skip": "^[\\s\\u200d]*$"
+ },
+ "method": {
+  "css": [
+   "div.container_column:not(.ingredients) div.rich-text-block"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading_1.recipe"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h1.paragraph_1.recipe"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-data-field:-soup-contains('Servings')"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.wrapper-cooking-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wrapper_image-recipe.main img.image-fill"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-data-field:not(.w-condition-invisible):-soup-contains('Category')"
+   ],
+   "strip": "^Category\\s*(?:Dietary\\s*)?"
+  }
+ }
+}

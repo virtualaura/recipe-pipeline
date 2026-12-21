@@ -1,0 +1,80 @@
+{
+ "domain": "vitaminplussebastian.com",
+ "version": 1,
+ "notes": "Drupal panels, no JSON-LD on 110 of 110 pages. Ingredients are ul/li in div.field-ingredients (109 pages); group names are h3 inside an outer li with a nested ul (e.g. spiced-maca-cacao-libido-vitality-tea, springtime-salad-with-new-potatoes); 'such as' lines nest the foods as child li, so only leaf li are rows. Method in div.field-directions (108 pages). No author, cook or total time on any page. div.field-recipe-source on 19 pages: 'Book by Author ($price, Publisher, year)', 2 with 'Photo by/credit'. 'This content originally appeared on tasteforlife.com' on 107 pages. /recipes/vegan is a listing.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content > div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photo(?:graph)?s?(?:\\s+credit)?\\s*(?:by|:)\\s*|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains(' by '), div.pane-original-address"
+   ],
+   "strip": "^\\s*This content originally appeared on\\s+|^(?:From\\s+)?.*?\\s+by\\s+|,?\\s*\\(.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^From\\s+|\\s+by\\s+.*$|,?\\s*\\(.*$"
+  }
+ }
+}

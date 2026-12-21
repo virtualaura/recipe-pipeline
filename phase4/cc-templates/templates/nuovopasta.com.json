@@ -1,0 +1,72 @@
+{
+ "domain": "nuovopasta.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 121 of 121 pages. Recipe card: div.recipeDetail; title h1 in div.topArea div.intro; one plain-text div.stats line 'Servings: X | Prep: N mins | Cook: N mins'; photo img.hidden in div.bigImage; ingredients as li in div.bottomArea div.column1 (h3 'Ingredients' then ul); directions in div.column2; div.column3 'Product Used'. No author, image credit or source shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipeDetail div.bottomArea div.column1"
+  ],
+  "rows": "li, span:not(li span)",
+  "headings": "h4, h5, p:has(> strong:only-child)"
+ },
+ "method": {
+  "css": [
+   "div.recipeDetail div.bottomArea div.column2"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipeDetail div.topArea h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeDetail div.bigImage img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeDetail div.bigImage img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeDetail div.topArea div.stats:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*?Servings:\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipeDetail div.topArea div.stats:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipeDetail div.topArea div.stats:-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s*\\|.*$"
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

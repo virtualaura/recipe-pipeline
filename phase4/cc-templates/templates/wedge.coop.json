@@ -1,0 +1,59 @@
+{
+ "domain": "wedge.coop",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD on 218 of 218 pages. div.ingredients_list on 214 pages: p (often several lines split by br), ul li, or a bare div. Other layouts: h4 Ingredients/Preparation followed by p in div.entry-content (2 pages), o-Ingredients__m-TextWrap (1 page), div.left > div.ingredients (1 page). Group headings are lines ending in a colon or starting 'for the'. Method is div.preparation. Title is the hero caption h1; hero photo is the img in section.hero ul.slides.single (absent on 2 of 218). No author or image credit shown on 20 of 20 sampled pages; servings shown on 47 of 218.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients div.ingredients_list",
+   "div.entry-content.basic:not(:has(div.ingredients_list)):has(> h4:-soup-contains('Ingredients'))",
+   "div.entry-content.basic div.o-Ingredients__m-TextWrap",
+   "div.entry-content.basic div.left > div.ingredients"
+  ],
+  "rows": ":scope > p:not(h4:-soup-contains('Preparation') ~ p):not(:has(~ h4:-soup-contains('Ingredients'))), div.ingredients_list li, :scope > div:not(:has(p, li)):not(.share)",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:for|For|FOR) (?:the |THE )?[^:,\\d]{2,40}?|[^:]{2,50}(?=:))\\s*:?\\s*$",
+  "skip": "^\\s*(?:Serves|Makes|Yield)\\b"
+ },
+ "method": {
+  "css": [
+   "div.preparation",
+   "div.entry-content.basic > h4:-soup-contains('Preparation') ~ p",
+   "div.entry-content.basic div.right div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.hero div.caption h1",
+    "ul.slides.single h1",
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+Wedge Community Co-ops$"
+  },
+  "image_url": {
+   "css": [
+    "section.hero ul.slides.single img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe_meta li:-soup-contains('Servings')",
+    "div.entry-content.basic div.left > p:-soup-contains('Servings')",
+    "div.ingredients_list p:-soup-contains('Serves')",
+    "div.ingredients_list p:-soup-contains('Makes')"
+   ],
+   "drop": "^.{60,}$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

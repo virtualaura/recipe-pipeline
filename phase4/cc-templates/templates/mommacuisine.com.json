@@ -1,0 +1,91 @@
+{
+ "domain": "mommacuisine.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe card: h2[itemprop=name], div.ingredients li[itemprop=ingredients], div.instructions; cover photo img[itemprop=image] in the gallery. Blog-style pages carry the recipe in div.item-info under an h3 Ingredients, with p group headings and a meta list (Servings, times, Author). Roundup pages (several recipes, no div.ingredients rows) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients:has(li)",
+   "div.item-info:has(:is(h3, p):-soup-contains('Ingredients') ~ ul ~ :is(h3, p):-soup-contains('Instructions')):not(:has(:is(h3, p):-soup-contains('Ingredients') ~ :is(h3, p):-soup-contains('Ingredients')))"
+  ],
+  "rows": "div.ingredients li, :is(h3, p):-soup-contains('Ingredients') ~ ul:has(~ :is(h3, p):-soup-contains('Instructions')) li",
+  "headings": "div.ingredients p:not(:has(img)):not(:-soup-contains('Ingredients')), div.ingredients h4, :is(h3, p):-soup-contains('Ingredients') ~ p:has(~ :is(h3, p):-soup-contains('Instructions')):not(:has(img))"
+ },
+ "method": {
+  "css": [
+   "div.instructions",
+   "div.item-info"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2[itemprop=name]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image][src*='/recipe_cover/']",
+    "meta[property='og:image'][content*='/recipe_cover/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.item-info li:-soup-contains('Author')"
+   ],
+   "strip": "^\\s*Author\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.item-info li:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.item-info li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.item-info li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.item-info li:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.item-info li:-soup-contains('Cuisine')"
+   ],
+   "strip": "^\\s*Cuisine\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.item-info li:-soup-contains('Course')"
+   ],
+   "strip": "^\\s*Course\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

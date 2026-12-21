@@ -1,0 +1,57 @@
+{
+ "domain": "mjmezza.com.au",
+ "version": 1,
+ "notes": "WordPress theme with Cooked-style classes, no JSON-LD. Several div.cooked-recipe-ingredients per page; the ingredient one holds h3.cooked-heading 'Ingredients', then ul li rows; group headings are p elements ('For the risotto:') among the lists.",
+ "ingredients": {
+  "scope": [
+   "div.content-wrapper:has(h3.cooked-heading)"
+  ],
+  "rows": "h3.cooked-heading ~ ul li, h3.cooked-heading ~ p, div.cooked-recipe-ingredients:has(h3.cooked-heading) ~ ul li, div.cooked-recipe-directions ul li",
+  "headings": "h3.cooked-heading ~ p:-soup-contains(':')"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.about-s-1 h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.inline > li:is(:-soup-contains('YIELD'), :-soup-contains('SERVES'), :-soup-contains('Serves'), :-soup-contains('Yield'), :-soup-contains('Quantity'))",
+    "div.content-wrapper p:is(:-soup-contains('SERVES:'), :-soup-contains('YIELDS:'))"
+   ],
+   "strip": "^\\s*(?:YIELDS?|SERVES|Yields?|Serves|Quantity)\\s*:\\s*",
+   "drop": "^.{40,}$"
+  },
+  "cook_time": {
+   "css": [
+    "ul.inline > li:-soup-contains('COOK TIME')",
+    "div.content-wrapper p:-soup-contains('COOK TIME:')"
+   ],
+   "drop": "^.{40,}$",
+   "strip": "^\\s*COOK TIME\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.inline > li:-soup-contains('PREP TIME')"
+   ],
+   "strip": "^\\s*PREP TIME\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-recipe-ingredients img[class*='wp-image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

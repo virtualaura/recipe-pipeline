@@ -1,0 +1,81 @@
+{
+ "domain": "teatrade.co.uk",
+ "version": 1,
+ "notes": "Static site, no recipe plugin; 118 pages all under /recipes/. Ingredients in div.ingredients-card (id recipe-card on 111 of 118 pages); group headings are strong or h4 children of the card. Meta bar div.recipe-meta-bar holds div.meta-item label/value pairs. Visible author in div.article-meta on 54 of 118 pages; the rest show no author (JSON-LD only). Main photo in div.intro-image-column. No image credit marker on 0 of 118 pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-card"
+  ],
+  "rows": "li",
+  "headings": "div.ingredients-card > strong, div.ingredients-card > h4, div.ingredients-card > p > strong"
+ },
+ "method": {
+  "css": [
+   "div.instructions-card",
+   "div.article-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article-meta a",
+    "div.article-meta"
+   ],
+   "strip": "^By\\s+|\\s*•.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.meta-item:has(> span.meta-label:-soup-contains('Serv')) span.meta-value",
+    "div.meta-item:has(> span.meta-label:-soup-contains('Yield')) span.meta-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.meta-item:has(> span.meta-label:-soup-contains('Prep')) span.meta-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.meta-item:has(> span.meta-label:-soup-contains('Cook')) span.meta-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.meta-item:has(> span.meta-label:-soup-contains('Total')) span.meta-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.intro-image-column img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.intro-image-column img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "domain": "nevira.net",
+ "version": 1,
+ "notes": "Custom Python site (kathymurdoch./nickmurdoch. subdomains), no JSON-LD on 129 of 129 pages. Ingredients are li rows in div.recipeingredients ul; group headings are p elements inside the ul ('For the crepes:'). Times, servings and 'Adapted from:' are plain p elements in div.recipedesc; 'Adapted from:' is present on all 129 pages, often empty. div#header h1 prints the site owner name. img.recipeimage on 129 of 129 pages. No total time on any page.",
+ "ingredients": {
+  "scope": [
+   "div.recipeingredients"
+  ],
+  "rows": "ul > li",
+  "headings": "ul > p"
+ },
+ "method": {
+  "css": [
+   "div.recipetable > div:not(.recipeingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#maincontent h2.recipe"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#header h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipedesc p:-soup-contains('Serves:')"
+   ],
+   "strip": "^\\s*Serves:\\s*",
+   "drop": "^\\s*(?:None|0)?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipedesc p:-soup-contains('Preparation time:')"
+   ],
+   "strip": "^\\s*Preparation time:\\s*",
+   "drop": "^\\s*(?:None|0)?\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipedesc p:-soup-contains('Cooking time:')"
+   ],
+   "strip": "^\\s*Cooking time:\\s*",
+   "drop": "^\\s*(?:None|0)?\\s*$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.recipeimage"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipeimage"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipedesc p:-soup-contains('Adapted from:')"
+   ],
+   "strip": "^\\s*Adapted from:\\s*",
+   "drop": "^\\s*(?:[Oo]wn recipe\\.?)?\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

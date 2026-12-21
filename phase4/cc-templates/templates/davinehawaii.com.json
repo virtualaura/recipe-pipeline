@@ -1,0 +1,85 @@
+{
+ "domain": "davinehawaii.com",
+ "version": 1,
+ "notes": "Elementor recipe pages with a shortcode card: div.recipe-ingredients holds div.recipe-ingredients-group blocks, each an optional h5 and a ul. The h5 is usually a group heading, but on some pages it holds the first ingredient of the block ('2 oz Bourbon', '5 Large Eggs'), so an h5 containing a digit or fraction is taken as a row. Photo is figure.wp-caption img; no figure on 2 of 98 pages, where og:image is the davine-social.jpg share card. Author prints only as the sign-off 'The Passion Fruit Lady' on 2 of 98 pages; Rochelle Anderson elsewhere is JSON-LD only. Photo credit prints on 1 of 98 pages. Yields label is empty on 7 of 98 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul.recipe-ingredients-list li, h5:-soup-contains('0','1','2','3','4','5','6','7','8','9','¼','½','¾','⅓','⅔','⅛')",
+  "headings": "h5:not(:-soup-contains('0','1','2','3','4','5','6','7','8','9','¼','½','¾','⅓','⅔','⅛'))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('The Passion Fruit Lady')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.yield"
+   ],
+   "strip": "^Yields:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-widget__width-auto:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time:\\s*",
+   "drop": "^0*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget__width-auto:-soup-contains('Cook time')"
+   ],
+   "strip": "^Cook time:\\s*",
+   "drop": "^0*$"
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-caption img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-caption img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.elementor-widget-theme-post-content *:-soup-contains('Photos by'):not(:has(*))"
+   ],
+   "strip": "^Photos by\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#breadcrumbs a[href*='recipe_cat']"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "h6:-soup-contains('Recipe by')",
+    "p:-soup-contains('adapted this recipe from my')"
+   ],
+   "strip": "^.*?(?:Recipe by|adapted this recipe from my)\\s*[“\"]?|[”\"].*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

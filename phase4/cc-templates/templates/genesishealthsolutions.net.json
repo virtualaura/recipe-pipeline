@@ -1,0 +1,77 @@
+{
+ "domain": "genesishealthsolutions.net",
+ "version": 1,
+ "notes": "Elementor pages without JSON-LD (0 of 98). Recipe text sits in div.elementor-widget-theme-post-content; the 5 pages under /recipes/all-recipes/ are listings without an ingredient list. Related-post cards in .swiper-slide reuse the featured-image widget, so they are excluded from image_url; 92 of 93 recipe pages have a main featured image. Author is the visible byline, printed in the post content on 93 of 93 recipe pages by try. No image credit or cuisine marker found by count over 98 pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content"
+  ],
+  "rows": ":is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) + ul li:not(:has(ul)), :is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ ul:not(ol ~ ul):not(:is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS')) ~ ul) li:not(:has(ul))",
+  "headings": "li:has(> ul) > :is(strong,b,p), :is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ :is(h2,h3,h4,h5,p):has(+ ul):not(:-soup-contains('Ingredients')):not(:-soup-contains('INGREDIENTS')):not(ol ~ *):not(:-soup-contains('Directions')):not(:-soup-contains('DIRECTIONS')):not(:-soup-contains('Instructions')):not(:-soup-contains('INSTRUCTIONS')), h1:has(~ :is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ :is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))), :is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ h1:has(~ :is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')))"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content ol",
+   "div.elementor-widget-theme-post-content :is(h1,h2,h3,h4,h5,p):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS')) ~ :is(p,ul,h3,h4)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-widget-theme-post-content :is(h1,h2,h3,h4,h5,p):-soup-contains('Dr. Cindy Tanzar')"
+   ],
+   "strip": "^.*?(?=Dr\\. Cindy Tanzar)|(?<=Dr\\. Cindy Tanzar).*$"
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-theme-post-content :is(p,li,h2,h3,h4):is(:-soup-contains('Servings:'),:-soup-contains('Yield:'),:-soup-contains('Makes:'))"
+   ],
+   "strip": "^.*?(?:Servings|Yield|Makes)\\s*:\\s*|\\s*(?:Prep Time|Each serving|\\().*$|,\\s.*$|\\.$"
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-widget-theme-post-content :is(p,li):-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*Cook Time:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget-theme-post-content :is(p,li):-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*Total Time:.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.elementor-widget-theme-post-content :is(p,li):-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?Total Time:\\s*|\\s*Dietary Notes:.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image:not(.swiper-slide *) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:is(:-soup-contains('Adapted from'),:-soup-contains('adapted from'))"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:a recipe that I found on\\s+)?|[,;].*$|\\.\\s.*$|\\.$",
+   "many": true
+  }
+ }
+}

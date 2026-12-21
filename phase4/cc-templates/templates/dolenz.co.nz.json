@@ -1,0 +1,70 @@
+{
+ "domain": "dolenz.co.nz",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD. div.recipe-holder holds div.serves-holder, h2 'Ingredients', div.recipe-rtf (ingredients as li or p), h2 'METHOD', div.recipe-rtf (method). Title in h2.h2-heading inside div.product-details-holder. Photo img.recipe-image (319 of 319 pages). Some ingredient lists are one p with <br> lines and 'Base:' / 'For the base' heading lines (fruit-salad-cheesecake); others use p>strong headings. Method h2 is 'METHOD' or 'Method'. Author ('Recipe by X') and prep/cook times appear only in the intro p.paragraph-lg (author on 6 of 319 pages, 'Prep' on 36). No image credit on any page; div.serves-holder is empty 'Serves' on some pages (15 of 149 in try).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-holder h2:-soup-contains('ngredient') + div.recipe-rtf",
+   "div.recipe-holder div.recipe-rtf:first-of-type"
+  ],
+  "rows": "li, p:not(li p)",
+  "headings": "h3, h4, h5, h6, p:has(> strong:only-child), p:has(> b:only-child)",
+  "skip": "^\\s*$",
+  "split_br": true,
+  "heading_regex": "^(For (?:the )?[A-Za-z][A-Za-z &',-]{1,40}?|[A-Za-z][A-Za-z &',-]{1,40}?(?=\\s*:))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-holder h2:is(:-soup-contains('ethod'), :-soup-contains('ETHOD')) + div.recipe-rtf",
+   "div.recipe-holder > h2 ~ h2 + div.recipe-rtf"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.product-details-holder h2"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.serves-holder"
+   ],
+   "strip": "^\\s*Serves\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "div.product-details-holder p:-soup-contains('ecipe by')"
+   ],
+   "strip": "^.*?[Rr]ecipe by\\s+|(?:\\s+for\\s+.*|\\s*[.,;].*)$"
+  },
+  "prep_time": {
+   "css": [
+    "div.product-details-holder p:-soup-contains('Prep')"
+   ],
+   "strip": "(?i)^.*?prep(?:aration)?\\s*time\\s*:?\\s*|\\s*[,.]\\s*(?:cook|total).*$|\\.\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.product-details-holder p:is(:-soup-contains('Cook time'), :-soup-contains('Cook Time'))"
+   ],
+   "strip": "(?i)^.*?cook(?:ing)?\\s*time\\s*:?\\s*|\\s*[,.]\\s*(?:prep|total).*$|\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

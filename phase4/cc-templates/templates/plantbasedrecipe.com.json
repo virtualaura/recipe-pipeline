@@ -1,0 +1,95 @@
+{
+ "domain": "plantbasedrecipe.com",
+ "version": 1,
+ "notes": "plantbasedrecipe.com: two layouts on 141 pages. WP Recipe Maker card on 121 pages (li.wprm-recipe-ingredient; group names .wprm-recipe-group-name on 47). A newer static layout on 11 pages (h1.recipe-hero__title, div.ingredients with div.ingredients__group-title on 6, span.ingredients__text rows, p.recipe-hero__byline 'By ...', div.recipe-meta spans 'Prep 25 min', 'Cook 20 min', '4 Servings', photo in div.recipe-hero__photo). 9 pages are articles with no recipe card. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.recipe-card div.ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, span.ingredients__text",
+  "headings": ".wprm-recipe-group-name, div.ingredients__group-title"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.recipe-card ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.recipe-hero__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "p.recipe-hero__byline"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div.recipe-hero div.recipe-meta > span:-soup-contains('Serving')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time",
+    "div.recipe-hero div.recipe-meta > span:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s+",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time",
+    "div.recipe-hero div.recipe-meta > span:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook\\s+",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.recipe-hero__photo img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.recipe-hero__photo img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

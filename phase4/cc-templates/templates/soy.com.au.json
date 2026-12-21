@@ -1,0 +1,66 @@
+{
+ "domain": "soy.com.au",
+ "version": 1,
+ "notes": "Vitasoy WordPress theme, no JSON-LD. Title in div.heading-control h2; ingredients are p elements in div.recipe-ingredients, group headings are p rows ending with a colon ('Base:'); method in div.recipe-method; times and servings in a dl of dt/dd pairs in div.post-top (servings on 100 of 110 recipe pages; no dl on tuna-pastitsie); footnote rows starting with '*' are skipped; author in div.author 'Recipe by X'; photo in img.visible-print-block.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "p",
+  "heading_regex": "^\\s*([^:]{1,60}):\\s*$",
+  "skip": "^\\s*\\*+\\s*(Other|Note|Any|You|Can|Use|Or)\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post-top div.heading-control h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-top div.author"
+   ],
+   "strip": "^\\s*Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.post-top dl dt:-soup-contains('servings') + dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.post-top dl dt:-soup-contains('prep') + dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.post-top dl dt:-soup-contains('cooking') + dd"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-top div.image img.visible-print-block"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-top div.category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

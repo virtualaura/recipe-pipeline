@@ -1,0 +1,35 @@
+{
+ "domain": "noom.com",
+ "version": 1,
+ "notes": "Weight-loss blog, Divi theme; no JSON-LD on 72 of 72 pages. 9 of 72 pages carry an 'Ingredients' heading followed by a ul; 5 of those are roundups with several recipes (one 'Ingredients:' paragraph per recipe) and are excluded by the scope so no merged list is emitted. 4 single-recipe pages give rows. No group headings, servings or image credit seen on the 4 pages. Author from div.author-wrapper; image from og:image (hero photo).",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_post_content:not(:has(:is(h2,h3,h4,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,p):-soup-contains('Ingredients')))"
+  ],
+  "rows": ":is(h2,h3,h4,p):-soup-contains('Ingredients') + ul > li"
+ },
+ "method": {
+  "css": [
+   ":is(h2,h3,h4,p):is(:-soup-contains('Instructions'),:-soup-contains('Directions')) + :is(ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-wrapper",
+    "div.post-byline p.post-byline__meta-line a[href*='/author/']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

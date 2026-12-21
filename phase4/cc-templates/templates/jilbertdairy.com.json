@@ -1,0 +1,60 @@
+{
+ "domain": "jilbertdairy.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (dfadairybrands), no JSON-LD on 109 of 109 pages. Two div.recipe-info-block per page: h4 'Ingredients' and h4 'How to'. Ingredient rows are li in ul (group heading = p before a ul), or p with br lines (group heading = line ending in ':'), or one p per row. Name in div.recipe-title-block h2; times and servings in span.prep-name + span. Photo div.recipe-image img on 109 of 109. No author or photo credit: 'author', 'Recipe by', 'Photo' on 0 of 109 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(+ ul)",
+  "split_br": true,
+  "heading_regex": "^((?:For )?[A-Z][^0-9:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-title-block span.prep-name:-soup-contains('Serves') + *",
+    "div.recipe-title-block :has(> span.prep-name:-soup-contains('Serves'))"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-title-block span.prep-name:-soup-contains('Prep') + *"
+   ],
+   "drop": "^(?:N/?A|0+\\s*min\\w*|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-title-block span.prep-name:-soup-contains('Cook') + *"
+   ],
+   "drop": "^(?:N/?A|0+\\s*min\\w*|-+)$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

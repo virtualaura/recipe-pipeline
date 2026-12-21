@@ -1,0 +1,91 @@
+{
+ "domain": "lindseyeatsla.com",
+ "version": 1,
+ "notes": "lindseyeatsla.com: 175 pages. WPRM card (li.wprm-recipe-ingredient) on 169; WPRM group headings on 61; 5 old 2019-era posts have no card and print the recipe as a <strong>Ingredients</strong> paragraph, sub-heading paragraphs and ul lists, then a Directions paragraph (second scope); 1 page (baked-nashville-style-chicken-tenders) has no recipe. try on 175: 173 with rows, 2 none. Author: WPRM author span, else p.entry-author ('By Lindsey Baruch') on the old posts. Course and cuisine spans absent on all 175; category from p.entry-category. Times from WPRM block containers, '0 minutes' dropped. Image: WPRM card image, og:image on old posts. No image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content:has(> p:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p:-soup-contains('Ingredients') ~ :is(ul, ol):not(p:-soup-contains('Directions') ~ *) > li",
+  "headings": ".wprm-recipe-group-name, p:-soup-contains('Ingredients') ~ p:not(:-soup-contains('Directions')):not(p:-soup-contains('Directions') ~ *)",
+  "row_strip": "^▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content p:-soup-contains('Directions') ~ :is(p, ol, ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "p.entry-author"
+   ],
+   "strip": "^By:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-prep_time)"
+   ],
+   "strip": "^Prep:\\s*",
+   "drop": "^0 minutes"
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-cook_time)"
+   ],
+   "strip": "^Cook:\\s*",
+   "drop": "^0 minutes"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-total_time)"
+   ],
+   "strip": "^Total:\\s*",
+   "drop": "^0 minutes"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "p.entry-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

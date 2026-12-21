@@ -1,0 +1,80 @@
+{
+ "domain": "ketofocus.com",
+ "version": 4,
+ "notes": "Custom theme. Recipe card div#recipe-card; each ingredient section is its own div.row.py-3 with an h2 heading ('Ingredients' or a group name) and ul li rows (enchiladas: 3 sections, 19 rows). Method in div.e-instructions. Hero carousel img src/srcset are lazy-load GIF placeholders, so image_url comes from og:image. Author line 'By Annie Lampella, Pharm.D.' above the carousel.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-card"
+  ],
+  "rows": "div.row.py-3 ul li",
+  "headings": "div.row.py-3 h2"
+ },
+ "method": {
+  "css": [
+   "div#recipe-card div.e-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article#prints h1",
+    "h2.recipe-card-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article#prints div.d-flex.align-items-center.mb-4 a",
+    "h3.author-bio-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span#kf-servings-meta"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-card-meta span.recipe-card-meta-item:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-card-meta span.recipe-card-meta-item:-soup-contains('Cook')",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook\\s*",
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-card-meta span.recipe-card-meta-total"
+   ],
+   "strip": "^Total\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "p#breadcrumbs a[href*='/recipes/keto-']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.carousel-item.active img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

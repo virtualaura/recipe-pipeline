@@ -1,0 +1,65 @@
+{
+ "domain": "diabeteshealth.co.in",
+ "version": 1,
+ "notes": "WordPress magazine theme, free-form post body in div.entry-content; no JSON-LD and no recipe plugin on 143 of 143 pages; no recipe photo (no og:image, no wp-post-image, no figure) on 143 of 143 pages. Ingredients follow an 'Ingredients' p/h3/h5 line as p rows (often prefixed '. ') or ul > li rows, and end at a 'Method' or 'Nutritive value' line.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(p,h2,h3,h4,h5,h6,strong):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ p:not(:is(p,h2,h3,h4,h5,h6,div):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('Procedure'),:-soup-contains('Nutritive'),:-soup-contains('Nutrition'),:-soup-contains('NUTRITI'))):not(:is(p,h2,h3,h4,h5,h6,div):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('Procedure'),:-soup-contains('Nutritive'),:-soup-contains('Nutrition'),:-soup-contains('NUTRITI')) ~ *), :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ :is(ul,ol):not(:is(p,h2,h3,h4,h5,h6,div):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('Procedure'),:-soup-contains('Nutritive'),:-soup-contains('Nutrition'),:-soup-contains('NUTRITI')) ~ *) > li",
+  "skip": "^\\s*(?:\\d+\\.\\s|Step\\s*\\d|(?:Energy|Calories|Protein|Fat|Carbohydrates?|Fib(?:re|er)|Sodium|Iron|Calcium)\\s*:|\\s*$)",
+  "row_strip": "^[\\s.\\-•·*]+"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('Procedure')) ~ :is(p,ol,ul)",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.p-ttl"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header#post-header span.author-name",
+    "span.author-name"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Makes')",
+    "div.entry-content p:-soup-contains('Serves')",
+    "div.entry-content p:-soup-contains('Serving size')"
+   ],
+   "strip": "(?s)^.*?(?:Makes|Serves|Serving size)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Preparation time'),:-soup-contains('Preparation Time'))"
+   ],
+   "strip": "(?is)^.*?Preparation time\\s*:?\\s*|\\s*(?:Cooking time|Makes|Serves|Serving).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Cooking time'),:-soup-contains('Cooking Time'))"
+   ],
+   "strip": "(?is)^.*?Cooking time\\s*:?\\s*|\\s*(?:Makes|Serves|Serving).*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

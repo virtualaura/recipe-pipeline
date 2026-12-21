@@ -1,0 +1,55 @@
+{
+ "domain": "surlatable.com",
+ "version": 1,
+ "notes": "244 recipe pages, one Chakra/Tailwind layout, no listing pages. Ingredients sit in div[data-testid=recipe-ingredients] inside a div[class*='[&_li]:mb-2']: either ul/li rows, or one block of <br>-separated lines with strong group headings ('Romesco sauce:'), or (crab-cakes page) one div per line. The header (printed twice, figcaption and section) holds h1 title and an optional '> h3' author line 'By ...'; 242 of 244 pages have it; the first h3 inside the header on pages without an author is the 'Share' popover, so the selector is header > h3. Hero photo img#recipe-hero-image on 244 of 244. Servings filled on 229 of 244. Book notices: 16 pages print 'Reprinted with permission of ...' in the author line, 3 pages print 'Reprinted from <title>' in the procedure. 'Photo by' appears in description prose on 3 pages only; image_credit left unset.",
+ "ingredients": {
+  "scope": [
+   "div[data-testid=recipe-ingredients]"
+  ],
+  "rows": "div[class*='[&_li]:mb-2'] li, div[class*='[&_li]:mb-2']:not(:has(li)):not(:has(div)), div[class*='[&_li]:mb-2']:not(:has(li)):has(div) > *",
+  "split_br": true,
+  "heading_regex": "^([^:]{2,50}):$"
+ },
+ "method": {
+  "css": [
+   "div[data-testid=recipe-procedure]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[id^=recipe-title-]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header[data-testid=wrapper-recipe-header] > h3"
+   ],
+   "strip": "^By\\s+"
+  },
+  "recipe_book": {
+   "css": [
+    "div[data-testid=recipe-procedure] *:-soup-contains('eprinted from'):not(:has(*:-soup-contains('eprinted from')))",
+    "header[data-testid=wrapper-recipe-header] > h3:-soup-contains('eprinted')"
+   ],
+   "strip": "^By\\s+|^[\\s\\S]*?[Rr]eprinted (?:with permission )?from\\s*(?:the book\\s*)?|\\s*(?::\\s|\\.\\s|\\.$|,|\\s+by\\s|\\(|Copyright|©)[\\s\\S]*$"
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=recipe-ingredients] div.flex.flex-row.gap-2 p:not(:-soup-contains('Yield'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img#recipe-hero-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img#recipe-hero-image"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

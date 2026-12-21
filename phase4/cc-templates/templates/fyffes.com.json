@@ -1,0 +1,72 @@
+{
+ "domain": "fyffes.com",
+ "version": 1,
+ "notes": "WordPress custom theme. 103 of 103 pages carry div.recipes-content__ingredients and div.recipes-content__method, with one ul and li rows; no h3, strong or br in the ingredient block on 103 of 103 pages. Group headings are li rows ('*** For the sponge', 'FOR THE CURRY', 'SOCCA:'). 'Recipe by' and 'written by' on 0 of 103 pages; 'Photo by', 'Photography' and 'Credit' on 0 of 103 pages. Origin is printed in div.news-header__description on 6 pages (Donal Skehan 5, Two Chimps Coffee 1).",
+ "ingredients": {
+  "scope": [
+   "div.recipes-content__ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*(?:\\*+\\s*)?((?:For|FOR)\\s[^:]*?|[A-Z][A-Z &'/-]{3,}|[A-Z][^:,\\d]{2,40}(?=:))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipes-content__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.news-header__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.news-header img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.news-header img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.news-header__serves"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "p.news-header__time"
+   ],
+   "strip": "\\s*\\|\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "section.news-header a.card__news__category__link"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.news-header__description p:-soup-contains('Donal Skehan')",
+    "div.news-header__description p:-soup-contains('teamed up with')"
+   ],
+   "strip": "^.*?(?=Donal Skehan|Two Chimps Coffee)|(?<=Donal Skehan).*$|(?<=Two Chimps Coffee).*$",
+   "many": true
+  }
+ }
+}

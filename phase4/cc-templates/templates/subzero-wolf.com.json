@@ -1,0 +1,60 @@
+{
+ "domain": "subzero-wolf.com",
+ "version": 1,
+ "notes": "Sitecore manufacturer pages (au./ca. mirrors), no JSON-LD. Recipe card: left column div.col-xs-12.col-md-4 with Yield/Cook Time section and div.prep-list holding h6.ingredient-heading plus span.ingredient-copy rows separated by br; right column div.col-xs-12.col-md-8 holds Preparation Method. Name in h2.h1.recipename-for-print.",
+ "ingredients": {
+  "scope": [
+   "div.prep-list"
+  ],
+  "rows": "span.ingredient-copy",
+  "headings": "h6.ingredient-heading",
+  "heading_regex": "^([A-Z][^:\\d]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.col-xs-12.col-md-8"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.h1.recipename-for-print"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.col-xs-12.col-md-4 .grey-backgr-column__column-section:not(.prep-list)"
+   ],
+   "strip": "^.*?Yield:\\s*|\\s*Cook Time:.*$|\\s*Prep Time:.*$|\\s*Total Time:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.col-xs-12.col-md-4 .grey-backgr-column__column-section:not(.prep-list):-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*(?:Prep|Total) Time:.*$"
+  },
+  "image_url": {
+   "css": [
+    "img.img-responsive[src*='recipes']",
+    "img.img-responsive[src*='/media/']:not(.image--nav__img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.img-responsive[src*='recipes']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

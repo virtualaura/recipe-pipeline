@@ -1,0 +1,70 @@
+{
+ "domain": "treasurecavecheese.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 134 of 134 pages. Recipe card: div.ingredients-directions-container with div.ingredients (ul li rows, optional p > strong group headings such as 'For dip:') and div.directions ol li. Name in h2.headline inside div.recipe-description; author as 'By: ...' paragraph in div.body-copy on 67 of 134 pages (count 'By:'). Prep/Total/Serving as dl dt/dd in div.recipe-summary; no cook time shown. Hero image is the img in div.recipe-overview (saputo.canto.com).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-directions-container div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "div.ingredients > p:has(strong), div.ingredients > h4"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-directions-container div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-description h2.headline",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-description div.body-copy p:-soup-contains('By:')"
+   ],
+   "strip": "^\\s*By:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-summary dl:has(dt:-soup-contains('Serving')) dd"
+   ],
+   "drop": "^\\s*-*\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary dl:has(dt:-soup-contains('Prep')) dd"
+   ],
+   "drop": "^\\s*-*\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-summary dl:has(dt:-soup-contains('Total')) dd"
+   ],
+   "drop": "^\\s*-*\\s*$"
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-overview > img",
+    "div.recipe-overview img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-overview img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

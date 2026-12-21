@@ -1,0 +1,86 @@
+{
+ "domain": "mocktails.fyi",
+ "version": 1,
+ "notes": "Custom site, 103 saved pages: 90 recipe pages (div.recipe-card-ingredients, ul.recipe-ingredients-list) and 13 pages without a recipe card (/drinks/ guides, /recipes/<spirit>/ listings, blog posts), which give no rows. One flat ingredient list on all 90 pages, no group headings. 54 of 90 pages end in a garnish row, li.recipe-ingredient-garnish, with a span badge 'Garnish' stripped by row_strip. Recipe photo is a CSS background-image on section.recipe-hero, filled 90 of 90. No byline on 90 of 90 pages: the 'Mocktails' navbar brand is site navigation and author appears only in JSON-LD. No visible photo credit, no 'Recipe from' or 'Adapted from' on 103 of 103 pages. Times exist only in JSON-LD. JSON-LD recipeCuisine reads 'Non-Alcoholic' on the page read (french-75), which is not a cuisine, so recipe_cuisine is declared absent. The 'Make your own substitute' callout sits outside the ingredient list and is not captured.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients"
+  ],
+  "rows": "ul.recipe-ingredients-list > li",
+  "row_strip": "^Garnish:?\\s+"
+ },
+ "method": {
+  "css": [
+   "div.recipe-card-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-hero-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-hero[style*='/public/images/recipes/']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*url\\(['\"]?|['\"]?\\).*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-hero-meta > span:first-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^PT0+[MHS]?$"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.recipe-hero ol.recipe-hero-breadcrumb > li:nth-child(3)"
+   ]
+  }
+ }
+}

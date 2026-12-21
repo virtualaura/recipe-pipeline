@@ -1,0 +1,58 @@
+{
+ "domain": "simply7snacks.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 106 of 106 pages. Ingredients are li in div.recipe-ingredients ul; group headings are span children of the ul. Photo is the background-image of div.banner on 106 of 106 pages. Author is printed only as 'Recipe by ...' in div.directions on 32 of 106 pages. Serves is absent on 11 of 106 pages. The method selector leaves out the attribution line because 'My Cape Cod Kitchen' raised a false cod flag.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul.dotted_list > li",
+  "headings": "ul.dotted_list > span"
+ },
+ "method": {
+  "css": [
+   "div.directions > *:not(.chip-kind):not(:has(em:-soup-contains('Recipe by')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.directions em:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.general-info p.section-title:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.general-info p.section-title:-soup-contains('Cooking')"
+   ],
+   "strip": "^Cooking\\s+Time:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.banner[style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\([\"']?|[\"']?\\).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "domain": "vonjanuarbisdezember.com",
+ "version": 1,
+ "notes": "WordPress Cuisine theme, no JSON-LD. The recipe card div.cuisine-recipe-card holds only date, author and an empty nutrition block; ingredients and method sit in the post body div.page-content: h2 'Zutaten ...', group headings as p > strong ('Für den Teig:'), ul lists, then h2 'Zubereitung' with ol steps. Equipment lists ('Küchenhelfer') follow p > strong headings and are skipped.",
+ "ingredients": {
+  "scope": [
+   "div.page-content"
+  ],
+  "rows": "h2:-soup-contains('Zutaten', 'Zuaten') ~ ul:not(h2:-soup-contains('Zubereitung') ~ ul):not(ol ~ ul) > li, :scope:not(:has(> h2:-soup-contains('Zutaten', 'Zuaten'))) > ul:not(ol ~ ul) > li",
+  "headings": "h2:-soup-contains('Zutaten', 'Zuaten') ~ p:not(h2:-soup-contains('Zubereitung') ~ p):not(ol ~ p) > strong, :scope:not(:has(> h2:-soup-contains('Zutaten', 'Zuaten'))) > p:has(+ ul):not(ol ~ p)",
+  "skip_groups": "(?i)küchenhelfer|zubehör|equipment|utensil"
+ },
+ "method": {
+  "css": [
+   "div.page-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-post-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.page-content > h2:-soup-contains('Zutaten', 'Zuaten')"
+   ],
+   "strip": "^Zut?aten\\s*(?:für)?\\s*|:\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-type-image img.single-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.post-type-image img.single-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

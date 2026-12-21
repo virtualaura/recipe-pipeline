@@ -1,0 +1,79 @@
+{
+ "domain": "diredonna.it",
+ "version": 1,
+ "notes": "120 saved pages. 110 /ricetta/ pages carry the list in div#info-ricetta ul > li (no group headings seen). 1 page (riso allo zafferano) has a p 'INGREDIENTI' + ul in the body; 1 robadadonne-syndicated page (carbonara) uses article.rv2-card with span.rv2-ing__name and rv2-chip servings/times; 1 post page (pancake) has p 'Ingredienti' + ul. Byline is span.article--author__link in the header (a.article--author__link on post pages); h5.article-author is a sidebar name, not the byline. Featured photo is figure.p-single-image__featured_image img; no caption on it. Servings and times only on the rv2-card page (1 of 120). No source or book notices seen. 7 pages give no rows: 6 home/listing/news pages and 1 video page (pasta frolla).",
+ "ingredients": {
+  "scope": [
+   "div.single--container",
+   "div.post__container"
+  ],
+  "rows": "div#info-ricetta li, p:is(:-soup-contains('INGREDIENTI'), :-soup-contains('Ingredienti')) + ul > li, p:-soup-contains('INGREDIENTI') + p, article.rv2-card span.rv2-ing__name",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.single--container",
+   "div.post__container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article--title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.single__info span.article--author__link",
+    "div.article--author span.article--author__link",
+    "article.p-single-header a.article--author__link"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.rv2-chip:-soup-contains('Dosi')"
+   ],
+   "strip": "^\\s*Dosi\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.rv2-chip:-soup-contains('Preparazione')"
+   ],
+   "strip": "^\\s*Preparazione\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.rv2-chip:-soup-contains('Cottura')"
+   ],
+   "strip": "^\\s*Cottura\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.p-single-image__featured_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.p-single-image__featured_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "figure.p-single-image__featured_image figcaption"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "paysannesvaudoises.ch",
+ "version": 1,
+ "notes": "Custom WordPress recipe layout (div.single_recipe), 67 pages, all recipes. Ingredients in div.single_recipe__ingredients as li rows; div.single_recipe__ingredients_group_title headings on 18 of 67 pages. Prep, cook and servings in div.single_recipe__line_data (Portions on 61 of 67, Cuisson on 45 of 67). Photo lazy-loaded with data-src on 67 of 67; og:image as fallback. No author, no photo credit on any of 67 pages ('Photo' only in a menu link). The ingredient aside is the last block before the footer, whose address line '1543 Grandcour' trips the end check on all pages.",
+ "ingredients": {
+  "scope": [
+   "div.single_recipe__ingredients"
+  ],
+  "rows": "li",
+  "headings": "div.single_recipe__ingredients_group_title"
+ },
+ "method": {
+  "css": [
+   "div.single_recipe__instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.single_recipe__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single_recipe__image img[data-src]",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.single_recipe__line_data:-soup-contains('Portions')"
+   ],
+   "strip": "^Portions\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.single_recipe__line_data:-soup-contains('Préparation')"
+   ],
+   "strip": "^Préparation\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.single_recipe__line_data:-soup-contains('Cuisson')"
+   ],
+   "strip": "^Cuisson\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

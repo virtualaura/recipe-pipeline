@@ -1,0 +1,65 @@
+{
+ "domain": "baahillfarm.co.uk",
+ "version": 1,
+ "notes": "WordPress Ashe theme + Elementor pages, no JSON-LD (51 of 51). Ingredients are one ul in an elementor text-editor widget under an h2 'Ingredients'; method is an ol in another text-editor widget. Related-recipe lists are ul of links in a text-editor widget, excluded by :not(:has(li a)) (seen on moroccan-lamb-filo-pie, cheese-bacon-muffins). No ingredient group headings on 51 of 51 pages. Meta lines are p > strong labels: Serves (48) or Makes (2), none on garlic-herb-butter; Preparation; Cooking or Baking. No visible author, photo credit, recipe source or book on 51 of 51 pages; hero photo is div.post-media img.wp-post-image (51 of 51).",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-text-editor:has(ul):not(:has(li a)) div.elementor-widget-container"
+  ],
+  "rows": "ul > li",
+  "headings": "p:not(:empty), h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-text-editor:has(ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-media img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:has(strong:is(:-soup-contains('Serves'), :-soup-contains('Makes')))"
+   ],
+   "strip": "^(?:Serves|Makes)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p:has(strong:-soup-contains('Preparation'))"
+   ],
+   "strip": "^Preparation\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "p:has(strong:is(:-soup-contains('Cooking'), :-soup-contains('Baking')))"
+   ],
+   "strip": "^(?:Cooking|Baking)\\s*:\\s*"
+  }
+ }
+}

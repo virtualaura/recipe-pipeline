@@ -1,0 +1,71 @@
+{
+ "domain": "morrisons.com",
+ "version": 3,
+ "notes": "groceries.morrisons.com recipe pages (hashed CSS-module classes, matched by class prefix). Ingredients are li rows in the box with h2 'Ingredients', one flat list, no group headings (102 pages contain 'For the ' but only in method text). Times and servings sit in small section boxes ('15 mins Cooking time', '4 Servings'). Byline 'By Morrisons' on every sampled page. '/ingredients' URLs (about 243 of 2169 pages, title 'The online supermarket') are 'Shop for ingredients' views: same ingredient list, h1 'Shop for ingredients', recipe name in the breadcrumb, no recipe photo (image empty on 18 of 150 try pages). No image credits seen.",
+ "ingredients": {
+  "scope": [
+   "[class*='_box_']:has(h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "[class*='_box_']:has(h2:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "ul[class*='_breadcrumb-list']:has(h1:-soup-contains('Shop for ingredients')) > li:nth-last-of-type(2)",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ":-soup-contains('By '):not(:has(:-soup-contains('By '))):not(script):not(li)"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "section[class*='_box_']:not(:has(section)):-soup-contains('Servings')",
+    "div:-soup-contains('kcal/serving'):not(:has(div)) > span:-soup-contains('Serves'):not(:has(*))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section[class*='_box_']:not(:has(section)):-soup-contains('Prep time')"
+   ],
+   "strip": "\\s*Prep time$"
+  },
+  "cook_time": {
+   "css": [
+    "section[class*='_box_']:not(:has(section)):-soup-contains('Cooking time')"
+   ],
+   "strip": "\\s*Cooking time$"
+  },
+  "total_time": {
+   "css": [
+    "section[class*='_box_']:not(:has(section)):-soup-contains('Total time')"
+   ],
+   "strip": "\\s*Total time$"
+  },
+  "image_url": {
+   "css": [
+    "picture img[src*='ctfassets']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "picture img[src*='ctfassets'][alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

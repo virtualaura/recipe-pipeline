@@ -1,0 +1,74 @@
+{
+ "domain": "astrobytech.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 70 of 70 pages. Ingredients are li in div.list-ingredients; group headings are li ending in ':' (e.g. 'For crumble topping:' on apple-cinnamon-muffins). p.entry-meta holds 'Serving Size | Prep Time | Cook Time | category'; 2 of 70 pages have only an unlabelled time and category (gruau-prepare-la-veille). Author line p.entry-meta-author 'By ...' on 16 of 70 pages. img.image-main photo on 70 of 70 pages. No image credit printed (no 'Photo' on 70 of 70).",
+ "ingredients": {
+  "scope": [
+   "div.list-ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^((?:For|Pour)\\b[^:]{0,60}|[^:\\d]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.list-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.entry-meta-author"
+   ],
+   "strip": "^By\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.entry-meta:-soup-contains('Serving Size:')"
+   ],
+   "strip": "^.*?Serving Size:\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "p.entry-meta:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "p.entry-meta:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*\\|.*$"
+  },
+  "image_url": {
+   "css": [
+    "img.image-main"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.image-main"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.entry-meta"
+   ],
+   "strip": "^.*\\|\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

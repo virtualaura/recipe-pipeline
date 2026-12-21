@@ -1,0 +1,46 @@
+{
+ "domain": "ottawacancer.ca",
+ "version": 1,
+ "notes": "Divi theme, no JSON-LD. Recipe text is free paragraphs inside div.et_pb_post_content_0_tb_body: intro, 'Serves:', an 'Ingredients' heading (p or h2/h6), rows as p or ul li, then 'Directions'. 58 pages, all recipes; no JSON-LD; no body recipe img (og:image only); servings printed on 52 of 58; no author or image credit on inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_post_content_0_tb_body"
+  ],
+  "rows": ":is(p,h1,h2,h3,h4,h5,h6,div):-soup-contains('Ingredient') ~ p:not(:is(p,h1,h2,h3,h4,h5,h6,div):-soup-contains('Direction', 'Method', 'Instructions', 'Watch the Video') ~ *), :is(p,h1,h2,h3,h4,h5,h6,div):-soup-contains('Ingredient') ~ ul:not(:is(p,h1,h2,h3,h4,h5,h6,div):-soup-contains('Direction', 'Method', 'Instructions', 'Watch the Video') ~ *) > li",
+  "split_br": true,
+  "heading_regex": "^([^\\d½¼¾⅓⅔]{0,40}Ingredients?)\\s*:?$",
+  "skip": "^\\s*(?:(?:Directions|Method|Instructions)\\s*:?)?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_post_content_0_tb_body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.et_pb_module_heading"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_post_content_0_tb_body p:-soup-contains('Serves', 'Yield', 'Makes')"
+   ],
+   "strip": "^(?:Serves|Yield|Makes)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

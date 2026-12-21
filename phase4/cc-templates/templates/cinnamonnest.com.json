@@ -1,0 +1,69 @@
+{
+ "domain": "cinnamonnest.com",
+ "version": 1,
+ "notes": "Custom platform. Recipe card is section#recipe: ingredient rows are span[id^=ingredient-content] (numbered 01.. per group), group headings are h4 inside the card, method rows are [id^=instruction-content]. An intro list ul#paragraph-5 in the article repeats ingredient names with prose and is not used. Author in div.meta strong and meta article:author. Hero image is the first figure img in article.article; og:image matches it.",
+ "ingredients": {
+  "scope": [
+   "section#recipe"
+  ],
+  "rows": "span[id^='ingredient-content']",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "section#recipe [id^='instruction-content']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.landing__title",
+    "section#recipe h2.recipe__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.meta__content strong",
+    "meta[property='article:author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.recipe__highlight:-soup-contains('Serving')",
+    "*:has(> :-soup-contains-own('Yield')) span.recipe__highlight"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section#recipe div.recipe__times-item:-soup-contains('Prep duration') span.recipe__highlight"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section#recipe div.recipe__times-item:-soup-contains('Cooking duration') span.recipe__highlight"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section#recipe div.recipe__times-item:-soup-contains('Total duration') span.recipe__highlight"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "article.article > figure img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.article > figure img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

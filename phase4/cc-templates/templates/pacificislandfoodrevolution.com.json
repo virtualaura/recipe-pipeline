@@ -1,0 +1,63 @@
+{
+ "domain": "pacificislandfoodrevolution.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD (0 of 161 pages). Recipe in div.displaying-blog-article: h2.RecipeTitle, hero photo in div.first div.bpe_image, cook avatar in span.circularwrap. Ingredients are <p> blocks with <br> lines after an h3/h4 'INGREDIENTS' heading; 150 of 161 pages put them in div.thirdsCol.first beside a div.twoThirds METHOD column, 8 pages inline before an h3 METHOD, 3 pages use h4 'Ingredients:' / 'Method:'. Group names are the first line of each <p> (sometimes <strong>). Cook names show only in the title and in p.blog-categories tag links; no servings or times.",
+ "ingredients": {
+  "scope": [
+   "div.displaying-blog-article"
+  ],
+  "rows": ":is(h3,h4):-soup-contains('NGREDIENTS','ngredients') ~ p:not(:is(h3,h4):-soup-contains('ETHOD','ethod') ~ p)",
+  "split_br": true,
+  "heading_regex": "^\\s*\\(?([A-Za-z][^():]{0,40}?)\\s*(?::|\\))\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.displaying-blog-article ol",
+   "div.displaying-blog-article div.twoThirds"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.RecipeTitle"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.blog-categories a[href*='category=']:not([href*='_Recipes'])"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.displaying-blog-article div.first div.bpe_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

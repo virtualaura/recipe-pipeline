@@ -1,0 +1,85 @@
+{
+ "domain": "livingdiabetes.com",
+ "version": 1,
+ "notes": "WordPress (GeneratePress) article pages, no recipe plugin, no JSON-LD on 52 of 52 pages. Ingredients are the ul right after h2#ingredients (with or without an ld-ad-wrap div between) on 48 of 52; no group headings found between h2#ingredients and the next h2 on probed pages. 4 pages are listicle articles with no h2#ingredients and give no rows. The featured image is a shared placeholder (post_1239_meal_planning, alt 'Illustration for Meal Planning Basics') on 24 of 52 pages; it is excluded, and a figure image in the entry content is preferred where present. Author is printed only as 'Written by the Living Diabetes Editorial Team' in aside.ld-medical-review on 52 of 52. Servings and times appear on some layouts as label/value divs or 'Serves: 4' list items.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2#ingredients + div.ld-ad-wrap + ul > li, h2#ingredients + ul > li",
+  "row_strip": "^\\s*☐\\s*"
+ },
+ "method": {
+  "css": [
+   ":is(h2#how-to-make-it, h2#instructions) + :is(ul, ol, div:not(.ld-ad-wrap)), :is(h2#how-to-make-it, h2#instructions) + div.ld-ad-wrap + :is(ul, ol, div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content figure img",
+    "div.featured-image img:not([src*='post_1239_meal_planning'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure img",
+    "div.featured-image img:not([src*='post_1239_meal_planning'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "aside.ld-medical-review p:-soup-contains('Written by')"
+   ],
+   "strip": "^Written by\\s+(?:the\\s+)?|\\s+and checked.*$"
+  },
+  "servings": {
+   "css": [
+    "div:-soup-contains-own('Serves') + div",
+    "li:-soup-contains-own('Serves:')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div:is(:-soup-contains-own('Prep time'), :-soup-contains-own('Prep Time')) + div",
+    "li:-soup-contains-own('Prep time:')"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div:is(:-soup-contains-own('Cook time'), :-soup-contains-own('Cook Time')) + div",
+    "li:-soup-contains-own('Cook time:')"
+   ],
+   "strip": "^Cook time:\\s*",
+   "drop": "^0+\\s*min"
+  },
+  "additional_time": {
+   "css": [
+    "li:-soup-contains-own('Chill time:')"
+   ],
+   "strip": "^Chill time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div:is(:-soup-contains-own('Total time'), :-soup-contains-own('Total Time')) + div",
+    "li:-soup-contains-own('Total time:')"
+   ],
+   "strip": "^Total time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

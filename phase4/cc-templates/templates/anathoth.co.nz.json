@@ -1,0 +1,67 @@
+{
+ "domain": "anathoth.co.nz",
+ "version": 1,
+ "notes": "Gatsby site with hashed class names; selectors anchor on h1, h3 labels and the StyledIngredientList class prefix. The HeaderContainer img[itemprop=image] is the 'Everyday by Barker's' logo on sampled pages; the recipe photo is taken from meta og:image.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul[class*='StyledIngredientList'] > li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div:has(> h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "h1 ~ p:-soup-contains('By')"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "h1 ~ div > p:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "h1 ~ div > p:-soup-contains(' prep')"
+   ],
+   "strip": "\\s+prep$",
+   "drop": "^-*$"
+  },
+  "cook_time": {
+   "css": [
+    "h1 ~ div > p:-soup-contains(' cook')"
+   ],
+   "strip": "\\s+cook$",
+   "drop": "^-*$"
+  },
+  "recipe_category": {
+   "css": [
+    "h1 ~ div[flexwrap='wrap'] a"
+   ],
+   "strip": ",\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

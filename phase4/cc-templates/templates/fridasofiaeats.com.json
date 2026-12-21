@@ -1,0 +1,87 @@
+{
+ "domain": "fridasofiaeats.com",
+ "version": 1,
+ "notes": "Custom Next.js/Supabase site, no recipe plugin. Recipe card div#recipe-card holds PREP/COOK/TOTAL/SERVINGS stat blocks, ingredients in div.space-y-4 > div > ul.space-y-3 > li label span.flex-1, method in ol li. Byline 'By Frida Sofia' above the post; category in the eyebrow 'Appetizers · 7 minutes'. One ingredient group on 11 of 11 sampled pages. Hero image article > div.relative img (empty alt); card image alt used for image_alt.",
+ "ingredients": {
+  "scope": [
+   "#recipe-card div.space-y-4"
+  ],
+  "rows": "li label span.flex-1",
+  "headings": "div.space-y-4 > div > :is(h3, h4, h5, p)"
+ },
+ "method": {
+  "css": [
+   "#recipe-card ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article div.flex.flex-wrap.items-center > span:-soup-contains('By')"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "#recipe-card :has(> :-soup-contains('SERVING'):not(:has(*)))"
+   ],
+   "strip": "\\s*SERVINGS?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "#recipe-card :has(> :-soup-contains('PREP'):not(:has(*)))"
+   ],
+   "strip": "\\s*PREP\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "#recipe-card :has(> :-soup-contains('COOK'):not(:has(*)))"
+   ],
+   "strip": "\\s*COOK\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "#recipe-card :has(> :-soup-contains('TOTAL'):not(:has(*)))"
+   ],
+   "strip": "\\s*TOTAL\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "article > p.text-xs.font-semibold.uppercase"
+   ],
+   "strip": "\\s*·.*$"
+  },
+  "image_url": {
+   "css": [
+    "article > div.relative img",
+    "#recipe-card img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "#recipe-card img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

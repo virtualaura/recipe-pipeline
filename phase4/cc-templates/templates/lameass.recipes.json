@@ -1,0 +1,72 @@
+{
+ "domain": "lameass.recipes",
+ "version": 1,
+ "notes": "Next.js site with emotion css-* classes; no JSON-LD on 73 of 73 pages. Recipe body has h2 sections Info, Equipment, Ingredients, Directions; the Ingredients h2 is on 73 of 73 pages, followed by one ul of li rows. h3 group headings occur in Directions only (its-chili-szn 'Meat Prep'). The only img on sampled pages is the decorative /images/recipe-swash.png; no og:image on 73 of 73 pages, so no recipe photo. No author, credit, source or book markers on 73 of 73 pages. Info shows 'N prep', 'N cook', and a servings span ('Serves 2–4' or a bare count like '18') on some pages; category links follow.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.css-1pynptj span:not(:-soup-contains('prep')):not(:-soup-contains(' cook'))"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "div.css-1pynptj span:-soup-contains('prep')"
+   ],
+   "strip": "\\s*prep$"
+  },
+  "cook_time": {
+   "css": [
+    "div.css-1pynptj span:-soup-contains(' cook')"
+   ],
+   "strip": "\\s*cook$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div:has(> h2:-soup-contains('Info')) a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

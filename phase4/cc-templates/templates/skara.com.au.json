@@ -1,0 +1,62 @@
+{
+ "domain": "skara.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 54 of 54 pages. Ingredients in div.recipe__ingredients as ul > li > p; group headings are li > h1 (li > h2 allowed), e.g. 'Avocado Salsa' on soft-tacos-with-chorizo, 3 pizza headings on skara-pizza-3-ways; empty li spacers occur. Rows with a product link wrap the text in h3 inside the li and stay rows. Method in div.recipe__method (ol). Meta in ul.recipe__meta: 'Prep time:', 'Cooking time:', 'Serves:' (servings on 51 of 54). Recipe photo from og:image (54 of 54). No author byline on the page (only header brand and og:site_name); no photo credit.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "li:not(:has(> h1, > h2))",
+  "headings": "li > h1, li > h2"
+ },
+ "method": {
+  "css": [
+   "div.recipe__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-hero-unit__header__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe__meta li:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe__meta li:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe__meta li:-soup-contains('Cooking time')"
+   ],
+   "strip": "^Cooking time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.recipe-hero-unit__header__categories li"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

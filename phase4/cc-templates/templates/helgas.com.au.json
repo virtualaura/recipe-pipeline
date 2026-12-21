@@ -1,0 +1,81 @@
+{
+ "domain": "helgas.com.au",
+ "version": 1,
+ "notes": "Drupal theme gf_helgas, no JSON-LD on 105 of 105 pages. Ingredients and Method each sit in div.recipe-copy after an h2. Markers 'Recipe by', 'Author', 'Photo', 'Credit', 'Adapted', 'courtesy', 'Recipe from', 'Cookbook', 'Reprinted' on 0 of 105 pages. Prep, Cook, Servings and div.field-recipe-image on 105 of 105. Group headings appear as p with strong, plain uppercase p, 'To serve:' p, or h4. Gut Health Challenge pages (day-N-*, 42 by URL) append a Healthy Snacks h4 block inside the Method copy, excluded from method.",
+ "ingredients": {
+  "scope": [
+   "div.border-nav:has(> h2:-soup-contains('Ingredients')) > div.recipe-copy"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(> strong), h3, h4, h5",
+  "heading_regex": "^([A-Z][A-Z ,&'’-]{2,}|[^,]{1,40}:)$"
+ },
+ "method": {
+  "css": [
+   "div.border-nav:has(> h2:-soup-contains('Method')) > div.recipe-copy > *:not(:-soup-contains('Healthy Snacks')):not(:-soup-contains('Healthy Snacks') ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1 span",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "a.pill[href^='/recipes/']"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.font-body:has(> strong:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.font-body:has(> strong:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.font-body:has(> strong:-soup-contains('Cook'))"
+   ],
+   "strip": "^Cook:\\s*"
+  }
+ }
+}

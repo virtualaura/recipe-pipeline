@@ -1,0 +1,58 @@
+{
+ "domain": "electroluxprofessional.com",
+ "version": 1,
+ "notes": "WordPress WPBakery, no JSON-LD on 178 of 178 pages. Ingredients sit in the innermost wpb_wrapper or simple-block-content under an h2/h4 'Ingredients' heading or a strong 'Ingredients for N people'; rows are li, p (some with br) or plain table tr; sub-groups are 'Name:' paragraphs or td > strong cells. One layout continues the list in the next heading-less column (gianduja-cookie). About 11 of 150 pages give no rows: prose platters with inline 'Ingredients:' sentences. Author is the byline span.author.vcard. Photo from og:image; pages without og:image show no recipe photo (kibeh). No image credit seen; servings only as 'Ingredients for N people'.",
+ "ingredients": {
+  "scope": [
+   "div.wpb_column:not(:has(div.wpb_column)):has(h4:-soup-contains('Ingredient')):has(+ div.wpb_column:not(:has(h1, h2, h3, h4, div.wpb_column)) p), div.wpb_column:not(:has(div.wpb_column)):has(h4:-soup-contains('Ingredient')) + div.wpb_column:not(:has(h1, h2, h3, h4, div.wpb_column))",
+   "div.simple-block-content:has(> h2:-soup-contains('Ingredient'), > h3:-soup-contains('Ingredient'), > h4:-soup-contains('Ingredient'))",
+   "div.wpb_wrapper:not(:has(div.wpb_wrapper)):has(h2:-soup-contains('Ingredient'), h3:-soup-contains('Ingredient'), h4:-soup-contains('Ingredient'), strong:-soup-contains('Ingredient'), b:-soup-contains('Ingredient'))"
+  ],
+  "rows": "tr:not(:has(li, p, strong)), li:not(:is(h2, h3, h4):is(:-soup-contains('Prepar'), :-soup-contains('Method'), :-soup-contains('Procedure'), :-soup-contains('Direction')) ~ div li), p:not(:has(li)):not(:is(h2, h3, h4):is(:-soup-contains('Prepar'), :-soup-contains('Method'), :-soup-contains('Procedure'), :-soup-contains('Direction')) ~ div p)",
+  "headings": "td > strong",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients?\\b.*|)\\s*$",
+  "heading_regex": "^\\s*([^\\d½¼¾].{0,50}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wpb_wrapper:not(:has(div.wpb_wrapper)):has(h2:-soup-contains('Method'), h2:-soup-contains('Preparation'), h2:-soup-contains('Procedure'), h4:-soup-contains('Method'), h4:-soup-contains('Preparation'), strong:-soup-contains('Method'), strong:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.sntry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "strong:-soup-contains('Ingredients for')"
+   ],
+   "strip": "^Ingredients for\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-additional-info-container"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

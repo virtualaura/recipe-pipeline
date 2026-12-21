@@ -1,0 +1,83 @@
+{
+ "domain": "bitegrill.com",
+ "version": 1,
+ "notes": "Custom CMS. Recipe card is section#recipe: ingredient rows are span[id^=ingredient-content] grouped under h4 headings in sibling divs; method is div#recipe-instructions. div#recipe-info holds Created by / Type / Heritage / Output (servings). The intro ul#paragraph-5 is a prose ingredient discussion, not the card list. Hero photo is the first figure.pin-wrapper img in article.article.",
+ "ingredients": {
+  "scope": [
+   "section#recipe"
+  ],
+  "rows": "span[id^='ingredient-content']",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div#recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.landing__title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe-info > div:-soup-contains('Created by')",
+    "div.meta__content a strong"
+   ],
+   "strip": "^\\s*Created by\\s*"
+  },
+  "servings": {
+   "css": [
+    "div#recipe-info > div:-soup-contains('Output')"
+   ],
+   "strip": "^\\s*Output\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Prep') span.recipe__highlight"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Cook') span.recipe__highlight"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Complete') span.recipe__highlight"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div#recipe-info > div:-soup-contains('Type')"
+   ],
+   "strip": "^\\s*Type\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div#recipe-info > div:-soup-contains('Heritage')"
+   ],
+   "strip": "^\\s*Heritage\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.article > figure.pin-wrapper img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.article > figure.pin-wrapper img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

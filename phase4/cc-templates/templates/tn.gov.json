@@ -1,0 +1,70 @@
+{
+ "domain": "tn.gov",
+ "version": 1,
+ "notes": "285 pages, Adobe CQ, no JSON-LD. 280 recipe pages, 5 category listings (breakfast.html, desserts.html etc.) give no rows. Two layouts: div.textimage-text with photo in div.textimage-right (251 pages) and div.tn-rte text-only with no photo (29 pages). Ingredients are ul > li after a strong 'Ingredients:' paragraph; group headings are p > u or p > strong (banana-cream-pie: Base, Pudding, Filling, Garnish). Nutrition, Quick Tips and Directions lists follow and are dropped by skip_groups. No author byline or photo credit on the inspected pages (no count run). 'Recipe from:' on 22 pages gives recipe_source.",
+ "ingredients": {
+  "scope": [
+   "div.tn-panel div.textimage-text",
+   "div.tn-panel div.tn-rte"
+  ],
+  "rows": "ul > li",
+  "headings": "p:is(:has(> strong), :has(> u), :has(> b)):not(:-soup-contains('Ingredients:'))",
+  "skip_groups": "(?i)nutrition|per serving|serving size|calories|tips?\\b|notes?\\b|directions|instructions|variations|substitut|storage|equipment"
+ },
+ "method": {
+  "css": [
+   "div.tn-panel div.textimage-text ol",
+   "div.tn-panel div.tn-rte ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.tn-pagetitle h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.tn-panel div.textimage-right img.cq-dd-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.tn-panel div.textimage-right img.cq-dd-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.tn-panel p:-soup-contains('Servings')",
+    "div.tn-panel p:-soup-contains('Serves ')"
+   ],
+   "strip": "^.*?(?:Servings?\\s*:|Serves)\\s*|\\s*(?:Per Serving|Serving size|Calories|Nutrition).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.tn-panel p:-soup-contains('Prep time')",
+    "div.tn-panel p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep [Tt]ime\\s*:\\s*|\\s*(?:Cook|Total|Servings).*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.tn-panel p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^.*?Recipe from\\s*:?\\s*|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

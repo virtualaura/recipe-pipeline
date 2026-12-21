@@ -1,0 +1,58 @@
+{
+ "domain": "quorn.ie",
+ "version": 1,
+ "notes": "Svelte site, no recipe plugin. Hero section.svelte-1pdyryl holds h1, hero img[fetchpriority=high], 'Serves N' and one unlabelled 'N mins' time. Ingredients are li rows in div.ingredients; method is main ol. No byline or photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "main div.ingredients"
+  ],
+  "rows": "li:not(:has(li)), li:has(li) > a",
+  "heading_regex": "^([^:]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "main ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.svelte-1pdyryl h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.svelte-1pdyryl img[fetchpriority='high']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.svelte-1pdyryl img[fetchpriority='high']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.svelte-1pdyryl p:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "section.svelte-1pdyryl p:-soup-contains('mins')"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

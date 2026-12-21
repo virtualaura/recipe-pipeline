@@ -1,0 +1,72 @@
+{
+ "domain": "bestangeland.com",
+ "version": 1,
+ "notes": "Static hand-written HTML, no JSON-LD. Recipe body in blockquote: center h1 title, p 'Prep time/Cooking time', p 'Makes: N servings', h2 Ingredients, ul li rows, h2 Directions, ol li steps. No <img> on 375 of 375 pages; no author shown. 3 pages use dir instead of blockquote, 1 of them with the ul outside dir (body fallback). Group headings: h2 'Ingredients for X' (6 pages), h3 (sourdoughbread). Some pages put bare li after a second h2 without ul, so rows are any li not inside ol.",
+ "ingredients": {
+  "scope": [
+   "blockquote",
+   "dir",
+   "body"
+  ],
+  "rows": "li:not(ol li)",
+  "headings": "h2:-soup-contains('Ingredients for'), h3"
+ },
+ "method": {
+  "css": [
+   "blockquote ol",
+   "dir ol",
+   "ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "blockquote center h1",
+    "dir center h1",
+    "h1",
+    "title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Makes:')"
+   ],
+   "strip": "^.*Makes:\\s*|\\s*\\(.*$"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Prep time:')"
+   ],
+   "strip": "^.*Prep time:\\s*|\\s*(Cooking|Cook|Baking) time:.*$|\\s*Makes:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "p:-soup-contains('Cooking time:')",
+    "p:-soup-contains('Baking time:')"
+   ],
+   "strip": "^.*(Cooking|Baking) time:\\s*|\\s*Prep time:.*$|\\s*Makes:.*$"
+  },
+  "image_url": {
+   "css": [
+    "blockquote img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "blockquote img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

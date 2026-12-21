@@ -1,0 +1,74 @@
+{
+ "domain": "cedarcirclefarm.org",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD (0 of 121 pages). Recipe in main article: h1, intro p, div.highlighted-box farmstand link list (not ingredients), h2 Ingredients, ul.ingredients (121 of 121 pages), h2 Instructions, p steps, p.tags. No recipe photo inside the article on 6 of 6 probed pages; the only large image is the generic header banner div.hero. Servings and source appear as italic p lines ('Serves 4.', 'Adapted from ...').",
+ "ingredients": {
+  "scope": [
+   "article ul.ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "article h2:-soup-contains('Instructions') ~ p:not(.tags)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "article p:-soup-contains('––')"
+   ],
+   "strip": "^\\s*––\\s*|\\s*,.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article p:-soup-contains('Serves')",
+    "article p:-soup-contains('Makes')",
+    "article p:-soup-contains('Yield')"
+   ],
+   "strip": "^.*?(?:Serves|Makes|Yields?:?)\\s*|\\.\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "article p.tags a[href^='/recipes/']"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "article p:is(:-soup-contains('Adapted from'), :-soup-contains('Recipe from'), :-soup-contains('recipe from'), :-soup-contains('Inspired by'), :-soup-contains('courtesy of'))"
+   ],
+   "strip": "^.*?(?:Adapted from|[Rr]ecipe from|Inspired by|courtesy of)\\s+(?:the\\s+)?|’s\\s+From\\s.*$|\\s+is\\s.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "article p:-soup-contains('Adapted from'):-soup-contains('’s From')"
+   ],
+   "strip": "^.*?’s\\s+|\\.\\s*$"
+  }
+ }
+}

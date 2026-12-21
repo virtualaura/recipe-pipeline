@@ -1,0 +1,63 @@
+{
+ "domain": "faxo.com",
+ "version": 1,
+ "notes": "Recipe preview card article#preview: name in div.media-head strong, photo in div.media-preview img, three div.recipe-section blocks (Description, Ingredients ul, Steps ol) each titled by h3. Group headings are plain li rows ending in ':' (e.g. 'Meatballs:'). No JSON-LD. Page h1 is a site slogan. Times in time[itemprop].",
+ "ingredients": {
+  "scope": [
+   "div.recipe-section:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul li",
+  "heading_regex": "^\\s*([^\\d,]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-section:has(> h3:-soup-contains('Steps')) ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article#preview div.media-head strong",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article#preview div.media-preview img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article#preview div.media-preview img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ],
+   "drop": "^(?:PT\\d*M?|0+)$"
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ],
+   "drop": "^(?:PT\\d*M?|0+)$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

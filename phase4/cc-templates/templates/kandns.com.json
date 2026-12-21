@@ -1,0 +1,71 @@
+{
+ "domain": "kandns.com",
+ "version": 1,
+ "notes": "472 recipe pages, no JSON-LD. Main list in div.ingredients ul.bullet; sub-recipe lists inside div.method under p>strong 'X Ingredients' headings (346 pages); div#recipe_title2 names a second section on 200 pages and the plain 'Ingredients' title after it is excluded. Serves/Preparation/Cooking blocks on 472 of 472 pages. Author only in meta (not shown), no image credit.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content"
+  ],
+  "rows": "ul > li",
+  "headings": "div.ingredientstitle2:not(:-soup-contains('Method')):not(#recipe_title2 + *), p:has(strong:-soup-contains('Ingredients'))",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content div.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex.flex-col.items-center.text-gray-700:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.flex.flex-col.items-center.text-gray-700:-soup-contains('Preparation')"
+   ],
+   "strip": "^\\s*Preparation\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.flex.flex-col.items-center.text-gray-700:-soup-contains('Cooking')"
+   ],
+   "strip": "^\\s*Cooking\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img[src*='/storage/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='/storage/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "nav ol li:nth-of-type(2) a"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

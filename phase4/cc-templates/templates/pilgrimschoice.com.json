@@ -1,0 +1,71 @@
+{
+ "domain": "pilgrimschoice.com",
+ "version": 1,
+ "notes": "Brand WordPress theme, 88 pages, JSON-LD on 0. h1 is 'The Recipes' on 20 of 20 probed pages; the recipe name is the p after it. div.banner holds 'Serves N', with 'Prep N Min | Cook N Min' on some pages. Ingredients sit in div.ingredients-box as ul li, or as p with br lines and bullets, with group lines as p or li. 2 of 88 pages print a bullet topping list only in div.method-box (okonomiyaki-with-cheddar, dirty-cheeseburger-fries); these are captured. 1 of 88 pages (caramelised-pineapple-vintage-cheddar) has method text in the ingredients box and no list, so it gives no rows. 'Photo', 'Recipe by', 'Recipe from', 'courtesy' and 'adapted' are on 0 of 88 pages, so author_name and image_credit are declared absent. Image alt is empty on 6 of 6 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-grid-single"
+  ],
+  "rows": "div.ingredients-box li, div.ingredients-box p:not(:-soup-contains('The method:')), div.method-box p:-soup-contains('•')",
+  "split_br": true,
+  "skip": "^\\s*(?:\\d+\\.\\s.*|What you.ll need\\s*:?\\s*)$",
+  "row_strip": "^[\\s•·*–-]+",
+  "heading_regex": "^(?!What you.ll need)((?:For |To make |To serve|Optional|Topping|Filling|Sauce|Base).*?|[^,]{2,40})\\s*[:;]\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.method-box"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-item > p"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img.wp-post-image",
+    "div.recipe-image-mobile img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-title-item div.banner"
+   ],
+   "strip": "^\\s*Serves\\s*|\\s*\\|.*$",
+   "drop": "^(?:Prep|Cook|Total).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-title-item div.banner"
+   ],
+   "strip": "^.*?Prep\\s*|\\s*\\|.*$",
+   "drop": "^(?:Serves|Cook|Total).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-title-item div.banner"
+   ],
+   "strip": "^.*?Cook\\s*|\\s*\\|.*$",
+   "drop": "^(?:Serves|Prep|Total).*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

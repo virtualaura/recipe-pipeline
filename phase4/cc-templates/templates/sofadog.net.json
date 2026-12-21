@@ -1,0 +1,66 @@
+{
+ "domain": "sofadog.net",
+ "version": 1,
+ "notes": "WordPress twentyseventeen blog, no JSON-LD, no recipe plugin. Recipe text sits in div.entry-content as plain <p> blocks; ingredient blocks are <p> with <br> line breaks, method steps are <p> without <br> (or a <br> block starting INSTRUCTIONS/Directions). Group names (Vinaigrette, Salad, Crust:) are plain first lines of a <br> block. Photo is an img inside div.entry-content p (site header image is excluded). Author shown as span.byline 'by admin'.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:has(br):not(:-soup-contains('INSTRUCTIONS')):not(:-soup-contains('Directions')):not(:-soup-contains('DIRECTIONS')):not(:-soup-contains(' minutes')):not(:-soup-contains('Preheat')):not(:-soup-contains('preheat'))",
+  "split_br": true,
+  "row_strip": "^\\s*[*•-]\\s*",
+  "skip": "^\\s*(?:INGREDIENTS|Ingredients:?)\\s*$|^\\s*\\d{1,2}\\.\\s+[A-Z][a-z]|^\\s*(?:Recipe By|Serving Size|Categories|Amount Measure Ingredient)\\b|^[\\s\\u2013\\u2014\\-]+$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article span.byline span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article span.cat-links a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > p:not(:has(br)):-soup-contains('From '):not(:-soup-contains('.'))"
+   ],
+   "strip": "^\\s*(?:Recipe\\s+)?(?:Adapted\\s+)?[Ff]rom\\s+",
+   "many": true
+  }
+ }
+}

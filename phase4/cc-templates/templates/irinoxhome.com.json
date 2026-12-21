@@ -1,0 +1,86 @@
+{
+ "domain": "irinoxhome.com",
+ "version": 1,
+ "notes": "Custom Tailwind site, one layout. Ingredients are li items in div.mt-10 ul under p.recipe__label 'Ingredients' (34 of 189 'Ingredients for N ...', 1 Italian 'Ingredienti per'); no group heading markup, sub-recipe names (e.g. 'Mojito') appear as plain li rows. Method under h2 'Proceeding' (1 page 'Procdeeding'). Category eyebrow above h1. Times block: 'Time:' on 53 pages, Preparation/Cooking/Blast chilling/Shock freezing labels elsewhere. No author, image credit or source on the sampled pages (not counted across all 189); JSON-LD has no author or yield.",
+ "ingredients": {
+  "scope": [
+   "div.mt-10:has(> p.recipe__label:-soup-contains('Ingredient'))"
+  ],
+  "rows": "ul li"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('Proc'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.recipe__label:is(:-soup-contains('ngredients for'), :-soup-contains('ngredienti per'))"
+   ],
+   "strip": "^\\s*Ingredient[a-z]*\\s+(?:for|per)\\s+"
+  },
+  "total_time": {
+   "css": [
+    "div:has(> p.recipe__label:-soup-contains('Times')) li:-soup-contains('Time:')"
+   ],
+   "strip": "^\\s*Time:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> p.recipe__label:-soup-contains('Times')) li:-soup-contains('Preparation time')"
+   ],
+   "strip": "^\\s*Preparation time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> p.recipe__label:-soup-contains('Times')) li:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time(?: at l[ao]w temperature)?:?\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div:has(> p.recipe__label:-soup-contains('Times')) li:is(:-soup-contains('chilling time'), :-soup-contains('reezing time'))"
+   ],
+   "strip": "^\\s*(?:Blast chilling|Shock freezing|Freezing) time:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.w-full > div.responsive-media_cover:not(.responsive-media_zoom-effect) img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.w-full > div.responsive-media_cover:not(.responsive-media_zoom-effect) img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div:has(> h1) > *:first-child:not(h1)"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

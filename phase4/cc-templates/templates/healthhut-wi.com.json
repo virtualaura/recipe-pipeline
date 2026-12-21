@@ -1,0 +1,75 @@
+{
+ "domain": "healthhut-wi.com",
+ "version": 1,
+ "notes": "Drupal panels site, no JSON-LD on 110 of 110 pages. Ingredients are li in div.field-ingredients, method in div.field-directions, yield in div.field-yield, prep time in div.field-prep-time, book or source in div.field-recipe-source. No author, cook time or total time fields on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "li:has(> ul) > strong, h3, h4, p > strong"
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.field-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.field-total-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-node-field-image div.field-image > img",
+    "div.field-image > img[src*='/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-node-field-image div.field-image > img",
+    "div.field-image > img[src*='/recipes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^\\s*(?:From|Reprinted from|Excerpted from)\\s+|\\s+by\\s+.*$|\\s*\\(.*$|,?\\s*(?:Copyright|©).*$"
+  }
+ }
+}

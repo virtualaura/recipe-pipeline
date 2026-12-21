@@ -1,0 +1,55 @@
+{
+ "domain": "missioneurovision.co.uk",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 67 of 67 pages. Ingredients are Elementor icon-list widgets inside the recipe article; group headings are text-editor widgets directly before a list (CUSTARD, TO SERVE, CAKE BATTER). Method follows an h3 METHOD heading on 66 of 67 pages. A meta line 'TIME: x / SERVES|MAKES y / ...' is on 43 of 67 pages; servings or makes on 7 of 67. Main photo credit is a figcaption outside the related-recipe loop items; 'WE MADE THIS!' photos have no credit. Author is the site name only (logo, og:site_name); no per-recipe author shown. gilda-pintxo has no recipe, links out to other sites.",
+ "ingredients": {
+  "scope": [
+   "article:has(> div.elementor-widget-icon-list)"
+  ],
+  "rows": "div.elementor-widget-icon-list span.elementor-icon-list-text",
+  "headings": "div.elementor-widget-text-editor:has(+ div.elementor-widget-icon-list)"
+ },
+ "method": {
+  "css": [
+   ":has(> div.elementor-widget-heading :-soup-contains-own('METHOD')) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    ":-soup-contains-own('TIME:'):is(:-soup-contains-own('SERVES'), :-soup-contains-own('MAKES'), :-soup-contains-own('Serves'), :-soup-contains-own('Makes'))"
+   ],
+   "strip": "^.*?(?:SERVES|MAKES|Serves|Makes)\\s*:?\\s*|\\s*/.*$"
+  },
+  "total_time": {
+   "css": [
+    ":-soup-contains-own('TIME:')"
+   ],
+   "strip": "^TIME:\\s*|\\s*/.*$"
+  },
+  "image_credit": {
+   "css": [
+    "figcaption.widget-image-caption:not(.e-loop-item figcaption)"
+   ],
+   "strip": "^©\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

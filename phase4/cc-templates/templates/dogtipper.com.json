@@ -1,0 +1,88 @@
+{
+ "domain": "dogtipper.com",
+ "version": 1,
+ "notes": "Mediavine Create (mv-create) recipe cards on 60 of 70 pages; 10 pages are articles without a card (no rows). Some pages carry several cards (egg-recipes-for-dogs has 3); only the first card is taken, so name and ingredients come from the same recipe. Card copyright footer (div.mv-create-copy) names the author on 31 of 60 card pages; elsewhere the post byline b.entry-author-name is the printed author. No ingredient group headings in the card markup; group labels like 'Frosting:' are plain li rows. Yield on 6 of 60, prep/total times on about 6 of 70 pages. Card image on 60 of 60.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card:not(section.mv-create-card ~ section.mv-create-card) div.mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li",
+  "headings": "h4.mv-create-ingredients-subtitle"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card:not(section.mv-create-card ~ section.mv-create-card) div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h2.mv-create-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.mv-create-card div.mv-create-copy",
+    "b.entry-author-name"
+   ],
+   "strip": "^(?:©|Author\\s*:?|By\\s*:?)\\s*"
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-pinterest",
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  }
+ }
+}

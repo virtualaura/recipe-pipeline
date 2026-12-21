@@ -1,0 +1,70 @@
+{
+ "domain": "surleplat.com",
+ "version": 1,
+ "notes": "One WordPress recipe layout on all 96 pages: div.single-recipe with ul.ingre li[itemprop=recipeIngredient]. Group headings are ordinary rows ending in a colon ('for meunière sauce:'). li.servings is absent on 17 of 96 pages; the related-recipe grid uses ul.recipe-info-page without li.servings, so it does not fill the field. No 'Photo by' or 'photo credit' on 96 of 96 pages. Origins are named only in free prose in the description; recipe_book takes the quoted title after 'recipe in' or 'recipe from'.",
+ "ingredients": {
+  "scope": [
+   "div.boxinc.ingredient"
+  ],
+  "rows": "ul.ingre li",
+  "heading_regex": "^\\s*([^:]{2,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#recipe-tabs-1 [itemprop=recipeInstructions]",
+   "div#recipe-tabs-2"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-recipe h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-meta span.author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.single-recipe li.servings"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-info-single-big li.prep-time"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-info-single-big li.cook-time"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-img-box.photo img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.single-img-box.photo img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content[itemprop=description] p:is(:-soup-contains('recipe in “'), :-soup-contains('recipe from “'))"
+   ],
+   "strip": "^.*?recipe (?:in|from) “\\s*|,?\\s*”.*$"
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "domain": "veganevibes.de",
+ "version": 1,
+ "notes": "veganevibes.de: German WP Recipe Maker (WPRM) card, JSON-LD on 159 of 162 pages. Rows li.wprm-recipe-ingredient; group headings .wprm-recipe-group-name ('FÜR DEN REIS:') on 7 of 8 probed pages. Servings span.wprm-recipe-servings-with-unit on 8 of 8. Image .wprm-recipe-image img on 8 of 8. No author on the page (only comment replies by 'Caro'; header shows category, title, intro) on 3 of 3 checked, so author is declared absent. WPRM time values print the unit twice ('25 Minuten Minuten'); the trailing duplicate is stripped. Custom time (Grillzeit) mapped to additional_time. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.vv-entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s([A-Za-zäöü]+)(?=\\s+\\1\\b)",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s([A-Za-zäöü]+)(?=\\s+\\1\\b)",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-custom_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s([A-Za-zäöü]+)(?=\\s+\\1\\b)",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ],
+   "strip": "\\s([A-Za-zäöü]+)(?=\\s+\\1\\b)",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

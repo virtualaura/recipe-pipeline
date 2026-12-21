@@ -1,0 +1,74 @@
+{
+ "domain": "mactode.com",
+ "version": 1,
+ "notes": "Custom site; recipe card div#recipe-card.recipe-box holds div.ingredients-section > ul.ingredient-list > li (one row per li) and div.instructions-section. Article body above the card repeats ingredients in prose lists, not used. Hero img.article-hero (themealdb image). Author shown in sidebar widget as a persona.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-card div.ingredients-section"
+  ],
+  "rows": "ul.ingredient-list > li"
+ },
+ "method": {
+  "css": [
+   "div#recipe-card div.instructions-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.article-hero"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.article-hero"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    ".article-header span:-soup-contains('By ')"
+   ],
+   "strip": "^By\\s+"
+  },
+  "recipe_category": {
+   "css": [
+    ".article-header > *:first-child"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.meta-grid > *:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.meta-grid > *:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.meta-grid > *:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time\\s*"
+  }
+ }
+}

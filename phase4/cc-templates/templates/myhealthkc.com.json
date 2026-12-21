@@ -1,0 +1,71 @@
+{
+ "domain": "myhealthkc.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 126 of 126 pages. Recipe card is div.cols with div.col.onethird (h4 Ingredients, then strong > ul/li, sometimes p > em group headings) and div.col.twothirds (Instructions). Servings in div.specs span.spec-data.servings; no prep or cook times. Photo is the first img in div.inner-wrap.initial-wide. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.col.onethird"
+  ],
+  "rows": "li, p:not(:has(> em, > b, > strong, > u))",
+  "headings": "p > em, p > strong, p > b, p > u, h5, h6"
+ },
+ "method": {
+  "css": [
+   "div.col.twothirds"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.lead-in h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.spec-data.servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.inner-wrap.initial-wide img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.inner-wrap.initial-wide img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.textual p:is(:-soup-contains('ecipe courtesy'), :-soup-contains('ecipe Source'), :-soup-contains('ecipe source'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe by'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe courtesy of|[Rr]ecipe [Ss]ource\\s*:|[Aa]dapted from|[Rr]ecipe from|[Rr]ecipe by)\\s*(?:the\\s+)?|,?\\s*(?:https?://|www\\.)\\S*\\s*$|\\.\\s*$",
+   "many": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

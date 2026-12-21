@@ -1,0 +1,88 @@
+{
+ "domain": "rezepte-sammlung.net",
+ "version": 1,
+ "notes": "Static site, no recipe plugin. Recipe name in div#main-content > h2; ingredients in the ul after h2#zutaten inside article; method paragraphs after h2#zubereitung. Sidebar aside holds bold labels (Portionen, Vorbereitungszeit, Gesamtzeit, Kueche) followed by bare text nodes, so servings and times come from JSON-LD. Footer prints the copyright holder only.",
+ "ingredients": {
+  "scope": [
+   "article"
+  ],
+  "rows": "h2#zutaten ~ ul li"
+ },
+ "method": {
+  "css": [
+   "article h2#zubereitung ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#main-content > h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "footer p:-soup-contains('All rights reserved')"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s+et al\\..*$"
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ld:prepTime"
+   ],
+   "drop": "^(?:P|PT|PT0+M|PT0+H0+M)$"
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:P|PT|PT0+M|PT0+H0+M)$"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ],
+   "drop": "^(?:P|PT|PT0+M|PT0+H0+M)$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article img[src*='/images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img[src*='/images/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

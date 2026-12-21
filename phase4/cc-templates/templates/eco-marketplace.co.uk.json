@@ -1,0 +1,44 @@
+{
+ "domain": "eco-marketplace.co.uk",
+ "version": 1,
+ "notes": "Joomla article pages, no JSON-LD on 53 of 53. Recipe text sits in div[itemprop=articleBody]: <p><strong> headings followed by ul lists (Ingredients or group names such as Cake / Filling and Topping, You will also need, Serving suggestions, related-recipe lists); method steps are in ol on most pages and in ul under 'Make the ...' headings on the gateaux pages. Title in div.page-header h2 (the page h1 is a site banner). Author 'Anita' only in meta author on 53 of 53; no visible byline (no createdby or 'Written by' on 53 of 53; no visible 'Anita' text on 3 probed pages), so author_name is absent. Recipe photos under /images/stories/food/ on 53 of 53. No servings, times or image credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=articleBody]"
+  ],
+  "rows": "ul > li",
+  "headings": "p strong, h3, h4",
+  "split_br": true,
+  "skip_groups": "(?i)also need|will need|^\\s*make the|^\\s*assembl|equipment|utensil|^\\s*method|instructions|directions|serving suggestion|variation|you might|like this|also like|enjoyed|acknowledg|tips|^\\s*notes?\\b"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=articleBody]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-header h2[itemprop=headline]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div[itemprop=articleBody] img[src*='/food/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div[itemprop=articleBody] img[src*='/food/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

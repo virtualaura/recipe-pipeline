@@ -1,0 +1,78 @@
+{
+ "domain": "primarytimes.co.uk",
+ "version": 1,
+ "notes": "No JSON-LD on 99 of 99 pages. Article body is div.left.page (97 pages) or div.left.page-content (2 pages). Ingredients are ul li on 91 pages, bullet paragraphs on 6, plain paragraphs on 2. Method is ol on most pages, ul or numbered p on others. No author or image credit in the 7 pages read in full. Servings printed on 64 of 99 pages; 8 pages checked without a value print none. No photo in the article on the-best-ever-vegan-chocolate-chip-cookies (1 of 99).",
+ "ingredients": {
+  "scope": [
+   "div.left.page",
+   "div.left.page-content"
+  ],
+  "rows": "ul:not(:is(h2, h3, h4):-soup-contains('Method') ~ ul):not(p:has(strong):-soup-contains('Method') ~ ul) > li, p:-soup-contains('•'), p:has(> strong:-soup-contains('Optional:')), p:has(u:-soup-contains('need')) ~ p:not(:has(strong:-soup-contains('For the'))), p:has(span.text-lg:-soup-contains('Ingredients')) ~ p:not(:has(span.text-lg)):not(p:has(span.text-lg:-soup-contains('Method')) ~ p)",
+  "headings": ":is(h3, h4, h5):has(+ ul):not(:-soup-contains('ngredients')):not(:-soup-contains('Method')), p:has(strong):has(+ ul):not(:-soup-contains('ngredients')):not(:-soup-contains('Method')), p:has(strong):has(+ p:-soup-contains('•')):not(:-soup-contains('ngredients')):not(:-soup-contains('Method')), p:has(u:-soup-contains('need')) ~ p:has(strong:-soup-contains('For the')), p:has(span.text-lg:-soup-contains('For the')), p:has(+ ul):-soup-contains('For '):not(:-soup-contains('ngredients')):not(:-soup-contains('Method'))",
+  "skip": "^(?:\\d+ Minutes|Serves \\d+|Easy)$",
+  "skip_groups": "(?i)equipment"
+ },
+ "method": {
+  "css": [
+   "div.left.page ol",
+   "div.left.page-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.left.page img[src*='/assets/images/']:not([src*='logo'])",
+    "div.left.page-content img[src*='/assets/images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ":is(h3, p):-soup-contains('Ingredients (')",
+    "p:-soup-contains('Serves:')",
+    "li:-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?Ingredients\\s*\\(|\\)\\s*:?\\s*$|^Serves:?\\s*|\\s*(?:Prep|Total|Cooking)\\b[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "p:-soup-contains('Total cooking time')"
+   ],
+   "strip": "^[\\s\\S]*Total cooking time:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^[\\s\\S]*Prep Time:\\s*|\\s*Cooking Time[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "p:-soup-contains('Cooking Time:')"
+   ],
+   "strip": "^[\\s\\S]*Cooking Time:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "p:is(:-soup-contains('Recipe from'), :-soup-contains('kindly provided by'), :-soup-contains('This recipe belongs to'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:Recipe from|kindly provided by|This recipe belongs to)\\s*|,[\\s\\S]*$|\\s*\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "domain": "yancancook.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) card on WordPress Kale theme. The card is rendered twice per page, in div.wpurp-responsive-desktop and div.wpurp-responsive-mobile (79 of 79 pages); only the desktop copy is scoped, otherwise every row is duplicated. Group headings span.wpurp-recipe-ingredient-group (Sauce, Spice mixture) on 51 of 79 pages. Servings number only in input.adjust-recipe-servings value. div.entry-author holds 'Author:' with an empty link on probed pages; the footer 'About Chef Martin Yan' widget is site-wide. No prep/cook time markup on 79 of 79 pages. og:image is the site logo; the recipe photo is img.wpurp-recipe-image (75 of 79 pages). div.wpurp-recipe-notes sometimes names a book ('From Martin Yan's Feast by Martin Yan, 1998 (Bay Books).').",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-ingredients",
+   "div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-instructions",
+   "div.wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span.wpurp-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-author a"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "input.adjust-recipe-servings"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "img.wpurp-recipe-image[itemprop=image]",
+    "img.wpurp-recipe-image",
+    "div.single-content img[class*=wp-image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpurp-recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-category a"
+   ],
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.wpurp-recipe-notes:-soup-contains('From ')"
+   ],
+   "strip": "^.*?\\bFrom\\s+|\\s+by\\s+.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

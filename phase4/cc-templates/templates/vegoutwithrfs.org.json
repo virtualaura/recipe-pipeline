@@ -1,0 +1,70 @@
+{
+ "domain": "vegoutwithrfs.org",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) cards, no JSON-LD. 45 of 181 pages are /recipe/ pages with h1.entry-title and one div.wpurp-container; 136 are /ingredient/ archive listings with no h1 and several recipe cards each, so the scope requires h1.entry-title. Group headings are span.wpurp-recipe-ingredient-group. Recipe pages carry no p.byline; the creator is printed in an entry-content paragraph.",
+ "ingredients": {
+  "scope": [
+   "body:has(h1.entry-title) div.wpurp-container div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "body:has(h1.entry-title) div.wpurp-container ol.wpurp-recipe-instruction-container, body:has(h1.entry-title) div.wpurp-container li.wpurp-recipe-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article p:-soup-contains('created by')",
+    "article p:-soup-contains('Developed for'):-soup-contains(' by ')",
+    "body:has(h1.entry-title) p.byline.author"
+   ],
+   "strip": "^.*?\\bby\\s+"
+  },
+  "servings": {
+   "css": [
+    "body:has(h1.entry-title) div.wpurp-container span.wpurp-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "body:has(h1.entry-title) meta[property='og:image']",
+    "body:has(h1.entry-title) div.wpurp-container img.wpurp-recipe-image[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "body:has(h1.entry-title) div.wpurp-container li:has(span.wpurp-recipe-tag-name:-soup-contains('Course')) span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "body:has(h1.entry-title) div.wpurp-container li:has(span.wpurp-recipe-tag-name:-soup-contains('Cuisine')) span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "body:has(h1.entry-title) article .entry-content > p:is(:-soup-contains('dapted from'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^.*?(?:dapted from|nspired by)\\s+|\\s+for the Recipe for Success.*$",
+   "many": true
+  }
+ }
+}

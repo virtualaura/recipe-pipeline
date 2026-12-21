@@ -1,0 +1,66 @@
+{
+ "domain": "morehousefoods.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card is div.post-content inside div.blog-posts: h3.recipe-title, div.serving-size, div.ingredients-holder (ul li), div.instructions-holder, div.info-meta rows for Prep Time / Cook Time / Category. Recipe photo is a CSS background on div.header-image-recipes; og:image carries the same photo. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.blog-posts div.ingredients-holder"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(> strong:only-child), h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.blog-posts div.instructions-holder"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-posts h3.recipe-title",
+    "h1.pull-left"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.blog-posts div.serving-size > span"
+   ],
+   "drop": "^(?:n/?a|N/?A|-+|0)?$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-posts div.info-meta:has(> span:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time:\\s*",
+   "drop": "^(?:N/?A|n/?a|-+|0)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-posts div.info-meta:has(> span:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time:\\s*",
+   "drop": "^(?:N/?A|n/?a|-+|0)?$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.blog-posts div.info-meta:has(> span:-soup-contains('Category')) a"
+   ],
+   "many": true
+  }
+ }
+}

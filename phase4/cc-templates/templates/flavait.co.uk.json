@@ -1,0 +1,53 @@
+{
+ "domain": "flavait.co.uk",
+ "version": 1,
+ "notes": "Beaver Builder pages, no JSON-LD. Ingredients are one <p> split by <br> in the rich-text module of the column holding the 'Ingredients' h4; method is ol.instructions li.",
+ "ingredients": {
+  "scope": [
+   "body:has(ol.instructions) div.fl-col-content:has(h4:-soup-contains('Ingredients')) div.fl-rich-text"
+  ],
+  "rows": "p",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "ol.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-heading span.fl-heading-text",
+    "h1"
+   ],
+   "strip": "\\s+-\\s+Flava It$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.pp-photo-content img.pp-photo-img:not([src*='The-Flava-People'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pp-photo-content img.pp-photo-img:not([src*='The-Flava-People'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  }
+ }
+}

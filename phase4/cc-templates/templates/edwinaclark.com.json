@@ -1,0 +1,86 @@
+{
+ "domain": "edwinaclark.com",
+ "version": 1,
+ "notes": "Custom static site, no recipe plugin (70 of 70 pages). The recipe card sits inside div.recipe-prose after the post text: h3 Description, a ul of 'Label: value' meta rows (Author, Prep/Cook/Total Time, Yield, Category, Cuisine), h3 Ingredients, ul rows (69 of 70) or plain p rows (1 of 70, nut-free granola), h3 Instructions, ol, optional h3 Nutrition ul. Some posts carry an earlier h3 'Ingredient(s) Substitutions' (2 seen), excluded. Group headings are 'Salad:' style li or p lines, tagged by heading_regex. Hero photo is div.img-hover img (70 of 70); no photo credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-prose"
+  ],
+  "rows": "h3:-soup-contains('ngredient'):not(:-soup-contains('ubstitution')) ~ ul:not(h3:-soup-contains('ngredient'):not(:-soup-contains('ubstitution')) ~ h3 ~ ul) > li, h3:-soup-contains('ngredient'):not(:-soup-contains('ubstitution')) ~ p:not(h3:-soup-contains('ngredient'):not(:-soup-contains('ubstitution')) ~ h3 ~ p)",
+  "headings": "h3:-soup-contains('ngredient'):not(:-soup-contains('ubstitution')) ~ :is(h4, h5):not(h3:-soup-contains('ngredient'):not(:-soup-contains('ubstitution')) ~ h3 ~ *)",
+  "heading_regex": "^\\s*(?:For the\\s+)?([A-Z][^:\\d]{0,40}):\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-prose h3:-soup-contains('nstruction') ~ ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-prose li:-soup-contains('Author:')"
+   ],
+   "strip": "^\\s*Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-prose li:-soup-contains('Yield:')"
+   ],
+   "strip": "^\\s*Yield:\\s*|\\s*1x\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-prose li:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-prose li:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-prose li:-soup-contains('Total Time:')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-prose li:-soup-contains('Category:')"
+   ],
+   "strip": "^\\s*Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe-prose li:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.img-hover img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.img-hover img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

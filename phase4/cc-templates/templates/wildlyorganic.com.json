@@ -1,0 +1,67 @@
+{
+ "domain": "wildlyorganic.com",
+ "version": 1,
+ "notes": "Shopify blog with an embedded WP Ultimate Recipe card (div.wpurp-recipe-ingredients) on 374 of 425 pages; group headings are span.wpurp-recipe-ingredient-group. 47 pages have no card; about 20 of those carry a plain 'Ingredients' heading followed by a ul in div.article--content. Visible author is the last child of div.article--meta (date first). No JSON-LD on 425 of 425 pages.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients",
+   "div.article--content:has(:is(h2,h3,h4,p):-soup-contains('Ingredients') + ul)"
+  ],
+  "rows": "li.wpurp-recipe-ingredient, :is(h2,h3,h4,p):-soup-contains('Ingredients') + ul > li",
+  "headings": "span.wpurp-recipe-ingredient-group",
+  "skip_groups": "(?i)^\\s*equipment"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions",
+   "div.article--content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article--title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article--meta > *:last-child:not(:first-child)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ":has(> span.wpurp-recipe-prep-time)"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ":has(> span.wpurp-recipe-cook-time)"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.article--content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article--content img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

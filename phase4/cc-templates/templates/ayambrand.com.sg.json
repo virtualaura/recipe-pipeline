@@ -1,0 +1,64 @@
+{
+ "domain": "ayambrand.com.sg",
+ "version": 1,
+ "notes": "Joomla site, no JSON-LD. Title in h2[itemprop=name]. Ingredients in div.recipe-ingredients as ul > li, sub-lists under h3 headings ('Ingredients :', 'To blend :'); the method div.recipe-steps (ol) sits inside the same container. Servings and time in div.recipe-icons spans ('4 pers.', '35 minutes'). Photo is an img under /Main-Pix/. Main-Pix photo, recipe-icons and dd.category-name on 60 of 60 pages; dd.category-name is 'Video recipes' on 60 of 60 (site section, not captured). No author, no image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul > li",
+  "headings": "h3:not(:-soup-contains('Preparation'))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2[itemprop='name']",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-icons span:-soup-contains('pers')"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-icons span:-soup-contains('minute')",
+    "div.recipe-icons span:-soup-contains('hour')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-detail img[src*='Main-Pix']",
+    "img[src*='Main-Pix']",
+    "div#recipe-detail img:not([src*='recipe-icon'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='Main-Pix']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

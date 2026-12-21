@@ -1,0 +1,77 @@
+{
+ "domain": "heirloommeals.com",
+ "version": 1,
+ "notes": "No JSON-LD. Two layouts: hrecipe microformat with div.ingredients li.ingredient (span.amount + span.name) on 199 of 206 pages; free text with h2 'Ingredients:' followed by p blocks split at br on 7 pages. Author in p.author 'Recipe by X' in the sidebar. Photo img.main-image on most pages, absent on about 20.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients",
+   "div.divide"
+  ],
+  "rows": "li.ingredient, div.divide > h2:-soup-contains('ngredient') ~ p:not(div.divide > h2:-soup-contains('nstruction') ~ p):not(.meta)",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:\\d]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "ol.instructions",
+   "div.divide > h2:-soup-contains('nstruction') ~ p:not(.meta)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fn"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.author"
+   ],
+   "strip": "^\\s*Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.yield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.main-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.main-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.preptime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.cooktime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.duration"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "p.meta:has(strong:-soup-contains('Categories')) a"
+   ],
+   "many": true
+  }
+ }
+}

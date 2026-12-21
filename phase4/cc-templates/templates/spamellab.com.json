@@ -1,0 +1,52 @@
+{
+ "domain": "spamellab.com",
+ "version": 1,
+ "notes": "WordPress blog posts, no recipe plugin, no JSON-LD on 60 of 60 pages. Ingredients are ul lists inside div.entry-content; group headings are the p right before each ul ('For the pesto -'); some 2014 posts put a group in one p with br lines starting 'For the X:'. Method is an ol. No servings field except inside the 'Ingredients (serves 2-3)' heading on 3 of 60 pages. Author span.author 'spamellab' on 60 of 60.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul li, p:-soup-contains('For the'):has(br):not(:has(+ ul))",
+  "headings": "p:has(+ ul)",
+  "split_br": true,
+  "heading_regex": "^For the (.+?)\\s*[:–-]?\\s*$",
+  "skip": "^Recipe \\d+:"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.post-thumbnail img",
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "img"
+  },
+  "recipe_source": {
+   "css": [
+    "h1.entry-title:-soup-contains('Guest recipe')"
+   ],
+   "strip": "^Guest recipe:\\s*|['’]s\\s.*$",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.category a"
+   ],
+   "many": true
+  }
+ }
+}

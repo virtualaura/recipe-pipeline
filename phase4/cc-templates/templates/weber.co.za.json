@@ -1,0 +1,61 @@
+{
+ "domain": "weber.co.za",
+ "version": 1,
+ "notes": "Avia/Enfold WordPress theme, no JSON-LD on 217 of 217 pages. Ingredients are plain li in div.ingredients-list; group headings are plain li with no amount (Sauce, Rub, Brine, Slaw, Glaze, Paste, Burger Dressing), tagged by heading_regex on a keyword list because no markup separates them from amount-less ingredients (Oil, Salt, Pepper). Method in div.method-list. Hero photo is a CSS background image; og:image carries the same file (150 of 150 tried). Servings and Prep Time / Cooking Time sit in the h1 column. No byline, recipe-by or courtesy text on 217 of 217 pages (count). No photo credit.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-list"
+  ],
+  "rows": "li",
+  "heading_regex": "^((?:For (?:The )?)?(?:[A-Z][\\w'-]* ){0,3}(?:Sauce|Rub|Marinade|Glaze|Dressing|Salad|Toppings?|Filling|Garnish|Vinaigrette|Slaw|Gravy|Salsa|Brine|Crust|Batter|Dough|Seasoning|Paste|Relish|Mop|Spread|Aioli|Chutney|Pesto|Kabobs|Skewers|Burgers?|Patties|Syrup|Icing|Frosting|Sides?|Basting|Stuffing|Base|Mix|Pickles?|Compote|Coulis|Crumble|Meatballs|Liquid)):?$"
+ },
+ "method": {
+  "css": [
+   "div.method-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex_column:has(h1) *:-soup-contains-own('Serves')"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.flex_column:has(h1) *:has(> *:-soup-contains-own('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.flex_column:has(h1) *:has(> *:-soup-contains-own('Cooking Time'))"
+   ],
+   "strip": "^Cooking Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.recipes-breadcrumbs li:last-child"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

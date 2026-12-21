@@ -1,0 +1,72 @@
+{
+ "domain": "agaliving.com",
+ "version": 1,
+ "notes": "Drupal recipe nodes. Ingredients are free text in div.field--name-field-ingredients: one p per line, one p with br lines, or ul/li. Serves line sits inside the ingredient field. Method in div.field--name-body inside #recipes-body. Recipe photo is img.image-style-recipe-image (518 of 518 pages; full URL in data-src). Group headings are p > strong ('For the sauce:') on 26 of 518 pages. No author or photo credit element: 'Recipe by'/'courtesy of' appears only inside intro prose on 8 of 518 pages. Times appear as a 'Preparation time ... Cooking time' line on 15 of 518 pages.",
+ "ingredients": {
+  "scope": [
+   "#recipes-ingredients div.field--name-field-ingredients"
+  ],
+  "rows": "p:not(li p), li",
+  "split_br": true,
+  "headings": "p > strong, p > b",
+  "skip": "^(Ingredients:?|Serves\\s.*|Makes\\s.*|Preparation time.*|Cooking time.*)$"
+ },
+ "method": {
+  "css": [
+   "#recipes-body div.field--name-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.image-style-recipe-image"
+   ],
+   "take": "attr:data-src",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.image-style-recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "#recipes-ingredients p:-soup-contains('Serves')",
+    "#recipes-ingredients p:-soup-contains('Makes')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "#recipes-ingredients p:-soup-contains('Preparation time')"
+   ],
+   "strip": "^.*?Preparation time:?\\s*|\\.?\\s*Cooking time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "#recipes-ingredients p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*?Cooking time:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.field--name-field-mt-showcase-tags div.field__item"
+   ],
+   "many": true
+  }
+ }
+}

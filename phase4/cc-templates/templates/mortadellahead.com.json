@@ -1,0 +1,101 @@
+{
+ "domain": "mortadellahead.com",
+ "version": 1,
+ "notes": "WordPress + Elementor + Tasty Recipes card on 79 of 150 try pages; the other 71 are articles without a card and give no rows. The ingredient body div holds li rows, p rows, or one p whose rows continue as loose text split by br (banana bread, sauteed spinach, frozen broccoli); split_br on the body div covers all three. Group headings are 'For ...' lines or 'Name:' lines; 'Ingredients:' sub-labels are skipped. Card image is a 150x150 thumbnail, so og:image comes first. Post byline and card author can differ; both are captured. Servings on 24 of 79.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "div[data-tasty-recipes-customization='body-color.color']",
+  "heading_regex": "^((?:For|To make)\\b.{0,60}?|(?!Ingredients\\s*:)[^\\d½¼¾⅓⅔]{2,40}:)\\s*$",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "split_br": true,
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "span.elementor-post-info__item--type-author, .tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

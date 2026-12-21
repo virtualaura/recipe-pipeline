@@ -1,0 +1,86 @@
+{
+ "domain": "harrisoncatering.co.uk",
+ "version": 1,
+ "notes": "90 recipe pages, no JSON-LD, one custom WordPress layout. Hero section holds h1.post-title and either a photo (img.wp-post-image, 62 of 90) or a YouTube iframe (div.featured-embed, 28 of 90, no photo shown; og:image is not displayed). Ingredients are ul.ingredients li in div.sidebar with no group markup: headings are ordinary rows, some bold, some wrapped in *** or ---. One page puts a heading after a <br> inside an ingredient row (orange-drizzle-cake). p.author is absent on classic-spanish-paella (89 of 90 name Mark Stower) and carries a job title and sometimes 'Nutrition Fact:' text, both stripped. p.serves is absent on 5 of 90 by try fill count. Markers 'Adapted', 'courtesy', 'Photograph', 'Photo by', 'Reprinted', 'Cuisine', and 'Recipe from' appear on 0 of 90 pages. p.methods holds format labels (How to Video, Step by step), not a recipe category.",
+ "ingredients": {
+  "scope": [
+   "div.sidebar.column ul.ingredients"
+  ],
+  "rows": "li",
+  "split_br": true,
+  "skip": "^[-*\\s]+$",
+  "heading_regex": "(?i)^(?:[-*]{3,}\\s*(?=.*[-*]{3,}\\s*$)|(?=[^,\\d]{1,40}:\\s*$)|(?=(?:For |To (?:decorate|finish|serve|garnish|top)|Optional (?:garnish|decoration)|Marinade)[^,\\d]{0,40}$)|(?=(?:Filling|Dough)\\s*$))([^-*,\\d][^,\\d]*?)[-*:\\s]*$"
+ },
+ "method": {
+  "css": [
+   "div.content.column"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "section.hero-post p.author"
+   ],
+   "strip": ",.*$|\\s+Nutrition Fact.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.hero-post p.serves"
+   ],
+   "strip": "^Serves:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.hero-post p.preperation"
+   ],
+   "strip": "^Preparation Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "section.hero-post p.cooking"
+   ],
+   "strip": "^Cooking Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.hero-post img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.hero-post img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

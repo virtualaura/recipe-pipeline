@@ -1,0 +1,88 @@
+{
+ "domain": "recipesious.com",
+ "version": 1,
+ "notes": "recipesious.com: WP Delicious Recipes plugin (dr- classes), banner layout (div.wpdelicious-recipe-banner). 72 saved pages: 9 recipe pages (/recipe/<slug>/) with the card list .dr-ingredients-list; 63 taxonomy listings (recipe-dietary, recipe-key, recipe-cuisine, recipe-cooking-method, recipe-badge, recipe-keys) and a cookie policy page, all without the card list. The article intro has an annotated list ('Coconut Gratings (1 tbsp) : ...'); the card list is .dr-ingredients-list li. Group headings are h3 inside the card list (grilled-cheese-tomato-soup: 2 h3). Image: div.wpdelicious-recipe-banner-image img (figure.dr-feature-image holds only the pinit icon). Author span.dr-byline, servings span.dr-yields, times span.dr-prep-time / dr-total-time; category div.wpdelicious-category; span.dr-category holds recipe keys (Halal Organic).",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.dr-yields:not(.wpdelicious-meta)",
+    "span.wpdelicious-meta.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time|^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.wpdelicious-category a"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.wpdelicious-recipe-banner-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wpdelicious-recipe-banner-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

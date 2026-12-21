@@ -1,0 +1,69 @@
+{
+ "domain": "boostyourhealthy.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Recipe card div.recipe-content-ingredients holds one ul of li rows (57 of 61 saved pages); group headings are li rows ending in a colon (whole-roasted-turmeric-cauliflower). Title in div.recipe-header-title, no h1. Photo is a CSS background on div.recipe-header-img, so og:image is used. Servings first item of div.recipe-info-stats. Credit line in div.recipe-acknowledgements (Nutrition Australia, Chef Matt Golinski, Jemma O'Hanlon). No times, no image credit, no img alt for the recipe photo. 4 pages are articles or listings without the card.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content-ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*(?=[^:]{2,60}:\\s*$|[A-Z][A-Z ,&'-]{3,60}$)([^\\d:][^:]*?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(div.recipe-content-ingredients li) meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-acknowledgements:is(:-soup-contains('ecipe by'), :-soup-contains('reated by'))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe by|created by)\\s+(?:Chef\\s+)?|,.*$|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-info-stats > div:first-child"
+   ],
+   "strip": "\\s*Serves\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-acknowledgements:is(:-soup-contains('published by'), :-soup-contains('in conjunction with'), :-soup-contains('courtesy of'))"
+   ],
+   "strip": "^.*?(?:published by|in conjunction with|courtesy of)\\s+|\\s+and created by.*$|\\s*\\([^)]*\\)\\s*$|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

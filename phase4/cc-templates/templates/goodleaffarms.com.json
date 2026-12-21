@@ -1,0 +1,60 @@
+{
+ "domain": "goodleaffarms.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 96 of 96 pages. Ingredient block is div.instruction_recipe rich text; rows are li or p, some p rows start with a middle dot, some p hold several rows split at br. Group headings are h tags, a p holding only strong, or a line starting For or Pour. No author, servings or image credit marker found on sampled pages. The time beside Instructions has no label.",
+ "ingredients": {
+  "scope": [
+   "div.instruction_recipe div.assist_rich-text"
+  ],
+  "rows": "li, p",
+  "headings": "h1, h2, h3, h4, h5, h6, p:has(> strong:only-child):not(:-soup-contains('·', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '½', '¼', '¾', '⅓', '⅔'))",
+  "split_br": true,
+  "heading_regex": "^[\\s\\u200d]*((?:For|Pour)\\s[^\\d]*?)[\\s\\u200d:]*$",
+  "row_strip": "^[\\s\\u00b7\\u2022\\u200d]+",
+  "skip": "^[\\s\\u200d]*$"
+ },
+ "method": {
+  "css": [
+   "div.instruction_assist div.assist_rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe_desc h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe_image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.instruction-assist_header div.div-block"
+   ],
+   "drop": "^\\s*(?:0+\\s*)?MIN\\s*$"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe_image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "domain": "anamateurchef.com",
+ "version": 1,
+ "notes": "WordPress with microdata itemprops; no JSON-LD on 96 of 96 pages. Ingredients are li[itemprop=recipeIngredient] inside div.note-content; group headings are b elements between the lists. recipeCategory and recipeCuisine content is 'Unknown' on 3 of 3 probed pages, so neither is captured. 'Photo by' appears on 1 of 96 pages; 'Source:' on 2 of 96.",
+ "ingredients": {
+  "scope": [
+   "div.note-content:has(li[itemprop=recipeIngredient])"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "headings": "b"
+ },
+ "method": {
+  "css": [
+   "li[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fn.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]"
+   ],
+   "strip": "^Autor:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumb img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumb img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry > p:-soup-contains('Photo by')"
+   ],
+   "strip": "^Photo by\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry p:-soup-contains('Source:')"
+   ],
+   "strip": "^Source:\\s*|\\s*\\[/recipehints\\]\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

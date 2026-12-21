@@ -1,0 +1,83 @@
+{
+ "domain": "thekitchn.com",
+ "version": 2,
+ "notes": "Two layouts. Recipe card div.Recipe with li.Recipe__ingredient rows and .Recipe__ingredientsGroupName headings on 884 of 1089 pages; old posts with the ingredient list as <br>-separated <p> inside div.Post__html div.Html on 204 pages; 1 collection listing page. Pages can hold several div.Recipe cards: a 'recipe follows' sub-recipe (181996) or the same recipe twice (45437, post-recipe-8987); all cards are kept, so the duplicate repeats its rows. Old-format rows include intro lines with <br> (serves, category). Servings and times exist only in the card (old posts: none). Image credit: card intro photo caption, else the first post figcaption.",
+ "ingredients": {
+  "scope": [
+   "div.Recipe",
+   "div.Post__html div.Html"
+  ],
+  "rows": "li.Recipe__ingredient, p:has(br):not(.Recipe__notes p):not(:has(> strong, > big, > b):not(:has(br ~ br)):-soup-contains(\"serves\", \"Serves\", \"makes\", \"Makes\", \"servings\", \"Servings\", \"yield\", \"Yield\")):not(:has(> b:-soup-contains-own(\"Related\"), > strong:-soup-contains-own(\"Related\")))",
+  "headings": ".Recipe__ingredientsGroupName",
+  "split_br": true,
+  "heading_regex": "^(?:For the )?([A-Za-z][^.:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.Recipe__instructions",
+   "ol.Recipe__instructions",
+   "[class*=Recipe__instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.Post__headline"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.PostBylineAuthor__authorName"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p.Recipe__yield",
+    "div.Post__html div.Html p:has(> strong, > big, > b):not(:has(br ~ br)):-soup-contains(\"serves\", \"Serves\", \"makes\", \"Makes\", \"servings\", \"Servings\", \"yield\", \"Yield\")"
+   ],
+   "strip": "^.*?(?=\\b(?:serves|makes|yields?)\\b|\\b\\d+(?:\\s*(?:to|-)\\s*\\d+)?\\s+servings\\b)"
+  },
+  "prep_time": {
+   "css": [
+    "p.Recipe__timeEntry[data-testid=PrepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "p.Recipe__timeEntry[data-testid=CookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "p.Recipe__timeEntry[data-testid=TotalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.RecipePostIntro__image img"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:Post Image|Image|Photo)$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.Post__kickerTags a"
+   ],
+   "many": true,
+   "drop": "^Recipes$"
+  },
+  "image_credit": {
+   "css": [
+    "div.RecipePostIntro__image div.ImageCaption__credit",
+    "div.Post__item figcaption.ImageCaption"
+   ],
+   "strip": "^\\(?\\s*(?:Image )?Credit:\\s*|\\s*\\)$"
+  }
+ }
+}

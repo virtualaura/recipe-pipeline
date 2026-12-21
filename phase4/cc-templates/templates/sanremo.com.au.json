@@ -1,0 +1,70 @@
+{
+ "domain": "sanremo.com.au",
+ "version": 1,
+ "notes": "Custom theme, 435 pages, all /recipes/. Ingredients in div.subsection.ingredients as ul.ingredientsList > li div.ingredientsList_label_text; 109 of 435 pages have several lists with h3 group headings (ids ingredient-2-1). Header photo in div.pageHeader--withImage on 434 of 435; spaghetti-puttanesca has no header photo. Times and serves in li.recipeOverview_item ('prep time 10 minuti'). No visible author line; 'Recipe by' appears in description prose on 2 of 435 pages. No image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.subsection.ingredients"
+  ],
+  "rows": "div.ingredientsList_label_text",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "ol.recipeMethod"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.pageHeader_title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pageHeader--withImage img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pageHeader--withImage img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "li.recipeOverview_item:-soup-contains('serves')"
+   ],
+   "strip": "^serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.recipeOverview_item:-soup-contains('prep time')"
+   ],
+   "strip": "^prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.recipeOverview_item:-soup-contains('cook time')"
+   ],
+   "strip": "^cook time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.featuredArchives a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

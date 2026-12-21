@@ -1,0 +1,70 @@
+{
+ "domain": "hungryplanetfoods.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 108 of 108 pages. 107 recipe pages and 1 listing (/recipes). Ingredients are one ul.list-ingredients inside article#ingredients on 107 of 107 recipe pages, with no group headings; brand-product rows carry a 'Buy Now' link, and a '* Please use whatever products...' disclaimer closes the list (as li or p). Method is article#instructions. Prep, cook, total time and servings are li items of ul.list-recipe-info. Recipe photo is figure.section__image img in the page header on 107 of 107. No author or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "article#ingredients div.article__entry"
+  ],
+  "rows": "ul.list-ingredients > li",
+  "skip": "^\\*\\s*Please use whatever products",
+  "row_strip": "\\s*Buy Now\\s*$"
+ },
+ "method": {
+  "css": [
+   "article#instructions div.article__entry"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.section__head h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.list-recipe-info > li:-soup-contains('Servings')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.list-recipe-info > li:-soup-contains('Preparation')"
+   ],
+   "strip": "\\s*Preparation\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "ul.list-recipe-info > li:-soup-contains('Cooking')"
+   ],
+   "strip": "\\s*Cooking\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "ul.list-recipe-info > li:-soup-contains('Total time')"
+   ],
+   "strip": "\\s*Total time\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "figure.section__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.section__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

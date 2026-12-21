@@ -1,0 +1,78 @@
+{
+ "domain": "mrchensdumplings.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, 73 recipe pages, no recipe plugin. Page renders the recipe twice (section.recipe-details.desktop and mobile); the desktop copy is taken. Ingredient list is p (often one p split at br), or ul/li; group headings are h3 inside the list on szechuan-chilli-oil, plain lines ('Dan Dan dressing', 'For the sauce', 'To garnish') elsewhere, tagged by heading_regex. 'Recipe Credit' block on 22 of 73 pages goes to recipe_source. No author and no image credit printed on any sampled page. Serves/prep/cook in the banner on 73 of 73.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-details.desktop div.recipe-details__ingredients-list-wrapper",
+   "div.recipe-details__ingredients-list-wrapper"
+  ],
+  "rows": "p, li",
+  "headings": "h3, h4",
+  "heading_regex": "^((?:For (?:the )?[A-Za-z ]+|[A-Z][A-Za-z ]+ (?:dressing|marinade|Marinade|Dressing)|To (?:garnish|serve)))\\s*:?$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "section.recipe-details.desktop div.recipe-details__method-step-text",
+   "div.recipe-details__method-step-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.page-banner__recipe-information.desktop div.page-banner__recipe-information--serves-wrapper span.page-banner__recipe-information-content"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.page-banner__recipe-information.desktop div.page-banner__recipe-information--prep-time-wrapper span.page-banner__recipe-information-content"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.page-banner__recipe-information.desktop div.page-banner__recipe-information--cooking-time-wrapper span.page-banner__recipe-information-content"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.page-banner__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.page-banner__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.page-banner__breadcrumb > span > span:nth-last-of-type(2) a"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-details__subheading-wrapper:has(h3.recipe-details__subheading:-soup-contains('Credit')) div.recipe-details__subheading-text"
+   ],
+   "strip": "^(?:Recipe (?:by|from)\\s+)|\\.\\s*$",
+   "many": true
+  }
+ }
+}

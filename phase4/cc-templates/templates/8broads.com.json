@@ -1,0 +1,75 @@
+{
+ "domain": "8broads.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD recipe on 182 pages. Recipe card is div#recipe-data in div#content.print-only: div#serves-times (Prep/Cook/Total Time, Servings spans), div#recipe-ingredients (ul li rows), div#recipe-instructions. Author is the first link after h1 ('By Yvonne Martin of The White Oak Inn'). 5 pages (chocolate-pear-tart) have no recipe card: ingredients are p elements between 'INGREDIENTS:' and 'PREPARATION:' in div.entry-content. 3 blog pages (cherry-bars) have no recipe list. Photo is div#header-img-wrapper img; 11 pages show the generic blog.jpg header instead.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients",
+   "div.entry-content:has(> p:-soup-contains('INGREDIENTS:'))"
+  ],
+  "heading_regex": "^Ingredients for (?:the )?(.+?)\\s*(?:\\(.*\\))?\\s*:?$",
+  "rows": "li:not(div.entry-content > ol li), div.entry-content > p:-soup-contains('INGREDIENTS:') ~ p:not(:-soup-contains('PREPARATION:')):not(p:-soup-contains('PREPARATION:') ~ p)"
+ },
+ "method": {
+  "css": [
+   "div#recipe-instructions",
+   "div.entry-content:has(> p:-soup-contains('PREPARATION:')) > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#content > h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#content > h1 + a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#serves-times > div:has(> span:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#serves-times > div:has(> span:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#serves-times > div:has(> span:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div#serves-times > div:has(> span:-soup-contains('Total Time'))"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div#header-img-wrapper img:not([src*='/blog.jpg']):not([data-src*='/blog.jpg']):not([data-lazy-src*='/blog.jpg'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

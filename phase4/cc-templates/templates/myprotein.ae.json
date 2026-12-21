@@ -1,0 +1,53 @@
+{
+ "domain": "myprotein.ae",
+ "version": 1,
+ "notes": "Blog articles (Tailwind layout), no recipe JSON-LD. Recipe body in div.container.article: h2 'Ingredients' then ul, h2 'Instructions' then ol. Multi-recipe pages repeat h3 recipe titles with their own lists. Author in div.author-details span.uppercase on 59 of 59 recipe pages. Group headings: h2/h3 directly before a ul, or a numbered h2 before h3 'Ingredients'. No servings field and no JSON-LD on 59 of 59; no photo credit shown. 10 of 69 pages give no rows (link roundups, blog-home pages without article).",
+ "ingredients": {
+  "scope": [
+   "article div.container.article"
+  ],
+  "rows": "ul > li",
+  "headings": ":is(h2,h3,h4):has(+ ul):not(:-soup-contains('Ingredients')), h2:has(~ h3:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "article div.container.article ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-details span.uppercase"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article div.article > img.brightness-50[src*='blogscdn']",
+    "article div.article figure img.text-center"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article div.article figure img.text-center"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

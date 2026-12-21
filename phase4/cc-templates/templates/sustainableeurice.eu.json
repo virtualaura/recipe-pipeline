@@ -1,0 +1,78 @@
+{
+ "domain": "sustainableeurice.eu",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD; ?lang= variants all serve English text. Recipe body in div.testopginterne. Ingredients: one p split at br inside the wp-block-column headed by h5 'Ingredients'; method in the column headed by h5 'Preparation'. Recipe photo in a figure that is not figure.wp-block-image (the wp-block-image figure is the same 2022/02 banner on every page). Servings '(Recipe for 4 people)' on 131 of 131 pages. Times only on the 5 bull-stew pages. 'Thanks to ... for the recipe' credit on 35 of 131 pages. No author, image credit, cuisine or category shown.",
+ "ingredients": {
+  "scope": [
+   "div.testopginterne div.wp-block-column:has(> h5:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.testopginterne div.wp-block-column:has(> h5:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.testopginterne figure:not(.wp-block-image) img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.testopginterne figure:not(.wp-block-image) img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.testopginterne p:-soup-contains('Recipe for')"
+   ],
+   "strip": "^\\(\\s*|\\)\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.testopginterne p:-soup-contains('Preparation time')"
+   ],
+   "strip": "^.*?Preparation time:\\s*|\\s*Cooking time:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.testopginterne p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*Cooking time:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.testopginterne p:-soup-contains('Thanks to'):-soup-contains('for the recipe')"
+   ],
+   "strip": "^Thanks to\\s+|,?\\s+for the recipe.*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "domain": "foodnessgracious.com",
+ "version": 2,
+ "notes": "Webflow site, no recipe plugin and no JSON-LD on most pages. Recipe card: div.recipe_info with h3 'Ingredients' (ul li rows, h4 group headings such as 'For the frosting:') and a second div.recipe_info with h3 'Instructions'. Details in div.recipe_detail rows (Course, prep/cook/total time, cuisine, servings). No visible author on 3 of 3 inspected pages; no photo credit element.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_info > h3:-soup-contains('Ingredients') + div.recipe-rich-text",
+   "div.recipe_info:has(h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, .recipe-rich-text > p:not(:has(> strong:only-child))",
+  "split_br": true,
+  "headings": ".recipe-rich-text h2, .recipe-rich-text h3, h4, h5, h6, .recipe-rich-text > p > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div.recipe_info:has(h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-header_heading",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_detail:has(> .recipe_detail-name:-soup-contains('SERVINGS'))",
+    "div.recipe_detail:-soup-contains('SERVINGS')"
+   ],
+   "strip": "(?i)^\\s*servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe_detail:-soup-contains('PREP TIME')"
+   ],
+   "strip": "(?i)^\\s*prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe_detail:-soup-contains('COOKing TIME')"
+   ],
+   "strip": "(?i)^\\s*cooking time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe_detail:-soup-contains('Total TIME')"
+   ],
+   "strip": "(?i)^\\s*total time:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe_detail:-soup-contains('CUISINE')"
+   ],
+   "strip": "(?i)^\\s*cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe_detail:-soup-contains('Course:')"
+   ],
+   "strip": "(?i)^\\s*course:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.article-header_img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.article-header_img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

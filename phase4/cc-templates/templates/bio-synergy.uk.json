@@ -1,0 +1,64 @@
+{
+ "domain": "bio-synergy.uk",
+ "version": 1,
+ "notes": "Shopify blog article; recipe is free text in div.article-content div.prose with no recipe card and no JSON-LD (0 of 102 pages). Ingredient lines sit in br-separated p, bare div or li, often in one p with the intro and method, so rows are split at br and cut by marker lines. By-line prints 'By admin'. Banner photo is absent on some pages (0 on matcha-smoothie-breakfast-bowl, 255-kcal-burgers), where og:image is the generic site share card.",
+ "ingredients": {
+  "scope": [
+   "div.article-content div.prose"
+  ],
+  "rows": "div.article-content div.prose > :is(p,h1,h2,h3,h4,h5,h6,b,strong,span,div):-soup-contains('Ingredient','INGREDIENT','What you need','What you will need','You will need','you will need','You’ll need','you’ll need'), div.article-content div.prose > :is(p,h1,h2,h3,h4,h5,h6,b,strong,span,div):-soup-contains('Ingredient','INGREDIENT','What you need','What you will need','You will need','you will need','You’ll need','you’ll need') ~ :is(p,div):not(:is(p,h1,h2,h3,h4,h5,h6,b,strong,span,div):-soup-contains('Ingredient','INGREDIENT','What you need','What you will need','You will need','you will need','You’ll need','you’ll need') ~ :is(p,h1,h2,h3,h4,h5,h6,b,strong,span,div):-soup-contains('Method','METHOD','Directions','DIRECTIONS','How to make','Instructions','INSTRUCTIONS','Prep and Cooking','Preparation') ~ *):not(.wprm-fallback-recipe), div.article-content div.prose > :is(p,h1,h2,h3,h4,h5,h6,b,strong,span,div):-soup-contains('Ingredient','INGREDIENT','What you need','What you will need','You will need','you will need','You’ll need','you’ll need') ~ :is(ul,ol):not(:is(p,h1,h2,h3,h4,h5,h6,b,strong,span,div):-soup-contains('Ingredient','INGREDIENT','What you need','What you will need','You will need','you will need','You’ll need','you’ll need') ~ :is(p,h1,h2,h3,h4,h5,h6,b,strong,span,div):-soup-contains('Method','METHOD','Directions','DIRECTIONS','How to make','Instructions','INSTRUCTIONS','Prep and Cooking','Preparation') ~ *) li, div.article-content div.prose table:has(th:-soup-contains('INGREDIENT','Ingredient')) td",
+  "split_br": true,
+  "heading_regex": "(?i)^((?:method|directions?|instructions?|preparation[^.]{0,40}|prep and cooking|how to make(?: me| it)?|ingredients?[^.]{0,40}|what you(?: will)? need|you will need|for the [\\w ,&-]{1,30}|for [\\w ]{1,30}|optional|toppings?|suggestions for toppings|filling[/\\w ]*|cake|base|sauce|dressing|marinade|icing|frosting))\\s*[:\\-–]?\\s*$",
+  "skip_groups": "(?i)^(method|directions?|instructions?|preparation|prep and cooking|how to make|frequently asked|follow us)",
+  "skip": "^(?=.{50,}$)[^\\d•\\-–½¼¾⅓⅔].*[.!?]\\s*$|^(?:the ingredients you|follow us|for more |subscribe|https?:|[({]?serves\\b|calories\\b|nutritional value|macros\\b|(?:prep|cook|cooking) time\\b|\\d+\\s*mins?\\s*-\\s*(?:prep|cook)|(?:protein|carbs|fats?)\\s*:\\s*\\d)",
+  "row_strip": "^\\s*[•\\-–]\\s*"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article-banner__content h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article__meta p:-soup-contains('By ')"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.article-banner img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-banner img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article-content div.prose > :is(p,h1,h2,h3,h4,h5,h6,b,strong,span,div):is(:-soup-contains('erves'),:-soup-contains('akes'),:-soup-contains('ERVES'),:-soup-contains('AKES'))"
+   ],
+   "strip": "^.*?\\b(?=(?:serves|makes)\\b[\\s:]*(?:approx\\.?\\s*)?\\d)|(?<=\\d)\\b(?!\\s*(?:-|to)\\s*\\d).*$",
+   "drop": "^(?!(?:serves|makes)\\b)"
+  },
+  "prep_time": {
+   "css": [
+    "div.article-content div.prose > p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep time\\s*[:\\-–]?\\s*|\\s*(?:Cook|Total|Ingredients).*$",
+   "drop": "^.{31,}$"
+  },
+  "cook_time": {
+   "css": [
+    "div.article-content div.prose > p:-soup-contains('Cook time')"
+   ],
+   "strip": "^.*?Cook time\\s*[:\\-–]?\\s*|\\s*(?:Prep|Total|Ingredients).*$",
+   "drop": "^.{31,}$"
+  }
+ }
+}

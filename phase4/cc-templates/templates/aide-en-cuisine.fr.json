@@ -1,0 +1,64 @@
+{
+ "domain": "aide-en-cuisine.fr",
+ "version": 1,
+ "notes": "WordPress (Sinatra theme), no recipe plugin; recipes are prose posts in div.entry-content. Two ingredient layouts: a ul list after an h2/h3 heading containing 'ngrédient' (most pages, e.g. cassoulet, chouquettes, brownie), or a table whose header row has a 'Quantité' column (bûche, crêpes, cookies Mie Câline, huîtres, séricaia, foie gras, streusel). The table wins when present, except a header naming 'Ingrédient principal' (cassoulet summary table, 4 of 14 foods). Bûche tables carry group names in the first header cell. 'Matériel' h3 groups are skipped. Author in span.post-author on 123 of 123 recipe pages; no image credit on sampled pages; servings in a 'Pour N personnes' paragraph on 68 of 123. 12 of 135 pages give no rows (listing /recettes/, roundup 18-salades, and pages without a list or Quantité table, e.g. glace-au-chocolat-maison).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "table:not(:has(thead)):has(tr:first-child > :-soup-contains('Quantité')):not(:has(tr:first-child > :-soup-contains('rincipa'))) tbody > tr:not(:first-child), table:has(thead :-soup-contains('Quantité')):not(:has(thead :-soup-contains('rincipa'))) tbody > tr, article:not(:has(table:has(tr:first-child > :-soup-contains('Quantité')):not(:has(tr:first-child > :-soup-contains('rincipa'))))) h2:-soup-contains('ngrédient') ~ ul:not(h2:-soup-contains('ngrédient') ~ h2 ~ ul) > li, article:not(:has(table:has(tr:first-child > :-soup-contains('Quantité')):not(:has(tr:first-child > :-soup-contains('rincipa'))))) h3:-soup-contains('ngrédient') ~ ul:not(h3:-soup-contains('ngrédient') ~ :is(h2, h3) ~ ul) > li",
+  "headings": "table:not(:has(thead)):has(tr:first-child > :-soup-contains('Quantité')):not(:has(tr:first-child > :-soup-contains('rincipa'))) tbody > tr:first-child > :first-child:not(:-soup-contains('Ingrédient')),article:not(:has(table:has(tr:first-child > :-soup-contains('Quantité')):not(:has(tr:first-child > :-soup-contains('rincipa'))))) h2:-soup-contains('ngrédient') ~ :is(h3, h4):not(h2:-soup-contains('ngrédient') ~ h2 ~ *):has(~ ul), article:not(:has(table:has(tr:first-child > :-soup-contains('Quantité')):not(:has(tr:first-child > :-soup-contains('rincipa'))))) h3:-soup-contains('ngrédient') ~ h4:not(h3:-soup-contains('ngrédient') ~ :is(h2, h3) ~ *)",
+  "skip_groups": "(?i)mat[ée]riel|ustensile"
+ },
+ "method": {
+  "css": [
+   "div.entry-content h2:is(:-soup-contains('réparation'), :-soup-contains('tape')) ~ :is(p, ol, ul, h3, h4):not(h2:is(:-soup-contains('réparation'), :-soup-contains('tape')) ~ h2 ~ *)",
+   "div.entry-content h2:-soup-contains('ngrédient') ~ :is(p, ol, ul, h3, h4)",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.post-author span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content h2:-soup-contains('ngrédient') ~ p:-soup-contains('personne')",
+    "div.entry-content h2:-soup-contains('ngrédient') ~ p:-soup-contains('portion')"
+   ],
+   "strip": "^.*?(?=\\b[Pp]our \\d)|(?<=personnes)\\b.*$|(?<=portions)\\b.*$|\\s*:\\s*$",
+   "drop": "^(?![Pp]our \\d)"
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumb.entry-media img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumb.entry-media img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.entry-meta div.post-category a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

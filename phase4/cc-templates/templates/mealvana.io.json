@@ -1,0 +1,61 @@
+{
+ "domain": "mealvana.io",
+ "version": 1,
+ "notes": "Webflow site, no known platform. Recipe card: h1 in div.recipe-header_info-card, photo img.recipe-image, div.credit 'Author: X Photograph: Y', servings in div.background-color-gold inside div.recipe-body_ingredients-components, ingredient rows are p in div.ingredients, method in div.recipe-body_directions-wrapper, time in div.cooktime.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-body_ingredients-components div.w-embed"
+  ],
+  "rows": "p, div:not(:has(p, div))"
+ },
+ "method": {
+  "css": [
+   "div.recipe-body_directions-wrapper"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header_info-card h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.credit:-soup-contains('Author')"
+   ],
+   "strip": "^.*?Author\\s*:\\s*|\\s*\\|?\\s*Photo(?:graph)?s?\\s*(?:by)?\\s*:.*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-body_ingredients-components div.background-color-gold",
+    "div.recipe-body_ingredients-components > div.text-font-compadre-regular"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header_info-card div.cooktime"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-image:not(.w-dyn-bind-empty)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-image:not(.w-dyn-bind-empty)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-header_image-wrapper:has(img.recipe-image:not(.w-dyn-bind-empty)) div.credit:-soup-contains('Photo')"
+   ],
+   "absent_if_unmatched": true,
+   "strip": "^.*Photo(?:graph)?s?\\s*(?:by)?\\s*:\\s*"
+  }
+ }
+}

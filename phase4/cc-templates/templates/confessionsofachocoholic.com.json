@@ -1,0 +1,64 @@
+{
+ "domain": "confessionsofachocoholic.com",
+ "version": 1,
+ "notes": "WordPress theme with an hrecipe card (div.recipe.hrecipe) on 300 of 343 pages; no JSON-LD on 343 of 343. Ingredients are p elements with <br> lines inside div.ingredients; group headings are h4 inside div.ingredients (chocolate-birthday-cake, cherry-pie-stuffed-chocolate-cake). Name is .fn in the card. Author is the visible byline 'posted on DATE by Bianca Garcia' in div.postmeta. Image is og:image. Servings span.yield on 231 of 298 card pages; prep/cook/total in .preptime/.cooktime/.duration on about 88 pages. 43 pages have no card (roundups, prose-only posts such as how-to-make-gnocchi) and give no rows. Source credit lines ('recipe adapted from Pixelated Crumb') are direct children of the card; prose mentions in the post body are not taken. No image credits found.",
+ "ingredients": {
+  "scope": [
+   "div.hrecipe .ingredients"
+  ],
+  "rows": "p",
+  "headings": "h4",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.hrecipe .instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hrecipe .fn"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post .postmeta"
+   ],
+   "strip": "^.*?\\bby\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.hrecipe span.yield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_source": {
+   "css": [
+    "div.hrecipe > *:not(.ingredients):not(.instructions):is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe by'), :-soup-contains('nspired by'), :-soup-contains('ecipe courtesy'))"
+   ],
+   "strip": "^.*?(?:adapted from|recipe from|recipe by|inspired by|recipe courtesy of)\\s+(?:the\\s+)?|\\s*[.)]\\s*$",
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "div.hrecipe .preptime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.hrecipe .cooktime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.hrecipe .duration"
+   ]
+  }
+ }
+}

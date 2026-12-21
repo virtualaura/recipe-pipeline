@@ -1,0 +1,52 @@
+{
+ "domain": "mixable.de",
+ "version": 1,
+ "notes": "German cocktail site, custom markup, 50 recipe pages of 59 saved; 9 site pages (archive, filter, trending, add) give no rows. Ingredients are one div split by <br> under h2 Zutaten, with a unit dropdown glued to the last row (stripped); Garnitur rows kept, Glas group skipped. Author line 'Eingetragen von X.' on 39 of 50; recipe photo only as header carousel image on 11 of 50; no servings, times or image credit on 50 of 50.",
+ "ingredients": {
+  "scope": [
+   "div.col-12.col-md-7.mb-2:has(> div.d-flex.justify-content-center a)"
+  ],
+  "rows": "div.d-flex.justify-content-center:not(#yield-input) > div:has(> a), div.ps-3",
+  "headings": "h2",
+  "split_br": true,
+  "skip": "^Einheit anpassen",
+  "skip_groups": "^Glas",
+  "row_strip": "Einheit anpassen\\.\\.\\..*$"
+ },
+ "method": {
+  "css": [
+   "ol.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.infohead"
+   ],
+   "strip": "^Rezept\\s+"
+  },
+  "author_name": {
+   "css": [
+    "div.col > span.text-secondary.small"
+   ],
+   "strip": "^Eingetragen von\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.carousel-item.active div.header-img img.d-none.d-md-block",
+    "div.carousel-item.active div.header-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

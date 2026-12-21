@@ -1,0 +1,57 @@
+{
+ "domain": "thetriangle.org.au",
+ "version": 1,
+ "notes": "WordPress (Enfold) community newspaper posts, no JSON-LD and no recipe plugin on 53 of 53 pages. The recipe is free text in div.entry-content: an 'Ingredients' paragraph (bold heading + <br> lines, or a bare 'Ingredients:' paragraph followed by one <p> or <ul> per line) ending at a Method/Directions/Instructions paragraph; 11 of 53 pages have no 'Ingredients' word and print the list as <br> paragraphs after the byline, so every <br> paragraph on those pages is taken. Servings printed on 3 of 53 pages ('Serves 4'). No photo credits.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > :is(p,h2,h3,h4):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(> :is(strong,b,em,span):-soup-contains('Ingredients')), :has(> :is(strong,b,em,span):-soup-contains('INGREDIENTS'))), div.entry-content > :is(p,h2,h3,h4):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(> :is(strong,b,em,span):-soup-contains('Ingredients')), :has(> :is(strong,b,em,span):-soup-contains('INGREDIENTS'))) ~ :is(p,div,h3,h4):not(:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('Preparation'))):not(:is(p,h2,h3,h4):is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('Preparation')) ~ *):not(:is(p,h2,h3,h4):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(> :is(strong,b,em,span):-soup-contains('Ingredients')), :has(> :is(strong,b,em,span):-soup-contains('INGREDIENTS'))) ~ :is(ul,ol) ~ *), div.entry-content > :is(p,h2,h3,h4):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(> :is(strong,b,em,span):-soup-contains('Ingredients')), :has(> :is(strong,b,em,span):-soup-contains('INGREDIENTS'))) ~ :is(ul,ol):not(:is(p,h2,h3,h4):is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('Preparation')) ~ *) li, div.entry-content:not(:has(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) > p:has(br),div.entry-content:not(:has(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) > ul li",
+  "headings": "div.entry-content > :is(p,h2,h3,h4):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(> :is(strong,b,em,span):-soup-contains('Ingredients')), :has(> :is(strong,b,em,span):-soup-contains('INGREDIENTS'))) ~ :is(p,h3,h4):has(> :is(b,strong)):not(:has(br)):not(:is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('Preparation'))):not(:is(p,h2,h3,h4):is(:-soup-contains('Method'), :-soup-contains('METHOD'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('Preparation')) ~ *), div.entry-content:not(:has(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'))) > p:has(> :is(b,strong)):not(:has(br))",
+  "split_br": true,
+  "skip_groups": "what (?:you |to )do|^method|^directions|^instructions",
+  "heading_regex": "^(Here.s what (?:you will need|you do|to do))\\s*:?\\s*$",
+  "skip": "^(?:Ingredients|INGREDIENTS)\\s*:?\\s*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.blog-author span.fn, div.entry-content > p:first-child > em, div.entry-content > h5:first-child"
+   ],
+   "strip": "^(?:Contributed|Conbributed|Recipe)?\\s*by\\s+",
+   "drop": "^.{50,}$|^(?:Using|from)\\b",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img",
+    "div.big-preview img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains-own('Serves')"
+   ],
+   "drop": "^.{40,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.blog-categories a"
+   ],
+   "drop": "^Recipes$",
+   "many": true
+  }
+ }
+}

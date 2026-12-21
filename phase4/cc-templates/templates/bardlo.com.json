@@ -1,0 +1,81 @@
+{
+ "domain": "bardlo.com",
+ "version": 1,
+ "notes": "WordPress Blocksy theme, no recipe plugin and no JSON-LD on 85 of 85 pages. Ingredients are a plain ul after an h2 'Ingredients' in div.entry-content, method is the ol after h2 'Instructions'; group headings are further h2/h3/p between the two (pina-colada-smoothie-bowl 'For Topping:'). The hero-section image is the author gravatar; the recipe photo is the first img in div.entry-content. Author in li.meta-author. 83 of 85 pages end with an unrendered [recipe_card] shortcode; 2 pages carry a rendered card with a duplicate list (h3 Ingredients/Steps) and Servings/Prep/Cook, the only servings and times on the site. No total time, cuisine, credit, source or book text on 85 of 85 pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2:-soup-contains-own('Ingredients') ~ ul:not(h2:-soup-contains-own('Instructions') ~ ul) > li",
+  "headings": "h2:-soup-contains-own('Ingredients') ~ :is(h2, h3, h4, p):not(h2:-soup-contains-own('Instructions'), h2:-soup-contains-own('Instructions') ~ *)"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains-own('Instructions') + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.meta-author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ":has(> h3:-soup-contains-own('Steps')) :-soup-contains-own('Servings') + *"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ":has(> h3:-soup-contains-own('Steps')) :-soup-contains-own('Prep') + *"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ":has(> h3:-soup-contains-own('Steps')) :-soup-contains-own('Cook') + *"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "domain": "cadburydessertscorner.com",
+ "version": 5,
+ "notes": "HubSpot site. Ingredient card div.recepie__ingredients-packet div.list-items holds h3 group headings and li rows; some li carry a 'Buy' shop link.",
+ "ingredients": {
+  "scope": [
+   "div.recepie__ingredients-packet div.list-items"
+  ],
+  "rows": "li",
+  "row_strip": "\\s*\\bBuy\\s*$",
+  "headings": "h3",
+  "skip": "^\\s*$|^[A-Z][^.]{20,}\\.\\s+[A-Z].{40,}\\.\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recepie__left-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recepie__left-heading h1"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "div.recepie__author-name span",
+    "h6.author-bio__name"
+   ],
+   "drop": "^[A-Z][a-z]{2} \\d{1,2}, \\d{4}$"
+  },
+  "servings": {
+   "css": [
+    "p#serves-count",
+    "ld:recipeYield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.recepie__left-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recepie__left-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "total_time": {
+   "css": [
+    "div.recepie__icons-text:has(img[alt='Frame-time']) p > span"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

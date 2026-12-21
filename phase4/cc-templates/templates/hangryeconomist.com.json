@@ -1,0 +1,94 @@
+{
+ "domain": "hangryeconomist.com",
+ "version": 1,
+ "notes": "Two recipe-card plugins: Tasty Recipes (div.tasty-recipes-ingredients, rows are p, group headings h4) on 87 of 179 pages, WPZoom Recipe Card (ul.ingredients-list, rows li.ingredient-item, group rows li.ingredient-item-group) on 92 of 179. Some Tasty h4 elements hold an ingredient (creamy-sausage-breakfast-casserole: '1 tablespoon of cooking oil'), so h4 is taken as a row and only lines ending in ':' are tagged as headings. Author shown in the post header span.entry-author-name.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients",
+   "div.wpzoom-recipe-card div.recipe-card-ingredients",
+   "ul.ingredients-list"
+  ],
+  "rows": ":is(h4, p, li.ingredient-item):not(li *)",
+  "heading_regex": "^\\s*(.*\\S)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div.recipe-card-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.tasty-recipes-title",
+    "h2.recipe-card-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name",
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield",
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings\\s*|\\s*\\d+\\s*x\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "span.tasty-recipes-prep-time",
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.tasty-recipes-cook-time",
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Cook'))"
+   ],
+   "strip": "^Cook(ing)? time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time",
+    "div.recipe-card-details .detail-item:has(.detail-item-label:-soup-contains('Total time'))"
+   ],
+   "strip": "^Total time\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.tasty-recipes-cuisine",
+    "span.recipe-card-cuisine mark"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.tasty-recipes-category",
+    "span.recipe-card-course mark"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "div.recipe-card-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "div.recipe-card-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

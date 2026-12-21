@@ -1,0 +1,47 @@
+{
+ "domain": "pantryvault.com",
+ "version": 1,
+ "notes": "Video-recipe aggregator (theme videolink, no plugin). 161 pages: 91 /recipes/ pages with a YouTube embed and an ingredient card (div.space-y-3 rows: name, optional 'More Recipes' link, amount); 70 /ingredients/ listing pages with no recipe. Method is p[id^=step] timestamped steps. Author is the Channel and Host lines of the Video Stats box. The page shows a YouTube embed, not a photo; og:image is the video thumbnail (thumbnail_<video id>) on 91 of 91 recipe pages, favicon on listing pages. Tags are mixed (occasion, dish, cuisine) and not mapped. No times, no image credit, no source/book seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.bg-white.rounded-lg:has(> div.space-y-3 > div.flex.justify-between)"
+  ],
+  "rows": "div.space-y-3 > div.flex.justify-between"
+ },
+ "method": {
+  "css": [
+   "div.space-y-4:has(p[id^='step'])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.bg-white h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.space-y-2.text-sm > div:-soup-contains('Channel:'), div.space-y-2.text-sm > div:-soup-contains('Host:')"
+   ],
+   "strip": "^(?:Channel|Host):\\s*",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.bg-white.rounded-lg:has(> div.space-y-3) span:-soup-contains('Serves:')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='thumbnail_']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

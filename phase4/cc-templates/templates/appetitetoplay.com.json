@@ -1,0 +1,70 @@
+{
+ "domain": "appetitetoplay.com",
+ "version": 1,
+ "notes": "Drupal h-recipe nodes, no JSON-LD on 124 of 124 pages. Ingredient rows are div.p-ingredient (amount in div.double-field-first, food in div.double-field-second) in div.field--name-field-ingredients; equipment is a separate field. Yield, preparation and cooking time are Drupal fields; no author byline; credits in div.field--name-field-acknowledgements ('Source: Nicole Fetterly, RD', 'Adapted from ...'). 2 of 124 pages (food-activities) carry no recipe.",
+ "ingredients": {
+  "scope": [
+   "div.h-recipe div.field--name-field-ingredients"
+  ],
+  "rows": "div.p-ingredient"
+ },
+ "method": {
+  "css": [
+   "div.h-recipe div.e-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.h-recipe div.p-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.h-recipe div.field--name-field-preparation-time .field__item"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.h-recipe div.field--name-field-cooking-time .field__item"
+   ],
+   "drop": "^0 minutes$"
+  },
+  "image_url": {
+   "css": [
+    "div.h-recipe img.u-photo",
+    "div.h-recipe div.field--name-field-photo picture img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.h-recipe div.field--name-field-photo img[alt]:not(.u-photo)",
+    "div.h-recipe img.u-photo[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.h-recipe div.field--name-field-acknowledgements p:is(:-soup-contains('Source'), :-soup-contains('dapted from'), :-soup-contains('aken from'), :-soup-contains('ecipe from'), :-soup-contains('ourtesy of'))"
+   ],
+   "strip": "^(?:Source\\s*:\\s*)?(?:Recipe\\s+)?(?:[Aa]dapted from|[Tt]aken from|[Ff]rom|[Cc]ourtesy of)?\\s*(?:the\\s+)?|,\\s*p\\.\\s*\\d+.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

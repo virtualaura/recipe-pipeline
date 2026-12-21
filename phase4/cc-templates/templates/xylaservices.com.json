@@ -1,0 +1,54 @@
+{
+ "domain": "xylaservices.com",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD, no recipe plugin. Recipe body in div.c-wrapper__inner: p 'Cooking time of N minutes – Serves N', h2 Nutritional Information, h2 Allergens, h2 Ingredients followed by ul.wp-block-list (sometimes p group labels), h2 Method followed by ol/ul. Only images are footer logos and accreditation badges (6 per page on 3 of 3 checked pages), so no recipe photo.",
+ "ingredients": {
+  "scope": [
+   "div.c-wrapper__inner:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Method') ~ ul) > li, h2:-soup-contains('Ingredients') ~ ol:not(h2:-soup-contains('Method') ~ ol) > li",
+  "headings": "h2:-soup-contains('Ingredients') ~ p:not(h2:-soup-contains('Method') ~ p), h2:-soup-contains('Ingredients') ~ h3:not(h2:-soup-contains('Method') ~ h3)",
+  "heading_regex": "^\\s*(For the [^:]{1,40}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Method') ~ ol",
+   "h2:-soup-contains('Method') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.c-hero__title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.c-wrapper__inner > p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.c-wrapper__inner > p:-soup-contains('Cooking time of')"
+   ],
+   "strip": "^.*?Cooking time of\\s*|\\s*[–-]\\s*Serves.*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

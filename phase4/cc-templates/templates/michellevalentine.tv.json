@@ -1,0 +1,71 @@
+{
+ "domain": "michellevalentine.tv",
+ "version": 1,
+ "notes": "WordPress Avada blog, no recipe plugin, no JSON-LD on 100 of 100 pages. Recipe sits in div.post-content, on some pages inside a nested div.markdown, between an Ingredients heading (h2-h5 or short p) and a Preparation/Instructions/Directions/Method heading; rows are p or ul li, some pages keep them in one p split by br. Second lists are headed like 'Dip Ingredients' or 'Crumble:'. The author name exists only in span.vcard.rich-snippet-hidden on the 2 pages probed, and 'By Michelle' occurs on 0 of 100 pages, so author_name is declared not shown. 'Photo by' and 'Photo credit' occur on 0 of 100 pages.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": ":is(div.post-content,div.markdown) > :is(h2,h3,h4,h5,p:not(:-soup-contains('. '))):-soup-contains('Ingredients') ~ p:not(:is(h2,h3,h4,h5,p:has(strong),p:has(b)):is(:-soup-contains('Preparation'),:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method'),:-soup-contains('More to Love')) ~ p), :is(div.post-content,div.markdown) > :is(h2,h3,h4,h5,p:not(:-soup-contains('. '))):-soup-contains('Ingredients') ~ ul li:not(:is(h2,h3,h4,h5,p:has(strong),p:has(b)):is(:-soup-contains('Preparation'),:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method'),:-soup-contains('More to Love')) ~ ul li)",
+  "headings": ":is(div.post-content,div.markdown) > :is(h2,h3,h4,h5,h6,p):-soup-contains(' Ingredients'):not(:-soup-contains('. '))",
+  "heading_regex": "^(?!Instructions|Directions|Preparation|Method|Servings|Prep Time|Cook Time)([A-Z][\\w &'’-]{1,30}):\\s*(?:\\(optional\\))?$",
+  "split_br": true,
+  "skip": "^(\\.|Subscribe to Michelle Valentine.*|Servings:?\\b.*|Prep Time:?\\b.*|Cook Time:?\\b.*|Quick Tip:.*|This recipe (makes|yields)\\b.*|Tape it to your fridge.*|(Method of Preparation|Preparation|Instructions|Directions|Method)\\s*:?)$"
+ },
+ "method": {
+  "css": [
+   ":is(div.post-content,div.markdown) > :is(h2,h3,h4,h5,p:has(strong),p:has(b)):is(:-soup-contains('Preparation'),:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method')) ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "ul.slides img.wp-post-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    ":is(div.post-content,div.markdown) > :is(h2,h3,h4,h5):-soup-contains('Servings') + p",
+    ":is(div.post-content,div.markdown) > p:-soup-contains('Servings')",
+    ":is(div.post-content,div.markdown) > p:is(:-soup-contains('This recipe makes'),:-soup-contains('This recipe yields'))"
+   ],
+   "strip": "^.*?(Servings:?|This recipe (makes|yields)( approximately)?)\\s*|\\s+(Prep Time|Cook Time|Total Time|Ingredients).*$| and is .*$|\\.$"
+  },
+  "prep_time": {
+   "css": [
+    ":is(div.post-content,div.markdown) > :is(h2,h3,h4,h5):-soup-contains('Prep Time') + p",
+    ":is(div.post-content,div.markdown) > p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time:?\\s*|\\s+(Cook Time|Total Time|Ingredients).*$"
+  },
+  "cook_time": {
+   "css": [
+    ":is(div.post-content,div.markdown) > :is(h2,h3,h4,h5):-soup-contains('Cook Time') + p",
+    ":is(div.post-content,div.markdown) > p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:?\\s*|\\s+(Total Time|Ingredients).*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.fusion-meta-info a[rel~='category']"
+   ],
+   "many": true,
+   "drop": "^(BLOG|RECIPES|TRAVEL)$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

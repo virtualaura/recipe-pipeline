@@ -1,0 +1,56 @@
+{
+ "domain": "gigofecw.org",
+ "version": 1,
+ "notes": "RapidWeaver blog, no JSON-LD on 167 of 167 pages. Each page is a blog archive (div.blog-archive-entries-wrapper) holding one or more div.blog-entry; tag and category pages with several entries are listings (scope requires a single entry). Entries filed in 'Cookout' are compilations of 15+ recipes from different members in one entry and are not taken. The recipe is free text in div.blog-entry-body split by <br>: headings such as 'Ingredients:', 'Cake Ingredients' and 'Directions:' are plain lines (in strong or u); rows under Directions/Notes headings are dropped. No servings, times, image credit or alt text on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.blog-archive-entries-wrapper:not(:has(> div.blog-entry ~ div.blog-entry)) > div.blog-entry:not(:has(span.blog-entry-category:-soup-contains('Cookout')))"
+  ],
+  "rows": "div.blog-entry-body",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:[^\\s:.]+\\s+){0,6}(?:Ingredients|Directions|Instructions|Method|Preparation|Procedure|Assembly|Notes?)(?=\\s*:?\\s*$)|(?:Recipe\\s+)?(?:Yield|Makes)\\b.*)\\s*:?\\s*$",
+  "skip_groups": "(?:Directions|Instructions|Method|Preparation|Procedure|Assembly|Notes?)$|^(?:Recipe\\s+)?(?:Yield|Makes)\\b",
+  "skip": "^(?:If you are making this recipe|Guide to Gluten|Submitted by|Original Recipe|Tags?:|Category:|Recipe (?:by|from|adapted)|Adapted from|Source:)|^(?![\\d¼½¾⅓⅔⅛]|One |Two |Three |A |An )(?:\\S+\\s+){11,}"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-archive-entries-wrapper:not(:has(> div.blog-entry ~ div.blog-entry)) > div.blog-entry:not(:has(span.blog-entry-category:-soup-contains('Cookout'))) h1.blog-entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.blog-archive-entries-wrapper:not(:has(> div.blog-entry ~ div.blog-entry)) > div.blog-entry:not(:has(span.blog-entry-category:-soup-contains('Cookout'))) div.blog-entry-body img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.blog-archive-entries-wrapper:not(:has(> div.blog-entry ~ div.blog-entry)) > div.blog-entry:not(:has(span.blog-entry-category:-soup-contains('Cookout'))) div.blog-entry-body span:-soup-contains('Submitted by')"
+   ],
+   "strip": "^.*?Submitted by:?\\s*|\\s*\\(.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.blog-archive-entries-wrapper:not(:has(> div.blog-entry ~ div.blog-entry)) > div.blog-entry:not(:has(span.blog-entry-category:-soup-contains('Cookout'))) span.blog-entry-category"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.blog-archive-entries-wrapper:not(:has(> div.blog-entry ~ div.blog-entry)) > div.blog-entry:not(:has(span.blog-entry-category:-soup-contains('Cookout'))) div.blog-entry-body span:-soup-contains('Original Recipe by')"
+   ],
+   "strip": "^.*?Original Recipe by:?\\s*|\\s*Submitted by.*$",
+   "many": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

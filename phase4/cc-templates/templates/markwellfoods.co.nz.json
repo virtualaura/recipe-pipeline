@@ -1,0 +1,52 @@
+{
+ "domain": "markwellfoods.co.nz",
+ "version": 1,
+ "notes": "Elementor pages, no JSON-LD (50 of 50). Ingredients sit in div#ingredients_list either as ul/li (newer pages) or as one p with bullet lines split at br (older pages). Group headings are plain lines ('For Dressing', 'Optional Garnish'); a trailing 'Cooking Tip' block is dropped via skip_groups. 'Serves N' and a time line sit in one meta widget on 50 of 50 pages. Recipe photo is an Elementor background image; og:image carries it. No author or image credit printed on 50 of 50 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "#ingredients_list ul",
+   "#ingredients_list div.elementor-widget-container"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-–]\\s*",
+  "heading_regex": "^((?:For|To make|To serve) (?:the )?[A-Za-z &]{2,30}:?|Optional [A-Za-z ]{2,30}|[A-Za-z ]{0,20}Garnish|(?i:cooking tips?|tips?|notes?):?)$",
+  "skip_groups": "(?i)\\btips?\\b|\\bnotes?\\b"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-heading:-soup-contains('Method') + div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget:has(> div > *:-soup-contains('Serves')) *:-soup-contains('Serves'):not(:has(*))"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.elementor-widget:has(> div > *:-soup-contains('Serves')) *:-soup-contains('min'):not(:has(*:-soup-contains('min')))"
+   ]
+  }
+ }
+}

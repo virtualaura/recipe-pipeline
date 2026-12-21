@@ -1,0 +1,68 @@
+{
+ "domain": "indiansupperclub.com",
+ "version": 1,
+ "notes": "CMSMasters WordPress project pages, no JSON-LD. Ingredients are td[itemprop=recipeIngredient] cells in table.cmsmasters_project_ingredients (51 of 52 pages); shepu-batata uses div.project_features_item_title cells instead. Group headings are ordinary cells ending in a colon ('Seasoning sauce:', 'Tadka /Seasoning:'). Method in table.cmsmasters_project_instructions. Author 'by Sumitra' in span.cmsmasters_project_author. Hero photo is figure.cmsmasters_img_wrap a.highImg img on 52 of 52 pages; a second figure holds the site placeholder 2021/02/1-02.jpg. Servings printed only in a 'Serves N' paragraph on 2 of 52 pages ('serves' lowercase on 2 more, inside prose). No times, no image credit.",
+ "ingredients": {
+  "scope": [
+   "div.cmsmasters_open_project_left_wrap"
+  ],
+  "rows": "td[itemprop='recipeIngredient'], div.project_features_item_title",
+  "headings": "h3.project_features_title:not(:-soup-contains('Ingredients'))",
+  "heading_regex": "^\\s*([^\\d][^:]{0,40}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "table.cmsmasters_project_instructions",
+   "div.cmsmasters_project_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.cmsmasters_project_title",
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+Indian Supper Club$"
+  },
+  "author_name": {
+   "css": [
+    "span.cmsmasters_project_author[itemprop='author']"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "figure.cmsmasters_img_wrap a.highImg img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "/2021/02/1-02\\.jpg$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.cmsmasters_img_wrap a.highImg img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.cmsmasters_project_category"
+   ],
+   "strip": "^\\s*in\\s+"
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Serves ')"
+   ],
+   "strip": "^\\s*Serves\\s+|[\\s.]*[/.]\\s*1\\s*(?:cup|tsp|tbsp).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

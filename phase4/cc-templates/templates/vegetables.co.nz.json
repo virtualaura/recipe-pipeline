@@ -1,0 +1,48 @@
+{
+ "domain": "vegetables.co.nz",
+ "version": 1,
+ "notes": "SilverStripe site, no JSON-LD, no author or photo credit shown (0 of 150 pages). Ingredients are p elements split at br inside section.element--recipeblock; the first p is the yield ('Serves 4'), on some pages joined to the first ingredients by br. Group lines like 'Optional:' sit inside the same p. Some pages put variations or a sub-recipe (quesadilla tortillas) in a later method section.",
+ "ingredients": {
+  "scope": [
+   "section.element--recipeblock div.content-element__content"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^(?:Serves|Makes)\\b[^,]{0,40}$",
+  "heading_regex": "^([^:\\d¼½¾⅓⅔]{2,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.element:not(.element--recipeblock) div.content-element__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.element--recipeblock img.image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.element--recipeblock p:-soup-contains('Serves')",
+    "section.element--recipeblock p:-soup-contains('Makes')"
+   ],
+   "strip": "(?<=\\d)\\s+(?=[\\d¼½¾⅓⅔]).*$"
+  }
+ }
+}

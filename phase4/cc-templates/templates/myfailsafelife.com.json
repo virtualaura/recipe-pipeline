@@ -1,0 +1,102 @@
+{
+ "domain": "myfailsafelife.com",
+ "version": 1,
+ "notes": "WP Delicious Recipes card (.dr-ingredients-list) on 161 of 168 pages, in two layouts: /recipe/ single pages (h1.dr-entry-title, figure.dr-feature-image) and blog posts with an embedded card (h1.entry-title, div.dr-image or div.post-thumbnail photo). 5 pages carry a WP Recipe Maker fallback card (div.wprm-fallback-recipe: ingredients ul li, method ol li). 2 pages (recipe-search) have no recipe. Group headings are h3 inside .recipe-ingredients ('OPTIONAL' on recipe/beef-potato-hash); an h3 'Ingredients' title outside it (black-bean-lentil-and-potato-stew) is excluded. 3 /recipe/ pages (e.g. recipe/chickpea-oat-bars) show no recipe photo; their div.dr-recipe-fig images are prev/next recipe links. Servings shown on 138 of 166 recipe pages (span.dr-yields). Author span.dr-byline or span.author.vcard; no image credit on the 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div.wprm-fallback-recipe"
+  ],
+  "rows": "ul li",
+  "headings": ".recipe-ingredients h3, .recipe-ingredients h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction",
+   "div.wprm-fallback-recipe ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1.entry-title",
+    "h2.wprm-fallback-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline",
+    "span.author.vcard"
+   ],
+   "strip": "^Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "span.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time"
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys)",
+    "div.wprm-fallback-recipe-meta-course"
+   ],
+   "strip": "^Courses?:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine",
+    "div.wprm-fallback-recipe-meta-cuisine"
+   ],
+   "strip": "^Cuisines?:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "div.dr-image img.wp-post-image",
+    "div.post-thumbnail img.wp-post-image",
+    "img.wprm-fallback-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

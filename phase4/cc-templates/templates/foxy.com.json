@@ -1,0 +1,54 @@
+{
+ "domain": "foxy.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 78 of 78 pages. Recipe card div#recipe-detail on 77 of 78 (the other is the /recipes listing). Ingredients in div#ingredients: li rows on most pages, p rows on some (vegetable-pot-pie), with p headings ending in ':' (Dressing:, Dijon Mustard Dressing:) and h-headings on others (jerk-chicken-sandwich). Method in div#preparation. Hero photo only in meta og:image under /recipe-photos/heroes/ (77 of 77). Servings as 'Serves:' in div.servings-time (65), 'Makes:' (2) or 'Yields:' (1); 9 pages print none. No author, photo credit or source text on 78 of 78 pages (count of Photo, Recipe by, Adapted from, courtesy).",
+ "ingredients": {
+  "scope": [
+   "div#recipe-detail div#ingredients"
+  ],
+  "rows": "li, p:not(:has(li)):not(:has(p))",
+  "heading_regex": "^\\s*([A-Z][^0-9:]{1,40}):\\s*$",
+  "skip": "^\\s*Ingredients:?\\s*$",
+  "split_br": true,
+  "continuation": "^\\s*according to\\b"
+ },
+ "method": {
+  "css": [
+   "div#recipe-detail div#preparation"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-detail h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/recipe-photos/heroes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#recipe-detail div.servings-time:-soup-contains('Serves')",
+    "div#recipe-detail *:is(:-soup-contains('Makes:'), :-soup-contains('Yields:')):not(:has(*))"
+   ],
+   "strip": "^\\s*(?:Serves|Makes|Yields):?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  }
+ }
+}

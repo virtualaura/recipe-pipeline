@@ -1,0 +1,58 @@
+{
+ "domain": "westgold.com",
+ "version": 1,
+ "notes": "252 saved pages, all /nz/recipes/ with div.body-copy.content-column-container: a details column (div.invert-column: Difficulty, Prep time, Cook time, Serves as strong label p followed by value p), an ingredients column, a method column. Ingredients are p elements split at br; group headings are lines ending in a colon (Icing:, Filling:). 250 of 252 pages print an Ingredients label; cinnabunnies starts with Brioche: instead, so a second scope takes the column without Difficulty and without Method. baked-alaska prints the method in the same column after span.h3 Method, so rows stop at that p. Serves absent on 15 of 252 pages, Prep time absent on 10. No visible author or image credit on sampled pages (author only in JSON-LD and a print-only p.show-print). Recipe photo in div.page-banner div.banner-image on 252 of 252.",
+ "ingredients": {
+  "scope": [
+   "div.content-column-container > div.column:has(> p > strong:-soup-contains('Ingredients'))",
+   "div.content-column-container > div.column:not(:-soup-contains('Difficulty')):not(:has(> p > strong:-soup-contains('Method')))"
+  ],
+  "rows": "p:not(:has(> span.h3:-soup-contains('Method'))):not(p:has(> span.h3:-soup-contains('Method')) ~ p)",
+  "split_br": true,
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "heading_regex": "^\\s*([^:\\d]{1,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.content-column-container > div.column:has(> p > strong:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-banner h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.page-banner div.banner-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:has(strong:-soup-contains('Serves')) + p",
+    "p:has(strong:-soup-contains('Makes')) + p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "p:has(strong:-soup-contains('Prep time')) + p"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "p:has(strong:-soup-contains('Cook time')) + p"
+   ]
+  }
+ }
+}

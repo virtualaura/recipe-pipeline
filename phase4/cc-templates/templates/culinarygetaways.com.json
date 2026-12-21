@@ -1,0 +1,63 @@
+{
+ "domain": "culinarygetaways.com",
+ "version": 1,
+ "notes": "Old WordPress theme, no JSON-LD on 153 of 153 pages. Recipe body is span.newsText: paragraphs with <br> lines; a strong 'Ingredients' line starts the list (130 of 153 pages), 'You will also need:' lists equipment, 'Instructions' starts the method; sub-groups are lines like 'For the caramel:' or 'Crust:'. Title in div.postTitle. Top banner img (div#content > div > img, wp-content/uploads/2020/08) is a rotating site banner; recipe photos are inside span.newsText. No author, servings only as a 'Serves N.' paragraph.",
+ "ingredients": {
+  "scope": [
+   "span.newsText"
+  ],
+  "rows": "p:has(strong:-soup-contains('Ingredients')), p:has(strong:-soup-contains('Ingredients')) ~ p",
+  "split_br": true,
+  "heading_regex": "^((?:Ingredients|Instructions|Directions|Method|Preparation|You will also need|Equipment)(?=\\s*:?\\s*$)|[^:.\\d]{1,40}(?=:\\s*$))",
+  "skip_groups": "^(?:Instructions|Directions|Method|Preparation|You will also need|Equipment)$"
+ },
+ "method": {
+  "css": [
+   "span.newsText"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.postTitle"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "span.newsText img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "span.newsText img[alt]"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:P\\d+|IMG_?\\d+|DSC\\w*|[\\w-]+\\.(?:jpe?g|png))$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.newsText p:-soup-contains-own('Serves')"
+   ],
+   "strip": "^.*?\\bServes\\s*|\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "span.newsText p:-soup-contains-own('adapted from')"
+   ],
+   "strip": "^.*?adapted from\\s+|(?:['’]s)?\\s+(?:\\w+\\s+)*recipe\\.?\\s*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

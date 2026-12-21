@@ -1,0 +1,72 @@
+{
+ "domain": "nfmonline.com",
+ "version": 1,
+ "notes": "Drupal panels, no JSON-LD. 110 pages: 109 recipes, 1 listing. Ingredients in div.field-ingredients as li rows; group headings are h3 inside a parent li with a nested ul; some pages use a p with br lines. Prep time and yield in div.field-prep-time / div.field-yield (yield on 104 of 109); no cook or total time field on any of 110 pages. Recipe Source field on about 20 pages, mostly book notices, 1 'Recipe courtesy of'. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(> h3)), div.field-ingredients > p",
+  "headings": "li > h3",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.field-directions",
+   "div.field-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.pane-content div.field-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.pane-content div.field-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.field-recipe-source:-soup-contains('ourtesy')"
+   ],
+   "strip": "^\\s*Recipe courtesy of\\s+",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source:not(:-soup-contains('ourtesy'))"
+   ],
+   "strip": "\\s+by\\s+.*$|\\s*\\(\\$.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

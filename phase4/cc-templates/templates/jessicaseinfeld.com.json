@@ -1,0 +1,65 @@
+{
+ "domain": "jessicaseinfeld.com",
+ "version": 1,
+ "notes": "Custom Tailwind site; 329 of 329 pages are recipes with ul.recipe-ingredients. Ingredient rows are li[itemprop=ingredients]; group headings are li.break inside the same ul (62 of 329 pages carry class 'break'). Hero photo img.bg-rect-match on 329 of 329; step photos img.step-slide and related-recipe cards img.scale-hover are not the recipe photo. Meta line p.recipe-info.text-black-500 holds Active Time, Total Time, Serves. No photo credit text on any page (count 'Photo' 0 of 329). Author shown only as the site logo 'Jessica Seinfeld'.",
+ "ingredients": {
+  "scope": [
+   "ul.recipe-ingredients"
+  ],
+  "rows": "li[itemprop*=ingredients], li.break",
+  "headings": "li.break"
+ },
+ "method": {
+  "css": [
+   "[class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a.logo"
+   ]
+  },
+  "servings": {
+   "css": [
+    "p.recipe-info.text-black-500 span.block:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*(Serves\\s+)?"
+  },
+  "prep_time": {
+   "css": [
+    "p.recipe-info.text-black-500 span.block:-soup-contains('Active')"
+   ],
+   "strip": "^Active Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "p.recipe-info.text-black-500 span.block:-soup-contains('Total')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.bg-rect-match"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.bg-rect-match"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

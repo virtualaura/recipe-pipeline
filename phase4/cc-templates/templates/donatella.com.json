@@ -1,0 +1,73 @@
+{
+ "domain": "donatella.com",
+ "version": 1,
+ "notes": "WordPress Theme Blvd portfolio_item pages, no JSON-LD. 301 pages carry div#recipe-ingredients; on some older pages it holds only an h3 and the list sits in div.ingredients (class='ingredients' on 11 of 301). Group headings are p elements (bold/strong) between ul lists. Times and servings are tb-milestone counters, often '0'.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients:has(li)",
+   "div.entry-content div.ingredients:has(li)"
+  ],
+  "rows": "li",
+  "headings": "p, h4"
+ },
+ "method": {
+  "css": [
+   "div#recipe-directions",
+   "div.entry-content div.directions",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.byline.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.tb-milestone:has(h5:-soup-contains('SERVING')) span.milestone"
+   ],
+   "drop": "^0+$|^0+\\s"
+  },
+  "prep_time": {
+   "css": [
+    "div.tb-milestone:has(h5:-soup-contains('PREP TIME')) span.milestone"
+   ],
+   "drop": "^0+\\s*min$"
+  },
+  "total_time": {
+   "css": [
+    "div.tb-milestone:has(h5:-soup-contains('TOTAL TIME')) span.milestone"
+   ],
+   "drop": "^0+\\s*min$"
+  },
+  "image_url": {
+   "css": [
+    "article div.featured-item.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article div.featured-item.featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header span.category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

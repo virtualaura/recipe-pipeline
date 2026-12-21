@@ -1,0 +1,54 @@
+{
+ "domain": "redespresso.co.uk",
+ "version": 1,
+ "notes": "WordPress (Woodmart) blog posts, no JSON-LD. Recipe in article.post-single-page div.wd-entry-content: p headings 'Ingredients...' then ul lists, ol method.",
+ "ingredients": {
+  "scope": [
+   "article.post-single-page div.wd-entry-content"
+  ],
+  "rows": "ul > li",
+  "headings": "p:has(+ ul)",
+  "skip_groups": "(?i)^\\s*(instructions|method|directions|steps)"
+ },
+ "method": {
+  "css": [
+   "article.post-single-page div.wd-entry-content > ol",
+   "article.post-single-page div.wd-entry-content > p:-soup-contains('nstructions') + ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wd-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.post-single-page div.wd-post-author"
+   ],
+   "strip": "^Posted by\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article.post-single-page .wd-post-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.post-single-page .wd-post-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

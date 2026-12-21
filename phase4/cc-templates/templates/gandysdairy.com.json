@@ -1,0 +1,74 @@
+{
+ "domain": "gandysdairy.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (dfadairybrands), no JSON-LD on 83 of 83 pages. Two div.recipe-info-block per page: h4 'Ingredients' and h4 'How to' on 83 of 83. Ingredient rows are ul > li on most pages, p lines on some (milk-brined-turkey); group labels are p lines ending ':'. Recipe photo in div.recipe-image. Prep/Cook/Serves in div.prep-info. 'Recipe and image provided by X' line on 15 of 83 pages. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul > li, p",
+  "split_br": true,
+  "skip": "^\\s*$|provided by|^\\(makes ",
+  "heading_regex": "^\\s*([^:]{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:not(:has(> h4:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> *:-soup-contains('Serves')) > *:last-child"
+   ],
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> *:-soup-contains('Prep Time')) > *:last-child"
+   ],
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> *:-soup-contains('Cook Time')) > *:last-child"
+   ],
+   "drop": "^\\s*$"
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('image provided by')"
+   ],
+   "strip": "^.*?image provided by\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('ecipe and image provided by')",
+    "div.recipe-info-block p:-soup-contains('ecipe provided by')"
+   ],
+   "strip": "^.*?provided by\\s+|\\.\\s*$",
+   "many": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

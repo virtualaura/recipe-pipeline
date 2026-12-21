@@ -1,0 +1,56 @@
+{
+ "domain": "richinserts.com",
+ "version": 1,
+ "notes": "Custom ASP.NET site, no JSON-LD. Recipe card: div.receipeInfo.left holds h3.ingredients and div.recipe-ingre-ul list items (li, or bare p on chia-seed-detox-drink); method in div.col-12 starting 'Instructions:'; photo in div.col-7 from /assets/media/ with alt 'Picture'. Some lists open with a 'Serving Size -- N' row. Category listing pages (/recipes/sport-specific/..., /recipes/lifestyle/..., 28 of 126) have h1.catTitle and no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingre-ul"
+  ],
+  "rows": "li, p:not(li p)",
+  "skip": "^\\s*(?:Ingredients\\s*:?|Servi(?:ce|ng)s?\\s*Size\\b.*)\\s*$",
+  "heading_regex": "^\\s*(?!Ingredients\\s*:)((?:For\\s+(?:the\\s+)?)?[A-Za-z][A-Za-z ()/&-]{0,40}?)\\s*:\\s*$",
+  "row_strip": "^\\s*(?:[·•▪●◦-]|o(?=\\s))\\s*"
+ },
+ "method": {
+  "css": [
+   "div.col-12:-soup-contains('Instructions')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.mad-entity-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li:-soup-contains('Author'):not(:has(li))"
+   ],
+   "strip": "^.*?\\bAuthor\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-ingre-ul li:-soup-contains('Size')"
+   ],
+   "strip": "^\\s*Servi(?:ce|ng)s?\\s*Size\\s*[-:–]*\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.col-7 img[src*='/assets/media/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.col-7 img[src*='/assets/media/'][alt]"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*(?:Picture)?\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "cheatinwheat.com",
+ "version": 1,
+ "notes": "Drupal recipe module, no JSON-LD; 66 of 66 pages carry div.recipe-ingredients. Each ingredient is a div row under div.recipe-ingredients div.section (quantity text + span.ingredient-name). Summary table div.recipe-summary holds Yield (input value), Prep/Cook/Total time rows and an optional Source row (blondies). No author byline on any page (Submitted by appears only on comments, 3 pages). The recipe photo set is the gallery div.field-name-field-recipe-image (53 of 66 pages); the highlight_image banner is a site-wide generic image and is not a recipe photo.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.section"
+  ],
+  "rows": "div.section > div"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-header"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-summary tr:has(th:-soup-contains('Yield')) input[type=text]"
+   ],
+   "take": "attr:value"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary tr:has(th:-soup-contains('Prep')) td"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-summary tr:has(th:-soup-contains('Cook')) td"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-summary tr:has(th:-soup-contains('Total')) td"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-name-field-recipe-image div.field-item:first-child a.fancybox"
+   ],
+   "take": "attr:href",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-name-field-recipe-image div.field-item:first-child img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-summary tr:has(th:-soup-contains('Source')) td"
+   ],
+   "strip": "^(?:Adapted from|Recipe from|Inspired by|Based on|Recipe by|From)\\s+(?:(?:an?|the)\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

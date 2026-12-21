@@ -1,0 +1,67 @@
+{
+ "domain": "farmanddairy.com",
+ "version": 1,
+ "notes": "WordPress Newspaper theme, 90 pages, no JSON-LD. Recipe markup is a div[itemscope] in div.td-post-content with itemprop values wrapped in curly quotes, so selectors use *=. ul.ingredients on 90 of 90 pages. Featured photo on 47 of 90 pages; the other 43 have no div.td-post-featured-image and no og:image. figcaption on 5 pages describes the photo and is not a credit; 'Photo by' on 0 of 90. recipeYield on 25 of 90 pages. 'Courtesy of' on 9 of 90 pages, in span[itemprop*='author'], is the recipe_source; the byline is the author. prepTime, cookTime and totalTime on 0 of 90 pages. skip drops rows of 300+ characters: smoked-brisket holds its method in ul.ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.td-post-content"
+  ],
+  "rows": "ul.ingredients li",
+  "skip": "^.{300,}$",
+  "headings": "h4:not(:-soup-contains('Ingredients:')):not(:-soup-contains('Directions'))"
+ },
+ "method": {
+  "css": [
+   "div.td-post-content ol.directions",
+   "div.td-post-content ul.ingredients ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.td-post-author-name a[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.td-post-content span[itemprop*='recipeYield']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.td-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.td-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.td-category li.entry-category"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.td-post-content span[itemprop*='author']"
+   ],
+   "many": true
+  }
+ }
+}

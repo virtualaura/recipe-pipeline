@@ -1,0 +1,66 @@
+{
+ "domain": "goldendoor.com.au",
+ "version": 1,
+ "notes": "JNews WordPress theme. Most pages put the recipe as plain blocks in div.content-inner: an Ingredients heading, ul lists, sub-recipe headings (h3/h4) or 'For the ...:' list items, then the method in ol. 5 of 65 pages carry a JNews recipe card (div.jeg_food_recipe_ingredient), which repeats a fuller prose copy on the page, so the card is scoped first; 3 pages have WPRM ingredient markup, scoped second. Older pages put ingredients as br lines in a p after or starting with 'Ingredients' (split_br). A table of contents (ul.ez-toc-list) is excluded. og:image is the only recipe photo source; 43 of 65 pages carry the generic share card Golden-Door-Healthy-Recipes-1200x628 instead of a photo, so image_url is absent there. img.wp-post-image is a sidebar image on every page. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.jeg_food_recipe_ingredient",
+   "div.wprm-recipe-ingredients-container",
+   "div.content-inner"
+  ],
+  "rows": "ul:not(.ez-toc-list):not(.ez-toc-list *) > li, p:-soup-contains('Ingredients:') + p:has(br), p:has(br):-soup-contains('Ingredients')",
+  "headings": ":is(h2,h3,h4):not(.ez-toc-title), p:has(+ p:has(br):-soup-contains('Ingredients:'))",
+  "skip": "^\\s*Ingredients:?\\s*$",
+  "split_br": true,
+  "heading_regex": "^(?!Ingredients|Method)((?:For )?[A-Za-z][^\\d:]{0,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.jeg_food_recipe_instruction",
+   "div.wprm-recipe-instructions-container",
+   "div.content-inner ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.jeg_post_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.jeg_meta_author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".jeg_food_recipe_meta :has(> span.meta_text:-soup-contains('Serves'))",
+    "span.wprm-recipe-servings-with-unit",
+    "div.content-inner p:-soup-contains('Serves')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']:not([content*='Golden-Door-Healthy-Recipes'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".jeg_food_recipe_meta span.meta_text:-soup-contains('Cooking time')"
+   ],
+   "strip": "^Cooking time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.jeg_meta_category a"
+   ],
+   "many": true
+  }
+ }
+}

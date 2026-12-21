@@ -1,0 +1,54 @@
+{
+ "domain": "remixology.com",
+ "version": 1,
+ "notes": "WordPress Kadence pages, no JSON-LD on 201 of 201 pages. Recipe body is div.remix-recipe-page: h1, h2 remix subtitle, Makes / Total Time h6 columns, h3 Ingredients then one p (p.ingredient-list on 200 of 201) split at <br> with bold 'For the X:' group lines, h3 Steps then h5+p steps, hr, then gut-health and Remix Options notes. No recipe photo in the body on sampled pages (only print/video svg icons); og:image only. No author byline shown.",
+ "ingredients": {
+  "scope": [
+   "div.remix-recipe-page"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Steps') ~ p)",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For )?[^\\d][^:]{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.remix-recipe-page h3:-soup-contains('Steps') ~ p:not(hr ~ p):not(h5:is(:-soup-contains('Gut'), :-soup-contains('Remix Options'), :-soup-contains('Good To Know')) ~ p)",
+   "div.remix-recipe-page h3:-soup-contains('Steps') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "div.remix-recipe-page h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.remix-recipe-page h6:-soup-contains('Makes') + p"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.remix-recipe-page h6:-soup-contains('Total Time') + p"
+   ],
+   "strip": "\\s*\\(.*\\)\\s*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

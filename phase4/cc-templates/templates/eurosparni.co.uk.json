@@ -1,0 +1,69 @@
+{
+ "domain": "eurosparni.co.uk",
+ "version": 1,
+ "notes": "Umbraco site, no JSON-LD on 189 of 189 pages. div.recipe__ingredients and div.recipe__method on 188 of 189 pages; /fuel-your-game/ is a promo page. Ingredient rows are li, p, or one p of '•' lines split at br, after an h1 or p 'Ingredients' title; some pages put an intro paragraph inside the ingredient block. Title h1 in section.container.no-print (class varies). Hero photo is img.w-full in the recipe grid. Times and serves are icon captions: chef-hat icon = prep, stove icon = cook (sometimes labelled 'Total Time'), serving-dome icon = serves; captions are sometimes unlabelled ('30 mins'). No byline on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?|To serve)[^,\\d]{0,40}?)\\s*:?\\s*$",
+  "row_strip": "^\\s*[•·\\-–]\\s*",
+  "skip": "^\\s*(?i:ingredients)\\s*:?\\s*$|^(?=.{100,}).*[a-z]\\.\\s+[A-Z].*\\.\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe__method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.container.no-print h1",
+    "meta[property='og:title']"
+   ],
+   "take": "text",
+   "strip": "[\\s\\u200b]+$"
+  },
+  "image_url": {
+   "css": [
+    "div.grid.grid-cols-6 img.w-full"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.flex-col.items-center:has(img[src*='serving-dome']) > div.flex-1"
+   ],
+   "strip": "^\\s*Serves?\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.flex-col.items-center:has(img[src*='chef-gear-hat']) > div.flex-1"
+   ],
+   "strip": "^\\s*Prep(aration)?( Time)?\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.flex-col.items-center:has(img[src*='appliances-stove']) > div.flex-1:not(:-soup-contains('Total'))"
+   ],
+   "strip": "^\\s*Cook(ing)?( Time)?\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.flex-col.items-center > div.flex-1:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

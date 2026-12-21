@@ -1,0 +1,84 @@
+{
+ "domain": "supp.store",
+ "version": 1,
+ "notes": "Divi theme. 96 of 98 saved pages carry div.recipe-ingredients with p.ingredient rows; the other 2 are shop pages. Method is div.instruction-steps. Prep time, cook time and servings are Divi blurbs; total time, cuisine and category come from JSON-LD. No group headings on 6 of 6 probed pages. Markers 'Photo by', 'Photo credit', 'Adapted from', 'Recipe from', 'Inspired by' and 'Reprinted' on 0 of 98 pages, so image_credit, recipe_source and recipe_book are declared absent.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "p.ingredient"
+ },
+ "method": {
+  "css": [
+   "div.instruction-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.et_pb_team_member_description h2.et_pb_module_header"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_blurb_container:has(h3:-soup-contains('Serv')) div.et_pb_blurb_description"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.et_pb_blurb_container:has(h3:-soup-contains('Prep Time')) div.et_pb_blurb_description"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.et_pb_blurb_container:has(h3:-soup-contains('Cook Time')) div.et_pb_blurb_description"
+   ],
+   "drop": "^0+\\s*mins?$"
+  },
+  "total_time": {
+   "css": [
+    "ld:totalTime"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_with_border.et_pb_module.et_pb_image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.et_pb_with_border.et_pb_module.et_pb_image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "domain": "otasteandseeblog.com",
+ "version": 1,
+ "notes": "WordPress blog with Yumprint recipe card (div.blog-yumprint-ingredient-section) on 49 of 53 pages, no JSON-LD. Ingredient sections carry a subheader ('Ingredients', 'Optional', 'Optional Garnish'). Visible byline in div.single-post-title span 2 (Danita) plus card author div.blog-yumprint-author on some pages; 'Adapted from' in div.blog-yumprint-adapted. Servings filled on 29 of 49 card pages. No image credit seen. 4 pages without card: 1 menu post, 3 older plain-post recipes (ul or p lines, layout differs per page) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.blog-yumprint-ingredient-section"
+  ],
+  "rows": "li.blog-yumprint-ingredient-item",
+  "headings": ".blog-yumprint-subheader:not(.blog-yumprint-ingredient-title)"
+ },
+ "method": {
+  "css": [
+   "div.blog-yumprint-method-section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.blog-yumprint-recipe-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.single-post-title span:nth-of-type(2), div.blog-yumprint-author"
+   ],
+   "strip": "^By\\s+",
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.blog-yumprint-adapted"
+   ],
+   "strip": "^Adapted from\\s*|\\s+-\\s+[A-Z][a-z]+\\s+\\d{4}$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.blog-yumprint-serves"
+   ],
+   "strip": "^(?:Serves|Yields)\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.post-type-image img.single-image",
+    "div.page-content img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-type-image img.single-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.blog-yumprint-infobar-section-data[itemprop=totalTime]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "domain": "reilyproducts.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, one layout on 505 of 505 pages. Recipe card is div.restyle > div.columns: the column holding ul is ingredients, group headings are h3/p/strong siblings of each ul; method steps (ol) sit in the other column or, on some pages (sweet-tea-frozen-pops), in the same column, so rows are ul > li only. Kitchen Tips / NOTES lists are ul under a heading and are skipped as groups. Fall-leaf-cake keeps all ingredients in one <br>-joined element (split_br). Hero photo is div.hero-cover img on 474 of 501 recipe pages; pages without it (snowy-white-cake) show only related-recipe images. No visible author or photo credit on sampled pages; author exists only in JSON-LD. 4 of 505 pages give no h1 and no rows.",
+ "ingredients": {
+  "scope": [
+   "div.restyle div.columns > div.column:has(ul)"
+  ],
+  "rows": "ul > li",
+  "headings": "h3, h4, h5, p, strong",
+  "skip_groups": "(?i)^\\s*((kitchen )?tips?|notes?)\\b",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.restyle div.columns > div.column:not(:has(ul))",
+   "div.restyle ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-detail-stats *:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-detail-stats *:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.hero-cover img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero-cover img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

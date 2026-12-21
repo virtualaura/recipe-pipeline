@@ -1,0 +1,67 @@
+{
+ "domain": "bisoncentre.com",
+ "version": 1,
+ "notes": "Concrete5 site, no JSON-LD on 137 of 137 pages. Recipe body sits in div#article (the h1 wraps the body in the parsed tree); ingredients are ul > li under a 'Ingredients' p strong, method is an ol. No .jpg recipe photo on 137 of 137 pages (only logo and social icons). No author shown. Servings only as 'Serves N' or 'Yield: N Portions' text on a minority of pages. 4 pages carry 'Permission for this recipe courtesy of the National Bison Foundation and is published in Bison is Heart Healthy.' Group headings are the p just before each ul (e.g. Marinade, Chimchurri Sauce, Salsa). 1 page (head-smashed-bison-dip) puts its ingredient list in the first ol under 'Ingredients & Method'. 3 of 137 pages print no ingredient list, only method steps (wagon-trek-bison-chili, marinated-bison-roast, bison-dressing-turkey) and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div#article:has(ul > li)",
+   "div#article:has(p:-soup-contains('Ingredients &')) ol:first-of-type"
+  ],
+  "rows": "ul > li, :scope > li",
+  "headings": "p:has(+ ul):not(:-soup-contains('Quantity'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div#article ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#article h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#article p:-soup-contains('Serves')",
+    "div#article p:-soup-contains('Yield:')"
+   ],
+   "strip": "^.*?(?:Serves|Yield:)\\s*|\\s*people\\.?\\s*$|\\.\\s*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div#article p:-soup-contains('courtesy of')"
+   ],
+   "strip": "^.*?courtesy of\\s+(?:the\\s+)?|\\s+and is published in.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div#article p:-soup-contains('published in')"
+   ],
+   "strip": "^.*?published in\\s+|\\.\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div#article a[href*='/consumers/recipes/']:not([href$='/consumers/recipes/'])"
+   ]
+  }
+ }
+}

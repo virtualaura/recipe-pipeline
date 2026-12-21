@@ -1,0 +1,67 @@
+{
+ "domain": "quorn.sg",
+ "version": 1,
+ "notes": "Svelte site on Contentful images. Recipe hero in section.svelte-1pdyryl: h1, one picture img, one 'Serves N' leaf and one 'N mins' leaf (no label). Ingredients are li in div.ingredients ul; group headings are li whose text is a <strong> ('For the marinade:' on hyderabadi-briyani-with-pieces). greek-salad-with-pieces nests the list inside the first li; its outer li text is taken from the child link only (amount '175g' is bare text and is lost). No byline on sampled pages; header logo sr-only 'Quorn' is not an author. /recipes is a listing with no div.ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients"
+  ],
+  "rows": "li:not(:has(li)), li:has(li) > :not(ul):not(ol):not(li)",
+  "heading_regex": "^((?:For|To)\\b.{0,60}?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.method",
+   "ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.svelte-1pdyryl h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.svelte-1pdyryl picture img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.svelte-1pdyryl picture img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.svelte-1pdyryl :-soup-contains('Serves'):not(:has(*))"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "total_time": {
+   "css": [
+    "section.svelte-1pdyryl :-soup-contains(' min'):not(:has(*))"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

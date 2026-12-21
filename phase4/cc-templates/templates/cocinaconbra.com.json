@@ -1,0 +1,80 @@
+{
+ "domain": "cocinaconbra.com",
+ "version": 1,
+ "notes": "Shopify blog; recipe is free text in div.rte--article: an 'Ingredients' marker (h2/p/strong), then ul/li or one p per ingredient (sometimes br lines inside one p), then a 'Preparation' marker and ol/p steps. Rows = siblings after the first Ingredients marker up to the first later Preparation/Elaboration marker (marker paragraph itself kept, it can hold the last ingredient). 'Preparation time' lines are not end markers. No JSON-LD; servings and prep time as 'Servings:'/'Preparation time:' lines on about 25 of 473 pages.",
+ "ingredients": {
+  "scope": [
+   "div.rte--article"
+  ],
+  "rows": ":scope > :is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT'):not(:is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ *), :scope > :is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ :is(p,h2,h3,h4):not(:is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ :is(p,h2,h3,h4,div):-soup-contains('Preparation','PREPARATION','Elaboration','ELABORATION','Instructions','Method','Steps','STEPS','Directions'):not(:-soup-contains('Preparation time','Preparation Time','PREPARATION TIME')) ~ *):not(:is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ ol ~ *), :scope > :is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ ul:not(:is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ :is(p,h2,h3,h4,div):-soup-contains('Preparation','PREPARATION','Elaboration','ELABORATION','Instructions','Method','Steps','STEPS','Directions'):not(:-soup-contains('Preparation time','Preparation Time','PREPARATION TIME')) ~ *):not(:is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ ol ~ *) > li, :scope > :is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ div:not(:is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ :is(p,h2,h3,h4,div):-soup-contains('Preparation','PREPARATION','Elaboration','ELABORATION','Instructions','Method','Steps','STEPS','Directions'):not(:-soup-contains('Preparation time','Preparation Time','PREPARATION TIME')) ~ *):not(:is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ ol ~ *) > ul > li",
+  "split_br": true,
+  "row_strip": "(?i)^\\s*ingredients?\\b[^:]*:\\s*",
+  "skip": "(?i)^\\s*(ingredients?\\b.{0,30}|preparation|elaboration|instructions|method|steps|directions|\\d+(\\s*-\\s*\\d+)?\\s*(people|persons|servings|pax)\\.?)\\W*$",
+  "heading_regex": "(?i)^\\s*(?!(?:ingredients?|preparation|elaboration|instructions|method|steps|directions)\\b)((?:for\\s[^\\d:]{2,50}?)|(?:[^\\d:]{2,40}?(?=\\s*:)))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.rte--article > :is(p,h2,h3,h4,div):-soup-contains('Ingredient','INGREDIENT') ~ :is(p,h2,h3,h4,div):-soup-contains('Preparation','PREPARATION','Elaboration','ELABORATION','Instructions','Method','Steps','STEPS','Directions'):not(:-soup-contains('Preparation time','Preparation Time','PREPARATION TIME')) ~ *",
+   "div.rte--article ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.rte--article img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.rte--article p:-soup-contains('ecipe by')"
+   ],
+   "strip": "^.*?[Rr]ecipes?\\s+by\\s*:?\\s*|\\s*\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.rte--article p:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photo\\w*\\s*(and recipes?\\s*)?(by|:)\\s*|\\s*\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rte--article p:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*?Servings:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.rte--article p:-soup-contains('Preparation time:')"
+   ],
+   "strip": "^.*?Preparation time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

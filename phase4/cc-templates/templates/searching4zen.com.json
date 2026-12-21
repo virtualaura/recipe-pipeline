@@ -1,0 +1,81 @@
+{
+ "domain": "searching4zen.com",
+ "version": 1,
+ "notes": "Progression WP theme, no JSON-LD. 237 pages: 156 recipe pages with div#recipe_content_pro, 81 recipe_type listing pages (no rows). Ingredients are ul > li under h2 headings in div#recipe_content_pro; non-ingredient lists sit under Notes / Estimated time / Other Information headings (skip_groups). 1 page uses an mv-create card. Babka dough is one li with br lines (split_br). Featured photo on 77 of 156 recipe pages; the other 79 show no recipe photo. Author 'Recipe by Jon' on 156 of 156. Servings/prep/cook in div#time-more-pro. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-card:has(div.mv-create-ingredients li)",
+   "div#recipe_content_pro"
+  ],
+  "rows": "div#recipe_content_pro > ul > li, div.mv-create-ingredients li",
+  "headings": "div#recipe_content_pro > h2, div#recipe_content_pro > h3, div#recipe_content_pro > h4",
+  "skip_groups": "(?i)^\\s*(tips?|instructions?|directions?|method|preparation|before you begin|why this recipe works|variations?|equipment|serving suggestions?|other information|estimated time)\\b|\\bnotes?\\b",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "div#recipe_content_pro > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(div#recipe_content_pro) div#page-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#featured-recipe-progression img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#featured-recipe-progression img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div#recipe_meta_information > div:-soup-contains('Recipe by') a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#time-more-pro:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#time-more-pro:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#time-more-pro:-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div#recipe_meta_information span.time-pro"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div#recipe_content_pro > p:-soup-contains('Source:')"
+   ],
+   "strip": "^\\s*Source:\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "domain": "perofamilyfarms.com",
+ "version": 1,
+ "notes": "easyrecipe-style theme on 411 pages, no JSON-LD. Ingredients in div#recipe-ingredients as li items or one p split at <br>. Group headings are plain lines ('Pumpkin Dressing:', 'For The Warm Shallot Dressing:') or strong text without colon ('Balsamic Soy Dressing'); colon lines are tagged by heading_regex, colon-less ones stay untagged rows. Photo in the [class*=featured-image] element (og:image fallback). No author or image credit shown; servings, prep and total time in div.recipe-item on 150 of 150 try pages.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-ingredients"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "heading_regex": "^((?:For the\\s+)?[A-Za-z][^0-9:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-item.recipe-servings",
+    "div.recipe-item:-soup-contains('SERVINGS')"
+   ],
+   "strip": "\\s*(SERVES\\s*)?SERVINGS$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-item.recipe-prep-time"
+   ],
+   "strip": "\\s*PREP TIME$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-item:-soup-contains('Total')"
+   ],
+   "strip": "\\s*Total TIME$"
+  },
+  "image_url": {
+   "css": [
+    "[class*=featured-image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": []
+  },
+  "recipe_category": {
+   "css": []
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

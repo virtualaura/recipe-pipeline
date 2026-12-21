@@ -1,0 +1,109 @@
+{
+ "domain": "kapplerkitchen.com",
+ "version": 1,
+ "notes": "Inspirythemes food-recipes WordPress theme, no JSON-LD on 103 of 103 pages. Recipe body is div[itemprop=description]: p headings, ul ingredient lists, ol method lists. 2 recipes (pizza-soup, snowcapped-gingerbread-cookies) have no ul and print one ingredient per p. A food line can sit in a p after a ul (zesty-black-bean-and-corn-enchiladas, sausage-mushroom-spinach-soup). Servings or yield is a ul.recipe-info item on 18 of 97 recipes; times are ul.recipe-info items on some recipes. No 'photo by', 'photo credit', 'adapted', 'recipe by', 'courtesy' or 'cookbook' marker on 103 of 103 pages, 'recipe from' on listing pages only. Main photo alt empty on 20 of 20 sampled recipes. 6 of 103 pages have no recipe.",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=description]"
+  ],
+  "rows": "ul li, ul + p:not(:has(+ ul)):not(:has(+ ol)), div[itemprop=description]:not(:has(ul li)) > p:-soup-contains('Ingredients') ~ p:not(p:-soup-contains('Supplies Needed') ~ p):not(p:-soup-contains('Directions:') ~ p):not(:-soup-contains('Supplies Needed')):not(:-soup-contains('Directions:'))",
+  "headings": "p:has(+ ul)",
+  "skip": "^\\s*(How to make it|Directions|Note\\b|Preparation for|\\d+\\.\\s)",
+  "row_strip": "^\\s*[–-]\\s+"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=description] ol",
+   "div[itemprop=description]:not(:has(ul li)) > p:-soup-contains('Ingredients') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title.fn"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h5.fn.given-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-info li.servings",
+    "ul.recipe-info li.yield"
+   ],
+   "strip": "^\\s*(Servings|Yield):\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('Ready In')"
+   ],
+   "strip": "^\\s*Ready In\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.recipe-cat-info > li:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*",
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "ul.recipe-cat-info > li:-soup-contains('Course:')"
+   ],
+   "strip": "^\\s*Course:\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.info-left.instructions div.recipe-tags span.type a"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

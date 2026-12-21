@@ -1,0 +1,49 @@
+{
+ "domain": "buckeyegourmet.com",
+ "version": 1,
+ "notes": "Shopify store blog (blogs/recipes). No JSON-LD recipe on 134 of 134 pages. Recipe card is a metafield rich-text block inside div.image-with-text__content headed 'Ingredients': ingredients in ul li, method in ol li. 1 of 134 pages (roasted-vegetable-and-herb-salad) has no ul: ingredients are p blocks split at br with 'For the X:' group lines and '- ' bullets. 1 page (chicken-tenders) has h-tag group headings. Photo is og:image (shop/articles), 134 of 134. No author, servings, credit or times on 134 of 134 pages; 'Serves' text is a site-wide multicolumn-card promo.",
+ "ingredients": {
+  "scope": [
+   "div.image-with-text__content div.metafield-rich_text_field:has(ul)",
+   "div.image-with-text__content:has(> h2:-soup-contains('Ingredients')) div.metafield-rich_text_field:not(:has(ul))"
+  ],
+  "rows": "ul li, p",
+  "headings": "h3, h4, h5",
+  "split_br": true,
+  "heading_regex": "^For the (.+?):\\s*$",
+  "row_strip": "^\\s*-\\s*"
+ },
+ "method": {
+  "css": [
+   "div.metafield-rich_text_field ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.banner__heading",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/shop/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "domain": "girlgonemom.com",
+ "version": 1,
+ "notes": "Two recipe card plugins: EasyRecipe (div.easyrecipe, 47 of 62 pages in the digest screen) and WP Ultimate Recipe (div.wpurp-container, 13 pages by count). EasyRecipe group headings are .ERSSectionHead inside div.ERSIngredients (e.g. 'Crust' on fresh-strawberry-pie-panfan); WPURP group headings are .wpurp-recipe-ingredient-group (e.g. 'For the Cake:'). 2 pages carry no card and a prose-only recipe (nutella-banana-croissants-heaven): no rows. Author is the post byline span.entry-author-name.",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe div.ERSIngredients",
+   "div.wpurp-container"
+  ],
+  "rows": "li.ingredient, li.wpurp-recipe-ingredient",
+  "headings": ".ERSSectionHead, .wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe .ERSInstructions",
+   "div.wpurp-container .wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.easyrecipe .ERSName",
+    "div.wpurp-container span.wpurp-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.easyrecipe .ERSServes",
+    "div.wpurp-container td:has(> span.wpurp-recipe-servings)"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.easyrecipe img[itemprop=image]",
+    "div.entry-content img[class*='wp-image-']",
+    "div.wpurp-container img.wpurp-recipe-image"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=prepTime]",
+    "div.wpurp-container td:has(> span.wpurp-recipe-prep-time)"
+   ],
+   "drop": "^\\d+$"
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=cookTime]",
+    "div.wpurp-container td:has(> span.wpurp-recipe-cook-time)"
+   ],
+   "drop": "^\\d+$"
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe .ERSCuisine",
+    "div.wpurp-container tr:has(.wpurp-recipe-tag-name:-soup-contains('Cuisine')) .wpurp-recipe-tag-terms"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe .ERSCategory",
+    "div.wpurp-container tr:has(.wpurp-recipe-tag-name:-soup-contains('Course')) .wpurp-recipe-tag-terms"
+   ],
+   "strip": "^Recipe type:\\s*"
+  }
+ }
+}

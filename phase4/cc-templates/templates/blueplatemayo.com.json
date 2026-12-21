@@ -1,0 +1,78 @@
+{
+ "domain": "blueplatemayo.com",
+ "version": 1,
+ "notes": "Custom WordPress recipe layout, no plugin on 280 of 281 pages. Card is div.recipe-detail-content: h1 name, div.recipe-detail-stats (Prep Time / Cook Time / Yield), div.recipe-detail-ingredients with h2 'Ingredients', ul lists and h3 group headings, div.recipe-detail-directions. Photo is div.multires img (lazyload, real URL in data attributes). No visible author byline or image credit; the only author is JSON-LD. /recipes/ is the listing page.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-detail-content:has(div.recipe-detail-ingredients)"
+  ],
+  "rows": "div.recipe-detail-ingredients li, div.recipe-detail-directions > ul:not(:has(li)) + ul > li",
+  "headings": "div.recipe-detail-ingredients h3, div.recipe-detail-ingredients h4, div.recipe-detail-directions > ul:not(:has(li)):has(+ ul > li)",
+  "heading_regex": "^([A-Z][^0-9:]{2,50}):\\s*$",
+  "skip_groups": "(?i)^\\s*(kitchen\\s+tips?|tips?|notes?|cook'?s\\s+notes?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-detail-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detail-intro h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.multires img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.multires img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-detail-stats [itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-detail-stats > *:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*|\\.\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-detail-stats > *:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*|\\.\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-detail-stats > *:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*|\\.\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-detail-more a:not(:-soup-contains('All Recipes'))"
+   ],
+   "strip": "^More\\s+",
+   "many": true
+  }
+ }
+}

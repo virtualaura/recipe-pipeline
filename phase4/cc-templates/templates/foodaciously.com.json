@@ -1,0 +1,70 @@
+{
+ "domain": "foodaciously.com",
+ "version": 1,
+ "notes": "Astro site, 388 recipe pages. Ingredients are rows of table.text-lg (name in td.w-full, amount in a second td); group headings are tr rows without td.w-full (e.g. Cake / Frosting on vegan-masala-chai-cake). Servings is the number input value in the Adjustments form. No visible author, times or photo credit on sampled pages (footer shows only a copyright line).",
+ "ingredients": {
+  "scope": [
+   "table.text-lg"
+  ],
+  "rows": "tr:has(td.w-full)",
+  "headings": "tr:not(:has(td.w-full))"
+ },
+ "method": {
+  "css": [
+   "[id^='step'] ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.md\\:col-span-full > picture img",
+    "meta[property='og:image']"
+   ],
+   "take": "attr:src"
+  },
+  "image_alt": {
+   "css": [
+    "div.md\\:col-span-full > picture img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "form.max-w-lg input[type='number']"
+   ],
+   "take": "attr:value"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "main header nav a[href*='-cuisine']"
+   ],
+   "strip": "-cuisine$"
+  }
+ }
+}

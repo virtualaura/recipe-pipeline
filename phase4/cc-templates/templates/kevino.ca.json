@@ -1,0 +1,149 @@
+{
+ "domain": "kevino.ca",
+ "version": 1,
+ "notes": "kevino.ca is a personal recipe box: /recipes/N/open holds a saved copy of a third-party page (NYT Cooking, Epicurious, Bon Appetit, Diet Doctor, Good Food, smitten kitchen, WPRM, Tasty and Mediavine blogs), or the box's own text in #textDisplay with name in <title> and no photo.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.tasty-recipes-ingredients",
+   "div.tasty-recipe-ingredients",
+   "div.mv-create-ingredients",
+   "div.jetpack-recipe-ingredients",
+   "div.ckdc-recipe-ingredients",
+   "div[data-testid=IngredientList]",
+   "div[class*='ingredients_ingredients__']",
+   "div.ingredients-body",
+   "div.recipe-ingredients-section",
+   "ul.ingredient-list",
+   "div:has(> div.recipe-ingredients__wrapper)",
+   "div.ingredients-prep",
+   "div.recipe:has(li[itemprop='recipeIngredient'])",
+   "section:has(> ul[class*='sc-95ebe9d5-8'])",
+   "section[class*='sc-95ebe9d5-1']",
+   "[data-testid*='ngredient']",
+   "div#recipe-card",
+   "div.article-template__content",
+   "#textDisplay"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.tasty-recipes-ingredients li, div.tasty-recipes-ingredients p:not(li p),div.tasty-recipe-ingredients li, div.mv-create-ingredients li, li.jetpack-recipe-ingredient, ul.ckdc-recipe-ingredients-list li, div[data-testid=IngredientList] div[class*='Description-'], div[class*='ingredients_ingredients__'] li, ul.ingredient-lists li, div.recipe-ingredients-section li, ul.ingredient-list li, div.recipe-ingredients__wrapper li, div.ingredients__section li, li[itemprop='recipeIngredient'], ul[class*='sc-95ebe9d5-8'] > li, [data-testid*='ngredient'] li, div#recipe-card li.list-item, div.article-template__content ul li, #textDisplay > ul:not(h1:-soup-contains('nstruction') ~ ul):not(h1:-soup-contains('rocedure') ~ ul):not(h1:-soup-contains('irection') ~ ul):not(h1:-soup-contains('ethod') ~ ul) > li",
+  "headings": "h4.wprm-recipe-group-name, div.wprm-recipe-ingredient-group h4, div.tasty-recipes-ingredients h4, div.tasty-recipes-ingredients h3, div.tasty-recipe-ingredients h4, div.mv-create-ingredients h4, h3[class*='ingredientgroup_name'], div[data-testid=IngredientList] div[class*='Subhed'], div[data-testid=IngredientList] h3, div[data-testid=IngredientList] h4, ul.ingredient-lists h3, div:has(> div.recipe-ingredients__wrapper) > h4, div:has(> div.recipe-ingredients__wrapper) > h5",
+  "prefix": "div[data-testid=IngredientList] p[class*='Amount-']",
+  "row_strip": "^\\s*▢\\s*",
+  "skip": "^(?:Yield:?|\\d+(?:\\s+to\\s+\\d+)?\\s+servings|Per serving:.*|#*\\s*Nutritional analysis.*|\\d+(?:\\.\\d+)?\\s*(?:g|mg|%)\\s+(?:fat|saturated fat|cholesterol|carbs|carbohydrates|fiber|dietary fiber|sugars|total sugars|net carbohydrates|protein|sodium|calories from fat)(?:\\s*\\(.*\\))?)$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.tasty-recipes-instructions",
+   "div.tasty-recipe-instructions",
+   "div.mv-create-instructions",
+   "div.jetpack-recipe-directions",
+   "ol.recipe-steps-list",
+   "ul.recipe-steps",
+   "div[data-testid=InstructionsWrapper]",
+   "div[class*='recipebody_preparation']",
+   "div.recipe-instructions",
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "html:has(#textDisplay) title",
+    "h1.wprm-recipe-name, h2.wprm-recipe-name",
+    "h2.tasty-recipes-title",
+    "h3.jetpack-recipe-title",
+    "h2.recipe-card-title",
+    "h1"
+   ],
+   "strip": "\\s+-\\s+Food\\.com$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span[data-testid=BylineName] a",
+    "span.wprm-recipe-author",
+    "span.tasty-recipes-author-name",
+    "h2[class*='byline_bylinePart'] a",
+    "span.ckdc-authors a.author-link:first-of-type",
+    "[data-testid=article-author] a",
+    "span.byline span.author",
+    "address a",
+    "div.mv-create-author",
+    "span.author-name",
+    "h3.author-bio-name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "span.tasty-recipes-yield",
+    "li.jetpack-recipe-servings",
+    "div[class*='ingredients_recipeYield'] span[class*='fontOverride']:not(.pantry--ui-strong)",
+    "li[class*='InfoSliceListItem']:has([class*='InfoSliceKey']:-soup-contains('Yield'), [class*='InfoSliceLabel']:-soup-contains('Yield')) p[class*='InfoSliceValue']",
+    "div#recipe-info",
+    "span.kf-servings-display",
+    "[class*='mv-create-yield']",
+    "div.ingredients-prep [class*='serving']"
+   ],
+   "strip": "^(?:Servings:|Yield:|for)\\s*"
+  },
+  "image_credit": {
+   "css": [
+    "span[class*='CaptionCredit']",
+    "figcaption[class*='headermediacarousel_credit']"
+   ],
+   "strip": "^Photo by\\s+"
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container",
+    "span.tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time-container",
+    "span.tasty-recipes-cook-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time-container",
+    "span.tasty-recipes-total-time",
+    "li.jetpack-recipe-time span.time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "img.wprm-recipe-image-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "li.jetpack-recipe-source"
+   ],
+   "strip": "^Source:\\s*(?:Inspired by|Adapted from|From)?\\s*",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "domain": "probioticjar.com",
+ "version": 1,
+ "notes": "Weebly blog with hand-typed posts: one div.paragraph holds intro prose, Ingredients:, then Jar:, Brine:, Temperature:, Ferment: lines split by br. Single-post pages have #commentArea; archive, previous and recipes.html listing pages do not and give no rows. No JSON-LD on 92 of 92 pages. 'Written by' is on 2 of 92 pages (turmeric-root-fermented, http and https); no other page matched 'Written by'. No page matched 'Serves', 'Yield', 'Makes ' or 'Photo by'. Comment authors are not captured. The Jar: line is kept as a tagged heading row because the end check reads it as an amount line.",
+ "ingredients": {
+  "scope": [
+   "body:has(#commentArea) div.blog-content"
+  ],
+  "rows": "div.paragraph:has(font:-soup-contains('Ingredients'), strong:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "heading_regex": "^\\W*(Optional|Equal Amounts|Suggested Spice Blend|To promote crunchy pickles)\\s*:\\s*(?:\\(.*\\)\\s*)?$|^\\W*Brine\\s*:\\s*$|^\\W*Jar\\b\\W*:(?!\\s*2 Liter Jar$).*$|^\\d+-\\d+\\S*F$|^\\d+-\\d+ days\\b",
+  "continuation": "^(?:\\(just in case of mold\\)|any berry except)",
+  "skip": "^\\W*Ingredients?\\W*$|^\\W*(?:Ideal )?(?:Jar|Temperature|Ferment|Dehydrate|Preparation|Ready to (?:Eat|Use)|Important tips)\\b\\W*(?::|$)|^\\W*Brine\\b(?!.*(?:salt|water))|^\\d+\\.\\s|^\\d+ Liter\\b|^\\(Suggestions for|^\\(?adapted from|^Used by permission|^Recipe: |^All ingredients sliced|^\\W*(?:This|These) (?:recipe|awesome|green beans|is a serious|Ginger Bug)|^(?:A delicious|A favorite addition|Before we get|Carrots are possibly|Turmeric \\(also|To make Ginger Soda|Ginger Soda \"starter|You can drink the starter|but it tends to be|Fresh beets should|Try to choose|Make sure the beets|Vary the color)",
+  "row_strip": "^\\W*Ingredients?\\s*:\\W*"
+ },
+ "method": {
+  "css": [
+   "body:has(#commentArea) div.blog-content div.paragraph:has(strong:-soup-contains('Preparation'), font:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(#commentArea) h2.blog-title a.blog-title-link"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "body:has(#commentArea) div.blog-content img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "body:has(#commentArea) div.blog-content div.paragraph:-soup-contains('Written by')"
+   ],
+   "strip": "^.*Written by\\W*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "body:has(#commentArea) div.blog-content div.paragraph:has(strong:-soup-contains('Ferment'), font:-soup-contains('Ferment'))"
+   ],
+   "strip": "^.*?Ferment\\W*:\\W*|\\s*\\b(?:Temperature|Optional|Preparation|Jar|Brine|Dehydrate|Ingredients)\\W*:.*$|[\\s\\ufeff]+$",
+   "drop": "^None\\b|Primary Fermentation"
+  },
+  "total_time": {
+   "css": [
+    "body:has(#commentArea) div.blog-content div.paragraph:-soup-contains('Ready to ')"
+   ],
+   "strip": "^.*?Ready to (?:Eat|Use)\\s*:\\s*|\\s*\\b(?:Ingredients|Jar|Brine|Ferment|Temperature)\\W*:.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "body:has(#commentArea) div.blog-content div.paragraph:is(:-soup-contains('adapted from'), :-soup-contains('recipe is from'), :-soup-contains('invented by my mother'), :-soup-contains('inspired by a recent'))"
+   ],
+   "strip": "^.*?(?:adapted from|recipe is from|invented by my mother,|inspired by a recent conversation with)\\s+|\\s*[.)!].*$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "domain": "easypeasy.co",
+ "version": 1,
+ "notes": "Ghost blog, 85 pages, no JSON-LD. Body is div#content: a label p/h2 containing 'Ingredient' (69 'Ingredients:', 6 h2 'Ingredients', 3 'Ingredient Suggestions') then ul; 'Method:' then ul. Sub-recipes repeat Ingredients/Method under h2/h3 (hollandaise); some pages put h3 group headings between h2 Ingredients and Method (korean beef bowl). One plating guide uses h2 'Components per Portion'. 'Makes ...' servings on 43 of 85 pages. No author byline and no photo credit on any page (85 of 85).",
+ "ingredients": {
+  "scope": [
+   "div#content.single-content"
+  ],
+  "rows": "div#content > :is(p, h2, h3, h4):-soup-contains('Ingredient') + ul > li, div#content > :is(p, h2, h3, h4):-soup-contains('Ingredient') + p:not(:-soup-contains('Method')) + ul > li, div#content > :is(p, h2, h3, h4):-soup-contains('Ingredient') ~ ul:not(div#content > :is(p, h2, h3, h4):is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions'), :-soup-contains('Serving')) ~ ul) > li, div#content > :is(h2, h3, h4):-soup-contains('Components per') + ul > li",
+  "headings": "div#content > :is(h2, h3, h4):not(:-soup-contains('Method')):is(:not(:-soup-contains('Ingredient')), :-soup-contains(' Ingredient'))"
+ },
+ "method": {
+  "css": [
+   "p:-soup-contains('Method') + ul",
+   "p:-soup-contains('Method') + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.single-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.single-header figure.single-media img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header.single-header figure.single-media img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#content > :is(p, h2, h3, h4):-soup-contains('Ingredient') + p:-soup-contains('Makes ')",
+    "div#content > p:-soup-contains('Makes '):has(+ ul)"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

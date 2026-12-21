@@ -1,0 +1,43 @@
+{
+ "domain": "recipes.wanderingcellars.com",
+ "version": 1,
+ "notes": "WordPress blog (fresh-ink-magazine theme), no recipe plugin, no JSON-LD. Recipe is free text in div.pf-content: an 'Ingredients' paragraph, then one or more <p> blocks with one ingredient per <br> line; sub-groups are lines ending in ':' ('Middle Layer:', 'Topping:'). Method paragraphs carry no <br>. Injected spam links a.cff appear inside rows and method.",
+ "ingredients": {
+  "scope": [
+   "div.pf-content"
+  ],
+  "rows": "p:-soup-contains('Ingredients'), p:has(br):not(:has(img))",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Z][^:]{0,40}):\\s*$",
+  "skip": "^\\s*(Ingredients\\s*:?\\s*|Cheers!?|Enjoy!?|~?Chris|Bon App[eé]tit!?)\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.pf-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.largeheadline"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.smallheadline1"
+   ],
+   "strip": "^\\s*Written By:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.pf-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

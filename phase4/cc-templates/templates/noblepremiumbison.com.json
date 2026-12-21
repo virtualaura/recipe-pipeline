@@ -1,0 +1,68 @@
+{
+ "domain": "noblepremiumbison.com",
+ "version": 1,
+ "notes": "Custom Tailwind WordPress theme, no JSON-LD (0 of 169). Ingredients are p blocks split at <br> in div.content-ingredients, h4 group headings; one page (gingered-bison-steak-cubes) also has a ul list in the directions column before the ol steps. Directions block holds links to other recipes, excluded from method. Times and servings are bare text after span.uppercase labels (servings on 159 of 168 pages). No author byline and no photo credit on 169 pages. 1 technique page (how-to-cook-the-perfect-steak) has no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.content-ingredients div.wysiwyg--primary, div#content-directions-popup div.wysiwyg--primary > ul:has(~ ol)"
+  ],
+  "rows": "p, li",
+  "headings": "h3, h4, h5",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div#content-directions-popup div.wysiwyg--primary :is(p, li):not(:has(a[href*='/recipes/']))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.content-ingredients img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div:has(> span.uppercase:-soup-contains('Serves'))"
+   ],
+   "strip": "^[\\s\\S]*?Serves:\\s*|\\s+(?!(?:\\d|-|–|to\\b|or\\b|people|person|serving|portion|dozen|\\+))\\S[\\s\\S]*$",
+   "drop": "^.{30,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> span.uppercase:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^[\\s\\S]*?Prep Time:\\s*|\\s*(?:Cook Time|Total Time|Serves):[\\s\\S]*$|\\s+(?!(?:\\d|-|–|to\\b|and\\b|min|hour|hr|h\\b|sec|\\+))\\S[\\s\\S]*$",
+   "drop": "^.{30,}$"
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> span.uppercase:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^[\\s\\S]*?Cook Time:\\s*|\\s*(?:Total Time|Serves):[\\s\\S]*$|\\s+(?!(?:\\d|-|–|to\\b|and\\b|min|hour|hr|h\\b|sec|\\+))\\S[\\s\\S]*$",
+   "drop": "^.{30,}$"
+  },
+  "total_time": {
+   "css": [
+    "div:has(> span.uppercase:-soup-contains('Total Time'))"
+   ],
+   "strip": "^[\\s\\S]*?Total Time:\\s*|\\s*Serves:[\\s\\S]*$|\\s+(?!(?:\\d|-|–|to\\b|and\\b|min|hour|hr|h\\b|sec|\\+))\\S[\\s\\S]*$",
+   "drop": "^.{30,}$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

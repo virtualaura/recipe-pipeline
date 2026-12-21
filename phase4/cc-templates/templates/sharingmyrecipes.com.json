@@ -1,0 +1,89 @@
+{
+ "domain": "sharingmyrecipes.com",
+ "version": 1,
+ "notes": "Custom site, one layout on 225 of 225 pages: ul#ingredientsList li.ingredient-item span.ingredient-text, no ingredient group markup on 225 of 225; method in div.recipe-instructions; div.recipe-meta holds Category/Servings/Difficulty/Cuisine as div.meta-item label + span.meta-value; div.recipe-times holds Prep/Cook/Total; hero photo div.polaroid-main img on 225 of 225; author in span.author-name a; no source, book or photo credit markers on 225 of 225.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-card ul#ingredientsList",
+   "ul#ingredientsList"
+  ],
+  "rows": "li.ingredient-item span.ingredient-text"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name a",
+    "span.author-name"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta div.meta-item:-soup-contains('Servings') span.meta-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-times div.time-item:has(span.time-label:-soup-contains('Prep')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-times div.time-item:has(span.time-label:-soup-contains('Cook')) span.time-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-times div.time-item:has(span.time-label:-soup-contains('Total')) span.time-value"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-meta div.meta-item:-soup-contains('Category') span.meta-value"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe-meta div.meta-item:-soup-contains('Cuisine') span.meta-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.polaroid-main img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.polaroid-main img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

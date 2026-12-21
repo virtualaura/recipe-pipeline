@@ -1,0 +1,75 @@
+{
+ "domain": "oahufresh.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) card on 200 of 200 sampled pages. Ingredients in ul.wpurp-recipe-ingredient-container li.wpurp-recipe-ingredient; no ingredient group names on 200 of 200 pages. No visible author byline (JSON-LD author only); site title in header is not a byline. Recipe photo img.wpurp-recipe-image absent on 6 of 200 pages. Notes div.wpurp-recipe-notes carry 'Adapted from' on 3 of 200.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions",
+   "div.wpurp-recipe-notes"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "span.wpurp-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "table.wpurp-table td:has(span.wpurp-recipe-servings)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "table.wpurp-table td:has(span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "table.wpurp-table td:has(span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "table.wpurp-table td:has(span.wpurp-recipe-passive-time)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(img.wpurp-recipe-image) meta[property='og:image']",
+    "img.wpurp-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpurp-recipe-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpurp-recipe-notes p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ourtesy of'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Cc]ourtesy of|[Ii]nspired by)\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  }
+ }
+}

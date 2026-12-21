@@ -1,0 +1,92 @@
+{
+ "domain": "fannyzanotti.com",
+ "version": 1,
+ "notes": "62 saved pages, three layouts. WPRM card on 21 (rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name, author .wprm-recipe-author, times, card image). Older posts on 29 hold the recipe in div.recipe: p.recipe-title, a yield paragraph, then <br>-split ingredient paragraphs and method paragraphs; rows are the <br> lines of every p after the title, method sentences dropped by skip (lines of 25+ chars ending in . ! ?, or 140+ chars), yield lines dropped by skip (makes/serves/yield/pour); the yield paragraph also carries the first ingredient group on some pages (tarte-tropezienne, eclairs-au-chocolat). Only the first div.recipe is read: the second is the French version on bilingual pages (almond-raisin-tea-cake), or a further recipe on on-pate-sucree (4 recipes). lemon-squares prints two columns (home and gastro quantities); column 1 is read. kusmark-sourdough holds its recipe in a table (qty, unit, ingredient, baker's %); the table scope requires a unit cell and a % cell and no th, which leaves out the reference tables on sugar-acid-and-pectin-content-of-fruits and brioche-study-egg-to-milk-ratio. Author: WPRM author on card pages, the post author name 'Fanny' (div.wp-block-post-author-name) on old pages. Image: card image, else the first jpg in the post body (gif dividers and png drawings skipped). 11 of 62 pages have no recipe (step-by-step guides, studies, roundups, a calculator). No course, cuisine or image credit on any page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content > div.recipe:not(div.recipe ~ div.recipe)",
+   "div.entry-content table:not(:has(th)):has(tr > td:nth-of-type(2):-soup-contains-own('g')):has(tr > td:nth-of-type(4):-soup-contains('%'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p.recipe-title ~ p, p.recipe-title ~ div.column-group > div.column-number-1 > p, tr",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "(?i)^(For (?:the )?[^.]{1,40}?):?$",
+  "skip": "^(?=.{25,}).*[.!?]\\s*$|^.{140,}$|^(?:makes|serves|yields?|pour)\\b"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > div.recipe:not(div.recipe ~ div.recipe) > p:not(.recipe-title)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "div.recipe p.recipe-title",
+    "h1.wp-block-post-title"
+   ],
+   "drop": "^The ingredients\\.?$"
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "div.wp-block-post-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "div.recipe > p.recipe-title + p:is(:-soup-contains('akes'), :-soup-contains('erves'), :-soup-contains('ield'))",
+    "div.recipe > p.recipe-title + div.column-group > div.column-number-1 > p:is(:-soup-contains('akes'), :-soup-contains('erves'))"
+   ],
+   "strip": "\\s+For\\s.*$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content > p img[class*='wp-image'][src*='.jp']",
+    "div.entry-content > p img[class*='wp-image']:not([src$='.gif'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

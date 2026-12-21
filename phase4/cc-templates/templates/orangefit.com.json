@@ -1,0 +1,69 @@
+{
+ "domain": "orangefit.com",
+ "version": 1,
+ "notes": "Next.js site with CSS-module classes (SectionRecipe_*). Ingredient list is in the sidebar block before the nutrition block; heading h2 'Ingredients (for N ...)' carries the yield. Method is the non-sidebar column of SectionRecipe_inner. Hero photo in div.section-hero-background__image; author shown only as the Orangefit site logo; category in span.date-tags__tags.",
+ "ingredients": {
+  "scope": [
+   "div[class*=SectionRecipe_sidebar] div[class*=SectionRecipe_block]:not([class*=nutrition]) div[class*=SectionRecipe_item]"
+  ],
+  "rows": "li",
+  "skip_groups": "^\\s*(?:Requirements|Equipment|Tools|Utensils)\\b",
+  "headings": "h3, h4, p:has(> strong:only-child), p > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "div[class*=SectionRecipe_inner] > div:not([class*=sidebar])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.section-hero__heading",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a[class*=MenuLogo_logo] span.ir"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[class*=SectionRecipe_sidebar] div[class*=SectionRecipe_block]:not([class*=nutrition]) h2[class*=SectionRecipe_heading]"
+   ],
+   "strip": "^Ingredients\\s*(?:\\(?\\s*(?:for)?\\s*)|\\)\\s*:?\\s*$|:\\s*$",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.section-hero-background__image img[src^='https://assets.orangefit']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.section-hero-background__image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.date-tags__tags"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

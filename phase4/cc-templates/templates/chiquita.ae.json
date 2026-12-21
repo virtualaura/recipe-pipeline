@@ -1,0 +1,52 @@
+{
+ "domain": "chiquita.ae",
+ "version": 1,
+ "notes": "WordPress custom theme, 251 pages, 248 recipe pages, 3 non-recipe pages (benefits/listing) with no ingredient list. Each recipe page repeats the ingredient board: a mobile copy (div.d-lg-none), a desktop copy and a hidden PDF copy (div#create-pdf-ingr, every line an h4); 127 of 251 pages also split each copy into Metric/Imperial tabs. Scope is the desktop metric tab, else the desktop tab content. Group headings are h4.c-ingredients-list__title (4 of 251 pages). Visible servings number is JS-filled ('Ingredients for servings'); the PDF copy carries the number (247 of 248 filled on try). No author, byline or photo credit element on any sampled page; 'Recipe by' and 'Written by' 0 of 251. Breadcrumb shows only 'Recipes', so no category.",
+ "ingredients": {
+  "scope": [
+   "div.c-ingredients-tabs__metric:not(.d-lg-none *)",
+   "div.c-ingredients-tabs__content:not(.d-lg-none *):not(#create-pdf-ingr *)"
+  ],
+  "rows": "li.c-ingredients-list__item, h4.c-ingredients-list__title",
+  "headings": "h4.c-ingredients-list__title"
+ },
+ "method": {
+  "css": [
+   "div[class*=steps]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.c-banner-block__title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#create-pdf-ingr"
+   ],
+   "strip": "^Ingredients for\\s*|\\s*servings?\\b.*$",
+   "drop": "^Ingredients"
+  },
+  "total_time": {
+   "css": [
+    "div.c-banner-block__time"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

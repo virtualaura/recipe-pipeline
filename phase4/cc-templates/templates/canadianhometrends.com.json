@@ -1,0 +1,86 @@
+{
+ "domain": "canadianhometrends.com",
+ "version": 1,
+ "notes": "WordPress (vce theme), no JSON-LD on 136 of 136 pages. ZipList card (div[id^=zlrecipe-container], li.ingredient rows, div.ingredient-label headings) on 80 of 136 pages. The other 56 pages put the recipe in div.entry-content as <p> or <ul><li> lines (sometimes <br>-separated) after a bold 'Ingredients' paragraph, ending at a bold or upper-case 'Directions'/'Method' paragraph; a later 'X INGREDIENTS' paragraph after directions starts a new group (up to 2 ingredient/direction cycles). 12 of 136 pages give no rows (bare-text Walmart/newscanada posts without <p>, caption-held headings). Author shown as span.vcard.author 'by Canadian Home Trends' on 136 of 136. Servings/times only in the ZipList card.",
+ "ingredients": {
+  "scope": [
+   "[id^=zlrecipe-container] #zlrecipe-ingredients-list",
+   "div.entry-content"
+  ],
+  "rows": "li.ingredient, :is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT')), :is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT')) ~ p:not(:is(:is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('nstruction'), :-soup-contains('reparation')), :is(p, h2, h3, h4, h5):is(:-soup-contains('DIRECTION'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTION'), :-soup-contains('PREPARATION')))):not(:is(:is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('nstruction'), :-soup-contains('reparation')), :is(p, h2, h3, h4, h5):is(:-soup-contains('DIRECTION'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTION'), :-soup-contains('PREPARATION'))) ~ p), :is(:is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('nstruction'), :-soup-contains('reparation')), :is(p, h2, h3, h4, h5):is(:-soup-contains('DIRECTION'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTION'), :-soup-contains('PREPARATION'))) ~ :is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT')) ~ p:not(:is(:is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('nstruction'), :-soup-contains('reparation')), :is(p, h2, h3, h4, h5):is(:-soup-contains('DIRECTION'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTION'), :-soup-contains('PREPARATION')))):not(:is(:is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('nstruction'), :-soup-contains('reparation')), :is(p, h2, h3, h4, h5):is(:-soup-contains('DIRECTION'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTION'), :-soup-contains('PREPARATION'))) ~ :is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT')) ~ :is(:is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('nstruction'), :-soup-contains('reparation')), :is(p, h2, h3, h4, h5):is(:-soup-contains('DIRECTION'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTION'), :-soup-contains('PREPARATION'))) ~ p), :is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT')) ~ ul:not(:is(:is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('nstruction'), :-soup-contains('reparation')), :is(p, h2, h3, h4, h5):is(:-soup-contains('DIRECTION'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTION'), :-soup-contains('PREPARATION'))) ~ ul) > li, :is(:is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('irection'), :-soup-contains('ethod'), :-soup-contains('nstruction'), :-soup-contains('reparation')), :is(p, h2, h3, h4, h5):is(:-soup-contains('DIRECTION'), :-soup-contains('METHOD'), :-soup-contains('INSTRUCTION'), :-soup-contains('PREPARATION'))) ~ :is(p:has(> :is(strong, b, span, u, em):first-child), h2, h3, h4, h5):is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT')) ~ ul > li",
+  "headings": ".ingredient-label",
+  "heading_regex": "^((?:[A-Z][A-Z0-9 &'’,/()-]+|[^0-9•]*(?:[Ii]ngredients|INGREDIENTS)[^0-9]*?|[A-ZÀ-Ý][A-ZÀ-Ý ]+ INGREDIENTS|(?:For the|FOR THE)\\s.+?)):?\\s*$",
+  "split_br": true,
+  "row_strip": "^[•\\-\\*]\\s*"
+ },
+ "method": {
+  "css": [
+   "#zlrecipe-instructions-list",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "[id^=zlrecipe-container] [itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.vcard.author"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [
+    "[id^=zlrecipe-container] [itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "[id^=zlrecipe-container] [itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "[id^=zlrecipe-container] [itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "[id^=zlrecipe-container] [itemprop=totalTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.photo[itemprop=image]",
+    "div.entry-content img:not(.avatar):not([src*='fancier-author-box'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.photo[itemprop=image]",
+    "div.entry-content img:not(.avatar):not([src*='fancier-author-box'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Photo by'), :-soup-contains('Photo By'), :-soup-contains('Photography by'), :-soup-contains('Photography By'))"
+   ],
+   "strip": "^.*?Photo(?:graphy)?\\s+[Bb]y\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe By'), :-soup-contains('Recipe from'), :-soup-contains('Adapted from'), :-soup-contains('Recipe courtesy of'))"
+   ],
+   "strip": "^.*?(?:Recipe [Bb]y|Recipe from|Adapted from|Recipe courtesy of)\\s+|,\\s*Photo.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

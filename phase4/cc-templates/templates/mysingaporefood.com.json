@@ -1,0 +1,77 @@
+{
+ "domain": "mysingaporefood.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD. Ingredients in div.ch-st-ingredients: one li per group with an h4 heading and p rows. Recipe slider div.chef-recipe-slider holds a YouTube iframe on 42 of 52 pages. Author is the home cook name in div.ch-pr-text h4 (before the comma tagline). Serves/Prep/Cook in div.ch-re-tags. 1 of 52 pages is an article (5-hot-wings) without the recipe layout.",
+ "ingredients": {
+  "scope": [
+   "div.ch-st-ingredients"
+  ],
+  "rows": "li > p, li > div",
+  "headings": "h4",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.ch-st-set:not(:has(div.ch-st-ingredients))",
+   "div.chef-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.chef-recipe-top-text h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.ch-pr-text > h4"
+   ],
+   "strip": "\\s*,.*$"
+  },
+  "servings": {
+   "css": [
+    "div.ch-re-tags li.serve"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.ch-re-tags li.prev"
+   ],
+   "strip": "^.*?Prep\\s*:\\s*|\\s*Cook\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.ch-re-tags li.prev:-soup-contains('Cook')"
+   ],
+   "strip": "^.*Cook\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.chef-recipe-slider ul.slides img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.chef-recipe-slider ul.slides img"
+   ],
+   "take": "attr:alt",
+   "drop": "^featured-image-\\d+$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

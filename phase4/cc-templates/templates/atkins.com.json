@@ -1,0 +1,68 @@
+{
+ "domain": "atkins.com",
+ "version": 4,
+ "notes": "Contentful site, one layout. div.recipe-ingredients on 2044 of 2044 pages, one ul with li rows and a single 'Ingredients:' heading; no '</ul><h' or '</ul><p' on any page, so no group headings. Yield/Prep/Cook in div.recipe-specs label+value spans; first div.tag is the category. Main photo in div.swiper-item-wrapper (150 of 150 tried). No byline: 'Atkins' appears only in the nav menu, so author is absent; 'Photo by'/'Photo credit' on 0 of 2044 pages. Unlisted method foods are mostly salt/pepper/serving suggestions not in the site's list.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "p, h2, h3, h4, h5, strong"
+ },
+ "method": {
+  "css": [
+   "div[class*=directions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.swiper-item-wrapper img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.swiper-item-wrapper img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-specs span:-soup-contains('Yield') + span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-specs span:-soup-contains('Prep') + span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-specs span:-soup-contains('Cook') + span",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-tags div.tag"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "domain": "gossipaboutfood.com",
+ "version": 1,
+ "notes": "WordPress Divi blog with no recipe plugin and no JSON-LD (97 of 97 pages). Recipes are flat p elements in div.entry-content: intro prose, an INGREDIENTS line, rows, then a DIRECTIONS or PREPARATION line, or only a Step 1 line, then method. Headings are mostly strong but not always. No servings line and no time line: 'Serves', 'Servings', 'Yield', 'Prep Time' and 'Cook Time' occur on 0 of 97 pages; 'serves' and 'Makes' occur on 5 pages. Photo credit wording on 3 of 97 pages. double-chocolate-banana-bread puts the rows in a div after the INGREDIENTS p.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "p:-soup-contains('INGREDIENTS') ~ p, p:-soup-contains('INGREDIENTS') ~ ul > li, p:-soup-contains('INGREDIENTS') ~ div > p",
+  "headings": "p:is(:has(strong), :-soup-contains('INGREDIENTS'), :-soup-contains('DIRECTION'), :-soup-contains('PREPARATION'), :-soup-contains('Preparation'), :-soup-contains('Step '), :-soup-contains('STEP '), :-soup-contains('Possible Toppings'))",
+  "skip_groups": "^\\s*(DIRECTIONS?|PREPARATION|Preparation|Directions?|METHOD|Method|Step\\s*\\d|STEP\\s*\\d|Notes?\\b|NOTES?\\b|Tips?\\b|TIPS?\\b|Photo\\b)",
+  "skip": "^\\s*Note\\s*:",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p:is(:-soup-contains('DIRECTION'), :-soup-contains('PREPARATION'), :-soup-contains('Preparation'), :-soup-contains('Step 1'), :-soup-contains('STEP 1')) ~ p:not(p:-soup-contains('Notes') ~ p)",
+   "div.entry-content p:-soup-contains('PREPARATION') ~ div > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": ",?\\s+[Bb]y\\s+[A-Z].*$"
+  },
+  "author_name": {
+   "css": [
+    "h1.entry-title:is(:-soup-contains(' by '), :-soup-contains(' By ')), span.author.vcard"
+   ],
+   "strip": "^.*\\s[Bb]y\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.et_post_meta_wrapper > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content > p:is(:-soup-contains('Photo Credit'), :-soup-contains('Photo credit'), :-soup-contains('photo credit'))"
+   ],
+   "strip": "^.*?[Pp]hoto [Cc]redits?\\s*(?:[:\\-–]\\s*)?(?:to\\s+|by\\s+)?",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.post-meta a[rel='category tag']"
+   ],
+   "drop": "^(Featured|Recipes|Food Gossip)$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > p:is(:-soup-contains('Inspired by'), :-soup-contains('courtesy of'))"
+   ],
+   "strip": "^.*?(?:Inspired by|courtesy of)\\s+|[.,].*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

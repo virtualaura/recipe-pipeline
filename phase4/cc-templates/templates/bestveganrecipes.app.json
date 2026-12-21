@@ -1,0 +1,71 @@
+{
+ "domain": "bestveganrecipes.app",
+ "version": 3,
+ "notes": "bestveganrecipes.app: Svelte app with microdata, JSON-LD on all pages. Ingredient card div.space-y-6 > div > (h3 group heading, ul.space-y-3 > li). Some rows carry a site bug prefix 'null to_serve' (no amount); stripped. Method: [itemprop=recipeInstructions]. Header: h1[itemprop=name], img[itemprop=image], [itemprop=recipeYield], [itemprop=recipeCategory]; one unlabelled time ('20m', '8h 10m') next to the yield, no JSON-LD times: taken as total_time. Author: the site name only (meta author 'Best Vegan Recipes'), as foodcraft.app v2. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.space-y-6:has(> div > ul.space-y-3)"
+  ],
+  "rows": "ul.space-y-3 > li",
+  "headings": "h3",
+  "row_strip": "^null\\s+(to_\\w+\\s+)?"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "header div.flex.flex-wrap.gap-6 > div:not(:has([itemprop]))"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "[itemprop=recipeCategory]"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ]
+  }
+ }
+}

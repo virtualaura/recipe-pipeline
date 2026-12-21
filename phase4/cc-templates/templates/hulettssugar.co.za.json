@@ -1,0 +1,76 @@
+{
+ "domain": "hulettssugar.co.za",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin. Ingredients in div.recipeIngredients (h3 'Ingredients', optional h4 group headings, then ul li rows). Method in div.recipeMethod. Meta in div.recipeMeta as h4 > span label + value (SERVES, PREP TIME, COOK TIME). Recipe photo is the img inside div.recipeContent. No author or image credit printed on 3 of 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipeIngredients"
+  ],
+  "rows": "li, h4:is(:-soup-contains('0'), :-soup-contains('1'), :-soup-contains('2'), :-soup-contains('3'), :-soup-contains('4'), :-soup-contains('5'), :-soup-contains('6'), :-soup-contains('7'), :-soup-contains('8'), :-soup-contains('9'), :-soup-contains('½'), :-soup-contains('¼'))",
+  "headings": "h4:not(:-soup-contains('0'), :-soup-contains('1'), :-soup-contains('2'), :-soup-contains('3'), :-soup-contains('4'), :-soup-contains('5'), :-soup-contains('6'), :-soup-contains('7'), :-soup-contains('8'), :-soup-contains('9'), :-soup-contains('½'), :-soup-contains('¼'))"
+ },
+ "method": {
+  "css": [
+   "div.recipeMethod"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipeHeader h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeContent img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeMeta h4:has(> span:-soup-contains('SERVES'))"
+   ],
+   "strip": "^\\s*SERVES\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipeMeta h4:has(> span:-soup-contains('PREP TIME'))"
+   ],
+   "strip": "^\\s*PREP TIME\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipeMeta h4:has(> span:-soup-contains('COOK TIME'))"
+   ],
+   "strip": "^\\s*COOK TIME\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipeMeta h4:has(> span:-soup-contains('TOTAL TIME'))"
+   ],
+   "strip": "^\\s*TOTAL TIME\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipeBreadcrumbs a:not(:first-child)"
+   ]
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeContent img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

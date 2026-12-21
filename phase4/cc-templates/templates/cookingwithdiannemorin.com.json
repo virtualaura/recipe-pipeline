@@ -1,0 +1,42 @@
+{
+ "domain": "cookingwithdiannemorin.com",
+ "version": 1,
+ "notes": "Weebly blog, no JSON-LD, no recipe plugin. Each post is free text in div.blog-content div.paragraph: an Ingredients line, ingredient lines as br-separated spans or ul li, then a Directions/Instructions line; some posts repeat Ingredients/Directions per component. Archive and listing pages hold several div.blog-post and give no rows. No author byline; the site logo name is shown.",
+ "ingredients": {
+  "scope": [
+   "div#wsite-content:not(:has(div.blog-post ~ div.blog-post)) div.blog-post div.blog-content"
+  ],
+  "rows": "div.paragraph:not(:has(ul li)), div.paragraph:has(ul li):-soup-contains-own('cup', 'tsp', 'tbsp', 'teaspoon', 'tablespoon', 'pound', 'oz'), div.paragraph:has(ul li):not(:-soup-contains-own('cup', 'tsp', 'tbsp', 'teaspoon', 'tablespoon', 'pound', 'oz')) > :not(ul):not(ol):not(br), div.paragraph:has(ul li):not(:-soup-contains-own('cup', 'tsp', 'tbsp', 'teaspoon', 'tablespoon', 'pound', 'oz')) ul li",
+  "split_br": true,
+  "heading_regex": "(?i)^\\W*((?:directions?|instructions?|method)(?=\\s*:?\\s+\\S.{40,}$)|(?:ingredients?|directions?|instructions?|method|preparation|steps?|tips?|notes?|to serve|serve|variations?)\\b[^:]{0,60}(?=:?\\s*$)|for (?:the )?[^:]{1,40}(?=:?\\s*$))",
+  "skip_groups": "(?i)^(?:directions?|instructions?|method|preparation|steps?|tips?|notes?|to serve|serve|variations?)",
+  "skip": "^(?=.{90,})(?!.*\\d\\s*(?:cups?|tbsp|tsp|tablespoons?|teaspoons?|oz|ounces?|pounds?|lbs?|g|grams?)\\b).*[.!?]\\s*$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#wsite-content:not(:has(div.blog-post ~ div.blog-post)) h2.blog-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wsite-logo"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#wsite-content:not(:has(div.blog-post ~ div.blog-post)) div.blog-content div.wsite-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

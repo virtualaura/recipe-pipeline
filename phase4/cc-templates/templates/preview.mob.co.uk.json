@@ -1,0 +1,60 @@
+{
+ "domain": "preview.mob.co.uk",
+ "version": 1,
+ "notes": "93 saved pages: 92 recipe pages, 1 listing (/types/affordable-recipes-by-aldi) with no rows. The 5 pages probed hold two copies of the ingredient list (18 rows for 9 ingredients on gochujang-marinated-eggs); scope div.Recipe__ingredients keeps one. 88 of 92 pages carry 'Unlock this recipe'; on the 2 of those probed the amount element is empty, so rows hold the food name only. 4 pages lack that marker; the 2 of those shown print amounts. Hero img src is a placeholder gif on the 3 inspected pages, so image_url takes og:image, present on 92 of 92. Author is the /chefs/ link in div.RecipeHero__details on 91 of 92 pages; spiced-sausage-pineapple-traybake-with-coriander-rice prints none. 'Photography', 'Photo by', 'Recipe by', 'Recipe from' and 'Adapted from' occur on 0 of 93 pages. No group heading element found on the 5 pages probed.",
+ "ingredients": {
+  "scope": [
+   "div.Recipe__ingredients div.Ingredients"
+  ],
+  "rows": "div.Ingredients__ingredient"
+ },
+ "method": {
+  "css": [
+   "div.Recipe__steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.MainHeading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.RecipeHero__details a[href*='/chefs/']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.ServingSizeControl__servingSize"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.RecipeHero_meta > *:-soup-contains('cook')"
+   ],
+   "strip": "\\s*cook\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.MediaPanel__image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

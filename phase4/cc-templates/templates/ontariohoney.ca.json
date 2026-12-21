@@ -1,0 +1,65 @@
+{
+ "domain": "ontariohoney.ca",
+ "version": 1,
+ "notes": "Drupal node-recipe pages, no JSON-LD. Ingredients in div.field-name-field-ingredients as ul li or p with br lines.",
+ "ingredients": {
+  "scope": [
+   "div.node-recipe div.field-name-field-ingredients div.field-items"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^([A-Z][A-Za-z ]{1,30}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.node-recipe div.field-name-field-directions div.field-items"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#content h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.node-recipe div.field-name-field-yield div.field-items"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.node-recipe img[src*='/files/img/recipe/']",
+    "div.node-recipe div.field-items img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.node-recipe img[src*='/files/img/recipe/'][alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.node-recipe div.field-name-field-credit div.field-items"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.node-recipe div.field-name-field-recipe-type div.field-items"
+   ]
+  }
+ }
+}

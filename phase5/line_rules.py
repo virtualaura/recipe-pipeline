@@ -1,0 +1,75 @@
+"""B39: per-domain ingredient-line rules, applied before B7 `extract` (P5-O26 option 1; PO 20-OCT "ok for nyt and
+recipecialist.com"). A rule changes only the text B7 reads; `raw` keeps the line as printed, and the loader records
+the rules used in `recipe_processing.template_fields.ingredients.line_rules`.
+
+Each rule is switched on per domain only after a test on that domain's lines and a hand-checked sample (P5-R32).
+
+- `catalogue`: performancefoodservice.com, "1 oz. Peak Fresh Produce® Onion(s), Red, sliced" -> "1 oz. red onions, sliced".
+- `label_prefix`: "Self Raising Flour: 275g self-raising flour" -> "275g self-raising flour".
+  recipecialist.com, test 20-OCT: 36,597 of 43,914 unread lines read; hand check 40 of 40 read as B7 reads an
+  unlabelled line (`reports/phase5/unread-lines-20OCT2026.md`).
+"""
+import re
+
+LABEL = re.compile(r"^\s*[A-Z][\w'’&\- ]{0,40}?\s*:\s+(?=\S)")
+
+BRAND = re.compile(r"(?:^|(?<=\s))(?:[A-Z][^\s®™,]*\s+){0,3}?[A-Z][^\s®™,]*\s*[®™]\s*:?\s*")   # capitalised words up to ®
+PREP_WORD = re.compile(r"^(?:zested|minced|sliced|diced|chopped|peeled|cooked|grated|trimmed|halved|quartered|beaten|"
+                       r"softened|melted|scrambled|washed|drained|rinsed|cubed|julienned|shredded|crushed|thawed|"
+                       r"prepared|divided|optional|cut .*|to taste|cloves?|stems?|leaves|sprigs?|stalks?|heads?|"
+                       r"slices?|pieces?|kernels?)$", re.I)
+EA = re.compile(r"^(\s*[\d./½⅓⅔¼¾⅛ -]+?)\s+(?:ea\.?|each)\s+", re.I)
+PLURAL = re.compile(r"(?<![sS])\((e?s)\)", re.I)                 # "egg(s)" -> "eggs"; "Cups(s)" -> "Cups"
+EXTRA_S = re.compile(r"(?<=[sS])\(s\)", re.I)
+INVERTED = re.compile(r"^(?P<amount>[^A-Za-z]*(?:\b(?:oz|lbs?|lb\(s\)|cups?|tbsp|tsp|g|kg|ml)\b\.?\s*)?)"
+                      r"(?P<a>[A-Za-z][A-Za-z' -]*?)\s*,\s*(?P<b>[A-Za-z][A-Za-z' -]*?)(?P<rest>(?:\s*,.*)?)$", re.I)
+
+
+def catalogue(t):
+    """performancefoodservice.com catalogue lines (PO 20-OCT): "1 oz. Peak Fresh Produce® Onion(s), Red, sliced" ->
+    "1 oz. Red Onions, sliced". After the amount and unit: brands up to a ® / ™ mark go; "N ea." is a count; "(s)" is a
+    plural; "A, B" becomes "B A" or "A B" when that is a PO-approved phrase (not a learned one). A line whose food
+    still holds "and" ("Black Bean and Corn Salsa", one product) is left as it is."""
+    from phase5.lines import QTY, UNITS
+    from phase5.phrase_scan import index, norm
+    t0 = t
+    t = EXTRA_S.sub("", PLURAL.sub(lambda m: m.group(1), t))
+    t = re.sub(r"^\s*\.(\d)", r"0.\1", t)                       # ".33 cup" -> "0.33 cup"
+    t = EA.sub(lambda m: m.group(1) + " ", t)
+    lead = re.match(rf"^\s*(?:\(\d+\)\s*)?(?:{QTY})?\s*(?:(?:{UNITS})\.?(?=\s))?\s*", t, re.I)
+    head = t[:lead.end()]
+    rest = re.sub(r"^(?:ea\.?|each)\s+", "", BRAND.sub("", t[lead.end():]), flags=re.I)   # "4 sprigs ea Cilantro"
+    if re.search(r"\band\b|&", rest.split(",")[0], re.I):
+        return t0
+    m = INVERTED.match(rest)
+    if m:
+        a, b = m.group("a").strip(), m.group("b").strip()
+        approved = {k for v in index()[0].values() for k in v}
+        for cand in (() if PREP_WORD.match(b) or re.search(r"\band\b|&", b, re.I) else (f"{b} {a}", f"{a} {b}")):
+            if norm(cand.lower()) in approved:
+                return f"{head}{m.group('amount')}{cand}{m.group('rest')}"
+        if not PREP_WORD.match(b):               # "Cheese Shredded, Mozzarella": no approved order, so "Cheese"
+            return t0                            # alone would be incomplete; the line is left as printed
+    return head + rest
+
+
+RULES = {
+    "label_prefix": lambda t: LABEL.sub("", t, count=1),
+    "catalogue": catalogue,
+}
+
+DOMAINS = {
+    "recipecialist.com": ("label_prefix",),
+    # "performancefoodservice.com": ("catalogue",),   # parked (PO 20-OCT: "not worth the tokens")
+}
+
+
+def apply(domain: str, text: str) -> tuple[str, tuple[str, ...]]:
+    """Text for B7 to read, and the names of the rules that changed it."""
+    used = []
+    for name in DOMAINS.get(domain, ()):
+        new = RULES[name](text)
+        if new != text:
+            used.append(name)
+            text = new
+    return text, tuple(used)

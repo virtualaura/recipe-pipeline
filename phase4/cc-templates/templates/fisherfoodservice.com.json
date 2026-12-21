@@ -1,0 +1,79 @@
+{
+ "domain": "fisherfoodservice.com",
+ "version": 1,
+ "notes": "WordPress (GeneratePress) recipe post type, no JSON-LD. Ingredients are div.ingredient > label inside div.ingredients-wrap in div.recipe-outro; method in the sibling column after the 'Preparation' heading. Title h1 in div.recipe-intro; times in div.recipe-times; hero img.no-print in the recipe columns. No ingredient group headings on 51 of 51 pages (the only h3 is the column title 'Ingredients'). Servings from 'Serves' (43 pages) or 'Yield' (1 page); none on 7 of 51. No author byline or photo credit on the 6 pages inspected. A div.safety-disclaimer (eggs etc.) follows ol.steps; method is limited to ol.steps.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-outro div.wp-block-column:has(div.ingredient)"
+  ],
+  "rows": "div.ingredient label"
+ },
+ "method": {
+  "css": [
+   "div.recipe-outro div.wp-block-column:not(:has(div.ingredient)) ol.steps",
+   "div.recipe-outro div.wp-block-column:not(:has(div.ingredient))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-intro h1",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-outro img.no-print",
+    "div.featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-outro img.no-print"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-intro p:-soup-contains('Serves') > strong",
+    "div.recipe-intro p:-soup-contains('Yield') > strong"
+   ],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "div.recipe-intro p:-soup-contains('Meal Type') > strong a"
+   ],
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-times > *:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-times > *:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-times > *:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*"
+  }
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "domain": "whippeditup.com",
+ "version": 1,
+ "notes": "whippeditup.com: Feast theme. WP Recipe Maker (WPRM) card on 156 of 157 pages; 1 page (honey-garlic-sauce) uses a Mediavine Create card, handled by second alternatives. WPRM rows li.wprm-recipe-ingredient with a leading checkbox glyph that is stripped; group headings .wprm-recipe-group-name on 66 of 157 pages. Author .wprm-recipe-author 'Jessica' on 149 of 149 tried pages. Servings span.wprm-recipe-servings-with-unit on 149 of 149. Card image .wprm-recipe-image on 156 of 157 pages (missing only on the Create page, which has img.mv-create-image). WPRM time spans print the unit twice ('20 minutes minutes'); the repeat is stripped. Course and cuisine in WPRM tag spans. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.mv-create-ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, .mv-create-ingredient-group li",
+  "headings": ".wprm-recipe-group-name, div.mv-create-ingredients h4",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   ".mv-create-instructions li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    ".mv-create-title-primary",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    ".mv-create-time-yield .mv-create-time-format"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time",
+    ".mv-create-time-prep .mv-create-time-format"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time",
+    ".mv-create-time-active .mv-create-time-format"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time",
+    ".mv-create-time-total .mv-create-time-format"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.mv-create-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.mv-create-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

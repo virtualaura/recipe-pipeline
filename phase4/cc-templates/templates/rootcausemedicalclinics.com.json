@@ -1,0 +1,93 @@
+{
+ "domain": "rootcausemedicalclinics.com",
+ "version": 1,
+ "notes": "rootcausemedicalclinics.com: WP Recipe Maker card (template root-cause-chic) on 200 of 200 screened pages; adapted from the mydailymoment.com WPRM starter. Saved HTML inlines every img src as base64, so the card photo (.wprm-recipe-image img) carries no URL; image_url takes og:image only on pages whose card shows a photo. No .wprm-recipe-author on the page (author only in JSON-LD), so author is declared absent. Times are WPRM span.wprm-recipe-<type>_time spans. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "drop": "^0$"
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-time:has(span.wprm-recipe-prep_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-time:has(span.wprm-recipe-cook_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-time:has(span.wprm-recipe-total_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "html:has(.wprm-recipe-image img) meta[property='og:image']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-notes :is(p, span, div):is(:-soup-contains('ecipe from:'), :-soup-contains('nspired by:'), :-soup-contains('dapted from:')):not(:has(p, div))"
+   ],
+   "strip": "^.*?(?:[Rr]ecipe from|[Ii]nspired by|[Aa]dapted from)\\s*:\\s*|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "laespanolaoliveoil.com",
+ "version": 1,
+ "notes": "WordPress GenerateBlocks site with a custom recipe block. Ingredients are ul.wp-block-laesp-blocks-recipe-ingredients li#ingrediente-N, with empty li spacers. Group headings appear three ways: colon-terminated li rows, p elements directly inside the ul, and all-capitals li rows without a colon. 5 of 101 recipe pages have an empty ingredient list; the 1 product page has no recipe. No author, image credit or recipe book shown on the page; the JSON-LD author lgallardotrevenque-es is not displayed. Time values are printed as on the page, some without a unit.",
+ "ingredients": {
+  "scope": [
+   "ul.wp-block-laesp-blocks-recipe-ingredients"
+  ],
+  "rows": "li, p",
+  "heading_regex": "^(?=.*:\\s*$|[^a-z0-9]+$)(.+?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.gb-container-2ce947d5"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-laesp-blocks-recipe-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-block-laesp-blocks-recipe-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.gb-headline-b818379a span.gb-headline-text"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "p.gb-headline-8cb00934 span.gb-headline-text"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "p.gb-headline-8ce1c0e3 span.gb-headline-text"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "p.gb-headline-691a3fe7:-soup-contains('recipe by')"
+   ],
+   "strip": "^.*?recipe by\\s+|,.*$",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "article header div.recipe-tags-list span.post-term-item"
+   ],
+   "many": true
+  }
+ }
+}

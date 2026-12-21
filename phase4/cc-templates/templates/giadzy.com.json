@@ -1,0 +1,61 @@
+{
+ "domain": "giadzy.com",
+ "version": 3,
+ "notes": "Shopify blog with an rk_card recipe card. Ingredients are li rows in div.rk_ingredients div.ingredients, group headings h4.rk_group_heading. Title, author ('by Giada De Laurentiis'), prep/cook time and servings sit in the hero slideshow caption; photo credit in div.heading-image-credit. Counts over 1575 saved pages: div.rk_ingredients on 1575; rk_group_heading on 442; heading-image-credit missing on 82; shop-product links (rk_has_link) inside rows on 575, whose widget text ('Single ... $36', 'Notify Me') runs into the row. Hero img src holds a {width} placeholder, so og:image comes first. No total time shown.",
+ "ingredients": {
+  "scope": [
+   "div.rk_card div.rk_ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4.rk_group_heading"
+ },
+ "method": {
+  "css": [
+   "div.rk_card [class*=direction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.slideshow__title",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.slideshow__caption-content div.rte"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details > div:-soup-contains('Servings')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details div.prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details div.cook-time",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.slideshow__slide-LargeImage img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [
+    "div.heading-image-credit"
+   ],
+   "strip": "^\\s*Photo Credit:\\s*"
+  }
+ }
+}

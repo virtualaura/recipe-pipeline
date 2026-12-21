@@ -1,0 +1,47 @@
+{
+ "domain": "framor.com",
+ "version": 1,
+ "notes": "WordPress GeneratePress; no JSON-LD. Ingredients are dash-led p siblings after h2 'Ingredienti per N persone' inside div.entry-content, method after h2 'Preparazione'.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2:-soup-contains('Ingredienti') ~ :is(p, h3, h4):not(h2:-soup-contains('Ingredienti') ~ h2 ~ *)",
+  "heading_regex": "^(?![–-])([^–-].{0,60}?):?$",
+  "row_strip": "^\\s*[–-]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.entry-content h2:-soup-contains('Ingredienti') ~ h2 ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content h2:-soup-contains('Ingredienti')"
+   ],
+   "strip": "^Ingredienti\\s*(per)?\\s*"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

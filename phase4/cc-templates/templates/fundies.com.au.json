@@ -1,0 +1,79 @@
+{
+ "domain": "fundies.com.au",
+ "version": 1,
+ "notes": "WordPress blog, no JSON-LD on 195 of 195 pages. Title h2.post-title in div.blog-header with a date prefix span; body is a free-form div.col-sm-10 inside article: intro p, credit p ('Recipe by X' / 'Recipe & Photography by X @handle'), yield p, h5 group headings, ul ingredient lists, ol method. Hero img.recipe-img in div.blog-header. meta author Kate Lyons is not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "article div.col-sm-10:not(:has(div.blog-header)):has(ul li, p br):is(:has(ol li), :has(:-soup-contains-own('Ingredients')), :has(:-soup-contains-own('INGREDIENTS')), :has(:-soup-contains-own('Method')), :has(:-soup-contains-own('METHOD')))"
+  ],
+  "rows": "ul li:not(:has(li)), p:has(br):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')), :is(p, h3, h4, h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ p:has(br):not(:-soup-contains('Method')):not(:-soup-contains('METHOD')):not(ol ~ p):not(:is(p, h3, h4, h5):is(:-soup-contains('Method'), :-soup-contains('METHOD')) ~ p)",
+  "heading_regex": "^\\s*((?:\\w+\\s+)?(?:Ingredients|INGREDIENTS)|For (?:the )?[^:]{2,40}|Optional|To serve|Topping|Filling)\\s*:?\\s*$",
+  "headings": "h5, h4, h3, p > strong:only-child",
+  "skip_groups": "^\\s*(Method|Directions|Instructions|Steps)\\b",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "article div.col-sm-10:not(:has(div.blog-header)) ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.post-title"
+   ],
+   "strip": "^\\s*\\d{1,2}\\.\\d{1,2}\\.\\d{4}\\s*"
+  },
+  "author_name": {
+   "css": [
+    "article div.col-sm-10 > p:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe & Photography by'), :-soup-contains('Recipe and Photography by'), :-soup-contains('Recipe & Photo by'))"
+   ],
+   "strip": "^.*?Recipe\\s*(?:(?:&|and)\\s*Photo(?:graphy)?\\s*)?by:?\\s*|\\s*[|(]?\\s*(?:@|www\\.|https?:).*$|\\s*[|,].*$"
+  },
+  "servings": {
+   "css": [
+    "article div.col-sm-10 > p:is(:-soup-contains('Serves'), :-soup-contains('serves'), :-soup-contains('Serving'), :-soup-contains('Makes'), :-soup-contains('makes:'), :-soup-contains('Makes:'))"
+   ],
+   "strip": "^.*?(?:Serves|serves|Servings?|Makes|makes)\\s*:?\\s*|\\s*(?:\\|.*|(?:Time|time|Prep|Cook)\\b.*)$"
+  },
+  "image_url": {
+   "css": [
+    "div.blog-header img.recipe-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-header img.recipe-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "article div.col-sm-10 > p:is(:-soup-contains('Photography by'), :-soup-contains('Photo by'), :-soup-contains('Photos by'))"
+   ],
+   "strip": "^.*?Photo(?:graphy|s)?\\s*by:?\\s*|\\s*[|(]?\\s*@\\S+.*$|\\s*[|,].*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "article div.col-sm-10 > p:is(:-soup-contains('time:'), :-soup-contains('Time:')):not(:-soup-contains('Prep Time')):not(:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^.*?[Tt]ime:\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "article div.col-sm-10 > p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time:?\\s*|\\s*(?:\\||Cook Time).*$"
+  },
+  "cook_time": {
+   "css": [
+    "article div.col-sm-10 > p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:?\\s*|\\s*\\|.*$"
+  }
+ }
+}

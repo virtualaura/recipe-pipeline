@@ -1,0 +1,69 @@
+{
+ "domain": "endlessappetizers.com",
+ "version": 1,
+ "notes": "Static hand-built HTML, no JSON-LD on 166 pages. Ingredients are li in div#ingredients ul; group headings are div.ingred-subhead inside an li. Yield in div#yield, cook time in div#cook, each with a bold label span. Recipe photo in div#rec-img. No author, image credit or source shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#ingredients",
+   "div[id^='ingred-with-img']"
+  ],
+  "rows": "li:not(:has(> div))",
+  "headings": "li > div"
+ },
+ "method": {
+  "css": [
+   "div#directions",
+   "div[id^='ingred-with-img']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#page-name h1",
+    "div#page-name h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#rec-img img",
+    "div#rec-img-lg img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#rec-img img",
+    "div#rec-img-lg img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#cook"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#prep"
+   ],
+   "strip": "^Prep(aration)? Time:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

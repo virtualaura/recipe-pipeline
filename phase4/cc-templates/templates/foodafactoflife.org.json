@@ -1,0 +1,60 @@
+{
+ "domain": "foodafactoflife.org",
+ "version": 1,
+ "notes": "Umbraco site, no JSON-LD. Ingredients are <p> (or li) in div.content-block whose header.component__title is 'Ingredients'; group headings are 'For the ...:' lines. Photo in div.recipe__image.",
+ "ingredients": {
+  "scope": [
+   "div.content-block:has(> header.component__title:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "heading_regex": "^\\s*(For (?:the )?[^:]{1,60}?)\\s*:?\\s*$",
+  "skip": "^\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.content-block:has(> header.component__title:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.hero-banner__header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.iconList li:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.iconList li:-soup-contains('Time')"
+   ],
+   "strip": "^\\s*Time\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

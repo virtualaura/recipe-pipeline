@@ -1,0 +1,53 @@
+{
+ "domain": "headcountry.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 80 of 80 pages. Recipe card is div.recipe-top div.product-description: h1, optional 'by ...' byline paragraph, intro paragraphs, div.recipe-box-temp (temperature and one time), span.kaleidosheading-white 'Ingredients', then ingredient rows as sibling p elements or one-item ul lists (head-country-individual-beef-wellington). Group headings are plain p rows ('For the Beef', 'SANDWICHES') and are tagged by heading_regex. Method sits in a separate block whose child reads 'Instructions'. Image is img.recipe-hero on 80 of 80 pages. Byline 'by NAME' on about 15 of 80 pages. No servings element (word 'Serves' only in intro prose on 3 of 80 pages), no image credit, no category.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-top div.product-description"
+  ],
+  "rows": "span.kaleidosheading-white ~ p, span.kaleidosheading-white ~ ul li",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?)[^0-9]{2,40}?|[A-Z][A-Z &]{3,}):?$"
+ },
+ "method": {
+  "css": [
+   "*:has(> *:-soup-contains-own('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-top div.product-description h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-hero"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.product-description > p.wp-block-paragraph:-soup-contains('by ')"
+   ],
+   "drop": "^(?:Inspired|.{80,})",
+   "strip": "^\\s*[Bb]y\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-box-temp div.recipe-row-time"
+   ]
+  }
+ }
+}

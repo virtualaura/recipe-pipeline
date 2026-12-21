@@ -1,0 +1,59 @@
+{
+ "domain": "virginia.gov",
+ "version": 1,
+ "notes": "Virginia DWR WordPress theme dgif-2020, no JSON-LD. Ingredients in div.belt table, one tr per ingredient (td amount + td.ingredient). Some pages add groups after a p>strong heading, as a ul or as one p per line; a ul after a Directions/How to Prepare heading is the method. Author in p.recipe_author 'Recipe by:' on 18 of 82 pages; 'Serves:' on 19 of 82. Photo in section.photo_gallery on 26 pages and as an article img on 20; 36 pages have no photo. No image credit, times, cuisine or category on 82 of 82 pages.",
+ "ingredients": {
+  "scope": [
+   "article div.belt"
+  ],
+  "rows": "table tbody tr, :scope > :not(:-soup-contains('Direction'), :-soup-contains('How to Prepare'), :-soup-contains('Instruction')) + ul > li, :scope > p:has(> strong):not(:-soup-contains('Direction')) ~ p:not(:-soup-contains('Direction'), :-soup-contains('. '), :has(> strong), :-soup-contains('Recipe by'))",
+  "split_br": true,
+  "headings": ":scope > p:has(> strong), :scope > h3, :scope > h4",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "article div.belt > ol",
+   "article div.belt > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.long_title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.recipe_author"
+   ],
+   "strip": "^\\s*Recipe by\\s*:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "article div.belt > *:-soup-contains('Serves:')"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.photo_gallery img",
+    "article div.belt img[src*='/uploads/']:not(p img)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.photo_gallery img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

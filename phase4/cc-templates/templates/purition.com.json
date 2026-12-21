@@ -1,0 +1,46 @@
+{
+ "domain": "purition.com",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD on 116 of 116 pages. Two layouts: /blogs/recipes/ etc. with div.rte[itemprop=articleBody] (h3 INGREDIENTS then ul, h3 METHOD then ol) and /blogs/the-daily-feed/ with div.blog-post__content (h2 What you'll need, h4 group headings, ul; h2 What to do, ol; span.blog-post__cooking-time; 12 pages). Rows are only lists after an Ingredients / What you'll need heading, so health articles and listings give no rows; lists under tips/method headings are dropped by skip_groups. A p directly before a ul (e.g. 'Optional cream cheese topping:') is a group heading. 16 pages (no h1) have the site default og:image almond-and-orange.jpg, dropped; name then from title. Author printed only as 'Recipe by' on 2 pages; no servings element in the main layout.",
+ "ingredients": {
+  "scope": [
+   "div.rte[itemprop=articleBody]",
+   "div.blog-post__content[itemprop=articleBody]"
+  ],
+  "rows": ":is(h2, h3, h4, h5, h6, p:has(> :is(strong, b):-soup-contains('NGREDIENTS', 'ngredients', \"ll need\"))):-soup-contains('NGREDIENTS', 'ngredients', \"ll need\") ~ ul > li",
+  "headings": "h2, h3, h4, h5, h6, p:has(+ ul)",
+  "skip_groups": "(?i)tried|tested|tip|variation|swap|serv(e|ing) (it )?with|suggestion|nutrition|method|instruction|what to do|benefit|why |try (out )?these|more recipes|you (may|might) (also )?like"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=articleBody] ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=headline]",
+    "div.blog-post__wrapper > h2",
+    "title"
+   ],
+   "strip": "\\s*[|–-]\\s*(Recipes?\\s*[|–-]\\s*)?Purition.*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "/files/almond-and-orange\\.jpg"
+  },
+  "author_name": {
+   "css": [
+    "[itemprop=articleBody] div:-soup-contains('Recipe by') > span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.blog-post__cooking-time"
+   ]
+  }
+ }
+}

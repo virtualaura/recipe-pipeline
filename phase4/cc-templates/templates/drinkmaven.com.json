@@ -1,0 +1,84 @@
+{
+ "domain": "drinkmaven.com",
+ "version": 1,
+ "notes": "Rails cocktail site, 102 pages. All 102 have h1 '<name> Cocktail Recipe', ul.measurements-list rows and 'Added by' credit. Photo is img.thumbnail with active_storage src on 82 of 102; the other 20 show a /assets/*-glass-*.png placeholder. Preparation is bare text inside div.content with no element of its own, so no method selector. No servings, times or cuisine shown on any page (recipeYield is JSON-LD only).",
+ "ingredients": {
+  "scope": [
+   "section.preparation div.content ul.measurements-list"
+  ],
+  "rows": "li"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.preparation h1.title"
+   ],
+   "strip": "\\s+Cocktail Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "section.preparation div.content p:-soup-contains('Added by') span.name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "aside.media img.thumbnail[src*='active_storage']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "aside.media:has(img.thumbnail[src*='active_storage']) a[title='Source for this photo']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "aside.media p:has(> strong:-soup-contains('Type:'))"
+   ],
+   "strip": "^\\s*Type:\\s*|\\s*Taste:.*$|\\s*Alcohol:.*$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

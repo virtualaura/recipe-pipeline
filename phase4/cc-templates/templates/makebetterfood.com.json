@@ -1,0 +1,89 @@
+{
+ "domain": "makebetterfood.com",
+ "version": 1,
+ "notes": "Custom microdata layout (no JSON-LD on 307 pages). Ingredients are li.ingredient interleaved with li.direction steps in div.steps ul.steps; group headings are li.subheader (93+27+20+9+1+1 pages of 307 by count). Metric amounts sit in span.grams before the US amount. A hidden ul[itemprop=ingredients] duplicates the rows without headings and is not used. Author shown only as 'From MakeBetterFood.com.' in div.grow; category is the first link in the header row; times are 'Prep:/Cook:/Total:' li items; yield is li[itemprop=recipeYield]. No author markup, no image credit.",
+ "ingredients": {
+  "scope": [
+   "div.steps"
+  ],
+  "rows": "li.ingredient",
+  "headings": "li.subheader",
+  "row_strip": "^[\\d.,]+\\s*[a-zA-Z]{0,2}\\s*/\\s+"
+ },
+ "method": {
+  "css": [
+   "div.steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.grow:-soup-contains('From MakeBetterFood')"
+   ],
+   "strip": "^\\s*From\\s+|\\.?\\s+[A-Z][a-z]{2,8}\\.? \\d{1,2}, \\d{4}.*$"
+  },
+  "servings": {
+   "css": [
+    "li[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe div.flex-row li:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe div.flex-row li:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe div.flex-row li:-soup-contains('Chill:')"
+   ],
+   "strip": "^\\s*Chill:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe div.flex-row li:-soup-contains('Total:')"
+   ],
+   "strip": "^\\s*Total:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe div.flex-row a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.grow:-soup-contains('From MakeBetterFood'):-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|\\.?\\s*\\(.*$|\\s*\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "domain": "buddybiteskitchen.com",
+ "version": 1,
+ "notes": "Custom site, one recipe card section#recipe per page. Ingredients are span[id^=ingredient-content] in div.recipe__interact-list blocks, each block preceded by an h4 group heading (h4 and ingredient-content on 1305 of 1305 pages). The intro ul#paragraph-5 is a prose ingredient list and is not used. Info block div#recipe-info holds Created By, Recipe Yield (missing on 1 of 1305: boat-dip-rotel-ranch), Cuisine Type, Recipe Category. Main photo is the first figure.pin-wrapper under article.article (150 of 150). No image credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "section#recipe"
+  ],
+  "rows": "span.recipe__interact-list-content[id^='ingredient-content']",
+  "headings": "div:has(span[id^='ingredient-content']) > h4"
+ },
+ "method": {
+  "css": [
+   "div#recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe__title",
+    "h1.landing__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe-info div.icon-wrapper:has(strong:-soup-contains('Created By')) > * > :not(strong)",
+    "div.meta__content strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#recipe-info div.icon-wrapper:has(strong:-soup-contains('Recipe Yield')) > * > :not(strong)"
+   ],
+   "strip": "\\s*Number of Servings\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "article.article > figure.pin-wrapper img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article.article > figure.pin-wrapper img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Prep Time') span.recipe__highlight"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Cook Time') span.recipe__highlight"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__times-item:-soup-contains('Total Time') span.recipe__highlight"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div#recipe-info div.icon-wrapper:has(strong:-soup-contains('Cuisine')) > * > :not(strong)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div#recipe-info div.icon-wrapper:has(strong:-soup-contains('Recipe Category')) > * > :not(strong)"
+   ]
+  }
+ }
+}

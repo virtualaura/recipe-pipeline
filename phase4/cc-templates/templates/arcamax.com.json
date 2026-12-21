@@ -1,0 +1,66 @@
+{
+ "domain": "arcamax.com",
+ "version": 1,
+ "notes": "No JSON-LD and no recipe plugin. Recipe text is plain p elements in section.story-body: Zola pages put the list in one p with br after an 'Ingredients:' p; syndicated pages (America's Test Kitchen, Variety Menu) give one p per ingredient after a 'Serves' p, then numbered steps; 3 Ingredients or Less / Under 20 Minutes pages run all ingredients into one p with spaces.",
+ "ingredients": {
+  "scope": [
+   "section.story-body"
+  ],
+  "rows": "p:is(:-soup-contains('Ingredients:'), :-soup-contains('Serves '), :-soup-contains('Servings:'), :-soup-contains-own('Makes '), :-soup-contains-own('Yield')) ~ p:not(p:-soup-contains('Instructions:') ~ p):not(:-soup-contains('Instructions:')), p:-soup-contains('Instructions:') ~ p:-soup-contains('Ingredients:') ~ p:not(p:-soup-contains('Instructions:') ~ p:-soup-contains('Ingredients:') ~ p:-soup-contains('Instructions:') ~ p):not(:-soup-contains('Instructions:')), p:-soup-contains('Instructions:') ~ p:-soup-contains('Ingredients:') ~ p:-soup-contains('Instructions:') ~ p:-soup-contains('Ingredients:') ~ p:not(p:-soup-contains('Instructions:') ~ p:-soup-contains('Ingredients:') ~ p:-soup-contains('Instructions:') ~ p:-soup-contains('Ingredients:') ~ p:-soup-contains('Instructions:') ~ p):not(:-soup-contains('Instructions:')), section.story-body:not(:has(> p:is(:-soup-contains('Ingredients'), :-soup-contains('Serves '), :-soup-contains('Servings:'), :-soup-contains-own('Makes '), :-soup-contains-own('Yield')))) > p:first-of-type:has(> br)",
+  "headings": "p:has(> em:only-child), p:has(> strong:only-child), p:has(+ p:-soup-contains-own('Serves ')), p:has(+ p:-soup-contains('Servings:'))",
+  "split_br": true,
+  "skip": "^(?:\\d+\\.\\s|Recipe notes?\\b|Notes?:|Tips?:|\\(|©|www\\.|Share$|Serves\\b|Servings\\b|Makes\\b|Yields?\\b|Ingredients:?\\s*$|Instructions:?\\s*$|Directions:?\\s*$)"
+ },
+ "method": {
+  "css": [
+   "section.story-body p:-soup-contains('Instructions:') ~ p",
+   "section.story-body p:-soup-contains-own('Serves ') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.story-headline"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article.story div.cite"
+   ],
+   "strip": "\\s*\\bon\\s+[A-Z][a-z]{2}\\s+\\d{1,2},\\s+\\d{4}.*$",
+   "drop": "^\\s*$"
+  },
+  "servings": {
+   "css": [
+    "section.story-body p:-soup-contains('Servings:')",
+    "section.story-body p:-soup-contains-own('Serves ')",
+    "section.story-body p:-soup-contains-own('Makes ')"
+   ],
+   "strip": "^\\s*(?:Servings|Serving Size):\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.story div.story-pic img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.story div.story-pic img[alt]"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "article.story div.cite p a"
+   ]
+  }
+ }
+}

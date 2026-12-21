@@ -1,0 +1,69 @@
+{
+ "domain": "turnpaughhwc.com",
+ "version": 1,
+ "notes": "WordPress freeform post content in section.wizypiece div.container.short.wizy; no JSON-LD and no recipe plugin on 79 of 79 pages. Ingredients are either ul>li lists or one p per line (or one p with <br> lines) after an 'Ingredients'/'INGREDIENTS' heading (h2/h3/h4/p) and before a 'Directions'/'Instructions' heading. Multi-recipe posts (collagen popsicles) put each recipe's list in its own 'Ingredients (...):' p. Group headings are lines like 'For the Avocado Aioli:' or 'Seasoning'. Author 'By:' line on 1 of 77 recipe pages; servings line on 18 of 77; no image credit on any sampled page. 2 pages give no rows (an /ingredients/ archive listing and one page without an ingredient list).",
+ "ingredients": {
+  "scope": [
+   "section.wizypiece div.container.short.wizy"
+  ],
+  "rows": ":is(h2,h3,h4,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ ul:not(:is(h2,h3,h4,p):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method:'),:-soup-contains('METHOD')) ~ ul) > li, :is(h2,h3,h4,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) + ul > li, :is(h2,h3,h4,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ p:not(:is(h2,h3,h4,p):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method:'),:-soup-contains('METHOD')) ~ p):not(:is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Method:'),:-soup-contains('METHOD'))), p:is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'))",
+  "split_br": true,
+  "skip": "^\\s*(?:Ingredients|INGREDIENTS)\\s*(?:\\([^)]*\\))?\\s*:?\\s*$",
+  "heading_regex": "^\\s*((?:For|FOR) (?:the |THE )?[^:\\d]{1,40}?|Seasoning|Sauce|Dressing|Toppings?|Garnish)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.wizypiece div.container.short.wizy ol",
+   "section.wizypiece div.container.short.wizy"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.subhero h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.wizypiece div.container.short.wizy img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.wizypiece div.container.short.wizy img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "section.wizypiece div.container.short.wizy > p:-soup-contains('By:')"
+   ],
+   "strip": "^\\s*By:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.wizypiece div.container.short.wizy > p:is(:-soup-contains('Serves'),:-soup-contains('Servings'),:-soup-contains('Yield:'),:-soup-contains('Makes:'))"
+   ],
+   "strip": "^.*?(?:Serves|Servings|Yield|Makes)\\s*:?\\s*|\\s*(?:·|Prep Time|Cook Time|Total Time|~).*$",
+   "drop": "^.{40,}$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "section.wizypiece div.container.short.wizy > p:is(:-soup-contains('dapted from'),:-soup-contains('ecipe from'),:-soup-contains('nspired by'),:-soup-contains('ecipe by'),:-soup-contains('ourtesy of'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Ii]nspired by|[Rr]ecipe by|[Cc]ourtesy of)\\s*:?\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

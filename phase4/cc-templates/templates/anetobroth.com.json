@@ -1,0 +1,85 @@
+{
+ "domain": "anetobroth.com",
+ "version": 1,
+ "notes": "Webflow site. Ingredients are p elements in div.recipe_ingredients-list (some pages one p split at <br>). A hidden table.recipe_ingredients-grid (div.recipe_ingredients-sample) holds the same fixed tomato/chicken list on every page and is ignored. Method in div.insturctions_holder. Course, Cuisine, Serves, Prep Time, Cook time in div.recipe_title_subline.no-margin lines; no total time. Each time line holds a minutes and an hours unit element, one hidden by w-condition-invisible; text cannot tell them apart, so lines with the hours unit visible (cook time on 4 of 50 pages) give no time. No visible author or recipe source on sampled pages; JSON-LD author only.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_ingredients-list"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "^[\\s\\u200d]*$"
+ },
+ "method": {
+  "css": [
+   "div.insturctions_holder"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe_name",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_title_subline.no-margin:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe_title_subline.no-margin:-soup-contains('Prep Time'):not(:has(> .recipe_title_subline_hours:not(.w-condition-invisible)))"
+   ],
+   "strip": "^\\s*Prep Time:\\s*|\\s*\\*\\s*$|(?<=minutes)\\s+hours\\b"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe_title_subline.no-margin:-soup-contains('Cook time'):not(:has(> .recipe_title_subline_hours:not(.w-condition-invisible)))"
+   ],
+   "strip": "^\\s*Cook time:\\s*|\\s*\\*\\s*$|(?<=minutes)\\s+hours\\b"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe_title_subline.no-margin:-soup-contains('Cuisine')"
+   ],
+   "strip": "^\\s*Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe_title_subline.no-margin:-soup-contains('Course')"
+   ],
+   "strip": "^\\s*Course:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.recipe_featured_image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe_featured_image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

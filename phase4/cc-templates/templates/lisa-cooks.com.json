@@ -1,0 +1,77 @@
+{
+ "domain": "lisa-cooks.com",
+ "version": 1,
+ "notes": "Custom Laravel site, no JSON-LD on 67 of 67 pages, page title is 'Lisa Cooks' on all pages. Ingredients are li.ingredient in one ul.ingredients inside section#ingredients; no group headings on 67 of 67 pages (an 'Ingredients with an * are listed more than once.' note sits outside the list). Method is section#directions. Main photo is div#recipe-image img on 67 of 67 pages; step photos are thumbnails in step-image. Times: total in span.text-sm.bold beside the 'Total Time' icon, prep and cook as span.time followed by 'to prep'/'to cook'. Yield in div.text-base with a bold number ('6 servings', '30 cookies', '3 pounds'). No recipe byline: the only author elements are comment authors; brand header 'Lisa Cooks' is site navigation. 'Adapted From:' span.label with a linked source on 52 of 67 pages. Category tags are a.tag.",
+ "ingredients": {
+  "scope": [
+   "section#ingredients ul.ingredients"
+  ],
+  "rows": "li.ingredient"
+ },
+ "method": {
+  "css": [
+   "section#directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article header h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details div.text-base:has(> b)"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.cluster:has(> img[alt='Total Time']) > span.bold"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> span.time):-soup-contains('to prep') > span.time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> span.time):-soup-contains('to cook') > span.time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.tags a.tag"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.text-sm:has(> span.label:-soup-contains('Adapted From')) > a"
+   ],
+   "many": true
+  }
+ }
+}

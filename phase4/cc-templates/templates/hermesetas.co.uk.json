@@ -1,0 +1,65 @@
+{
+ "domain": "hermesetas.co.uk",
+ "version": 1,
+ "notes": "WordPress custom recipe layout (ar_recipe-*), no JSON-LD on 116 pages. Ingredients in section.ar_recipe-ingredients as tables of span[itemprop=recipeIngredient], grouped under h3.ar_recipe-ingredients__table-title (empty h3 on single-group pages). Servings only in h2 'Ingredients for N servings'. No author, no image credit shown. Header meta gives one total time and categories.",
+ "ingredients": {
+  "scope": [
+   "section.ar_recipe-ingredients"
+  ],
+  "rows": "span[itemprop=recipeIngredient]",
+  "headings": "h3.ar_recipe-ingredients__table-title"
+ },
+ "method": {
+  "css": [
+   "section.ar_recipe-preparation div.ar_recipe-accordion__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ar_recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.ar_recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.ar_recipe-image img"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h2.ar_recipe-ingredients__title"
+   ],
+   "strip": "^Ingredients\\s+for\\s+"
+  },
+  "total_time": {
+   "css": [
+    "section.ar_recipe-header div.ar_recipe-meta__item-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.ar_recipe-header div.ar_recipe-meta__item-category"
+   ],
+   "many": true
+  }
+ }
+}

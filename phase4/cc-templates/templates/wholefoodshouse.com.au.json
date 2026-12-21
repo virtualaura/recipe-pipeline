@@ -1,0 +1,64 @@
+{
+ "domain": "wholefoodshouse.com.au",
+ "version": 1,
+ "notes": "WordPress Genesis posts; no JSON-LD on 97 of 97 pages. Ingredients sit in div.entry-content between a label holding 'Ingredients' and a label holding 'Method'. Labels are p with strong or b, or h3 or h4. Rows are p paragraphs or ul li. Two-recipe pages repeat the label pair, so rows has one selector pair for each of the first and second recipe. No photo in the content on 2 of 97 pages. No servings on the 8 of 97 pages whose label has no bracket.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(:is(h2,h3,h4):-soup-contains('ngredients','NGREDIENTS'),p:has(:is(strong,b):-soup-contains('ngredients','NGREDIENTS'))) ~ :is(p,h4):not(:is(:is(h2,h3,h4):-soup-contains('ethod','ETHOD'),p:has(:is(strong,b):-soup-contains('Method','METHOD'))) ~ *):not(:is(:is(h2,h3,h4):-soup-contains('ethod','ETHOD'),p:has(:is(strong,b):-soup-contains('Method','METHOD')))), :is(:is(h2,h3,h4):-soup-contains('ngredients','NGREDIENTS'),p:has(:is(strong,b):-soup-contains('ngredients','NGREDIENTS'))) ~ ul:not(:is(:is(h2,h3,h4):-soup-contains('ethod','ETHOD'),p:has(:is(strong,b):-soup-contains('Method','METHOD'))) ~ ul) > li, :is(:is(h2,h3,h4):-soup-contains('ngredients','NGREDIENTS'),p:has(:is(strong,b):-soup-contains('ngredients','NGREDIENTS'))) ~ :is(:is(h2,h3,h4):-soup-contains('ngredients','NGREDIENTS'),p:has(:is(strong,b):-soup-contains('ngredients','NGREDIENTS'))) ~ :is(p,h4):not(:is(:is(h2,h3,h4):-soup-contains('ethod','ETHOD'),p:has(:is(strong,b):-soup-contains('Method','METHOD'))) ~ :is(:is(h2,h3,h4):-soup-contains('ethod','ETHOD'),p:has(:is(strong,b):-soup-contains('Method','METHOD'))) ~ *):not(:is(:is(h2,h3,h4):-soup-contains('ethod','ETHOD'),p:has(:is(strong,b):-soup-contains('Method','METHOD')))), :is(:is(h2,h3,h4):-soup-contains('ngredients','NGREDIENTS'),p:has(:is(strong,b):-soup-contains('ngredients','NGREDIENTS'))) ~ :is(:is(h2,h3,h4):-soup-contains('ngredients','NGREDIENTS'),p:has(:is(strong,b):-soup-contains('ngredients','NGREDIENTS'))) ~ ul:not(:is(:is(h2,h3,h4):-soup-contains('ethod','ETHOD'),p:has(:is(strong,b):-soup-contains('Method','METHOD'))) ~ :is(:is(h2,h3,h4):-soup-contains('ethod','ETHOD'),p:has(:is(strong,b):-soup-contains('Method','METHOD'))) ~ ul) > li",
+  "headings": "p:has(> em > :is(strong,b))",
+  "split_br": true,
+  "heading_regex": "(?i)^(for\\s.{1,90}?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(:is(h2,h3,h4):-soup-contains('ethod','ETHOD'),p:has(:is(strong,b):-soup-contains('Method','METHOD'))) ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(strong,b):-soup-contains('ngredients (')",
+    "div.entry-content :is(h2,h3,h4):-soup-contains('ngredients (','NGREDIENTS (')"
+   ],
+   "strip": "^[^(]*\\(\\s*|\\s*\\)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-categories a"
+   ],
+   "many": true,
+   "drop": "^Recipes$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

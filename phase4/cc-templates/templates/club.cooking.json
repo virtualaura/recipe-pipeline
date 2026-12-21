@@ -1,0 +1,67 @@
+{
+ "domain": "club.cooking",
+ "version": 2,
+ "notes": "Custom theme, no recipe plugin (wprm markup on 15 of 831 pages, outside the card). Card is div#recipe-details: first column ul[itemprop=recipeIngredient] with li rows and li.ingredient-title group headings; second column ul.ingredients-list holds the steps, so scope is the itemprop ul only. Image div.blog-media img on 299 of 299 recipe pages. No visible author on 3 of 3 probed pages (itemprop=author is an empty element); no image credit seen. Servings 299 of 299; prep/cook time in li label + span.value; recipeCategory span holds the cuisine (flag emoji saved as '?'). 1 of 300 tried pages is a /recipe-cuisine/ listing with no rows.",
+ "ingredients": {
+  "scope": [
+   "ul[itemprop=recipeIngredient]"
+  ],
+  "rows": "li",
+  "headings": "li.ingredient-title"
+ },
+ "method": {
+  "css": [
+   "div#recipe-details > div:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ],
+   "strip": "\\s*\\?+\\s*$"
+  },
+  "servings": {
+   "css": [
+    "span.value[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "li:-soup-contains('Preparation Time') > span.value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "li:-soup-contains('Cook Time') > span.value"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.value[itemprop=recipeCategory]"
+   ],
+   "strip": "^\\W+"
+  },
+  "image_url": {
+   "css": [
+    "div.blog-media img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-media img"
+   ],
+   "take": "attr:alt",
+   "strip": "\\s*\\?+\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

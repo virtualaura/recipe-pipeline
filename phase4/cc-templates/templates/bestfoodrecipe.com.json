@@ -1,0 +1,72 @@
+{
+ "domain": "bestfoodrecipe.com",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div.gt-content-body div.gt-item-content"
+  ],
+  "rows": ":is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(ul,ol) > li:not(:is(h2,h3,h4):-soup-contains('Instruction','Direction','Method','Steps','How to','How To','Preparation') ~ :is(ul,ol) > li), :is(h2,h3,h4):-soup-contains('Ingredient') ~ p:not(:is(h2,h3,h4):-soup-contains('Instruction','Direction','Method','Steps','How to','How To','Preparation') ~ p)",
+  "headings": ":is(h2,h3,h4,h5)",
+  "heading_regex": "^\\W*((?:For|To) (?:the )?[^:]{1,40}):\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.gt-content-body div.gt-item-content :is(h2,h3,h4):-soup-contains('Instruction','Direction','Method','Steps','How to','How To','Preparation') ~ :is(ul,ol,p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.gt-recipe-overview-box h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.gt-recipe-overview-box div.gt-author-desc a",
+    "div.gt-author-desc a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.gt-recipe-overview-box li.gt-serving"
+   ],
+   "strip": "^Serves\\s+|\\s+Serving$"
+  },
+  "cook_time": {
+   "css": [
+    "div.gt-recipe-overview-box li.gt-cooking-time"
+   ],
+   "strip": "\\s*Cooking Time$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.gt-recipe-overview-box li.gt-cuisine"
+   ],
+   "strip": "\\s*Cuisine$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.gt-recipe-overview-box div.gt-categories a"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.gt-recipe-overview-box div.gt-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.gt-recipe-overview-box div.gt-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

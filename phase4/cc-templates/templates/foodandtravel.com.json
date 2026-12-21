@@ -1,0 +1,72 @@
+{
+ "domain": "foodandtravel.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 294 of 294 pages. Ingredients are ul > li inside div.recipe-page__ingredients; group headings are h3 after the first 'Ingredients' h3 (e.g. 'For the filling', 'To serve'). Method is the div after the ingredients div. Servings is the text of h1 + p ('Serves 4'), followed by a span with the category, stripped from servings. Recipe photo is figure img under /assets/img/content/; 12 of 293 recipe pages have an img with empty src (no photo). The figcaption carries recipe author, book and photographer in prose ('Recipes and photographs taken from <Book> by <Author>, photography by <Name> (<Publisher>)'); author, book and credit are cut from it by regex. No byline element. 1 listing page (/food) gives no rows.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-page div.recipe-page__ingredients"
+  ],
+  "rows": "ul > li",
+  "headings": "h3:not(:-soup-contains('Ingredients'))"
+ },
+ "method": {
+  "css": [
+   "section.recipe-page div.recipe-page__ingredients + div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-page h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-page figure img[src*='/assets/img/content/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-page figure img[src*='/assets/img/content/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "section.recipe-page figcaption:-soup-contains('hoto')"
+   ],
+   "strip": "^.*\\b(?:[Pp]hotograph(?:y|s|ed)?|[Pp]hotos?)\\b[^:.]*?(?::|\\bby)\\s*|[.;,]?\\s*(?:[Ff]ood styling|[Pp]rop styling|[Ss]tyling)\\b.*$|\\.?\\s*\\(.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "section.recipe-page figcaption:is(:-soup-contains('ecipe'), :-soup-contains(' by '))"
+   ],
+   "strip": "^.*?(?:\\b[Rr]ecipes?(?: and [a-z ]+)?\\s*(?:by|:)|\\bfrom\\s.*?\\sby)\\s+|^(?![Ff]ood|[Pp]hoto|[Pp]rop)[^.]*?\\sby\\s+|\\s*[.,(;].*$",
+   "drop": "(?i)styl|photo|recipe|taken from|^.{50,}$"
+  },
+  "recipe_book": {
+   "css": [
+    "section.recipe-page figcaption:-soup-contains('taken from')",
+    "section.recipe-page figcaption:-soup-contains('xtracted from')",
+    "section.recipe-page figcaption:-soup-contains('ecipe from'):-soup-contains(' by ')",
+    "section.recipe-page figcaption:-soup-contains('ecipes from'):-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\b(?:taken|extracted|[Rr]ecipes?)\\s+from\\s+|\\s+by\\s.*$|\\s*[(].*$|^[‘'\"“]|[’'\"”,]$"
+  },
+  "servings": {
+   "css": [
+    "section.recipe-page h1 + p:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ],
+   "strip": "\\s+(?:Starters and mains|Cakes, Bread and Pastries|Desserts and puddings|Drinks|Sauces and accompaniments|Breakfast[a-z ]*|Sides?[a-z ]*|Snacks[a-z ]*|Salads?[a-z ]*|Soups?[a-z ]*)$"
+  },
+  "recipe_category": {
+   "css": [
+    "section.recipe-page h1 + p span"
+   ]
+  }
+ }
+}

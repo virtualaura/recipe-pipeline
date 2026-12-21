@@ -1,0 +1,52 @@
+{
+ "domain": "gala.ie",
+ "version": 1,
+ "notes": "WordPress pages without a recipe plugin (56 pages, JSON-LD 0). The recipe is free text in section.entry-content: an 'Ingredients' heading, one or more ul lists (rows), then the method in p. Group headings appear either as a p directly before a ul ('For the mixture', 9 of 56 pages contain 'For the') or as a 'For the ...' li inside the list. No author, servings, times or photo credit markers on 56 of 56 pages ('byline', 'rel=author', 'Serves', 'Photo' all absent). 5 of 56 pages show no photo in the content (og:image only, e.g. a Facebook share card).",
+ "ingredients": {
+  "scope": [
+   "section.entry-content"
+  ],
+  "rows": "ul > li",
+  "headings": "p:has(+ ul)",
+  "heading_regex": "^(For (?:the )?[A-Za-z][^\\d,]{2,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "section.entry-content ol",
+   "section.entry-content p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

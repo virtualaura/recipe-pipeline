@@ -1,0 +1,71 @@
+{
+ "domain": "barefootcontessa.com",
+ "version": 1,
+ "notes": "278 sampled recipe pages, one layout. Ingredients: li rows in one or more ul.h29 inside div.mb-10 of section.EntryPost; sub-recipe headings are p children between the lists (beattys-chocolate-cake); 'For the crust' style headings are plain li rows (33 pages), tagged by heading_regex. Method in div.EntryPost__text. Photo from og:image under /assets/recipes/ (277 of 278; buttermilk-herb-mayo has none). Author is the masthead/site name 'Barefoot Contessa' (no byline). Servings in section.EntryPostTop div.h23 (275 of 278). Book in sidebar 'From the cookbook' image alt (250 of 278). No photo credit on any page ('Photo by'/'Photograph' 0 of 278). 'Adapted from' on 1 page (peach-sherbet).",
+ "ingredients": {
+  "scope": [
+   "section.EntryPost div.mb-10:has(> ul.h29)"
+  ],
+  "rows": "ul.h29 > li",
+  "headings": ":scope > p, :scope > h2, :scope > h3, :scope > h4",
+  "heading_regex": "^((?:For|To) (?:the )?[A-Za-z][^\\d]{0,40}?):?$"
+ },
+ "method": {
+  "css": [
+   "div.EntryPost__text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.alt-persist-title"
+   ],
+   "strip": "\\s*\\|\\s*Recipes\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "section.EntryPostTop div.h23 span:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/assets/recipes/']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe-sidebar div.bg-cream.p-2 img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "p.h22:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from\\s+(?:an?\\s+recipe\\s+by\\s+)?|,\\s*Copyright.*$|\\.\\s*$",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.cmn-taglist a"
+   ],
+   "many": true
+  }
+ }
+}

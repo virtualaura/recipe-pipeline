@@ -1,0 +1,55 @@
+{
+ "domain": "rans.ca",
+ "version": 1,
+ "notes": "Restaurant Association of Nova Scotia recipe archive; no JSON-LD on 2008 of 2008 pages. Recipe body is free text in div.w-post-elm.post_content: p elements split at <br>, an 'Ingredients' line, then 'Directions' (1627+ pages) or Method/Instructions/Preparation.",
+ "ingredients": {
+  "scope": [
+   "div.w-post-elm.post_content"
+  ],
+  "rows": "p, li, h2, h3, h4, div:not(:has(div, p:not(:empty), li, h2, h3, h4, section, table))",
+  "split_br": true,
+  "heading_regex": "^((?i:[\\w '&-]{0,30}\\b(?:ingredients|directions|method|instructions|preparation|to make|garnish|you will need|what to do)|for the [\\w '&-]{1,30}|to serve)|[A-Z][A-Z &'-]{2,40}):?\\s*$",
+  "skip_groups": "(?i)^(directions|method|instructions|preparation|to make|what to do)\\s*:?\\s*$",
+  "skip": "^(?i:source|serves|yield|makes|nutrition|tip:|email recipe)\\b|^(?!\\d)[^\\n]{160,}$"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+Restaurant Association of Nova Scotia$"
+  },
+  "author_name": {
+   "css": [
+    "div.post_custom_field.type_text:-soup-contains('Chef')"
+   ],
+   "strip": "^Chef\\s*",
+   "drop": "^\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.post_custom_field:-soup-contains('Serves')"
+   ],
+   "drop": "^Serves\\s*0?\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.post_custom_field:-soup-contains('min')"
+   ],
+   "drop": "^0?\\s*min$"
+  },
+  "image_url": {
+   "css": [
+    "div.w-post-elm.post_image img",
+    "div.w-post-elm.post_content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

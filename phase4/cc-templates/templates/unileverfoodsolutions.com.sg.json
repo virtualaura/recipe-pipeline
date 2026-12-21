@@ -1,0 +1,75 @@
+{
+ "domain": "unileverfoodsolutions.com.sg",
+ "version": 1,
+ "notes": "AEM site, 351 pages: 314 recipe pages with #ingredients-content, 37 listing pages (recipes/*.html) with none. Visible list is ul.ingredients div.ingredient-row under h4 group headings; a hidden costCalucator popup repeats the list after it (cause of amount_after flags, 99 of 150 try pages). Photo in div.recipe-image-v2 on 277 pages, video still on the 37 others. Servings is the value of the visible portion input. Category and cuisine are tag links (type-of-dish_, type-of-cuisine_). No visible author (UFS SG Chef team in JSON-LD on 9 pages, on the page only as a navigation link), credit or times on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "#ingredients-content"
+  ],
+  "rows": "ul.ingredients div.ingredient-row:not(.ufs-ingredient *)",
+  "headings": ":is(h3,h4):not(.costCalucator-content *):not(.ufs-ingredient *):not(ul.ingredients *)"
+ },
+ "method": {
+  "css": [
+   "li[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detailv3__description h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image-v2 img",
+    "div.video__still img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image-v2 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.numberof-serving input"
+   ],
+   "take": "attr:value"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-delivery-season a[href*='type-of-dish_']"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipe-delivery-season a[href*='type-of-cuisine_']"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

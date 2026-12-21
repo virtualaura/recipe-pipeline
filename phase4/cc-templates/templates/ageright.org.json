@@ -1,0 +1,63 @@
+{
+ "domain": "ageright.org",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 160 of 160 pages. Ingredients in div.ingredients-list as ul > li on 158 of 160 pages, group headings as p elements between the lists; tahini-chocolate-pudding has one p split at br, greek-shrimp-bowl has one p per ingredient and no li. Meta box div.col-lg-4 with 'Yield:', 'Preparation Time:', 'Cook Time:' p lines (Yield on 132 of 160). Hero image main > img.d-block.w-100.h-auto on 155 of 160; the other 5 show only related-recipe thumbnails. Category in div.index-header > p; span.category belongs to related-recipe cards. No author or image credit text found on inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-list"
+  ],
+  "rows": "li, p:has(br), div.ingredients-list:not(:has(li)) > p",
+  "headings": "div.ingredients-list:has(li) p:not(:has(br))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.index-header-headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main.main > img.d-block.w-100.h-auto"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.col-lg-4 p:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*Yield\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.col-lg-4 p:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^\\s*Preparation Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.col-lg-4 p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.index-header > p"
+   ]
+  }
+ }
+}

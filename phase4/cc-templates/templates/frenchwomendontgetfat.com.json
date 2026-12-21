@@ -1,0 +1,56 @@
+{
+ "domain": "frenchwomendontgetfat.com",
+ "version": 1,
+ "notes": "WordPress custom theme fwdgf, no JSON-LD, microdata: div[itemprop=ingredients] holds all ingredient lines separated by <br> (usually inside one p), followed by h3 Recipe and p[itemprop=recipeInstructions]. Author in span[itemprop=author]. Photo img[itemprop=image] in figure inside div.entry-content.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div[itemprop=ingredients]",
+  "split_br": true,
+  "skip": "^\\s*(?:Yield|Serves|Makes)\\s*:",
+  "heading_regex": "^((?:For )?the [^,]{1,40}|[A-Z][^,]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title span[itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop=author]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[itemprop=image]",
+    "div.entry-content > figure img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[itemprop=image]"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div[itemprop=ingredients]:-soup-contains('Yield:')"
+   ],
+   "strip": "^[\\s\\S]*Yield:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

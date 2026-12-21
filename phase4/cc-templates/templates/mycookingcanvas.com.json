@@ -1,0 +1,80 @@
+{
+ "domain": "mycookingcanvas.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe card (div.wpurp-recipe-ingredients) on 71 of 191 pages; the other 120 are ingredient archives, news and listing pages with no card. Group headings are span.wpurp-recipe-ingredient-group (christmas-pie-with-indian-twist, shami-kebab-with-yogurt-dip). Servings number is only in input.adjust-recipe-servings value. The card is printed twice (table.wpurp-columns copy plus a second copy); scope takes the table copy to avoid duplicate rows. Card image img.wpurp-recipe-image on some pages; others fall back to og:image or the first post image; 4 of 71 recipe pages show no photo (masala-tea: logo and comment avatars only). Servings filled 63 of 71.",
+ "ingredients": {
+  "scope": [
+   "table.wpurp-columns div.wpurp-recipe-ingredients",
+   "div.wpurp-recipe-ingredients:not(table.wpurp-columns *)"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "headings": "span.wpurp-recipe-ingredient-group"
+ },
+ "method": {
+  "css": [
+   "table.wpurp-columns div.wpurp-recipe-instructions",
+   "div.wpurp-recipe-instructions:not(table.wpurp-columns *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span.wpurp-recipe-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "input.adjust-recipe-servings"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "img.wpurp-recipe-image",
+    "meta[property='og:image']",
+    "div.entry-content img[class*='wp-image']",
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpurp-recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wpurp-recipe-prep-time-container",
+    "div.wpurp-rows-row:has(> span.wpurp-recipe-prep-time)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wpurp-rows-row:has(> span.wpurp-recipe-cook-time)"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

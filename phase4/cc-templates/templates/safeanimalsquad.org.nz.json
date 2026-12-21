@@ -1,0 +1,42 @@
+{
+ "domain": "safeanimalsquad.org.nz",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD and no recipe plugin on 61 of 61 pages. Ingredients are p elements in aside.single-recipe-sidebar div.ingredients; group headings are p lines ending in ':' (pizza) or starting 'Ingredients for' (nachos). Recipe photo is a gallery of a[href*=uploads] with a background-image inside div.single-recipe-main on 50 of 61 pages; the other 11 show no recipe photo. Serves and Difficulty are icon images with no value text. No author, servings, times or image credit shown on 61 of 61 pages.",
+ "ingredients": {
+  "scope": [
+   "aside.single-recipe-sidebar div.ingredients"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "heading_regex": "^((?=Ingredients for )[^:]{1,60}?|[^:]{2,60}?(?=:))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe-main"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.title-wrapper h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe-main a[href*='/wp-content/uploads/']:has([style*='background-image'])",
+    "div.single-recipe-main a[href*='/wp-content/uploads/'][style*='background-image']"
+   ],
+   "take": "attr:href",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "domain": "davincipasta.com",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD. Recipe card: div.bottomArea > div.column1 (h2 Ingredients + rows separated by <br>) and div.column2 (h2 Directions + p steps). Hero photo is a CSS background-image on an element in div.topArea. Servings/prep/cook in div.left > div.container ('Servings: 4 | Prep: 10 mins | Cook: 10 mins'); div.recipeInfo belongs to the 'You May Also Like' block. No author, no image credit shown.",
+ "ingredients": {
+  "scope": [
+   "body:has(div.topArea h1) div.bottomArea"
+  ],
+  "rows": "div.column1",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For )?(?:the )?[A-Z][^:\\d]{0,40}):\\s*$",
+  "skip": "^\\s*Ingredients\\s*:?\\s*$",
+  "row_strip": "^\\s*Ingredients\\s*:?\\s*"
+ },
+ "method": {
+  "css": [
+   "div.bottomArea div.column2"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.topArea h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.topArea [style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "drop": "favicon",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.left > div.container:-soup-contains('Servings')"
+   ],
+   "strip": "^.*?Servings:\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.left > div.container:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.left > div.container:-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s*\\|.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

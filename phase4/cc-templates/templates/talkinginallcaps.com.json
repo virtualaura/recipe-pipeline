@@ -1,0 +1,82 @@
+{
+ "domain": "talkinginallcaps.com",
+ "version": 1,
+ "notes": "EasyRecipe plugin (div.easyrecipe) on posts and /easyrecipe-print/ pages; no JSON-LD. Group headings are li.ingredient wrapping <strong>. Posts show author span.entry-author-name (danawyyc), some cards add .ERSAuthor; print pages carry only the ERPTagline 'Recipe by Talking in ALL CAPS'. Print pages show no photo; posts show photos in .entry-content. One post (2014/01 salad-32) uses zlrecipe (#zlrecipe-ingredients-list li). No servings marker ('Serves:', recipeYield) on 154 of 154 pages.",
+ "ingredients": {
+  "scope": [
+   "div.easyrecipe",
+   "#zlrecipe-ingredients-list"
+  ],
+  "rows": "li.ingredient, #zlrecipe-ingredients-list li",
+  "headings": "li.ingredient:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.easyrecipe li.instruction",
+   "#zlrecipe-instructions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.easyrecipe .ERSName",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe .ERSAuthor",
+    "span.entry-author-name",
+    "div.ERPTagline"
+   ],
+   "strip": "^Author:\\s*|^Recipe by\\s+|\\s+at\\s+https?://.*$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article.post .entry-content img:is([src*='/wp-content/uploads/'], [src*='ggpht.com'], [src*='googleusercontent']):not([src*='side-bar'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.post .entry-content img:is([src*='/wp-content/uploads/'], [src*='ggpht.com'], [src*='googleusercontent']):not([src*='side-bar'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.easyrecipe [itemprop=recipeCuisine]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.easyrecipe [itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.easyrecipe [itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.easyrecipe [itemprop=totalTime]"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

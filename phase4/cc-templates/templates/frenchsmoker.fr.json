@@ -1,0 +1,101 @@
+{
+ "domain": "frenchsmoker.fr",
+ "version": 1,
+ "notes": "frenchsmoker.fr: WP Delicious Recipes plugin (dr- classes, adapted from foodblogrecipe.com), French labels, JSON-LD on 67 of 67 pages. Card list .dr-ingredients-list li with h3.dr-title group headings on 65 of 67 pages; 2 rub pages (melange-trappeur, texas-smoky) have no list and give the ingredients as one <br>-split paragraph in div.dr-summary ('10 gr de sucre roux', '40gr de paprika fumé'), taken by the fallback scope. Servings span.dr-yields 'Personnes: N' on 58 of 67 pages; the other 9 show none. Times: span.dr-prep-time / dr-cook-time / dr-Rest-time / dr-total-time with French labels. span.dr-cuisine is labelled 'Catégorie' (category); span.dr-category is labelled 'Repas' (meal type). Author span.dr-byline. Image figure.dr-feature-image img. No photo credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   "div.dr-summary:has(p:-soup-contains('gr de', ' gr '))"
+  ],
+  "rows": "li, p:-soup-contains('gr de', ' gr ')",
+  "headings": "h3, h4",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wpdelicious-meta.dr-yields",
+    "span.dr-yields"
+   ],
+   "strip": "^Personnes\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Temps de préparation:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Temps de cuisson:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Temps de repos:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Durée de la recette:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-cuisine"
+   ],
+   "strip": "^Catégorie\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Repas\\s*:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

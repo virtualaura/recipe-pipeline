@@ -1,0 +1,56 @@
+{
+ "domain": "detoxkitchen.co.uk",
+ "version": 1,
+ "notes": "Craft CMS editorial pages, no JSON-LD on 84 of 84 pages. Recipe body is free text in div.editorial__copy. Layout A (69 of 84 pages): div.paragraph-three with servings p>i, h2 Ingredients, ul lists, sub-group headings as p>strong/b or h4, h2 Method then ol. Layout B (11 pages): h2 Ingredients directly in div.editorial__copy followed by one p split at br, method in div.paragraph-three. 4 pages put one ingredient per p inside div.paragraph-three after an Ingredients heading. Photo is the background-image style of div.editorial__image. No author or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.editorial__copy"
+  ],
+  "rows": "div.paragraph-three ul li:not(:has(ul)), div.editorial__copy > h2:-soup-contains('ngredients') ~ p:not(h2:-soup-contains('ethod') ~ p), div.paragraph-three:not(:has(ul)) > :is(h2:-soup-contains('ngredients'), h2:-soup-contains('NGREDIENTS'), p:has(> b:-soup-contains('ngredients')), p:has(> strong:-soup-contains('ngredients'))) ~ p:not(:is(h2:-soup-contains('ethod'), h2:-soup-contains('ETHOD'), p:has(> b:-soup-contains('ethod')), p:has(> strong:-soup-contains('ethod'))) ~ p):not(:is(p:has(> b:-soup-contains('ethod')), p:has(> strong:-soup-contains('ethod')))), div.paragraph-three:not(:has(ul)) > p:has(> b:-soup-contains('ngredients'))",
+  "headings": "div.paragraph-three h3:not(h2:-soup-contains('ethod') ~ *, h2:-soup-contains('ETHOD') ~ *), div.paragraph-three h4:not(h2:-soup-contains('ethod') ~ *, h2:-soup-contains('ETHOD') ~ *), div.paragraph-three p:not(h2:-soup-contains('ethod') ~ p, h2:-soup-contains('ETHOD') ~ p) > :is(strong, b):only-child, div.paragraph-three li:has(> ul) > strong",
+  "split_br": true,
+  "row_strip": "^[\\s•]+",
+  "skip": "^\\s*(?:Ingredients|INGREDIENTS)\\s*:?\\s*$",
+  "heading_regex": "^(?=For |[^:]*:\\s*$)((?:For (?:the )?)?[A-Za-z][^0-9:]{1,40}?)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.editorial__copy div.paragraph-three ol",
+   "div.editorial__copy div.paragraph-three"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.editorial__copy h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.editorial__image[style*='url(']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.paragraph-three p > i:is(:-soup-contains('Serves'), :-soup-contains('Makes'), :-soup-contains('serves'), :-soup-contains('makes'))",
+    "div.paragraph-three p:is(:-soup-contains('Serves'), :-soup-contains('Makes'))"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.editorial__copy a.editorial__category"
+   ]
+  }
+ }
+}

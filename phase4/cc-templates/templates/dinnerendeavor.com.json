@@ -1,0 +1,61 @@
+{
+ "domain": "dinnerendeavor.com",
+ "version": 1,
+ "notes": "WPZOOM premium recipe card; 53 of 55 pages have a card, 2 are roundup/decor pages with no card (no rows). Each page renders the card twice (theiaPostSlider preloaded slide plus a hidden copy), so every selector takes the preloaded-slide copy first. Group headings are .ingredient-item-group-title inside an li.ingredient-item (8 of 55 pages). Card author 'Recipe by' is missing on 4 of 53 recipe pages; the post byline (div.gb-headline-de7b1c03 a) is the fallback. No prep/cook/total times on 55 of 55 pages; no photo credit on 55 of 55 pages.",
+ "ingredients": {
+  "scope": [
+   "div.theiaPostSlider_preloadedSlide div#wpzoom-premium-recipe-card div.recipe-card-ingredients",
+   "div#wpzoom-premium-recipe-card div.recipe-card-ingredients"
+  ],
+  "rows": "li.ingredient-item:not(:has(.ingredient-item-group-title))",
+  "headings": ".ingredient-item-group-title"
+ },
+ "method": {
+  "css": [
+   "div.theiaPostSlider_preloadedSlide div#wpzoom-premium-recipe-card div.recipe-card-directions",
+   "div#wpzoom-premium-recipe-card div.recipe-card-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.theiaPostSlider_preloadedSlide div#wpzoom-premium-recipe-card h2.recipe-card-title",
+    "div#wpzoom-premium-recipe-card h2.recipe-card-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.theiaPostSlider_preloadedSlide div#wpzoom-premium-recipe-card span.recipe-card-author",
+    "div#wpzoom-premium-recipe-card span.recipe-card-author",
+    "div.gb-headline-de7b1c03 a"
+   ],
+   "strip": "^Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.theiaPostSlider_preloadedSlide div#wpzoom-premium-recipe-card div.recipe-card-details div.detail-item:has(.detail-item-label:-soup-contains('Servings')) .detail-item-value",
+    "div#wpzoom-premium-recipe-card div.recipe-card-details div.detail-item:has(.detail-item-label:-soup-contains('Servings')) .detail-item-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.theiaPostSlider_preloadedSlide div#wpzoom-premium-recipe-card img.wpzoom-recipe-card-image",
+    "div#wpzoom-premium-recipe-card img.wpzoom-recipe-card-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.theiaPostSlider_preloadedSlide div#wpzoom-premium-recipe-card img.wpzoom-recipe-card-image",
+    "div#wpzoom-premium-recipe-card img.wpzoom-recipe-card-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

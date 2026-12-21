@@ -1,0 +1,96 @@
+{
+ "domain": "foodandremedy.com",
+ "version": 1,
+ "notes": "foodandremedy.com: three layouts on 306 saved pages. WP Ultimate Recipe card (div[id^=wpurp-container], li.wpurp-recipe-ingredient, groups li.group) on 172; WP Recipe Maker card on 60; plain posts with ingredients as div.entry-content > ul > li under an 'Ingredients:' h1 and group headings as h2-h4 on 28; 46 /ingredient/ listing pages with no recipe. Author shown only on wpurp pages (li.meta-author, 'Raji'); wprm and plain pages show no author (meta only). Servings and times shown only on wprm cards; wpurp pages hold them in JSON-LD only. Photo: wprm card image, wpurp card image, else the featured image.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "ul.wpurp-recipe-ingredients",
+   "article.type-post div.entry-content:has(> :is(h1,h2,h3,h4):-soup-contains('Ingredients'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.wpurp-recipe-ingredient, :scope > ul li:not(:has(li))",
+  "headings": "div.wprm-recipe-ingredient-group > .wprm-recipe-group-name, li.group, :scope > :is(h2,h3,h4)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "li.wpurp-recipe-instruction",
+   "article.type-post div.entry-content > ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "span.wpurp-recipe-title",
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.meta-author span[itemprop=name]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep_time-container .wprm-recipe-time, .wprm-recipe-prep-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook_time-container .wprm-recipe-time, .wprm-recipe-cook-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total_time-container .wprm-recipe-time, .wprm-recipe-total-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "li.meta-categories"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.wpurp-recipe-image",
+    "figure.ct-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "img.wpurp-recipe-image",
+    "figure.ct-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

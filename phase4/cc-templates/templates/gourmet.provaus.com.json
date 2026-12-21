@@ -1,0 +1,52 @@
+{
+ "domain": "gourmet.provaus.com",
+ "version": 1,
+ "notes": "Divi theme pages, no JSON-LD on 73 of 73 pages. Recipe card: right column div.et_pb_column_3_5 holds title, 'Author: X', 'Servings: Y' text modules and the Directions list; left column div.et_pb_column_2_5 holds 'Ingredients:' with group headings as p elements followed by ul lists on 70 pages; on 2 pages (millefeuille, black-sesame vacherin) groups are a bold p heading followed by one p of <br>-separated lines.Main photo is the et_pb_image module with border; the header logo is img.wp-image-9836.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_column_2_5"
+  ],
+  "rows": "li, p:has(br)",
+  "headings": "p:not(:has(br))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.et_pb_column_3_5 ol",
+   "div.et_pb_column_3_5 ul",
+   "div.et_pb_text_inner:-soup-contains('Directions:')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.et_pb_column_3_5 div.et_pb_text_inner",
+    "title"
+   ],
+   "strip": "\\s*\\|\\s*Prova Gourmet\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "div.et_pb_text_inner:-soup-contains('Author:')"
+   ],
+   "strip": "^\\s*Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_text_inner:-soup-contains('Servings:')"
+   ],
+   "strip": "^\\s*Servings:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_with_border.et_pb_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "domain": "cheeseartistry.com",
+ "version": 1,
+ "notes": "Tailwind/Sanity site, no JSON-LD. Recipe card: span.font-serif.text-2xl.font-bold title, div.flex.gap-4.font-serif time/difficulty, div.flex.flex-col.gap-2 with p rows starting with an INGREDIENTS heading.",
+ "ingredients": {
+  "scope": [
+   "div.flex.w-full.flex-col > div.flex.flex-col.gap-2"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "continuation": "^[a-z][^()]*\\)\\s*$",
+  "skip": "^\\s*INGREDIENTS\\b.*$"
+ },
+ "method": {
+  "css": [
+   "main.page-rezepte ol",
+   "main.page-rezepte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.flex.w-full.flex-col > span.font-serif.text-2xl.font-bold",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "image_url": {
+   "css": [
+    "img.aspect-square.w-full.object-cover",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "total_time": {
+   "css": [
+    "div.flex.w-full.flex-col > div.flex.gap-4.font-serif > *:first-child"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.flex.w-full.flex-col > div.flex.flex-col.gap-2 > p:-soup-contains('INGREDIENTS FOR')"
+   ],
+   "strip": "^\\s*INGREDIENTS FOR\\s*|\\s*:\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

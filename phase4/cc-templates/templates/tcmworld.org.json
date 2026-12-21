@@ -1,0 +1,62 @@
+{
+ "domain": "tcmworld.org",
+ "version": 1,
+ "notes": "Cooked plugin (cooked-*) inside div.content-body; the ingredient list repeats in a full-screen-mode copy (div.cooked-fsm), so scope is the direct child of div.content-body. Title is h2 or h3 by page. Groups are div.cooked-heading rows.",
+ "ingredients": {
+  "scope": [
+   "div.content-body > div.cooked-recipe-ingredients"
+  ],
+  "rows": "div.cooked-ingredient, div.cooked-heading",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.content-body > div.cooked-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.content-body > h1",
+    "div.content-body > h2",
+    "div.content-body > h3",
+    "meta[property='og:title']"
+   ],
+   "take": "text"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.content-body > div.cooked-recipe-info span.cooked-servings"
+   ],
+   "strip": "^\\s*Yields\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.content-body > div.blog-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content-body > div.blog-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.content-body > div.cooked-recipe-info span.cooked-category"
+   ],
+   "strip": "^\\s*Category\\s*"
+  }
+ }
+}

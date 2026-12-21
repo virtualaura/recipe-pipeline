@@ -1,0 +1,68 @@
+{
+ "domain": "calsundry.com",
+ "version": 1,
+ "notes": "111 saved pages: 104 /recipe/ pages, 7 /product/ pages with no ingredient block (no rows). No JSON-LD. Ingredients are one <p> per section with <br> lines in div.ingredients-col (printed twice on the page; the section.single-box copy is taken); group headings are plain lines ('For the dry rub', 'Pesto:'), tagged by heading_regex. Times and yield are spans in p.times; no Yields span on 18 of 104 recipe pages, 'Total Time' text on 0 of 111 pages. Author byline ('By Well Seasoned Studio', element with an author class) on some pages only; 'By ' text on 23 of 111 pages. No photo credit seen on the inspected pages. Name and photo from og:title / og:image.",
+ "ingredients": {
+  "scope": [
+   "section.single-box div.ingredients-col"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?:For (?:the )?[A-Za-z ]{2,30}?)(?=:?$)|[A-Z][A-Za-z ]{1,30}(?=:$)):?$"
+ },
+ "method": {
+  "css": [
+   "section.single-box div.content-main"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+California Sun Dry$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [
+    "section.single-box [class*=author]"
+   ],
+   "strip": "^\\s*By\\s+"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p.times > span:-soup-contains('Yield')",
+    "p.times > span:-soup-contains('Serv')"
+   ],
+   "strip": "^\\s*(?:Yields?|Serves|Servings)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "p.times > span:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "p.times > span:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:\\s*|\\s*/.*$"
+  },
+  "total_time": {
+   "css": [
+    "p.times > span:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total Time\\s*:\\s*"
+  }
+ }
+}

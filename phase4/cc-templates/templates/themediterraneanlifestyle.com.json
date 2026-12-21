@@ -1,0 +1,53 @@
+{
+ "domain": "themediterraneanlifestyle.com",
+ "version": 1,
+ "notes": "Divi theme, no JSON-LD on 70 of 70 pages. Recipe card is a Divi accordion: first item holds the ingredients (ul/li, group headings as h6, p or plain li), second item the method. No author byline or photo credit on sampled pages; servings as a 'Serves N' p in the ingredient item on about 12 of 70 pages.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_accordion div.et_pb_accordion_item:first-child div.et_pb_toggle_content"
+  ],
+  "rows": "li, h1, h2, h3, h4, h5, h6, p:not(li p)",
+  "headings": "h1, h2, h3, h4, h5, h6",
+  "heading_regex": "^([^\\d].{0,50}?):$",
+  "skip": "^(?i:serves\\b|makes\\b|prep time|cook time|total time)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.et_pb_accordion div.et_pb_accordion_item:nth-child(2) div.et_pb_toggle_content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_accordion_item:first-child div.et_pb_toggle_content p:is(:-soup-contains('Serves'), :-soup-contains('SERVES'))"
+   ],
+   "strip": "^(?i:serves)\\s*:?\\s*|\\s*(?i:prep time|cook time).*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "p:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from\\s+|\\s*(?:by\\s+[A-Z].*|,?\\s*(?:Copyright|©).*)$"
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "domain": "soyummy.com",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD on 265 of 265 pages. Recipe card: div.recipe_content_in > div.ingredients (h2 + ul li) and div.instructions. Hero photo div.top_im img on 89 of 265 pages; 175 pages have no photo element in the saved HTML. Times and yield in div.details_item blocks labelled 'Prep time', 'Cook time', 'Total time', 'Yield'; the class name does not always match the label. No author, cuisine or credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_content_in div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3, h4, p strong"
+ },
+ "method": {
+  "css": [
+   "div.recipe_content_in div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#top h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.top_im img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.top_im img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.details_item:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*Yield\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.details_item:-soup-contains('Prep time')"
+   ],
+   "strip": "^\\s*Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.details_item:-soup-contains('Cook time')"
+   ],
+   "strip": "^\\s*Cook time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.details_item:-soup-contains('Total time')"
+   ],
+   "strip": "^\\s*Total time\\s*"
+  }
+ }
+}

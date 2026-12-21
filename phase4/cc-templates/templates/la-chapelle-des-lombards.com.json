@@ -1,0 +1,50 @@
+{
+ "domain": "la-chapelle-des-lombards.com",
+ "version": 1,
+ "notes": "Elementor WordPress site of French food articles; no JSON-LD on 52 of 52 pages. Most pages are prose articles without an ingredient list (gateau-forme-sapin-de-noel, kheer-riz-au-lait-indien-vegan, la-recette-paleron-en-sauce-cookeo). Ingredient lists are a ul inside div.elementor-widget-theme-post-content directly after a heading containing 'ngrédient' or after that heading plus one lead-in paragraph (pudding-chia-lait-de-coco, recette-pancake-whey, chapon farci, saucisse de toulouse). Headings 'Ingrédients clés à privilégier' introduce food lists, not recipe lists (amuse-bouche diabetiques). Multi-recipe articles name each recipe in an h3 followed by a paragraph and an 'Ingrédients et préparation' heading; those h3 are the group headings (4 groups on des-tartes-etonnantes, 0 on the other 5 list pages checked). Pancake rows carry a description after an en dash on 6 of 6 rows. The post photo is the div.elementor-widget-image img other than the logo wp-image-201 (3 of 3 sampled). No author, servings, times or image credit printed on 4 of 4 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content"
+  ],
+  "rows": ":is(h2,h3,h4,h5):-soup-contains('ngrédient'):not(:-soup-contains('clés')) + ul > li, :is(h2,h3,h4,h5):-soup-contains('ngrédient'):not(:-soup-contains('clés')) + p + ul > li",
+  "headings": "h3:has(+ p + :is(h4,h5):-soup-contains('ngrédient'))"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-image img:not(.wp-image-201)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-image img:not(.wp-image-201)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "domain": "everydaywits.com",
+ "version": 1,
+ "notes": "everydaywits.com: 66 pages, all recipes. WPRM card on 23 (8 with group headings; crusty-rye-bread enters every ingredient as a WPRM group name with no li, taken as rows). 43 without a card: recipe in div.entry-content, ingredients after an h2-h6 containing 'ngredients' (or a p 'Ingredients.') and before a Method/Directions/Instructions h-tag or p; rows are ul > li, one p per line with a leading '-' (stripped), or one p split at <br> (warm-bean-salad, beef-stroganoff). Lower-case h3 headings ('Mince patty ingredients.', 'Sauce ingredients.') are group headings. Author: WPRM card only (16 of 66); the post byline is in div.entry-meta.sr-only (screen-reader only). Servings: WPRM span or 'Serves N' line (59 of 66). Image: first post image on 66 of 66. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.wprm-recipe-ingredient-group:not(:has(li)) > .wprm-recipe-group-name, div.entry-content > :is(:is(h2, h3, h4, h5, h6):-soup-contains('ngredients'), p:-soup-contains('Ingredients')) ~ p:not(div.entry-content > :is(:is(h2, h3, h4, h5, h6):-soup-contains('ngredients'), p:-soup-contains('Ingredients')) ~ :is(h2, h3, h4, h5, h6, p):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions')) ~ *):not(:is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions'))), div.entry-content > :is(:is(h2, h3, h4, h5, h6):-soup-contains('ngredients'), p:-soup-contains('Ingredients')) ~ ul:not(div.entry-content > :is(:is(h2, h3, h4, h5, h6):-soup-contains('ngredients'), p:-soup-contains('Ingredients')) ~ :is(h2, h3, h4, h5, h6, p):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions')) ~ *) > li",
+  "headings": "div.wprm-recipe-ingredient-group:has(li) > .wprm-recipe-group-name,div.entry-content > :is(h2, h3, h4, h5, h6):-soup-contains('ngredients'):not(:-soup-contains('Ingredients'))",
+  "split_br": true,
+  "row_strip": "^\\s*[-–]\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > ol > li",
+   "div.entry-content > p:-soup-contains-own('Method') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s*\\.\\s*$"
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "div.entry-content > :is(p, h2, h3, h4):-soup-contains-own('Serves')"
+   ],
+   "strip": "^.*?(?=Serves)|\\.\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-total_time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

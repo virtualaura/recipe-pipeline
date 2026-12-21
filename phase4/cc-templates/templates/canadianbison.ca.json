@@ -1,0 +1,79 @@
+{
+ "domain": "canadianbison.ca",
+ "version": 1,
+ "notes": "Concrete CMS site, no JSON-LD, 76 saved pages: 74 recipe pages (div#pagewrap.page-template-recipes), 1 category listing, 1 section home. Recipe text sits in div#content.wrap: either inside the first div#articlefull (Greek Bison Burgers) or as siblings after it (Three-Bean Chili, Back Ribs); a second div#articlefull.recipelist holds 'More Bison Recipes' links. Ingredient marker is a p or h3 'Ingredients'/'INGREDIENTS' (Crazy Horse Skewers has none); method marker is p/h2/h3 'Directions', 'DIRECTIONS', 'Instructions', 'METHOD' or 'Method', and the method can itself be a ul. Rows are ul li not after the method marker, plus p lines with a digit between the two markers; p lines without a digit there are group headings (Three-Bean Chili: 'The Three Beans', 'Garnish'). Recipe photo in div#featrecipeimg on 19 of 74 recipe pages. Author shown as 'Submitted By:' on contest pages only (22). og:image is a site banner, not a recipe photo. Servings printed as 'Servings:' in a Prep Time p on a few pages.",
+ "ingredients": {
+  "scope": [
+   "div.page-template-recipes div#content.wrap"
+  ],
+  "rows": "ul:not(:is(p,h2,h3,h4):is(:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Preparation:'),:-soup-contains('PREPARATION')):not(:has(+ p:-soup-contains('For '))) ~ ul) > li, :is(p,h2,h3,h4):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ p:has(~ :is(p,h2,h3,h4):is(:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Preparation:'),:-soup-contains('PREPARATION'))):not(:is(p,h2,h3,h4):is(:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Preparation:'),:-soup-contains('PREPARATION')):not(:has(+ p:-soup-contains('For '))) ~ p):not(:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Preparation:'),:-soup-contains('PREPARATION')):is(:-soup-contains('0'),:-soup-contains('1'),:-soup-contains('2'),:-soup-contains('3'),:-soup-contains('4'),:-soup-contains('5'),:-soup-contains('6'),:-soup-contains('7'),:-soup-contains('8'),:-soup-contains('9'),:-soup-contains('½'),:-soup-contains('¼'),:-soup-contains('¾'),:-soup-contains('⅓'),:-soup-contains('⅔'))",
+  "headings": ":is(p,h2,h3,h4):is(:-soup-contains('Ingredient'),:-soup-contains('INGREDIENT')) ~ :is(p,h3,h4):not(:is(p,h2,h3,h4):is(:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Preparation:'),:-soup-contains('PREPARATION')):not(:has(+ p:-soup-contains('For '))) ~ *):not(:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Preparation:'),:-soup-contains('PREPARATION'),:-soup-contains('0'),:-soup-contains('1'),:-soup-contains('2'),:-soup-contains('3'),:-soup-contains('4'),:-soup-contains('5'),:-soup-contains('6'),:-soup-contains('7'),:-soup-contains('8'),:-soup-contains('9'),:-soup-contains('½'),:-soup-contains('¼'),:-soup-contains('¾'),:-soup-contains('⅓'),:-soup-contains('⅔'))",
+  "row_strip": "^(?:[\\s\\uf0b7•]+|\\d{1,2}\\.\\s+)"
+ },
+ "method": {
+  "css": [
+   "div#content.wrap :is(p,h2,h3,h4):is(:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Preparation:'),:-soup-contains('PREPARATION')):not(:has(+ p:-soup-contains('For '))), div#content.wrap :is(p,h2,h3,h4):is(:-soup-contains('Direction'),:-soup-contains('DIRECTION'),:-soup-contains('Instruction'),:-soup-contains('INSTRUCTION'),:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Preparation:'),:-soup-contains('PREPARATION')):not(:has(+ p:-soup-contains('For '))) ~ :is(p,ul,ol)",
+   "div#content.wrap ul:not(:first-of-type) li, div#content.wrap p:-soup-contains('.')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-template-recipes div#articlefull h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#content.wrap p:-soup-contains('Submitted By')"
+   ],
+   "strip": "^\\s*Submitted By\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div#featrecipeimg img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#featrecipeimg img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#content.wrap p:-soup-contains('Serving')"
+   ],
+   "strip": "^.*Servings?:\\s*",
+   "drop": "^.{25,}$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div#content.wrap p:-soup-contains('Time:')"
+   ],
+   "strip": "^.*Prep\\s*Time:\\s*|\\s*Cook Time:.*$",
+   "drop": "^.{25,}$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div#content.wrap p:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*Cook Time:\\s*|\\s*Servings?:.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.page-template-recipes div#crumbz span.breadcrumb-trail-sub:nth-last-of-type(2) a"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

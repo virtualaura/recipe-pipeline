@@ -1,0 +1,82 @@
+{
+ "domain": "feedingpa.org",
+ "version": 1,
+ "notes": "Healthy Pantry WordPress site (healthypantry.feedingpa.org), no JSON-LD on 240 of 240 pages. Ingredients are ul.wp-block-list.is-style-checklist inside div#primary.page-content on 240 of 240 pages; servings are a 'Makes N Servings' paragraph; source is a 'Recipe from:' paragraph; hero photo in figure.page-header__figure; no author printed.",
+ "ingredients": {
+  "scope": [
+   "div#primary.page-content"
+  ],
+  "rows": "ul.is-style-checklist > li, p:-soup-contains('Ingredients') + p:not(:-soup-contains(':'))",
+  "headings": "p:has(+ ul.is-style-checklist):not(:-soup-contains('Ingredients')):not(:-soup-contains('Servings')):not(:-soup-contains('Printable'))"
+ },
+ "method": {
+  "css": [
+   "div#primary.page-content > p:not(:-soup-contains('Servings')):not(:-soup-contains('Printable'))",
+   "div#primary.page-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.page-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.page-header__figure img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.page-header__figure img[alt]"
+   ],
+   "take": "attr:alt",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wp-block-column:has(p:-soup-contains('Serves'))",
+    "div#primary.page-content p:-soup-contains('Serves')",
+    "div#primary.page-content p:-soup-contains('ervings')",
+    "div#primary.page-content p:-soup-contains('Makes')"
+   ],
+   "strip": "(?i)^\\s*(?:Serves|Makes|Servings)\\s*:?\\s*|\\s*servings?\\s*\\.?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.wp-block-column:has(p:-soup-contains('Prep time'))"
+   ],
+   "strip": "^\\s*Prep time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.wp-block-column:has(p:-soup-contains('Cook time'))"
+   ],
+   "strip": "^\\s*Cook time\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.wp-block-column:has(p:-soup-contains('Total time'))"
+   ],
+   "strip": "^\\s*Total time\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div#primary.page-content p:-soup-contains('Recipe from')"
+   ],
+   "strip": "^.*?Recipe from\\s*:?\\s*|\\s*https?://\\S+.*$",
+   "many": true
+  }
+ }
+}

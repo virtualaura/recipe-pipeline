@@ -1,0 +1,58 @@
+{
+ "domain": "lindaben.is",
+ "version": 1,
+ "notes": "Talisa-style WordPress theme, no JSON-LD. Recipe body is div#recipe_content_pro: intro p, then ul ingredient lists and ol method lists as direct children, with h2 group headings (method heading 'Aðferð:'). Listing pages (recipe_type, recipe_ingredients archives) have no div#recipe_content_pro.",
+ "ingredients": {
+  "scope": [
+   "div#recipe_content_pro"
+  ],
+  "rows": ":scope > ul > li",
+  "headings": ":scope > h2:not(:-soup-contains('Aðferð'))"
+ },
+ "method": {
+  "css": [
+   "div#recipe_content_pro > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#page-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#featured-recipe-progression img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div#featured-recipe-progression img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div#author-single-pro a"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.time-pro"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#recipe_meta_information *:-soup-contains('Servings:'):not(:has(*:-soup-contains('Servings:')))"
+   ],
+   "strip": "^.*Servings:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

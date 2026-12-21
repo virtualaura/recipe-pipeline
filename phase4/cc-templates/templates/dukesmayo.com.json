@@ -1,0 +1,86 @@
+{
+ "domain": "dukesmayo.com",
+ "version": 1,
+ "notes": "Shopify blog with the Recipe Kit app (div#rk_design). Ingredients are li in div.rk_ingredients; group headings are h4 inside the list column (4 on french-dip, 3 on apple-pear-chutney-hand-pies). Method in div.rk_directions. Meta (Servings, Category, Prep Time, Cook Time) are label+p blocks in div.rk_secondary. Author shown as span.rk_author 'Author: X' on some pages only. Photo is div.rk_image img (getrecipekit.com).",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients"
+  ],
+  "rows": "li, h4.rk_group_heading:-soup-contains('cup'), h4.rk_group_heading:-soup-contains('Tbsp'), h4.rk_group_heading:-soup-contains('tsp')",
+  "headings": "h4:not(:-soup-contains('cup')):not(:-soup-contains('Tbsp')):not(:-soup-contains('tsp'))"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rk_heading",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.rk_author"
+   ],
+   "strip": "^\\s*Author:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rk_secondary div:has(> p):-soup-contains('Servings') > p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_secondary div:has(> p):-soup-contains('Prep Time') > p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_secondary div:has(> p):-soup-contains('Cook Time') > p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.rk_secondary div:has(> p):-soup-contains('Total Time') > p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_secondary div:has(> p):-soup-contains('Category') > p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rk_secondary div:has(> p):-soup-contains('Cuisine') > p"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.rk_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

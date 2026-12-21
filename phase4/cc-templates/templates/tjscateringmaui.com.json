@@ -1,0 +1,54 @@
+{
+ "domain": "tjscateringmaui.com",
+ "version": 1,
+ "notes": "Divi theme, no JSON-LD, 75/75 pages are recipes. Content in div.et_pb_text_0: h1 name, h2 'Ingredients:' / '<X> Ingredients:' / 'Directions:' with li lists; some ingredient li sit outside ul > li (5 on biscuit-strawberry-shortcake); 2 pages put 'Ingredients:'/'Directions:' in li. Recipe photo is img.wp-image-* in the text module on 72/75 pages. No author, servings, photo credit or times on 75/75 pages; 'Makes'/'Yields' only inside method sentences (8 pages).",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_text_0 div.et_pb_text_inner"
+  ],
+  "rows": "li:not(h2:-soup-contains('irection') ~ * li, h2:-soup-contains('nstruction') ~ * li)",
+  "headings": "h2",
+  "heading_regex": "^(?:For\\s+)?(?:the\\s+)?([A-Z][^:]{1,40}):\\s*$",
+  "skip": "^\\s*(?:Ingredients|Directions)\\s*:?\\s*$",
+  "skip_groups": "(?i)direction|instruction|method|procedure|preparation"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_text_0 h2:-soup-contains('irection') ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.et_pb_text_0 h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_text_0 img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_pb_text_0 img[class*='wp-image-'][alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

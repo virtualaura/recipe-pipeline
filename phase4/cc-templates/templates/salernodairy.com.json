@@ -1,0 +1,59 @@
+{
+ "domain": "salernodairy.com",
+ "version": 1,
+ "notes": "Gay Lea / Salerno brand site, no JSON-LD. Recipe card: h1 name, div.ingredients-mob with h4 group headings and ul > li rows, div.instructions method, div.serving 'Yields: N Preparation: N minutes'. Recipe photo in div#recipe-header img. No author, no image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-mob"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipes-main-container h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.serving"
+   ],
+   "strip": "^.*?Yields:\\s*|\\s*Preparation:.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.serving:-soup-contains('Preparation:')"
+   ],
+   "strip": "^.*?Preparation:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-header img",
+    "div#recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-header img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

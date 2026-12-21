@@ -1,0 +1,58 @@
+{
+ "domain": "houseofmeats.com",
+ "version": 1,
+ "notes": "Wix site, no JSON-LD. Ingredients are a Ricos rich-text box #comp-lf8nb788 (li rows, or p rows when no list); method box #comp-lf8nb78i2. Prep/cook/serves are label/value rich-text pairs. Hero photo is wow-image #img_comp-lf8nb77z (139 of 139 pages). Rows are p, because nested lists (kit contents) sit inside one li. No visible author byline and no photo credit on the sampled pages (author only in og:site_name meta). Store-location note row (87 of 139 pages) is skipped. Lines ending in ':' (Toppings (Optional):, Includes:) are group headings. Some pages list sub-recipe ingredients (compound butter) inside the method box only.",
+ "ingredients": {
+  "scope": [
+   "#comp-lf8nb788"
+  ],
+  "rows": "p",
+  "skip": "^\\s*Note: All of the products will direct to House of Meats",
+  "heading_regex": "^\\s*([^:]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "#comp-lf8nb78i2"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "^House of Meats:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=richTextElement]:-soup-contains('Serves:') + div"
+   ],
+   "drop": "^[\\s\\u200b]*$"
+  },
+  "prep_time": {
+   "css": [
+    "div[data-testid=richTextElement]:-soup-contains('Prep Time:') + div"
+   ],
+   "drop": "^[\\s\\u200b]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div[data-testid=richTextElement]:-soup-contains('Cook Time:') + div"
+   ],
+   "drop": "^[\\s\\u200b]*$"
+  },
+  "image_url": {
+   "css": [
+    "#img_comp-lf8nb77z img"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

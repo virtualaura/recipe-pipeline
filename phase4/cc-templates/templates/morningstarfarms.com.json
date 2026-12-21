@@ -1,0 +1,62 @@
+{
+ "domain": "morningstarfarms.com",
+ "version": 1,
+ "notes": "AEM brand site (Kellogg). Recipe pages have h1[itemprop=name], div.recipe-ingredients with li[itemprop=recipeIngredient] rows, div[itemprop=recipeInstructions] directions, div.recipe-highlights with prep/total time and servings, img[itemprop=image] hero photo. No JSON-LD on 299 of 299 pages. Product pages (/products/) have no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li[itemprop=recipeIngredient]",
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-highlight--yield"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-highlight--preptime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-highlight--totaltime"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "domain": "healthfulpursuit.com",
+ "version": 1,
+ "notes": "Custom hp-2018 theme, no JSON-LD. Recipe body sits in one div with h2 Ingredients / h2 Instructions; ingredient rows are li in ul (ul#ingr or ul with li[itemprop=recipeIngredient]); group headings are bare strong elements between the lists.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Instructions') ~ ul) li",
+  "headings": "h2:-soup-contains('Ingredients') ~ strong:not(h2:-soup-contains('Instructions') ~ strong), h2:-soup-contains('Ingredients') ~ h3:not(h2:-soup-contains('Instructions') ~ h3)"
+ },
+ "method": {
+  "css": [
+   "[itemprop='recipeInstructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop~='name']",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop='author']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop='recipeyield']",
+    "span[itemprop='recipeYield']"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop='prepTime']"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop='cookTime']"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop='totalTime']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image[itemprop='image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image[itemprop='image']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

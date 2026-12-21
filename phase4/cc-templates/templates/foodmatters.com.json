@@ -1,0 +1,62 @@
+{
+ "domain": "foodmatters.com",
+ "version": 2,
+ "notes": "Custom CMS, no JSON-LD on 742 of 742 pages. Recipe is free text in div#description-intro: h3 Ingredients, ul lists, then Method/Directions as ol or p. Group headings are p > strong ('for the fish:') or h2/h3 on multi-recipe pages; the ul is parsed inside the heading p, so headings are matched as bare strong. Health-benefit ul before the first Ingredients heading is excluded (polyphenol-pomegranate-walnut-salad). Roundup pages give no rows (11 of 150 in try). Servings text on 131 of 742 pages (Serves/Makes/Yield/Servings). Author is span.author; 'Source: <url>' credits are dropped (12 of 139 without author). No image credit on sampled pages; image is og:image.",
+ "ingredients": {
+  "scope": [
+   "div#description-intro"
+  ],
+  "rows": "ul:not(:not(:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ *):has(~ :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS'))) > li, div#description-intro > :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3,h4):not(:-soup-contains('Ingredients','INGREDIENTS','Method','Directions','Instructions','METHOD','DIRECTIONS')) + p:not(:has(strong, b, a, br)):not(:-soup-contains('(', '. ')):has(~ :is(h2,h3,h4):-soup-contains('Method','Directions','Instructions','METHOD','DIRECTIONS'))",
+  "headings": "h2, h3, h4, strong, b"
+ },
+ "method": {
+  "css": [
+   "div#description-intro :is(h2,h3,h4):-soup-contains('Method','Directions','Instructions','METHOD','DIRECTIONS') ~ :is(p,ol)",
+   "div#description-intro ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article-content h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author"
+   ],
+   "strip": "^Source:\\s*",
+   "drop": "^(Source:)?\\s*$|https?:|www\\.|\\.(com|org|net)\\b"
+  },
+  "servings": {
+   "css": [
+    "div#description-intro p:-soup-contains('Serves'):not(:has(br))",
+    "div#description-intro p:-soup-contains('Serves')",
+    "div#description-intro p:-soup-contains('Servings')",
+    "div#description-intro p:-soup-contains('Yield:')",
+    "div#description-intro p:has(strong:-soup-contains('Makes'))",
+    "div#description-intro p:-soup-contains-own('Makes')"
+   ],
+   "strip": "^.*?(Serves|Servings|Yield|Makes):?\\s*|\\s+(Yield|Prep|Preparation|Cook|Total|Makes|Serves)\\b.*$",
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article img:not(.author img):not(a[href*='author'] img)"
+   ],
+   "take": "attr:alt",
+   "drop": "^(Looking for|Watch the|Learn How|Join|Food Matters|Nutrition Certification|21-Day)"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

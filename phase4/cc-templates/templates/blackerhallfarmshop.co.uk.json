@@ -1,0 +1,69 @@
+{
+ "domain": "blackerhallfarmshop.co.uk",
+ "version": 1,
+ "notes": "Shopify blog articles; free-form rich text in div.article__section-details.rte, no JSON-LD recipe on 52 of 52 pages. Ingredients are li, p or div.p1 rows after an INGREDIENTS heading (h2/h3, bare b, p>b, p>span or bare p) and before a METHOD heading; rows under method/serving/tip headings are dropped. Scope requires a heading-like element with 'Ingredients'/'INGREDIENTS', so the news article gives no rows. No author marker (article__author, Posted by, Written by) on 52 of 52 pages. Article image in div.article__section-image on 50 of 50 recipe pages; og:image falls back to the site logo on the news page, so it is not used.",
+ "ingredients": {
+  "scope": [
+   "div.article__section-details.rte:has(:is(h1, h2, h3, h4, h5, b, strong, div.p1):-soup-contains('Ingredients', 'INGREDIENTS')), div.article__section-details.rte:has(p > span:-soup-contains('INGREDIENTS'))"
+  ],
+  "rows": "li, p, div.p1, div.p2, div.p3",
+  "split_br": true,
+  "skip": "^serves\\b|^watch the recipe",
+  "headings": "h1, h2, h3, h4, h5, div.p1:has(> strong:only-child), div.p1:has(> b:only-child),div.rte > b, div.rte > strong, div.content > b, div.content > strong, p.caps, p.bold, p:has(> b:only-child), p:has(> strong:only-child), p:has(> b:-soup-contains('METHOD')), p:has(> strong:-soup-contains('METHOD')), p:has(> span:only-child > b:only-child), p:has(> span:only-child > strong:only-child), p:has(> span:only-child:-soup-contains('INGREDIENTS', 'Ingredients')), p:has(> :first-child:-soup-contains('METHOD', 'Method')), p:not(:has(*)):-soup-contains('METHOD', 'INGREDIENTS')",
+  "skip_groups": "^\\W*(?:method|instructions?|directions?)\\b|^(?!.*ingredient).*(?:method|instruction|direction|serving|serves|prep|preparation|cook time|tip|note|to serve|how to|step)"
+ },
+ "method": {
+  "css": [
+   "div.article__section-details.rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__section-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article__section-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article__section-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article__section-details.rte p:-soup-contains('SERVES')",
+    "div.article__section-details.rte p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?\\bserves\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article__section-details.rte p:-soup-contains('PREP TIME')",
+    "div.article__section-details.rte p:-soup-contains('Preparation Time')"
+   ],
+   "strip": "^.*?\\bprep(?:aration)? time\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.article__section-details.rte p:-soup-contains('COOK TIME')",
+    "div.article__section-details.rte p:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^.*?\\bcook(?:ing)? time\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

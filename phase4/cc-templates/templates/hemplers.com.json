@@ -1,0 +1,88 @@
+{
+ "domain": "hemplers.com",
+ "version": 1,
+ "notes": "WordPress Divi, no JSON-LD, no recipe plugin (82 pages). Recipe body is free text in div.entry-content. 77 pages: an h3 'Ingredients' followed by p blocks with one ingredient per <br> line, ended by the next h3 ('Instructions' or 'Nutritional Information'). 5 pages (guest-blog posts, sizzle-and-shine, home-game roll-ups): a short p 'Ingredients:' label, rows in following p or ol/ul until a short p 'Instructions:'. Group headings are bold lines ending in ':' inside the ingredient p (cupcake pages). Hero photo is the img in div.et_post_meta_wrapper; guest-blog posts have none there. No author byline except 'Guest blogger Corie Cameron' on 5 pages. Servings printed on about 26 of 82 pages as Servings:/Yields:/Makes:.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Ingredients') ~ h3 ~ p), h3:-soup-contains('Ingredients') ~ :is(ul,ol):not(h3:-soup-contains('Ingredients') ~ h3 ~ *) > li, p:-soup-contains('Ingredients'):not(:-soup-contains('. ')):not(h3 ~ p), p:-soup-contains('Ingredients'):not(:-soup-contains('. ')):not(h3 ~ p) ~ p:not(p:-soup-contains('Instructions', 'Directions'):not(:-soup-contains('. ')) ~ p):not(:-soup-contains('Instructions', 'Directions'):not(:-soup-contains('. '))), p:-soup-contains('Ingredients'):not(:-soup-contains('. ')):not(h3 ~ p) ~ :is(ul,ol):not(p:-soup-contains('Instructions', 'Directions'):not(:-soup-contains('. ')) ~ *) > li",
+  "split_br": true,
+  "skip": "^(?:Shop Instacart|Ingredients\\s*:?|\\s*)$",
+  "heading_regex": "^(?!Ingredients)([^\\d½¼¾⅓⅔⅛][^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content h3:-soup-contains('Instructions') ~ *",
+   "div.entry-content p:-soup-contains('Instructions', 'Directions'):not(:-soup-contains('. ')) ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content p:-soup-contains('Guest blogger')"
+   ],
+   "strip": "^.*?Guest blogger\\s+|\\s+cooks\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Servings:')",
+    "div.entry-content p:-soup-contains('Yields:')",
+    "div.entry-content p:-soup-contains('Makes:')"
+   ],
+   "strip": "^.*?(?:Servings|Yields|Makes)\\s*:\\s*|\\s*(?:Prep|Cook|Bak|Total)\\b.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.et_post_meta_wrapper img",
+    "div.entry-content > p:first-of-type img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.et_post_meta_wrapper img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time\\s*:\\s*|\\s*(?:Cook|Bak|Total|Makes|Servings|Yields)\\b.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Cook Time:')",
+    "div.entry-content p:-soup-contains('Baking Time:')"
+   ],
+   "strip": "^.*?(?:Cook|Baking) Time\\s*:\\s*|\\s*(?:Total|Makes|Servings|Yields)\\b.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?Total Time\\s*:\\s*|\\s*(?:Makes|Servings|Yields)\\b.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('This recipe is from')"
+   ],
+   "strip": "^.*?This recipe is from\\s+|\\s*\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "domain": "dorcasvegankitchen.com",
+ "version": 1,
+ "notes": "Elementor theme, no recipe plugin, no Recipe JSON-LD. The recipe is free-form post content: an Ingredients heading (p, p>strong, p>span>strong, div, or the first line of a <br> paragraph; also spelled INGEDIENTS, or absent with 'For the dough' first) followed by <p>/<div> rows or <br>-split paragraphs, then a Preparation/Method heading (own element or a line inside the <br> paragraph). Method headings are group headings dropped by skip_groups; heading elements must contain no period, so method prose naming 'ingredients' is not a heading. try: 120 of 141 pages give rows, 107 pass; 21 no rows (listing pages /recipes/N/, /es/, the avocado-toast roundup /recipe/2884/, homemade-vegan-veggies-pizza with only PIZZA DOUGH/PIZZA SAUCE headings). Featured image on 119 of 120 row pages; vegan-onions-rings has none. No author byline: post-info author item 0 of 4 probed pages; only comment authors. No servings, times or credits printed.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-theme-post-content > div.elementor-widget-container"
+  ],
+  "rows": ":scope > :is(p,div,h2,h3,h4,h5,h6):not(:has(br)):not(:-soup-contains('.')):is(:-soup-contains-own('Ingredient','INGREDIENT','ingredient','Ingedient','INGEDIENT','For the','FOR THE'), :has(:is(strong,b,em,span):-soup-contains-own('Ingredient','INGREDIENT','ingredient','Ingedient','INGEDIENT','For the','FOR THE'))) ~ :is(p,div,h2,h3,h4,h5,h6), :scope > :is(p,div,h2,h3,h4,h5,h6):not(:has(br)):not(:-soup-contains('.')):is(:-soup-contains-own('Ingredient','INGREDIENT','ingredient','Ingedient','INGEDIENT','For the','FOR THE'), :has(:is(strong,b,em,span):-soup-contains-own('Ingredient','INGREDIENT','ingredient','Ingedient','INGEDIENT','For the','FOR THE'))) ~ :is(ul,ol) > li, :scope > p:has(br):is(:-soup-contains-own('Ingredient','INGREDIENT'), :has(:is(strong,b,em,span):-soup-contains-own('Ingredient','INGREDIENT'))), :scope > p:has(br):is(:-soup-contains-own('Ingredient','INGREDIENT'), :has(:is(strong,b,em,span):-soup-contains-own('Ingredient','INGREDIENT'))) ~ :is(p,div,h2,h3,h4,h5,h6), :scope > p:has(br):is(:-soup-contains-own('Ingredient','INGREDIENT'), :has(:is(strong,b,em,span):-soup-contains-own('Ingredient','INGREDIENT'))) ~ :is(ul,ol) > li",
+  "headings": ":scope > :is(p,div,h2,h3,h4,h5,h6):not(:has(br)):not(:-soup-contains('.')):is(:-soup-contains-own('Ingredient','INGREDIENT','ingredient','Ingedient','INGEDIENT','For the','FOR THE','Preparation','PREPARATION','Method','METHOD','Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Procedure','PROCEDURE'), :has(:is(strong,b,em,span):-soup-contains-own('Ingredient','INGREDIENT','ingredient','Ingedient','INGEDIENT','For the','FOR THE','Preparation','PREPARATION','Method','METHOD','Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Procedure','PROCEDURE')))",
+  "skip_groups": "(?i)preparation|method|direction|instruction|procedure",
+  "heading_regex": "(?i)^(ingredients?|for (?:the )?[a-z ]{3,40}|toppings?|dough|sauce|filling|dressing|marinade|preparation(?: methods?)?|methods?|directions|instructions|procedure):?$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ],
+   "strip": "\\s*\\.\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "domain": "recipeideashop.com",
+ "version": 1,
+ "notes": "recipeideashop.com: WP Recipe Maker card on 51 of 57 pages (div.wprm-recipe-ingredients-container); group names .wprm-recipe-group-name on some (samoa-copycat-cookies 2, lemon meringue pie 4). 6 pages have no card: 2 sampled are prose recipes whose ingredients sit in a <p> with <br> right after an h2/h3/h4 'Ingredients' heading (apple pie 1 section, carrot cake cupcakes 3 sections); potluck-desserts and party-foods are listings. Card has no author; the byline span.entry-author-name 'Kathy Owen' is on every sampled page. Times are WPRM spans span.wprm-recipe-prep_time / cook_time / total_time. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h2,h3,h4):-soup-contains('ngredients', 'Sauce', 'Slurry'):not(:-soup-contains('irections', 'nstructions', 'How to')) + p, :is(h2,h3,h4):-soup-contains('ngredients', 'Sauce', 'Slurry'):not(:-soup-contains('irections', 'nstructions', 'How to')) + ul > li",
+  "headings": ".wprm-recipe-group-name, :is(h2,h3,h4):-soup-contains('ngredients', 'Sauce', 'Slurry'):not(:-soup-contains('irections', 'nstructions', 'How to')):has(+ :is(p, ul))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

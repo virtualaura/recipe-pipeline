@@ -1,0 +1,65 @@
+{
+ "domain": "gordonramsayrestaurants.com",
+ "version": 1,
+ "notes": "Custom CMS, 221 recipe pages, no listing pages. Ingredients are li rows in ul.recipe-division inside aside.recipe-ingredients; group headings are p, p.recipe-division or h4 siblings ('For the pastry:'), 'Ingredients' h3 and 'Makes/Serves' lines excluded. Servings shown in the aside on 90 of 221 pages (others JSON-LD only). Hero photo in div.imagebg (non-mobile) on 221 of 221. No visible author byline; book-extract pages (19 of 221) print an em notice '<Book> by <Author>' and 12 print 'Photography copyright (c) <name>' at the end of article.recipe-instructions, used for author_name, recipe_book, image_credit. 'Special kit list' equipment groups skipped. No visible times.",
+ "ingredients": {
+  "scope": [
+   "aside.recipe-ingredients"
+  ],
+  "rows": "li",
+  "skip_groups": "(?i)\\bkit\\b|equipment",
+  "headings": ":is(h3,h4,h5,p,strong):not(li *):not(:-soup-contains('Ingredients')):not(:-soup-contains('Makes')):not(:-soup-contains('Serves'))"
+ },
+ "method": {
+  "css": [
+   "article.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hero-title-recipe h2",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero-image-recipe div.imagebg:not(.mobile) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero-image-recipe div.imagebg:not(.mobile) img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "article.recipe-instructions > p em:-soup-contains(' by '):not(:-soup-contains('Published by'))"
+   ],
+   "strip": "^.*?\\sby\\s+|,.*$|\\s+published\\s.*$"
+  },
+  "recipe_book": {
+   "css": [
+    "article.recipe-instructions > p em:-soup-contains(' by '):not(:-soup-contains('Published by'))"
+   ],
+   "strip": "^(?:Recipes?\\s+)?(?:extracted|taken|reprinted)\\s+from\\s+|\\s+by\\s.*$"
+  },
+  "image_credit": {
+   "css": [
+    "article.recipe-instructions > p em:-soup-contains('Photography')"
+   ],
+   "strip": "^.*?Photography\\s+(?:copyright\\s*)?(?:©\\s*)?|\\s+\\d{4}\\s*$"
+  },
+  "servings": {
+   "css": [
+    "aside.recipe-ingredients :is(p,h4,h5):-soup-contains('Makes')",
+    "aside.recipe-ingredients :is(p,h4,h5):-soup-contains('Serves')"
+   ],
+   "strip": "\\s*\\(.*$"
+  }
+ }
+}

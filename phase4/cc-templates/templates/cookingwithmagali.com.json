@@ -1,0 +1,126 @@
+{
+ "domain": "cookingwithmagali.com",
+ "version": 1,
+ "notes": "WP Delicious Recipes plugin under several theme variants in the saved HTML (69 pages, 0 JSON-LD). Ingredient card containers differ per variant: .dr-ingredients-list, .ingredients-section, div.ingredients-list, ul.recipe-ingredients, div.dr-ingredients, div.recipe-details-summary ul; tried in that order. Group headings as h3/h4 (crispy-chicken-parm-sandwich: 'For the Crispy Chicken', 'For the Sandwich'). 18 recipe pages carry the same placeholder card (kidney beans, tomato sauce, vegan cheese; method 'Rinse and sort the kidney beans') under unrelated titles; captured as printed. Image: feature/banner/hero/dr-feature-image img, pinit icon excluded; 39 of 39 recipe pages. Author: span.dr-byline or 'Author:' label, else the author box name. Servings absent on crispy-chicken-parm-sandwich. 30 of 69 pages are listings, tag, category or method pages, or the churros page whose saved HTML has no card; they give no rows.",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list",
+   ".ingredients-section",
+   "div.ingredients-list",
+   "ul.recipe-ingredients",
+   "div.dr-ingredients",
+   "div.recipe-details-summary ul"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction",
+   ".instructions-section li",
+   "div.instructions-list li",
+   "ol.recipe-instructions li",
+   ".dr-instructions-list li",
+   "div.recipe-details-summary ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline",
+    "span:-soup-contains('Author: ')",
+    "span:-soup-contains('Author:') + *",
+    "span.author-name",
+    "div.author-name"
+   ],
+   "strip": "^Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.dr-yields",
+    "span.servings",
+    "span.recipe-servings",
+    "span.servings-meta",
+    ".dr-extra-meta span:-soup-contains('Servings')",
+    "div.recipe-info-metas span:-soup-contains('Servings')",
+    "div.recipe-banner-meta span:-soup-contains('Servings'):not(:has(span))",
+    "span:-soup-contains('Servings:'):not(:has(*))",
+    "*:-soup-contains('Servings'):not(:has(*)) + *"
+   ],
+   "strip": "^Servings:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time"
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time",
+    "span.recipe-total-time",
+    "span.total-time",
+    "span.time:-soup-contains('Total Time')",
+    ".dr-extra-meta span:-soup-contains('Total Time')",
+    "div.recipe-info-metas span:-soup-contains('Total Time')",
+    "div.recipe-banner-meta span:-soup-contains('Total Time'):not(:has(span))"
+   ],
+   "strip": "^Total Time:?\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.dr-cuisine",
+    ".recipe-meta span:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category:not(.dr-recipe-keys)",
+    ".recipe-meta span:-soup-contains('Courses:')"
+   ],
+   "strip": "^Courses?:\\s*"
+  },
+  "image_url": {
+   "css": [
+    ".recipe-feature-img img:not([alt=pinit])",
+    ".recipe-banner-image img",
+    ".recipe-hero-image img",
+    ".dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".recipe-feature-img img:not([alt=pinit])",
+    ".recipe-banner-image img",
+    ".recipe-hero-image img",
+    ".dr-feature-image img:not([alt=pinit])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "domain": "lifeloveandsugar.com",
+ "version": 3,
+ "notes": "Two recipe cards: WPRM (864 of 893 pages carry wprm-recipe-ingredient-name) and Tasty Recipes (29 of 893, older posts). WPRM groups use h4.wprm-recipe-group-name (367 pages); Tasty groups use h4 inside div.tasty-recipes-ingredients. Intro lists of ingredient notes (ul.wp-block-list) are outside both cards and are not taken. WPRM time containers repeat the unit text ('4 hours hours'); the repeat is stripped.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.tasty-recipes-ingredients"
+  ],
+  "rows": "li, div.tasty-recipes-ingredients-body > p",
+  "headings": "h4, div.tasty-recipes-ingredients-body > p:has(> strong)",
+  "split_br": true,
+  "row_strip": "^▢\\s*"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h2.tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    ".tasty-recipes-author-name",
+    "span.posted-by span.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "span.tasty-recipes-yield"
+   ],
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container",
+    "span.tasty-recipes-prep-time"
+   ],
+   "strip": "^Prep Time\\s*|\\b(hours?|minutes?|mins?) (?=\\1\\b)"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container",
+    "span.tasty-recipes-cook-time"
+   ],
+   "strip": "^Cook Time\\s*|\\b(hours?|minutes?|mins?) (?=\\1\\b)"
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container"
+   ],
+   "strip": "^[A-Za-z ]+ Time\\s*|\\b(hours?|minutes?|mins?) (?=\\1\\b)"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container",
+    "span.tasty-recipes-total-time"
+   ],
+   "strip": "^Total Time\\s*|\\b(hours?|minutes?|mins?) (?=\\1\\b)"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    "span.tasty-recipes-cuisine",
+    "ld:recipeCuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "span.tasty-recipes-category",
+    "ld:recipeCategory"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img[alt]:not([alt=''])",
+    "div.tasty-recipes-image img[alt]:not([alt=''])",
+    "div.entry-content figure.wp-block-image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

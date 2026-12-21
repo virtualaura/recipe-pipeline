@@ -1,0 +1,85 @@
+{
+ "domain": "hotcooking.co.uk",
+ "version": 1,
+ "notes": "Recipe card is div#recipe: h4 group headings, ul.list-disc > li rows, h5 'Serves:', div#method. Author printed as strong.text-red in div#socialSharing. Hero photo img.sm:mx-auto in the carousel.",
+ "ingredients": {
+  "scope": [
+   "div#recipe"
+  ],
+  "rows": "ul.list-disc > li",
+  "headings": "h4",
+  "skip_groups": "^You will need"
+ },
+ "method": {
+  "css": [
+   "div#method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+recipe$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#recipe h5:-soup-contains('Serves')",
+    "div#recipe h5:-soup-contains('Makes')"
+   ],
+   "strip": "^(?:Serves|Makes)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe ul.font-serif li:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe ul.font-serif li:-soup-contains('Cook')"
+   ],
+   "strip": "^Cook\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div#recipe ul.font-serif li:-soup-contains('Total')"
+   ],
+   "strip": "^Total\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.carousel-item img.sm\\:mx-auto"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.carousel-item img.sm\\:mx-auto"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#hero header a:not([href^='#']):not(:-soup-contains('Jump to'))"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.bg-banana:has(:-soup-contains-own('Recipe credit')) p"
+   ],
+   "strip": "\\s*\\(affiliate links?\\)|\\s*\\.\\s*$",
+   "many": true
+  }
+ }
+}

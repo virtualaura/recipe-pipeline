@@ -1,0 +1,61 @@
+{
+ "domain": "redapplenutrition.com",
+ "version": 1,
+ "notes": "Elementor recipe post type (/recipe/), no JSON-LD. Ingredients are one text-editor widget (elementor-element-5a5ee25) split at <br>, on 142 of 144 pages; group headings like 'Wet Ingredients:' as lines on 3 pages. Method is the other text-editor widget. Category is linked in a 'Category' widget. No visible author on /recipe/ pages (2 blog posts outside /recipe/ show an author and have no recipe card). 'Serves N' printed in the method on 6 of 144 pages. No times, credit, source or book.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-5a5ee25"
+  ],
+  "rows": "div.elementor-widget-container",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Z][A-Za-z ,&/-]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-text-editor:not(.elementor-element-5a5ee25):not(:-soup-contains('Category'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ],
+   "strip": "\\s+-\\s+Red Apple Nutrition$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-15c09f6 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-15c09f6 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-text-editor p:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.elementor-widget-text-editor:-soup-contains('Category') a"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

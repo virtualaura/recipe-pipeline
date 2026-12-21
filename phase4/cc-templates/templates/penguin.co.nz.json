@@ -1,0 +1,50 @@
+{
+ "domain": "penguin.co.nz",
+ "version": 1,
+ "notes": "Penguin NZ article pages, no JSON-LD. Recipe body is free HTML in div.content div.component__container. Layouts: h2 INGREDIENTS / h2 METHOD with ul lists and p>strong sub-headings; h3 group headings with br-split p ingredient blocks and h3 Method; p blocks with a strong 'For the ...:' first line. Listing pages /recipes and /books have no rows.",
+ "ingredients": {
+  "scope": [
+   "div.content div.component__container"
+  ],
+  "rows": "ul:not(h2:-soup-contains('METHOD') ~ ul):not(h2:-soup-contains('Method') ~ ul):not(h3:-soup-contains('Method') ~ ul):not(h3:-soup-contains('METHOD') ~ ul) > li, h3:not(:-soup-contains('Method')):not(:-soup-contains('METHOD')) + p:has(br), h2:-soup-contains('INGREDIENTS') ~ p:not(h2:-soup-contains('METHOD') ~ p):not(:has(+ ul)), h2:-soup-contains('Ingredients') ~ p:not(h2:-soup-contains('Method') ~ p):not(:has(+ ul)), h3:-soup-contains('INGREDIENTS') ~ p:not(h3:-soup-contains('METHOD') ~ p):not(:has(+ ul)), h3:-soup-contains('Ingredients') ~ p:not(h3:-soup-contains('Method') ~ p):not(:has(+ ul)), h3:has(+ h3), h3 + h3, table:not(h3:-soup-contains('METHOD') ~ table):not(h2:-soup-contains('METHOD') ~ table):not(:-soup-contains('ENERGY')) td",
+  "headings": "p:has(> strong):has(+ ul), h3:not(:-soup-contains('Method')):not(:-soup-contains('METHOD')):not(:-soup-contains('INGREDIENTS')):not(:-soup-contains('Ingredients')):not(:has(+ h3)):not(h3 + h3)",
+  "skip": "^\\s*(?i:serves|makes|total time|prep(?:aration)? time|cook(?:ing)? time|ingredients|method)\\b|^\\s*\\d+\\s*mins?,\\s*serves\\b|^.{250,}$",
+  "split_br": true,
+  "heading_regex": "^((?:For|To) (?:the )?[^:]{2,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.content div.component__container ol",
+   "div.content div.component__container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a.banner__article-attribution-link"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.content p:has(> strong:-soup-contains('SERVES'))",
+    "div.content p:has(> strong:-soup-contains('Serves'))",
+    "div.content h3:-soup-contains('Serves')",
+    "div.content h3:-soup-contains('serves')"
+   ],
+   "drop": "^.{60,}$",
+   "strip": "^.*?(?i:serves)\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

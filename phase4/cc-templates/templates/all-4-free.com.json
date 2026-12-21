@@ -1,0 +1,58 @@
+{
+ "domain": "all-4-free.com",
+ "version": 1,
+ "notes": "Hand-coded table layout, no JSON-LD, no img tag on 55 of 55 pages. Ingredients are <br>-separated lines in a blockquote after h4 'Ingredients:'; multi-part recipes use one h4 'Ingredients (part):' + blockquote per part (nachos). Directions are a numbered table. Author is h3 'Submitted by: NAME'. One h2 'Serves|Servings|Makes|Yield: X  Est. Time: Y  Difficulty: Z' on 55 of 55 pages; servings kept as printed ('as required' on tortilla-chips), time 'varies' dropped.",
+ "ingredients": {
+  "scope": [
+   "td[bgcolor='white']:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h4:-soup-contains('Ingredients') + blockquote p",
+  "headings": "h4:-soup-contains('Ingredients (')",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "td[bgcolor='white'] > table"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "\\s+RECIPE$"
+  },
+  "author_name": {
+   "css": [
+    "h3:-soup-contains('Submitted by')"
+   ],
+   "strip": "^\\s*Submitted by:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "h2:-soup-contains('Est. Time')"
+   ],
+   "strip": "^.*?(?:Serves|Servings|Makes|Yield)\\s*:\\s*|\\s+Est\\..*$",
+   "drop": "Est\\."
+  },
+  "total_time": {
+   "css": [
+    "h2:-soup-contains('Est. Time')"
+   ],
+   "strip": "^.*?Est\\.\\s*Time\\s*:\\s*|\\s+Difficulty.*$",
+   "drop": "^\\D*$"
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

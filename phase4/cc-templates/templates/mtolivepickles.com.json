@@ -1,0 +1,87 @@
+{
+ "domain": "mtolivepickles.com",
+ "version": 1,
+ "notes": "165 of 183 pages are /recipe-items/ recipe pages with div.card-body holding h2 Ingredients, a <br>-separated p, h2 Instructions and an ol; 18 product pages have no card-body. Cuisine links are hidden (display:none) and list every cuisine, so recipe_cuisine is not taken. Times are bare minutes in p.prep-time/p.cook-time; servings in p.no-margin 'Servings:'. No visible author.",
+ "ingredients": {
+  "scope": [
+   "article.recipe_items div.card-body:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ :is(p, ul):not(h2:-soup-contains('Instructions') ~ *)",
+  "split_br": true,
+  "heading_regex": "^(?:-{2,}\\s*)?([A-Za-z][^\\d:]{1,40}?)(?:\\s*-{2,}|\\s*:)$"
+ },
+ "method": {
+  "css": [
+   "article.recipe_items div.card-body > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe_items h1.text-center"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article.recipe_items div.col-md-6 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.recipe_items div.col-md-6 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "article.recipe_items p:-soup-contains-own('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by:?\\s*|\\s+(?:www\\.|https?://|Instagram).*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "article.recipe_items p:not(.wp-block-paragraph):is(:-soup-contains-own('Recipe courtesy of'), :-soup-contains-own('recipe was created by'))",
+    "article.recipe_items p:is(:-soup-contains-own('Recipe courtesy of'), :-soup-contains-own('recipe was created by'))"
+   ],
+   "strip": "^.*?(?:Recipe courtesy of|recipe was created by)\\s*|[!.]?\\s*(?:https?://|www\\.).*$|[!.]\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe_items div.card-body p.no-margin:has(> strong:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe_items p.prep-time > span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe_items p.cook-time > span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "article.recipe_items div.card-body p.no-margin:has(> strong:-soup-contains('Ready in'))"
+   ],
+   "strip": "^Ready in:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "article.recipe_items div.card-body p.no-margin:has(> strong:-soup-contains('Course')) span.comma-list"
+   ],
+   "many": true
+  }
+ }
+}

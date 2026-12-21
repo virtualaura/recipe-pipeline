@@ -1,0 +1,65 @@
+{
+ "domain": "kanziapple.com",
+ "version": 1,
+ "notes": "Avada (fusion builder) portfolio pages, australia.kanziapple.com, 84 pages, no JSON-LD. Ingredients are li.fusion-li-item rows in ul.fusion-checklist inside the column whose fusion-title is INGREDIENTS; group headings are extra fusion-title blocks in that column (classic apple pie, muffins, scrolls, gin fiz) or checklist items ending in a colon (pork tacos). Serves/Makes/Prep/Cooking items are a separate checklist outside that column; servings on 19 of 84 pages. No visible author: rel=author links (karen) are all inside rich-snippet-hidden spans on 84 of 84 pages. No photo credit text found on 84 of 84 pages ('Photo by', 'Photography' count 0). Image from og:image on 84 of 84.",
+ "ingredients": {
+  "scope": [
+   "div.fusion-column-wrapper:has(> div.fusion-title:-soup-contains('INGREDIENTS'))"
+  ],
+  "rows": "ul.fusion-checklist li.fusion-li-item",
+  "headings": "div.fusion-title:not(:-soup-contains('INGREDIENTS'))",
+  "heading_regex": "^([^\\d:][^:]{1,50}):$"
+ },
+ "method": {
+  "css": [
+   "div.fusion-column-wrapper:has(> div.fusion-title:-soup-contains('INSTRUCTIONS'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "li.fusion-li-item:-soup-contains('Serves')",
+    "li.fusion-li-item:-soup-contains('Makes')"
+   ],
+   "strip": "^(?:Serves|Makes)\\s*:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "li.fusion-li-item:-soup-contains('Prep'):not(:-soup-contains('Prep/cook'))"
+   ],
+   "strip": "^Prep(?:aration)?(?: time)?\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "li.fusion-li-item:-soup-contains('Cook'):not(:-soup-contains('Prep'))"
+   ],
+   "strip": "^Cook(?:ing)?(?: time)?\\s*:?\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.fusion-li-item:-soup-contains('Prep/cook')",
+    "li.fusion-li-item:-soup-contains('Total')"
+   ],
+   "strip": "^(?:Prep/cook|Total)(?: time)?\\s*:?\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

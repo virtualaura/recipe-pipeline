@@ -1,0 +1,66 @@
+{
+ "domain": "supervalu.ie",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD on 2890 pages; 19 pages have no ingredient list. Each div.ingredient-group holds one group; on 1034 pages a group opens with an unclosed h3.h5 whose heading is a bare text node and which swallows the group's li rows in the parse, so rows are taken as source lines and re-joined: a line starting with a digit starts a row (span.quantity is never empty), other lines are appended; heading_regex tags common heading forms (For/To/Optional/From, ALL CAPS, trailing colon, Toppings/Filling...), other headings ('Avocado Salsa', 'Pastry Cream / Créme Patissiere') end up appended to the previous row. 27 pages have an empty /image/ placeholder instead of a photo. No photo credit on any page (count of Photograph/Photo:/credit markers 0 of 2890).",
+ "ingredients": {
+  "scope": [
+   "div.container.ingredients"
+  ],
+  "rows": "div.ingredient-group",
+  "split_br": true,
+  "heading_regex": "^(?=.*:$|(?:For|FOR|To|TO|Optional|OPTIONAL|From) |[A-Z]{2,}(?: [A-Z&'-]+)+$|(?:[A-Z]\\w* )*(?:Toppings?|Filling|Frosting|Marinade|Garnish|Batter|Ganache|Coating|Decorations?)$)([^\\d,].*?):?$",
+  "continuation": "^(?![\\d½¼¾⅓⅔⅛]).+"
+ },
+ "method": {
+  "css": [
+   "div.container.method",
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.container.recipe-overview h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-overview span.byline span.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-overview div.details span.serves"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-overview span.preptime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-overview span.cooktime"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-overview div.image img[itemprop=image]",
+    "div.recipe-overview div.image img.desktop"
+   ],
+   "take": "img",
+   "drop": "/(image|thumbnail/\\d+x\\d+)/?$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-overview div.image img.desktop"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

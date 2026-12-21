@@ -1,0 +1,54 @@
+{
+ "domain": "litehousefoods.com",
+ "version": 1,
+ "notes": "130 pages: 79 recipe pages, 48 product pages (h1.single-product-title), 3 other pages; non-recipe pages give no rows on try. Two recipe title layouts: h1 in div.recipe-meta-wrap or in div.recipe-title-wrap. Ingredients are li in div.ingredient-wrap; group headings are span.subsection and div.extra-ingredients (To Serve, For Topping), whose rows are li without class ingredient. Author, total time and Serves sit in div.recipe-meta.inner-pad children 2, 4 and the Serves child, 79 of 79. No image credit marker ('Photo by', 'Photo:') on 130 of 130 pages.",
+ "ingredients": {
+  "scope": [
+   "section#recipe-wrap div.ingredient-wrap",
+   "div.ingredient-wrap"
+  ],
+  "rows": "li",
+  "headings": "span.subsection, div.extra-ingredients"
+ },
+ "method": {
+  "css": [
+   "section#recipe-wrap [class*='direction']",
+   "[class*='direction-wrap']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-meta-wrap h1",
+    "div.recipe-title-wrap h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta.inner-pad > :nth-child(2)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta.inner-pad > :-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-meta.inner-pad > :nth-child(4)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section#recipe-wrap img:not([src$='.svg'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

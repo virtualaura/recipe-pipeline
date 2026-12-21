@@ -1,0 +1,63 @@
+{
+ "domain": "jarlsberg.com",
+ "version": 1,
+ "notes": "Enonic-style TINE site, no JSON-LD, RDFa meta tags. 92 English pages, all with ul.ingredient-list. One ul per ingredient section, each with an h4 heading inside the ul where the page has sections. Hero photo is a CSS background; same image in meta[property='image'] (3 of 3 pages compared). No author, image credit, source or book markers on 92 of 92 pages by tool.py count. Chimichurri sub-recipe lines sit in the method on 4 pages (beef quesadilla copies) and are taken as rows. Some pages repeat the list in US measures inside the method; those are not taken.",
+ "ingredients": {
+  "scope": [
+   "div.crow.up:has(ul.ingredient-list)"
+  ],
+  "rows": "ul.ingredient-list li, div[property='recipeInstructions'] > h3:-soup-contains('Chimichurri:') ~ p:not(h4:-soup-contains('Instructions') ~ p)",
+  "headings": "ul.ingredient-list h4, div[property='recipeInstructions'] > h3:-soup-contains('Chimichurri:')"
+ },
+ "method": {
+  "css": [
+   "div[property='recipeInstructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.mod-topimage h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.yields"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.label:has(meta[property='prepTime'])"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.label:has(meta[property='cookTime'])"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.label:has(meta[property='totalTime'])"
+   ],
+   "strip": "^[^:]*:\\s*"
+  }
+ }
+}

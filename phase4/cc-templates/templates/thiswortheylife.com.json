@@ -1,0 +1,83 @@
+{
+ "domain": "thiswortheylife.com",
+ "version": 1,
+ "notes": "thiswortheylife.com: Genesis theme, WPRM card (template 'worthey') on 136 of 178 pages; 38 older posts have no card and list ingredients as plain ul in div.entry-content (fallback scope, excluding lists after 'serve with'/'recipe ideas'/'Find more'/'Check out' text); 4 roundup pages have no ul and give no rows. WPRM ingredient rows sometimes carry headings as text ('Filling:'), tagged by heading_regex. Author: card .wprm-recipe-author ('This Worthey Life') plus byline span.entry-author-name, both captured. Image: card image, else first uploads img in entry-content (174 of 174 filled). Servings on 66 of 174. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul:not(:is(h2,h3,h4,p):is(:-soup-contains('serve with'),:-soup-contains('ecipe ideas'),:-soup-contains('elated'),:-soup-contains('More '),:-soup-contains('ore recipes'),:-soup-contains('Find more'),:-soup-contains('Check out')) + ul) > li:not(.wprm-recipe-ingredient)",
+  "headings": ".wprm-recipe-group-name",
+  "heading_regex": "^([A-Z][A-Za-z &]{1,30}):$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author, span.entry-author-name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

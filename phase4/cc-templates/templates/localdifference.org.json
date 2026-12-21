@@ -1,0 +1,107 @@
+{
+ "domain": "localdifference.org",
+ "version": 1,
+ "notes": "WordPress posts in free-form block markup. 88 pages: 8 have a Create card (div.mv-create-ingredients), 73 plain ul lists under headings in div.entry-content, 5 have no ul (paragraph rows, br rows, ol rows, one strong line), 2 have no recipe (your-holiday-meal-plan-delivered, big-o-smokehouse-maple-salmon-fillets). h1 text is stored with a lower-case a in saved HTML, so recipe_name reads og:title. Lists after further-reading, farm-market and directions headings are skipped.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "ul li, div.entry-content:not(:has(ul)) ol:is(h4:-soup-contains('Salad') + ol, h4:-soup-contains('Vinaigrette') + ol) li, div.entry-content:not(:has(ul)) :is(h3,h4):is(:-soup-contains('INGREDIENTS'), :-soup-contains('Ingredients')) ~ p:not(:is(h3,h4):is(:-soup-contains('DIRECTIONS'), :-soup-contains('Directions')) ~ p), div.entry-content:not(:has(ul)) p strong:-soup-contains('Ingredients:')",
+  "headings": ":is(h2,h3,h4,h5,h6), p:has(+ ul):not(:has(em))",
+  "skip_groups": "(?i)^(further reading|directions?|instructions?|method|process|preparation|looking for the best)\\b",
+  "split_br": true,
+  "row_strip": "^(?:-\\s*|Ingredients:\\s*)"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "div.entry-content :is(p, ol):not(footer *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content > p:last-of-type"
+   ],
+   "drop": "^(?-i:(?!(?:[A-Z][A-Z.’'-]+(?: (?:&|[A-Z][A-Z.’'-]+))+)(?:,|$)|(?:[A-Z][a-z’'-]+ ){1,3}is (?:the|a|an)\\b|[A-Z][a-z’'-]+(?: [A-Z][a-z’'-]+){1,2}$)).*$",
+   "strip": ",.*$|\\s+is\\s+(?:the|a|an)\\b.*$"
+  },
+  "servings": {
+   "css": [
+    ".mv-create-yield",
+    "div.entry-content p:-soup-contains('Serves ')"
+   ],
+   "strip": "^(?:Yield:|Serves)\\s*(?:about\\s+)?|\\.\\s*$",
+   "drop": ".{40,}"
+  },
+  "prep_time": {
+   "css": [
+    ".mv-create-time-prep"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".mv-create-time-active"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "additional_time": {
+   "css": [
+    ".mv-create-time-additional"
+   ],
+   "strip": "^Additional Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".mv-create-time-total"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    ".mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content figcaption:-soup-contains('Photo Credit')"
+   ],
+   "strip": "^.*?Photo Credit\\s*[–-]\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:is(:-soup-contains('This recipe was provided by'), :-soup-contains('Recipe courtesy of'), :-soup-contains('This recipe is from'), :-soup-contains('This recipe is originally from'))"
+   ],
+   "strip": "^.*?(?:provided by|courtesy of|recipe is from|originally from)\\s+(?:the\\s+)?‘?|’?\\.?\\s*$",
+   "many": true
+  }
+ }
+}

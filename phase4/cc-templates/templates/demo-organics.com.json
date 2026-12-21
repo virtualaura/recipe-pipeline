@@ -1,0 +1,60 @@
+{
+ "domain": "demo-organics.com",
+ "version": 1,
+ "notes": "MUI site, no JSON-LD. Ingredients are one p split by <br> under h3 'Ingredients' in div.mui-1serysv; method the same under h3 'Method'. Group headings are plain lines, some end with ':' or start with 'For the'. Stat blocks are h2 label + h5 value (Serves, Cooking Time, Season, Dietary). Recipe photo is img alt 'Image of <name>' (84 of 84). Byline 'Recipe by <a>Martin Hill</a>' on 83 of 84 pages; absent on stuffed-courgette-flowers. No image credit marker ('Photo' 0 of 84).",
+ "ingredients": {
+  "scope": [
+   "div:has(> span > h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:For the [^\\d:]{1,40})|(?:[A-Za-z][^\\d:]{1,40}(?=:)))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div:has(> span > h3:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "h2:-soup-contains('Serves') + h5"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "h2:-soup-contains('Cooking Time') + h5"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

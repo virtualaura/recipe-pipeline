@@ -1,0 +1,60 @@
+{
+ "domain": "emmentaler.ch",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD. Two ingredient layouts: portion calculator list (22 of 101 pages) and a text-editor block under element ba17508 (53 of 101), with br-separated lines or ul lists and bold paragraphs as group headings. 26 of 101 pages are listings or product pages with neither.",
+ "ingredients": {
+  "scope": [
+   "ul.emmentaler-portionenrechner--listcontainer--list",
+   "div.elementor-element-ba17508 div.elementor-text-editor"
+  ],
+  "rows": "li, p:not(:has(strong))",
+  "headings": "p:has(strong):not(:-soup-contains('Recipe by')):not(:-soup-contains('Ingredients for'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-3306952 div.elementor-text-editor"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.swiper-slide:not(.swiper-slide-duplicate) img.swiper-slide-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "emmentaler-aop-og"
+  },
+  "image_alt": {
+   "css": [
+    "div.swiper-slide:not(.swiper-slide-duplicate) img.swiper-slide-image"
+   ],
+   "take": "attr:alt",
+   "drop": "\\.(?:jpe?g|png|webp)$"
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-element-ba17508 p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s+|\\s+$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-cc07f31 h2.elementor-heading-title",
+    "div.elementor-element-ba17508 p:has(strong):-soup-contains('Ingredients for')"
+   ],
+   "strip": "^\\D*(?=\\d)"
+  },
+  "total_time": {
+   "css": [
+    "span.eaop-recipe-fields-time__value"
+   ]
+  }
+ }
+}

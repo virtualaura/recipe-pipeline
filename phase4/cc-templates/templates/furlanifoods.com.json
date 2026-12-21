@@ -1,0 +1,82 @@
+{
+ "domain": "furlanifoods.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 96 of 96 pages. 93 recipe pages under /recipes/ and 3 product-category listings with no rows. Ingredients are label.form-check-label inside div.lists. Multi-dish pages repeat div.top-common-section inside section#receipe-top, so each later section's h2 is a group heading. Author is a linked 'Recipe by' byline on 3 of 96 pages; no photo credit marker on 96 of 96 pages.",
+ "ingredients": {
+  "scope": [
+   "section#receipe-top"
+  ],
+  "rows": "div.lists label.form-check-label",
+  "headings": "div.top-common-section ~ div.top-common-section div.ctb-left h2"
+ },
+ "method": {
+  "css": [
+   "section#receipe-top div.direction-wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#receipe-top div.top-common-section div.ctb-left h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section#receipe-top div.ctb-right img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section#receipe-top div.ctb-right img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "section#receipe-top div.ctb-left p:-soup-contains('ecipe by') a"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section#receipe-top div.ingredients-wrap span.serve"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section#receipe-top p.text:-soup-contains('Prep Time')"
+   ],
+   "strip": "(?s)^.*?Prep Time:\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "section#receipe-top p.text:-soup-contains('Cook Time')"
+   ],
+   "strip": "(?s)^.*?Cook Time:\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "section#receipe-top p.text:-soup-contains('Total Time')"
+   ],
+   "strip": "(?s)^.*?Total Time:\\s*|\\s*\\|.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "section#receipe-top h3.skew-text"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

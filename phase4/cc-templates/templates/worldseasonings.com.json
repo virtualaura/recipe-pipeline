@@ -1,0 +1,61 @@
+{
+ "domain": "worldseasonings.com",
+ "version": 1,
+ "notes": "Shopify blog, 90 pages. 60 recipe pages have div.recipe-page with div.recipe-ingredients (one ul, no group headings on 60 of 60) and div.recipe-directions; 30 /blogs/recipes/tagged/ listing pages have neither and give no rows. No author byline: 'By World Seasonings' on 0 of 90 pages, author in JSON-LD only. No image credit: 'Photo by' and 'Photo credit' on 0 of 90 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-page div.recipe-ingredients"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.recipe-page div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-page h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-page img.featured"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-page img.featured"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta p:-soup-contains('Servings')"
+   ],
+   "strip": "^.*Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta p:-soup-contains('Prep')"
+   ],
+   "strip": "^.*Prep:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta p:-soup-contains('Cook')"
+   ],
+   "strip": "^.*Cook:\\s*|\\s*\\|.*$"
+  }
+ }
+}

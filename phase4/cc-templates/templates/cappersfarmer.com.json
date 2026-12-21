@@ -1,0 +1,64 @@
+{
+ "domain": "cappersfarmer.com",
+ "version": 1,
+ "notes": "Two layouts. Recipe card: div#ingredient_list with h2.recipe_header 'Ingredients' and ul > li rows (about 205 of 233 pages). Prose article: article#article_content with h3 'Ingredients:' then a direct-child ul (about 28 pages). No JSON-LD on 233 of 233 pages. Byline in div.flex-col.text-sm.text-gray-500 ('By X' / 'Reader Contribution by X'). Photo in div.mySlides slideshow or div.single_article_image_wrap.",
+ "ingredients": {
+  "scope": [
+   "div#ingredient_list",
+   "article#article_content"
+  ],
+  "rows": ":is(div#ingredient_list ul, article#article_content > ul) > li, article#article_content > p:has(br):-soup-contains('Ingredients')",
+  "split_br": true,
+  "heading_regex": "^(.*Ingredients.*?):?\\s*$",
+  "headings": "div#ingredient_list > p, div#ingredient_list > h3, div#ingredient_list > h4, div#ingredient_list ul > li > strong:only-child"
+ },
+ "method": {
+  "css": [
+   "h2.recipe_header:-soup-contains('Directions') ~ *",
+   "article#article_content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#article_content h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.flex-col.text-sm.text-gray-500 a",
+    "div#article_content span:-soup-contains-own('Contribution by') + *",
+    "div#article_content *:-soup-contains-own('By') + *"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div#article_content *:-soup-contains-own('Yields')"
+   ],
+   "strip": "^\\s*Yields:?\\s*|\\.\\s*$"
+  },
+  "image_credit": {
+   "css": [
+    "div#article_content *:-soup-contains-own('Photo by')"
+   ],
+   "strip": "^.*?Photo by\\s*|\\.\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.mySlides img",
+    "div.single_article_image_wrap img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.mySlides img",
+    "div.single_article_image_wrap img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

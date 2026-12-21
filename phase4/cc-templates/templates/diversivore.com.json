@@ -1,0 +1,105 @@
+{
+ "domain": "diversivore.com",
+ "version": 1,
+ "notes": "diversivore.com: WP Recipe Maker card on 88 of 97 stored pages; the other 9 are articles with no card and give no rows. Group headings .wprm-recipe-group-name on 44 of 88 card pages. Author: byline p.p-meta 'In Recipes by Sean'; .wprm-recipe-author on 0 of 97. No 'Photo by' or 'Photo credit' marker on 97 of 97. Source and book notices sit in .wprm-recipe-summary. Times need no strip: the template output is the short form ('1 hr 33 mins', '30 d'); a strip on the unit lost it.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.p-meta"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s+[A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4}.*$"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-prep_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-cook_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-custom_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-time:has(.wprm-recipe-total_time)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-summary:is(:-soup-contains('dapted from'), :-soup-contains('Reprinted with permission from'))"
+   ],
+   "strip": "^[\\s\\S]*?(?:[Aa]dapted from|Reprinted with permission from [\\s\\S]*?\\bby)\\s+|'s version[\\s\\S]*$|\\s*\\([\\s\\S]*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".wprm-recipe-summary:-soup-contains('Reprinted with permission from')"
+   ],
+   "strip": "^[\\s\\S]*?Reprinted with permission from\\s+|\\s+by\\s[\\s\\S]*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

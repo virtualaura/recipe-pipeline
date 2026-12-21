@@ -1,0 +1,78 @@
+{
+ "domain": "ivys-reserve.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD, 65 of 65 pages are recipes. Ingredients are the div.rich-text after h2 'Ingredients': ul li rows with p group headings on 56 pages; p lines only (no ul) on 9 pages, where 'For the ...' lines are headings. Empty zero-width-joiner p/li rows skipped. Serves/Makes and Time lines are p in the intro rich-text (servings on 38 of 65). No author, no photo credit on any page. Recipe photo is the img in div.content-column outside the 'Try it with' product links (65 of 65).",
+ "ingredients": {
+  "scope": [
+   "div.content-column > h2:-soup-contains('Ingredients') + div.rich-text"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(+ ul)",
+  "skip": "^[\\s\\u200d\\u00a0]*$",
+  "heading_regex": "^((?:For|To) (?:the )?[^:]{2,40}?):?$"
+ },
+ "method": {
+  "css": [
+   "div.content-column > h2:-soup-contains('Ingredients') + div.rich-text ~ div.rich-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.content-column > h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.content-column img:not(.try-it-with-image)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.content-column img:not(.try-it-with-image)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rich-text > p:-soup-contains('Serves'), div.rich-text > p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?(?:Serves|Makes)\\s*:?\\s*",
+   "drop": ".{40,}",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.rich-text > p:-soup-contains('Time:'):not(:-soup-contains('ooking')):not(:-soup-contains('rep'))",
+    "div.rich-text > p:-soup-contains('Total time')"
+   ],
+   "strip": "^.*?[Tt]ime\\s*:?\\s*",
+   "drop": ".{50,}"
+  },
+  "cook_time": {
+   "css": [
+    "div.rich-text > p:-soup-contains('ooking time'), div.rich-text > p:-soup-contains('Cook time')"
+   ],
+   "strip": "^.*?[Tt]ime\\s*:?\\s*",
+   "drop": ".{50,}"
+  },
+  "prep_time": {
+   "css": [
+    "div.rich-text > p:-soup-contains('rep time'), div.rich-text > p:-soup-contains('reparation time')"
+   ],
+   "strip": "^.*?[Tt]ime\\s*:?\\s*",
+   "drop": ".{50,}"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

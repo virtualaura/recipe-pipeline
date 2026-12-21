@@ -1,0 +1,73 @@
+{
+ "domain": "portsidecuisine.com",
+ "version": 1,
+ "notes": "Recipe pages are /recipe-items/ with div#recipe-tabs holding li[itemprop=ingredients] rows (32 of 50 sampled pages). Group headings are upper-case rows ending in a colon ('COMPOUND BUTTER:', 'SHRIMP TOPPING:'), kept as tagged rows. 14 sampled pages are blog posts (div.post.type-post) with no recipe card; 4 are recipe-v2/v3 demo pages; both give no rows. No JSON-LD. Author is span.author.vcard in div.post-meta ('The Yacht Chef'). Servings li.servings on 32 of 32 recipe pages. Prep/Cook time in ul.recipe-info-single-big on some pages. The post-meta link to /cuisine/ holds a site taxonomy (Italian, Alchohol), taken as recipe_category. No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-tabs"
+  ],
+  "rows": "[itemprop=ingredients]",
+  "heading_regex": "^([A-Z][A-Z0-9 &'’,/-]+):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#recipe-tabs [itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-meta span.author.vcard",
+    "span.author.vcard"
+   ],
+   "strip": "\\s*\\|\\s*$"
+  },
+  "servings": {
+   "css": [
+    "#recipe-tabs li.servings"
+   ],
+   "strip": "^Servings\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-info-single-big li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-info-single-big li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time\\s*:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.post-meta a[href*='/cuisine/']"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.single-img-box.photo img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-img-box.photo img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

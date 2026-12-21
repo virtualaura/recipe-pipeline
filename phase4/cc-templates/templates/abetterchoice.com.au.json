@@ -1,0 +1,87 @@
+{
+ "domain": "abetterchoice.com.au",
+ "version": 1,
+ "notes": "WordPress theme pvtl, no JSON-LD on 150 of 150 pages. Ingredients are li items of one ul.ingredients-list in div.recipe-ingredients; group headings are plain li items, either all caps (WHIPPED RICOTTA BASE, FOR THE SPONGE) or a short line ending in a colon (Nahm Jim:, For the pear treacle:). Details block div.recipe-details carries Prep/Cook labels, an unlabeled clock time, and div.detail[title=Serves] (absent on 18 of 149 recipe pages). Author is the byline 'by NAME'; some bylines are Cloudflare-obfuscated emails, saved as '[email protected]', dropped. Source is a 'Recipe provided/supplied/created by X' paragraph in div.recipe-text. No photo credit shown. The /recipes/ archive page has no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients ul.ingredients-list"
+  ],
+  "rows": "li",
+  "heading_regex": "^(?=[A-Z0-9 &,'()/-]+:?$|[^\\d:]{3,40}:$)([^:]*[^:\\s]):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.banner-title"
+   ],
+   "strip": "\\s+-\\s+A better choice!$"
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-content div.byline.author"
+   ],
+   "strip": "^by\\s+",
+   "drop": "email.protected"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content div.recipe-details div.detail[title='Serves']"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-content div.recipe-details div.detail:-soup-contains('Prep')"
+   ],
+   "strip": "^Prep(?: Time)?:\\s*|[.,]?\\s*Cook(?:ing| Time)?:.*$|\\.$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-content div.recipe-details div.detail:-soup-contains('Cook')"
+   ],
+   "strip": "^.*?Cook(?:ing| Time)?:\\s*|\\.$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-content div.recipe-details div.detail:has(i.fa-clock):not(:-soup-contains('Prep')):not(:-soup-contains('Cook'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-content ul.recipe-categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-content div.recipe-text p:is(:-soup-contains('Recipe provided by'), :-soup-contains('Recipe supplied by'), :-soup-contains('Recipe created by'), :-soup-contains('Recipe by'))"
+   ],
+   "take": "tight",
+   "strip": "^.*?Recipe (?:provided |supplied |created )?by\\s+|\\s*\\(.*$|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

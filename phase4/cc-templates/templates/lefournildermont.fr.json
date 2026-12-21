@@ -1,0 +1,71 @@
+{
+ "domain": "lefournildermont.fr",
+ "version": 1,
+ "notes": "WordPress/GenerateBlocks posts with a custom recipe card on 104 of 109 pages: h2 Ingrédients, div.nb-ingredient servings widget (no number in saved HTML, JS-filled), div.liste-ingredient of div.ingredient rows, then h2 Ustensiles with a second div.liste-ingredient (equipment, excluded), then h3 Étape steps. 5 pages are articles without a card (no rows). No times, cuisine or source on the card. Author from the vcard author box (Ermont). Hero photo is the first img[data-media-id] in the article.",
+ "ingredients": {
+  "scope": [
+   "div.liste-ingredient:not(h2:-soup-contains('Ustensiles') ~ *)"
+  ],
+  "rows": "div.ingredient"
+ },
+ "method": {
+  "css": [
+   "h3:-soup-contains('tape') ~ p:not(h3:-soup-contains('tape') ~ h2 ~ p), h3:-soup-contains('tape') ~ ul:not(h3:-soup-contains('tape') ~ h2 ~ ul) li, h3:-soup-contains('tape') ~ ol:not(h3:-soup-contains('tape') ~ h2 ~ ol) li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article > div > img[data-media-id]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "article > div > img[data-media-id]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "section.vcard.author [itemprop=name]",
+    "section.vcard.author .fn"
+   ]
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

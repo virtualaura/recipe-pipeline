@@ -1,0 +1,50 @@
+{
+ "domain": "cannabis-specialists.org",
+ "version": 1,
+ "notes": "WordPress (Themify) blog mirror of Soup's On with Schallock; 121 pages, no JSON-LD, no recipe plugin. Recipe is plain p paragraphs inside div.entry-content after an h4/h6 heading containing 'Ingredients' (110 h4, 2 h6, 6 'X Ingredients' h4 section headings of 121). Steps are numbered p paragraphs, after a Directions h4 or directly after the ingredients. Featured image figure.post-image on 3 of 121 pages; other pages only have step photos inside the post. No author byline; the h1 carries the blog name 'Soup's On with Schallock'.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h3,h4,h5,h6):-soup-contains('Ingredients') ~ p:not(:has(img)), div.entry-content:not(:has(> :is(h3,h4,h5,h6):-soup-contains('Ingredients'))) > p:not(:has(img))",
+  "headings": ":is(h2,h3,h4,h5,h6)",
+  "skip_groups": "(?i)Directions|Instructions|Tools|Equipment|Method|Notes|Nutrition",
+  "skip": "^\\s*(?:\\d+\\s*[.)]\\s|Step\\s+\\d|Kitchen Tip|\\*|Note\\b)|^(?![\\d½¼¾⅓⅔⅛⅜⅝⅞]).{140,}$|^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p:has(strong)",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s+[–-]\\s+Soup's On with Schallock$"
+  },
+  "author_name": {
+   "css": [
+    "h1.entry-title:-soup-contains('Schallock')"
+   ],
+   "strip": "^.*\\s[–-]\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.post-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

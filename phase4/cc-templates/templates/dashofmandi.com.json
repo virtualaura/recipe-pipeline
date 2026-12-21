@@ -1,0 +1,96 @@
+{
+ "domain": "dashofmandi.com",
+ "version": 1,
+ "notes": "Two recipe cards. Tasty Recipes (div.tasty-recipes) on 146 of 154 pages: ingredients are free-text p elements inside div.tasty-recipes-ingredients, either one p per line or one p split by br; group names are p > span > strong inside the same p, so they stay as rows (not tagged). WP Recipe Maker on 7 pages (li.wprm-recipe-ingredient). 1 page has a WPRM marker without a card (no rows). No image credit on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients",
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "p, li:not(.wprm-recipe-ingredient), span.wprm-recipe-ingredient-name",
+  "prefix": "span.wprm-recipe-ingredient-amount, span.wprm-recipe-ingredient-unit",
+  "headings": "h4, .wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^([A-Z][^:\\d]{2,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div.wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.tasty-recipes-title",
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a.tasty-recipes-author-name",
+    "span.tasty-recipes-author-name",
+    "span.wprm-recipe-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.tasty-recipes-yield",
+    "span.wprm-recipe-servings"
+   ],
+   "strip": "\\s*\\d+\\s*x\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "span.tasty-recipes-prep-time",
+    "span.wprm-recipe-prep_time-container"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span.tasty-recipes-cook-time",
+    "span.wprm-recipe-cook_time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span.tasty-recipes-total-time",
+    "span.wprm-recipe-total_time-container"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.tasty-recipes-category",
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.tasty-recipes-cuisine",
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.tasty-recipes-image img",
+    "div.wprm-recipe-image img",
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.tasty-recipes-image img",
+    "div.wprm-recipe-image img",
+    "div.entry-content figure.wp-block-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "domain": "lovethiscookbook.com",
+ "version": 1,
+ "notes": "WP Recipe Maker on 152 of 152 pages. Recipe card author span on 6 of 18 probed pages; card summary names the source book (\"Magnolia Volume 2\", \"Eat What You Want - Gaby Dalkin\", \"by Elizabeth Karmel - Steak and Cake\") on 8 of 18 (66 of 152 pages have a summary). Group headings h4 on 71 of 152 pages. Card image on 148 of 152; the other 4 have neither card image nor og:image, only site logos. No image credit on probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": "h4.wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "div.wprm-recipe-summary:-soup-contains(' - ')"
+   ],
+   "strip": "^by\\s+|\\s+-\\s+.*$|^(?!by\\s).*?\\s+-\\s+(?:by\\s+)?"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container span.wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container span.wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container span.wprm-recipe-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    "div.wprm-recipe-summary"
+   ],
+   "strip": "^by\\s+.*?\\s+-\\s+|\\s+-\\s+(?:by\\s+)?[^-]+$"
+  }
+ }
+}

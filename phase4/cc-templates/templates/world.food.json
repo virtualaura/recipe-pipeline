@@ -1,0 +1,74 @@
+{
+ "domain": "world.food",
+ "version": 3,
+ "notes": "Next.js, Tailwind. Ingredients: section with h2 'Ingredients', rows li span.text-ink (amount in strong). Servings/Prep/Cook/Total and the country appear in the print header div.meta ('Italy | Servings 8 | Prep Time: ...'); the country is taken as recipe_cuisine. No author or photo credit.",
+ "ingredients": {
+  "scope": [
+   "section:has(h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li span.text-ink",
+  "headings": "h3"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[src*='public.blob'][alt]",
+    "img[alt*='traditional dish']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.mt-4.flex.flex-wrap p.text-sm.text-sand a"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.meta:-soup-contains('Servings')"
+   ],
+   "strip": "^.*?Servings\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.meta:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.meta:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.meta:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time:\\s*|\\s*\\|.*$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.meta"
+   ],
+   "strip": "\\s*\\|.*$",
+   "many": true
+  }
+ }
+}

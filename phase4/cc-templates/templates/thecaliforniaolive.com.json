@@ -1,0 +1,51 @@
+{
+ "domain": "thecaliforniaolive.com",
+ "version": 1,
+ "notes": "Shopify blog. Most recipe pages carry a Recipe Kit card (div.rk_card): ingredients in div.rk_ingredients ul > li, group headings as non-li children of the ul, method in div.rk_directions, photo in div.rk_image img. Some older pages have no card: the recipe is free text in div.rte with ul > li ingredient lists and bold p headings. Two author lines: span.article__author ('by ...') and span.rk_author ('Author: ...'), sometimes different names. Servings and times are absent on nearly all pages.",
+ "ingredients": {
+  "scope": [
+   "div.rk_card div.rk_ingredients",
+   "div#shopify-section-article-template div.rte"
+  ],
+  "rows": "ul > li",
+  "headings": "ul > :not(li), :scope > p:has(strong):not(:has(img)), :scope > p:has(b):not(:has(img)), :scope > p:has(em):not(:has(img)), :scope > h2, :scope > h3, :scope > h4"
+ },
+ "method": {
+  "css": [
+   "div.rk_card div.rk_directions",
+   "div#shopify-section-article-template div.rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.rk_card h1.rk_heading",
+    "h1.article__title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.article__author, span.rk_author"
+   ],
+   "strip": "^\\s*(?:by|Author:)\\s*",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.rk_card div.rk_image img",
+    "div#shopify-section-article-template div.rte img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_card div.rk_image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

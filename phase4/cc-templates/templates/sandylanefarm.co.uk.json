@@ -1,0 +1,61 @@
+{
+ "domain": "sandylanefarm.co.uk",
+ "version": 1,
+ "notes": "No JSON-LD on 114 of 114 pages; MUI pages with free-text recipe bodies in div.MuiContainer-maxWidthXl. Ingredients are <br> lines of the paragraph holding a strong 'Ingredients' heading (79 pages wrap each line in em), or the next paragraph when the heading paragraph has no br (kofta-with-cauliflower-salad), or ul li after the heading (cime-di-rapa, baked-spaghetti-squash), or the paragraph after an h3 Ingredients (roasted-red-onion squash). Groups come from heading_regex lines ending in ':' (Pasta Ingredients:, Kofta Ingredients:); Method and Chef Notes groups are dropped. Intro title lines before the Ingredients heading can stay as rows (no group). Author 'Robin Popham' printed before 'Chef at Create Terroir' on about 53 pages; no author elsewhere. Servings from 'Serves N' on 61 pages. Hero image alt 'Image of ...' on 113 of 114. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.MuiContainer-maxWidthXl"
+  ],
+  "rows": "p:has(> strong:-soup-contains('ngredients')), p:has(> strong:-soup-contains('ngredients')):not(:has(br)) + p, :is(h2,h3,h4):-soup-contains('ngredients') + p, :is(p:has(> strong:-soup-contains('ngredients')), :is(h2,h3,h4):-soup-contains('ngredients')) ~ ul:not(:is(p,h2,h3,h4):-soup-contains('ethod') ~ ul) > li",
+  "split_br": true,
+  "heading_regex": "^(Ingredients|Method|[A-Z][^:.]{0,40}?(?=:$))\\s*:?$",
+  "skip": "^[:\\s]*$|^(?:Serves|Makes|Preparation time|Prep time|Cooking time|Cook time)\\b|^\\d+\\.\\s|^.{120,}$|^[A-Z][^.]{15,}\\.\\s+[A-Z].{15,}|^Chef at\\b|^Robin Popham$|^\\((?:adapted|recipe|from)|^Preheat|^(?:Serve|Sprinkle|Let your)\\b",
+  "skip_groups": "^(?:Method|Chef Notes|Notes|Serves|Makes|Prep|Preparation|Cook)",
+  "row_strip": "^[·•\\-]\\s*"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.MuiTypography-h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p > strong:has(+ br + em:-soup-contains('Chef at'))",
+    "p > strong:has(+ em:-soup-contains('Chef at'))",
+    "p em:-soup-contains('Robin Popham'):not(:-soup-contains('Chef'))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img[alt^='Image of']"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.MuiContainer-maxWidthXl p:is(:-soup-contains('dapted from'), :-soup-contains('ecipe by'), :-soup-contains('ecipe from'))"
+   ],
+   "strip": "^.*?(?:adapted from|recipe by|recipe from)\\s+(?:(?:an?|the)\\s+)?(?:recipe\\s+(?:from|by)\\s+)?|\\s*\\).*$|\\.\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "p strong:-soup-contains('Serves')",
+    "p em:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves\\s*:?\\s*",
+   "drop": "^[:\\s.…]*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

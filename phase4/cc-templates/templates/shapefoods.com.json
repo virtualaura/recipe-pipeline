@@ -1,0 +1,54 @@
+{
+ "domain": "shapefoods.com",
+ "version": 1,
+ "notes": "WordPress (bones theme), no JSON-LD on 60 of 60 pages. Recipe body in section.entry-content: strong 'What you need', one ul of ingredients, strong 'Make it', method paragraphs, optional 'Servings:' paragraph (9 of 60 pages). 2 of 60 pages (tzatziki, healthy-breakfast-smoothie-1) have no ul: the ingredients are br-separated lines in the 'What you need' paragraph. No recipe photo in the body on sampled pages; only logo, social icons and a site slider. No author, times, image credit shown.",
+ "ingredients": {
+  "scope": [
+   "section.entry-content"
+  ],
+  "rows": "ul li, p:-soup-contains('What you need')",
+  "split_br": true,
+  "skip": "^\\s*What you need\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.entry-content ol",
+   "section.entry-content p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.entry-content p:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

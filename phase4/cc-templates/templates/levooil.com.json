@@ -1,0 +1,74 @@
+{
+ "domain": "levooil.com",
+ "version": 1,
+ "notes": "Shopify blog with Recipe Kit cards (div.rk_card). Ingredients in div.rk_ingredients ul li, group headings h4.rk_group_heading inside the ul. Card meta in div.rk_column blocks labelled h2.rk_meta (Servings, Prep Time, Cook Time, Category, Author). Card photo in div.rk_header img. Article-only pages (no rk_card) give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.rk_card div.rk_ingredients"
+  ],
+  "rows": "li",
+  "headings": "h4.rk_group_heading"
+ },
+ "method": {
+  "css": [
+   "div.rk_card div.rk_directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.rk_card h1",
+    "div.rk_card .rk_heading",
+    "h1.h0"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rk_card div.rk_column:has(> h2.rk_meta:-soup-contains('Author'))"
+   ],
+   "strip": "^\\s*Author:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.rk_card div.rk_column:has(> h2.rk_meta:-soup-contains('Servings'))"
+   ],
+   "strip": "^\\s*Servings:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_card div.rk_column:has(> h2.rk_meta:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^\\s*Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_card div.rk_column:has(> h2.rk_meta:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^\\s*Cook Time:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_card div.rk_column:has(> h2.rk_meta:-soup-contains('Category'))"
+   ],
+   "strip": "^\\s*Category:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.rk_card div.rk_header img",
+    "div.article-banner img",
+    "div.prose img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_card div.rk_header img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

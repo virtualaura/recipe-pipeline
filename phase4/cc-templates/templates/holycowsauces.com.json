@@ -1,0 +1,79 @@
+{
+ "domain": "holycowsauces.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 50 of 50 pages. Ingredients in the div.rich-text-block right after h3.recipe-sub-head INGREDIENTS: one p per row, or one p split at br (masala-spiced-loaded-fries); 4 of 50 pages carry a 'From your Pantry / Store Cupboard' heading line. Prep/Cook/Total and Serves in the block after p.standfirst ('Serve 2' on katora-indian-poke-bowl). Photo is img.img-cover in div.recipe-banner-image on 50 of 50. No author, credit, source or book on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-text h3.recipe-sub-head:-soup-contains('NGREDIENTS') + div.rich-text-block",
+   "div.recipe-text h3.recipe-sub-head:-soup-contains('ngredients') + div.rich-text-block"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "skip": "^[\\s\\u200b-\\u200d\\u00a0]*$",
+  "heading_regex": "(?i)^((?:From (?:your|the) )?(?:Pantry|Store Cupboard)[^,\\d]{0,40}|For the [^,\\d]{1,40}):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-text h3.recipe-sub-head:-soup-contains('ethod') + div.rich-text-block",
+   "div.recipe-text h3.recipe-sub-head:-soup-contains('ETHOD') + div.rich-text-block"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-banner-image img.img-cover",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-text p.standfirst + div.rich-text-block:-soup-contains('Serve')"
+   ],
+   "strip": "^.*?(?=Serves?\\b)"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-text p.standfirst + div.rich-text-block:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-text p.standfirst + div.rich-text-block:-soup-contains('Cook:')"
+   ],
+   "strip": "^.*?Cook:\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-text p.standfirst + div.rich-text-block:-soup-contains('Total:')"
+   ],
+   "strip": "^.*?Total:\\s*|\\s*Serves?\\b.*$|\\s*\\|.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

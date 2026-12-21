@@ -1,0 +1,84 @@
+{
+ "domain": "recetasdesbieta.com",
+ "version": 1,
+ "notes": "recetasdesbieta.com: Spanish WordPress blog. 57 of 70 saved pages carry a WP Recipe Maker card (rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name; a group with a name and no li is one ingredient line, e.g. 'harina para espolvorear la mesa' on the pizza page). 5 of 70 are older posts without a card: an 'Ingredientes ...' paragraph followed by <p> blocks with <br>-separated rows (all-caps lines such as 'SALSA DE TOMATE' are group labels). 8 of 70 are category listings (/receta/...) or the alphabetical index, with no recipe. Images are lazy-loaded (src is an SVG placeholder; real URL in data-lazy-src). Author: span.entry-author a ('Receta de Svitlana Popivnyak') in the post header. No image credit on the page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content:has(> p:-soup-contains('Ingredientes'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, .wprm-recipe-ingredient-group:not(:has(li)) .wprm-recipe-group-name, div.entry-content > p:-soup-contains('Ingredientes') ~ p:has(br)",
+  "headings": ".wprm-recipe-ingredient-group:has(li) .wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^([A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜ ,]{2,}):?$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content ol li",
+   "div.entry-content > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img[data-lazy-src]",
+    "div.entry-content img[data-lazy-src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:data-lazy-src"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img[data-lazy-src]",
+    "div.entry-content img[data-lazy-src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

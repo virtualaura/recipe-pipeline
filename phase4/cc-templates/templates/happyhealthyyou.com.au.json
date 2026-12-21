@@ -1,0 +1,71 @@
+{
+ "domain": "happyhealthyyou.com.au",
+ "version": 1,
+ "notes": "Shopify blog, no JSON-LD. Ingredient names are one span in div.recipe-information-row--ingredients--titles split by <br>; amounts sit in a parallel values column and are not joined. Servings/prep/cook in div.recipe-information-row--info-item. Hero photo img in div.article-banner. No author shown on sampled pages. /products/ pages carry no recipe block.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-information-row--ingredients--titles"
+  ],
+  "rows": "span",
+  "split_br": true,
+  "heading_regex": "^(?:For the\\s+)?([A-Z][^,()]{0,30}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article-content div.prose"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.article-banner h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-information-row--info-item:has(h4:-soup-contains('Servings')) p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-information-row--info-item:has(h4:-soup-contains('Prep')) p"
+   ],
+   "drop": "^(?:N/?A|none|0+|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-information-row--info-item:has(h4:-soup-contains('Cook')) p"
+   ],
+   "drop": "^(?:N/?A|none|0+|-+)$"
+  },
+  "image_url": {
+   "css": [
+    "div.article-banner img",
+    "meta[property='og:image'][content*='/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-banner img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-course-types-row--tags-item"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

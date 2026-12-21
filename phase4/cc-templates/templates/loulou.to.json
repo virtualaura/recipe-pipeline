@@ -1,0 +1,69 @@
+{
+ "domain": "loulou.to",
+ "version": 1,
+ "notes": "WordPress blog with a custom block div.wp-block-loulou-downtown-recipe-card on 59 of 77 pages; the card has up to 4 parts (h4.sectN title, ul.ingredientsN list, div.stepsN), unused parts are empty. Card metadata div#ll-recipe-metadata holds servings, prepTime, cookTime, author, category; hidden nodes are empty. The other 18 pages are prose posts or attachment pages without a card.",
+ "ingredients": {
+  "scope": [
+   "div.wp-block-loulou-downtown-recipe-card"
+  ],
+  "rows": "ul[itemprop='recipe ingredient list'] > li",
+  "headings": "h4[itemprop='recipe title']:not(:empty)"
+ },
+ "method": {
+  "css": [
+   "div.wp-block-loulou-downtown-recipe-card div[itemprop^='recipe instructions']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wp-block-loulou-downtown-recipe-card > h2",
+    "h1"
+   ],
+   "strip": "^Food Friday\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div#ll-recipe-author:not(:empty)"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#ll-recipe-servings:not(:empty)"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div#ll-recipe-prepTime:not(:empty)"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div#ll-recipe-cookTime:not(:empty)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div#ll-recipe-category:not(:empty)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wp-block-loulou-downtown-recipe-card img#ll-recipe-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

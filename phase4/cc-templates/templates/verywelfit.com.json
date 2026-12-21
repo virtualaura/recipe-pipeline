@@ -1,0 +1,54 @@
+{
+ "domain": "verywelfit.com",
+ "version": 1,
+ "notes": "GeneratePress health/beauty blog, no recipe card and no JSON-LD on 66 of 66 pages. A few articles embed recipes in div.entry-content: a heading (h3/h4/p) reading 'Ingredients' followed by a ul, or (okra-seed page) a p 'Ingredients:' followed by one p per ingredient starting with an en dash. Other pages are articles with no ingredient list and give no rows.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4,h5,p):-soup-contains('Ingredients'):not(:-soup-contains('Key Ingredients')) + ul > li, p:-soup-contains('Ingredients:') ~ p:-soup-contains('–')",
+  "row_strip": "^\\s*[–-]\\s*",
+  "skip": "(?s)^\\W*[A-Z][^:]{3,40}:\\s.{80,}"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') + ul ~ ol",
+   "div.entry-content p:-soup-contains('Instructions:') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a[rel=author]"
+   ],
+   "strip": "\\s*\\([^)]*\\)\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

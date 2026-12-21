@@ -1,0 +1,69 @@
+{
+ "domain": "juthour.com",
+ "version": 1,
+ "notes": "Shopify blog (juthour.com/blogs/recipes), 69 pages, no JSON-LD, no recipe card except 1 page with WPRM-style spans in div.recipe-ingredients-main-heading. Ingredients are free-form inside div.rte[itemprop=articleBody]: ul li on most pages, p lines on some, leaf divs with bullet characters on 3 pages (strawberry cheesecake, chickpea curry, protein bagels), one table layout (vegan tomato cheesecake). Rows take every li/p/heading/leaf div in the article; colon lines and 'For the ...' lines are group headings; groups named Instructions/Method/Directions/Preparation/Steps/Tips/Notes/Assemble and verb sub-steps (Make/Prepare/Bake/Cook) are dropped, so method text after the ingredients is not captured. Intro paragraphs before 'Ingredients:' stay as untagged rows (no end marker for them). Servings/prep/cook times only in a small table on 14 of 69 pages. No author byline on 69 of 69 pages (no itemprop=author, no 'Posted by'/'Written by'); 'by X' appears only in titles. Footer '100% Money back guarantee' triggers amount_after on pages without a method heading.",
+ "ingredients": {
+  "scope": [
+   "div.rte[itemprop='articleBody']"
+  ],
+  "rows": "li, p, h2, h3, h4, h5, h6, div.recipe-ingredients-main-heading, div.recipe-instructions-main-heading, div:not(:has(div, p, li, ul, ol, table, h2, h3, h4)):not(li div, p div, div.recipe-ingredients-main-heading div)",
+  "split_br": true,
+  "heading_regex": "^[\\s•*]*((?:[A-Za-z][^:.!]{0,40}(?=:))|Ingredients|Instructions|Method|Directions|Preparation|Steps|For (?:the )?[^:.!]{1,40})\\s*:?\\s*$",
+  "row_strip": "^[*•\\-–]\\s*",
+  "skip": "^(?i:servings|prep time|cook time|total time|\\d+\\s*(?:people|minutes|mins?))$",
+  "skip_groups": "(?i)instruction|method|direction|preparation|steps|how to|assembl|tips?\\b|notes?\\b|storage|nutrition|^(?:make|prepare|bake|cook|the next day)\\b"
+ },
+ "method": {
+  "css": [
+   "div.rte[itemprop='articleBody']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.section-header h1"
+   ],
+   "strip": "^RECIPE:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.rte[itemprop='articleBody'] img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rte tr:-soup-contains('Servings') > td:last-child"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rte tr:-soup-contains('Prep Time') > td:last-child"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.rte tr:-soup-contains('Cook Time') > td:last-child"
+   ]
+  },
+  "image_credit": {
+   "css": [
+    "div.rte :is(p, span, em, div):-soup-contains('Photo by'):not(:has(p, div))"
+   ],
+   "strip": "^.*?Photo by\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.rte :is(p, span, em, div):is(:-soup-contains('Recipe courtesy of'), :-soup-contains('Recipe from')):not(:has(p, div))"
+   ],
+   "strip": "^.*?(?:Recipe courtesy of|Recipe from)\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  }
+ }
+}

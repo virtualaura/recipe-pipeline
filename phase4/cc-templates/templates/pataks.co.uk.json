@@ -1,0 +1,55 @@
+{
+ "domain": "pataks.co.uk",
+ "version": 1,
+ "notes": "116 pages, all with div.serving-size; the ingredient block appears twice (desktop and mobile copies), scope takes the desktop copy. Most pages list li rows; grouped pages either hold headings as elements beside the ul lists (tandoori-chicken-breast-with-mango-ginger-relish) or as bare text nodes between ul lists (madras-short-ribs-with-sweet-potato-dhal), the latter split by source lines; pages without li hold rows in p/div children (dum-biriyani) or br-separated text (vegetable-pakora). og:image is recipe_placeholder.jpg on 3 of 116 pages (dropped). Author printed only as 'Recipe by X' in the intro on 5 of 116 pages; no photo credit marker on 116 of 116.",
+ "ingredients": {
+  "scope": [
+   "[class*=desktop] div.recipe-instructions--ingredients div.recipe-instructions__list"
+  ],
+  "rows": "div.serving-size:has(> ul ~ ul):not(:has(> :not(ul))):not(:has(> ul > li:only-child)), div.serving-size:not(:has(> ul ~ ul):not(:has(> :not(ul))):not(:has(> ul > li:only-child))) li, div.serving-size:not(:has(li)):has(> p, > div) > *, div.serving-size:not(:has(li)):not(:has(> p, > div))",
+  "headings": "div.serving-size:has(li) > :not(ul)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "[class*=desktop] div.recipe-instructions--method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "recipe_placeholder"
+  },
+  "author_name": {
+   "css": [
+    "*:-soup-contains('Recipe by'):not(:has(*:-soup-contains('Recipe by')))"
+   ],
+   "strip": "^.*\\bRecipe by\\s+|\\s*[.!]?\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[class*=desktop] div.recipe-instructions__list > :not(div.serving-size)"
+   ],
+   "strip": "^Serves\\s+|\\s+people$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__meta"
+   ],
+   "strip": "^.*?(?:Mild|Medium|Hot)\\s+|\\s+Preparation.*$"
+  }
+ }
+}

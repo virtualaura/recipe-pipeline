@@ -1,0 +1,55 @@
+{
+ "domain": "fftfoodbank.org",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD, no recipe plugin. div.entry-content holds h3 'Ingredients', ul.wp-block-list rows, p group headings followed by a ul ('Garnishes, optional:', 'For the soup:'), h3 'Instructions', then p or ol method. Photo is the post featured image.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > ul > li",
+  "headings": "div.entry-content > p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ol > li",
+   "div.entry-content > h3 ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Serves')",
+    "div.entry-content > p:-soup-contains('Makes')",
+    "div.entry-content > p:-soup-contains('Porciones')",
+    "div.entry-content > p:-soup-contains('Rinde')"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

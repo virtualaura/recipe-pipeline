@@ -1,0 +1,93 @@
+{
+ "domain": "mybakingaddiction.com",
+ "version": 1,
+ "notes": "272 pages, three recipe layouts: WPRM card (135 pages; h4 group headings), old div#recipe card with div.ingredients p split at <br> or li rows and h4 headings (128 pages), free-form div.recipe with Ingredients/Directions paragraphs split at <br> (6 pages). 3 blogger-era pages print the recipe inline in post paragraphs with no card and give no rows. No image credit on 6 of 6 inspected pages. Author byline p.entry-author 'By Jamie' on all pages; WPRM cards print their own author.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div#recipe div.ingredients",
+   "div.recipe:not(#recipe)"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p, li",
+  "headings": "h4",
+  "split_br": true,
+  "skip": "^\\s*(?:\\[print_link\\]|\\d+\\.\\s.*|Ingredients:?|Directions:?|Notes?:?|\\*?\\s*Note:.*|Makes\\b.*|Yields?\\b.*|\\(.*\\))\\s*$",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div#recipe div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "p.entry-author"
+   ],
+   "strip": "^By\\s+"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span[itemprop='recipeYield']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.entry-content img[class*='wp-image']",
+    "div.entry-content > p img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content figure.wp-block-image img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-prep_time) span.wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-cook_time) span.wprm-recipe-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-custom_time) span.wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-block-container:has(span.wprm-recipe-total_time) span.wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "many": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "domain": "stonegateestate.co.uk",
+ "version": 1,
+ "notes": "Flatsome page builder, no JSON-LD, no h1 on sampled pages. Ingredients sit in div.col-inner under h2 INGREDIENTS, either one p per row or one p split at br. Group headings are plain p lines ('For the custard', 'For the fish:'). Method in div.col-inner under h2 METHOD. Name from og:title with the site prefix/suffix stripped. Times and servings share one div.text p line ('Prep time 10 minutes | Cook time 1 hour | Serves 4'), or a lone 'Serves 4' / 'Makes 8 – 10'. No author byline: 'Recipe by' on 0 of 126 pages. Gill Meller recipes name him in the og:title ('Gill Meller's ...'), kept as recipe_source.",
+ "ingredients": {
+  "scope": [
+   "div.col-inner:has(> h2:-soup-contains('NGREDIENTS'))",
+   "div.col-inner:has(> h2:-soup-contains('ngredients'))"
+  ],
+  "rows": "p, li",
+  "headings": "h3, h4",
+  "split_br": true,
+  "heading_regex": "^((?:For|To) (?:the )?[^,]{2,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.col-inner:has(> h2:-soup-contains('ETHOD'))",
+   "div.col-inner:has(> h2:-soup-contains('ethod'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "^Stonegate Estate\\s*\\|\\s*Organic eggs\\s*\\|\\s*|\\s*\\|\\s*Recipes?\\s*$|\\s*[|\\-–]\\s*Stonegate Estate.*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.text p:-soup-contains('Serves')",
+    "div.text p:-soup-contains('Makes')"
+   ],
+   "strip": "^.*?\\b(?:Serves|Makes)\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.text p:-soup-contains('Prep')"
+   ],
+   "strip": "^.*?\\bPrep(?:aration)? time\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.text p:-soup-contains('Cook time')",
+    "div.text p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^.*?\\bCook(?:ing)? time\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "meta[property='og:title'][content^='Gill Meller']"
+   ],
+   "take": "content",
+   "strip": "[’']s\\s.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

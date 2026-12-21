@@ -1,0 +1,72 @@
+{
+ "domain": "xoappliance.com",
+ "version": 1,
+ "notes": "73 saved pages: 70 recipe pages under /recipes/, 3 appliance pages (/appliance_type/) with no recipe. No JSON-LD on 73 of 73. Recipe title is split over two h1 in section#xo-recipes-header (name + subtitle); the container div joins them. Ingredients are li in the div.col whose label p reads Ingredients; group headings are p.xo-text-dark inside the same ul (whole-filet-mignon MARINADE). The visible recipe photo is the header section's CSS background (MastheadImage / RecipePg_Header per recipe); no img element carries it. Prep Time and Cook Time in h4 on 70 and 69 of 70 recipe pages, Serves on 68 of 70; no total time. No author, image credit, source or book on the page (Chef only in the site menu; one title names Chef David Burke).",
+ "ingredients": {
+  "scope": [
+   "div.col:has(> div > p.xo-text-red:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p.xo-text-dark:-soup-contains-own('Separate Recipe', 'separate recipe')",
+  "headings": "p.xo-text-dark:not(:-soup-contains-own('Separate Recipe', 'separate recipe'))"
+ },
+ "method": {
+  "css": [
+   "div.col:has(> div > p.xo-text-red:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section[id^='xo-recipes-head'] div.col-lg-5 > div"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section[id^='xo-recipes-head'][style*='url(']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "h4:-soup-contains('Prep Time') > span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "h4:-soup-contains('Cook Time') > span"
+   ]
+  },
+  "servings": {
+   "css": [
+    "h4:-soup-contains('Serves') > span"
+   ]
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

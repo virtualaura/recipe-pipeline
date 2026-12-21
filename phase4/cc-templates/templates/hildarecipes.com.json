@@ -1,0 +1,82 @@
+{
+ "domain": "hildarecipes.com",
+ "version": 1,
+ "notes": "Custom recipe card (div.recipe-overview) on 258 of 260 pages: ul.ingredients-list > li.ingredient-item rows, no group headings in the card (0 of 260 pages carry ingredient-heading/ingredient-group markup). A second list in the article narrative (li.ing-item, with 'Why this?' notes) is not the card list and is not used; on some pages it names frosting items the card omits. Times and servings in div.recipe-timing, category and cuisine in span.rc-tag, hero photo in figure.main-image, author link in div.recipe-meta. No image credit on 260 of 260 pages. 2 listing pages (/recipes/page-N/) have no card and give no rows.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredients-list"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "ol.instructions-list",
+   "[class*=instructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Total')) span.time-value"
+   ],
+   "drop": "^0+$"
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.rc-tag:-soup-contains('Category:')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.rc-tag:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  }
+ }
+}

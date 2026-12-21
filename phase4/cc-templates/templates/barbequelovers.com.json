@@ -1,0 +1,50 @@
+{
+ "domain": "barbequelovers.com",
+ "version": 1,
+ "notes": "WordPress (Extra theme), no recipe card and no JSON-LD on 50 of 50 pages. Ingredients sit in div.post-content.entry-content in four forms: contributor table rows (label td 'Ingredients:' then a td of dash lines split at br), ul > li lists, a paragraph 'Ingredients: ...' split at br, or a paragraph list after a bold 'Ingredients' label (sometimes with a center element between). Group headings are lines ending in ':' or starting 'For '. Byline a[rel=author] shows Dave on every page; contributor pages also print 'Submitted By' or 'Guest Author' names. Header photo div.post-thumbnail.header on 27 of 50 pages, og:image only on 5 more; 17 pages show no recipe photo. No servings, times or image credit on sampled pages. 1 of 50 pages (pork-shoulder-to-butt-and-bacon-unwrapped) is an article with no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "div.post-content.entry-content tr:has(> td:-soup-contains('Ingredients'))",
+   "div.post-content.entry-content"
+  ],
+  "rows": "td:not(:-soup-contains('Ingredients')), ul > li, p:-soup-contains('NGREDIENTS:'), p:-soup-contains('ngredients:'), p:has(> strong:-soup-contains('ngredients')), :is(p:has(> strong:-soup-contains('ngredients')), p:-soup-contains('ngredients:')) + p:has(br):not(:-soup-contains('irections')):not(:-soup-contains('nstructions')), :is(p:has(> strong:-soup-contains('ngredients')), p:-soup-contains('ngredients:')) + * + p:has(br):not(:-soup-contains('irections')):not(:-soup-contains('nstructions'))",
+  "split_br": true,
+  "heading_regex": "^(?:Ingredients:\\s+)?(For[A-Za-z][^:\\d]{1,40}?|[A-Za-z][^:\\d]{1,40}?(?=\\s*:\\s*$))\\s*:?\\s*$",
+  "row_strip": "^[?–\\-•·*]+\\s*"
+ },
+ "method": {
+  "css": [
+   "div.post-content.entry-content tr:has(> td:-soup-contains('Instructions')) td",
+   "div.post-content.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-header a[rel='author'], div.post-content.entry-content tr:has(> td:-soup-contains('Submitted By')) > td:nth-of-type(2), div.post-content.entry-content p:-soup-contains('Guest Author:')"
+   ],
+   "strip": "^Guest Author:\\s*(?:This article was written by\\s*)?|,.*$|\\.\\s*$",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail.header img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail.header img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

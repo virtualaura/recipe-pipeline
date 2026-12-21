@@ -1,0 +1,98 @@
+{
+ "domain": "fortheloveofcooking.net",
+ "version": 1,
+ "notes": "fortheloveofcooking.net: 651 pages. 564 carry a WPRM card (rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name, author/servings/times/course/cuisine in WPRM spans; times print the unit twice, e.g. '30 minutes minutes', so the last word is stripped). 87 older posts have no WPRM card: ingredients are plain ul lists directly in div.entry-content (or one div level down), group headings are the p just before each ul ('Pastry Dough:'), photo is img.aligncenter in the post, author is the byline b.entry-author-name ('Pam'); servings and times absent there. No method selector for the old posts: their prose paragraphs mention serving suggestions and gave false unlisted-food flags. No image credit. On all 651: 646 with rows, 5 without.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content.single-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > ul > li, div.entry-content > div > ul > li",
+  "headings": ".wprm-recipe-group-name, div.entry-content > p:has(+ ul), div.entry-content > div > p:has(+ ul)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "b.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s+(\\w+)$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s+(\\w+)$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time, .wprm-recipe-custom_time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s+(\\w+)$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s+(\\w+)$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img.aligncenter"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img.aligncenter"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

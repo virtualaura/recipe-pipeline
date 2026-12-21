@@ -1,0 +1,78 @@
+{
+ "domain": "leelaskitchen.in",
+ "version": 1,
+ "notes": "All 95 saved pages carry div.ingred, div.recipfoot and img.postimg. Rows are li; on 4 pages (bhindi-pyas-fry, beet-root-kichhadi, avial-with-raw-banana, pudhina-chutney) rows are bare ol elements holding text. Group headings are strong, b, h3, h4 or u inside div.ingred, and one bare p on white-sauce-vegetable-curry; a heading reading only 'Ingredients:' is a label, not a group. mulagu-chamandi has img.postimg with an empty src, so no photo. Some pages have an empty Cuisine span (black-gram-curry, diamond-cuts). Author is the 'Posted by' name in div.rpostmeta on 95 of 95 pages. Servings, cooking time and cuisine are spans in div.recipfoot. No credit, source or book markers on 95 of 95 pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingred"
+  ],
+  "rows": "li, ol:not(:has(li))",
+  "headings": "strong:not(li strong):not(:-soup-contains('Ingredients:')), b:not(li b):not(:-soup-contains('Ingredients:')), h3:not(:-soup-contains('Ingredients:')), h4:not(:-soup-contains('Ingredients:')), u:not(li u):not(:-soup-contains('Ingredients:')), p:-soup-contains('For '):not(:-soup-contains('Note'))"
+ },
+ "method": {
+  "css": [
+   "div.entry > div.recipfoot ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post div.title h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry img.postimg"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.rpostmeta"
+   ],
+   "strip": "^\\s*Posted by\\s+|\\s+on\\s+[A-Z][a-z]{2}\\s*-.*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipfoot span:-soup-contains('Serving')"
+   ],
+   "strip": "^\\s*Servings?\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipfoot span:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time\\s*:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.recipfoot a[href*='/cuisine/']"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.rpostmeta a[rel~='category']"
+   ],
+   "many": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

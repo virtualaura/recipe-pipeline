@@ -1,0 +1,73 @@
+{
+ "domain": "tuscandairy.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 105 of 105 pages, all 105 are recipe pages. Ingredients sit in div.recipe-info-block under h4 Ingredients as p, li, or p split at br (blueberry-brown-sugar-no-churn-ice-cream). Group headings are p ending in a colon (swedish-meatballs), p with only u, b or strong (breakfast-cookies), or a line ending in Ingredients (sweet-toppings). Method is the second block under h4 How to. Markers Recipe by, Photo by and Photo credit on 0 of 105 pages, so author_name and image_credit are declared never shown. Photo is div.recipe-image img on 105 of 105 pages. Courtesy of credits on 5 of 105 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "headings": "p:has(> u:only-child), p:has(> b:only-child), p:has(> strong:only-child)",
+  "heading_regex": "^([A-Z][^:]{0,60}(?=:$)|[A-Z][A-Za-z& ]{0,50} Ingredients(?=:?$)):?$",
+  "skip": "(?:is a )?registered trademark of|is a trademark of"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:not(:has(> h4:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('Courtesy of')"
+   ],
+   "strip": "^.*?Courtesy of\\s*:?\\s*",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) span.prep-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep')) span.prep-value"
+   ],
+   "drop": "^(?:N/?A|0\\s*mins?)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook')) span.prep-value"
+   ],
+   "drop": "^(?:N/?A|0\\s*mins?)$"
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "domain": "sodexo.com",
+ "version": 1,
+ "notes": "loveoffood.sodexo.com, custom WordPress theme, no JSON-LD on 514 pages. Ingredients are p elements with br-separated lines inside div.ingredients-box; group headings are strong lines, with a colon ('Kale Chips:' on protein-buddha-bowl) or without ('Poached Chicken' on avocado-horseradish-chicken-burrito). Method is the ol in div.col-7.li-spacer. Servings in the p after h4 'Servings:' (3 of 3 probed). No author, times or image credit shown; h1 is the logo, name from og:title. Nutrition table mg values trip amount_after on 13 of 150 pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-box"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "heading_regex": "^((?=[^\\d½¼¾⅓⅔⅛]{2,60}:$)[^:]+|[A-Z][\\w'’-]*(?:,?\\s+(?:[A-Z][\\w'’-]*|and|with|of|or|for|&|\\([^)]*\\)))*):?$"
+ },
+ "method": {
+  "css": [
+   "div.col-7.li-spacer ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content",
+   "strip": "\\s+-\\s+Love of Food$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "h4:-soup-contains('Servings') + p"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

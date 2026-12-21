@@ -1,0 +1,70 @@
+{
+ "domain": "rickbayless.com",
+ "version": 2,
+ "notes": "Custom WordPress recipe layout, no JSON-LD on 767 of 767 pages. Ingredients are li[itemprop=ingredients] in div.recipe-ingredients; group headings are li.group (133 of 767 pages). 6 of 767 pages have an empty INGREDIENTS block (method prose only) and give no rows. Recipe photo is the img inside div.recipe-content (82 of 149 try pages); pages without it show no photo, sidebar images are related recipes. og:image missing on many pages, so not used. Servings in div.recipe-servings (filled 128 of 149). No image credit or times shown on sampled pages. Author is the site name Rick Bayless (header logo, page title).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li[itemprop=ingredients], li.group",
+  "headings": "li.group"
+ },
+ "method": {
+  "css": [
+   "div.recipe-details [class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[property='og:site_name']"
+   ],
+   "take": "content"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-servings"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-content img",
+    "meta[property=\"og:image\"]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-description:-soup-contains('Recipe from Season')"
+   ],
+   "strip": "^\\s*Recipe from\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe-description:-soup-contains('Recipe from'):not(:-soup-contains('Recipe from Season'))"
+   ],
+   "strip": "^\\s*Recipe from\\s*[\"“]?|[\"”]?\\s*(cookbook)?\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "domain": "veggieman.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (vg-twig), no JSON-LD on 86 of 86 pages. Ingredients are <br>-separated lines in div.recipe__ingredients > div.h5 <p> (some pages <ul><li>); group headings are <strong> inside the same <p>, so they are tagged only when the line ends in ':' or reads 'To serve'/'For the ...' (heading_regex); other bold headings stay as untagged rows. Method follows in a sibling div headed 'PREPARATION:'. Servings and time are unlabeled div.h6 cells in div.recipe__info (servings filled 81 of 86). No author or photo credit is printed on 86 of 86 pages (no 'By ', 'author', 'Photo' markers). 'Source:' h6 lines give recipe_source on 39 of 86 pages; 7 cite the book 201 Healthy Smoothies & Juices for Kids.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__ingredients > div.h5"
+  ],
+  "rows": "p:not(li p), li",
+  "headings": "div.h5 > strong, div.h5 > b, div.h5 > h3, div.h5 > h4",
+  "heading_regex": "^([A-Z][^\\d:]{0,40}(?=:$)|(?i:to (?:serve|fry|garnish|top|finish)|for (?:the )?[^\\d:]{1,40})(?=:?$)):?$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe__ingredients ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe__intro h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe__info div.h6:first-child"
+   ],
+   "strip": "^\\W*(?:SERVINGS?|Serving)?\\s*:?\\W*|\\s+Hands-on.*$",
+   "drop": "^\\D*$|(?i:minute|\\bmins?\\b|\\bhrs?\\b|hour|overall)"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__info div.h6:-soup-contains('Overall')",
+    "div.recipe__info div.h6:not(:first-child):-soup-contains('inute')",
+    "div.recipe__info div.h6:not(:first-child):-soup-contains('hr')",
+    "div.recipe__info div.h6:not(:first-child):-soup-contains('our')"
+   ],
+   "strip": "^.*?Overall(?: Cooking)?(?: [Tt]ime)?\\s*:\\s*|\\s*\\|.*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe__meta"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe__ingredients ~ div h6:-soup-contains('Source:')"
+   ],
+   "strip": "^Source\\s*:\\s*(?:(?i:adapted from|inspired by|recipe from|from)\\s+)?|\\s*[–-]\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe__ingredients ~ div h6:-soup-contains('Source:'):-soup-contains('Healthy Smoothies')"
+   ],
+   "strip": "^Source\\s*:\\s*(?:(?i:adapted from|inspired by|from)\\s+)?|\\s*[–-]\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

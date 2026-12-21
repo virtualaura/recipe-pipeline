@@ -1,0 +1,78 @@
+{
+ "domain": "slowcookerrecipes.org.uk",
+ "version": 1,
+ "notes": "Static site, one layout. Ingredients: article.recipe-main holds div.ingredient-group-label headings each followed by ul.ingredients-list. Byline 'By Richard · Adapted from X · Published'. Hero image is the YouTube video thumbnail; 28 of 192 pages show a 'No image yet' placeholder and no img. Meta strip: Prep, Slow cook, Serves; Serves absent on 14 of 192 pages.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-main"
+  ],
+  "rows": "ul.ingredients-list > li",
+  "headings": "div.ingredient-group-label"
+ },
+ "method": {
+  "css": [
+   "ol.steps-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-hero-grid h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-byline a:-soup-contains('Richard')",
+    "div.recipe-byline a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-item:-soup-contains('Serves')"
+   ],
+   "strip": "^\\W*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta-item:-soup-contains('Prep')"
+   ],
+   "strip": "^\\W*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-item:-soup-contains('Slow cook')"
+   ],
+   "strip": "^\\W*Slow cook\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-hero-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "nav.breadcrumbs a:nth-of-type(3)"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-byline a:not(:-soup-contains('Richard'))"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

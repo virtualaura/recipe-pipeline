@@ -1,0 +1,55 @@
+{
+ "domain": "natura.ca",
+ "version": 1,
+ "notes": "WordPress, no JSON-LD on 57 of 57 pages. Ingredients follow an 'Ingredients' h2 or p marker in div.entry-content div.center-content as p lines, br-split p, or ul li, and end at the first Instructions/Preparation/Method/Directions marker. No author or photo credit on 57 of 57 pages. Servings printed as 'Servings:'/'Portions:'/'Makes' on 27 of 56 recipe pages. creme-caramel page has a second ingredient block after the method, not captured.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content div.center-content"
+  ],
+  "rows": ":is(p,h2,h3,h4,h5):-soup-contains('Ingredient','INGREDIENT') ~ :is(p,h3,h4,h5):not(:is(p,h2,h3,h4,h5):-soup-contains('Ingredient','INGREDIENT') ~ :is(p,h2,h3,h4,h5):-soup-contains('Instruction','INSTRUCTION','Preparation','PREPARATION','Method','Directions','DIRECTIONS') ~ *):not(:-soup-contains('Instruction','INSTRUCTION','Preparation','PREPARATION','Method','Directions','DIRECTIONS')), :is(p,h2,h3,h4,h5):-soup-contains('Ingredient','INGREDIENT') ~ ul:not(:is(p,h2,h3,h4,h5):-soup-contains('Ingredient','INGREDIENT') ~ :is(p,h2,h3,h4,h5):-soup-contains('Instruction','INSTRUCTION','Preparation','PREPARATION','Method','Directions','DIRECTIONS') ~ *) li",
+  "split_br": true,
+  "skip": "^(?:(?:Servings?|Portions)\\s*:.*|Makes \\d.*|Yields?\\s*:.*|_{3,}|\\s*)$",
+  "heading_regex": "^((?:For|Pour) (?:the )?[^\\d]{2,40}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(p,h2,h3,h4,h5):-soup-contains('Instruction','INSTRUCTION','Preparation','PREPARATION','Method','Directions','DIRECTIONS') ~ :is(p,ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hero-heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Servings','Portions')",
+    "div.entry-content :is(p,li):-soup-contains('Makes ')"
+   ],
+   "strip": "^.*?(?:(?:Servings?|Portions)\\s*:\\s*|Makes\\s+)"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

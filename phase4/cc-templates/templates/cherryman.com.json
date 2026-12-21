@@ -1,0 +1,81 @@
+{
+ "domain": "cherryman.com",
+ "version": 1,
+ "notes": "Static site, no JSON-LD, no recipe plugin. Recipe body is article.column.span_2_3: h2 Ingredients, p > em > strong servings line, ul.cherryList rows, h2 Directions, ol.blueNumbersCentered method. Multi-part recipes put h5 group headings (Cake, Glaze) before each ul.cherryList. Photo is the first non-badge img in aside.column.span_1_3. No author, credit, times, source or book shown.",
+ "ingredients": {
+  "scope": [
+   "article.column.span_2_3"
+  ],
+  "rows": "ul.cherryList > li",
+  "headings": "h5"
+ },
+ "method": {
+  "css": [
+   "article.column.span_2_3 ol.blueNumbersCentered",
+   "article.column.span_2_3 ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.topContent h1",
+    "div.section.main h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.column.span_2_3 p > em > strong:-soup-contains('Serving')",
+    "article.column.span_2_3 p strong:is(:-soup-contains('Serving'), :-soup-contains('serving'))",
+    "article.column.span_2_3 p em:-soup-contains('Yield:')"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "aside.column.span_1_3 img[src*='/imagebank/recipes/']:not([src*='/rb-'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "aside.column.span_1_3 img[src*='/imagebank/recipes/']:not([src*='/rb-'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.landscape h1.printPageName"
+   ]
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

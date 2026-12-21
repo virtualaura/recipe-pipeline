@@ -1,0 +1,63 @@
+{
+ "domain": "futureexpat.com",
+ "version": 1,
+ "notes": "Divi WordPress blog, no recipe plugin, no JSON-LD (62 of 62 pages). Recipe is free text in div.entry-content: an 'Ingredients:' heading (h3 on 43 pages, p>strong on 7, h2 on 4) followed by a ul or by p elements split with <br>, then a 'Directions:'/'Instructions:' heading. Group headings are h2/h3 or p>strong inside that window (white-bean-dip-pita-chips) or a 'Name:' line inside a <br> paragraph (apple-pie-coffee-cake 'Topping:'). A 'SEE MY MOST POPULAR RECIPES' link block follows and is excluded. whitefish-salad has no Ingredients heading: first ul of entry-content. Author from meta author (Karen Goodman, 62 of 62). Photo = first wp-image img in entry-content; 7 of 62 have no usable photo (baked-chicken prints escaped img text). Main-photo credit in figcaption on 2 of 62. Servings printed on 1 of 62 ('Serves 4.').",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3,h4,p:has(> strong:-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ *):not(:-soup-contains('POPULAR RECIPES') ~ *) > li, :is(h2,h3,h4,p:has(> strong:-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ p:has(br):not(:is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ *):not(:-soup-contains('POPULAR RECIPES') ~ *):not(:-soup-contains('POPULAR RECIPES')):not(:has(img)), :scope:not(:has(:-soup-contains('Ingredients'))) > ul:first-of-type:not(:-soup-contains('POPULAR RECIPES') ~ *) > li",
+  "headings": ":is(h2,h3,h4,p:has(> strong:-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ :is(h2,h3,h4):not(:is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ *):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions')), :is(h2,h3,h4,p:has(> strong:-soup-contains('Ingredients'))):-soup-contains('Ingredients') ~ p:not(:has(br)):not(:is(h2,h3,h4,p:has(> strong)):is(:-soup-contains('Directions'),:-soup-contains('Instructions')) ~ *):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions')):not(:-soup-contains('POPULAR RECIPES')):not(:-soup-contains('POPULAR RECIPES') ~ *) > strong:only-child",
+  "heading_regex": "^([A-Z][^\\d:]{1,40}):\\s*$",
+  "skip_groups": "POPULAR RECIPES",
+  "skip": "^SEE MY MOST POPULAR RECIPES",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "meta[name='author']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content > :has(img[class*='wp-image-']):not(:has(img[class*='wp-image-']) ~ *) :is(figcaption,a):-soup-contains('hoto ')"
+   ],
+   "strip": "^Photo [Cc]redit[^–-]*[–-]\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Serves ')"
+   ],
+   "strip": "^Serves\\s+|\\.\\s*$",
+   "drop": "^.{25,}$",
+   "absent_if_unmatched": true
+  }
+ }
+}

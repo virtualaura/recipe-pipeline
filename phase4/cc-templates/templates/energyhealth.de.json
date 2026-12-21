@@ -1,0 +1,59 @@
+{
+ "domain": "energyhealth.de",
+ "version": 1,
+ "notes": "WordPress (Themify) blog, German, no JSON-LD and no recipe plugin on 60 of 60 pages. Ingredients are <p> blocks with <br> lines after an ingredient marker: <h4>Zutaten...</h4> (29 of 60 pages) or <p><strong>Zutaten:</strong></p> (31 of 60); each block ends at a Zubereitung h4/strong, and the Zutaten/Zubereitung cycle can repeat on one page, so rows are the <p> siblings chained directly after each marker. Subgroups are <strong>Name:</strong> lines inside the <p>. No visible author byline on sampled pages. Servings only from the first Zutaten marker (Portionen/Personen, 10 of 56 recipe pages).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content > :is(h4:-soup-contains('Zutaten'), p:has(> strong:first-child:-soup-contains('Zutaten'))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))), div.entry-content > :is(h4:-soup-contains('Zutaten'), p:has(> strong:first-child:-soup-contains('Zutaten'))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))), div.entry-content > :is(h4:-soup-contains('Zutaten'), p:has(> strong:first-child:-soup-contains('Zutaten'))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))), div.entry-content > :is(h4:-soup-contains('Zutaten'), p:has(> strong:first-child:-soup-contains('Zutaten'))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))), div.entry-content > :is(h4:-soup-contains('Zutaten'), p:has(> strong:first-child:-soup-contains('Zutaten'))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten')))) + p:not(:has(> strong:first-child:is(:-soup-contains('Zubereitung'), :-soup-contains('Zutaten'))))",
+  "headings": "div.entry-content > :is(h4:-soup-contains('Zutaten'), p:has(> strong:first-child:-soup-contains('Zutaten')))",
+  "split_br": true,
+  "heading_regex": "^([^\\d:]{2,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p:is(h4:-soup-contains('Zubereitung') ~ p, p:has(> strong:first-child:-soup-contains('Zubereitung')) ~ p)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > :is(h4, p:has(> strong:first-child)):-soup-contains('Zutaten'):not(:is(h4, p:has(> strong:first-child)):-soup-contains('Zutaten') ~ *):is(:-soup-contains('Portionen'), :-soup-contains('Personen'))"
+   ],
+   "strip": "^[^\\d]*|(?<=onen).*$"
+  },
+  "image_url": {
+   "css": [
+    "article > figure.post-image > img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article > figure.post-image > img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.post-category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

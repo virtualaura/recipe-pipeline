@@ -1,0 +1,73 @@
+{
+ "domain": "lehighvalleydairy.com",
+ "version": 1,
+ "notes": "One theme on 103 of 103 pages, no JSON-LD. Ingredients are in div.recipe-info-block under h4 Ingredients, method in the second block under h4 How to. Rows are li (ul pages), one p per row, or one p split at br. Group headings are p with a leading strong or u, or a plain line ending in a colon. No author, image credit, source or book markers on 103 of 103 pages. No Total Time on 103 of 103 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p",
+  "headings": "p:has(> strong:first-child), p:has(> u:first-child), p:has(> b:first-child)",
+  "heading_regex": "^(.{2,50}):$",
+  "skip": "(?i)registered trademark",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:not(:has(> h4:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|-+)$"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep Time')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook Time')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|-+)$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

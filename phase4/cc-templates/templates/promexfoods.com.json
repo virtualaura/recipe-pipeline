@@ -1,0 +1,63 @@
+{
+ "domain": "promexfoods.com",
+ "version": 1,
+ "notes": "WordPress brand site (Promex dairy). Recipe pages under /recipes/; product pages under /products/ have no ingredient section. Ingredients are wp-block-table rows (one tr per ingredient: food cell + amount cell) inside the group holding h4.recipe-ingredients-title; group headings are h5/h6 ('For doughnut:') before each table. Title in h3.recipe-page-header-title, category in div.recipe-page-header-tags, time in div.recipe-page-header-excerpt ('BAKE 35 MIN'). Photo in figure.recipe-page-image (33 of 40 recipe pages) or a plain wp-block-image figure (7 of 40, 2025 'Website-Recipe-photo' pages). 40 recipe pages, 19 product pages give no rows. No author shown on page (meta author only, 40 of 40), no servings (40 of 40), no image credit.",
+ "ingredients": {
+  "scope": [
+   "div:has(> h4.recipe-ingredients-title)"
+  ],
+  "rows": "tr",
+  "headings": "h5, h6"
+ },
+ "method": {
+  "css": [
+   "div:has(> h4.recipe-directions-title)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h3.recipe-page-header-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.recipe-page-image img",
+    "article figure.wp-block-image img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.recipe-page-image img",
+    "article figure.wp-block-image img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-page-header-excerpt"
+   ],
+   "strip": "^\\s*(?:COOK|BAK|PREP|CHILL|FRY|REFRIGERAT|STEAM|FREEZ)\\w*\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-page-header-tags"
+   ]
+  }
+ }
+}

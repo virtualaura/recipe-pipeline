@@ -1,0 +1,87 @@
+{
+ "domain": "housewifeeclectic.com",
+ "version": 1,
+ "notes": "housewifeeclectic.com: Genesis theme, 145 pages, all recipes. 124 pages carry a WPRM card (rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name); 21 older posts have no card and list ingredients either as <p> blocks split by <br> (pizza-egg-rolls, red-lobster-biscuits, chicken-wrap, steak-mushroom-egg-rolls) or as plain <ul> lists (zucchini-fries, kalua-pig, oreo-balls); the fallback scope div.entry-content takes ul lists that are not all-link related-post lists and <p> with two or more <br> and no link. Author: header byline span.entry-author-name ('Wifeeclectic') on 145 of 145. Image: WPRM card image is a 150x150 thumbnail only (no srcset, 3 of 3 checked); fallback is the first wp-image / separator image in the post. Servings on 3 of 145; times and cuisine only on a few WPRM cards. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, ul:has(> li:not(:has(> a))) > li, p:has(> br ~ br):not(:has(a))",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "skip": "^\\s*(?:INGREDIENTS|You will need)\\s*:?\\s*$",
+  "heading_regex": "^(Topping|Frosting|Glaze|Filling|Sauce|Crust|Dressing)\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image-']",
+    "div.entry-content div.separator img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image-']",
+    "div.entry-content div.separator img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

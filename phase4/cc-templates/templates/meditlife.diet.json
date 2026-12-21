@@ -1,0 +1,70 @@
+{
+ "domain": "meditlife.diet",
+ "version": 1,
+ "notes": "82 of 86 saved pages give rows from table.ingredients-table; 4 /ingredient/ archive pages give no rows. Each row is a tr with span.ingredient-amount, span.ingredient-name and an optional note popup, kept in the row so an alternative food in a note is not lost. Group headings are div.ingredient-heading in their own tr (3 of 86 pages). No servings on 12 of 82 recipe pages. 'Recipe Credit:' paragraph gives recipe_source on 63 of 82 recipe pages. No 'Photo by' or 'photo credit' text on 86 of 86 pages.",
+ "ingredients": {
+  "scope": [
+   "table.ingredients-table"
+  ],
+  "rows": "tr:not(:has(div.ingredient-heading))",
+  "headings": "div.ingredient-heading"
+ },
+ "method": {
+  "css": [
+   "div.single-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-main-media img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "li.social-bottom-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.single-meta-serves"
+   ],
+   "strip": "^Serves\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "li.single-meta-cooking-time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.single-recipe-cuisine-label"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.single-content p:-soup-contains('Recipe Credit')"
+   ],
+   "strip": "^.*Recipe Credit\\s*:?\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

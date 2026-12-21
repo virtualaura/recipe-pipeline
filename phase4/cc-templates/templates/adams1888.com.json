@@ -1,0 +1,73 @@
+{
+ "domain": "adams1888.com",
+ "version": 1,
+ "notes": "Shopify recipe pages, no JSON-LD. Recipe card div.recipe-detail: h1 in div.ingredient_title, div.meal_serving holds meal type plus optional servings ('Main Course 4-6 servings'). Two div.ingredient_box blocks: h3 'Ingredients' and h3 'Preparation'; rows are li or p inside div.metafield-rich_text_field. Photo in div.recipe-detail-banner img; og:image is a site share card.",
+ "ingredients": {
+  "scope": [
+   "div.ingredient_box:has(> h3:-soup-contains('Ingredients')) div.ingredients"
+  ],
+  "rows": "li, p:not(li p)",
+  "headings": ":is(h1,h2,h3,h4,h5,h6)",
+  "heading_regex": "^((?:For (?:the )?[A-Z][A-Za-z ’'&-]{1,30})|[A-Z][A-Za-z ’'&-]{1,30}(?=:$)):?$",
+  "split_br": true,
+  "continuation": "^(?:Seasoning|Powder|Extract|Flavoring|Rub|Blend)\\b[^\\d]*$",
+  "skip": "^(?:Prep|Cook|Total) time\\s*:"
+ },
+ "method": {
+  "css": [
+   "div.ingredient_box:has(> h3:-soup-contains('Preparation')) div.ingredients",
+   "div.ingredient_box:has(> h3:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.ingredient_title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-detail-banner img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-detail-banner img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.meal_serving"
+   ],
+   "strip": "^[^\\d½¼¾]*",
+   "drop": "^(?!.*\\d).*$"
+  },
+  "meal_type": {
+   "css": [
+    "div.meal_serving"
+   ],
+   "strip": "\\s*(?:\\b(?:Makes|Serves|Yields?)\\s*:?\\s*)?\\d.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

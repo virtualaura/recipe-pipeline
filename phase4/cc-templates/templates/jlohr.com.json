@@ -1,0 +1,81 @@
+{
+ "domain": "jlohr.com",
+ "version": 1,
+ "notes": "Custom Tailwind site, no JSON-LD on 120 of 120 pages. Recipe body is div.mt-24 div.prose: optional 'Prep Time/Cook Time/Servings' p, then per section a heading p, an 'Ingredients:' p, a ul and an 'Instructions:' p with an ol (3 groups on chocolate-crunch-torte, 3 on heart-shaped-pizza). Recipe photo is og:image (115 of 115); the first article img is a generic site photo. Credits print as 'Recipe [and photo] courtesy of X' (photo credit on 14 of 115). Servings on 65 of 115. Author only in the h1 'By ...' on black-sheep-sourdough-pizza. 5 of 120 pages are the /recipes listing and /wines pages with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.mt-24 div.prose"
+  ],
+  "rows": "ul > li",
+  "headings": "div.prose > p:has(+ p:-soup-contains('Ingredients')):not(:-soup-contains('Time')):not(:-soup-contains('Serv')):not(:-soup-contains('ourtesy'))"
+ },
+ "method": {
+  "css": [
+   "div.mt-24 div.prose ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#main-content article h1"
+   ],
+   "strip": "\\s+By\\s+[A-Z].*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content"
+  },
+  "image_alt": {
+   "css": [
+    "#main-content > article img[srcset*='general_images']"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "#main-content article h1:-soup-contains(' By ')"
+   ],
+   "strip": "^.*?\\s+By\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.mt-24 div.prose p:-soup-contains('Serves'), div.mt-24 div.prose p:-soup-contains('Servings'), div.mt-24 div.prose p:-soup-contains('Yield')"
+   ],
+   "strip": "^.*?(?:Servings|Serves|Yield)\\s*:?\\s*|\\s*(?:Prep|Cook|Total) Time.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.mt-24 div.prose p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*:?\\s*|\\s*(?:Cook Time|Total Time|Servings|Serves|Yield).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.mt-24 div.prose p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time\\s*:?\\s*|\\s*(?:Prep Time|Total Time|Servings|Serves|Yield).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.mt-24 div.prose p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time\\s*:?\\s*|\\s*(?:Prep Time|Cook Time|Servings|Serves|Yield).*$"
+  },
+  "recipe_source": {
+   "css": [
+    "#main-content p:-soup-contains('ecipe courtesy of'), #main-content p:-soup-contains('ecipe and photo courtesy of'), #main-content p:-soup-contains('ecipe and photos courtesy of')"
+   ],
+   "strip": "^.*?courtesy of\\s+|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "#main-content p:-soup-contains('hoto courtesy of'), #main-content p:-soup-contains('hotos courtesy of')"
+   ],
+   "strip": "^.*?courtesy of\\s+|\\.\\s*$"
+  }
+ }
+}

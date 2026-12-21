@@ -1,0 +1,68 @@
+{
+ "domain": "dishingwiththediva.com",
+ "version": 1,
+ "notes": "Joomla YooRecipe layout, no JSON-LD. Ingredients are li span.ingredient inside div.div-ingredients, preceded by one generic h4 ('Recipe' on 75 pages, 'Ingredients' on 7 of 83), not a group heading; no group headings on the site. 1 of 83 pages is a chef listing (no rows). Method in div[itemprop=recipeInstructions]. Author span.author (Chef Therry on 4 of 4 probed pages). Photo img.photo[itemprop=image] (cropped version); og:image holds the full size. Times in div.recipe-information rows, present on 2 of 3 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.div-ingredients"
+  ],
+  "rows": "li span.ingredient"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author[itemprop=name]",
+    "span[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "img.photo[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.photo[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-information div:has(> span.recipe-info-title:-soup-contains('Preparation')) span.recipe-info-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-information div:has(> span.recipe-info-title:-soup-contains('Cooking')) span.recipe-info-value"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.recipe-information div:has(> span.recipe-info-title:-soup-contains('Waiting')) span.recipe-info-value"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

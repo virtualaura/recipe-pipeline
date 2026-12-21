@@ -1,0 +1,61 @@
+{
+ "domain": "cobsbread.com",
+ "version": 1,
+ "notes": "Shopify blog recipes, no JSON-LD. Ingredients are li in div.recipe-post-ingredients-sections; directions in div.recipe-post-prep-sections; div.recipe-post-metadata holds Difficulty / Time / Serves. Hero photo is div.hero-image img. No author byline.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-post-ingredients-sections"
+  ],
+  "rows": "li",
+  "headings": ":is(h2,h3,h4,h5,h6,p,strong):not(:-soup-contains('Ingredients')):not(li *)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-post-prep-sections"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-post-hero-content h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-post-metadata"
+   ],
+   "strip": "^.*?Serves:\\s*",
+   "drop": "Difficulty|Time:"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-post-metadata"
+   ],
+   "strip": "^.*?Time:\\s*|\\s*Serves:.*$",
+   "drop": "Difficulty"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-post-hero div.hero-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-post-hero div.hero-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

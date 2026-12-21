@@ -1,0 +1,99 @@
+{
+ "domain": "uscranberries.com",
+ "version": 1,
+ "notes": "uscranberries.com: WP Recipe Maker card (template usc-default) on 84 of 84 pages, JSON-LD on 84. Name h2.wprm-recipe-name (page h1 is 'CRANBERRY RECIPES'). Ingredient group headings h4.wprm-recipe-ingredient-group-name on some pages. Author: JSON-LD 'Anne Cote' only, no .wprm-recipe-author on 84 of 84, so declared absent. No servings element on 84 of 84 (the 'Servings 0' text belongs to the hidden related-recipe list). Image .wprm-recipe-image img on 84 of 84. Times in WPRM time containers on some pages, text duplicates the unit ('20 minutes mins'). Source: an instruction group headed 'Source' ('Recipe courtesy of ...', 'Recipe adapted from ...').",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe span.wprm-recipe-servings-with-unit",
+    "div.wprm-recipe span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:minutes?|hours?)(?=\\s)",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:minutes?|hours?)(?=\\s)",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "strip": "\\s+(?:minutes?|hours?)(?=\\s)",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-instruction-group:has(> .wprm-recipe-instruction-group-name:-soup-contains('Source')) .wprm-recipe-instruction-text"
+   ],
+   "strip": "^(?:Recipe\\s+)?(?:and\\s+photos?\\s+)?(?:courtesy\\s+of|adapted\\s+from|from|by|inspired\\s+by)\\s*:?\\s*(?:the\\s+)?|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    ".wprm-recipe-instruction-group:has(> .wprm-recipe-instruction-group-name:-soup-contains('Source')) .wprm-recipe-instruction-text:-soup-contains('hoto')"
+   ],
+   "strip": "^.*?photos?\\s+(?:courtesy\\s+of|by)\\s*:?\\s*(?:the\\s+)?|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

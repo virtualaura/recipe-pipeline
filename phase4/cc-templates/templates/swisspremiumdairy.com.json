@@ -1,0 +1,70 @@
+{
+ "domain": "swisspremiumdairy.com",
+ "version": 1,
+ "notes": "96 pages, no JSON-LD, one custom theme. Name in h2 of div.recipe-title-block; times and servings in div.prep-info label/value pairs, no Total or Additional label on 96 of 96 pages; photo in div.recipe-image inside section.recipe-title-section. Ingredients in div.recipe-info-block under h4 'Ingredients', as p rows, ul li rows, or one p split at br. Group headings are p before ul, p with strong, or a line ending in a colon or starting 'For '. 'Makes 1/3 cup' lines under a heading are yields, not rows. Method in div.recipe-info-block under h4 'How to'. 'Courtesy of:' line in the method block on 5 of 96 pages. No author, credit, or book marker on 96 of 96 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "headings": "p:has(+ ul):not(:has(br)):not(:-soup-contains('Makes')), p:has(> strong):not(:has(br)):not(:-soup-contains('Makes'))",
+  "split_br": true,
+  "skip": "^Makes\\s+\\d\\S*\\s+cups?$",
+  "heading_regex": "^((?=For\\s|[^\\d¼½¾⅓⅔⅛⅜⅝⅞].*:\\s*$).+?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block div.title h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-title-section div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('Courtesy of')"
+   ],
+   "strip": "^Courtesy of\\s*:?\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) span.prep-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep Time')) span.prep-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook Time')) span.prep-value"
+   ],
+   "drop": "^N/?A$"
+  }
+ }
+}

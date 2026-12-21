@@ -1,0 +1,88 @@
+{
+ "domain": "brenhaas.com",
+ "version": 1,
+ "notes": "50 saved pages, no JSON-LD. Three layouts: Elementor post body (div.elementor-widget-theme-post-content), WordPress block theme (div.wp-block-post-content), and a zlrecipe printable card inside an Elementor accordion (div.elementor-tab-content with #zlrecipe-ingredients-list, div.ingredient-label group headings). The card scope is tried first because the post body often repeats an intro list of bare food names with the same ul id (parmesan-zucchini-crisps). Without a card, rows are every ul > li in the post body (directions are ol); intro lists and equipment lists then also appear (pressure-cooker-italian-meatballs, preparing-turkey). 13 of 50 pages give no rows: unrendered [amd-zlrecipe-recipe] shortcodes, empty Ingredients sections, or posts without a list. Servings and times are free-text 'Yield:' and 'Prep Time: | Cook Time:' paragraphs on 2 and ~10 of 50 pages. No photo credit on 50 of 50 pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-tab-content:has(#zlrecipe-ingredients-list)",
+   "div.elementor-widget-theme-post-content",
+   "div.wp-block-post-content"
+  ],
+  "rows": "ul > li",
+  "skip": "^I want to note\\b",
+  "headings": "div.ingredient-label"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-theme-post-content",
+   "div.wp-block-post-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#zlrecipe-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.elementor-post-info__item--type-author",
+    "div.wp-block-post-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "#zlrecipe-yield",
+    "div.elementor-widget-theme-post-content p:-soup-contains-own('Yield:')",
+    "div.wp-block-post-content p:-soup-contains-own('Yield:')"
+   ],
+   "strip": "^\\s*Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:-soup-contains-own('Prep Time:')",
+    "div.wp-block-post-content p:-soup-contains-own('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*(?:\\||Cook Time|Total Time|Level).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:-soup-contains-own('Cook Time:')",
+    "div.wp-block-post-content p:-soup-contains-own('Cook Time:')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*(?:\\||Total Time|Level).*$",
+   "drop": "^0$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-content img[src*='/wp-content/uploads/']:not([src*='bren_sign'])",
+    "figure.wp-block-post-featured-image img",
+    "div.elementor-tab-content div.img-desc-wrap img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-widget-theme-post-content img[src*='/wp-content/uploads/']:not([src*='bren_sign'])",
+    "figure.wp-block-post-featured-image img",
+    "div.elementor-tab-content div.img-desc-wrap img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-widget-theme-post-content p:is(:-soup-contains('Inspired by'), :-soup-contains('Adapted from'), :-soup-contains('Recipe courtesy of'))"
+   ],
+   "strip": "^.*?(?:Inspired by|Adapted from|Recipe courtesy of)\\s+(?:the\\s+)?|\\.\\s*$",
+   "drop": "^.{100,}$",
+   "many": true
+  }
+ }
+}

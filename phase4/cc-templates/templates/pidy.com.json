@@ -1,0 +1,61 @@
+{
+ "domain": "pidy.com",
+ "version": 1,
+ "notes": "Pidy WordPress/Tailwind recipe pages in English, French and Dutch. Recipe column div.mt-7.lg:mt-0 holds h1 name, cook time row, 'Servings:' strong, then div.mt-10.border-t.border-divider blocks for Ingredients (ul li) and Chef's Tips; method is an ol li list. No visible author byline; og:site_name Pidy. Recipe photo in the left grid column.",
+ "ingredients": {
+  "scope": [
+   "div.mt-10.border-t.border-divider:has(ul)"
+  ],
+  "rows": "ul li"
+ },
+ "method": {
+  "css": [
+   "ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.text-foreground-200"
+   ],
+   "strip": "\\s+-\\s+Pidy$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.mt-7.lg\\:mt-0 span:has(> strong) strong"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.mt-7.lg\\:mt-0 > :nth-child(2) > * > *:-soup-contains('Prep:')"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.mt-7.lg\\:mt-0 > :nth-child(2) > * > *:-soup-contains('Cook:')"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.lg\\:grid img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.lg\\:grid img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

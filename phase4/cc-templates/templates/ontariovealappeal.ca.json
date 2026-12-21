@@ -1,0 +1,75 @@
+{
+ "domain": "ontariovealappeal.ca",
+ "version": 1,
+ "notes": "Divi theme, no JSON-LD (0 of 205). Recipe body is div.entry-content > div.instructions on 205 of 205 pages; ingredients are the ul/li or p-with-br elements before <h2>Instructions:</h2> (205 of 205). Header h4 carries 'Cut: ... | Servings: N | Prep Time: ... | Cook Time: ...' (Servings on 109 of 205, Prep Time on 60). No byline on any sampled page; site logo only. Source/'Recipe courtesy of' line after the method on 87 of 205.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content > div.instructions"
+  ],
+  "rows": "div.instructions li:not(h2 ~ * li), div.instructions p:not(h2 ~ p):not(h2 ~ * p):not(li p)",
+  "split_br": true,
+  "heading_regex": "^(?:For the\\s+)?([A-Z][^\\d:]{2,60}?)\\s*:\\s*$",
+  "skip": "^\\s*(?:Prep(?:aration)? time|Cook(?:ing)? time|Total time|Serves|Yield|Makes|Servings|Marinating time|Chill(?:ing)? time)\\b.*$|^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.instructions > :is(p, ol, ul):is(h2 ~ *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.et_pb_text_0 h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.et_pb_code_0 img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_text_0 h4:-soup-contains('Servings:')",
+    "div.instructions p:not(h2 ~ p):-soup-contains('Serves/Yield:')"
+   ],
+   "strip": "(?s)^.*?(?:Servings|Serves/Yield):\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.et_pb_text_0 h4:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.et_pb_text_0 h4:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?Cook Time:\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.et_pb_text_0 h4:-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?Total Time:\\s*|\\s*\\|.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.instructions p:is(:-soup-contains('Source:'), :-soup-contains('Recipe courtesy'))"
+   ],
+   "strip": "^.*?(?:Source|Recipe courtesy of)\\s*:?\\s*|\\s*\\(.*?\\)\\s*$",
+   "drop": "(?i)ontario\\s*veal\\s*appeal|ontariovealappeal",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

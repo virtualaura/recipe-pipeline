@@ -1,0 +1,91 @@
+{
+ "domain": "lucyandlentils.co.uk",
+ "version": 1,
+ "notes": "344 pages: 261 WPRM (161 /recipe/ posts + 100 /wprm_print/), 76 older SiteOrigin posts with free-text widgets (h1 'Ingredients'/'INGREDIENTS:'/'Recipe'/'For the X', p or ul>li rows, some <br>-joined, '•' prefixes, italic/bold p group labels; method sometimes in the same widget after h1 'Method', sometimes followed by a second 'Ingredients for X' h1), 7 category listings (no body.single-post). No visible author byline on the 3 inspected posts (post-header shows categories and 'Posted on' date only; h6.author is comment authors; meta author only). Servings only on WPRM cards (243/333). No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.siteorigin-widget-tinymce:has(> :is(h1,h2,h3):-soup-contains('ngredient', 'NGREDIENT'))",
+   "div.siteorigin-widget-tinymce:has(> h1:-soup-contains('Recipe'))",
+   "div.siteorigin-widget-tinymce:has(> h1:first-child:-soup-contains('For the', 'For The'))"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(p, ul > li):not(:is(h1,h2,h3):-soup-contains('ethod', 'ETHOD', 'nstruction', 'NSTRUCTION', 'irection') ~ *, :is(h1,h2,h3):-soup-contains('ethod', 'ETHOD', 'nstruction', 'NSTRUCTION', 'irection') ~ ul > li), :is(h1,h2,h3):-soup-contains('ethod', 'ETHOD', 'nstruction', 'NSTRUCTION', 'irection') ~ :is(h1,h2,h3):-soup-contains('ngredient', 'NGREDIENT') ~ p:not(:is(h1,h2,h3):-soup-contains('ethod', 'ETHOD', 'nstruction', 'NSTRUCTION', 'irection') ~ :is(h1,h2,h3):-soup-contains('ngredient', 'NGREDIENT') ~ :is(h1,h2,h3):-soup-contains('ethod', 'ETHOD', 'nstruction', 'NSTRUCTION', 'irection') ~ *)",
+  "headings": "h4.wprm-recipe-group-name, div.siteorigin-widget-tinymce > h1:-soup-contains('For the', 'For The'),p:has(> :is(i, em, strong, b):only-child):not(:is(h1,h2,h3):-soup-contains('ethod', 'ETHOD', 'nstruction', 'NSTRUCTION', 'irection') ~ *), :is(h1,h2,h3):-soup-contains('ethod', 'ETHOD', 'nstruction', 'NSTRUCTION', 'irection') ~ :is(h1,h2,h3):-soup-contains('ngredients for', 'NGREDIENTS FOR')",
+  "skip": "^[\\s_•\\-]*$",
+  "split_br": true,
+  "row_strip": "^\\s*[•·]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div.siteorigin-widget-tinymce:has(> h1:-soup-contains('Method'))",
+   "div.siteorigin-widget-tinymce:has(> h1:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ],
+   "strip": "\\s+-\\s+Lucy & Lentils$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "body.single-post div.post-img img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "body.single-post div.post-img img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container span.wprm-recipe-time"
+   ],
+   "strip": "\\s(?:mins?|hrs?)\\b"
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container span.wprm-recipe-time"
+   ],
+   "strip": "\\s(?:mins?|hrs?)\\b"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container span.wprm-recipe-time"
+   ],
+   "strip": "\\s(?:mins?|hrs?)\\b"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  }
+ }
+}

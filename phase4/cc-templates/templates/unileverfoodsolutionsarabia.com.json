@@ -1,0 +1,67 @@
+{
+ "domain": "unileverfoodsolutionsarabia.com",
+ "version": 1,
+ "notes": "UFS Arabia recipe pages under /en/recipe/: ingredient lists are ul.ingredients inside #ingredients-content, one per group, each preceded by an h4 group heading (samosas page: 4 lists, 'Pastry:' etc.). A cost-calculator popup repeats the ingredients and is excluded. Servings is the value of the input in span.numberof-serving. Author is the 'Created By' chef (h3.chef-name) where shown. /en/recipes/ listing pages have no ingredient lists.",
+ "ingredients": {
+  "scope": [
+   "#ingredients-content :has(> ul.ingredients)"
+  ],
+  "rows": "ul.ingredients div.ingredient-row",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "li[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-detailv3__description h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-v3-chef h3.chef-name"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.numberof-serving input"
+   ],
+   "take": "attr:value",
+   "drop": "^0*$"
+  },
+  "prep_time": {
+   "css": [
+    "span.preparation-time[itemprop=prepTime]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.page-header_recipe img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.page-header_recipe img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-detailv3__deliveryseason div.recipe-tag-yellow"
+   ],
+   "many": true
+  }
+ }
+}

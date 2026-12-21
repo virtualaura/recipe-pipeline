@@ -1,0 +1,73 @@
+{
+ "domain": "eatme.eu",
+ "version": 4,
+ "notes": "Recipe block is section.recipe-block; ingredient column div.column.m-4 holds h3 group headings and ul.list.bordered rows; 'Kitchen tools' h3 lists equipment. Author shown nowhere visibly (meta author is the web agency).",
+ "ingredients": {
+  "scope": [
+   "section.recipe-block div.column.m-4:has(> h2#ingredients)",
+   "section.recipe-block div.column.m-4"
+  ],
+  "rows": "ul.list li",
+  "headings": "h3",
+  "skip_groups": "(?i)^\\s*(kitchen tools|equipment|utensils)"
+ },
+ "method": {
+  "css": [
+   "div#preparation-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.intro-recipe h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "section.intro-recipe picture img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details-block ul.recipe-details > li:-soup-contains('person')",
+    "div.recipe-details-block ul.recipe-details > li:-soup-contains('piece')",
+    "div.recipe-details-block ul.recipe-details > li:-soup-contains('glass')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "li.preparation-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-details-block ul.recipe-details > li:first-child"
+   ],
+   "drop": "^\\d"
+  },
+  "image_alt": {
+   "css": [
+    "section.intro-recipe picture img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "domain": "easyyums.com",
+ "version": 1,
+ "notes": "GeneratePress/GenerateBlocks blog. 63 of 66 pages: recipe in post body, h3 'Ingredients' followed by one ul.wp-block-list; group headings are li with strong text ending ':' ('For the Red Velvet Crust:'); method is the ol after h3 'Instructions'. 3 of 66 pages carry a WPRM card (div.wprm-recipe-container) with servings and times in p lines ('Servings: 6', 'Prep Time: 15 minutes'). No JSON-LD recipe name or author; author persona shown in a sidebar widget 'Hi! I am Kathleen'. Hero photo is the figure directly inside div.inside-article; no image credit or alt text seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container:has(li.wprm-recipe-ingredient)",
+   "div.dynamic-entry-content:has(> :is(h2,h3,h4):-soup-contains('Ingredients') + ul)"
+  ],
+  "rows": "li.wprm-recipe-ingredient, :is(h2,h3,h4):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4):-soup-contains('Instructions','Directions') ~ ul) > li",
+  "headings": ":is(h2,h3,h4):-soup-contains('Ingredients') ~ :is(h3,h4,h5):-soup-contains-own('For '):not(:is(h2,h3,h4):-soup-contains('Instructions','Directions') ~ *)",
+  "heading_regex": "^([^\\d½¼¾⅓⅔⅛]{3,80}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container .wprm-recipe-instructions-container",
+   ":is(h2,h3,h4):-soup-contains('Instructions') + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ],
+   "strip": "^\\u200b+"
+  },
+  "author_name": {
+   "css": [
+    ":is(h2,h3,h4,h5,p):-soup-contains-own('Hi! I am')"
+   ],
+   "strip": "^Hi!\\s*I am\\s+|[.!]\\s*$"
+  },
+  "servings": {
+   "css": [
+    ".wprm-recipe-servings",
+    "p:-soup-contains-own('Servings:')"
+   ],
+   "strip": "^Servings:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-container p:-soup-contains-own('Prep Time:')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-container p:-soup-contains-own('Cook Time:')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-container p:-soup-contains-own('Total Time:')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.inside-article > figure.gb-block-image img",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

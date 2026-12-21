@@ -1,0 +1,56 @@
+{
+ "domain": "thecookguides.com",
+ "version": 1,
+ "notes": "Ranna WordPress theme, no JSON-LD. Recipe pages (216 of 377) carry div.ingridients-wrap with one div.checkbox label per ingredient ('Name: amount'); try on 150 pages: 88 recipe pages, 88 pass, no group headings seen. 161 pages are listings (recipe_category, recipe_ingredients) and give no rows. Hero photo is div.header-single-post img (data-src), alt has a ' (id) | Povkusu.com' suffix that is stripped. No author, servings, image credit or per-recipe times shown in the recipe post (li.rt-cook-time belongs to related cards). Cuisine is the sidebar 'Geography:' row, absent on 8 of 216 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingridients-wrap div.ingredient-list"
+  ],
+  "rows": "div.checkbox label",
+  "headings": "div.ingredient-list > :not(div.checkbox)"
+ },
+ "method": {
+  "css": [
+   "div.direction-wrap-layout1"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-recipe-layout1 h1.item-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-recipe-layout1 div.header-single-post img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recipe-layout1 div.header-single-post img"
+   ],
+   "take": "attr:alt",
+   "strip": "\\s*\\(\\d+\\)\\s*\\|\\s*Povkusu\\.com$",
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.nation:has(> div.col-6:-soup-contains('Geography')) span.recipe-cuisine"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

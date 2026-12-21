@@ -1,0 +1,54 @@
+{
+ "domain": "gardenia.com.ph",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD on 224 of 224 pages. Recipe body is div.recipe__text with h2 Ingredients then h2 Procedure on 224 of 224 pages; ingredients are ul li on most pages, a p with br lines on older pages. Title div shows 'Name by Gardenia Wellness Team'. Photo is img.wp-post-image in div.recipe__image.",
+ "ingredients": {
+  "scope": [
+   "div.recipe__text"
+  ],
+  "rows": "h2:-soup-contains('Ingredient') ~ ul:not(h2:-soup-contains('Procedure') ~ *) li, h2:-soup-contains('Ingredient') ~ p:not(h2:-soup-contains('Procedure') ~ *), h2:-soup-contains('Ingredient') ~ div:not(h2:-soup-contains('Procedure') ~ *) div[dir='auto']:not(:has(div[dir='auto']))",
+  "split_br": true,
+  "heading_regex": "^(?:For (?:the )?)?([A-Z][^\\d:]{1,40}):\\s*$",
+  "row_strip": "^\\s*[•\\-\\*]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.recipe__text h2:-soup-contains('Procedure') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe__title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe__title > :not(h1)"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe__image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

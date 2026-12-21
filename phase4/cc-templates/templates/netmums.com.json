@@ -1,0 +1,85 @@
+{
+ "domain": "netmums.com",
+ "version": 3,
+ "notes": "Custom WordPress theme (nm-food). Ingredients are li#ingredientN in the first article div.nm-food__recipe-infos (id=\"ingredient1\" on 753 of 758 pages); group headings are plain li rows such as 'For the crumble topping'. Method is li#stepN (744 pages). Servings span.has--i--people only on 7 of 758 pages; no times or image credit on the domain. Author a.author-link is empty on most pages and named on few (egg fried rice). 5 listing pages under /recipes/ have no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "article div.nm-food__recipe-infos:has(li[id^='ingredient'])"
+  ],
+  "rows": "li[id^='ingredient']",
+  "heading_regex": "^(For (?:the )?[^\\d,]{2,40}|[A-Z][^\\d,]{1,40}:)$"
+ },
+ "method": {
+  "css": [
+   "article div.nm-food__recipe-infos:has(li[id^='step'])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.nm-food__title-single"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.nm-food__author-infos a.author-link"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.nm-food__recipe-details__icons span.has--i--people"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article span.top_img img[itemprop='image']",
+    "article div.image_top_single img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article span.top_img img[itemprop='image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "article div.nm-food__recipe-infos li#preparation_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "article div.nm-food__recipe-infos li#cooking_time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "article div.nm-food__recipe-infos li#total_time"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

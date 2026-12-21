@@ -1,0 +1,59 @@
+{
+ "domain": "hickmanseggs.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 51 of 51 pages. Ingredients are li in div.col-md-6.ingredients on 51 of 51; group headings are li without class holding div.boldweight (7 of 51). Title in h4.recipe__title; photo img.wp-post-image in div.recipe__img (49 of 51). Times in div.recipe__times (46 of 51). No author, servings or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.col-md-6.ingredients"
+  ],
+  "rows": "li",
+  "headings": "li:has(div.boldweight)",
+  "heading_regex": "^(?:For the )?([A-Z][A-Za-z ]{1,30}):$"
+ },
+ "method": {
+  "css": [
+   "div.col-md-6:not(.ingredients) ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h4.recipe__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe__img img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__times div.recipe__border:-soup-contains('Prep') p.recipe__time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__times div:-soup-contains('Cook') > p.recipe__time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe__times div:-soup-contains('Ready In') > p.recipe__time"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

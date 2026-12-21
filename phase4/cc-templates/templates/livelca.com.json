@@ -1,0 +1,58 @@
+{
+ "domain": "livelca.com",
+ "version": 1,
+ "notes": "LiveLCA CO2e calculator pages. Ingredients are rows of table#ingredients_table; column 4 (Description) holds the printed ingredient line, other columns are CO2e, product class, kg and country. 199 of 199 pages have ingredients_table and 'Servings:'; 0 of 199 contain '<img' (no recipe photo); 0 of 199 contain 'Author' or 'Created by'; 178 of 199 have a 'Source:' line (often a URL); 195 of 199 have an Instructions section (ol). Tags (div.tag) mix cuisine, category and season.",
+ "ingredients": {
+  "scope": [
+   "table#ingredients_table"
+  ],
+  "rows": "tr > td:nth-of-type(4)"
+ },
+ "method": {
+  "css": [
+   "div#current_recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#current_recipe h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div#current_recipe *:-soup-contains('Servings:'):not(:has(*:-soup-contains('Servings:')))"
+   ],
+   "strip": "^[\\s\\S]*?Servings:\\s*|(?<=\\d)\\s[\\s\\S]*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div#current_recipe *:-soup-contains('Source:'):not(:has(*:-soup-contains('Source:')))"
+   ],
+   "strip": "^\\s*Source:\\s*",
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "div#current_recipe div.tag"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

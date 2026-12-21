@@ -1,0 +1,71 @@
+{
+ "domain": "thecheeselover.co.uk",
+ "version": 1,
+ "notes": "WordPress theme 'creative', no JSON-LD. Ingredients are p elements in the first div.box with a strong INGREDIENTS label; later div.box elements are related-recipe cards. Times and servings in div.options filter-options strong/span pairs. Hero photo in section.hero-slider figure img.",
+ "ingredients": {
+  "scope": [
+   "div.box:has(> strong:-soup-contains('INGREDIENTS'))",
+   "div.box:has(strong:-soup-contains('INGREDIENTS'))"
+  ],
+  "rows": "p",
+  "skip": "^\\s*INGREDIENTS\\s*$",
+  "heading_regex": "^\\s*((?:Ingredients for|For the|For)\\s.{1,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.recipe-content li",
+   "section.recipe-content p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.hero-slider h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.filter-options:has(> strong:-soup-contains('Serves')) > span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.filter-options:has(> strong:-soup-contains('Prep')) > span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.filter-options:has(> strong:-soup-contains('Cook')) > span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.filter-options:has(> strong:-soup-contains('Total')) > span"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.hero-slider figure img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

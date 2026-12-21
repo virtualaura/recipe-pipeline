@@ -1,0 +1,81 @@
+{
+ "domain": "reciperemixes.com",
+ "version": 1,
+ "notes": "WordPress with the Simmer recipe plugin; no JSON-LD. A post can embed several Simmer recipes (div.simmer-embedded-recipe, 2 on mascarpone-cheesecake and eggs-benedict); each embedded recipe title is taken as a group heading, h4 inside div.simmer-recipe-ingredients are sub-group headings. Hero photo in div.entry-thumb. No author byline on sampled pages (entry-meta holds tags and date only). Source printed as 'Source: URL' in div.simmer-recipe-source.",
+ "ingredients": {
+  "scope": [
+   "div.single-content"
+  ],
+  "rows": "li.simmer-ingredient",
+  "headings": "h1.simmer-recipe-title, div.simmer-recipe-ingredients h4"
+ },
+ "method": {
+  "css": [
+   "ol.simmer-instructions, ul.simmer-instructions, div.simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-thumb img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-thumb img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.simmer-recipe-source"
+   ],
+   "strip": "^\\s*Source:\\s*",
+   "many": true
+  }
+ }
+}

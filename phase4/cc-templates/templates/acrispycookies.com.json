@@ -1,0 +1,79 @@
+{
+ "domain": "acrispycookies.com",
+ "version": 1,
+ "notes": "Custom theme. Recipe card ingredient list is one ul of li.ingredient-item (326 of 328 pages); no group headings on 328 of 328 pages (no ingredient-group marker). Narrative above the card repeats ingredients in tables and lists with 'Why this?' / 'Sub:' notes; those are not taken. 2 of 328 pages are listing pages (recipes/page-N) with no card. No image credit markup on 328 of 328 pages. Card occasionally omits an ingredient the narrative lists (easy-smores-bars heavy cream; andes-candy-cookies flaky sea salt).",
+ "ingredients": {
+  "scope": [
+   "div:has(> ul > li.ingredient-item)"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "div:has(> ul > li.ingredient-item) ~ div:-soup-contains('Instructions:')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.entry-header h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-meta div.meta-info a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Servings')) span.time-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Preparation')) span.time-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Cooking')) span.time-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-timing div.time-item:has(span.time-label:-soup-contains('Total')) span.time-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.main-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Category:')"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rc-tags-row span.rc-tag:-soup-contains('Cuisine:')"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

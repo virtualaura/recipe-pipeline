@@ -1,0 +1,86 @@
+{
+ "domain": "bayevskitchen.com",
+ "version": 1,
+ "notes": "bayevskitchen.com: WP Recipe Maker card (wprm-recipe-ingredients-container on 160 of 164 pages). 3 of the 4 card-less pages are recipes with a plain post list: ul after an h2 'What You/you Need' (asian-broccoli, rainbow-trout) or an ol right after an h2 'Ingredients' (pumpkin-seed-pesto); name from h1, image from og:image there. 1 page gives no rows. Group headings .wprm-recipe-group-name on 32 of 164. No byline on the card or post; every page carries the sidebar 'About me: Hi, I'm Alex.' box (p.gb-headline-ff3f4ce4), taken as the author persona. Card image .wprm-recipe-image img (lazy-loaded). Servings span.wprm-recipe-servings on 157 of 164. No image credit marker ('Photo by' 0 of 164).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.dynamic-entry-content > h2:is(:-soup-contains('What You Need'), :-soup-contains('What you Need')) ~ ul",
+   "div.dynamic-entry-content h2:-soup-contains('Ingredients') + ol"
+  ],
+  "rows": "li",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.gb-headline"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.gb-headline-ff3f4ce4:-soup-contains(\"I'm \")"
+   ],
+   "strip": "^\\s*Hi,\\s*I['’]m\\s+|\\s*[.|][\\s\\S]*$"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

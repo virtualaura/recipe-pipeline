@@ -1,0 +1,61 @@
+{
+ "domain": "getgreece.com",
+ "version": 1,
+ "notes": "Wix dynamic pages. Recipe pages under /recipes/; /lists/ pages are restaurant lists with no recipe. Ingredients sit in the one Wix rich-content viewer that has h3 group headings (h3 heading + ul li rows). Prep, cook, serves and level are separate rich-text boxes after a label box ('Prep Time:', 'Cook Time:', 'Serves:'), values are bare numbers. Hero photo is the single wow-image img on recipe pages. No author byline on the recipe page.",
+ "ingredients": {
+  "scope": [
+   "div.wixui-rich-content-viewer:has(h3)"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.wixui-rich-content-viewer:not(:has(h3)):has(li)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "wow-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "wow-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=richTextElement]:has(span:-soup-contains('Serves:')) + div"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div[data-testid=richTextElement]:has(span:-soup-contains('Prep Time:')) + div"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div[data-testid=richTextElement]:has(span:-soup-contains('Cook Time:')) + div"
+   ]
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "domain": "bothwellcheese.com",
+ "version": 1,
+ "notes": "Two layouts, no JSON-LD on 231 pages. Main theme (/recipe/, 220 pages): div.recipe-page--ingredients with ul li rows and p strong group headings; aside.recipe-page--meta p holds time, Serves and category; hero photo is a background-image style in the article; 'Recipe Creator:' line in div.recipe-page--description on 202 pages. Bricks layout (/flavour/recipe/, 11 pages): div.brxe-block with h2 Ingredients, p group headings, icon boxes with Serves and Prep/Cook Time; photo only in og:image.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-page--ingredients",
+   "main div.brxe-block:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p:has(br)",
+  "headings": "p:not(:has(br))",
+  "split_br": true,
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-page--directions",
+   "main div.brxe-block:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-page--headline",
+    "h1.brxe-post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-page--description p:-soup-contains('Recipe Creator')"
+   ],
+   "strip": "^\\s*Recipe Creator\\s*:\\s*"
+  },
+  "servings": {
+   "css": [
+    "aside.recipe-page--meta > p",
+    "section.recipe-hero div.brxe-icon-box p:-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?(?=Serves)|\\s*Filed under[\\s\\S]*$",
+   "drop": "^(?!Serves)|^Serves\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "aside.recipe-page--meta > p"
+   ],
+   "strip": "\\s*\\([\\s\\S]*$|\\s*Serves[\\s\\S]*$",
+   "drop": "^(?:N/?A|0+|-+)?$"
+  },
+  "prep_time": {
+   "css": [
+    "section.recipe-hero div.brxe-icon-box p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^[\\s\\S]*?Prep Time\\s*:\\s*|\\s*\\|[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "section.recipe-hero div.brxe-icon-box p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^[\\s\\S]*?Cook Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/uploads/']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "aside.recipe-page--meta > p span a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "main div.brxe-block:has(> h2:-soup-contains('Instructions')) p:-soup-contains('As featured in')"
+   ],
+   "strip": "^\\s*As featured in\\s*",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

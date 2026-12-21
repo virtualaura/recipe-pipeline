@@ -1,0 +1,103 @@
+{
+ "domain": "latinofoodie.com",
+ "version": 1,
+ "notes": "103 pages. Four layouts: Mediavine Create card (div.mv-create-ingredients), EasyRecipe card (div.ERIngredients), WPRM fallback card (div.wprm-fallback-recipe-ingredients), and free-form posts where an 'Ingredients' marker paragraph or heading is followed by br-separated paragraphs or ul lists. On free-form pages the rows are all blocks after the first marker; method and tips blocks are dropped by skip_groups on their heading line. A Yields or Serves line starts a new group, so a later recipe on the page is kept. Pages with no marker and no card take ul lists only. Author is the visible byline (102 of 102 pages with rows). No visible photo credit: 'Photo by' and 'Photo credit' on 0 of 103 pages.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "div.ERIngredients",
+   "div.wprm-fallback-recipe-ingredients",
+   "div.entry-content"
+  ],
+  "rows": "div.mv-create-ingredients li, div.ERIngredients li, div.wprm-fallback-recipe-ingredients li, div.entry-content > p:is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')), div.entry-content > :is(p, h2, h3, h4, h5, h6):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ :is(p, h2, h3, h4, h5, h6), div.entry-content > :is(p, h2, h3, h4, h5, h6):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')) ~ ul > li, div.entry-content:not(:has(> :is(p, h2, h3, h4, h5, h6):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) > ul > li",
+  "headings": "div.wprm-fallback-recipe-ingredients h4, div.wprm-fallback-recipe-ingredients h5",
+  "split_br": true,
+  "skip": "^(?:Prep [Tt]ime|Cook [Tt]ime|Total [Tt]ime)\\b",
+  "heading_regex": "^((?:Ingredients?|INGREDIENTS?|Procedure|PROCEDURE|Instructions|INSTRUCTIONS|Directions|DIRECTIONS|Method|METHOD|Preparation|PREPARATION|Tips|Notes?)(?=\\s*:?\\s*$)|[A-Z][A-Za-z ,'’-]{2,40}(?=:\\s*$)|(?:Yields?|Serves)\\b[^.]{0,30}$)",
+  "skip_groups": "(?i)^(procedure|instructions?|directions?|method|preparation|tips|notes?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "div.ERInstructions",
+   "div.wprm-fallback-recipe-instructions",
+   "div.entry-content > :is(p, h2, h3, h4, h5, h6):is(:-soup-contains('Procedure'), :-soup-contains('PROCEDURE'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Method'), :-soup-contains('Preparation')) ~ :is(p, ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title",
+    "div.ERName",
+    "h2.wprm-fallback-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.twp-featured-image img",
+    "div.entry-content img[class*='wp-image-']",
+    "div.entry-content p img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.twp-featured-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div.mv-create-time-yield span.mv-create-time-format",
+    "div.entry-content > p:has(br):is(:-soup-contains('Serves'), :-soup-contains('Yield'))"
+   ],
+   "strip": "(?s)^.*?\\b(?:Serves|Yields?)\\b:?\\s*|\\.?\\s*(?:Prep|Cook|Total|Ingredients)\\b.*$|\\.\\s*$",
+   "drop": "^.{31,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format",
+    "div.entry-content > p:has(br):-soup-contains('Prep time')"
+   ],
+   "strip": "(?s)^.*?\\bPrep time\\b:?\\s*|\\s*(?:Cook|Total|Ingredients|Serves|Yields?)\\b.*$",
+   "drop": "^.{31,}$"
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format",
+    "div.entry-content > p:has(br):-soup-contains('Cook time')"
+   ],
+   "strip": "(?s)^.*?\\bCook time\\b:?\\s*|\\s*(?:Prep|Total|Ingredients|Serves|Yields?)\\b.*$",
+   "drop": "^.{31,}$"
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Adapted from')"
+   ],
+   "strip": "(?s)^.*?Adapted from\\s+(?:a recipe by\\s+)?|’s\\s+.*$|\\.\\s*$",
+   "drop": "^.{81,}$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Adapted from'):-soup-contains('cookbook')"
+   ],
+   "strip": "(?s)^.*’s\\s+|\\s+cookbook\\.?\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

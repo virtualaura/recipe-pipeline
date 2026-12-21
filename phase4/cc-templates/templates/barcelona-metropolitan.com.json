@@ -1,0 +1,85 @@
+{
+ "domain": "barcelona-metropolitan.com",
+ "version": 1,
+ "notes": "104 saved pages, no JSON-LD on 104 of 104. Recipes are articles in div#content with an Ingredients heading (p or h3); rows are ul li or one p per line, stopped at the Method or Steps heading. A ul directly after a second Ingredients heading is also taken (recipe-calcots-beer-batter). Group headings are plain lines, matched by heading_regex and kept as rows. No Method heading on some pages, so short method prose can remain as rows. Author absent on 16 of 95 pages with rows.",
+ "ingredients": {
+  "scope": [
+   "div#content[itemprop='articleBody'] > div:has(> :is(p,h2,h3,h4):-soup-contains('INGREDIENTS','Ingredients'):not(:-soup-contains('Key ')))"
+  ],
+  "rows": ":is(p,h2,h3,h4):-soup-contains('INGREDIENTS','Ingredients'):not(:-soup-contains('Key ')) + ul > li, :is(p,h2,h3,h4):-soup-contains('INGREDIENTS','Ingredients'):not(:-soup-contains('Key ')) ~ ul:not(:is(p,h2,h3,h4):-soup-contains('METHOD','Method','PREPARATION','Preparation','Instructions','INSTRUCTIONS','Directions','DIRECTIONS','STEPS','Steps'):not(:-soup-contains('time')) ~ ul) > li, :is(p,h2,h3,h4):-soup-contains('INGREDIENTS','Ingredients'):not(:-soup-contains('Key ')) ~ p:not(:is(p,h2,h3,h4):-soup-contains('METHOD','Method','PREPARATION','Preparation','Instructions','INSTRUCTIONS','Directions','DIRECTIONS','STEPS','Steps'):not(:-soup-contains('time')) ~ p):not(:-soup-contains('METHOD','Method','PREPARATION','Preparation','Instructions','INSTRUCTIONS','Directions','DIRECTIONS','STEPS','Steps'):not(:-soup-contains('time')))",
+  "headings": "h4:not(:-soup-contains('INGREDIENTS','Ingredients'))",
+  "heading_regex": "^((?:For|FOR) [^.]{2,60}|[A-Z][A-Z ’'-]{2,40}|[A-Z][^.:,]{2,40}:)\\s*:?$",
+  "row_strip": "^[•·]\\s*",
+  "skip": "^[A-Z][a-z]+ .{150,}$|^(?:[•·]\\s*)?(?:Serves|Makes|Prep time|Cook time|Cooking time|Preparation time|Difficulty|Taken from|Adapted from|Recipe adapted|Recipe taken|This recipe comes from|Published|First published|Visit)\\b"
+ },
+ "method": {
+  "css": [
+   "div#content[itemprop='articleBody'] > div > ol",
+   ":is(p,h2,h3,h4):-soup-contains('METHOD','Method','PREPARATION','Preparation','Instructions','INSTRUCTIONS','Directions','DIRECTIONS','STEPS','Steps'):not(:-soup-contains('time')) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop='headline']"
+   ],
+   "strip": "^(?:Barcelona\\s+)?(?:Recipi?es?|Cooking)\\s*:\\s*|\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "span[itemprop='author']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div#content div.file img.mp-lazyload"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "p.credits:-soup-contains('hoto','Image','Credit')"
+   ],
+   "strip": "^.*?(?:[Pp]hotos?|[Ii]mage|[Cc]redit)\\s*(?:by|:)\\s*|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div#content > div > :is(p,h2,h3,h4):-soup-contains('INGREDIENTS (','Ingredients (')",
+    "div#content > div > p:is(:-soup-contains('Serves '),:-soup-contains('Makes '))"
+   ],
+   "strip": "^.*?\\(\\s*|\\s*\\).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div#content > div li:-soup-contains('Preparation time')",
+    "div#content > div > p:-soup-contains('Prep time','Preparation time')"
+   ],
+   "strip": "^.*?(?:Prep|Preparation) time\\s*:\\s*|,.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#content > div > p:-soup-contains('Cook time','Cooking time')"
+   ],
+   "strip": "^.*?(?:Cook|Cooking) time\\s*:\\s*|,.*$"
+  },
+  "recipe_book": {
+   "css": [
+    "div#content > div > p:is(:-soup-contains('Taken from'),:-soup-contains('taken from'),:-soup-contains('dapted from'),:-soup-contains('recipe comes from'))"
+   ],
+   "strip": "^.*?\\bfrom\\s+(?:[^.]*?’s cookbook\\s+)?['‘]?|['’]?\\s+by\\s.*$|,\\s.*$|\\s*\\(\\d{4}\\).*$|\\.\\s*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div#content > div > p:is(:-soup-contains('Taken from'),:-soup-contains('dapted from'),:-soup-contains('recipe comes from')):-soup-contains(' by ')"
+   ],
+   "strip": "^.*?\\bby\\s+|\\s*\\(.*$|\\.\\s*$",
+   "many": true
+  }
+ }
+}

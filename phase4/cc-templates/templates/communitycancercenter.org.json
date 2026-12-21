@@ -1,0 +1,53 @@
+{
+ "domain": "communitycancercenter.org",
+ "version": 1,
+ "notes": "Elementor WordPress posts, no recipe plugin and no JSON-LD on 346 pages; the recipe is free text in div.news_info: an Ingredients heading (p or h2-h6, also 'All you need' or a lowercase 'ingredients' label) followed by ul/li or p rows, then a Directions/Instructions/Preparation/Method/'All you do' heading. On some pages the Ingredients heading p itself holds the rows split by <br> (individualized-apple-crisp, tandoori-chicken-skewers). Group labels are plain p lines ('For the Dressing', 'Streusel'). Title in the theme-post-title widget; photo in the featured-image widget (261 of 324 pages with rows), none on the rest (maple-glazed-salmon-for-one). Author only as an 'Author:' line in the body (47 of 324); servings as a Servings/Serves/Yield line (54 of 324). No image credit and no structured times seen. 22 of 346 pages give no rows: articles, category listings and prose pages without an ingredient list (quick-eight-vegetable-soup).",
+ "ingredients": {
+  "scope": [
+   "div.news_info > div.elementor-widget-container"
+  ],
+  "rows": "p:-soup-contains('Ingredients','INGREDIENTS'):has(br), :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients','INGREDIENTS','All you need'), :-soup-contains('ingredients'):not(:-soup-contains('.'))) ~ ul:not(:is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','All you do') ~ *) li:not(:has(li)), :is(p,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredients','INGREDIENTS','All you need'), :-soup-contains('ingredients'):not(:-soup-contains('.'))) ~ p:not(:is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','All you do') ~ *):not(:-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','All you do'))",
+  "split_br": true,
+  "heading_regex": "^((?:For|FOR) (?:the |THE )?[^\\d,]{2,40}?):?$",
+  "skip": "^[\\s\\u200b\\u00a0]*((Ingredients|INGREDIENTS)\\s*:?[\\s\\u200b\\u00a0]*)?$"
+ },
+ "method": {
+  "css": [
+   "div.news_info > div.elementor-widget-container > :is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','DIRECTIONS','Instructions','INSTRUCTIONS','Preparation','PREPARATION','Method','METHOD','All you do') ~ :is(p,ol,ul):not(:-soup-contains('Calories','Sugars','Sodium'))",
+   "div.news_info ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.elementor-widget-theme-post-title .elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-widget-theme-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.news_info > div.elementor-widget-container > :is(p,h3,h4,h5,h6):-soup-contains('Author:')"
+   ],
+   "strip": "^.*?Author:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.news_info > div.elementor-widget-container > :is(p,h3,h4,h5,h6):-soup-contains('Servings','Serves','Yield','SERVINGS')"
+   ],
+   "strip": "^.*?(Servings|Serves|Yield|SERVINGS)s?\\s*:?\\s*",
+   "drop": "\\s*(ingredients|Ingredients|INGREDIENTS).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

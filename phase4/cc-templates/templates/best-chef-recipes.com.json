@@ -1,0 +1,85 @@
+{
+ "domain": "best-chef-recipes.com",
+ "version": 1,
+ "notes": "WordPress (Elara theme), no recipe plugin, 149 pages. Ingredients are plain ul lists in div.entry-content after a heading containing 'Ingredients' (h2-h5 on most pages, or a p 'Ingredients:' / bare p 'Ingredients' on a few), with sub-groups introduced by a p or h3 ('For the Tangy Kimchi Slaw:', 'Broth Ingredients') before each ul; the lists end at the Instructions/Directions/Method heading. Newer article.bcr-recipe pages split groups into h3 headings inside sections. 4 SEO-style pages carry ingredients only in wp-block-table tables (th 'Ingredients:' + td cells, or a header row 'Ingredients | Quantity'). An 'Ingredient Notes' h2 precedes an intro list on the emmer farrotto page and is excluded. Photo: div.entry-thumb img.wp-post-image on 147 of 148 recipe pages; one page has only a discord CDN image in the content. Author: span.entry-author byline on every page. Times, yield and cuisine sit in one p 'Prep Time: ... | Yield: ... | Cuisine: ... | Author:' on 100 pages ('Yield:'); no image credit marker found.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(:is(h2,h3,h4,h5):-soup-contains('ngredient'):not(:-soup-contains('Note'),:-soup-contains('Why'),:-soup-contains('About'),:-soup-contains('Tip'),:-soup-contains('ubstitut')), p:-soup-contains('Ingredients:'), p:-soup-contains('Ingredients'):not(:-soup-contains(' '))) ~ :is(ul,ol):not(:is(:is(h2,h3,h4,h5):is(:-soup-contains('nstruction'),:-soup-contains('irection'),:-soup-contains('ethod'),:-soup-contains('reparation'),:-soup-contains('Steps')), p:is(:-soup-contains('Instructions:'),:-soup-contains('Directions:'),:-soup-contains('Method:'),:-soup-contains('Preparation:')), p:is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method')):not(:-soup-contains(' '))) ~ *) > li, figure.wp-block-table tr:has(> th:-soup-contains('ngredient')) > td, figure.wp-block-table table:has(tr:first-child > th:-soup-contains('ngredient')) tr:has(> td):not(:has(> th))",
+  "headings": ":is(h2,h3,h4,h5,p):has(+ :is(ul,ol)):not(:is(:is(h2,h3,h4,h5):is(:-soup-contains('nstruction'),:-soup-contains('irection'),:-soup-contains('ethod'),:-soup-contains('reparation'),:-soup-contains('Steps')), p:is(:-soup-contains('Instructions:'),:-soup-contains('Directions:'),:-soup-contains('Method:'),:-soup-contains('Preparation:')), p:is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method')):not(:-soup-contains(' '))) ~ *)",
+  "heading_regex": "^([A-Za-z][^:\\d]{1,50}):$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content :is(:is(h2,h3,h4,h5):is(:-soup-contains('nstruction'),:-soup-contains('irection'),:-soup-contains('ethod'),:-soup-contains('reparation'),:-soup-contains('Steps')), p:is(:-soup-contains('Instructions:'),:-soup-contains('Directions:'),:-soup-contains('Method:'),:-soup-contains('Preparation:')), p:is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('Method')):not(:-soup-contains(' '))) ~ :is(ol,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author a",
+    "span.entry-author"
+   ],
+   "strip": "^by\\s+"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-thumb img.wp-post-image",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-thumb img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(p,li):-soup-contains('Yield:')"
+   ],
+   "strip": "(?s)^.*?Yield:\\s*|\\s*(?:\\||\\n|Prep Time:|Cook Time:|Total Time:|Yield:|Cuisine:|Author:|Category:|Keywords:|Course:).*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content :is(p,li):-soup-contains('Prep Time:')"
+   ],
+   "strip": "(?s)^.*?Prep Time:\\s*(?:Estimated\\s*)?|\\s*(?:\\||\\n|Prep Time:|Cook Time:|Total Time:|Yield:|Cuisine:|Author:|Category:|Keywords:|Course:).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content :is(p,li):-soup-contains('Cook Time:')"
+   ],
+   "strip": "(?s)^.*?Cook Time:\\s*(?:Estimated\\s*)?|\\s*(?:\\||\\n|Prep Time:|Cook Time:|Total Time:|Yield:|Cuisine:|Author:|Category:|Keywords:|Course:).*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content :is(p,li):-soup-contains('Total Time:')"
+   ],
+   "strip": "(?s)^.*?Total Time:\\s*(?:Estimated\\s*)?|\\s*(?:\\||\\n|Prep Time:|Cook Time:|Total Time:|Yield:|Cuisine:|Author:|Category:|Keywords:|Course:).*$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.entry-content :is(p,li):-soup-contains('Cuisine:')"
+   ],
+   "strip": "(?s)^.*?Cuisine:\\s*|\\s*(?:\\||\\n|Prep Time:|Cook Time:|Total Time:|Yield:|Cuisine:|Author:|Category:|Keywords:|Course:).*$"
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-category a"
+   ],
+   "many": true
+  }
+ }
+}

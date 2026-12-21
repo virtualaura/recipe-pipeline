@@ -1,0 +1,77 @@
+{
+ "domain": "ohioeggs.com",
+ "version": 1,
+ "notes": "ProcessWire site, no JSON-LD. Recipe pages: div.recipe-ingredients > div.ingredients-main holds one or more div.ingredients blocks, each with an optional h4 group heading and div.product-entry.ingredient span.name rows (li rows on 3 pages, e.g. caprese-egg-muffins). Hero photo in div.recipe-hero. Author shown either in div.recipe-blogger (81 pages) or div.recipe-attribution ('Photo and recipe provided by ...' 67 pages, 'Recipe courtesy of ...' 20 pages); about 205 pages show no author. Category listing pages (e.g. /recipes/desserts/page4/) have no ingredient block.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.ingredients-main"
+  ],
+  "rows": "div.product-entry.ingredient span.name, div.ingredients li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section#recipe div.recipe__header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-blogger div.blogger__main > *:first-child",
+    "div.recipe-attribution"
+   ],
+   "strip": "^.*?(provided by|courtesy of)\\s+(the\\s+)?|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe__meta div.recipe-yield"
+   ],
+   "strip": "^\\s*restaurant\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe__meta div.recipe-prep-time"
+   ],
+   "strip": "^\\s*grocery\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe__meta div.recipe-cook-time"
+   ],
+   "strip": "^\\s*timer\\s*Cook:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-hero img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-attribution:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?provided by\\s+(the\\s+)?|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.recipe-categories li"
+   ],
+   "many": true
+  }
+ }
+}

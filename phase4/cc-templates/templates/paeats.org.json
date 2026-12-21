@@ -1,0 +1,74 @@
+{
+ "domain": "paeats.org",
+ "version": 1,
+ "notes": "Custom WordPress/Beaver Builder recipe card div.c-recipe on 146 of 147 pages; 1 series listing page (/series/pa-wines-vines/) without a card. Ingredients are li.c-recipe__ingredient inside div.c-recipe__part; multi-recipe pages (e.g. 2 Ways, 4 Ways) have several parts headed h2.c-recipe__part-subtitle (subtitle on 7 of 147 pages); some pages mark groups as rows 'FOR CHICKEN:'. Featured photo div.c-featured-media__image on 88 of 147 pages; braised-chicken-and-polenta has its dish photo only in div.c-recipe__conclusion; other pages show no recipe photo. Author appears only in JSON-LD, never printed (0 visible hits on sampled pages). Times in div.c-recipe__times table: th labels Prep/Cook/Total, td values in the same order.",
+ "ingredients": {
+  "scope": [
+   "div.c-recipe__parts"
+  ],
+  "rows": "li.c-recipe__ingredient",
+  "headings": "h2.c-recipe__part-subtitle",
+  "heading_regex": "^(?:FOR|For)\\s+(?:THE\\s+|the\\s+)?(.+?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "ol.c-recipe__steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fl-heading",
+    "h2.c-recipe__title"
+   ],
+   "strip": "^(?:Nourish PA|PA Vines (?:&|&#038;|and) Wines Recipes?|PA Wines (?:&|and) Vines Recipes?)\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.c-featured-media__image img",
+    "div.c-recipe__conclusion img:not([src*='Logo']):not([src*='logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.c-featured-media__image img",
+    "div.c-recipe__conclusion img:not([src*='Logo']):not([src*='logo'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.c-recipe__yield td"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.c-recipe__times td:nth-of-type(1)"
+   ],
+   "drop": "^\\s*(?:0\\s*)?min\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.c-recipe__times td:nth-of-type(2)"
+   ],
+   "drop": "^\\s*(?:0\\s*)?min\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.c-recipe__times td:nth-of-type(3)"
+   ],
+   "drop": "^\\s*(?:0\\s*)?min\\s*$"
+  }
+ }
+}

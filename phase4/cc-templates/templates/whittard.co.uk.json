@@ -1,0 +1,65 @@
+{
+ "domain": "whittard.co.uk",
+ "version": 1,
+ "ingredients": {
+  "scope": [
+   "div#ingredients",
+   "div[class~='pr-[10px]']",
+   "div#primary :-soup-contains-own('Ingredients') + div"
+  ],
+  "rows": "p, li:not(.list-none)",
+  "skip": "^(?:INGREDIENTS|METHOD|SHARE ME)$",
+  "heading_regex": "^(?=(?:For |To make )[^,.:\\d]{2,60}:?$|[A-Z][^\\d,.:]{1,50}:$)(.+?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div#method",
+   "div[class~='pl-[10px]']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#primary img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div#primary img"
+   ],
+   "take": "attr:alt"
+  },
+  "servings": {
+   "css": [
+    "div#primary :-soup-contains-own('Serves') + *",
+    "div#primary :-soup-contains-own('Makes') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div#primary :-soup-contains-own('Prep Time') + *",
+    "div#primary p:-soup-contains('Prep:')"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div#primary :-soup-contains-own('Time'):not(:-soup-contains-own('Prep')):not(:-soup-contains-own('Cook')) + *"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

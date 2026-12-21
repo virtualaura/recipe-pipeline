@@ -1,0 +1,52 @@
+{
+ "domain": "terrasana.com",
+ "version": 1,
+ "notes": "React (CSS-module class names, matched with [class*=]) recipe pages under /recipe/: 185 of 230 saved pages carry div.recipe-sidebar-component_ingredientBlock; the other 45 are product pages and articles (no rows). Ingredients sit in one or more ingredientBlock divs, each item a div or a (product link) listDetailItem; multi-block pages title each block with span.ingredientBlockTitle ('For the filling:'), used as group headings. Kitchenware items in the same sidebar sit outside ingredientBlock and are excluded. Author is the chefDetails name, absent on 22 of 185 recipe pages. Yield is the first infoCard listIcon not naming minutes ('2 servings', '1 glass', '15-20 gyoza'); the only time shown is 'N minutes preparation'. Image is the full-screen slider photo. No image credit, recipe_source or recipe_book seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div[class*='recipe-sidebar-component_ingredientBlock']"
+  ],
+  "rows": "[class*='list-detail-item-component_listDetailItem']",
+  "headings": "span[class*='recipe-sidebar-component_ingredientBlockTitle']"
+ },
+ "method": {
+  "css": [
+   "div[class*='recipe-main-component_preparation']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div[class*='recipe-header-component_mainContent'] h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*='recipe-sidebar-component_chefDetails']"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div[class*='recipe-header-component_infoCard'] span[class*='recipe-header-component_listIcon']:not(:-soup-contains('minute')):not(:-soup-contains('hour')):not(:-soup-contains('Share'))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div[class*='recipe-header-component_infoCard'] span[class*='recipe-header-component_listIcon']:-soup-contains('preparation')"
+   ],
+   "strip": "\\s*preparation$"
+  },
+  "image_url": {
+   "css": [
+    "div[class*='full-screen-slider-component_imageWrapper'] img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "meal_type": {
+   "css": [
+    "div[class*='recipe-header-component_infoCard'] span:not([class*='listIcon']):not([class*='share'])"
+   ]
+  }
+ }
+}

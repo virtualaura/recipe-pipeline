@@ -1,0 +1,76 @@
+{
+ "domain": "sugardetoxlab.com",
+ "version": 1,
+ "notes": "Cookandmeal WordPress theme. Recipe card div#post-recipe-block (RDFa typeof=Recipe) holds h3[property=name], icon row (prep time, cooking time, servings, total time), an Equipment column and an Ingredients column of li > p[property=recipeIngredient], and an ol of method steps. Group headings are inline rows such as 'For the Ravioli:'. 16 of 489 pages have no recipe card (articles such as chamomile-tea) and give no rows. Byline and categories in div.page-item-title-single (other post-categories blocks on the page belong to related posts); card image is img[property=image] (lazy, real URL in noscript/data-lazy-src).",
+ "ingredients": {
+  "scope": [
+   "div#post-recipe-block div.post-recipe-details-column:has(> h4:-soup-contains('Ingredient'))",
+   "div#post-recipe-block"
+  ],
+  "rows": "p[property='recipeIngredient']",
+  "heading_regex": "^(?:For (?:the )?)?([^,]{2,50}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div#post-recipe-block ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#post-recipe-block h3[property='name']",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.page-item-title-single div.post-author span.fn",
+    "div.post-author span.fn"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.post-recipe-icon:has(div.post-recipe-icon-title:-soup-contains('servings')) div.post-recipe-icon-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.post-recipe-icon:has(div.post-recipe-icon-title:-soup-contains('prep')) div.post-recipe-icon-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.post-recipe-icon:has(div.post-recipe-icon-title:-soup-contains('cooking')) div.post-recipe-icon-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.post-recipe-icon:has(div.post-recipe-icon-title:-soup-contains('total')) div.post-recipe-icon-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#post-recipe-block img[property='image']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div#post-recipe-block img[property='image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.page-item-title-single div.post-categories a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

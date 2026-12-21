@@ -1,0 +1,51 @@
+{
+ "domain": "boarshead.com",
+ "version": 1,
+ "notes": "Next.js site, no recipe plugin. 596 of 616 pages are recipe detail pages; 20 are /recipes/<collection> listings with no Ingredients block. Ingredients sit in div.sticky > div.grid as alternating div.text-center amount cells and span.text-lg name cells (amount joined by prefix). 25 pages carry group headings as rows reading 'Header, <name>' (heading_regex); the 'Tools' group (charcuterie-cones) is equipment and skipped. Method is the ol list. Hero photo is the single empty-alt img in the second column of the h1 section (595 of 596 pages); product images elsewhere carry product alts. Servings is the input value of the Serves stepper (596 of 596). No author, image credit, image alt or times shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.sticky div.grid"
+  ],
+  "rows": "span.text-lg",
+  "prefix": "div.text-center",
+  "heading_regex": "^Header\\s*,\\s*(.+)$",
+  "skip_groups": "^(Tools|Equipment)$"
+ },
+ "method": {
+  "css": [
+   "ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section:has(h1) > *:nth-child(2) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section:has(h1) div.hidden.md\\:flex input"
+   ],
+   "take": "attr:value"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

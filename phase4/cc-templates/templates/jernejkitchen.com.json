@@ -1,0 +1,81 @@
+{
+ "domain": "jernejkitchen.com",
+ "version": 3,
+ "notes": "Drupal site, no recipe plugin. Ingredient view div.view-field-collection-view-ingredients on 866 of 866 pages; each group is an h3 plus div.col-lg-12 rows (7 groups on prekmurska-gibanica; single-group pages use the recipe name as h3). Method in div.view-recipe-method. Equipment is a separate view (view-recipe-tools), outside the ingredient scope; try flags it as amount_after on 19 of 150 pages. Servings/times are li items in view-field-collection-view-basicinfo-recipe ('serves'/'makes', 'preparation:', 'cook:'/'bake:', 'total time:'); servings on 148 of 150 pages. No author byline ('Recipe by'/'Written by'/'Author:' on 0 of 866 pages); no photo credit seen. Header photo in section.headerphoto on 150 of 150.",
+ "ingredients": {
+  "scope": [
+   "div.view-field-collection-view-ingredients"
+  ],
+  "rows": "div.col-lg-12",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.view-recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.introtext h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.view-field-collection-view-basicinfo-recipe li:-soup-contains('serves')",
+    "div.view-field-collection-view-basicinfo-recipe li:-soup-contains('makes')",
+    "div.view-field-collection-view-basicinfo-recipe li:-soup-contains('Serves')",
+    "div.view-field-collection-view-basicinfo-recipe li:-soup-contains('Makes')",
+    "div.view-field-collection-view-basicinfo-recipe li:first-child:not(:-soup-contains(':'))"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.view-field-collection-view-basicinfo-recipe li:-soup-contains('reparation')",
+    "div.view-field-collection-view-basicinfo-recipe li:-soup-contains('rep:')"
+   ],
+   "strip": "^.*?[Pp]rep(aration)?:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.view-field-collection-view-basicinfo-recipe li:-soup-contains('ook:')",
+    "div.view-field-collection-view-basicinfo-recipe li:-soup-contains('ake:')"
+   ],
+   "strip": "^\\s*([Cc]ook|[Bb]ake):\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.view-field-collection-view-basicinfo-recipe li:-soup-contains('otal time')"
+   ],
+   "strip": "^\\s*[Tt]otal time:?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.introtext a[href^='/dish-type/']"
+   ],
+   "strip": "^\\s*#\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.headerphoto img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.headerphoto img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

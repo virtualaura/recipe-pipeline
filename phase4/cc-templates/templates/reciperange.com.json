@@ -1,0 +1,78 @@
+{
+ "domain": "reciperange.com",
+ "version": 1,
+ "notes": "Gourmet-style WordPress theme (gt- classes). Recipe card in div.gt-recipe-overview-box; ingredients are li rows in div.gt-recipe-ingredients, quantity in a span and food in div.gt-desc; group headings are li rows ending in ':' (For the Salad:). Directions in div.gt-recipe-directions. 100 of 163 pages have the card; the 63 others are blog, tag and cooking-time listings. Recipe photo lazy-loaded in img[data-src]. Serving row (li.gt-serving) on 78 of 100 card pages. No photo credit text on 163 of 163 pages.",
+ "ingredients": {
+  "scope": [
+   "div.gt-recipe-ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*([^\\d\\s][^:]{1,60}(?=:\\s*$)|For (?:the )?[A-Z][^\\d:,]{1,40}$)"
+ },
+ "method": {
+  "css": [
+   "div.gt-recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.gt-recipe-overview-box h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.gt-recipe-overview-box div.gt-author a:not(:has(img))"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.gt-recipe-overview-box li.gt-serving"
+   ],
+   "strip": "^Serves\\s+|\\s*Serving$"
+  },
+  "prep_time": {
+   "css": [
+    "div.gt-recipe-overview-box li.gt-preparation-time"
+   ],
+   "strip": "\\s*Preparation Time$"
+  },
+  "cook_time": {
+   "css": [
+    "div.gt-recipe-overview-box li.gt-cooking-time"
+   ],
+   "strip": "\\s*Cooking Time$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.gt-recipe-overview-box li.gt-cuisine"
+   ],
+   "strip": "\\s*Cuisine$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.gt-recipe-overview-box div.gt-categories a"
+   ],
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "div.gt-recipe-overview-box img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:data-src",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.gt-recipe-overview-box img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

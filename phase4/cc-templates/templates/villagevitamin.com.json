@@ -1,0 +1,64 @@
+{
+ "domain": "villagevitamin.com",
+ "version": 1,
+ "notes": "Drupal panels site, no JSON-LD. Ingredients in div.field-ingredients ul > li; some pages nest a sub-list inside an li ('optional ingredients:', 'Garnish, placed on one spear:'). Yield in div.field-yield, prep in div.field-prep-time; no cook/total time fields. Book source in div.field-recipe-source on 27 of 110 pages. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.field-ingredients"
+  ],
+  "rows": "li:not(:has(ul))",
+  "headings": "div.field-ingredients > p, div.field-ingredients > h3, div.field-ingredients > h4, li:has(> ul) > :is(h2, h3, h4, h5, h6, strong, b, p)"
+ },
+ "method": {
+  "css": [
+   "div.field-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.pane-node-title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field-yield"
+   ],
+   "drop": "\\bminutes?\\b"
+  },
+  "prep_time": {
+   "css": [
+    "div.field-prep-time"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-image img:not([src*='/logos/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-image img:not([src*='/logos/'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.field-recipe-source"
+   ],
+   "strip": "^From\\s+|\\s+by\\s+.*$|\\s*\\(.*$"
+  }
+ }
+}

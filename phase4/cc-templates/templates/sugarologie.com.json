@@ -1,0 +1,76 @@
+{
+ "domain": "sugarologie.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD on 125 of 125 pages. The recipe card repeats the ingredient list in desktop, tablet and print copies and per yield tab; scope is the active yield tab of the desktop layout (div.recipe_instructions_layout.hide-tablet). Group headings are p elements between ul lists. Hero image is the CMS image in div.recipe-hero_component; on 62 of 125 pages that slot is the empty Webflow placeholder (img.w-dyn-bind-empty) and the recipe image is taken from the print card header (header.print-recipe-hero). 22 article/how-to pages hide the recipe section (section_recipe_instructions w-condition-invisible) and give no rows; 1 listing page. No author byline shown (only 'Adriana's Notes' heading); 'By Adriana' on 0 of 125 pages. Yield and times in div.recipe-hero_info-item.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_instructions_layout.hide-tablet .w-tab-pane.w--tab-active div.recipe_ingredients_col.is-tab",
+   "div.recipe_instructions_layout.hide-tablet div.recipe_ingredients_col.is-tab"
+  ],
+  "rows": "li",
+  "headings": "p:not(:has(a))"
+ },
+ "method": {
+  "css": [
+   "div.recipe_instructions_layout.hide-tablet div.recipe_instructions_col"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-hero_component h1:not(.w-dyn-bind-empty)"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-hero_component img:not(.recipe-hero_info-image):not([src*='placeholder'])",
+    "header.print-recipe-hero img[src*='6670431e']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-hero_component img:not(.recipe-hero_info-image):not([src*='placeholder'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-hero_info-item:has(:-soup-contains('Yield'))"
+   ],
+   "strip": "^\\s*Yield\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-hero_info-item:has(:-soup-contains('Prep time'))"
+   ],
+   "strip": "^\\s*Prep time\\s*",
+   "drop": "^\\s*-*\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-hero_info-item:has(:-soup-contains('Cook time'))"
+   ],
+   "strip": "^\\s*Cook time\\s*",
+   "drop": "^\\s*-*\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-hero_info-item:has(:-soup-contains('Total time'))"
+   ],
+   "strip": "^\\s*Total time\\s*",
+   "drop": "^\\s*-*\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

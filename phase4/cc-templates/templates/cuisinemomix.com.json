@@ -1,0 +1,50 @@
+{
+ "domain": "cuisinemomix.com",
+ "version": 1,
+ "notes": "WordPress (Voice theme), no JSON-LD on 167 of 167 pages, no recipe plugin; the recipe is free text in div.pf-content (166 of 167 pages). Ingredients are <p> lines split by <br>, <ul><li> or leaf div.CbirOcr-TextBox, between a start marker ('Ingrédients', 'INGRÉDIENTS', 'Ingredients', '... les ingrédients suivants:') and a stop marker ('Préparation', 'Preparation', 'Comment préparer', 'Instructions', 'Étapes'). The first <p> and every marker paragraph open a group; skip_groups drops every group whose name is not an ingredient start or a 'Pour la/le ...' subheading, so intro and method rows are dropped. <p>-level start markers are matched by heading_regex (kept as a tagged row) because they often share one <p> with the <br> list. Bold subgroup labels ('Le sirop :', 'Pour le montage :') stay rows. Main photo is div.meta-image img.wp-post-image on 165 of 165 recipe pages. No author byline, servings field, image credit or times element on sampled pages; 'meta author' is 'admin' (not shown on the page).",
+ "ingredients": {
+  "scope": [
+   "div.pf-content",
+   "div.entry-content"
+  ],
+  "rows": "p, li, div.CbirOcr-TextBox:not(:has(p, li, ul, ol, div, h1, h2, h3, h4, h5, h6))",
+  "headings": "p:first-of-type:not(:-soup-contains('ngr'), :-soup-contains('NGR')), :is(h1, h2, h3, h4, h5, h6):is(:-soup-contains('ngr'), :-soup-contains('NGR')), :is(h1, h2, h3, h4, h5, h6):is(:-soup-contains('Prépar'), :-soup-contains('Prepar'), :-soup-contains('PRÉPAR'), :-soup-contains('PREPAR'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Étapes'), :-soup-contains('Etapes'), :-soup-contains('ÉTAPES'), :-soup-contains('Méthode'), :-soup-contains('Comment '), :-soup-contains('Réalisation'), :-soup-contains('RÉALISATION'), :-soup-contains('Astuce'), :-soup-contains('Conseil'), :-soup-contains('Note')), p:has(> :is(strong, b, span, em):first-child:is(:-soup-contains('Prépar'), :-soup-contains('Prepar'), :-soup-contains('PRÉPAR'), :-soup-contains('PREPAR'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Étapes'), :-soup-contains('Etapes'), :-soup-contains('ÉTAPES'), :-soup-contains('Méthode'), :-soup-contains('Comment '), :-soup-contains('Réalisation'), :-soup-contains('RÉALISATION'), :-soup-contains('Astuce'), :-soup-contains('Conseil'), :-soup-contains('Note')))",
+  "heading_regex": "(?i)^\\W*((?:les\\s+)?ingr[ée]dients?\\b.*|.*\\bingr[ée]dients suivants.*)$",
+  "skip_groups": "^(?!\\W*(?:les\\s+)?ingr[ée]dients?\\b|.*ingr[ée]dients suivants|\\W*pour\\s+(?:\\d|la\\s|le\\s|les\\s|l['’]|un\\s|une\\s|des\\s))",
+  "row_strip": "^[_•]\\s*",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.pf-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.meta-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.meta-category"
+   ],
+   "strip": "\\s*•\\s*Recettes$"
+  }
+ }
+}

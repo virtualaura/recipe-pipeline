@@ -1,0 +1,95 @@
+{
+ "domain": "newidea.com.au",
+ "version": 5,
+ "notes": "WordPress (Are Media). Ingredients in div.recipe-ingredients: div.recipe-ingredients__item rows (span[itemprop=ingredients]), group headings div.recipe-ingredients__title. Servings/prep/cook/total in div.recipe-header__meta--*. Author in div.entry-author-bio__inline link. Main photo img.wp-main-image.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "div.recipe-ingredients__item",
+  "headings": "div.recipe-ingredients__title"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-author-bio__inline a",
+    "ld:author.name"
+   ],
+   "many": true,
+   "strip": "^\\s*By\\s+"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.related-meta-cuisine_terms span:nth-of-type(2)"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.article-footer--meta-tags:not(.related-meta-cuisine_terms) span:nth-of-type(2)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-header__meta--servings"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-header__meta--prep-time"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-header__meta--cook-time",
+    "ld:cookTime"
+   ],
+   "strip": "^\\s*Cook\\s*",
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-header__meta--total-time"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wp-main-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-main-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-summary:-soup-contains('courtesy of')",
+    "div.entry-content__main p:-soup-contains('courtesy of')"
+   ],
+   "many": true,
+   "strip": "^.*?courtesy of\\s+|[.;!].*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

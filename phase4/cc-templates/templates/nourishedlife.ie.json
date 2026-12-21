@@ -1,0 +1,69 @@
+{
+ "domain": "nourishedlife.ie",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 164 pages. Ingredients are li (most pages) or p (about 12 of 164, e.g. granola-bites) in div.ingredients.section-link; one page (spiced-sweet-potato-fries) has all rows in one p with '- ' bullets, split by split_br. No group heading markup; variation titles on banana-nice-cream stay as rows. Method is ol in div.nutrition-facts-and-method. Time and servings sit in div.cooking-detail-content blocks of div.recipe-tags-section. No author, credit, source or book shown (0 of 164 for 'Recipe by', 'Photo', 'adapted from', 'courtesy').",
+ "ingredients": {
+  "scope": [
+   "div.ingredients.section-link"
+  ],
+  "rows": "li, p",
+  "skip": "^\\s*$",
+  "split_br": true,
+  "row_strip": "^\\s*-\\s*"
+ },
+ "method": {
+  "css": [
+   "div.nutrition-facts-and-method > *:has(> h2:-soup-contains('method'))",
+   "div.nutrition-facts-and-method > *:nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.heading-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.heading-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.cooking-detail-content:has(span.text-serving)"
+   ],
+   "drop": "^\\s*servings\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.cooking-detail-content:not(:has(span.per-serving)):not(:has(span.text-serving))"
+   ],
+   "drop": "^\\s*\\d*\\s*$"
+  }
+ }
+}

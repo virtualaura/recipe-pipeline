@@ -1,0 +1,64 @@
+{
+ "domain": "monashfodmap.com",
+ "version": 1,
+ "notes": "Custom Monash site. Ingredients in table.ingredients, one td per ingredient (span.ingredientItemText plus metric/imperial weight spans). Group headings are plain td rows ending in a colon (e.g. 'Dipping Sauce:'). table.ingredients on 396 of 396 pages. No author byline and no photo credit on the site (class=\"author\", 'Photo:', 'Photography' on 0 of 396 pages; 'Recipe by' only in titles on 4). Amount spans repeat (metric and imperial cup descriptions both in text).",
+ "ingredients": {
+  "scope": [
+   "table.ingredients"
+  ],
+  "rows": "td",
+  "heading_regex": "^([A-Za-z][^\\d]{0,60}):$"
+ },
+ "method": {
+  "css": [
+   "div.row.post-article ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.row.post-article h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.row.post-article img[src*='/media/images/']",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.row.post-article img[src*='/media/images/']"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[class*=serv]:not(.serve_cup_data)"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.prep_time_data"
+   ],
+   "strip": "^Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.cooking_time_data"
+   ],
+   "strip": "^Cook:\\s*"
+  }
+ }
+}

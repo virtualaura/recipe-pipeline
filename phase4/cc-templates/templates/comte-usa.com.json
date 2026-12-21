@@ -1,0 +1,82 @@
+{
+ "domain": "comte-usa.com",
+ "version": 1,
+ "notes": "EasyRecipe 3.5 card (div.easyrecipe) on 108 of 108 pages, no JSON-LD. Ingredients are li.ingredient inside div.ERSIngredients; group headings are div.ERSIngredients .ERSSectionHead (present on some pages). Author in [itemprop=author] on some pages. Hero photo div.single_post_image on all pages, card photo div.ERSPhoto on some. Photo credit printed in div.ERSNotes on some pages.",
+ "ingredients": {
+  "scope": [
+   "div.ERSIngredients"
+  ],
+  "rows": "li.ingredient",
+  "headings": ".ERSSectionHead"
+ },
+ "method": {
+  "css": [
+   "div.ERSInstructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".ERSName",
+    "h1.page_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.easyrecipe [itemprop=author]"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.ERSPhoto img",
+    "div.single_post_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.ERSNotes:-soup-contains('Photo')"
+   ],
+   "strip": "^.*?Photo(?:graph)?s?\\s*(?:credit\\s*)?(?:by|:)\\s*|\\.(?:\\s.*)?$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.ERSNotes:-soup-contains('Reprinted from')"
+   ],
+   "strip": "^.*?Reprinted from\\s+|\\s*©.*$"
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "[itemprop=recipeCuisine]"
+   ]
+  }
+ }
+}

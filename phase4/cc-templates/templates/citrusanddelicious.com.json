@@ -1,0 +1,97 @@
+{
+ "domain": "citrusanddelicious.com",
+ "version": 1,
+ "notes": "Mediavine Create card on 86 of 86 pages and card photo img.mv-create-image on 86 of 86 pages (count). No listing pages: try gives no-rows on 0 of 86. Group headings are h4 inside div.mv-create-ingredient-group; some h4 are empty; some pages put headings in li ending with a colon. No photo-credit marker on 86 of 86 pages. Origin is printed in body prose as 'adapted from'.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients"
+  ],
+  "rows": "ul.mv-create-ingredient-list > li",
+  "headings": "div.mv-create-ingredient-group h4",
+  "heading_regex": "^\\**(.+):$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author.vcard a.fn",
+    "header.entry-header span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.mv-create-time-yield span.mv-create-time-format"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content :is(p,li):-soup-contains('adapted from'):not(:has(p,li)):not(:-soup-contains('adapted from my')):not(:-soup-contains('ookbook'))"
+   ],
+   "strip": "^.*?adapted from\\s+(?:the blog\\s+|the\\s+)?|,\\s*which .*$|\\s*\\.(?:\\s.*)?$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content :is(p,li):-soup-contains('adapted from'):-soup-contains('ookbook'):not(:has(p,li))"
+   ],
+   "strip": "^.*?adapted from\\s+(?:one of my favorite cookbooks,\\s+)?(?:the\\s+)?|(?<=ookbook)\\b.*$"
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "domain": "herbsocietynashville.org",
+ "version": 1,
+ "notes": "73 saved pages, no JSON-LD, no recipe plugin; 61 recipe pages, 12 category listings (h4 title is a link there; scope excludes them). The recipe is free text inside div.news_desc > div#1: an h4 title, then <p> paragraphs split by <br>, one line per ingredient, then the method in the same or following paragraphs. Ingredient sections start with an 'Ingredients...' line; method sections with Directions/Preparation/Instructions on 34 of 73 pages, with no heading on 44 (method prose is skipped by length and leading verb). Short lines ending in ':' are group headings (Cake:, Blueberries and Lavender:); Nutrition/Notes/Source/Variations groups are dropped. Photo inside the recipe body on 5 of 61 recipe pages (img absent elsewhere); author 'From: NAME' on 2 of 61; no servings or image credit on any sampled page; times printed on few pages and not captured.",
+ "ingredients": {
+  "scope": [
+   "div.news_desc > div[id]:has(> h4):not(:has(> h4 a))"
+  ],
+  "rows": "p, li, h2, h3, h5, h6",
+  "split_br": true,
+  "heading_regex": "^((?:Ingredients?\\b|Directions|Preparation|Instructions|Method|Procedure|To (?:make|prepare|assemble)|For the )[^.]{0,40}?|[A-Z][^\\d:.]{1,40}(?=:\\s*$)):?\\s*$",
+  "skip_groups": "^(Directions|Preparation|Instructions|Method|Procedure|To (?:make|prepare|assemble)|Nutrition|Notes?$|Source|Add In|Variations)",
+  "skip": "^(?:From:|source:|Serves\\b|Makes\\b|Yield|Preheat\\b|(?:Prep|Cook|Total) time\\s*:)|^\\((?:an? )?Herb Day|winner|https?://|^\\d{1,2}\\.\\s+[A-Z]|^(?![\\d½¼¾⅓⅔⅛⅜⅝⅞•\\-\\*]).{70,}$|^(?:Heat|Bake|Combine|Mix|Stir|Place|Serve|Assemble|Bring|Cook|Pour|Whisk|Blend|Cover|Put|Transfer|Chill|Refrigerate|Garnish|Line|Remove|Let)\\b(?!.*\\d)|^(?:Heat|Bake|Combine|Mix|Stir|Place|Serve|Bring|Cook|Pour|Whisk|Blend|Cover|Transfer|Chill|Refrigerate|Remove|Let|Spoon|Cream|Sift|Spread|Sprinkle|Fold|Beat)\\b.*\\.$"
+ },
+ "method": {
+  "css": [
+   "div.news_desc > div[id]:has(> h4):not(:has(> h4 a))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.news_desc > div[id]:not(:has(> h4 a)) > h4"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.news_desc > div[id]:not(:has(> h4 a)) img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.news_desc > div[id]:not(:has(> h4 a)) p strong:-soup-contains('From:')"
+   ],
+   "strip": "^From:\\s*|\\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|Spring|Summer|Fall|Winter|\\d{4})\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.news_desc > div[id]:not(:has(> h4 a)) p em:-soup-contains('source:')"
+   ],
+   "strip": "^source:\\s*",
+   "many": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "domain": "recettesauquotidien.com",
+ "version": 1,
+ "notes": "recettesauquotidien.com: French site, 67 saved pages. 55 carry a WP Recipe Maker card (adapted from the mydailymoment.com starter), 11 a Tasty Recipes card, 1 a WPRM card with no ingredient list (salade-printemps-fraiche). WPRM: rows li.wprm-recipe-ingredient, group headings .wprm-recipe-group-name (choux-creme-diplomate: 3 groups). Tasty: rows are leaf li (one page nests li inside li), or one p with bullet lines split at br (pate-a-brioche); the 'Ingredients' h3 card header is not a group. Body-intro ingredient lists are not used. Author: byline span.entry-author-name 'Victoria' on all pages; Tasty cards also print 'Charlotte', so both are taken. Image: card image on 63 of 63 pages with rows; Tasty card images are 150x150 thumbnails. Times from WPRM time containers (hours and minutes are two spans, so the container text is taken); custom time maps to additional_time. No image credit on any probed page.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.tasty-recipes-ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li:not(:has(li)), p:not(li p):-soup-contains('•')",
+  "split_br": true,
+  "row_strip": "^\\s*•\\s*",
+  "headings": ".wprm-recipe-group-name, h4, h3:not(.tasty-recipes-ingredients-header h3)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.tasty-recipes-instructions li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h2.tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.tasty-recipes-author-name, span.entry-author-name"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "span.tasty-recipes-yield"
+   ],
+   "strip": "\\s+\\d+\\s*x\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time",
+    "span.tasty-recipes-prep-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time",
+    "span.tasty-recipes-cook-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time, .wprm-recipe-custom_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time",
+    "span.tasty-recipes-total-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "span.tasty-recipes-category"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    "span.tasty-recipes-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.tasty-recipes-image img",
+    "img.featured-image"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

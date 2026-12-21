@@ -1,0 +1,93 @@
+{
+ "domain": "auxdelicesdecaroline.com",
+ "version": 1,
+ "notes": "auxdelicesdecaroline.com: WP Delicious Recipes plugin (dr- classes), saved pages are the /de/ German translations of French recipes. Card list is .dr-ingredients-list li.recipe-ingredient; group headings are li.recipe-ingredient rows with an empty span.ingredient_quantity and text like 'Für den Teig' / 'Für den Salat :', tagged via heading_regex. Servings span.dr-yields:not(.wpdelicious-meta) ('Portionen: 14'). Times span.dr-prep-time / dr-cook-time / dr-total-time (span.dr-sim-metaa and .wpdelicious-meta excluded). Course span.dr-category ('Kurse: ...'). Author span.dr-byline ('admin'). Image figure.dr-feature-image img.wp-post-image (134 of 134 recipe pages). 10 of 144 pages are menu pages (span.dr-category 'MENÜ IDEEN') whose card list holds dish names ('Vorspeise - ...'), excluded from scope so they give no rows. 31 of 134 pages carry numbered method sub-headings ('1. Mayonnaise zubereiten') inside .dr-instructions that the end check reads as amounts; the card rows are complete on the pages inspected.",
+ "ingredients": {
+  "scope": [
+   "body:not(:has(span.dr-category:-soup-contains('MENÜ IDEEN'))) .dr-ingredients-list"
+  ],
+  "rows": "li.recipe-ingredient",
+  "heading_regex": "^((?:Für|Zutaten)\\b[^\\d]*?|[^\\d\\s][^:]{1,60}?(?=\\s*:\\s*$))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-yields:not(.wpdelicious-meta):not(.dr-sim-metaa)",
+    "span.dr-sim-metaa.dr-yields",
+    "span.wpdelicious-meta.dr-yields"
+   ],
+   "strip": "^Portionen:?\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Vorbereitungszeit:?\\s*|(?<=min)-Minuten$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Kochzeit:?\\s*|(?<=min)-Minuten$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^\\S+zeit:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Zeit insgesamt:?\\s*|(?<=min)-Minuten$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Kurse:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image",
+    "div.dr-recipe-summary-inner div.dr-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.dr-feature-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

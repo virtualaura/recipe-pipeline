@@ -1,0 +1,71 @@
+{
+ "domain": "savemorefoodstores.com",
+ "version": 1,
+ "notes": "Custom store CMS, no JSON-LD on 273 pages. Recipe name in div.recipe-header div.name (upper case as printed); h1 is the category. Ingredients are li in div.ingredients div.fr-view on most pages; p rows on some (sult, wokgroenten-met-panga), dd rows on some (strawberry-waffle-sandwiches), one li with br on tostones-fried-plantains; h2-h5 group headings (surf-and-turf), 'Name:' line headings (nuts-cake, nachos-time). Method in div.directions. All 273 pages are recipes with rows. No 'adapted from'/'recipe from'/'courtesy of'/'reprinted' on any of 273 pages. Photo img alt is empty. Photo is img.img-responsive in div.recipe-header (uploads thumb). Servings in div.servings, total time in div.time. No author shown on page (meta author is the web agency).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients div.fr-view",
+   "div.ingredients"
+  ],
+  "rows": "li, p, dt, dd",
+  "headings": "h2, h3, h4, h5",
+  "split_br": true,
+  "heading_regex": "^(?:For (?:the )?)?([A-Za-z][^\\d:]{1,40}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header div.name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-header img.img-responsive[src*='/storage/app/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.servings"
+   ],
+   "strip": "^Serves\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.time"
+   ],
+   "strip": "^Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.intro-inner h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

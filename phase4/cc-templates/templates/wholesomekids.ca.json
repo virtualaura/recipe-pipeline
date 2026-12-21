@@ -1,0 +1,61 @@
+{
+ "domain": "wholesomekids.ca",
+ "version": 1,
+ "notes": "Hand-written WordPress posts in div.entry-content; JSON-LD on 0 of 102 pages. Ingredients appear as p lines, ul or ol after an Ingredients or You'll need line and before a Directions, Instructions or How to make line; 15 of 102 pages wrap them in div.tasty-recipe-ingredients with div.wprm-recipe-ingredient-group. Some pages hold a second recipe after the first (irish-beef-stew). No printed author on 102 of 102 pages (entry-meta and Posted by count 0); the meta author tag is not shown on the page.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ".wprm-recipe-ingredient-group li, .wprm-recipe-ingredient-group > p, :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') + :is(ul,ol) li, :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') ~ ol:has(~ :is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make')):not(:is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make') ~ ol) li, :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') ~ ul:not(:is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make') ~ ul) li, p:-soup-contains('Ingredients'):not(:is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make') ~ p), :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') ~ p:has(~ :is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make')):not(:-soup-contains('Directions','Instructions','How to make','How to Make')):not(:is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make') ~ p), :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') ~ p:not(:-soup-contains('Directions','Instructions','How to make','How to Make')):not(:is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make') ~ p):not(ol ~ p):not(ul ~ p), :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') ~ p:has(~ ul):not(:-soup-contains('Directions','Instructions','How to make','How to Make')):not(:is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make') ~ p), :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') ~ :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') ~ :is(ul,ol):has(~ :is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make')) li, :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') ~ :is(p,h2,h3,h4,h5,h6):-soup-contains('Ingredients','ll need','ll Need') ~ p:has(~ :is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make')):not(:-soup-contains('Directions','Instructions','How to make','How to Make'))",
+  "split_br": true,
+  "skip": "(?i)^\\s*(ingredients\\s*:?|you.ll need\\s*:?|\\(?yields?\\b.*|\\(?serves\\b.*)\\s*$",
+  "heading_regex": "^\\s*((?!(?i:ingredients|you.ll need))(?:(?:For |Part \\d)[^:,]{0,40}|[^\\d¼½¾⅓⅔⅛:,][^:,]{0,40}(?=:)))\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   ":is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make') ~ ol",
+   ":is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make') ~ div ol",
+   ":is(p,h2,h3,h4,h5,h6):-soup-contains('Directions','Instructions','How to make','How to Make') ~ p:not(:-soup-contains('Nutrition','alories','dapted from','approved by'))",
+   "div.entry-content ol:last-of-type"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('Yield')",
+    "div.entry-content p:-soup-contains('ervings')",
+    "div.entry-content p:-soup-contains('erves')"
+   ],
+   "strip": "^.*\\((?:[Yy]ields?\\s*)?|^[Yy]ields?\\s*:?\\s*|\\)\\s*$",
+   "drop": "^.{40,}$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s*|\\s*and approved by.*$|\\.\\s*$",
+   "drop": "^.{80,}$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "seedlipdrinks.com",
+ "version": 1,
+ "notes": "Recipe pages (59 of 68) carry two copies of the card (desktop div.grid and a mobile section); scope takes the div.grid copy. The card has div.recipe-prose blocks headed h2 'Ingredients', 'Glass & Garnish' (or 'Glass and Garnish') and 'Method'; Ingredients and Glass & Garnish li rows are captured as groups, glass-type rows ('Wine glass', 'Coupe or Martini glass') skipped. 5 journal pages hold a three-recipe martini article: p rows between the 'INGREDIENTS' p and the 'METHOD' p under each h2, grouped by that h2, image from the first picture img (hero). 4 shop pages have no recipe and give no rows. No JSON-LD, no author, servings, times or image credit on any of 68 pages.",
+ "ingredients": {
+  "scope": [
+   "div.grid div.px-lg.py-xl:has(div.recipe-prose)",
+   "div:has(> * > div.gap-y-md.flex-col)"
+  ],
+  "rows": "div.recipe-prose:not(:has(> h2:-soup-contains('Method'))) li, div.gap-y-md.flex-col ~ * p:-soup-contains('INGREDIENTS') ~ p:not(:-soup-contains('METHOD')):not(p:-soup-contains('METHOD') ~ p)",
+  "headings": "div.recipe-prose:not(:has(> h2:-soup-contains('Method'))) > h2, div.gap-y-md.flex-col h2",
+  "split_br": true,
+  "heading_regex": "^(GLASS\\s*(?:&|AND)\\s*GARNISH)$",
+  "skip": "^(?:[\\w ]+\\s+)?glass$"
+ },
+ "method": {
+  "css": [
+   "div.grid div.recipe-prose:has(> h2:-soup-contains('Method'))",
+   "div.gap-y-md.flex-col ~ * p:-soup-contains('METHOD') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.grid h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.relative.aspect-square img",
+    "picture img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.relative.aspect-square img",
+    "picture img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

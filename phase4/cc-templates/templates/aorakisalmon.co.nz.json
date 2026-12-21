@@ -1,0 +1,58 @@
+{
+ "domain": "aorakisalmon.co.nz",
+ "version": 1,
+ "notes": "Webflow site, 63 saved pages: 62 recipe pages with div.recipe-content-left div.ingredients-rich-text (p lines, group headings as p > strong only-child), 1 listing page (/recipes) with no rows. Method in div.recipe-content-right div.recipe-richtext. Servings and total time in div.pdf-recipe-details on 62 of 62. No author or image credit shown on 62 of 62; image from og:image. One page (oshitashi) has an Equipment group, dropped.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content-left div.ingredients-rich-text"
+  ],
+  "rows": "p, li",
+  "headings": "h2, h3, h4, h5, h6, p:has(> strong:only-child), p:-soup-contains('Equipment')",
+  "skip": "^[\\s\\u200d\\u00a0]*$",
+  "skip_groups": "(?i)^equipment"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content-right div.recipe-richtext"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#pdf-file-name",
+    "h1"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.pdf-serving-details"
+   ],
+   "strip": "^Serves\\s+"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "total_time": {
+   "css": [
+    "div.pdf-recipe-details > *:not(.pdf-serving-details)"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [
+    "div.recipe-meal-type-name"
+   ],
+   "many": true
+  }
+ }
+}

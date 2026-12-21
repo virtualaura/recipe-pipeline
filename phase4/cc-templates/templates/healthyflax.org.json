@@ -1,0 +1,72 @@
+{
+ "domain": "healthyflax.org",
+ "version": 1,
+ "notes": "Custom CMS (quadrant), no JSON-LD on 107 of 107 pages. Ingredients appear twice: visible ul[itemprop=recipeIngredients] (imperial + metric) and a display:none div of span[itemprop=recipeIngredient] (imperial only) on 107 of 107 pages; same row count on 3 of 3 compared pages. The span list is used because the visible ul is followed by the hidden duplicate, which makes the amount-after check fail on 82 of 107 pages. Group headings are rows ending in ':' (Dressing:, Toppings:). Author is span.date[itemprop=author] in div.subhead (the 'Source:' line), so recipe_source is not separate. Photo credit is div.p-credit with a trailing year notice; image_credit empty on 15 of 107 pages (peanut-butter-cookies prints only '©2014'). image_alt is the placeholder 'Image'.",
+ "ingredients": {
+  "scope": [
+   "div:has(> span[itemprop=recipeIngredient])",
+   "ul[itemprop=recipeIngredients]"
+  ],
+  "rows": "span[itemprop=recipeIngredient], li",
+  "heading_regex": "^([A-Za-z][^\\d()]{0,40}):\\s*$",
+  "skip_groups": "^Equipment"
+ },
+ "method": {
+  "css": [
+   "ol[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.date[itemprop=author]"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.related-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.related-image div.p-credit"
+   ],
+   "strip": "\\s*(?:©|\\(c\\)|copyright)\\s*\\d{0,4}\\s*$",
+   "drop": "^\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.related-image img"
+   ],
+   "take": "attr:alt",
+   "drop": "^(?:Image)?$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.subhead span:not([itemprop=author])"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

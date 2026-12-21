@@ -1,0 +1,103 @@
+{
+ "domain": "peiwildblueberries.com",
+ "version": 1,
+ "notes": "peiwildblueberries.com: Divi theme, 140 pages. WP Recipe Maker card with li.wprm-recipe-ingredient rows on 135 of 140; no .wprm-recipe-group-name on any page (count). 4 WPRM pages leave the ingredient list empty and put ingredients plus method in .wprm-recipe-instruction-text (3 split by <br>, 1 by <span> lines); 1 page (health-nut-wild-blueberry-muffins-2) is a plain Divi post with ingredients in div.et_pb_text_inner > p split by <br>. Those use fallback scopes; 'Directions' lines open a skipped group, all-caps lines ('* TOPPING') become headings. Author: JSON-LD 'editor' only, no author on the page, declared absent. Servings on 2 of 140. No WPRM time, course or cuisine markup on any page (count). Card image on 105 of 140; pages without .wprm-recipe-image img show no recipe photo (checked wild-blueberry-cinnamon-pancakes, mapled-cream-wild-blueberry-cobbler). No image credit, source or book markup seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.wprm-recipe-instructions-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.wprm-recipe-instruction-text:not(:has(> span)), div.wprm-recipe-instruction-text > span, div.et_pb_text_inner > p",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^(?:\\*\\s*)?(Directions|[A-Z]{4,}(?: [A-Z]+)*)$",
+  "skip_groups": "^Directions$",
+  "skip": "^Ingredients:?$|^(?:Step \\d+\\s*:|(?:Preparation|Prep|Baking|Cooking|Cook|Total) Time\\s*:)"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h1.entry-title",
+    "title"
+   ],
+   "strip": "\\s*\\|\\s*PEI Wild Blueberries\\s*$"
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "article.et_pb_post:not(:has(.wprm-recipe)) div.et_pb_image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "article.et_pb_post:not(:has(.wprm-recipe)) div.et_pb_image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

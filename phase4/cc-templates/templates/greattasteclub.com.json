@@ -1,0 +1,56 @@
+{
+ "domain": "greattasteclub.com",
+ "version": 1,
+ "notes": "WordPress (WPML) site, Lithuanian, Estonian and Latvian recipes, no JSON-LD on 110 of 110 pages. 60 of 110 saved pages are the home page ('Titulinis - Great Taste Club', redirects of lv/et recipe URLs) and give no rows. Recipe card: div.single-recipe-bottom, first column = ingredients as one p per row (no group headings in sampled pages), second column = method. Title is the first div after the background photo block; the photo is a CSS background, so image_url uses og:image (recipe-specific upload on 50 of 50 recipe pages; the home-intro image appears only on the 60 home pages). No author or photo credit on 110 of 110 pages (count of 'Autor', 'Foto', 'Nuotr', 'class=\"author' = 0). Time and servings in li.recipe-time / li.recipe-serving / li.recipe-prep with a label prefix.",
+ "ingredients": {
+  "scope": [
+   "div.single-recipe-bottom > div:first-child"
+  ],
+  "rows": "p, li"
+ },
+ "method": {
+  "css": [
+   "div.single-recipe-bottom > div:nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.bg-light-single-recipe [style*='background'] + * > div:first-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "content",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.bg-light-single-recipe li.recipe-serving"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.bg-light-single-recipe li.recipe-time"
+   ],
+   "strip": "^[^:]*:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.bg-light-single-recipe li.recipe-prep"
+   ],
+   "strip": "^[^:]*:\\s*"
+  }
+ }
+}

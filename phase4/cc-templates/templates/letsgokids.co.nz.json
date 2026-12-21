@@ -1,0 +1,63 @@
+{
+ "domain": "letsgokids.co.nz",
+ "version": 1,
+ "notes": "No JSON-LD and no recipe plugin on 62 of 62 pages. Ingredients sit in div.food-txt div.col-md-3 in three markups: li rows (e.g. microwave-white-christmas-fudge), p blocks split at <br> with inline all-caps group headings (ricotta-hotcakes HOTCAKES), and p blocks with \\uf0b7 bullets and an INGREDIENTS line (choc-banana-turnovers). Method in div.col-md-9. Recipe photo is the one img in section.recipe-details. No author, servings, times, image credit, source or book shown on 3 of 3 inspected pages; 'Serves'/'Prep' counts hit page chrome, not the recipe body.",
+ "ingredients": {
+  "scope": [
+   "div.food-txt div.col-md-3"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "heading_regex": "^(?!INGREDIENTS\\b)([A-Z][A-Z &/,'-]{2,})\\s*:?$",
+  "row_strip": "^[\\s\\uf0b7\\u2022\\-\\*]+",
+  "skip": "^(?i:ingredients)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.food-txt div.col-md-9"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.food-txt h4"
+   ],
+   "strip": "\\s+-\\s+LetsGoKids$"
+  },
+  "image_url": {
+   "css": [
+    "section.recipe-details img[src*='/uploads/']",
+    "section.recipe-details img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe-details img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

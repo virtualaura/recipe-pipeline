@@ -1,0 +1,63 @@
+{
+ "domain": "erie.gov",
+ "version": 1,
+ "notes": "Drupal layout-builder recipe nodes (Erie Grown), 61 pages, no JSON-LD. Ingredients in div.block-field-blocknoderecipesfield-ingredients as ul/li on 61 of 61; directions in div.block-field-blocknoderecipesfield-directions on 61 of 61; media image in div.block-field-blocknoderecipesfield-media-single on 61 of 61, but on 44 of 61 it is the shared 'Emergency Eats cookbook cover page' image (alt text), not a recipe photo, so it is excluded. Some ingredient li hold several p, one ingredient each (beans-beans-beans, ground-beef-and-mashed-potatoes); 'Optional:' / 'For the Dressing:' lines are group headings. No author, servings, times or image credit blocks on any page.",
+ "ingredients": {
+  "scope": [
+   "div.block-field-blocknoderecipesfield-ingredients div.field"
+  ],
+  "rows": "li:not(:has(> p)), li > p",
+  "heading_regex": "^\\s*((?:For )?[A-Z][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.block-field-blocknoderecipesfield-directions div.field"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title span.field--name-title",
+    "h1.title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.block-field-blocknoderecipesfield-media-single img:not([alt*='cookbook cover'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.block-field-blocknoderecipesfield-media-single img:not([alt*='cookbook cover'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

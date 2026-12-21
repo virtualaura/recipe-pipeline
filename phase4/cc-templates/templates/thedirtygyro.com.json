@@ -1,0 +1,115 @@
+{
+ "domain": "thedirtygyro.com",
+ "version": 1,
+ "notes": "thedirtygyro.com reposts recipes from other blogs; no JSON-LD. Card types by marker count over 169 pages: WPRM ingredient list on 64, EasyRecipe div.recipe on 18 (li.ingredient), Tasty Recipes on 12, Mediavine Create on 5; 12 WPRM cards list ingredients only as span.wprm-recipe-instruction-ingredient inside steps; about 30 plain posts (Orektiko) hold the list in an untagged ul; 27 pages give no rows (WPRM or zlrecipe card without ingredient list, no recipe). Post byline div.theauthor 'By: TheDirtyGyro' on every page; card author (WPRM/Tasty/EasyRecipe) on some. Photo: post featured image; where absent (chicken-chow-mein), card image or first visible in-post image; 142 of 142 rows-pages filled.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.recipe .ingredients",
+   ".ERSIngredients",
+   ".tasty-recipes-ingredients",
+   ".mv-create-ingredients",
+   "div.wprm-recipe-instructions-container:has(span.wprm-recipe-instruction-ingredient)",
+   "div.entry-content:not(:has(.wprm-recipe-container, .wprm-recipe, .tasty-recipes, .mv-create-card, div.recipe, .ERSIngredients, [id^=zlrecipe])) ul[class*=ingredient]",
+   "div.entry-content:not(:has(.wprm-recipe-container, .wprm-recipe, .tasty-recipes, .mv-create-card, div.recipe, .ERSIngredients, [id^=zlrecipe])) :is(h2,h3,h4,p):-soup-contains('Ingredients') + ul",
+   "div.entry-content:not(:has(.wprm-recipe-container, .wprm-recipe, .tasty-recipes, .mv-create-card, div.recipe, .ERSIngredients, [id^=zlrecipe])) > ul:first-of-type"
+  ],
+  "rows": "li:not(.wprm-recipe-instruction), span.wprm-recipe-instruction-ingredient",
+  "headings": ".wprm-recipe-group-name, .ERSSectionHead, li.ingredient-header, :is(h3,h4):not(.wprm-recipe-header), p > strong"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.recipe .instructions li, div.recipe li.instruction",
+   ".tasty-recipes-instructions li",
+   ".mv-create-instructions li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    ".tasty-recipes-title",
+    ".mv-create-title",
+    "div.recipe .name, div.recipe [itemprop=name]",
+    "h1.entry-title"
+   ],
+   "strip": "\\s+[–-]\\s+[^–-]+$"
+  },
+  "author_name": {
+   "css": [
+    "div.single_post div.theauthor a, .wprm-recipe-author, .tasty-recipes-author-name, div.recipe .author"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    ".tasty-recipes-yield",
+    ".mv-create-yield",
+    "div.recipe .yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time",
+    ".tasty-recipes-prep-time",
+    ".mv-create-time-prep .mv-create-time-format",
+    "div.recipe .preptime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time",
+    ".tasty-recipes-cook-time",
+    ".mv-create-time-active .mv-create-time-format",
+    "div.recipe .cooktime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time",
+    ".tasty-recipes-total-time",
+    ".mv-create-time-total .mv-create-time-format",
+    "div.recipe .duration"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single_post div.featured-thumbnail img",
+    ".wprm-recipe-image img, .tasty-recipes-image img, .mv-create-image img",
+    "div.entry-content img:not([class*=hidden] img):not([class*=hidden]):not([src*=placeholder]):not(.avatar)"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.single_post div.featured-thumbnail img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_source": {
+   "css": [
+    "h1.entry-title:-soup-contains(' – ')"
+   ],
+   "strip": "^.*\\s–\\s"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

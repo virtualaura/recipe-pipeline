@@ -1,0 +1,93 @@
+{
+ "domain": "livinglargeinasmallhouse.com",
+ "version": 1,
+ "notes": "livinglargeinasmallhouse.com: WP Recipe Maker card on 75 of 76 pages; is-freezing-the-best-way-to-preserve-tomatoes has no card (no rows). Some pages carry several cards (21-easy-christmas-cookie-recipes-for-the-non-baker has 3); rows from all cards are kept in order, name/fields come from the first card. Ingredient groups in .wprm-recipe-group-name (Javy coffee page: Coffee Cubes, Iced Coffee). Author: 'Written By Lynn' (header span.author.vcard) on 5 of 5 probed pages, plus the card author where printed (Grandma Simonson on the cookie page). On the ravioli page the card author slot reads 'Adapted from Cooking Light', taken as recipe_source. Image .wprm-recipe-image img; no image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author.vcard, .wprm-recipe-author:not(:-soup-contains('dapted from'))"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-author:-soup-contains('dapted from')"
+   ],
+   "strip": "^\\s*[Aa]dapted from\\s+",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "drop": "^0+ minutes?$",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "domain": "thetaylor-house.com",
+ "version": 1,
+ "notes": "thetaylor-house.com: WP Recipe Maker (WPRM) card on 43 of 75 pages (span.wprm-recipe-ingredient-name). Of the other 32, 11 carry a plain post-body ul after a p naming 'Ingredients' (scope 2; sub-headings p before a ul); the rest carry only intro text or product lists in the saved HTML and give no rows (21 of 75). Rows li.wprm-recipe-ingredient; groups h4.wprm-recipe-group-name (4 of 75 pages). Body p headings of 80+ chars are prose, their lists dropped (oatmeal-banana-muffins product list). Author: card .wprm-recipe-author (Chantelle DeJager). Image: .wprm-recipe-image img where present; no image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content:has(> p:-soup-contains('Ingredient') ~ ul > li)"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > p:-soup-contains('Ingredient') ~ ul > li",
+  "headings": ".wprm-recipe-group-name, div.entry-content > p:-soup-contains('Ingredient') ~ p:has(+ ul)",
+  "row_strip": "^\\s*▢\\s*",
+  "skip_groups": "^.{80,}$"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content > p:-soup-contains('Direction') ~ ol > li, div.entry-content > p:-soup-contains('Instruction') ~ ol > li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image']:not([src*='The-Taylor-House-Cont'])"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image']:not([src*='The-Taylor-House-Cont'])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

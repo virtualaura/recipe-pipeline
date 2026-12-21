@@ -1,0 +1,54 @@
+{
+ "domain": "paqupeljapan.com",
+ "version": 1,
+ "notes": "Shopify blog, custom markup, 81 pages. Ingredients are ul.recipeIngredient > li, each list in its own div whose first non-ul child is the group heading; a page can hold several div.recipe-detail blocks (sushi rice list after the temaki method), so the scope is the article. 2 of 81 pages have no ul.recipeIngredient; their rows are the plain ul between the Ingredients and Instructions h2. Method steps are table rows. Hero img.pinterest-save on 57 of 81 pages is the same file articles/12014f9683a775e7c31ace... across unrelated dishes, treated as a placeholder; no other recipe photo on those pages (in-body images are step photos or alt 'Supplementary image for explanation'). Servings from the Ingredients h2 parenthesis. No visible author or image credit on sampled pages (author only in JSON-LD).",
+ "ingredients": {
+  "scope": [
+   "article:has(div.recipe-detail ul.recipeIngredient)",
+   "article:has(div.recipe-detail > h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.recipe-detail ul.recipeIngredient > li, div.recipe-detail > h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Instructions') ~ ul):not(article:has(ul.recipeIngredient) ul) > li",
+  "headings": "div.recipe-detail div:has(> ul.recipeIngredient) > :not(ul):not(a):not(:has(a)), div.recipe-detail :not(ul):not(h2):not(:has(ul)):has(+ div > ul.recipeIngredient)"
+ },
+ "method": {
+  "css": [
+   "article div.recipe-detail table"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.pinterest-save:not([src*='12014f9683a775e7c31ace'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.pinterest-save:not([src*='12014f9683a775e7c31ace'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-detail h2:-soup-contains('Ingredients')"
+   ],
+   "strip": "^[^(]*\\(|\\)\\s*$",
+   "drop": "^Ingredients\\s*:?$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "domain": "krissa.org",
+ "version": 1,
+ "notes": "Paprika recipe-manager HTML export: div.recipe with div.infobox (h1.name, span[itemprop] meta), div.ingredients p.line rows, div.directions; photo in div.photobox img[itemprop=image] on few pages; no JSON-LD.",
+ "ingredients": {
+  "scope": [
+   "div.ingredientsbox div.ingredients"
+  ],
+  "rows": "p.line",
+  "heading_regex": "^([^\\d:][^:]*?)\\s*:+\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.directions",
+   "div.right-column"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.name[itemprop=name]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.infobox [itemprop=author]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.infobox [itemprop=recipeYield]"
+   ],
+   "strip": "^(?:Yield|Servings):\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.infobox [itemprop=prepTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.infobox [itemprop=cookTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.infobox [itemprop=totalTime]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.infobox [itemprop=recipeCategory]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img[itemprop=image]",
+    "div.photobox img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

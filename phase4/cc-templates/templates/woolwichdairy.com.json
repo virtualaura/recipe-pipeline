@@ -1,0 +1,64 @@
+{
+ "domain": "woolwichdairy.com",
+ "version": 1,
+ "notes": "Custom Saputo CMS. Ingredients in div.ingredients (h3 'Ingredients', then optional p group headings each followed by a ul of li rows); method in div.directions. Name in div.recipe-description h2.headline. Prep/Total/Serving in div.recipe-summary dl (dt label, dd value); no cook time shown. Recipe photo is the data-desktop-image url() of div.hero-placeholder-component (same file as og:image on 4 of 4 checked pages). No visible author on sampled pages (JSON-LD only).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-directions-container div.ingredients"
+  ],
+  "rows": "li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-directions-container div.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-description h2.headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero-placeholder-component[data-desktop-image]"
+   ],
+   "take": "attr:data-desktop-image",
+   "strip": "^url\\(['\"]?|['\"]?\\)$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-summary dl:has(> dt:-soup-contains('Serving')) > dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary dl:has(> dt:-soup-contains('Prep')) > dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-summary dl:has(> dt:-soup-contains('Cook')) > dd"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-summary dl:has(> dt:-soup-contains('Total')) > dd"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

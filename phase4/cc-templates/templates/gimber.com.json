@@ -1,0 +1,52 @@
+{
+ "domain": "gimber.com",
+ "version": 1,
+ "notes": "Shopify blog articles, 330 pages = 66 recipes x 5 locale paths. Recipe text sits in div.section-multitile__text: intro p, Ingredients heading (h2/h3/h5), ul, optional sub-group heading (h3, e.g. 'For decoration') with ul, Instructions heading, ol, then optional Equipment/Tips uls (excluded). Wrappers: div.recipe (5 pages), div.layoutArea>div.column (5), unnamed inner div (5); bullet '●' paragraphs instead of ul (5). Author only in JSON-LD (not shown); servings shown on 100 of 330; no photo credit; og:image is the recipe photo on 330 of 330.",
+ "ingredients": {
+  "scope": [
+   "div.section-multitile__text div.recipe:has(> ul)",
+   "div.section-multitile__text div.column:has(> ul)",
+   "div.section-multitile__text:has(> ul)",
+   "div.section-multitile__text div:has(> ul)",
+   "div.section-multitile__text:has(> p:-soup-contains('●'))"
+  ],
+  "rows": ":scope > ul:not(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Instruction','Method','Directions','Tip','Steps','Equipment','Utensil','occasion') ~ ul) > li, :scope > p:-soup-contains('●'):not(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Instruction','Method','Directions','Tip','Steps','Equipment','Utensil','occasion') ~ p)",
+  "row_strip": "^\\s*●\\s*",
+  "headings": ":scope > :is(h2,h3,h4,h5,h6):not(:-soup-contains('Ingredient'))"
+ },
+ "method": {
+  "css": [
+   "div.section-multitile__text ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-banner__title",
+    "h1"
+   ],
+   "strip": "\\s*(?:\\||\\sl\\s+GIMBER The Orig).*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.section-multitile__text p:has(> strong:-soup-contains('Serves','Servings'))"
+   ],
+   "strip": "^.*?(?:Serves|Servings):?\\s*|\\s*(?:Difficulty|Glass|Type of glass|Cooking|Cook|Total)\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "domain": "glutenfreegang.org",
+ "version": 1,
+ "notes": "Divi WordPress site, 298 pages, no JSON-LD, no recipe plugin. Recipe body is div.et_pb_post_content: p 'Ingredients:' then ul, p 'Directions:' then ul. Multi-part recipes repeat an ingredient ul after a non-Directions p (lemon-lime-bars), so rows are every ul not directly after a Directions p. Kale-chips puts one ingredient per p; potato-soup one element with br. Byline 'Shared By: NAME' visible on 298/298. No img inside post content on 11 of 11 probed pages; og:image is a per-category placeholder; size-medium img is the site logo. Servings printed on 49/298 as 'Serves'/'Makes'/'Yield' lines.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_post_content"
+  ],
+  "rows": ":is(ul, ol):not(.et_social_icons_container):not(p:-soup-contains('Direction') + :is(ul, ol)) > li, p:-soup-contains('Ingredient'):not(:has(+ :is(ul, ol))) ~ p:not(:-soup-contains('Direction')):not(p:-soup-contains('Direction') ~ p)",
+  "headings": "p:not(:-soup-contains('Direction')):not(:-soup-contains('Ingredient')):has(+ :is(ul, ol))",
+  "split_br": true,
+  "heading_regex": "^(For the [^\\d]{2,40}?):?$"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_post_content > p:-soup-contains('Direction') ~ :is(ul, ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.et_pb_text_inner:-soup-contains('Shared By')"
+   ],
+   "strip": "^\\s*Shared By:?\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_post_content :is(p, li):is(:-soup-contains('Serves'), :-soup-contains('Makes '), :-soup-contains('Yield'), :-soup-contains('Servings')):not(:has(:is(p, li)))"
+   ],
+   "drop": "^.{70,}$",
+   "strip": "^\\s*Yield:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.et_pb_text_0_tb_body"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "domain": "thesmooco.com",
+ "version": 1,
+ "notes": "Shopify store. 142 saved pages: 95 carry a Recipe Kit card (div.rk_card, div.rk_ingredients, 33 with h4.rk_group_heading), 3 a WPRM card, 3 a free article list li[itemprop=recipeIngredient], 11 a free article with 'Ingredients:' and a plain ul; the rest are blog articles, product pages and tag listings with no recipe. Recipe Kit details column holds Category, Servings, Prep Time, Cook Time, Calories, 'Author:'. Some Recipe Kit rows start with a middle dot.",
+ "ingredients": {
+  "scope": [
+   "div.rk_ingredients",
+   "div.wprm-recipe-ingredients-container",
+   "div.article div.rte:has(li[itemprop='recipeIngredient'])",
+   "div.article div.rte:-soup-contains('Ingredients:')"
+  ],
+  "rows": "li[itemprop='recipeIngredient'], div.rk_ingredients li, li.wprm-recipe-ingredient, div.rte ul > li",
+  "headings": "h4.rk_group_heading, h4.wprm-recipe-group-name, div.rte h3:-soup-contains('Ingredients')",
+  "row_strip": "^[\\s·•]+"
+ },
+ "method": {
+  "css": [
+   "div.rk_directions",
+   "div.wprm-recipe-instructions-container",
+   "div.article div.rte"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rk_heading",
+    "h2.wprm-recipe-name",
+    "h1.majortitle"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Author:') > p:last-child",
+    "span.wprm-recipe-author"
+   ],
+   "strip": "^Author:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Servings') > p:last-child",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Prep Time') > p:last-child",
+    "span.wprm-recipe-prep_time-container, div.wprm-recipe-prep-time-container span.wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Cook Time') > p:last-child",
+    "div.wprm-recipe-cook-time-container span.wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Total Time') > p:last-child",
+    "div.wprm-recipe-total-time-container span.wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Category') > p:last-child",
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.rk_details div.rk_column:-soup-contains('Cuisine') > p:last-child",
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.rk_column.rk_image img",
+    "meta[property='og:image'][content*='/articles/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.rk_column.rk_image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

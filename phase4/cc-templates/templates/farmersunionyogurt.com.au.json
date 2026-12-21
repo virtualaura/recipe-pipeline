@@ -1,0 +1,79 @@
+{
+ "domain": "farmersunionyogurt.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 103 of 103 pages. Ingredient list in div.one-third.ingredients ul; group headings are li > b on 41 of 103 pages, li > strong on 0. Author and photo credit print only on 3 of 103 pages, in a small block at the end of the method (Recipe and styling, Photography). The string One Pan Perfect is in the HTML of 8 of 103 pages; on the raspberry muffin page no element text carries it. img.feature-image alt is empty on 5 of 5 probed pages.",
+ "ingredients": {
+  "scope": [
+   "div.one-third.ingredients"
+  ],
+  "rows": "li:not(.empty)",
+  "headings": "li:has(> b), li:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.two-thirds.method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe-band h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.feature-image"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [
+    "div.two-thirds.method small:-soup-contains('Recipe and styling:')"
+   ],
+   "strip": "^[\\s\\S]*Recipe and styling:\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe-band li.serving-size"
+   ],
+   "strip": "^Serving time\\s*(?:Serves\\s+(?=Serves))?"
+  },
+  "image_credit": {
+   "css": [
+    "div.two-thirds.method small:-soup-contains('Photography:')"
+   ],
+   "strip": "^[\\s\\S]*Photography:\\s*|\\s*Recipe and styling:[\\s\\S]*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "article.recipe-band li.prep-time"
+   ],
+   "strip": "^Preparation time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "article.recipe-band li.cooking-time"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.two-thirds.method p:-soup-contains('One Pan Perfect'):-soup-contains('Donna Hay')"
+   ],
+   "strip": "^[\\s\\S]*(?=Donna Hay)|(?<=Donna Hay)[\\s\\S]*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.two-thirds.method p:-soup-contains('One Pan Perfect')"
+   ],
+   "strip": "^[\\s\\S]*(?=One Pan Perfect)|(?<=One Pan Perfect)[\\s\\S]*$"
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "domain": "recipetips.com",
+ "version": 2,
+ "notes": "ASP recipe cards, no JSON-LD. Ingredients are li rows in div.recipeIngredientItems (1078 of 1079 pages; the other is the /recipes/bread/ listing). No group-heading markup found. Photo img.photo[itemprop=image] on 650 pages; 429 pages show the nophoto-250-recipe.jpg 'Submit A Photo' placeholder. Author 'Provided By' in #dvFeatureAuthor span[itemprop=author] on site-authored cards; community cards show no author (a[itemprop=author] is a reviewer). Servings is the scale input value; times in div.recipePrepTime with time[itemprop] children. Sponsor cards print 'Recipe and photo courtesy of www.mccormick.com' in div.contentAuthorText div.padTop: recipe_source and image_credit.",
+ "ingredients": {
+  "scope": [
+   "div#dvRecipeIngredients div.recipeIngredientItems"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]"
+   ],
+   "strip": "\\s+Recipe$"
+  },
+  "author_name": {
+   "css": [
+    "#dvFeatureAuthor span[itemprop=author] [itemprop=name]",
+    "#dvFeatureAuthor span[itemprop=author]"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipeServings input[name=scale]"
+   ],
+   "take": "attr:value",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipePrepTime:has(time[itemprop=prepTime])"
+   ],
+   "strip": "^PREP\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.recipePrepTime:has(time[itemprop=cookTime])"
+   ],
+   "strip": "^COOK\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.recipePrepTime:has(time[itemprop=totalTime])"
+   ],
+   "strip": "^READY IN\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div#dvFeatureImage img.photo[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#dvFeatureImage img.photo[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.contentAuthorText div.padTop:-soup-contains('photo courtesy of')"
+   ],
+   "strip": "^.*?courtesy of\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.contentAuthorText div.padTop:-soup-contains('courtesy of')"
+   ],
+   "strip": "^.*?courtesy of\\s*",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

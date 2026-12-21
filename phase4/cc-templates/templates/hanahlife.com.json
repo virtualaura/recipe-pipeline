@@ -1,0 +1,55 @@
+{
+ "domain": "hanahlife.com",
+ "version": 1,
+ "notes": "Shopify blog (blogs/recipes), no JSON-LD on 111 of 111 pages. Recipe text sits in div.article div.prose: ingredients as ul lists, directions as ol lists, related recipes as a trailing ol.",
+ "ingredients": {
+  "scope": [
+   "div.article div.prose"
+  ],
+  "rows": "ul > li",
+  "headings": "h2, h3, h4, h5, h6, p",
+  "skip_groups": "(?i)^\\W*(directions|instructions|method|preparation|steps|make sure|want more|check out|more recipes|similar|related|variations|tips|notes?\\b|learn more|explore|take a pe|looking for more|if you (aren|like|liked|love|loved|make|made|enjoy|enjoyed)|recipe by|follow|find more|download|more from|read more|shop)|(similar|related|other) (recipes|posts|articles)|recipes like"
+ },
+ "method": {
+  "css": [
+   "div.article div.prose ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.article div.prose p:-soup-contains('Recipe by'), div.article__footer p:-soup-contains('Written by')"
+   ],
+   "strip": "^.*?(?:Written|Recipe) by\\s+|,.*$|\\.\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.article div.prose p:is(:-soup-contains('Yield'), :-soup-contains('Makes '), :-soup-contains('Serves'))"
+   ],
+   "drop": "^.{60,}$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.article img[src*='/cdn/shop/articles/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article img[src*='/cdn/shop/articles/']"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

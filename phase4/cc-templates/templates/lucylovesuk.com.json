@@ -1,0 +1,75 @@
+{
+ "domain": "lucylovesuk.com",
+ "version": 1,
+ "notes": "WordPress Genesis blog, no recipe plugin, no JSON-LD (0 of 69 pages). The recipe card is the paragraphs after the last h2 in div.entry-content: a serves/makes line in em, an optional 'You will need' equipment line, one p per ingredient, group headings as p > strong, then method paragraphs (full sentences). No visible byline; every page signs off 'Lucy x' (69 of 69 pages).",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2:last-of-type ~ p, h2:nth-of-type(n+2):-soup-contains('Recipe') ~ p",
+  "headings": "h2:nth-of-type(n+2):-soup-contains('Recipe'):has(~ h2), h2:nth-of-type(n+2):-soup-contains('Recipe') ~ h2, h2:last-of-type ~ p:has(> strong), h2:nth-of-type(n+2):-soup-contains('Recipe') ~ p:has(> strong)",
+  "skip": "(?i)^\\s*$|^lucy\\s+x+\\s*$|^print$|^(?:optimistically\\s+)?(?:serves|makes|you will need|oven on)\\b|^.{140,}$|[.!]\\s*\\)?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > h2:last-of-type ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Lucy x')"
+   ],
+   "strip": "\\s+x+\\s*$",
+   "drop": "^.{12,}$"
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > h2:last-of-type ~ p:has(em):is(:-soup-contains('erves'), :-soup-contains('akes'))",
+    "div.entry-content > h2:last-of-type ~ p:is(:-soup-contains('erves'), :-soup-contains('akes'))"
+   ],
+   "drop": "^.{120,}$",
+   "strip": "^.*?,\\s*(?=serves|makes)"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-categories a"
+   ],
+   "many": true,
+   "drop": "^Recipes$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

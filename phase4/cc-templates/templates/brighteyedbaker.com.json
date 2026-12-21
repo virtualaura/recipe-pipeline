@@ -1,0 +1,111 @@
+{
+ "domain": "brighteyedbaker.com",
+ "version": 1,
+ "notes": "WordPress Feast theme with two recipe card plugins: Tasty Recipes (tasty-recipes-ingredients-body on 142 of 177 pages) and WP Recipe Maker on the rest. Tasty ingredient rows are li or p; group headings are h4 or a p holding only a strong. WPRM rows are li.wprm-recipe-ingredient with a checkbox glyph, headings h4.wprm-recipe-group-name.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".wprm-recipe-ingredients-container"
+  ],
+  "rows": "li, p:not(:has(> strong))",
+  "headings": "h4, p:has(> strong)",
+  "row_strip": "^\\s*▢\\s*",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipes-instructions",
+   ".wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    ".tasty-recipes-image img",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img",
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield",
+    ".wprm-recipe-servings-with-unit"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time",
+    "span.wprm-recipe-details.wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time",
+    "span.wprm-recipe-details.wprm-recipe-cook_time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time",
+    "span.wprm-recipe-details.wprm-recipe-custom_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time",
+    "span.wprm-recipe-details.wprm-recipe-total_time"
+   ],
+   "drop": "^0 hours$"
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category",
+    ".wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine",
+    ".wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(adapted|inspired|based)\\s+(from|by|on)\\s).*$|^.*?\\b(adapted|inspired|based)\\s+(from|by|on)\\s+",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

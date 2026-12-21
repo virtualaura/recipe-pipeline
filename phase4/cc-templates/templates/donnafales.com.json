@@ -1,0 +1,48 @@
+{
+ "domain": "donnafales.com",
+ "version": 1,
+ "notes": "React static pages, 215 pages, no JSON-LD. Recipe in article.recipe: h1 in header, ingredients in section.ingredients ul.ingredients li[itemprop=ingredient], directions in section.directions. Photo img[itemprop=photo] has no src and og:image is 'http://donnafales.comundefined' on 215 of 215 pages: no photo. Servings only in p.lead prose '(Serves N)' on 2 of 215 pages. No author, times, category or credit markup.",
+ "ingredients": {
+  "scope": [
+   "article.recipe section.ingredients"
+  ],
+  "rows": "li[itemprop=ingredient]",
+  "continuation": "^\\(",
+  "heading_regex": "^([A-Z][^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "article.recipe section.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipe > header h1"
+   ],
+   "strip": "\\s*Recipe\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.recipe p.lead:-soup-contains('Serves')"
+   ],
+   "strip": "^.*\\bServes\\s*|[\\).].*$"
+  }
+ }
+}

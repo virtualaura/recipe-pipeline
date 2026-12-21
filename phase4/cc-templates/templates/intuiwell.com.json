@@ -1,0 +1,53 @@
+{
+ "domain": "intuiwell.com",
+ "version": 1,
+ "notes": "Astra WordPress blog, no recipe plugin and no JSON-LD (62 of 62 pages). Ingredients are free-form inside div.entry-content: ul lists on 60 of 62 pages, plain p lines after an Ingredients h2 on 1 page (asian-cucumber-salad), a table on 1 page (one-pot-beans-quinoa). Group headings are h2-h5, bold p labels ('For Ragi Dosa Batter:'), or a bold label inside an li holding a nested ul (baked-methi-mathri). Lists after method/tips/serving/highlights headings and numbered step headings ('1. Soak the Oats') are excluded; ol lists and lists nested in ol are the method. Servings only inside 'Serves' text on 4 of 62 pages. No image credit on 62 of 62 pages. Author from the byline span.author-name.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul li:not(:has(li)):not(ol li):not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b))):-soup-contains('Method','Instruction','Direction','Step','Tip','Serving','How to Serve','Note','Storage','Store','Variation','Benefit','Nutrition','FAQ','Why','Pair','Process','Equipment','Tools','Health','Make It','Swap','Highlight','Serve ','1. ','2. ','3. ','4. ','5. ','6. ') + ul li):not(:is(h2,h3,h4,h5,h6,p:has(> :is(strong,b))):-soup-contains('Method','Instruction','Direction','Step','Tip','Serving','How to Serve','Note','Storage','Store','Variation','Benefit','Nutrition','FAQ','Why','Pair','Process','Equipment','Tools','Health','Make It','Swap','Highlight','Serve ','1. ','2. ','3. ','4. ','5. ','6. ') + p + ul li), :is(h2,h3,h4):-soup-contains('Ingredient') ~ p:not(:is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(hr,ul,ol,h2,h3,h4,h5,table,figure,div) ~ p), :is(h2,h3,h4):-soup-contains('Ingredient') ~ :is(table,figure) tr:not(:first-child)",
+  "headings": ":is(h2,h3,h4,h5), p:has(> :is(strong,b):first-child), ul:not(ol ul) li:has(li) > :not(ul,ol)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.posted-by span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(h2,h3,h4,h5,p):-soup-contains('Serves')"
+   ],
+   "strip": "^.*?\\(?Serves\\s*|\\)?\\s*:?\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.ast-single-post-featured-section img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.ast-single-post-featured-section img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

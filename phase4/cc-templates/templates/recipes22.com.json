@@ -1,0 +1,86 @@
+{
+ "domain": "recipes22.com",
+ "version": 1,
+ "notes": "recipes22.com: Jannah WordPress theme, 108 saved pages, all single posts. WP Recipe Maker card on 61 of 108 (li.wprm-recipe-ingredient, .wprm-recipe-group-name, servings/times/course/cuisine spans). The other 47 carry the list in the post body under an Ingredients heading (h2/h3/h4 or p, also INGREDIENTS and 'Ingredients You Will Need:'): ul > li, one p per line, one p split at br (the label 'Ingredients:' can sit in the same p), unclassed divs, or div.ingredient rows. Body rows stop at the next h2-h4 heading not starting 'For ', at a Directions/Instructions element, or after an ol. Group lines such as 'For the Cake:' and 'Cream:' are tagged by heading_regex. Author: the name ('Pes22', 'Carla') is only in meta[name=author] (27 of 108 pages); own-text search in the body found it on 0 of 3 checked pages, so author is declared absent. Image: figure.single-featured-image on 107 of 108; pasta-al-forno has only an entry-content photo. Servings only in the WPRM card (60 of 107 filled). No image credit. fried-apple-or-peach-pies keeps its list as bare text lines in div.entry-content and gives no rows (1 of 108).",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.ingredient,:is(h2,h3,h4,p):-soup-contains('Ingredients','INGREDIENTS') ~ ul:not(:is(h2,h3,h4,p):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3,h4):not(:-soup-contains('For ','FOR ')) ~ ul):not(:is(h2,h3,h4,p):-soup-contains('Directions','Instructions','DIRECTIONS','INSTRUCTIONS') ~ ul):not(ol ~ ul) > li, :is(h2,h3,h4,p):-soup-contains('Ingredients','INGREDIENTS') ~ p:not(:is(h2,h3,h4,p):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3,h4):not(:-soup-contains('For ','FOR ')) ~ p):not(:is(h2,h3,h4,p):-soup-contains('Directions','Instructions','DIRECTIONS','INSTRUCTIONS') ~ p):not(ol ~ p):not(:-soup-contains('Directions','Instructions','DIRECTIONS','INSTRUCTIONS','Ingredients','INGREDIENTS')), p:-soup-contains('Ingredients','INGREDIENTS'):has(br), :is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ div:not([class]):not(:is(h2,h3,h4):-soup-contains('Ingredients','INGREDIENTS') ~ :is(h2,h3,h4):not(:-soup-contains('For ','FOR ')) ~ div):not(:is(h2,h3,h4,p):-soup-contains('Directions','Instructions','DIRECTIONS','INSTRUCTIONS') ~ div)",
+  "headings": ".wprm-recipe-group-name",
+  "heading_regex": "^\\s*((?:For|FOR) [^:]{1,60}|[A-Z][A-Za-z ]{1,30}):\\s*$",
+  "skip": "^\\s*(?:(?:Ingredients|INGREDIENTS)\\s*:?\\s*)?$",
+  "row_strip": "^\\s*[–—⦁•-]\\s*",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.entry-content ol li"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.single-featured-image img",
+    ".wprm-recipe-image img",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "figure.single-featured-image img",
+    ".wprm-recipe-image img",
+    "div.entry-content img[src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

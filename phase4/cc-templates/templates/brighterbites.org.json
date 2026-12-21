@@ -1,0 +1,51 @@
+{
+ "domain": "brighterbites.org",
+ "version": 1,
+ "notes": "WordPress theme bbv2, no JSON-LD on 136 of 136 pages. Recipe pages: section.recipe-item-post with two div.medium-6.columns; the first holds h3 INGREDIENTS (INGREDIENTES on Spanish pages), a ul or a br-split p of rows, then h3 NUTRITION FACTS and its p; the second holds h3 DIRECTIONS. Photos in div.recipe-img-carousel (absent on 1 of 136). No author, servings or times printed. 3 /news/ pages have no recipe.",
+ "ingredients": {
+  "scope": [
+   "section.recipe-item-post div.medium-6.columns:has(> h3:-soup-contains('INGREDIENT'))"
+  ],
+  "rows": ":scope > h3:first-of-type ~ ul:not(h3 ~ h3 ~ ul) > li, :scope > h3:first-of-type ~ p:not(h3 ~ h3 ~ p)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "section.recipe-item-post div.medium-6.columns:has(> h3:-soup-contains('DIRECT'))",
+   "section.recipe-item-post div.medium-6.columns:not(:has(> h3:-soup-contains('INGREDIENT')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-item-post h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-img-carousel img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-img-carousel img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

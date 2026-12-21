@@ -1,0 +1,82 @@
+{
+ "domain": "cooksillustrated.com",
+ "version": 3,
+ "notes": "America's Test Kitchen Next.js CSS-module layout, same as americastestkitchen.com; selectors use class substrings. Ingredients from the print card div[class*='recipePrintBody_ingredientList']: one div per group, the group name is the non-ingredient first child. The print list is on 550 of 551 pages; the other is a taste test with no recipe. Header photo on 550 of 551; photo credit span[class*='PhotoCredit_creditText'] on 460 of 551. The ingredient list is repeated in main-page copies after the print card, so the end check reports amount_after on 148 of 150 try pages.",
+ "ingredients": {
+  "scope": [
+   "div[class*='recipePrintBody_ingredientList']"
+  ],
+  "rows": "span[class*='recipePrintBody_ingredient__']",
+  "headings": "div[class*='recipePrintBody_ingredientList'] > div > :not(span[class*='recipePrintBody_ingredient__'])"
+ },
+ "method": {
+  "css": [
+   "div[class*='recipePrintBody_instruction']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[class*='RecipeHeader_headingH1']",
+    "div[class*='recipePrintHeader_recipeDetails'] h2"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div[class*='RecipeDocumentByline'] div[class*='documentByline-module_text']"
+   ],
+   "strip": "^\\s*By\\s+|\\s*Published on .*$"
+  },
+  "servings": {
+   "css": [
+    "div[class*='TimeAndYield_card']:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*Yield\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div[class*='TimeAndYield_card']:-soup-contains('Time')"
+   ],
+   "strip": "^\\s*Time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img[class*='RecipeHeaderMediaComponent_image']",
+    "img[class*='recipePrintHeader_recipeImage']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div[class*='RecipeHeaderMediaComponent'] span[class*='PhotoCredit_creditText']"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div[data-testid='recipe-tags'] a[href*='search_cuisine_list']"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div[data-testid='recipe-tags'] a[href$='/recipes/main-courses']",
+    "div[data-testid='recipe-tags'] a[href$='/recipes/side-dishes']",
+    "div[data-testid='recipe-tags'] a[href$='/recipes/desserts-or-baked-goods']",
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_book": {
+   "css": [
+    "p:-soup-contains('excerpted from') a em"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[class*='RecipeHeaderMediaComponent_image']"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

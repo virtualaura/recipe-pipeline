@@ -1,0 +1,58 @@
+{
+ "domain": "lagostina.com",
+ "version": 1,
+ "notes": "Lagostina cookware site, no JSON-LD. Recipe card: h1.name in div#recipe, category in the element after h1, p.time 'ready in'. Ingredients in div.column.fl.gray first div.item.text (heading 'INGREDIENTS FOR N PEOPLE'), one p per row; second div.item.text is PREPARATION. Main photo is the one img[src*=ricetta] in div.column.fl.",
+ "ingredients": {
+  "scope": [
+   "div.column.fl.gray div.item.text:-soup-contains('INGREDIENTS') > div"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "row_strip": "^\\s*-\\s*",
+  "heading_regex": "^-?\\s*((?:[Pp]er (?:la|il|lo|le|i|gli|l’|l')|For the) [^\\d]+?):?$"
+ },
+ "method": {
+  "css": [
+   "div.column.fl.gray div.item.text:-soup-contains('PREPARATION') > div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe h1.name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.column.fl img[src*='/uploads/ricetta/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.column.fl.gray div.item.text:-soup-contains('INGREDIENTS') > :not(div)"
+   ],
+   "strip": "^INGREDIENTS\\s+FOR\\s+"
+  },
+  "total_time": {
+   "css": [
+    "div#recipe p.time"
+   ],
+   "strip": "^ready in:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div#recipe > h1 + *"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

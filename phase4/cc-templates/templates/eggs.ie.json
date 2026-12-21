@@ -1,0 +1,62 @@
+{
+ "domain": "eggs.ie",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin. Ingredients are li.ingredient[itemprop=recipeIngredient] inside div.info-left.instructions div[itemprop=description]; group headings use the same li markup (savoury-pancakes 'Basic Pancake Batter') and stay as rows. Method is p.instructions[itemprop=recipeInstructions]. Yield/servings in ul.recipe-info li. Main photo img.photo.wp-post-image in div.single-img-box, missing on some pages (savoury-pancakes, egg-nog). Category from div.recipe-tags 'Recipe Type:'. No author shown.",
+ "ingredients": {
+  "scope": [
+   "div.info-left.instructions div[itemprop=description]",
+   "div.info-left.instructions"
+  ],
+  "rows": "li.ingredient"
+ },
+ "method": {
+  "css": [
+   "div.info-left.instructions p.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title.fn",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-info li.servings span.value",
+    "ul.recipe-info li.yield span.value",
+    "ul.recipe-info li.servings",
+    "ul.recipe-info li.yield"
+   ],
+   "strip": "^(?:Servings|Yield)\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.single-img-box img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-img-box img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-tags a"
+   ],
+   "many": true
+  }
+ }
+}

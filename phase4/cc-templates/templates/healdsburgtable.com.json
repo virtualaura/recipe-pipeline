@@ -1,0 +1,102 @@
+{
+ "domain": "healdsburgtable.com",
+ "version": 1,
+ "notes": "WordPress Genesis theme with the WPZOOM recipe card block (div.wp-block-wpzoom-recipe-card-block-recipe-card). Ingredients are li.ingredient-item inside ul.ingredients-list; group headings are li.ingredient-item.ingredient-item-group. Author byline in the hero header (span.entry-author-name). Recipe photo img.wpzoom-recipe-card-image. span.recipe-card-author prints 'Recipe by Adapted from X', which is a source, not the author. Servings and times are div.detail-item with label and p.detail-item-value; an empty value is skipped.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content:not(:has(> :has(> div.wp-block-wpzoom-recipe-card-block-recipe-card) ~ :has(> div.wp-block-wpzoom-recipe-card-block-recipe-card))) div.recipe-card-ingredients"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group)",
+  "headings": "li.ingredient-item-group, li.group-title, [class*='group-title']"
+ },
+ "method": {
+  "css": [
+   "div.recipe-card-directions",
+   "ul.directions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h2.recipe-card-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Servings')):has(p.detail-item-value)"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Prep time')):has(p.detail-item-value)"
+   ],
+   "strip": "^Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Cooking time')):has(p.detail-item-value)"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Total time')):has(p.detail-item-value)"
+   ],
+   "strip": "^Total time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.recipe-card-cuisine mark",
+    "span.recipe-card-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "meal_type": {
+   "css": [
+    "span.recipe-card-course mark",
+    "span.recipe-card-course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header span.entry-categories a"
+   ],
+   "many": true
+  },
+  "recipe_source": {
+   "css": [
+    "span.recipe-card-author mark",
+    "span.recipe-card-author"
+   ],
+   "strip": "^(?:Recipe by\\s*)?(?:Adapted\\s+(?:from\\s+)?|Inspired by\\s+|From\\s+)?",
+   "drop": "^(?:Elizabeth Traverso|Healdsburg Table)?$",
+   "many": true
+  }
+ }
+}

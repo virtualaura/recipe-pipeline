@@ -1,0 +1,103 @@
+{
+ "domain": "manusmenu.com",
+ "version": 1,
+ "notes": "manusmenu.com: WP Recipe Maker card in two layouts (old wprm-recipe-simple with span.wprm-recipe-details times, new block layout whose time text repeats the unit, stripped). Card on 137 of 159 pages; 22 have none: about 17 are old prose posts with ingredients in one <p> split by <br> (not captured, split_br would also split the WPRM li rows at source lines) and 5 giveaway posts. Groups .wprm-recipe-group-name. The WPRM author slot holds a source on 3 of 3 checked pages (up to 34 pages contain 'adapted from' or 'Recipe from') ('Recipe adapted from Taste.com'); that value is dropped from author_name and kept as recipe_source, and the header byline span.entry-author-name ('Manu') is the author fallback. Image: .wprm-recipe-image img on 130 of 130 card pages in try. No image credit, no book.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "header.entry-header span.entry-author-name"
+   ],
+   "drop": "(?i)^recipe\\s+(?:adapted\\s+)?from\\b|^adapted\\s+from\\b|^inspired\\s+by\\b"
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-author:is(:-soup-contains('ecipe adapted from'), :-soup-contains('ecipe from'), :-soup-contains('dapted from'), :-soup-contains('nspired by'))"
+   ],
+   "strip": "(?i)^(?:recipe\\s+)?(?:adapted\\s+from|from|inspired\\s+by)\\s+",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container",
+    "div.wprm-recipe-block-container:has(> .wprm-recipe-time .wprm-recipe-prep_time)"
+   ],
+   "strip": "^Prep Time:\\s*|\\s+minutes(?=\\s+minutes\\s*$)"
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container",
+    "div.wprm-recipe-block-container:has(> .wprm-recipe-time .wprm-recipe-cook_time)"
+   ],
+   "strip": "^Cook Time:\\s*|\\s+minutes(?=\\s+minutes\\s*$)"
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-custom-time-container",
+    "div.wprm-recipe-block-container:has(> .wprm-recipe-time .wprm-recipe-custom_time)"
+   ],
+   "strip": "^\\D*?Time\\b[\\s:]*|\\s+minutes(?=\\s+minutes\\s*$)"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container",
+    "div.wprm-recipe-block-container:has(> .wprm-recipe-time .wprm-recipe-total_time)"
+   ],
+   "strip": "^Total Time:\\s*|\\s+minutes(?=\\s+minutes\\s*$)"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

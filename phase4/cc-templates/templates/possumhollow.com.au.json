@@ -1,0 +1,48 @@
+{
+ "domain": "possumhollow.com.au",
+ "version": 1,
+ "notes": "Custom CMS (wf-block-text blocks), no JSON-LD on 128 of 128 pages. Recipe name is the h1 of the col-sm-12 title block; ingredients and directions share one wf-block-text block. Most pages list ingredients in ul/ol li under h1/h2 headings ('Meatloaf Ingredients', 'Glaze Ingredients'); some use p lines (buckwheat-porridge) or br/p lines with no heading tag (lu-lus-green-smoothie). Rows under a Directions/Direction/Method heading are dropped. Main photo is a.media.media-image img (127 of 128 pages); the logo is a.media without media-image. No author, servings or image credit on 127 of 128 pages ('serves' once in text on paleo-skewers).",
+ "ingredients": {
+  "scope": [
+   "div.block.wf-block-text:has(li):has(h1, h2, h3, h4)",
+   "div.block.wf-block-text:is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS'))"
+  ],
+  "rows": "li, p:not(li p)",
+  "headings": "h1, h2, h3, h4, h5, h6, p:has(> strong:only-child), p:has(> b:only-child)",
+  "skip_groups": "(?i)^\\W*(directions?|method|instructions|steps)",
+  "split_br": true,
+  "skip": "(?i)^\\W*ingredients?\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.block.wf-block-text:has(li):has(h1, h2, h3, h4)",
+   "div.block.wf-block-text:is(:-soup-contains('ngredients'), :-soup-contains('NGREDIENTS'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.col-sm-12 > div.col-content > div.block.wf-block-text h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "a.media.media-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

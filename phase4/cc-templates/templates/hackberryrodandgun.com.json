@@ -1,0 +1,86 @@
+{
+ "domain": "hackberryrodandgun.com",
+ "version": 1,
+ "notes": "Avada (fusion) builder pages, no JSON-LD. Recipe text sits in div.fusion-text: ingredient ul lists, p group headings, ol method. Header p lines 'Prep time / Cook time / Total time / Serves / Recipe by' appear on some pages, sometimes combined in one p, sometimes label and value in separate p.",
+ "ingredients": {
+  "scope": [
+   "div.fusion-text:has(ul)"
+  ],
+  "rows": "ul > li",
+  "headings": "p:not(:has(br))",
+  "heading_regex": "^(For (?:the )?[^,]{1,40}):$",
+  "skip": "^(?:Directions|Instructions)\\s*:?$",
+  "skip_groups": "(?i)^(?:chef[’']?s?\\s+)?(?:notes?|tips?)\\b"
+ },
+ "method": {
+  "css": [
+   "div.fusion-text ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.fusion-title-heading",
+    "h1",
+    "meta[property='og:title']",
+    "title"
+   ],
+   "take": "text",
+   "strip": "\\s+[–-]\\s+Hackberry Rod & Gun$"
+  },
+  "image_url": {
+   "css": [
+    "span.fusion-imageframe img[data-src*='/wp-content/uploads/']"
+   ],
+   "take": "attr:data-src",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Recipe by:')"
+   ],
+   "strip": "^.*?Recipe by:\\s*|\\s*(?:Serves|Prep time|Cook time|Total time)\\b.*$",
+   "drop": "^(?:Adapted from.*|from .*)?$"
+  },
+  "servings": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Serves:')",
+    "div.fusion-text p:-soup-contains('Serves '):not(:-soup-contains('Serves:'))",
+    "div.fusion-text p:-soup-contains('Serves') + p"
+   ],
+   "strip": "^.*?Serves:?\\s*|\\s*(?:Recipe by|Prep time|Cook time|Total time)\\b.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Prep time')"
+   ],
+   "strip": "^.*?Prep time:?\\s*|\\s*(?:Cook time|Total time|Serves|Recipe by)\\b.*$",
+   "drop": "^$"
+  },
+  "cook_time": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Cook time')"
+   ],
+   "strip": "^.*?Cook time:?\\s*|\\s*(?:Total time|Serves|Recipe by)\\b.*$",
+   "drop": "^$"
+  },
+  "total_time": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Total time')"
+   ],
+   "strip": "^.*?Total time:?\\s*|\\s*(?:Serves|Recipe by)\\b.*$",
+   "drop": "^$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.fusion-text p:-soup-contains('Adapted from')"
+   ],
+   "strip": "^.*?Adapted from\\s*|\\s*(?:Serves|Prep time|Cook time|Total time)\\b.*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

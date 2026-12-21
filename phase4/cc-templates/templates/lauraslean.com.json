@@ -1,0 +1,70 @@
+{
+ "domain": "lauraslean.com",
+ "version": 1,
+ "notes": "Custom site, no plugin; 386 pages, all /recipes/. Ingredient card is div.recipe-ingredients div.ingredient-list ul > li, one flat list, no group headings on sampled pages. Method is the numbered p siblings in div.recipe-details. Servings and prep/cook/total times are li items in the card header. No visible author or photo credit (author only in JSON-LD on some pages). 3 of 386 pages put a sub-recipe (cole slaw) as a prose paragraph in the method area; not captured.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.ingredient-list"
+  ],
+  "rows": "ul > li",
+  "heading_regex": "^\\s*([^()0-9]{2,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-details > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-details-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.detail-image-container li:-soup-contains('Servings')",
+    "div.detail-image-container"
+   ],
+   "strip": "^.*?Servings:\\s*|\\s*Prep Time.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-ingredients li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-ingredients li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-ingredients li:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.detail-image-container img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.detail-image-container img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

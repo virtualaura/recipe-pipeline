@@ -1,0 +1,58 @@
+{
+ "domain": "hotsauceblog.com",
+ "version": 1,
+ "notes": "WordPress block theme, no recipe plugin, JSON-LD 0 of 68 pages. Recipes are free-form post bodies in div.entry-content: ingredients as ul > li or as one p split by br, group labels as bold-only p.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul > li, p:has(> br)",
+  "headings": "p:not(:has(br)) > strong:only-child, p:not(:has(br)) > b:only-child",
+  "split_br": true,
+  "heading_regex": "^\\s*((?:[A-Z][A-Za-z'’ &-]{2,40}?(?=\\s*:\\s*$))|(?:[A-Z][\\w'’ -]{0,40})?(?:INGREDIENTS|Ingredients|DIRECTIONS|Directions|Steps?|STEPS?|Instructions|INSTRUCTIONS|Method|Preparation|Procedure)[\\w ]{0,30}?)\\s*:?\\s*$",
+  "skip_groups": "(?i)^(?:cooking\\s+)?(?:directions|steps?|instructions|method|preparation|procedure)\\b|^submitted by",
+  "skip": "^\\s*(?:\\d+\\s*[.)]\\s+\\S.{30,}|.{160,}|.*(?:www\\.|https?://|P\\.O\\. Box|\\(\\d{3}\\)\\s*\\d{3}-\\d{4}|Inc\\.$).*|By:.*)$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p, div.entry-content > ol, div.entry-content > blockquote"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title"
+   ],
+   "strip": "^(?:(?:Hot )?Wing )?Recipe:\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.wp-block-post-author-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img:not([src*='gravatar'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img:not([src*='gravatar'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-category a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

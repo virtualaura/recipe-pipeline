@@ -1,0 +1,108 @@
+{
+ "domain": "wildernesswife.com",
+ "version": 1,
+ "notes": "WordPress Genesis + Tasty Recipes card on 144 of 144 pages. Recipe name is the card title, not the post h1. Card author is span.tasty-recipes-author-name (no link); it can carry the origin as 'X adapted by The Wilderness Wife' or 'Sheryl Thompson inspired by X'. Ingredient rows are li on most cards, p on 22 of 144 pages, direct span children on 6 of 144. No group heading markup (no h4 on 144 of 144). Yield on 93 of 144 pages. Some posts hold 2-3 cards; rows of all cards are taken.",
+ "ingredients": {
+  "scope": [
+   ".tasty-recipes-ingredients-body",
+   ".tasty-recipes-ingredients"
+  ],
+  "rows": "li, p, .tasty-recipes-ingredients-body > span",
+  "headings": "h4, h3",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   ".tasty-recipe-instructions",
+   ".tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "strip": "^.*?\\badapted\\s+by\\s+|,?\\s+(?:(?:inspired|based|reprinted)\\s+(?:by|from|on)|adapted\\s+(?:from|on))\\b.*$"
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "many": true,
+   "strip": "^(?!.*\\b(?:adapted|inspired|based)\\s+(?:from|by|on)\\s).*$|^.*?\\b(?:inspired|based)\\s+(?:from|by|on)\\s+|^.*?\\badapted\\s+(?:from|on)\\s+|\\s+adapted\\s+by\\s.*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ],
+   "strip": "^(?!.*\\breprinted\\s+from\\s).*$|^.*?\\breprinted\\s+from\\s+(the\\s+)?|\\s+cookbook\\b.*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

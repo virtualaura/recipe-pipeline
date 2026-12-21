@@ -1,0 +1,65 @@
+{
+ "domain": "auntsandykitchen.com",
+ "version": 1,
+ "notes": "Static hand-built HTML, no plugin. Recipe card is div#printableArea: name in section.recipe-header h2, details in section.recipe-details strong[itemprop], ingredients in ul.ingredients li label, group headings as h3 either inside ul.ingredients or between lists, method in ol.directions. Only images in the card are the chickenChef50.png logo and a Walmart shop banner; no recipe photo on sampled pages. No author byline in the card; header reads '... from Aunt Sandy's Kitchen'.",
+ "ingredients": {
+  "scope": [
+   "div#printableArea:has(ul.ingredients li)",
+   "div.content:has(ul.ingredients li)"
+  ],
+  "rows": "ul.ingredients li",
+  "headings": "h3, h4, h5",
+  "skip_groups": "(?i)\\b(?:notes?|tips?|instructions|directions|faqs?|equipment|questions)\\b"
+ },
+ "method": {
+  "css": [
+   "ol.directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-header h2"
+   ],
+   "strip": "\\s+\\|.*$"
+  },
+  "author_name": {
+   "css": [
+    "section.recipe-header"
+   ],
+   "strip": "^.*\\.\\.\\.\\s*from\\s+"
+  },
+  "servings": {
+   "css": [
+    "strong[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "strong[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "strong[itemprop=cookTime]"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "strong[itemprop=coolTime]"
+   ]
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

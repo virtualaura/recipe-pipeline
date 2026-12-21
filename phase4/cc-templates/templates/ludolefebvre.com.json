@@ -1,0 +1,78 @@
+{
+ "domain": "ludolefebvre.com",
+ "version": 1,
+ "notes": "HubSpot blog layout. Ingredients in div.ingredients-prep_wrapper: h3 group headings followed by ul lists. Prep/cook/total/servings in div.recipe-prep_wrapper li as 'LABEL: value'. Recipe photo in div.blog-post-header img. Method as an ol on a minority of pages; most pages print no method (ol on 19 of 81). recipe-prep_wrapper (times, servings) on 45 of 81 pages; servings absent on the other 36. No author byline on the post; no JSON-LD. div.blog-post__tags occurs 3 times per page (tags differ, e.g. clafoutis tagged 'main, Season 11'); recipe_category not captured.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-prep_wrapper"
+  ],
+  "rows": "ul > li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div.blog-post_wrapper ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blog-post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.blog-post-header img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-post-header img[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-prep_wrapper li:-soup-contains('SERVINGS')"
+   ],
+   "strip": "^\\s*SERVINGS:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-prep_wrapper li:-soup-contains('PREP:')"
+   ],
+   "strip": "^\\s*PREP:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-prep_wrapper li:-soup-contains('COOK:')"
+   ],
+   "strip": "^\\s*COOK:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-prep_wrapper li:-soup-contains('TOTAL:')"
+   ],
+   "strip": "^\\s*TOTAL:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

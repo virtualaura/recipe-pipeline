@@ -1,0 +1,73 @@
+{
+ "domain": "dailycrunchsnacks.com",
+ "version": 1,
+ "notes": "Shopify blog, 103 saved pages, no JSON-LD. Recipe text sits in div.post-content: plain ul under an Ingredients heading on most pages, WPRM markup pasted into the body on 23 pages per the digest plugin count, Tasty markup on 2. A plain ul after an Ingredients heading can follow a Directions section (toast-3-ways, 3 sections), so only a ul directly after a Directions heading is excluded. Two pages have no li: cinnamon-butter-delicata-squash uses one p per row, salted-chocolate-almond-oatmeal uses bullet spans in one p. 'Written by', 'Photo credit' and 'Photography' on 0 of 103 pages. 11 of 103 pages have no image in div.post-content. Yield, Prep Time and Cook Time appear as p > strong labels on a minority of pages.",
+ "ingredients": {
+  "scope": [
+   "div.post-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.tasty-recipes-ingredients ul li, div.post-content:not(:has(div.tasty-recipes-ingredients li)) ul:not([class*=instruction]):not(:is(h1,h2,h3,h4,h5,h6,p:has(> strong:only-child)):is(:-soup-contains('irections'),:-soup-contains('IRECTIONS'),:-soup-contains('nstructions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Nutrition'),:-soup-contains('NUTRITION')) + ul):not(:has(~ :is(h1,h2,h3,h4,h5,h6,p:has(> strong:only-child)):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS'))):not(:is(h1,h2,h3,h4,h5,h6,p:has(> strong:only-child)):is(:-soup-contains('ngredients'),:-soup-contains('NGREDIENTS')) ~ ul)) > li:not([class*=instruction]), div.post-content:not(:has(li)) p > span:-soup-contains('• '), div.post-content:not(:has(li)) :is(h1,h2,h3,h4):-soup-contains('ngredients') ~ p:not(:has(> span:-soup-contains('• '))):not(:is(h1,h2,h3,h4):is(:-soup-contains('irections'),:-soup-contains('nstructions')) ~ p)",
+  "headings": ":is(h1,h2,h3,h4,h5,h6), p:has(> strong:only-child):not(:is(:-soup-contains('Prep Time'),:-soup-contains('Cook Time'),:-soup-contains('Total Time'),:-soup-contains('Yield'),:-soup-contains('Servings'))), div.wprm-recipe-ingredient-group > :not(ul)",
+  "row_strip": "^\\s*•\\s*"
+ },
+ "method": {
+  "css": [
+   "div.post-content ol",
+   "div.post-content [class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.post-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.post-content p:has(> strong:-soup-contains('Yield'))",
+    "div.post-content p:has(> strong:-soup-contains('Servings'))"
+   ],
+   "strip": "^(?:Yield|Servings)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.post-content p:has(> strong:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.post-content p:has(> strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^Cook Time\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "footer.article-tags a",
+    "footer.article-tags"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.post-content p:is(:-soup-contains('ecipe from'),:-soup-contains('dapted from')) > a:first-of-type, div.post-content a:is(:-soup-contains('ecipe from'),:-soup-contains('dapted from'))"
+   ],
+   "strip": "^(?:Recipe\\s+)?(?:adapted\\s+)?from:?\\s+|\\s+$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

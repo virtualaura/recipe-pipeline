@@ -1,0 +1,74 @@
+{
+ "domain": "tastyrecipetime.com",
+ "version": 1,
+ "notes": "Newspaper (tagDiv) theme WordPress, no JSON-LD on 72 of 72 pages; 1 page also has a Tasty Recipes card. Recipe is plain post content in div.tdb_single_content: a 'Recipe Details' heading with a ul of Servings/Prep/Cook/Total lines, an h2/h3 heading containing 'Ingredients' followed by one ul, or by sub-headings (h3/h4/p 'For the X:') each followed by a ul, then an Instructions heading. Rows run until the next heading of the same or higher level. 1 of 72 pages (crispy leek pastry) gives the ingredients as prose only. Author byline 'By Chef' on every sampled page. No img inside the post content on sampled pages; the post photo is only in meta og:image.",
+ "ingredients": {
+  "scope": [
+   "div.tdb_single_content div.tdb-block-inner"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul:not(h2:-soup-contains('Ingredients') ~ h2 ~ ul) li, :is(h3,h4,p):-soup-contains('Ingredients'):not(h2:-soup-contains('Ingredients') ~ *) ~ ul:not(:is(h3,h4,p):-soup-contains('Ingredients') ~ :is(h2,h3):not(:-soup-contains('Ingredients')) ~ ul) li",
+  "headings": "h2:-soup-contains('Ingredients') ~ :is(h3,h4,h5,p):has(+ ul):not(h2:-soup-contains('Ingredients') ~ h2 ~ *), :is(h3,h4,p):-soup-contains('Ingredients'):not(h2:-soup-contains('Ingredients') ~ *) ~ :is(h3,h4,h5,p):has(+ ul):not(:is(h3,h4,p):-soup-contains('Ingredients') ~ :is(h2,h3):not(:-soup-contains('Ingredients')) ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions",
+   "div.tdb_single_content div.tdb-block-inner"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.tdb-title-text",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.tdb_single_author a.tdb-author-name",
+    "meta[name='author']"
+   ],
+   "take": "text"
+  },
+  "servings": {
+   "css": [
+    "div.tdb_single_content li:-soup-contains('Serv')",
+    "div.tdb_single_content li:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*(?:Serv(?:ings|es)|Yields?)\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.tdb_single_content li:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep(?:aration)?\\s+Time\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.tdb_single_content li:-soup-contains('Cook'):-soup-contains('Time')"
+   ],
+   "strip": "^\\s*Cook(?:ing)?\\s+Time\\s*:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.tdb_single_content li:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total\\s+Time\\s*:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "recipe_category": {
+   "css": [
+    "div.tdb_single_categories a.tdb-entry-category"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

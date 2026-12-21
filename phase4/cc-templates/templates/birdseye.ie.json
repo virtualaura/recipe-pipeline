@@ -1,0 +1,73 @@
+{
+ "domain": "birdseye.ie",
+ "version": 1,
+ "notes": "Sitecore recipe pages: ingredients are div.ingredient rows inside div.ingredients-group (amount span + product/other div); 371 of 380 pages carry the group, 9 are listings/tips without one. Times in div.preparation-time / div.cooking-time, servings in span.field-recipe-number-of-persons (missing on 15 of 380). Hero photo img.image in div.hero-default. No visible author or photo credit.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-group"
+  ],
+  "rows": "div.ingredient",
+  "heading_regex": "^([A-Za-z][^\\d:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.preparation-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.field-recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hero-default img.image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hero-default img.image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.field-recipe-number-of-persons"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.preparation-time"
+   ],
+   "strip": "\\s*preparation$",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.cooking-time"
+   ],
+   "strip": "\\s*cooking$",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-hero div.tag-container a, div.recipe-hero div.tag-container span"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

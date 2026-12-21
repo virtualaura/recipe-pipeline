@@ -1,0 +1,100 @@
+{
+ "domain": "craftcreatecook.com",
+ "version": 1,
+ "notes": "WordPress Genesis/Feast site with Mediavine Create cards (section.mv-create-card) on recipe posts. Group headings are h3 inside div.mv-create-ingredients (french-toast-casserole has 2). Card header image present on 3 of 3 probed cards. Byline span.entry-author-name above the post; card footer prints a copyright author (div.mv-create-copy). Of 53 pages: 41 cards, 6 no-card posts with a plain ul after an 'Ingredients' heading, 4 Feast category listings, 2 prose-only posts. No image credit, source or book on probed pages.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.entry-content :-soup-contains('Ingredients'):not(:has(*:-soup-contains('Ingredients'))) + ul"
+  ],
+  "rows": "li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h1.mv-create-title",
+    "section.mv-create-card h2.mv-create-title",
+    "article h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name, section.mv-create-card div.mv-create-copy"
+   ],
+   "strip": "^\\s*©\\s*",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card .mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card .mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card header img",
+    "section.mv-create-card img.mv-create-image",
+    "div.entry-content picture.aligncenter img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card header img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

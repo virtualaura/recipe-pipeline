@@ -1,0 +1,81 @@
+{
+ "domain": "hayleallotments.org.uk",
+ "version": 1,
+ "notes": "Drupal 7 recipe module, no JSON-LD. 32 of 208 saved pages carry div.recipe-ingredients (recipe nodes under /recipes/); 176 are ingredient, by_ing_id, by_name and by_ing listing pages with no recipe. Each ingredient is div[typeof='schema:Ingredient'] holding div.quantity-unit plus span.ingredient-name; no group headings seen. rhubarb-cloud-sauce has an empty ingredient section. Author is the 'Submitted by webmaster' byline. Source and times sit in the div.recipe-summary table; servings is the value of input.recipe-yield-value. Photo is a.colorbox img on 9 of 32 recipe pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients div.section"
+  ],
+  "rows": "div[typeof='schema:Ingredient']"
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions div.section"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1#page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "footer.submitted span.username",
+    "footer.submitted .username"
+   ]
+  },
+  "servings": {
+   "css": [
+    "input.recipe-yield-value"
+   ],
+   "take": "attr:value"
+  },
+  "image_url": {
+   "css": [
+    "article a.colorbox img",
+    "a.colorbox img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "a.colorbox img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-summary tr:has(> th:-soup-contains('Source')) > td"
+   ],
+   "many": true
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-summary [property='schema:prepTime']"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-summary [property='schema:cookTime']"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-summary [property='schema:totalTime']"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "section.field-name-field-recipe-tags li.field-item"
+   ],
+   "many": true
+  }
+ }
+}

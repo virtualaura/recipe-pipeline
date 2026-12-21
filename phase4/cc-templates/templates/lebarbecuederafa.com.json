@@ -1,0 +1,56 @@
+{
+ "domain": "lebarbecuederafa.com",
+ "version": 1,
+ "notes": "WordPress blog on an osetin theme, French, no recipe plugin and no JSON-LD on 88 of 88 pages. Body is direct children of article. Ingredients are article > ul > li on most recipe pages, nested ul inside li on egg-mcmuffin and comment-utiliser-un-flambadou, dash paragraphs on couscous-au-barbecue, pizza-au-barbecue and brochette-de-boulettes, li.ingredient on brochettes-porc-poulet, br-separated paragraphs on cookies-geant and barbecue-anti-routine. Pages with foods only in prose give no rows. Servings, times and image credit have no fixed element.",
+ "ingredients": {
+  "scope": [
+   "article"
+  ],
+  "rows": "article > ul > li:not(:has(ul)), article > ul > li > ul > li, article li.ingredient, article > p:-soup-contains('– '), article > p:has(br):is(:-soup-contains(' g de '), :-soup-contains(' gr de '), :-soup-contains(' cl '), :-soup-contains(' ml ')), article > blockquote p:has(br):-soup-contains('– '),article:not(:has(> ul > li)):has(> p:-soup-contains('– ')) > p:-soup-contains('-')",
+  "split_br": true,
+  "headings": "article > h2, article > h3, article > h4, article > p > strong:only-child, article > ul > li:has(> ul) > strong",
+  "skip": "^[^–\\-\\s].{70,}[.!?…:]\\s*$",
+  "skip_groups": "^(Conseils|Instructions|Préparation|Étapes)\\s*:?\\s*$",
+  "row_strip": "^\\s*[–\\-]\\s*"
+ },
+ "method": {
+  "css": [
+   "article > ol",
+   "article > p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-author strong.author"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-featured-image-w img.wp-post-image",
+    "article img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-featured-image-w img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.post-categories a"
+   ],
+   "many": true,
+   "drop": "^(Non class|Uncategorized)"
+  }
+ }
+}

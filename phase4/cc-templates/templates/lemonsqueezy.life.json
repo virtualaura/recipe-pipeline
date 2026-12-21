@@ -1,0 +1,82 @@
+{
+ "domain": "lemonsqueezy.life",
+ "version": 1,
+ "notes": "lemonsqueezy.life: Genesis WordPress blog, 52 saved pages. 45 pages carry a WPRM card (rows li.wprm-recipe-ingredient); on 3 WPRM pages (almond-butter-brownies, black-lentil-hummus, summer-quinoa-raspberry-bowl) the whole list sits in one .wprm-recipe-group-name, split at <br>. 7 pages have no WPRM card; 5 give the list as div.entry-content > ul > li under a preceding p label ('Dry ingredients:'), 1 (favorite-juice-ideas) gives ingredients as plain paragraphs and gets no rows, 1 more gets no rows. Author: WPRM card author where shown, else the post sign-off 'Love, Zhenya' (48 of 50). Image: card photo, else first post photo (50 of 50). Servings on 18 of 50. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.wprm-recipe-ingredient-group:not(:has(li.wprm-recipe-ingredient)) > .wprm-recipe-group-name, div.entry-content > ul > li",
+  "headings": "div.wprm-recipe-ingredient-group:has(li.wprm-recipe-ingredient) > .wprm-recipe-group-name, div.entry-content > p:has(+ ul)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    "div.entry-content > p:-soup-contains('Zhenya')"
+   ],
+   "strip": "^.*?(?=Zhenya)|(?<=Zhenya).*$"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-prep_time-container .wprm-recipe-time, .wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-block-container:has(span.wprm-recipe-prep_time) .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(span.wprm-recipe-cook_time) .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(span.wprm-recipe-total_time) .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

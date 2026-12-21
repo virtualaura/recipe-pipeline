@@ -1,0 +1,79 @@
+{
+ "domain": "fusselsfinefoods.co.uk",
+ "version": 1,
+ "notes": "Shopify blog (p-themes), no JSON-LD. Recipe body is div.tt-post-content: a Prep/Cooking/Serves table, intro p, optional 'Recipe by' p, h2 Ingredients, ul lists with h5 group headings, h2 Method, then method p. 239 of 243 pages have h2 Ingredients; 2 /products/ pages and 2 /blogs/recipes/tagged/ listings have none.",
+ "ingredients": {
+  "scope": [
+   "div.tt-post-content"
+  ],
+  "rows": "ul:not(h2:-soup-contains('Method') ~ ul):not(h2:-soup-contains('Method') ~ * ul) > li",
+  "headings": "h5:not(h2:-soup-contains('Method') ~ h5):not(h2:-soup-contains('Method') ~ * h5)"
+ },
+ "method": {
+  "css": [
+   "div.tt-post-content h2:-soup-contains('Method') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.tt-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.tt-post-content p:-soup-contains('Recipe by'):not(:has(p))"
+   ],
+   "strip": "^.*?Recipe by\\s+|\\s*\\|.*$|\\s+-\\s+@.*$|\\s*\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.tt-post-content table tr:nth-of-type(3) td:nth-of-type(3)"
+   ],
+   "drop": "^0\\b.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.tt-post-content table tr:nth-of-type(3) td:nth-of-type(1)"
+   ],
+   "drop": "^0\\s*mins?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.tt-post-content table tr:nth-of-type(3) td:nth-of-type(2)"
+   ],
+   "drop": "^0\\s*mins?$"
+  },
+  "image_url": {
+   "css": [
+    "div.tt-post-content > p img[src*='/files/']:not([src*='Cooking_']):not([src*='Prep_'])",
+    "meta[property='og:image'][content*='/articles/']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.tt-post-content > p img[src*='/files/']:not([src*='Cooking_']):not([src*='Prep_'])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.tt-post-content :-soup-contains('Photo by'):not(:has(:-soup-contains('Photo by')))"
+   ],
+   "strip": "^.*?Photo by\\s+|\\s*\\.\\s*$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

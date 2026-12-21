@@ -1,0 +1,91 @@
+{
+ "domain": "goodwintek.com",
+ "version": 1,
+ "notes": "WP Ultimate Recipe (wpurp) on 132 of 132 pages; the recipe card is printed twice (div.wpurp-responsive-desktop and div.wpurp-responsive-mobile), the desktop copy is used. Group headings are entered as quantity-less li.wpurp-recipe-ingredient rows (e.g. 'Marinade', 'To Air Fry Chicken'), structurally identical to 'Salt and Pepper' rows, so they stay rows. Servings is the value of input.advanced-adjust-recipe-servings. Image alt is empty on the 3 inspected pages. Source is printed in div.wpurp-recipe-notes as 'Credit: URL'.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-ingredients",
+   "div.wpurp-recipe-ingredients"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "heading_regex": "^((?:For|To) (?:the )?[A-Z][A-Za-z ]+|Marinade|Garnish(?:ing)?|Sauce|Topping|Dressing)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-responsive-desktop div.wpurp-recipe-instructions",
+   "div.wpurp-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "span.wpurp-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-meta-author a.fn",
+    "span.entry-meta-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "input.advanced-adjust-recipe-servings"
+   ],
+   "take": "attr:value"
+  },
+  "prep_time": {
+   "css": [
+    "td:has(span.wpurp-recipe-prep-time):not(:has(td))"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "td:has(span.wpurp-recipe-cook-time):not(:has(td))"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "td:has(span.wpurp-recipe-passive-time):not(:has(td))"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wpurp-recipe-image",
+    "figure.entry-thumbnail img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.wpurp-recipe-tags-course span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.wpurp-recipe-notes:-soup-contains('Credit')"
+   ],
+   "strip": "^.*?Credit\\s*:\\s*",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

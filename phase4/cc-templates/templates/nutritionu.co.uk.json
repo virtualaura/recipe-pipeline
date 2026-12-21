@@ -1,0 +1,72 @@
+{
+ "domain": "nutritionu.co.uk",
+ "version": 1,
+ "notes": "WordPress theme with Essential Blocks columns, no JSON-LD. Ingredients column starts with an h2 'Ingredients'; rows are li or br-split p; group headings are p with only a strong. Method column starts with 'Method'.",
+ "ingredients": {
+  "scope": [
+   "div.eb-column-inner:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child))",
+  "headings": "p:has(> strong:only-child), h3, h4",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.eb-column-inner:has(> :is(h2,h3,h4,p):-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-post-heading img.img-fluid"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "p:-soup-contains('Servings:')"
+   ],
+   "strip": "^.*Servings:\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "p:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*Prep:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "p:-soup-contains('Cooking time:')"
+   ],
+   "strip": "^.*Cooking time:\\s*|\\s*\\|.*$"
+  },
+  "recipe_source": {
+   "css": [
+    "p:-soup-contains('graciously provided')"
+   ],
+   "strip": "^.*graciously provided\\s*(?:by\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-post-heading img.img-fluid"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

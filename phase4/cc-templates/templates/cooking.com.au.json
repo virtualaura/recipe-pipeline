@@ -1,0 +1,68 @@
+{
+ "domain": "cooking.com.au",
+ "version": 1,
+ "notes": "WordPress member-recipe site, no JSON-LD. Ingredients are li rows in the ul.r-list under the div 'Ingredients' (316 of 316 pages have ul.r-list); method is the ul.r-list under 'Method'. Group headings are plain li rows with no markup. div.rhero is a five-image category collage (fried-rice shows lobster/seafood stock photos), not the recipe photo; the recipe photo is div.recipe-main-img img, which holds the placeholder empty_frame.jpg on most pages. Author is 'Recipe supplied by: NAME' in div.dashed-block. Serves, prep and cook time are li rows in div.r_body, mostly blank.",
+ "ingredients": {
+  "scope": [
+   "div.col-12:has(> div:-soup-contains-own('Ingredients')) ul.r-list"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*([A-Z][A-Z &'/-]{2,}(?=\\s*:?\\s*$)|[^0-9½¼¾⅓⅔:]{3,40}(?=:\\s*$))"
+ },
+ "method": {
+  "css": [
+   "div.col-12:has(> div:-soup-contains-own('Method')) ul.r-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.cr_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.dashed-block p:-soup-contains('Recipe supplied by') a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.r_body li:-soup-contains('Number of serves')"
+   ],
+   "strip": "^Number of serves:\\s*",
+   "drop": "^\\s*0?\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.r_body li:-soup-contains('Preparation time')"
+   ],
+   "strip": "^Preparation time:\\s*",
+   "drop": "^\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.r_body li:-soup-contains('Cooking time')"
+   ],
+   "strip": "^Cooking time:\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-main-img img:not([src*='empty_frame']):not([src*='empty_plate'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-main-img img:not([src*='empty_frame']):not([src*='empty_plate'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

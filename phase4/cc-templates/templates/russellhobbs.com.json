@@ -1,0 +1,71 @@
+{
+ "domain": "russellhobbs.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 366 of 366 pages. Ingredients are div.ingredient-item rows (inner div) in the card under h3 'Ingredients' on 366 of 366 pages. Method is div.step-item p. Recipe photo is a CSS background on div.recipe-image-container; og:image carries the same photo. Servings, preparation and cooking time are p lines 'Serves:', 'Preparation time:', 'Cooking time:' at the top of the method card on a minority of pages (Serves on 28 of 366). No author shown: div#tab-creator empty on 7 of 7 probed pages. No image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.p-4:has(> div.ingredient-item)"
+  ],
+  "rows": "div.ingredient-item > div",
+  "heading_regex": "^\\s*((?:for the |for )?[^\\d][^:]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.step-item p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-title",
+    "meta[property='og:title']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "drop": "rh_logo|product_registration"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.mb-2 > p:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.mb-2 > p:-soup-contains('Preparation time')"
+   ],
+   "strip": "^\\s*Preparation time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.mb-2 > p:-soup-contains('Cooking time')"
+   ],
+   "strip": "^\\s*Cooking time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.detail-container span.detail-number"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

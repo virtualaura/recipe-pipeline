@@ -1,0 +1,64 @@
+{
+ "domain": "heinz.com",
+ "version": 1,
+ "notes": "Kraft Heinz Next.js recipe pages in several locales (en-GB, en-NZ, en-AU, en-CA, en-IE, de-DE, cs-CZ, US). Ingredients are li[data-testid=ingredient-item] in ul lists inside one section; some pages have two lists with no heading between them (bourbon-chicken). Method is the ol of data-testid step items. Header shows prep, total time and servings blocks (servings missing on 5 of 262 pages); byline 'By Heinz Kitchen' on 76 of 262 pages. No photo credit seen.",
+ "ingredients": {
+  "scope": [
+   "section:has(li[data-testid=ingredient-item])"
+  ],
+  "rows": "li[data-testid=ingredient-item]"
+ },
+ "method": {
+  "css": [
+   "ol:has([data-testid*=step])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[data-testid=at-core-headline]",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "[data-testid=or-recipe-header-byline] p:not([data-testid=or-recipe-header-byline-date])"
+   ],
+   "strip": "^(?:By|Von|Od|Autor)\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[data-testid=or-recipe-header-servings] p + p"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "[data-testid=or-recipe-header-prep-time] p:last-child"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "[data-testid=or-recipe-header-total-time] p:last-child"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.object-cover.rounded-3xl[data-testid=at-core-image-resolver]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.object-cover.rounded-3xl[data-testid=at-core-image-resolver]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "domain": "savoringitaly.com",
+ "version": 1,
+ "notes": "savoringitaly.com: WP Recipe Maker (WPRM) card on 154 of 155 pages; cranberry-streusel-quick-bread has only a legacy hrecipe card (div#ingredients li.ingredient), read as second scope. Rows li.wprm-recipe-ingredient; some cards mark groups with .wprm-recipe-group-name (butternut-squash-pasta), others put an all-caps heading as a row ('TART', 'DOUGH'), tagged by heading_regex. Older posts (crostata-di-mango) also carry a legacy hrecipe card duplicating the WPRM card; only the WPRM card is read. Author from .wprm-recipe-author ('Lora' on 6 of 6 probed). Image .wprm-recipe-image img on 6 of 6 probed.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div.hrecipe div#ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "heading_regex": "^(?:\\s*▢\\s*)?([A-Z][A-Z &'/-]{2,}):?$",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text",
+   "div.hrecipe div#instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "div#ingr_header span.single_recipe_text"
+   ],
+   "strip": "^\\(|\\)$"
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img",
+    "meta[property='og:image']",
+    "div.entry-content div.separator img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

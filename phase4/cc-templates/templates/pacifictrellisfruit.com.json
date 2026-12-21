@@ -1,0 +1,54 @@
+{
+ "domain": "pacifictrellisfruit.com",
+ "version": 1,
+ "notes": "Umbraco site, no JSON-LD. Title in div.siteH1BodyCopy > p (h1 is empty). Ingredients and method share div.rteCopy.ingredients in div.recipeInfo div.left: ul li rows, h3 group headings, method in ol or p. Recipe photo is the only direct img child of div.recipeInfo div.right (others are Share Recipe icons). No author or credit printed.",
+ "ingredients": {
+  "scope": [
+   "div.recipeInfo div.rteCopy.ingredients"
+  ],
+  "rows": "ul > li, div.recipeInfo:not(:has(ul)) div.rteCopy.ingredients > p",
+  "headings": "h2, h3, h4"
+ },
+ "method": {
+  "css": [
+   "div.recipeInfo div.rteCopy.ingredients > ol, div.recipeInfo div.rteCopy.ingredients > p:not(:-soup-contains('Yield')):not(:-soup-contains('Serves'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.siteH1BodyCopy > p",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipeInfo div.right > img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipeInfo div.right > img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.rteCopy.ingredients > p:-soup-contains('Yield')",
+    "div.rteCopy.ingredients > p:-soup-contains('Serves')",
+    "div.rteCopy.ingredients > p:-soup-contains('Makes')"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

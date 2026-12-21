@@ -1,0 +1,55 @@
+{
+ "domain": "dinnerwiththedoctor.com",
+ "version": 1,
+ "notes": "Custom Bootstrap site, no JSON-LD (0 of 120). Name in div.card-header h1; cover photo img.img-fluid in div.card-body on 120 of 120, alt empty. Ingredients in div.row.m-5 > div.col-md-6 with h2 'Ingredients' (an intro div.row.m-5 precedes it on some pages, e.g. creamy-lemon-squares), as li or as bare p (baked-berry-oatmeal, simple-butter). h3 group headings on spiced-oat-muffins. A div.col-md-12 with h2 'INGREDIENTS ...' holds a second sub-recipe (bbq-lentil-meatloaf sauce, lentil-salisbury gravy, tofu-sausage-crumbles marinade); its method is an ol, excluded. Other col-md-12 blocks are notes; 'Makes N ...' there gives servings on 6 of 120. No author, image credit or times: 'Serves', 'Yield', 'servings' on 0 of 120 pages.",
+ "ingredients": {
+  "scope": [
+   "div.row.m-5 > div.col-md-6:has(> h2:-soup-contains('Ingredients')), div.col-md-12:has(h2:-soup-contains('INGREDIENTS', 'Ingredients'))",
+   "div.row.m-5 > div.col-md-6:has(h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.col-md-6 li, div.col-md-12 ul > li, div.col-md-6 p:not(li p)",
+  "headings": "h3, h4, div.col-md-12 h2:not(:-soup-contains('PREPARATION', 'Preparation'))"
+ },
+ "method": {
+  "css": [
+   "div.row.m-5 > div.col-md-6:has(h2:-soup-contains('Preparation'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.card-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.card-body img.img-fluid"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.card-body img.img-fluid[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.col-md-12 p:-soup-contains('Makes ')"
+   ],
+   "drop": "^.{40,}$",
+   "strip": "^\\s*Makes\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

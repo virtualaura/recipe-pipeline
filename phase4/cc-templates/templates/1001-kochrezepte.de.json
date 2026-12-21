@@ -1,0 +1,65 @@
+{
+ "domain": "1001-kochrezepte.de",
+ "version": 1,
+ "notes": "WordPress site with hrecipe microformat, no JSON-LD (0 of 147). 108 of 147 sampled pages carry div.hrecipe; 39 are category listings with no rows. Ingredients: one <p> of span.ingredient (span.amount + span.name) after the method, no group headings found; span.ingredient tags are unclosed, so rows are taken from span.name with span.amount as prefix. Method: <p> after h2 'Zubereitung von ...'. Author: visible 'von <span.vcard span.fn>' on 6 of 147 pages; meta author 'Tim' is not shown on any page and is not captured. Image credit: '©' in the photo caption on 90 pages; 18 captions carry only the dish name. Servings span.yield, time span.duration ('Zubereitungszeit').",
+ "ingredients": {
+  "scope": [
+   "div.hrecipe p:has(> span.ingredient)",
+   "div.hrecipe"
+  ],
+  "rows": "span.ingredient span.name",
+  "prefix": "span.ingredient span.amount"
+ },
+ "method": {
+  "css": [
+   "div.hrecipe h2:-soup-contains('Zubereitung') ~ p:not(:has(span.ingredient))",
+   "div.hrecipe > p:not(:has(span.ingredient))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hrecipe div.fn",
+    "article h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-title span.vcard span.fn",
+    "span.vcard span.fn"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.hrecipe span.yield"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.hrecipe span.duration"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hrecipe img.photo"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hrecipe img.photo"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.hrecipe p.wp-caption-text:-soup-contains('©')"
+   ],
+   "strip": "^.*?©\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

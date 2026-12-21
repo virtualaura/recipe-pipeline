@@ -1,0 +1,116 @@
+{
+ "domain": "hangryfork.com",
+ "version": 1,
+ "notes": "Saved pages 92: WPRM card on 48, Mediavine Create card on 31, no card 13. Of the 13, 4 pages hold a recipe in post lists (pineapple fluff twice, keto grilled cheese, sauerkraut) and are read from the post body; 7 are home-page listings served at post URLs; 2 are web stories with a names-only ingredient slide, given no rows. Attachment URLs serve the parent post with its card. 'Photo credit', 'Photo by' and 'Image credit' markers on 0 of 92 pages.",
+ "ingredients": {
+  "scope": [
+   "div.mv-create-ingredients",
+   "div.wprm-recipe-ingredients-container",
+   "div.entry-content.mvt-content"
+  ],
+  "rows": "div.mv-create-ingredients li, div.wprm-recipe-ingredients-container li, div.entry-content > p:-soup-contains('what you will need') ~ p:-soup-contains(':') + ul > li, div.entry-content > :is(h2, h3):-soup-contains('Ingredients to Make') + ul > li, div.entry-content > ul > li:-soup-contains('combine the following') > ul > li, div.entry-content > p:-soup-contains('Things you will need') + ul > li",
+  "headings": "div.mv-create-ingredients h4, div.mv-create-ingredients h5, .wprm-recipe-ingredient-group-name, div.entry-content > p:-soup-contains('what you will need') ~ p:-soup-contains(':'):has(+ ul)"
+ },
+ "method": {
+  "css": [
+   "div.mv-create-instructions",
+   "div.wprm-recipe-instructions-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.mv-create-title",
+    "h2.wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author",
+    ".mv-create-copy",
+    ".post-meta-author span.byline a"
+   ],
+   "strip": "^©\\s*"
+  },
+  "servings": {
+   "css": [
+    ".mv-create-time-yield .mv-create-time-format",
+    ".wprm-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image",
+    "div.mv-create-image img",
+    "div.wprm-recipe-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image",
+    "div.mv-create-image img",
+    "div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".mv-create-time-prep .mv-create-time-format",
+    ".wprm-recipe-prep-time-container"
+   ],
+   "strip": "^Prep Time:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".mv-create-time-active .mv-create-time-format",
+    ".wprm-recipe-cook-time-container"
+   ],
+   "strip": "^Cook Time:?\\s*"
+  },
+  "additional_time": {
+   "css": [
+    ".mv-create-time-additional .mv-create-time-format",
+    ".wprm-recipe-custom-time-container"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".mv-create-time-total .mv-create-time-format",
+    ".wprm-recipe-total-time-container"
+   ],
+   "strip": "^Total Time:?\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".mv-create-cuisine",
+    ".wprm-recipe-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    ".mv-create-category",
+    ".wprm-recipe-course"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content p:-soup-contains('inspired by a recipe from') a"
+   ],
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('recipe was adapted from') a"
+   ]
+  }
+ }
+}

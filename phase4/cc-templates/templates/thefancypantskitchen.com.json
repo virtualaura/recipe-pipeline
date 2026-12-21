@@ -1,0 +1,66 @@
+{
+ "domain": "thefancypantskitchen.com",
+ "version": 3,
+ "notes": "Ranna WordPress theme with an Elementor body; no recipe plugin, no JSON-LD on 1178 of 1179 pages. The recipe card is one elementor-widget-text-editor holding an Ingredients heading, p group labels each followed by a ul, then the Instructions heading and method paragraphs.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-widget-text-editor:has(h2:-soup-contains('Ingredients'))",
+   "div.elementor-widget-text-editor:has(:is(h3,h4,p,strong):-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul:not(:is(h2,h3,h4):-soup-contains('Instructions') ~ ul) li, ul:is(:is(h2,h3,h4):-soup-contains('Instructions') ~ :is(h2,h3,h4):-soup-contains('Ingredients') ~ ul):not(:is(h2,h3,h4):-soup-contains('Instructions') ~ :is(h2,h3,h4):-soup-contains('Ingredients') ~ :is(h2,h3,h4):-soup-contains('Instructions') ~ ul) li, p:-soup-contains('following ingredients') + ul li, ul ~ p:not(:has(+ ul)):has(~ h2:-soup-contains('Instructions')):not(h2:-soup-contains('Instructions') ~ p)",
+  "headings": "p:has(+ ul):not(:is(h2,h3,h4):-soup-contains('Instructions') ~ p), p:is(:is(h2,h3,h4):-soup-contains('Instructions') ~ :is(h2,h3,h4):-soup-contains('Ingredients') ~ p):has(+ ul):not(:is(h2,h3,h4):-soup-contains('Instructions') ~ :is(h2,h3,h4):-soup-contains('Ingredients') ~ :is(h2,h3,h4):-soup-contains('Instructions') ~ p)",
+  "skip_groups": "(?i)notes?\\b|tips?\\b|equipment"
+ },
+ "method": {
+  "css": [
+   "div.elementor-widget-text-editor:has(:is(h2,h3,h4,p,strong):-soup-contains('Ingredients')) :is(p,ol li):not(:has(+ ul)):not(:-soup-contains('Recipe from')):not(:-soup-contains('Recipe by')):not(:-soup-contains('Recipe adapted')):not(:-soup-contains('Adapted from'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.item-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "main p:has(strong:-soup-contains('Makes:'))"
+   ],
+   "strip": "^\\s*(makes|serves)\\s*:?\\s*"
+  },
+  "author_name": {
+   "css": [
+    "main p:-soup-contains('Recipe by')",
+    "main p:-soup-contains('Recipe from')",
+    "main p:-soup-contains('Recipe adapted')",
+    "main p:-soup-contains('Adapted from')",
+    "main p:-soup-contains('Recipe inspired by')",
+    "main p:-soup-contains('Inspired by a recipe')",
+    "div.single-recipe-layout1 ul.entry-meta a[rel=author]"
+   ],
+   "strip": "^.*?\\b(recipe\\s+(adapted\\s+|inspired\\s+)?(by|from)|adapted\\s+from|inspired\\s+by)\\s*:?\\s*(a\\s+recipe\\s+(by|from)\\s+)?|\\s*(,\\s*(as|an?|the|which|who)\\s|\\.\\s|\\s-\\s).*$|\\.\\s*$"
+  },
+  "image_alt": {
+   "css": [
+    "main img.attachment-large[alt]",
+    "div.single-recipe-layout1 img[alt]:not([alt='']):not([class*=related] img)"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.single-recipe-layout1 div.sub-title.tag-list"
+   ]
+  }
+ }
+}

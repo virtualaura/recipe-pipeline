@@ -1,0 +1,68 @@
+{
+ "domain": "fabfindfoodie.com",
+ "version": 1,
+ "notes": "Custom static site, 341 recipe pages. Ingredients are one ul of li in section.recipe-ingredients, no group headings on 3 of 3 probed pages (no h3/h4 inside the section). Photo is img.recipe-image in header.recipe-hero; related-recipe thumbs are in a.recipe-card. ul.recipe-info holds time, difficulty and a serving label ('For Two', 'Family'). No visible author or byline (no 'By ' on 341 pages; site name only in the footer copyright). No image credit. Breadcrumb middle item is a category.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-detail section.recipe-ingredients"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "article.recipe-detail section.recipe-steps"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.recipe-hero h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.recipe-hero img.recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header.recipe-hero img.recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('🍽')"
+   ],
+   "strip": "^\\W+"
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-info li:-soup-contains('⏱')"
+   ],
+   "strip": "^\\W+"
+  },
+  "recipe_category": {
+   "css": [
+    "nav.breadcrumb a:not(:first-child)"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  }
+ }
+}

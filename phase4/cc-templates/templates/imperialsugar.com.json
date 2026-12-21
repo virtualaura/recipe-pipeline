@@ -1,0 +1,70 @@
+{
+ "domain": "imperialsugar.com",
+ "version": 1,
+ "notes": "Each page prints the recipe three times (desktop div.hidden.lg:block, mobile, print); the template reads the desktop copy. Ingredients are ul li inside the first div.prose of div.share-to-recipe; group headings are div.field-name-field-ingredient-section-title (Drupal paragraphs) or h4. No JSON-LD, no author, servings or times markup on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.hidden.lg\\:block div.share-to-recipe div.prose:has(ul)"
+  ],
+  "rows": "ul li",
+  "headings": "div.field-name-field-ingredient-section-title, h4",
+  "skip": "^\\*\\s*Spoon (?:&|and) Sweep"
+ },
+ "method": {
+  "css": [
+   "div.hidden.lg\\:block div.share-to-recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hidden.lg\\:grid h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hidden.lg\\:grid img.object-cover",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.hidden.lg\\:grid div:has(> p.font-bold:-soup-contains('Yield'))"
+   ],
+   "strip": "^Yields\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.hidden.lg\\:grid div:has(> p.font-bold:-soup-contains('Prep Time'))"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.hidden.lg\\:grid div:has(> p.font-bold:-soup-contains('Bake Time'))"
+   ],
+   "strip": "^Bake Time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.hidden.lg\\:grid a[href*='filter=']"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.hidden.lg\\:grid img.object-cover"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

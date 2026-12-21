@@ -1,0 +1,61 @@
+{
+ "domain": "aeylin.com",
+ "version": 1,
+ "notes": "Shopify blog (Dawn theme): free-form article body in div.article-template__content, no recipe card and no JSON-LD on 59 of 59 pages; 2 pages embed static wprm markup. Ingredient lines are bare text with <br>, p or div lines, so the whole body is split into lines. Groups come from heading lines ending in ':' ('Ingredients:', 'What you need:', 'Chocolate cream:') or bare 'Ingredients'/'Instructions'; lines before the first heading and under method/equipment/why headings are dropped. Author is printed only in the title ('- By Jessica') or in free body credits; servings only on wprm pages (1 of 59); image credit printed on 1 of 59 pages ('Recipe and images by Jessica at mcrfoodie'), no 'Photo by'/'Image by' on the other 58.",
+ "ingredients": {
+  "scope": [
+   "article.article-template"
+  ],
+  "rows": "div.article-template__content",
+  "split_br": true,
+  "heading_regex": "(?i)^\\s*([^:]{2,45}?(?=\\s*:\\s*$)|(?:ingredients|instructions|method|directions|equipment|notes|nutrition|toppings?)(?=\\s*$))\\s*:?\\s*$",
+  "skip_groups": "(?i)^$|method|direction|instruction|equipment|why|warning|how to|step|preparation|tip|note|nutrition",
+  "skip": "^.{110,}$|^\\s*(?:By|Recipe and images by|Recipe by|Author|Serving|Servings|Course|Cuisine|Prep Time|Cook Time|Total Time)\\b|⭐|^\\s*[@#]"
+ },
+ "method": {
+  "css": [
+   "div.article-template__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ],
+   "strip": "\\s*(?:[-–]\\s*)?\\bBy\\s+[A-Z]\\w*\\s*$"
+  },
+  "author_name": {
+   "css": [
+    "h1.article-template__title:-soup-contains('By ')",
+    ".wprm-recipe-author"
+   ],
+   "strip": "^.*\\bBy\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.article-template__content *:-soup-contains('Serving:'):not(:has(*:-soup-contains('Serving:')))"
+   ],
+   "strip": "^\\s*Serving:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__hero-container img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__hero-container img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.article-template__content :-soup-contains('images by'):not(:has(:-soup-contains('images by')))"
+   ],
+   "strip": "^.*?images by\\s+",
+   "absent_if_unmatched": true
+  }
+ }
+}

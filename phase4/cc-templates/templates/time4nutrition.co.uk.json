@@ -1,0 +1,89 @@
+{
+ "domain": "time4nutrition.co.uk",
+ "version": 1,
+ "notes": "Recipe pages under /recipe/: h1.entry-title, optional p.meta byline, photo in div.col-1.image picture img, ingredients in the first div.ingredients-method-panel (h2 Ingredients) as <br>-separated lines inside <p>, group headings as <b> lines, method in the second panel (h2 Method).",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-method-panel:has(> h2:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "(?i)^(?:to make th.*(?:need|require)\\s*[:.]?|\\(?makes\\s+\\d.*|\\(?serves\\s+\\d.*|ingredients:?)\\s*$",
+  "continuation": "^\\d+\\s*%\\s*\\)?$",
+  "heading_regex": "^((?:[A-Z][A-Z&/ ]{2,}[A-Z])|(?:[A-Za-z ]*\\b(?:[Ll]ayer|[Bb]ase|[Tt]opping|[Ff]illing|[Ii]cing|[Ff]rosting|[Gg]laze|[Dd]rizzle)|For the [^:]+)):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-method-panel:has(> h2:-soup-contains('Method'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "heaader > p.meta"
+   ],
+   "strip": "^\\s*By\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.ingredients-method-panel:has(> h2:-soup-contains('Ingredients')) p:-soup-contains('Makes '):not(:-soup-contains('you will need'))",
+    "div.ingredients-method-panel:has(> h2:-soup-contains('Ingredients')) p:-soup-contains('Serves '):not(:-soup-contains('you will need'))",
+    "ld:recipeYield"
+   ],
+   "strip": "^\\(\\s*|\\s*\\)$",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "heaader div.col-1.image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "heaader div.col-1.image img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

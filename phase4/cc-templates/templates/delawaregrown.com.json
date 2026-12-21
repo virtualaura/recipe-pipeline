@@ -1,0 +1,60 @@
+{
+ "domain": "delawaregrown.com",
+ "version": 1,
+ "notes": "66 of 66 pages are recipe pages in div#recipe-container > div.col-sm-6 with h1, h2 Ingredients, ul, h2 Directions, ol, h2 Handling & Storage, then a nutrition paragraph ending 'Serves: N'. 65 pages list ingredients as ul > li; blueberry-popsicles puts them in one p split at br. No group headings and no h3 on 66 of 66 pages. No JSON-LD, no author, no image credit on 66 of 66 pages. The only photo is the WordPress featured image (img.wp-post-image), often a produce photo. Servings sits inside the nutrition paragraph on 65 pages; coleslaw-with-a-twist has none.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-container div.col-sm-6:has(> h2)"
+  ],
+  "rows": "h2:-soup-contains('Ingredients') ~ ul > li, h2:-soup-contains('Ingredients') + p",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div#recipe-container ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-container h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-container img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-container img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#recipe-container p:-soup-contains('Serves')"
+   ],
+   "strip": "^[\\s\\S]*?(?=Serves)"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

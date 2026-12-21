@@ -1,0 +1,66 @@
+{
+ "domain": "diabetes.org.uk",
+ "version": 1,
+ "notes": "Drupal recipe pages. Ingredients are li.recipeIngredient in details#edit-group-ingredients; steps are div.recipe-step. Hero photo is img[itemprop=image] in div.field--name-field-media-image (549 of 557 pages); related-recipe cards also use img[itemprop=image] and are excluded. Serves, Prep and Cook sit in div.instructions. No visible author; JSON-LD author is 'admin'.",
+ "ingredients": {
+  "scope": [
+   "details#edit-group-ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^\\s*((?:For (?:the )?)?[A-Za-z][A-Za-z ,&'-]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "details#edit-group-method",
+   "div.recipe-step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.js-quickedit-page-title",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field--name-field-media-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field--name-field-media-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.instructions div.instruction:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.instruction_prep"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.instruction_time"
+   ],
+   "strip": "^\\s*Cook\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

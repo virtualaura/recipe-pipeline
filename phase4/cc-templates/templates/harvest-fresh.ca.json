@@ -1,0 +1,74 @@
+{
+ "domain": "harvest-fresh.ca",
+ "version": 1,
+ "notes": "Divi site with English and /fr/ versions of each recipe, no JSON-LD on 105 of 105 pages. h1 title; div.et_pb_row_inner_1 holds time and servings boxes with labels such as '10 Minutes Prep Time', '8 Serves Servings', '2 portions', '120 Minutes Chill Time'. Ingredients sit in a half-width column under h2 Ingredients or Ingredients in French, as ul lists with p strong group headings. No visible author on sampled pages; meta author 'admin' is not shown. No body img of the recipe photo; the recipe-named photo is in meta og:image on 105 of 105 pages.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_column_1_2:has(h2:-soup-contains('Ingredients'))",
+   "div.et_pb_column_1_2:has(h2:-soup-contains('Ingrédients'))"
+  ],
+  "rows": "ul li",
+  "headings": "p strong"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_text_inner ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('Serv'))",
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('portion'))"
+   ],
+   "strip": "\\s*(?:Serves\\s+)?Servings\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('Prep Time'))",
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('préparation'))"
+   ],
+   "strip": "\\s*(?:Prep Time|Temps de préparation)\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('Cooking Time'))",
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('Temps de cuisson'))"
+   ],
+   "strip": "\\s*(?:Cooking Time|Temps de cuisson)\\s*$"
+  },
+  "additional_time": {
+   "css": [
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('Chill Time'))",
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('Temps de repos'))"
+   ],
+   "strip": "\\s*(?:Chill Time|Temps de repos au froid)\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('Total Time'))",
+    "div.et_pb_row_inner_1 div.et_pb_column_inner:has(p:-soup-contains('Temps total'))"
+   ],
+   "strip": "\\s*(?:Total Time|Temps total)\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

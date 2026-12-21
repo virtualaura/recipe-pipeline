@@ -1,0 +1,64 @@
+{
+ "domain": "pampas.com.au",
+ "version": 1,
+ "notes": "Drupal brand site (Pampas pastry), no JSON-LD on 107 of 107 pages. Recipe body has an h2 'Ingredients' followed by div.recipe-copy (ul lists, group headings as p such as 'For the Sauce:') and an h2 'Method' followed by div.recipe-copy (ol). Prep, cook and servings sit in div.text-center.font-body under the h1. Main photo is div.field-recipe-image img on 102 of 107 pages; the other 5 show no recipe photo in the body (og:image share card only). Product tiles and logos are other images. No author, image credit, cuisine or category printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   ":is(h2,h3,h4):-soup-contains('Ingredients') + div.recipe-copy"
+  ],
+  "rows": "li",
+  "headings": "p, h3, h4, h5, strong"
+ },
+ "method": {
+  "css": [
+   ":is(h2,h3,h4):-soup-contains('Method') + div.recipe-copy"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.text-center.font-body:-soup-contains('Serving')"
+   ],
+   "strip": "^\\s*Servings?\\s*:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.text-center.font-body:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.text-center.font-body:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook\\s*:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

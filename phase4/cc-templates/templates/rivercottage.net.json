@@ -1,0 +1,66 @@
+{
+ "domain": "rivercottage.net",
+ "version": 1,
+ "notes": "155 saved pages, no JSON-LD. Ingredients in div.recipe_single_ingredients_item as p, li or one p split at br; group headings as h4 or p > strong. No author or image credit shown; servings div absent on 52 of 155 pages; div.recipe_source (book) on 13 of 155. try 155: 154 end-confirmed, 1 no rows.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_single_ingredients"
+  ],
+  "rows": "div.recipe_single_ingredients_item p, div.recipe_single_ingredients_item li, div.recipe_single_ingredients_item h4",
+  "headings": "div.recipe_single_ingredients_item h4, div.recipe_single_ingredients_item p:has(> strong):not(:has(br))",
+  "split_br": true,
+  "heading_regex": "^((?:For the |To serve|To finish)[^\\d:]{0,40}?):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe_single_method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe_title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.row.bg-yellowlight img.img-fluid"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.row.bg-yellowlight img.img-fluid"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe_single_serves"
+   ],
+   "strip": "^\\s*(?i:serves)\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe_single_cat"
+   ],
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.recipe_source"
+   ],
+   "strip": "^\\s*This recipe is taken from:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

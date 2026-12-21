@@ -1,0 +1,73 @@
+{
+ "domain": "alaskasfinestseafood.com",
+ "version": 2,
+ "notes": "WP Ultimate Recipe (wpurp) markup on 440 of 441 pages, no JSON-LD; /recipes-2/ is a listing with no wpurp card. Each li.wpurp-recipe-ingredient repeats quantity and unit before the name span. Group headings are plain ingredient rows ending in a colon (alaska-pollock-sliders). Author shown in div.post_author. Card photo is img.wpurp-recipe-image (150x150 thumb); full size in og:image.",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients",
+   "ul.wpurp-recipe-ingredient-container"
+  ],
+  "rows": "li.wpurp-recipe-ingredient",
+  "heading_regex": "^\\s*([^:]{2,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions",
+   "li.wpurp-recipe-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span.wpurp-recipe-title[itemprop='name']",
+    "h1.title-header"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post_author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "img.wpurp-recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.featured-thumbnail img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.wpurp-recipe-prep-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "*:has(> span.wpurp-recipe-cook-time)",
+    "span.wpurp-recipe-cook-time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li.wpurp-recipe-tags-cuisine span.wpurp-recipe-tag-terms"
+   ]
+  }
+ }
+}

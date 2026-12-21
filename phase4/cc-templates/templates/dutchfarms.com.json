@@ -1,0 +1,68 @@
+{
+ "domain": "dutchfarms.com",
+ "version": 1,
+ "notes": "WordPress posts under /recipes/. No JSON-LD on 94 of 94 pages. Ingredients are ul.wp-block-list after h3 headings; the method follows an h3 reading DIRECTIONS, Directions or INSTRUCTIONS. Hero photo is img.wp-post-image; step photos sit in div.entry-content. Author is printed on 1 of 94 pages (Submitted By). No image credit found on the 8 pages read.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul:not(h3:is(:-soup-contains('DIRECTIONS'),:-soup-contains('Directions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Instructions')) ~ ul) > li",
+  "headings": "h3:not(:is(:-soup-contains('DIRECTIONS'),:-soup-contains('Directions'),:-soup-contains('INSTRUCTIONS'),:-soup-contains('Instructions')))"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content p strong:-soup-contains('Submitted')"
+   ],
+   "strip": "^Submitted\\s+[Bb]y\\s*:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p strong:is(:-soup-contains('Serves'),:-soup-contains('Servings'),:-soup-contains('Makes'),:-soup-contains('Yield'))"
+   ],
+   "strip": "\\s*Prep Time.*$",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p strong:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time\\s*:?\\s*|\\s*Cook Time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p strong:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time\\s*:?\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

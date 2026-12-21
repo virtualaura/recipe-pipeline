@@ -1,0 +1,86 @@
+{
+ "domain": "homeculinarycrafts.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (hcc-). 74 of 75 saved pages carry the recipe card (h2.hcc-rp-recipe-title, ul.hcc-rp-ingredients); /recipes is a listing with no card. The article body repeats the ingredient lists twice outside the card, so scope is the card section only. Group headings are h4 before each ul.hcc-rp-ingredients (fish-pie, chicken-ghee-roast); ungrouped pages have only an h3 'Ingredients'. Card photo in div.hcc-rp-recipe-head on 72 of 74 card pages; fish-pie has only the author avatar (img.avatar) and og:image is the site icon. Facts are dt/dd pairs in div.hcc-recipe-fact (Serves on 2 of 74, Prep, Course, Cuisine). Author from p.hcc-rp-byline ('By Riya') on 74 of 74. No image credit, source or book: p.hcc-rp-credit names the site author only. Method h4 step headings ('1. Marinating the Chicken') trigger amount_after on 10 pages; rows complete there.",
+ "ingredients": {
+  "scope": [
+   "section:has(> ul.hcc-rp-ingredients)"
+  ],
+  "rows": "ul.hcc-rp-ingredients > li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "section:has(> [class*=hcc-rp-step])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.hcc-rp-recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.hcc-rp-byline"
+   ],
+   "strip": "^By\\s+"
+  },
+  "image_url": {
+   "css": [
+    ".hcc-rp-recipe-head img:not(.avatar)"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".hcc-rp-recipe-head img:not(.avatar)"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.hcc-recipe-fact:has(> dt:-soup-contains('Serves')) > dd"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.hcc-recipe-fact:has(> dt:-soup-contains('Course')) > dd"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.hcc-recipe-fact:has(> dt:-soup-contains('Cuisine')) > dd"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.hcc-recipe-fact:has(> dt:-soup-contains('Prep')) > dd"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.hcc-recipe-fact:has(> dt:-soup-contains('Cook')) > dd"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.hcc-recipe-fact:has(> dt:-soup-contains('Total')) > dd"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

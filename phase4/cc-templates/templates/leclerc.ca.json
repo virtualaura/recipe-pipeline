@@ -1,0 +1,70 @@
+{
+ "domain": "leclerc.ca",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD. Ingredients are li rows in div.column--recipe-ingredients with h3 group headings. Times and servings sit in div.row--recipe-general-info. Photo is an img in div[class*=recipe-image] on 83 of 89 pages; 6 pages (mini-cheesecake, maple-popcorn, classic-chocolate-duo, two URLs each) have no body img and use og:image. The strings Author, Photo, Recipe from and Adapted from occur on 0 of 89 pages. Servings has no value on 2 of 89 pages (en-us caramel-canape-2).",
+ "ingredients": {
+  "scope": [
+   "div.column--recipe-ingredients"
+  ],
+  "rows": "li",
+  "headings": "h3"
+ },
+ "method": {
+  "css": [
+   "div[class*=recipe-step]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading--page-recipe"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div[class*=recipe-image] img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div[class*=recipe-image] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.row--recipe-general-info:has(p.text--recipe-general-info-title:-soup-contains('Servings')) p.text--recipe-general-info"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.row--recipe-general-info:has(p.text--recipe-general-info-title:-soup-contains('Preparation')) p.text--recipe-general-info"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.row--recipe-general-info:has(p.text--recipe-general-info-title:-soup-contains('Cooking')) p.text--recipe-general-info"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "domain": "pyureorganic.com",
+ "version": 1,
+ "notes": "Shopify articles without JSON-LD (0 of 92); recipe body is free-form HTML in div.article__content. Rows are selected by position after an Ingredients or What You'll Need heading: ul rows on most pages, p or div rows on pages with no ul, br-separated rows in one p. No visible author on the 92 pages (article__author marker 0 of 92); no photo credit (Photo by 0, Photo credit 0 of 92).",
+ "ingredients": {
+  "scope": [
+   "div.article__content"
+  ],
+  "rows": ":is(h1,h2,h3,h4,h5,h6,div,p):is(:-soup-contains-own('Ingredient'),:has(> :is(strong,b,span):-soup-contains('Ingredient')),:-soup-contains-own('You’ll Need'),:-soup-contains-own(\"You'll Need\"),:-soup-contains-own('you’ll need')) ~ ul:not(:is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('How to'),:-soup-contains('Nutrition')) + ul) li:not(:has(ul)), :is(h1,h2,h3,h4,h5,h6):is(:-soup-contains('Ingredient'),:-soup-contains('You’ll Need'),:-soup-contains(\"You'll Need\")) ~ div:not(:has(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Instructions'))) ul li:not(:has(ul)), div.article__content:not(:has(ul)) :is(h1,h2,h3,h4,h5,h6,div,p):is(:-soup-contains-own('Ingredient'),:has(> :is(strong,b,span):-soup-contains('Ingredient'))) ~ :is(p,div):not(:is(h1,h2,h3,h4,h5,h6,p,div):is(:-soup-contains('Instructions'),:-soup-contains('Directions')) ~ *):not(:has(img)):not(:has(:is(h1,h2,h3,h4,h5,h6))), :is(h1,h2,h3,h4,h5,h6):-soup-contains('Ingredient') ~ ul ~ :is(h3,h4,h5,h6) ~ p:not(:is(h1,h2,h3,h4,h5,h6,p):is(:-soup-contains('Instructions'),:-soup-contains('Directions'),:-soup-contains('How to'),:-soup-contains('Nutrition'),:-soup-contains('Tip')) ~ p):not(:has(img))",
+  "headings": "h2,h3,h4,h5,h6,p:has(> strong:only-child),p:has(> b:only-child)",
+  "skip_groups": "\\b(?:Tips?|Swaps?|Why|How to|Instructions|Directions|Method|Steps|Nutrition|Benefits|Storage|FAQ)\\b",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.article__content ol",
+   "div.article__content :is(h1,h2,h3,h4,h5,h6,p,div):is(:-soup-contains-own('Instructions'),:-soup-contains-own('Directions'),:has(> :is(strong,b,span):-soup-contains('Instructions')),:has(> :is(strong,b,span):-soup-contains('Directions'))) ~ :is(p,div,ul)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.article__image-container img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.article__image-container img"
+   ],
+   "take": "attr:alt",
+   "strip": "\\s+-\\s+Pyure$"
+  },
+  "prep_time": {
+   "css": [
+    "div.article__content :is(h3,h4):-soup-contains-own('Prep Time') + p",
+    "div.article__content p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^.*?Prep Time:?\\s*|\\s*(?:Cook Time|Total Time|Yield|Serves|Makes).*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.article__content :is(h3,h4):-soup-contains-own('Cook Time') + p",
+    "div.article__content p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^.*?Cook Time:?\\s*|\\s*(?:Prep Time|Total Time|Yield|Serves|Makes).*$",
+   "drop": "^(?:None|N/?A)$"
+  },
+  "total_time": {
+   "css": [
+    "div.article__content :is(h3,h4):-soup-contains-own('Total Time') + p",
+    "div.article__content p:-soup-contains('Total Time')"
+   ],
+   "strip": "^.*?Total Time:?\\s*|\\s*(?:Prep Time|Cook Time|Yield|Serves|Makes).*$"
+  },
+  "servings": {
+   "css": [
+    "div.article__content :is(h3,h4):-soup-contains-own('Yield') + p",
+    "div.article__content span.yield",
+    "div.article__content p:-soup-contains('Serves:')",
+    "div.article__content p:-soup-contains('Makes:')",
+    "div.article__content p:-soup-contains('Servings:')",
+    "div.article__content p:-soup-contains('Yields')",
+    "div.article__content p:-soup-contains('Yield:')"
+   ],
+   "strip": "^.*?(?:Yields?|Serves|Makes|Servings):?\\s*|\\s*(?:Prep Time|Cook Time|Total Time).*$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.article__content blockquote p:-soup-contains('Recipe by')"
+   ],
+   "strip": "^Recipe by\\s+|\\.\\s*$",
+   "many": true
+  }
+ }
+}

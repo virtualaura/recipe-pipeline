@@ -1,0 +1,67 @@
+{
+ "domain": "peacefuldelicious.de",
+ "version": 1,
+ "notes": "Custom WordPress (Unyson fw-*) layout, no JSON-LD on 76 of 76 pages; German and /en/ pages share the markup, and English pages keep the German heading 'Zutaten' on some pages. Ingredients sit in the fw-col-sm-6 column whose div.fw-heading reads Zutaten or Ingredients; most pages use li rows, with group headings as plain divs ('Für die Marinade:', 'Burger:'); 4 sampled pages (tempeh-steak-mit-kartoffelsalat, tempeh-satay-spiesse, both language versions) use one <p> with <br> lines and bullets, headings as 'Für ...:' lines, plus single-line <p> rows ('Optional: ...'). Servings in div.portion and time in div.dauer on 76 of 76. Hero photo is the img in the sibling column of div.fifty-leftblog on 76 of 76. Author only in meta[name=author] (klausgombert), never printed: 0 of 76 pages show it. No photo credit, recipe source or book on 76 of 76.",
+ "ingredients": {
+  "scope": [
+   "div.fw-col-xs-12.fw-col-sm-6:has(div.fw-heading :is(:-soup-contains('Zutaten'), :-soup-contains('Ingredients')))"
+  ],
+  "rows": "li, p",
+  "headings": ":is(div, h3, h4, h5):not(:has(li, p, div, br)):not(.fw-heading):not(.fw-heading *)",
+  "split_br": true,
+  "heading_regex": "^((?:Für|For) [^•]{1,60}?|[A-ZÄÖÜ][^•\\d:]{1,40}?)\\s*:$",
+  "row_strip": "^[•·\\-–]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.fw-col-xs-12.fw-col-sm-6:has(div.fw-heading :is(:-soup-contains('Zubereitung'), :-soup-contains('Preparation')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.fifty-leftblog h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.portion"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.dauer"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.fifty-leftblog ~ * img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.fifty-leftblog ~ * img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

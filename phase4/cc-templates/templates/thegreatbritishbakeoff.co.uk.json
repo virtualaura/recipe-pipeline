@@ -1,0 +1,92 @@
+{
+ "domain": "thegreatbritishbakeoff.co.uk",
+ "version": 2,
+ "notes": "GBBOv2 WordPress theme. Ingredients in div.recipe-sidebar__section--ingredients, one div.recipe-sidebar__section__content per group, h5 group headings, p rows; equipment is a separate section. Method in div.recipe-step. Baker shown in h5.recipe-introduction__baker__name (absent on site-own recipes such as vegan-chocolate-brownies). Times and yield in div.recipe-details__item.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-sidebar__section--ingredients"
+  ],
+  "rows": "div.recipe-sidebar__section__content > p",
+  "headings": "div.recipe-sidebar__section__content > h5"
+ },
+ "method": {
+  "css": [
+   "div.recipe-step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.page-banner__title h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h5.recipe-introduction__baker__name"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details__item:-soup-contains('Makes')",
+    "div.recipe-details__item:-soup-contains('Serves')"
+   ],
+   "strip": "^(Makes|Serves):\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details__item:-soup-contains('Hands-On')"
+   ],
+   "strip": "^Hands-On Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details__item:-soup-contains('Baking Time')"
+   ],
+   "strip": "^Baking Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.page-banner__image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.page-banner__image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "meal_type": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

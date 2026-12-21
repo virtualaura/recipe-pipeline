@@ -1,0 +1,83 @@
+{
+ "domain": "cindergrill.com",
+ "version": 1,
+ "notes": "Shopify blog article with no JSON-LD on 95 of 95 pages; ingredients are ul li inside the first div.blog-post__description under group headings placed between the lists (p, h2-h6 or a bare em), method is ol li except on fluffy-scrambled-eggs, where it is a ul under Instructions; 3 of 95 pages are how-to articles under /blogs/blogs/ with no ingredient list and give no rows. No servings captured on 19 of 92 recipe pages. No time text in the description on 3 of 3 probed pages carrying a Prep Time or Cook Time marker (4 pages of 95 carry one).",
+ "ingredients": {
+  "scope": [
+   "div.blog-post__description:has(ul):has(ol)",
+   "div.blog-post__description:has(ul):-soup-contains('Ingredients', 'INGREDIENTS')"
+  ],
+  "rows": "ul > li",
+  "skip_groups": "^(?:Instructions|Method|Directions)\\b",
+  "headings": "div.blog-post__description > :is(p,h2,h3,h4,h5,h6):has(+ ul), div.blog-post__description > ul ~ :is(p,h2,h3,h4,h5,h6,em,strong):not(:has(img))"
+ },
+ "method": {
+  "css": [
+   "div.blog-post__description ol",
+   "div.blog-post__description > :-soup-contains('Instructions') + ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.blog-post__title"
+   ],
+   "strip": "\\s+[Bb]y\\s+(?:Michelin|Chef).*$"
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.blog-post__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.blog-post__description :is(h2,h3,h4,h5,p):-soup-contains('by Michelin', 'By Michelin')",
+    "h1.blog-post__title:-soup-contains('by Michelin', 'by Chef')"
+   ],
+   "strip": "^.*?\\b[Bb]y\\s+",
+   "drop": "^.{60,}$"
+  },
+  "servings": {
+   "css": [
+    "div.blog-post__description :is(p,h2,h3,h4,h5):-soup-contains('Serves', 'SERVES')"
+   ],
+   "strip": "^.*?(?:Serves|SERVES)\\s*:?\\s*|\\.\\s*$",
+   "drop": "^.{25,}$"
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.blog-post__tags a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

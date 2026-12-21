@@ -1,0 +1,62 @@
+{
+ "domain": "cookwithgem.com",
+ "version": 1,
+ "notes": "Beaver Builder WordPress site, no JSON-LD on 181 of 181 pages. 158 pages are recipe-tag listings, 23 are /recipe/ posts. 16 of 23 posts show only an intro and a members-only paywall box (div.recipe-paywall-cta) with no ingredient list. Open posts carry the recipe as free post content in div.fl-module-fl-post-content: ingredients in ul li, group names in a p before each ul, method in ol li.",
+ "ingredients": {
+  "scope": [
+   "div.fl-module-fl-post-content"
+  ],
+  "rows": ":is(h2,h3,h4,p):-soup-contains('ngredients') ~ ul:not(ol ~ ul) li, body:not(:has(div.recipe-paywall-cta)) :is(h2,h3):-soup-contains('ngredients'):not(:has(+ ul, + p + ul, + p + p + ul)) ~ p:not(:is(h2,h3):-soup-contains('ngredients') ~ :is(h2,h3,ol,ul) ~ p)",
+  "headings": "p:has(+ ul):not(:-soup-contains('Serves')):not(:-soup-contains('serves')):not(:-soup-contains('Makes')), :is(h2,h3,h4):has(+ ul), :is(h2,h3):-soup-contains('ngredients'):not(:has(+ ul, + p + ul, + p + p + ul)) ~ p:-soup-contains('ngredients')",
+  "skip": "^\\(\\s*[Ss]erves[^)]*\\)$|^Equipment:?$",
+  "skip_groups": "(?i)buy the equipment|^equipment|^.{150,}$"
+ },
+ "method": {
+  "css": [
+   "body:not(:has(div.recipe-paywall-cta)) div.fl-module-fl-post-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body:has(div.fl-module-fl-post-content) h1.fl-module-heading"
+   ]
+  },
+  "servings": {
+   "css": [
+    "body:not(:has(div.recipe-paywall-cta)) div.fl-module-fl-post-content p:is(:-soup-contains('Serves'), :-soup-contains('serves'), :-soup-contains('Makes')):has(+ ul)",
+    "body:not(:has(div.recipe-paywall-cta)) div.fl-module-fl-post-content p:is(:-soup-contains('(serves'), :-soup-contains('(Serves'))"
+   ],
+   "strip": "^\\(|\\)$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "figure.fl-module-photo img.fl-photo-img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.fl-module-photo img.fl-photo-img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.fl-module-fl-post-content p:-soup-contains('adapted from')"
+   ],
+   "strip": "^.*?adapted from\\s+|[’']s?\\b.*$",
+   "many": true
+  }
+ }
+}

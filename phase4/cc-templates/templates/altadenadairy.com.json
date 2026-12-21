@@ -1,0 +1,57 @@
+{
+ "domain": "altadenadairy.com",
+ "version": 1,
+ "notes": "106 pages, JSON-LD on 0. Two div.recipe-info-block on 106 of 106: Ingredients, then How to. Rows are li, p, or br-separated lines in one p (beer-cheese-dip). Group headings are colon lines, or p with strong, b or u (20 pages with strong, 7 with b); strong can also open a br-separated p (chicken-little-salad-cups), so such a p is not a heading element and its colon line is tagged by heading_regex. Markers 'Photo', 'Recipe from', 'dapted from', 'courtesy', 'Reprinted' and 'Cookbook' on 0 of 106 pages. Marker 'By ' on 106 of 106, but no visible 'by' text on mini-pancake-cereal; no author element in the 3 inspected pages. Image alt empty on the 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p",
+  "split_br": true,
+  "headings": "p:has(> u):not(:has(> br)), p:has(> strong):not(:has(> br)), p:has(> b):not(:has(> br))",
+  "heading_regex": "^(.{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:not(:has(> h4:-soup-contains('Ingredients')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-title-section div.title h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image.print-only img"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) > span.prep-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep Time')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|none|0+|-+)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook Time')) > span.prep-value"
+   ],
+   "drop": "^(?:N/?A|none|0+|-+)$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

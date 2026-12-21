@@ -1,0 +1,63 @@
+{
+ "domain": "eggnchicken4u.com",
+ "version": 1,
+ "notes": "Custom PHP site, no JSON-LD. 92 of 167 pages print ul.ingrediant-list; 75 have an empty Ingredients tab, and some of those write the ingredients inside the Directions text (div.content-wrap p). Author in div.recipe-user, servings/prep/cook in div.recipe-review-inner boxes. Recipe photo is the first /uploads/ img after the header.",
+ "ingredients": {
+  "scope": [
+   "ul.ingrediant-list",
+   "div.content-wrap:has(p:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p"
+ },
+ "method": {
+  "css": [
+   "div.content-wrap"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-recepie-header h1",
+    "div.recipe-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-user"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-serving div.recipe-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-prep-time div.recipe-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-cook-time div.recipe-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.single-recepie-header ~ * img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-recepie-header ~ * img[src*='/uploads/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

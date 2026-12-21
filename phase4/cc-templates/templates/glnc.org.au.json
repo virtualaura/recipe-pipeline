@@ -1,0 +1,91 @@
+{
+ "domain": "glnc.org.au",
+ "version": 1,
+ "notes": "WordPress block theme, no JSON-LD on 208 of 208 pages. Recipe body in div.entry-content: ingredient ul (wp-block-list, plain ul, or ul.unstyled with span.ingredient) before a Method heading; 4+ pages list ingredients as p lines under bold '<name> – Ingredients' p headings (buckwheat-crepes-grazing-platter). Group headings inside li after <br> ('Pickled onions:') split out by split_br. No author byline on any sampled page; contributor named in a closing 'Recipe and image kindly provided by X' / 'Recipe courtesy of X' line -> recipe_source, and image_credit when the line names the image or photo. 3 of 208 pages are category listings with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.entry-content ul:not(:is(h2, h3, h4, h5, p):is(:-soup-contains('Method'), :-soup-contains('Directions'), :-soup-contains('Instructions')) ~ ul) > li, div.entry-content:not(:has(ul > li)) > p:is(:is(p, h2, h3, h4):-soup-contains('Ingredients') ~ p):not(:is(p, h2, h3, h4):is(:-soup-contains('Method'), :-soup-contains('Directions')) ~ p):not(:-soup-contains('Method'), :-soup-contains('Directions'))",
+  "headings": "div.entry-content:not(:has(ul > li)) > p:has(> strong:-soup-contains('Ingredients')):not(p:is(:-soup-contains('Method'), :-soup-contains('Directions')) ~ p)",
+  "split_br": true,
+  "skip": "^[\\s\\u2060]*$",
+  "heading_regex": "^[\\s\\u2060]*([A-Za-z][^\\d:]{1,40}):[\\s\\u2060]*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.wp-block-post-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.wp-block-post-featured-image img",
+    "img.wp-block-cover__image-background.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.wp-block-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > p:has(strong:-soup-contains('Serves'))",
+    "div.entry-content > p:is(:-soup-contains('Serves'), :-soup-contains('Serving Size'), :-soup-contains('Makes'))"
+   ],
+   "strip": "^.*?(?:Serves|Serving Size|Makes)\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content > p:has(strong:-soup-contains('Total Time'))"
+   ],
+   "strip": "^.*?Total Time\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content > p:has(strong:-soup-contains('Cooking Time'))",
+    "div.entry-content > p:has(strong:-soup-contains('Cook Time'))"
+   ],
+   "strip": "^.*?Cook(?:ing)? Time\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content > p:has(strong:-soup-contains('Prep'))"
+   ],
+   "strip": "^.*?Prep(?:aration)?(?: Time)?\\s*:?\\s*|\\s*\\|.*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.taxonomy-recipecat"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > p:is(:-soup-contains('courtesy of'), :-soup-contains('kindly provided by'), :-soup-contains('kindly contributed by'), :-soup-contains('ecipe and photo by'), :-soup-contains('ecipe from'), :-soup-contains('dapted from'))"
+   ],
+   "strip": "^.*?(?:courtesy of|provided by|contributed by|photo by|ecipe from|dapted from)\\s*(?:our friends at\\s+)?(?:the\\s+)?|\\.(?:\\s.*)?$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "div.entry-content > p:is(:-soup-contains('and image kindly'), :-soup-contains('and photo by'), :-soup-contains('Photo by'), :-soup-contains('photo by'))"
+   ],
+   "strip": "^.*?(?:provided by|contributed by|photo by|Photo by)\\s*|\\.(?:\\s.*)?$",
+   "absent_if_unmatched": true
+  }
+ }
+}

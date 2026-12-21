@@ -1,0 +1,98 @@
+{
+ "domain": "beaninstitute.com",
+ "version": 1,
+ "notes": "beaninstitute.com: WP Recipe Maker (WPRM) card on 178 of 178 pages, JSON-LD on all. Rows li.wprm-recipe-ingredient, groups h4.wprm-recipe-group-name (present on part of the pages, e.g. creamy-white-bean-alfredo-pasta). JSON-LD author 'elodin' is a site account not shown on the page; .wprm-recipe-author prints a chef on 3 of 178 pages (count). Notes block carries the origin ('Source: Bake Your Day', 'Recipe courtesy of National Pork Board', 'Adapted from ...') and sometimes a photo credit ('Photo by Alice Henneman, MS, RD'). Image .wprm-recipe-image img.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    ".wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-notes > *:is(:-soup-contains('Source:'), :-soup-contains('ourtesy of'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('Recipe by'))"
+   ],
+   "strip": "^.*?(?:Source\\s*:|[Cc]ourtesy of|[Aa]dapted from|[Rr]ecipe from|Recipe by)\\s*(?:the\\s+)?|\\.\\s+(?:For|Visit|Photo|To|Find)\\b.*$|\\s*Photo\\s+(?:by|courtesy).*$|\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    ".wprm-recipe-notes > *:-soup-contains('Photo by')",
+    ".wprm-recipe-notes > *:-soup-contains('Photo:')",
+    ".wprm-recipe-notes > *:-soup-contains('Photo courtesy')"
+   ],
+   "strip": "^.*?Photo(?:\\s+by|\\s*:|\\s+courtesy of)\\s*|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

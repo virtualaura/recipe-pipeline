@@ -1,0 +1,43 @@
+{
+ "domain": "foodmatch.com",
+ "version": 1,
+ "notes": "Custom site, no recipe plugin. Recipe pages are /recipes/detail/*; the card is main#recipes.detail div.columns with h5 'Ingredients:' + ul, h5 'Directions:' + ol, h5 'Recipe Categories:' (icon links without text). No group headings found (h5 is only Ingredients/Directions/Recipe Categories on sampled pages). Platter pages have ingredients but no Directions (6 of 150 try pages). No visible author, servings, times or image credit on recipe pages (author is JSON-LD only). Photo is og:image under /assets/recipes/ on 113 of 113 recipe pages. Listing/product pages (37 of 150) give no rows.",
+ "ingredients": {
+  "scope": [
+   "main#recipes.detail div.columns:has(> h5:-soup-contains('Ingredients'))"
+  ],
+  "rows": "ul:not(.recipe-carousel) > li",
+  "headings": "h5:not(:-soup-contains('Directions')):not(:-soup-contains('Ingredients:')):not(:-soup-contains('Categories'))"
+ },
+ "method": {
+  "css": [
+   "main#recipes.detail ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main#recipes.detail h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image'][content*='/assets/recipes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  }
+ }
+}

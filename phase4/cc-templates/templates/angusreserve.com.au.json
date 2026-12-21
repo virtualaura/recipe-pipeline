@@ -1,0 +1,60 @@
+{
+ "domain": "angusreserve.com.au",
+ "version": 1,
+ "notes": "Elementor site, no JSON-LD on 87 of 87 pages. Ingredient list is a flat ul in div.recipe-ingredient on 86 of 87 pages; the /recipes/ listing has none. Group headings are ordinary li rows ending in a colon (For the master stock:, TO SERVE:, To Serve:). Photo is only exposed as og:image; braised-oyster-blade-with-casarecce has no og:image and no preload image.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredient"
+  ],
+  "rows": "li",
+  "heading_regex": "^(.{1,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-widget-wrap:has(> div > div > h6:-soup-contains('Serves')) h5"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-widget-wrap:has(> div > div > h6:-soup-contains('Prep')) h5"
+   ],
+   "drop": "^(?:0+|-+|N/?A)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-widget-wrap:has(> div > div > h6:-soup-contains('Cook')) h5"
+   ],
+   "drop": "^(?:0+|-+|N/?A)$"
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

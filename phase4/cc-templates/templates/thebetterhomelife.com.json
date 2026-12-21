@@ -1,0 +1,76 @@
+{
+ "domain": "thebetterhomelife.com",
+ "version": 1,
+ "notes": "WordPress (Twenty Twenty theme) blog by Kristin; 51 saved pages. 31 pages carry a saswp recipe block (div.saswp-recipe-block-ingredients li, directions in div.saswp-recipe-block-direction). About 10 older posts have no block: ingredients follow an 'Ingredients' h2/h3 as a ul (jalapeno-poppers, quick-and-easy-chili, pork-schnitzel) or follow a <p><strong>Ingredients:</strong></p> as one p per ingredient up to the 'Directions' h2 (best-pie-crust). About 10 pages (games, tips, salad ideas) have no recipe; the /recipes/ listing is excluded by body.single-post. The saswp block shows no photo (div.saswp-recipe-block-image 0 of sampled pages); og:image is the post's recipe photo. Servings, prep and cook time and course/cuisine come from the saswp block and are often empty. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "body.single-post div.saswp-recipe-block-ingredients",
+   "body.single-post div.entry-content"
+  ],
+  "rows": "div.saswp-recipe-block-ingredients li, :is(h2,h3,h4):-soup-contains('ngredients') ~ ul:not(:is(h2,h3,h4):-soup-contains('ngredients') ~ :is(h2,h3,h4):not(:-soup-contains('ngredients')) ~ ul) > li, :is(h2,h3,h4):-soup-contains('ngredients') + p:has(br), :is(h2,h3,h4):-soup-contains('ngredients') + div:empty + p:has(br), p:has(> strong:-soup-contains('Ingredients')) ~ p:not(:is(h2,h3,h4):-soup-contains('irection') ~ p)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "body.single-post div.saswp-recipe-block-direction",
+   "body.single-post div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "body.single-post h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "body.single-post li.post-author span.meta-text a"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(body.single-post) meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "body.single-post div.saswp-recipe-block-details-item:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*|\\s*minutes\\s*$",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "body.single-post div.saswp-recipe-block-details-item:-soup-contains('Preparing Time')"
+   ],
+   "strip": "^\\s*Preparing Time\\s*",
+   "drop": "^\\s*minutes\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "body.single-post div.saswp-recipe-block-details-item:-soup-contains('Cooking Time')"
+   ],
+   "strip": "^\\s*Cooking Time\\s*",
+   "drop": "^\\s*minutes\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "body.single-post span.saswp-recipe-block-course"
+   ],
+   "strip": "^\\s*Course:\\s*",
+   "drop": "^\\s*$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "body.single-post span.saswp-recipe-block-cuisine"
+   ],
+   "strip": "^\\s*Cusine:\\s*",
+   "drop": "^\\s*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

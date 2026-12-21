@@ -1,0 +1,67 @@
+{
+ "domain": "globalbean.eu",
+ "version": 1,
+ "notes": "WordPress pages, no JSON-LD (0 of 65). Recipe body in main#main: an h3 (h2 on 6 of 65 pages) 'Ingredients' heading, then ul.wp-block-list rows with p group labels between lists, then an 'Instructions' heading and the method. Photo in div#recipe-banner, credit in the following p starting with '©' (35 of 59 recipe pages). No author byline; the author appears only in the h1 'Title by Name' (doenjang-biscotti). Servings only in the 'Ingredients for N servings/people' heading (about 16 of 65 pages).",
+ "ingredients": {
+  "scope": [
+   "main#main"
+  ],
+  "rows": "main#main > :is(h2,h3):-soup-contains('ngredient') ~ ul:not(main#main > :is(h2,h3):-soup-contains('nstruction') ~ ul) > li",
+  "headings": "main#main > :is(h2,h3):-soup-contains('ngredient') ~ p:not(main#main > :is(h2,h3):-soup-contains('nstruction') ~ p)"
+ },
+ "method": {
+  "css": [
+   "main#main > :is(h2,h3):-soup-contains('nstruction') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header h1"
+   ],
+   "strip": "\\s+by\\s+[A-Z][\\w.\\- ]*$"
+  },
+  "author_name": {
+   "css": [
+    "header h1:-soup-contains(' by ')"
+   ],
+   "strip": "^.*\\sby\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "main#main > :is(h2,h3):-soup-contains('Ingredients for')"
+   ],
+   "strip": "^Ingredients for\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-banner img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-banner img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div#recipe-banner + p:-soup-contains('©')"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

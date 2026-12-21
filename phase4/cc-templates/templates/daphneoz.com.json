@@ -1,0 +1,64 @@
+{
+ "domain": "daphneoz.com",
+ "version": 1,
+ "notes": "WordPress theme without a recipe plugin and without JSON-LD on 173 of 173 pages. The recipe card is div.recipe-content: free <p> paragraphs, an INGREDIENTS heading paragraph (or 'Ingredients:' on 3 pages), ingredient paragraphs (one line per <br> or one line per <p>), group headings as <strong>Name:</strong> lines, then an INSTRUCTIONS / 'Instructions:' paragraph. Hero photo is a CSS background in div.recipe-banner-wrapper.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-content"
+  ],
+  "rows": "p:is(:has(strong:-soup-contains('INGREDIENTS')), :has(strong:-soup-contains('Ingredients:')):not(:has(br))) ~ p:not(:has(strong:-soup-contains('INGREDIENTS')), :has(strong:-soup-contains('Ingredients:')):not(:has(br)), :has(strong:-soup-contains('INSTRUCTIONS')), :has(strong:-soup-contains('Instructions:')), p:is(:has(strong:-soup-contains('INSTRUCTIONS')), :has(strong:-soup-contains('Instructions:'))) ~ p), p:is(:has(strong:-soup-contains('INSTRUCTIONS')), :has(strong:-soup-contains('Instructions:'))) ~ p:has(strong:-soup-contains('INGREDIENTS')) ~ p:not(:has(strong:-soup-contains('INGREDIENTS')), :has(strong:-soup-contains('INSTRUCTIONS')), p:is(:has(strong:-soup-contains('INSTRUCTIONS')), :has(strong:-soup-contains('Instructions:'))) ~ p:has(strong:-soup-contains('INGREDIENTS')) ~ p:has(strong:-soup-contains('INSTRUCTIONS')) ~ p), p:has(strong:-soup-contains('INSTRUCTIONS')) ~ p:has(strong:-soup-contains('INGREDIENTS')) ~ p:has(strong:-soup-contains('INSTRUCTIONS')) ~ p:has(strong:-soup-contains('INGREDIENTS')) ~ p:not(:has(strong:-soup-contains('INGREDIENTS')), :has(strong:-soup-contains('INSTRUCTIONS')), p:has(strong:-soup-contains('INSTRUCTIONS')) ~ p:has(strong:-soup-contains('INGREDIENTS')) ~ p:has(strong:-soup-contains('INSTRUCTIONS')) ~ p:has(strong:-soup-contains('INGREDIENTS')) ~ p:has(strong:-soup-contains('INSTRUCTIONS')) ~ p), p:is(:has(strong:-soup-contains('INSTRUCTIONS')), :has(strong:-soup-contains('Instructions:'))) ~ p:has(> strong:first-child:-soup-contains('Ingredients:')):has(br)",
+  "split_br": true,
+  "heading_regex": "^\\s*([^:]{1,80}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-content p:has(strong:is(:-soup-contains('INSTRUCTIONS'), :-soup-contains('Instructions'))) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.recipe-content-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-content p:-soup-contains('Serves:')",
+    "div.recipe-content p:-soup-contains('Makes:')"
+   ],
+   "strip": "^.*?(?:Serves|Makes):\\s*|\\s*\\|.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-content p:-soup-contains('Prep time:')"
+   ],
+   "strip": "^.*?Prep time:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-content p:-soup-contains('Cook time:')"
+   ],
+   "strip": "^.*?Cook time:\\s*|\\s*\\|.*$"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-banner-wrapper [style*='background-image']"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

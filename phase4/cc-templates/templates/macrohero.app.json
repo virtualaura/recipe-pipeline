@@ -1,0 +1,89 @@
+{
+ "domain": "macrohero.app",
+ "version": 1,
+ "notes": "macrohero.app: WP Delicious Recipes plugin (dr- classes), adapted from foodblogrecipe.com. 327 saved pages, all /recipe/ pages with JSON-LD. Card list is .dr-ingredients-list li (h3 'Ingredients' is the only title; no group headings on sampled pages). No dr-byline on 327 of 327 pages and JSON-LD has no author (author declared absent). Servings: span.dr-sim-metaa.dr-yields ('Servings: 4.0'). Times: span.dr-prep-time / dr-cook-time / dr-total-time (span.dr-sim-metaa also carries dr-cook-time, excluded). No dr-Rest-time on 327 of 327 pages. Course: span.dr-category. Image: div.dr-image img.wp-post-image, empty alt on sampled pages. Ingredient li also hold plugin gallery icons (not recipe photos).",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-sim-metaa.dr-yields",
+    "span.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.dr-category"
+   ],
+   "strip": "^Courses?:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.dr-image img.wp-post-image",
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.dr-image img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

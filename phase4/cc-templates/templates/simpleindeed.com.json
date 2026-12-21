@@ -1,0 +1,88 @@
+{
+ "domain": "simpleindeed.com",
+ "version": 1,
+ "notes": "WordPress Genesis site with two recipe plugins: Simmer (ul.simmer-ingredients, 47 of 63 pages) and Cookbook (li.cookbook-ingredient, 16 of 63). Blog posts can embed several Simmer cards (mascarpone-berry-tarts embeds 2); embedded card titles are h1.simmer-recipe-title and are used as group headings when a page has several cards. Cookbook posts can carry several cards too (holiday-triffle-cake: 3 div[id^=cookbook-recipe]); their h2 titles are group headings. One Cookbook page (christmas-cranberry-pavlova) prints rows as p.cookbook-ingredient-item with 'For the ...:' lines as headings. Simmer group headings are h4 inside div.simmer-recipe-ingredients (strawberry-chocolate-layer-cake: 3). No JSON-LD. Standalone Simmer recipe pages (/recipes/recipe/) show no photo in the article on 17 of 63 pages (no img in article, no og:image); og:image is the featured photo elsewhere.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "div.simmer-recipe-ingredients li.simmer-ingredient, li.cookbook-ingredient, p.cookbook-ingredient-item",
+  "heading_regex": "^(For [^:]{2,60}):\\s*$",
+  "headings": "div.simmer-embedded-recipe ~ div.simmer-embedded-recipe h1.simmer-recipe-title, div.simmer-embedded-recipe:has(~ div.simmer-embedded-recipe) h1.simmer-recipe-title, div.simmer-recipe-ingredients h4, div[id^=cookbook-recipe] ~ div[id^=cookbook-recipe] h2, div[id^=cookbook-recipe]:has(~ div[id^=cookbook-recipe]) h2"
+ },
+ "method": {
+  "css": [
+   "ol.simmer-instructions, ul.simmer-instructions, ol.cookbook-instructions-list, ul.cookbook-instructions-list, div.cookbook-container-instructions, div.simmer-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name",
+    "span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]",
+    "span.cookbook-element-content-servings-yield"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']",
+    "div.entry-content img[class*=wp-image-]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*=wp-image-]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Prep Time')",
+    "span.cookbook-element-content-prep-time"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Cook Time')",
+    "span.cookbook-element-content-cook-time"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.simmer-recipe-timing li:-soup-contains('Total Time')",
+    "span.cookbook-element-content-total-time"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span[itemprop=recipeCategory]"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.cookbook-cuisine",
+    "[itemprop=recipeCuisine]"
+   ]
+  }
+ }
+}

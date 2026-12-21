@@ -1,0 +1,118 @@
+{
+ "domain": "howdoesshe.com",
+ "version": 1,
+ "notes": "97 saved pages by tool count: 33 WP Ultimate Recipe (wpurp) cards, 28 Mediavine Create cards, 21 /ingredient/ archive listings with no rows, 15 posts without a card. Group headings on both cards are ordinary list rows, tagged by heading_regex. Author is span.entry-author-name in the post header on 5 of 5 probed post pages; the card footer prints only a copyright line.",
+ "ingredients": {
+  "scope": [
+   ".mv-create-ingredients",
+   ".wpurp-recipe-ingredients",
+   "main:not(:has(.archive-title)) article .entry-content"
+  ],
+  "rows": ".mv-create-ingredient-group li, li.wpurp-recipe-ingredient, .entry-content > :is(h2,h3,h4,h5,p):-soup-contains('Ingredients') ~ ul > li, .entry-content:not(:has(> :is(h2,h3,h4,h5,p):-soup-contains('Ingredients'))):not(:has(> ul:nth-of-type(5))) ul > li",
+  "heading_regex": "^\\s*([^\\d\\s][^:]{1,60}?)\\s*[:\\-–]\\s*$"
+ },
+ "method": {
+  "css": [
+   ".mv-create-instructions",
+   ".wpurp-recipe-instructions",
+   "main:not(:has(.archive-title)) article .entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".mv-create-title",
+    ".wpurp-recipe-title",
+    "main:not(:has(.archive-title)) h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "main:not(:has(.archive-title)) span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".mv-create-yield",
+    ":has(> .wpurp-recipe-servings)"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    ".mv-create-time-prep",
+    ":has(> .wpurp-recipe-prep-time)"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    ".mv-create-time-active",
+    ":has(> .wpurp-recipe-cook-time)"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "additional_time": {
+   "css": [
+    ".mv-create-time-additional",
+    ":has(> .wpurp-recipe-passive-time)"
+   ],
+   "strip": "^Additional Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    ".mv-create-time-total"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    ".mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.mv-create-image",
+    "img.wpurp-recipe-image",
+    "main:not(:has(.archive-title)) article .entry-content img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.mv-create-image",
+    "img.wpurp-recipe-image",
+    "main:not(:has(.archive-title)) article .entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wpurp-recipe-notes:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy of')):not(:-soup-contains('Cookbook'))",
+    ".mv-create-notes:is(:-soup-contains('dapted from'), :-soup-contains('ecipe from'), :-soup-contains('ecipe courtesy of')):not(:-soup-contains('Cookbook'))"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Rr]ecipe courtesy of\\s+the|[Rr]ecipe courtesy of)\\s+|\\.\\s*$",
+   "many": true
+  },
+  "recipe_book": {
+   "css": [
+    ".wpurp-recipe-notes:-soup-contains('Cookbook')",
+    ".mv-create-notes:-soup-contains('Cookbook')"
+   ],
+   "strip": "^.*?(?:[Aa]dapted from|[Rr]ecipe from|[Ff]rom)\\s+|\\.\\s*$"
+  }
+ }
+}

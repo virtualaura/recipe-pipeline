@@ -1,0 +1,77 @@
+{
+ "domain": "andrejthechef.com",
+ "version": 1,
+ "notes": "Webflow site, no JSON-LD and no recipe plugin. The recipe is free rich text in div.main-content-block div.w-richtext: an 'Ingredients' marker (h2, or p 'Ingredients:') followed by ul lists, optional p group headings ('For the Ribs:'), then an 'Instructions' / 'Preparation Steps' marker and ol lists. Some pages first carry a 'Cooking Information' ul with times and servings. Hero photo is img.hero-image. No author byline on the page.",
+ "ingredients": {
+  "scope": [
+   "div.main-content-block div.w-richtext"
+  ],
+  "rows": ":is(h2,h3,h4,p):-soup-contains('Ingredients') ~ ul:not(:is(h2,h3,h4,p):-soup-contains('Instructions', 'Directions', 'Preparation Steps', 'Method:') ~ ul) > li",
+  "headings": ":is(h2,h3,h4,p):-soup-contains('Ingredients') ~ :is(h3,h4,p):not(:-soup-contains('Ingredients', 'Instructions', 'Directions', 'Preparation', 'Method', 'Serves', 'servings')):not(:is(h2,h3,h4,p):-soup-contains('Instructions', 'Directions', 'Preparation Steps', 'Method:') ~ *)"
+ },
+ "method": {
+  "css": [
+   "div.main-content-block div.w-richtext ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.atf-block h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.hero-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.hero-image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.w-richtext li:-soup-contains('Servings:')",
+    "div.w-richtext p:-soup-contains('(Serves')",
+    "div.w-richtext :is(h2,h3,p):-soup-contains('Ingredients ('):-soup-contains('serving')"
+   ],
+   "strip": "^.*?Servings:\\s*|^\\(Serves\\s*|\\)\\s*$|^Ingredients\\s*\\(",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.w-richtext li:-soup-contains('Prep Time:')"
+   ],
+   "strip": "^.*?Prep Time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.w-richtext li:-soup-contains('Cook Time:')"
+   ],
+   "strip": "^.*?Cook Time:\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.w-richtext li:-soup-contains('Total Time:')"
+   ],
+   "strip": "^.*?Total Time:\\s*",
+   "absent_if_unmatched": true
+  }
+ }
+}

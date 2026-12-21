@@ -1,0 +1,71 @@
+{
+ "domain": "asweetandsavorylife.com",
+ "version": 1,
+ "notes": "178 saved pages: 48 carry a WP Ultimate Recipe card (div.wpurp-container); each card prints its ingredient list twice (div.wpurp-responsive-mobile and a desktop table), rows are taken from the mobile copy only. One page (three-ridiculously-delicious-do-ahead-appetizers) holds 3 cards; the card titles (span.wpurp-recipe-title) are used as group headings only when several cards share a page. No ingredient group-name elements on 48 of 48 card pages. About 6 older posts have no card: ingredients are one <p> per line after the last h3 and before the method <ol>; 3 of these give rows. 121 pages are /ingredient/ taxonomy listings and give no rows. No prep/cook/total time element and no photo credit on 178 of 178 pages (marker count).",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-container",
+   "div.entry-content:has(> ol)"
+  ],
+  "rows": "div.wpurp-responsive-mobile li.wpurp-recipe-ingredient, div.entry-content > h3:not(:has(~ h3 ~ ol)) ~ p:has(~ ol)",
+  "skip": "^(?:Makes|Serves)\\s+\\d|^\\*|^.{150,}$",
+  "headings": ":is(div.wpurp-container ~ div.wpurp-container, div.wpurp-container:has(~ div.wpurp-container)) span.wpurp-recipe-title"
+ },
+ "method": {
+  "css": [
+   ".wpurp-recipe-instructions",
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.wpurp-responsive-mobile span.wpurp-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*=wp-image-]"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*=wp-image-]"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.entry-categories"
+   ],
+   "strip": "^Filed Under:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

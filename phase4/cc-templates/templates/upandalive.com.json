@@ -1,0 +1,85 @@
+{
+ "domain": "upandalive.com",
+ "version": 1,
+ "notes": "WPRM card on 77 of 96 pages (rows li.wprm-recipe-ingredient; group names in h4 or, when the h4 is empty, a p in the group). 19 older posts have no card: lists are br-separated paragraphs after an Ingredients line, later sections are further br paragraphs, one page uses one div per line. Author is the author box (62 of 96 pages); pages without the box get no author, and on the one such page checked for it the meta author name is not printed. No Photo by, Photo credit, Image credit or Photography by text on 96 of 96 pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container div.wprm-recipe-ingredients-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, p:has(br):has(strong:-soup-contains('ngredient')), p:has(br):has(strong:-soup-contains('NGREDIENT')), p:has(br):-soup-contains('Ingredients'), p:has(br):has(> strong):not(:has(img)):is(:-soup-contains('tablespoon'), :-soup-contains('teaspoon'), :-soup-contains(' cup')), p:has(> strong:-soup-contains('ngredient')):not(:has(br)) + p, p:has(> strong:-soup-contains('NGREDIENT')):not(:has(br)) + p, p:has(> strong:-soup-contains('ngredient')) ~ p:has(br):not(:has(img)):not(:-soup-contains('Other recipes')), p:has(> strong:-soup-contains('NGREDIENT')) ~ p:has(br):not(:has(img)):not(:-soup-contains('Other recipes')):not(:-soup-contains('INSTRUCTIONS')), p:has(br):-soup-contains('Ingredients') ~ p:has(br):not(:has(img)):not(:-soup-contains('Other recipes')):not(:-soup-contains('INSTRUCTIONS')), div.entry-content > div:has(> strong:-soup-contains('ngredient')) ~ div, div.entry-content > ul:first-of-type > li",
+  "headings": ".wprm-recipe-ingredient-group-name, div.wprm-recipe-ingredient-group > p",
+  "heading_regex": "^(?!INGREDIENTS\\s*:?\\s*$)((?:[Ff]or|FOR)\\s+(?:[Tt]he|THE)\\s+.+?|[A-Z][A-Z ]+[A-Z])\\s*:?\\s*$",
+  "row_strip": "^\\s*•\\s*",
+  "split_br": true,
+  "skip": "^(?:Ingredients|INGREDIENTS)\\s*:?\\s*$|^a Rafflecopter giveaway$|^\\*?This giveaway is open|^Serve and enjoy this |^\\d{1,2}\\.\\s+[A-Z]"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container div.wprm-recipe-instructions-container",
+   "div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-container div.wprm-recipe-image img",
+    "div.entry-content img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-container div.wprm-recipe-image img",
+    "div.entry-content img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "h4.author-box-title span[itemprop='name']",
+    "div.wprm-recipe-container .wprm-recipe-author"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-prep_time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-cook_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-total_time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-course"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

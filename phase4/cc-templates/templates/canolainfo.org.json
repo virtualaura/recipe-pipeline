@@ -1,0 +1,79 @@
+{
+ "domain": "canolainfo.org",
+ "version": 1,
+ "notes": "WPZOOM recipe card on Divi. 82 saved pages: 75 recipe pages with div.wpzoom-recipe-card-image card, 7 course listing pages (/courses-for-recipes/) with no card. Ingredient rows are li.ingredient-item; group headings are li.ingredient-item-group (strong.ingredient-item-group-title) on 23 of 82 pages. Author printed as 'Recipe by X' in span.recipe-card-author. Servings in div.detail-item on most cards; times on about 5 of 82 pages. No photo credit seen on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients",
+   "ul.ingredients-list"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group) p.ingredient-item-name",
+  "headings": "li.ingredient-item-group strong.ingredient-item-group-title"
+ },
+ "method": {
+  "css": [
+   "ul.directions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.recipe-card-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.recipe-card-author"
+   ],
+   "strip": "^\\s*Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.detail-item:has(.detail-item-label:-soup-contains('Servings')) .detail-item-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-item:has(.detail-item-label:-soup-contains('Prep time'))"
+   ],
+   "strip": "^\\s*Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-item:has(.detail-item-label:-soup-contains('Cooking time'))"
+   ],
+   "strip": "^\\s*Cooking time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.detail-item:has(.detail-item-label:-soup-contains('Total time'))"
+   ],
+   "strip": "^\\s*Total time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-card-course"
+   ],
+   "strip": "^\\s*Course:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wpzoom-recipe-card-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

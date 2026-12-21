@@ -1,0 +1,82 @@
+{
+ "domain": "lactaidenespanol.com",
+ "version": 1,
+ "notes": "Contentful/Next.js site, no JSON-LD on 114 pages. Ingredients sit in the div after the block holding h2 'Ingredients'; rows are p children of div.rich-text, group headings are h3 ('For the Green Beans'). Method is div.rich-text with ol. Author is h4 'Recipe by ...'; prep, cook, total and servings are th p cells 'Label<br>value' (4 of 4 sampled recipe pages). Hero photo is the img in div[class*='[&_img]:vds-w_100%']. Product and listing pages have no Ingredients block.",
+ "ingredients": {
+  "scope": [
+   "div:has(> div > h2:-soup-contains('Ingredients')) + div"
+  ],
+  "rows": "div.rich-text > p, div.rich-text > ul > li, div.rich-text > ol > li",
+  "headings": "div.rich-text > h3, div.rich-text > h4",
+  "skip": "^\\s*Equipment\\s*:"
+ },
+ "method": {
+  "css": [
+   "div.rich-text:has(> ol):not(:has(> p))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "h4:-soup-contains('Recipe by')",
+    "h5:-soup-contains('Recipe by')",
+    "h3:-soup-contains('Recipe by')",
+    "h6:-soup-contains('Recipe by')"
+   ],
+   "strip": "^\\s*Recipe by\\s+"
+  },
+  "servings": {
+   "css": [
+    "th p:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "th p:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "th p:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook\\s*"
+  },
+  "total_time": {
+   "css": [
+    "th p:-soup-contains('Total')"
+   ],
+   "strip": "^\\s*Total\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div[class*='[&_img]:vds-w_100%'] img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div[class*='[&_img]:vds-w_100%'] img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

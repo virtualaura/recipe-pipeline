@@ -1,0 +1,67 @@
+{
+ "domain": "puhoivalley.co.nz",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD, 103 saved pages, all recipes. 99 pages list ingredients in ul.ingredients as li with span.ingredients-qty and span.ingredients-item. 4 pages (eggnog, salted-caramel-trifle, orange-chocolate-hot-cross-bun-pudding, spiced-buckwheat-porridge) print them as p lines in div.recipe-description between an Ingredients line and a Method line; their ul.ingredients is empty or holds only 'To serve'. Group headings are li with a single span.text-center and no ingredients-qty; of all such rows on 103 pages only 'extra sprigs fresh herbs to finish' (pizza-snack page) is an ingredient. No author byline and no image credit marker on 103 of 103 pages. Photo img has an empty src on 1 of 103 pages (cool-beans-arabica-espresso-milkshake). No servings on 29 of 103 pages.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredients:has(> li > span.ingredients-qty)",
+   "div.recipe-description:has(p:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li[itemprop=ingredients], p:-soup-contains('Ingredients'), p:-soup-contains('Ingredients') ~ p:has(~ p:-soup-contains('Method'))",
+  "headings": "li:has(> span.text-center):not(:-soup-contains('sprigs'))",
+  "split_br": true,
+  "skip": "^Ingredients:?$",
+  "heading_regex": "^(To serve):?$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-method:has(ol.steps li)",
+   "div.recipe-description ol",
+   "div.recipe-description"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.col-sm-6.col-lg-5 div.text-center img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.col-sm-6.col-lg-5 div.text-center img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.summary-value[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.summary-value[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.summary-value[itemprop=cookTime]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

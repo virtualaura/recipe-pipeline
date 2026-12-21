@@ -1,0 +1,62 @@
+{
+ "domain": "lacourgerie.com",
+ "version": 1,
+ "notes": "WordPress theme, no JSON-LD, no recipe plugin. Recipe is plain post content in div.entry-content: a bold 'Ingrédients' paragraph, ingredient paragraphs split by <br>, group headings as bold/strong first lines, then a bold 'Préparation' heading (p or div) followed by ul steps. Also one div.plain per ingredient line (salsa-de-courgette) or ul > li (sauces-tartare). Timing/Portions lines before or inside the ingredient block are skipped. No photo on 27 of 123 recipe pages; no image credit on any sampled page; Portions on 38 of 123.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(:is(p, div):not(:has(div, ul, ol)):-soup-contains('Ingrédient'), :is(p, div):not(:has(div, ul, ol)):-soup-contains('Ingrédient') ~ :is(p, div):not(:has(p, div, ul, ol))):not(:-soup-contains('Préparation'):not(:-soup-contains('minute', 'heure')), ul ~ *, ol ~ *, :has(ul, ol) ~ *, :has(:is(b, strong):-soup-contains('Préparation')) ~ *), :is(p, div):not(:has(div, ul, ol)):-soup-contains('Ingrédient') ~ ul:not(:is(p, div):-soup-contains('Préparation'):not(:-soup-contains('minute', 'heure')) ~ ul):not(:has(:is(b, strong):-soup-contains('Préparation'))) > li,:is(p, div):not(:has(div, ul, ol)):-soup-contains('Ingrédient') ~ div:not(:is(p, div):-soup-contains('Préparation'):not(:-soup-contains('minute', 'heure')) ~ div) ul:not(:is(p, div):-soup-contains('Préparation'):not(:-soup-contains('minute', 'heure')) ~ ul):not(:has(:is(b, strong):-soup-contains('Préparation'))) > li",
+  "split_br": true,
+  "headings": ":is(p, div) > :is(b, strong)",
+  "skip": "^\\s*Ingrédients?\\s*:?\\s*$|^\\s*(Préparation|Cuisson|Portions|Repos|Degré de difficulté)\\s+\\S.*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ul, div.entry-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author.vcard"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content :is(p, div):not(:has(p, div, ul)):-soup-contains('Portions')"
+   ],
+   "strip": "^.*?Portions\\s*:?\\s*|\\s*(Degré|Ingrédient).*$"
+  },
+  "image_url": {
+   "css": [
+    "div.post-thumbnail img",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.post-thumbnail img",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('du livre') a"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

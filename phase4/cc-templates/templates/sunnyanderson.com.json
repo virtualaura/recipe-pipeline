@@ -1,0 +1,65 @@
+{
+ "domain": "sunnyanderson.com",
+ "version": 1,
+ "notes": "WordPress theme broden-child, no JSON-LD, no byline. Recipe card: div.post-content.post-entry > div.ingredients (h2 'Ingredients', one or more ul > li.p-ingredient; group headings such as 'For the shrimp' are bare text nodes inside div.ingredients, so the div is split into source lines). Prep/cook/level/serves in div.recipe-prep. Recipe photo is article.page-post > figure.post-image; video pages (figure.post-video, empty in saved HTML) show no photo. Listing pages (/recipes/...) and some rachael-ray-show posts have no div.ingredients.",
+ "ingredients": {
+  "scope": [
+   "div.post-content.post-entry"
+  ],
+  "rows": "div.ingredients",
+  "split_br": true,
+  "skip": "^\\s*Ingredients:?\\s*$",
+  "heading_regex": "^\\s*((?:For|To)\\s+(?:the\\s+)?[^,]{2,40}?):?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.post-content.post-entry"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.page-post h1[itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-prep data.p-yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-prep > :-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-prep > :-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "article.page-post > figure.post-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article.page-post > figure.post-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

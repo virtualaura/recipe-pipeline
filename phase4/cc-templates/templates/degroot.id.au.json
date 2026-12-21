@@ -1,0 +1,60 @@
+{
+ "domain": "degroot.id.au",
+ "version": 1,
+ "notes": "Old WordPress blog, no JSON-LD on 137 of 137 pages. Recipe body is div.storycontent. Raw Textile text in <p> on 101 of 137 pages: an 'h2. Ingredients.' / 'h3. Ingredients' paragraph or h2, '* row' lines split by <br>, 'h3. Stage 1.' group paragraphs (kept as tagged rows), ended by an 'h2. Method.' / 'h3. Method.' paragraph. HTML on the rest: ul > li or bare li after h2 Ingredients, groups as h3 or p > strong ('Rice:'); beef-stew has one <br>-split p after h2 Ingredients. Rows after a Method heading are excluded. h1 is the site name; the post title is div.post > h2. Photo img on 62 of 137; 56 pages print Textile image markup ('!/recipes/images/20.jpg!') as text, no photo. No author, servings or image credit printed on 137 of 137 (meta line is 'posted to <categories> @ <time>'). Category from the meta category links.",
+ "ingredients": {
+  "scope": [
+   "div.storycontent"
+  ],
+  "rows": "div.storycontent > h2:-soup-contains('ngredient') + p:has(> br), div.storycontent > ul > li:not(:is(h2, h3, p:-soup-contains('h2. '), p:-soup-contains('h3. '), p:has(> strong:only-child)):-soup-contains('ethod') ~ ul > li), div.storycontent > li:not(:is(h2, h3, p:-soup-contains('h2. '), p:-soup-contains('h3. '), p:has(> strong:only-child)):-soup-contains('ethod') ~ li), :is(p, h2, h3, h4):-soup-contains('ngredient') ~ p:is(:-soup-contains('* '), :-soup-contains('h3. '), :-soup-contains('h4. ')):not(:-soup-contains('ngredient')):not(:is(h2, h3, p:-soup-contains('h2. '), p:-soup-contains('h3. '), p:has(> strong:only-child)):-soup-contains('ethod') ~ p)",
+  "headings": "div.storycontent > :is(h3, h4):not(:-soup-contains('ngredient')), div.storycontent > p:has(> strong:only-child):not(:-soup-contains('ngredient'))",
+  "split_br": true,
+  "heading_regex": "^\\s*h[34]\\.\\s*(.+?)\\.?\\s*$",
+  "skip": "^\\s*h[234]\\.\\s*(?:Method|Directions|Instructions)\\b",
+  "row_strip": "^\\s*\\*\\s*"
+ },
+ "method": {
+  "css": [
+   "div.storycontent"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post > h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.storycontent img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.storycontent img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.post .meta a[rel~='category']"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "domain": "whatyoueat.ca",
+ "version": 1,
+ "notes": "WordPress, no JSON-LD on 119 of 119 pages. Ingredient card div.wye-recipe-ingredients on 119 of 119. Three row layouts: li.wye-recipe-ingredients__item > p (flat), ul.ingredients-list__list > li.ingredients-list__item or li.ingredients-list-item (nested); in the nested layout a non-ul child of li.wye-recipe-ingredients__item is a group heading. Times and yield in div.wye-recipe-info__block label/amount pairs. Author in div.recipe-info-author on 28 of 119 pages.",
+ "ingredients": {
+  "scope": [
+   "div.wye-recipe-ingredients"
+  ],
+  "rows": "li.wye-recipe-ingredients__item:not(:has(ul)) > *, li.wye-recipe-ingredients__item:not(:has(ul, p, div, span)), li.wye-recipe-ingredients__item ul > li",
+  "headings": "li.wye-recipe-ingredients__item:has(ul) :not(li.wye-recipe-ingredients__item ul, li.wye-recipe-ingredients__item ul *, p *, h3 *, h4 *, h5 *):not(:has(ul))"
+ },
+ "method": {
+  "css": [
+   "div.wye-recipe-special-heading ~ ol",
+   "div.wye-recipe-special-heading ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-info-author"
+   ],
+   "strip": "^\\s*Recipe (?:created )?by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.wye-recipe-info__block:has(> span.wye-recipe-info__label:-soup-contains('Yield')) span.wye-recipe-info__amount"
+   ],
+   "drop": "^[–-]?$"
+  },
+  "prep_time": {
+   "css": [
+    "div.wye-recipe-info__block:has(> span.wye-recipe-info__label:-soup-contains('Preparation')) span.wye-recipe-info__amount"
+   ],
+   "drop": "^[–-]?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.wye-recipe-info__block:has(> span.wye-recipe-info__label:-soup-contains('Cooking')) span.wye-recipe-info__amount"
+   ],
+   "drop": "^[–-]?$"
+  },
+  "additional_time": {
+   "css": [
+    "div.wye-recipe-info__block:has(> span.wye-recipe-info__label:is(:-soup-contains('Refrigeration'), :-soup-contains('Freezing'), :-soup-contains('Resting'), :-soup-contains('Standing'), :-soup-contains('Chilling'))) span.wye-recipe-info__amount"
+   ],
+   "drop": "^[–-]?$"
+  },
+  "image_url": {
+   "css": [
+    "div.wp-block-image.is-style-rounded img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wp-block-image.is-style-rounded img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

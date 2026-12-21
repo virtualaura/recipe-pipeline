@@ -1,0 +1,87 @@
+{
+ "domain": "pamspantry.net",
+ "version": 1,
+ "notes": "WordPress Leeway theme with Zip Recipes card (zlrecipe plugin on 100 of 100 pages). Ingredients are plain li in ul.zrdn-ingredients-list; no zrdn-subtitle on 100 of 100 pages, so group headings are plain rows (FROSTING, CAKE, Add:). Vegan and vegetarian mixer pages put method lines inside the ingredient list and have an empty instructions list. Hero photo is article img.wp-post-image on 92 of 100 pages; 8 of 100 pages have no recipe photo. No yield, prep, cook, total or cuisine element on 100 of 100 pages; servings only as a Yields line in the method on 1 of 100 pages.",
+ "ingredients": {
+  "scope": [
+   "div.zrdn-block-wrap.zrdn-ingredients"
+  ],
+  "rows": "ul.zrdn-ingredients-list > li",
+  "skip": "^\\*?\\s*NOTE:|^\\d+\\.\\s+[A-Z]\\S*(?:\\s+\\S+){2,}[.!]$|^[\"“]",
+  "continuation": "^[^(]*\\)\\s*$",
+  "heading_regex": "^((?:[A-Z][A-Z &'/-]{2,})(?=:?$)|[^:]{2,40}(?=:$)):?$"
+ },
+ "method": {
+  "css": [
+   "div.zrdn-block-wrap.zrdn-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.zrdn-element_author",
+    "span.meta-author a.url.fn.n"
+   ]
+  },
+  "servings": {
+   "css": [
+    "ol.zrdn-instructions-list li:-soup-contains('Yields')"
+   ],
+   "strip": "^.*?Yields\\s+|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "article img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img.wp-post-image[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.zrdn-element_category"
+   ]
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

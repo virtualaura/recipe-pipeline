@@ -1,0 +1,70 @@
+{
+ "domain": "jennycancook.com",
+ "version": 1,
+ "notes": "ZipList (zlrecipe) card on every recipe page; no JSON-LD. Ingredients are li.ingredient in ul#zlrecipe-ingredients-list, group headings div.ingredient-label. Recipe photo is img[itemprop=image] in the card (lazy, real URL in data-lazy-src / noscript); og:image is a site-wide Jenny Jones portrait. Author printed as '- Jenny Jones' at the end of the card summary.",
+ "ingredients": {
+  "scope": [
+   "ul#zlrecipe-ingredients-list"
+  ],
+  "rows": "li.ingredient, div.ingredient-label",
+  "headings": "div.ingredient-label"
+ },
+ "method": {
+  "css": [
+   "ol#zlrecipe-instructions-list"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#zlrecipe-title",
+    "div.recipe-heading-wrap h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "#zlrecipe-summary span.italic"
+   ],
+   "strip": "^[\\s\\-–—]+"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "#zlrecipe-container noscript img[itemprop=image]",
+    "#zlrecipe-container img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "#zlrecipe-container img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "span[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ]
+  }
+ }
+}

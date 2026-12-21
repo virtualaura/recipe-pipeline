@@ -1,0 +1,81 @@
+{
+ "domain": "usarice.com",
+ "version": 1,
+ "notes": "Sitefinity ThinkRice recipe pages, no JSON-LD. Ingredients are li in div.recipe-detail__ingredients span.sf-Long-text; method in div.recipe-detail__directions. Servings and times are li in ul.pattern-blocks with a label prefix. Hero photo img.recipe-detail__thumbnail; related-recipe cards use img.item-list__thumbnail. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-detail__ingredients"
+  ],
+  "rows": "li",
+  "headings": "span.sf-Long-text > p"
+ },
+ "method": {
+  "css": [
+   "div.recipe-detail__directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.detail-title h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-detail__thumbnail"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-detail__thumbnail"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.pattern-blocks li:-soup-contains('Servings')"
+   ],
+   "strip": "^\\s*Servings\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ul.pattern-blocks li:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ul.pattern-blocks li:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "ul.pattern-blocks li:-soup-contains('Total Time')"
+   ],
+   "strip": "^\\s*Total Time\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.recipe-detail__categories li"
+   ],
+   "many": true
+  }
+ }
+}

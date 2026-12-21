@@ -1,0 +1,69 @@
+{
+ "domain": "krusteaz.com",
+ "version": 1,
+ "notes": "Custom WordPress theme (tombras). Ingredients sit in an accordion div[data-simple-accordion] whose button reads 'Ingredients'; each row is div.flex-row with an amount span and a name span; group headings are rows whose name span is empty. Directions are a second accordion. PREP / COOK / TOTAL TIME / SERVINGS boxes are div.text-xs labels followed by a value div. Main photo is img.relative.filter.drop-shadow. A 'Recipe by:' box (name span plus social handle) appears on 52 of 278 pages; the rest print no author. No photo credit marker ('Photo') on 278 of 278 pages. No COOK box on 278 of 278; SERVINGS missing on 23 of 278. 2 listing pages (/recipes/christmas/ type) have no accordion.",
+ "ingredients": {
+  "scope": [
+   "div[data-simple-accordion]:has(> button:-soup-contains('Ingredients'))"
+  ],
+  "rows": "div.flex-row:has(> span + span:not(:empty))",
+  "headings": "div.flex-row:has(> span + span:empty)"
+ },
+ "method": {
+  "css": [
+   "div[data-simple-accordion]:has(> button:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "#recipe-content h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "#recipe-content img.relative.filter.drop-shadow"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "#recipe-content img.relative.filter.drop-shadow"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div:has(> div.text-xs:-soup-contains('Recipe by')) > div > span.text-lg:first-child"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div:has(> div.text-xs:-soup-contains('SERVINGS')) > div.text-xs + div"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div:has(> div.text-xs:-soup-contains('PREP')) > div.text-xs + div"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div:has(> div.text-xs:-soup-contains('COOK')) > div.text-xs + div"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div:has(> div.text-xs:-soup-contains('TOTAL')) > div.text-xs + div"
+   ]
+  }
+ }
+}

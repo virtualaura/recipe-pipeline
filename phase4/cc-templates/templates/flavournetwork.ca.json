@@ -1,0 +1,78 @@
+{
+ "domain": "flavournetwork.ca",
+ "version": 2,
+ "notes": "Next.js Corus layout on all 771 pages: ingredients in div.recipe-ingredients as div.subrecipe blocks with h3.subrecipe-title group headings (on about 412 of 771 pages), each row a --quantity div followed by a --name div. Featured photo in figure.article-featured-image-wrapper (missing on 7 of 771 pages); its figcaption holds the credit when filled (e.g. 'Getty Images'). Author in div.author-byline. Prep/cook/yield in div.recipe-details-item; no Total Time on 769 of 771 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "div.subrecipe-ingredients--name",
+  "prefix": "div.subrecipe-ingredients--quantity",
+  "headings": "h3.subrecipe-title",
+  "skip_groups": "^\\s*(Tools|Equipment)\\b"
+ },
+ "method": {
+  "css": [
+   "div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.author-byline a",
+    "div.author-byline"
+   ],
+   "strip": "^\\s*by\\s+"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details-item:has(> div.recipe-details-item-title:-soup-contains('Yield')) div.recipe-details-item-value"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-details-item:has(> div.recipe-details-item-title:-soup-contains('Prep')) div.recipe-details-item-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-details-item:has(> div.recipe-details-item-title:-soup-contains('Cook')) div.recipe-details-item-value"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-details-item:has(> div.recipe-details-item-title:-soup-contains('Total')) div.recipe-details-item-value"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "figure.article-featured-image-wrapper img",
+    "meta[property=\"og:image\"]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.article-featured-image-wrapper img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "figure.article-featured-image-wrapper figcaption"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.article-category"
+   ]
+  }
+ }
+}

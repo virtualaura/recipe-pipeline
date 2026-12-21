@@ -1,0 +1,56 @@
+{
+ "domain": "brooklyndelhi.com",
+ "version": 1,
+ "notes": "Shopify blog (Brooklyn Delhi). Every page (424 of 424 by count) has div.article-ingredients: a first-child <p><strong>Ingredients</strong></p> label, then one <p> per ingredient; extra groups are <p><strong>Name</strong></p> (dumplings page). One page (thumbprint cookies) holds all rows in one <p> split by <br>. Method sits in the div after the ingredients. No JSON-LD; no visible author or photo credit on 422 of 424 pages ('Recipe by' and 'Photo by' on 2 pages each, outside the article body). Servings 'Serves N' in the article body on 77 of 149 tried pages; no times.",
+ "ingredients": {
+  "scope": [
+   "div.article-ingredients"
+  ],
+  "rows": "p:not(:has(> strong:only-child)), li",
+  "headings": "p:has(> strong:only-child):not(:first-child)",
+  "skip": "^\\s*Ingredients:?\\s*$",
+  "heading_regex": "^([A-Z][A-Za-z ]{1,40}):\\s*$",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.article-ingredients ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-template__title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.article-template__content p:-soup-contains-own('Serves')",
+    "div.article-template__content :-soup-contains-own('Serves')"
+   ],
+   "drop": "^.{40,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.article-template__heros-adapt img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article-template__heros-adapt img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

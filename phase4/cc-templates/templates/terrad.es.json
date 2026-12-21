@@ -1,0 +1,67 @@
+{
+ "domain": "terrad.es",
+ "version": 1,
+ "notes": "WordPress posts without a recipe plugin. div.entry-content holds h2 section headings followed by p blocks with one line per <br>. Ingredients run from the first h2 containing 'Ingrediente' to the first h2 containing 'Elabora'/'Preparaci'; sub-group h2s ('Para las setas...') sit between. Header p holds 'Requiere <time>' and 'para <strong>N personas</strong>'. Author printed as 'Publicado por <strong>...</strong>'. Recipe photo is an img.wp-image-* after the method; the img.u-photo is a 30px logo.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "h2:-soup-contains('Ingrediente') ~ p:not(h2:is(:-soup-contains('Elabora'), :-soup-contains('Preparaci'), :-soup-contains('mo prepar'), :-soup-contains('Procedimiento'), :-soup-contains('Modo de')) ~ p), h2:-soup-contains('Ingrediente') ~ ul:not(h2:is(:-soup-contains('Elabora'), :-soup-contains('Preparaci'), :-soup-contains('mo prepar'), :-soup-contains('Procedimiento'), :-soup-contains('Modo de')) ~ ul) > li",
+  "headings": "h2:is(:-soup-contains('Ingrediente'), h2:-soup-contains('Ingrediente') ~ h2):not(h2:is(:-soup-contains('Elabora'), :-soup-contains('Preparaci'), :-soup-contains('mo prepar'), :-soup-contains('Procedimiento'), :-soup-contains('Modo de')) ~ h2):not(:-soup-contains('Elabora'), :-soup-contains('Preparaci'), :-soup-contains('mo prepar'), :-soup-contains('Procedimiento'), :-soup-contains('Modo de'))",
+  "split_br": true,
+  "row_strip": "^[\\s·•\\-–]+"
+ },
+ "method": {
+  "css": [
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "div.entry-content h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.entry-content span:-soup-contains('Publicado por') > strong"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:has(time.dt-duration):-soup-contains('para ')"
+   ],
+   "strip": "^.*?\\bpara\\s+|\\s*\\.\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content time.dt-duration"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']:not([src*='logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']:not([src*='logo'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.categories-links a"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

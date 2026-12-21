@@ -1,0 +1,66 @@
+{
+ "domain": "grubgalore.com",
+ "version": 1,
+ "notes": "Bricks theme, no recipe plugin on 70 of 73 pages. Recipe card is div.brxe-container.grid--2: first child holds h3 Ingredients and ul li rows, with p headings (FILLING:, GYOZA:) on some pages; second child holds the method li steps. Serves/Prep/Cook in div.recipe-meta-div blocks. Hero photo in figure.fr-hero-delta__image. Author in the profile card. 14 of 73 recipe pages have an empty ingredient box in the saved HTML (no li, no recipeIngredient); spanish-pink-cava has no recipe layout. No photo credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.brxe-container.grid--2 > div:first-child"
+  ],
+  "rows": "li",
+  "headings": "p:not(:has(li))"
+ },
+ "method": {
+  "css": [
+   "div.brxe-container.grid--2 > div:nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "strong.fr-profile-card-alpha__name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-meta-div:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*:?\\s*(?:Serves\\s+)?"
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-meta-div:-soup-contains('Prep Time')"
+   ],
+   "strip": "^\\s*Prep Time\\s*:?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-meta-div:-soup-contains('Cook Time')"
+   ],
+   "strip": "^\\s*Cook Time\\s*:?\\s*"
+  },
+  "image_url": {
+   "css": [
+    "figure.fr-hero-delta__image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.fr-hero-delta__image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

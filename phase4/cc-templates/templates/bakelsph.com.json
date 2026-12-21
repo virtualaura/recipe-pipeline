@@ -1,0 +1,57 @@
+{
+ "domain": "bakelsph.com",
+ "version": 1,
+ "notes": "Bakels Philippines WordPress recipe pages, no JSON-LD. Ingredients are an accordion tab div#tab-ingredients_1 holding div.row-group blocks; each block opens with span.group-label 'Group X', a header row (Ingredient / KG / %), then name in div.col-lg-6 with KG and % in div.col-lg-3 cells, closed by a 'Total Weight' row. Method is a second tab 'How to do it:'. Photo is img.wp-post-image in div.overview-item; pages without a photo show a BAKELS-HAT placeholder only in related items. No author, servings or times printed.",
+ "ingredients": {
+  "scope": [
+   "div[id^='tab-ingredients']"
+  ],
+  "rows": "div.row-group > div:is(.col-lg-6, .col-lg-8, .col-lg-9)",
+  "headings": "div.row-group span.group-label",
+  "skip": "^\\s*Ingredient\\s*$"
+ },
+ "method": {
+  "css": [
+   "div[id^='tab-']:not([id^='tab-ingredients'])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.recipes h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.overview-item img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.overview-item img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe-term-section a[href*='/recipe-category/']"
+   ],
+   "many": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

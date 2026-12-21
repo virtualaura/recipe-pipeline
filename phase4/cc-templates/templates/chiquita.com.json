@@ -1,0 +1,51 @@
+{
+ "domain": "chiquita.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no recipe plugin. The ingredient list is printed up to 4 times (mobile and desktop boards, each with Metric and Imperial tabs) plus a print copy; scope takes the desktop Imperial tab, mobile as fallback. Group headings come in three forms: li with .c-ingredients-list__title (acai bowl), li with strong (yule log), plain row ending ':' (cupcakes). Servings from the print table, since the visible board title often lacks the number. No author and no image credit on 246 of 246 pages; og:image on 246 of 246. 4 of 250 sampled pages are non-recipe pages with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.row:not(.d-lg-none) > div > div.c-ingredients-board div.JS--recipe-tab-content:not(.c-ingredients-tabs__metric)",
+   "div.d-lg-none div.c-ingredients-board div.JS--recipe-tab-content:not(.c-ingredients-tabs__metric)"
+  ],
+  "rows": "li.c-ingredients-list__item:not(:has(.c-ingredients-list__title, strong))",
+  "headings": ".c-ingredients-list__title, li.c-ingredients-list__item strong",
+  "heading_regex": "^((?:For|To)\\s[^\\d]{2,40}?|[^\\d:]{2,40}(?=:))\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.c-steps-cooking"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.c-banner-block__title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.JS--pdf-recipe-table :-soup-contains-own('servings')"
+   ],
+   "strip": "^Ingredients for\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.c-banner-block__time"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

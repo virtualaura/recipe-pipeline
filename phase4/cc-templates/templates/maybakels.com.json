@@ -1,0 +1,54 @@
+{
+ "domain": "maybakels.com",
+ "version": 1,
+ "notes": "Bakels Malaysia, no JSON-LD on 86 of 86 pages. 54 HTML recipe pages under /recipes/, 24 /recipes/*/pdf/ pages (20 give rows, 4 give none; the HTML pages of those 4 give rows), 8 of 8 /products/ pages have no ingredient block and give no rows. Ingredients are an accordion table in div#tab-ingredients_1: span.group-label headings (Group A, Group 1, Group Topping), name in div.col-8.text-xs-left, KG weight in a sibling column, 'Ingredient' header cell excluded. 'Yield:' appears in the method on 2 of 86 pages. No author text on the 2 recipe pages probed and no rel/name author markers on 86 of 86 pages.",
+ "ingredients": {
+  "scope": [
+   "div[id^='tab-ingredients']"
+  ],
+  "rows": "div.row-group > div.col-8.text-xs-left:not(:has(span.ingredient-label))",
+  "headings": "span.group-label"
+ },
+ "method": {
+  "css": [
+   "div[id^='tab-method']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article.type-recipes h1"
+   ],
+   "strip": "\\u200b"
+  },
+  "image_url": {
+   "css": [
+    "div.overview-item img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.overview-item img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[id^='tab-method'] p:-soup-contains('Yield:')"
+   ],
+   "strip": "^\\s*Yield:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

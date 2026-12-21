@@ -1,0 +1,83 @@
+{
+ "domain": "knowmsg.com",
+ "version": 1,
+ "notes": "WordPress theme whyusemsg, 63 saved pages, all recipe pages. Ingredients are ul > li inside div.recipe-howto within div.two-column-recipe; 22 of 63 pages split into div.recipe-howto.sub-recipe blocks, each titled by h2.sub-recipe-title (group heading). One page (umami-bomb-sliders) lists finishing ingredients as one prose paragraph in div.additional-recipe-content titled 'To finish the sliders'; 19 other pages use that block for notes only. Author in p.recipe-author on 39 of 63 pages, otherwise a 'By ...' first paragraph in div.lower-intro on some pages; the rest show no author. Servings, prep and cook time are p.servings / p.prep-time / p.cook-time in div.upper-intro. Recipe photo is img.full-width in div.header-hero on 63 of 63; og:image is the site logo. No image credit, cuisine or category shown.",
+ "ingredients": {
+  "scope": [
+   "div.two-column-recipe"
+  ],
+  "rows": "div.recipe-howto ul > li, div.additional-recipe-content:has(> h2:-soup-contains('To finish')) > p:not(:empty)",
+  "headings": "div.sub-recipe h2, div.additional-recipe-content:has(> h2:-soup-contains('To finish')) > h2"
+ },
+ "method": {
+  "css": [
+   "div.two-column-recipe div.recipe-howto ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.heading-decorated",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "p.recipe-author",
+    "div.lower-intro > p:first-child:-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s+",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.header-hero img.full-width"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.header-hero img.full-width"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.upper-intro p.servings"
+   ],
+   "strip": "^\\s*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.upper-intro p.prep-time"
+   ],
+   "strip": "^\\s*Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.upper-intro p.cook-time"
+   ],
+   "strip": "^\\s*Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.upper-intro p.total-time"
+   ],
+   "strip": "^\\s*Total Time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

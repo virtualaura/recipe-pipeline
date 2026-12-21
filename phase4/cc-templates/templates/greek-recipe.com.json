@@ -1,0 +1,72 @@
+{
+ "domain": "greek-recipe.com",
+ "version": 1,
+ "notes": "Static site, 591 pages, all /recipes/*.html. Ingredients are li.ingredient-item in ul.ingredients-list inside the first section of div.recipe-main-content (582 of 591 pages); 9 pages (Demo pages such as cretan-rusk-with-oregano-and-cheese) have an empty Ingredients section and give no rows. No group headings found. Hero image img.recipe-hero-image; 173 of 591 pages use the placeholder /assets/images/no-image.png, treated as no photo. Sidebar div.sidebar-info-item holds Category, Difficulty, Serves, Season, Rating. Author appears only in JSON-LD/head (no byline on 2 of 2 inspected pages); no image credit; no times or cuisine in the sidebar.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-main-content ul.ingredients-list"
+  ],
+  "rows": "li.ingredient-item"
+ },
+ "method": {
+  "css": [
+   "div.recipe-main-content section:has(> h2:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-header h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.recipe-hero-image:not([src*='no-image'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.recipe-hero-image:not([src*='no-image'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.sidebar-info-item:-soup-contains('Serves') > span:last-child"
+   ],
+   "strip": "^\\W+"
+  },
+  "recipe_category": {
+   "css": [
+    "div.sidebar-info-item:-soup-contains('Category') > *:last-child"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

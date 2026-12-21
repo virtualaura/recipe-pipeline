@@ -1,0 +1,89 @@
+{
+ "domain": "arrozsos.es",
+ "version": 1,
+ "notes": "WordPress with herbagp recipe blocks. Recipe pages are article.recipes with header.recipe-layout; rows are li.form-check labels in div.recipe-ingredients. Group headings are ordinary rows ending in a colon (feijoada: 'Para el arroz:'). Meta list ul.gb-element-9be85bfd is positional and icon-labelled: li 1 'prep - cook min.', li 2 total, li 4 servings, last li cuisine; prep+cook equals total on 6 of 6 probed pages. Category listings have no article.recipes and give no rows.",
+ "ingredients": {
+  "scope": [
+   "article.recipes div.recipe-ingredients"
+  ],
+  "rows": "li.form-check label",
+  "heading_regex": "^(.{3,80}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.recipes li[id^='paso']"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.recipe-layout h1.recipe-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.recipe-layout img.attachment-medium_large.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "header.recipe-layout img.attachment-medium_large.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "header.recipe-layout div.wp-block-herbagp-blocks-recipe-writer-small"
+   ],
+   "strip": "^Por\\s+"
+  },
+  "servings": {
+   "css": [
+    "ul.gb-element-9be85bfd > li:-soup-contains('pers.')"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.gb-element-9be85bfd > li:nth-child(1)"
+   ],
+   "strip": "\\s*-\\s*\\d+"
+  },
+  "cook_time": {
+   "css": [
+    "ul.gb-element-9be85bfd > li:nth-child(1)"
+   ],
+   "strip": "^\\d+\\s*-\\s*"
+  },
+  "total_time": {
+   "css": [
+    "ul.gb-element-9be85bfd > li:nth-child(2)"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ul.gb-element-9be85bfd > li:last-child"
+   ],
+   "drop": "^\\d+$|cal/raci"
+  },
+  "recipe_category": {
+   "css": [
+    "div.yoast-breadcrumbs a[href*='/recetas/']:not([href$='/recetas/'])"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

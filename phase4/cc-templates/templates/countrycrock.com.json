@@ -1,0 +1,76 @@
+{
+ "domain": "countrycrock.com",
+ "version": 1,
+ "notes": "Upfield Sitecore recipe pages, no JSON-LD. Ingredients in div.recipe-ingredient-list (li rows, h5 group headings); method in div[class*=instruction]; summary list carries prep, cook, ready-in and portions; header image alt 'recipe image ...'.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-detail-ingredients div.recipe-ingredient-list"
+  ],
+  "rows": "li",
+  "headings": "h5"
+ },
+ "method": {
+  "css": [
+   "div#instructions",
+   "[class*=instruction]"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.field-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-header-background img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-header-background img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "p.field-introduction:not(.mobile-desc):-soup-contains('Recipe by')",
+    "div.recipe-detail-tip:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+|\\s*(?:@|\\.\\s|\\n).*$",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-short-summary-list span.field-servings"
+   ],
+   "strip": "^(?:Portions\\s*)+"
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-short-summary-list span.field-preparationtime"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-short-summary-list span.field-cooktime"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "ul.recipe-short-summary-list span.field-readyin"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "domain": "blackpudding.club",
+ "version": 1,
+ "notes": "Elementor + JetEngine site, no JSON-LD. Ingredients in div.jet-listing-dynamic-field__content holding ul (with h4 group headings on some pages); method in the dynamic field holding ol. Meta columns div.elementor-inner-column with h3 labels: Recipe by, Source, Serves, Prep Time, Difficulty. h1 is 'Name | Author'. /recipes/ is a listing page.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-057f207 div.jet-listing-dynamic-field__content"
+  ],
+  "rows": "li, p:not(li p)",
+  "headings": "h4, h3, h5",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.jet-listing-dynamic-field__content:has(ol)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ],
+   "strip": "\\s*\\|.*$"
+  },
+  "author_name": {
+   "css": [
+    "div.elementor-inner-column:has(h3:-soup-contains('Recipe by')) :is(a, p, span, div.jet-listing-dynamic-field__content, div.jet-listing-dynamic-link)"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.elementor-inner-column:has(h3:-soup-contains('Serves')) div.jet-listing-dynamic-field__content"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-inner-column:has(h3:-soup-contains('Prep Time')) div.jet-listing-dynamic-field__content"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.elementor-inner-column:has(h3:-soup-contains('Source')) :is(a, p, div.jet-listing-dynamic-field__content)"
+   ],
+   "strip": "\\s*\\|.*$",
+   "drop": "^(?:Chef\\s*/\\s*Writer|)$",
+   "many": true
+  },
+  "image_url": {
+   "css": [
+    "img.elementor-animation-grow.attachment-medium_large"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.elementor-animation-grow.attachment-medium_large"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

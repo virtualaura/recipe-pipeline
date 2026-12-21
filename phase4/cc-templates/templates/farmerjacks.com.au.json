@@ -1,0 +1,72 @@
+{
+ "domain": "farmerjacks.com.au",
+ "version": 1,
+ "notes": "Divi theme. Ingredients sit in a div.et_pb_text_inner whose h3 reads Ingredients, as ul/li, as p with bullet lines split at br, or as a WPRM ul.wprm-recipe-ingredients block; method in the sibling text module headed Method. Recipe photo is the one img inside article. No author, servings or times printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.et_pb_text_inner:has(> h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, p:not(:has(> strong:only-child))",
+  "headings": "div.wprm-recipe-group-name, h4, p > strong:only-child",
+  "split_br": true,
+  "row_strip": "^\\s*[•·\\-\\*–]\\s*"
+ },
+ "method": {
+  "css": [
+   "div.et_pb_text_inner:has(> h3:is(:-soup-contains('Method'), :-soup-contains('Instructions'), :-soup-contains('Directions')))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.post-meta a[rel~='category']"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.et_pb_text_inner > :-soup-contains('Serves:')"
+   ],
+   "strip": "(?s)^.*?Serves:\\s*|\\s*Prep\\s*time.*$|\\s*Cook(?:ing)?\\s*time.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.et_pb_text_inner > :-soup-contains('Prep time:')"
+   ],
+   "strip": "(?s)^.*?Prep\\s*time:\\s*|\\s*Cook(?:ing)?\\s*time.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.et_pb_text_inner > :-soup-contains('time:'):is(:-soup-contains('Cooking time:'), :-soup-contains('Cook time:'))"
+   ],
+   "strip": "(?s)^.*?Cook(?:ing)?\\s*time:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

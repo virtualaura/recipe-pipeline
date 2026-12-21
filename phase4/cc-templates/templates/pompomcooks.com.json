@@ -1,0 +1,83 @@
+{
+ "domain": "pompomcooks.com",
+ "version": 1,
+ "notes": "WordPress (Felt theme) with WPZOOM recipe card block. Ingredients in div.recipe-card-ingredients ul.ingredients-list li.ingredient-item; group headings are li.ingredient-item-group (strong.ingredient-item-group-title). Method in ul.directions-list. Details in div.detail-item-0/1/2 (Servings / Prep time / Cooking time). Author shown as 'by pompom1993' in span.byline. Hero photo img.wp-post-image in div.entry-thumbnail; no photo credit shown (figcaption empty on 3 of 3 probed pages).",
+ "ingredients": {
+  "scope": [
+   "div.recipe-card-ingredients"
+  ],
+  "rows": "li.ingredient-item:not(.ingredient-item-group)",
+  "headings": "li.ingredient-item-group"
+ },
+ "method": {
+  "css": [
+   "div.recipe-card-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h2.recipe-card-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.author.vcard",
+    "span.byline span.author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Servings'))"
+   ],
+   "strip": "^Servings\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Prep'))"
+   ],
+   "strip": "^Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Cooking'))"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.detail-item:has(span.detail-item-label:-soup-contains('Total'))"
+   ],
+   "strip": "^Total time\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:src"
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-thumbnail img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.recipe-card-course"
+   ],
+   "strip": "^Course:\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.recipe-card-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

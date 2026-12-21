@@ -1,0 +1,56 @@
+{
+ "domain": "charles-saunders.com",
+ "version": 1,
+ "notes": "Elementor WordPress, no JSON-LD on 80 of 80 pages. Recipe body is widget div.elementor-element-ec5ad66: headings (h2/p strong) then ul ingredient lists, then a Method heading and ol (one page uses ul for the method, dropped by skip_groups). Hero photo in div.elementor-element-5f1248c2 on 80 of 80. No author byline or photo credit on 80 of 80 pages. Yield printed as Serves/Makes/portion on 55 of 80.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-ec5ad66 div.elementor-widget-container"
+  ],
+  "rows": "ul > li",
+  "headings": ":is(h2, h3, h4, h5, p:has(> strong), p:has(> b)):has(+ ul)",
+  "skip_groups": "(?i)^\\W*(method|instructions|directions)"
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-ec5ad66 div.elementor-widget-container ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.elementor-heading-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-5f1248c2 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-5f1248c2 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-ec5ad66 :is(h2, h3, p):-soup-contains('erves')",
+    "div.elementor-element-ec5ad66 :is(h2, h3, p):-soup-contains('ERVES')",
+    "div.elementor-element-ec5ad66 :is(h2, h3, p):-soup-contains('Makes')",
+    "div.elementor-element-ec5ad66 :is(h2, h3, p):-soup-contains('portion'):not(:has(+ ol))"
+   ],
+   "strip": "^.*?(?=(?i:serves|makes|\\d+\\s+portion))"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

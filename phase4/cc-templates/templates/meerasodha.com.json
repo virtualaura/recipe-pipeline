@@ -1,0 +1,70 @@
+{
+ "domain": "meerasodha.com",
+ "version": 2,
+ "notes": "WordPress blog, no recipe plugin, no JSON-LD (16 saved pages). Ingredients sit in div.entry-content either as ul > li (ul.recipe-ingredients on newer posts) or as one p split by br that follows a p with strong 'Ingredients:' (turkey curry, gujarat part 2). Sub-lists are introduced by a short p directly before the ul ('To serve:'). No visible author, no image credit on sampled pages. Photos are inline content images on an old IP host; spring-subji has no photo.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": "ul > li, p:has(> strong:-soup-contains('Ingredients')) + p:has(> br)",
+  "headings": "p:has(+ ul):not(:-soup-contains('Serves')):not(:-soup-contains('Enough for')):not(:-soup-contains('To make a'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ul ~ p, div.entry-content > p:has(> strong:-soup-contains('Ingredients')) + p:has(> br) ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:has(> strong:-soup-contains('Yields'))",
+    "div.entry-content p:-soup-contains('Yields:')",
+    "div.entry-content p:-soup-contains('Serves')",
+    "div.entry-content p:-soup-contains('Enough for')"
+   ],
+   "strip": "^\\s*(Yields:|Serves|Enough for)\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content > p:-soup-contains('recipe from my book') a:last-of-type"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content > p:-soup-contains('recipe from my book') a:last-of-type"
+   ],
+   "absent_if_unmatched": true
+  }
+ }
+}

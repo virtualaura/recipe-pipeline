@@ -1,0 +1,68 @@
+{
+ "domain": "virginiaseafood.org",
+ "version": 1,
+ "notes": "WordPress custom theme, no JSON-LD (0 of 51). Ingredients in div.recipe-ingredients as li rows; some pages use p lines (chesapeake-ray-quick-preparations). No group headings found in 51 pages. Method in div.recipe-instructions (missing on 1 of 51). h1 is truncated on long titles, so og:title is read first. Photo in div.recipe-img-wrapper on 20 of 51; none on the other 31. No author byline on any of 51 pages. Servings 'Yield/Servings:' on 43 of 51. Recipe source sidebox on 22 of 51.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "li, p",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']",
+    "h1.recipe-title"
+   ],
+   "take": "content",
+   "strip": "\\s+Recipe\\s+[–-]\\s+Virginia Seafood$|\\s+[–-]\\s+Virginia Seafood$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-details p.recipe-sidebox-line:-soup-contains('Servings')"
+   ],
+   "strip": "^Yield/Servings:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-img-wrapper img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-img-wrapper img.wp-post-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-source p"
+   ],
+   "many": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.list-recipe-cats li"
+   ],
+   "strip": "^More in\\s+",
+   "many": true
+  }
+ }
+}

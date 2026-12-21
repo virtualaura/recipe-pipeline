@@ -1,0 +1,84 @@
+{
+ "domain": "cookingwithstevia.com",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 85 pages. Recipe card: div.con_o_main blocks; the block under h3 'Ingredients' holds div.sidebar-container with one p split by br, or p/li rows. On some pages the site swapped the two blocks (method ol under 'Ingredients', ingredient p under 'Instructions'); the scope falls back to div.recipe__instructions-content when div.sidebar-container holds an ol. Method in div.recipe__instructions-content. Title h1.recipe_head (first; a second one reads 'Try These Recipes'). Recipe photo is a CSS background on div.recipe__featured, same file as og:image. Times and servings in div.overview li (span value, b label), often N/A. Category in p.cat_side. No byline on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.sidebar-container:not(:has(ol))",
+   "div.recipe__instructions-content:not(:has(ol))"
+  ],
+  "rows": "p, li",
+  "headings": "p:not(:has(br)):has(> :is(i, b, strong, em):only-child)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.recipe__instructions-content:has(ol)",
+   "div.sidebar-container:has(ol)",
+   "div.recipe__instructions-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.hd_bar:has(p.cat_side) h1.recipe_head",
+    "div.x-main h1.recipe_head"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "html:has(div.recipe__featured[style*='background-image']) meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.overview li:has(b:-soup-contains('Servings')) > span"
+   ],
+   "drop": "^(?:N/?A|0|-+)?$"
+  },
+  "prep_time": {
+   "css": [
+    "div.overview li:has(b:-soup-contains('Prep')) > span"
+   ],
+   "drop": "^(?:N/?A|0|-+)?$"
+  },
+  "cook_time": {
+   "css": [
+    "div.overview li:has(b:-soup-contains('Cooking')) > span"
+   ],
+   "drop": "^(?:N/?A|0|-+)?$"
+  },
+  "additional_time": {
+   "css": [
+    "div.overview li:has(b:-soup-contains('Other')) > span"
+   ],
+   "drop": "^(?:N/?A|0|-+)?$"
+  },
+  "total_time": {
+   "css": [
+    "div.overview li:has(b:-soup-contains('Total')) > span"
+   ],
+   "drop": "^(?:N/?A|0|-+)?$"
+  },
+  "recipe_category": {
+   "css": [
+    "p.cat_side"
+   ],
+   "strip": "^Category\\s*|\\s*,\\s*$"
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

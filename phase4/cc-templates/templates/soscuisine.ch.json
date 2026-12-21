@@ -1,0 +1,69 @@
+{
+ "domain": "soscuisine.ch",
+ "version": 1,
+ "notes": "Ingredients are tr.ingredientRow in the div#recipe table; quantities are JS-filled and show as ??? in saved HTML, so rows keep the ingredient name cell only. Main photo is img[data-src] under div#recipe-image; related-recipe photos sit in div#recipe-may-like. Servings selector is JS-filled ('...'); servings from JSON-LD recipeYield. No visible author byline on sampled pages (SOSCuisine is JSON-LD only). Preparation and Cooking times share one div in div#recipe-details.",
+ "ingredients": {
+  "scope": [
+   "div#recipe table.table-bordered"
+  ],
+  "rows": "tr.ingredientRow td:nth-of-type(2)"
+ },
+ "method": {
+  "css": [
+   "div#recipe ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-title h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-image img[data-src*='/images/recettes/']",
+    "meta[property='og:image'][content*='/images/recettes/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-image img[data-src*='/images/recettes/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ld:recipeYield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe-details div:-soup-contains('Preparation'):not(:has(div:-soup-contains('Preparation')))"
+   ],
+   "strip": "^.*?Preparation\\s*:\\s*|\\s*Cooking\\s*:.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe-details div:-soup-contains('Cooking'):not(:has(div:-soup-contains('Cooking')))"
+   ],
+   "strip": "^.*?Cooking\\s*:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div#recipe-tags a"
+   ],
+   "many": true
+  }
+ }
+}

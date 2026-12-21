@@ -1,0 +1,53 @@
+{
+ "domain": "oregonblueberry.com",
+ "version": 1,
+ "notes": "Hand-built static HTML, no JSON-LD (0 of 322 pages). Recipe pages carry article#bloglistslider (315 of 322); 7 listing/index pages (frozen.html, index.html, element-shortcodes.html) lack it and give no rows. Ingredient and method li share list classes (listoption2/listoption3, or unclassed ul), so method groups are dropped by heading (skip_groups) and unheaded method steps by an imperative-sentence skip regex. Some li hold several lines split by br (tomcollins.html). Author printed as 'Recipe by ...' on 4 of 146 tried pages; other authors sit in a bare p with no marker (mojito.html) and are not captured. No image credit on any tried page.",
+ "ingredients": {
+  "scope": [
+   "article#bloglistslider"
+  ],
+  "rows": "li:not(:has(li))",
+  "headings": "h3.recipedetailtitle, h4.recipedetailtitle, span.recipedetailtitle",
+  "skip_groups": "(?i)instruction|direction|method|preparation|notes?\\b|tips?\\b",
+  "split_br": true,
+  "heading_regex": "^(.{3,40}?)\\s+Ingredients:?$",
+  "skip": "^(?=.{30,})(?:Preheat|In (?:a|an|the|another|medium|large|small)|Add|Bake|Lay|Unroll|Once|Allow|Place|Combine|Mix|Stir|Heat|Remove|Whisk|Pour|Beat|Serve|Garnish|Cook|Bring|Transfer|Let|Spread|Fill|Blend|Cut|Using|Wet|Soften|Fold|Melt|Grease|Line|Arrange|Layer|Repeat|Chill|Refrigerate|Freeze|Simmer|Reduce|Toss|Cover|Divide|Sprinkle|Drizzle|Strain|Store|Enjoy|Top|Dip|Roll|Shake|Muddle|Puree|Pulse|Process|Spoon|Scoop|Microwave|Grill|Brush|Season|Slice|Wash|Rinse)\\b.*[.!)]\\s*$"
+ },
+ "method": {
+  "css": [
+   "article#bloglistslider"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "article#bloglistslider h2",
+    "article#bloglistslider strong"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "article#bloglistslider :is(p,li,span,strong,em,h4):-soup-contains('Recipe by'):not(:has(p,li,div))"
+   ],
+   "strip": "^.*?Recipe by\\s+|,.*$"
+  },
+  "servings": {
+   "css": [
+    "article#bloglistslider :is(p,li,em,span,strong):-soup-contains('servings (yield)'):not(:has(p,li))",
+    "article#bloglistslider :is(p,li,em,span,strong):-soup-contains('Serves'):not(:has(p,li))"
+   ],
+   "strip": "^.*?(?:\\(yield\\)\\s*:|Serves)\\s*"
+  },
+  "image_url": {
+   "css": [
+    "ul.slides img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

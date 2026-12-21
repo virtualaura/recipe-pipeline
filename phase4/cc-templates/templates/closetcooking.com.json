@@ -1,0 +1,73 @@
+{
+ "domain": "closetcooking.com",
+ "version": 1,
+ "notes": "Genesis theme with a hand-coded microdata card div.recipe inside div.recipe_post (1316 of 1317 pages; 2008/01/oatmeal.html has none). Rows are li[itemprop=recipeIngredient] in ul.ingredients. Some posts carry several cards (poutine-with-mushroom-gravy: 3 cards); each later card's itemprop=name is the group heading. No visible author on sampled pages (meta author 'kevin' only); no image credit. Servings, prep, cook and total time are labelled spans in the card.",
+ "ingredients": {
+  "scope": [
+   "div.recipe_post",
+   "div.entry-content"
+  ],
+  "rows": "div.recipe ul.ingredients li",
+  "headings": "div.recipe ~ div.recipe [itemprop=name]"
+ },
+ "method": {
+  "css": [
+   "div.recipe .instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "div.recipe [itemprop=name]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe [itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe :has(> [itemprop=prepTime])"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe :has(> [itemprop=cookTime]):-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.recipe :has(> [itemprop=totalTime])"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.recipe img[itemprop=image]",
+    "div.story img.photo",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe img[itemprop=image]",
+    "div.story img.photo"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

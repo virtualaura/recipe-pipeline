@@ -1,0 +1,72 @@
+{
+ "domain": "dubreton.com",
+ "version": 1,
+ "notes": "Drupal site, en-us / en-ca / fr pages; 75 of 75 saved pages have article.recipe-body--left (ingredients), section.recipe-header (title, times, servings) and a styles/fullscreen hero image. Ingredient rows are li inside div.layout-wysiwyg; group headings are p > strong paragraphs (Salad, Vinaigrette). No visible author byline, no photo credit (author only in JSON-LD). Related-recipe teasers repeat span.recipe-time/portion, so header-scoped selectors are used.",
+ "ingredients": {
+  "scope": [
+   "article.recipe-body--left div.layout-wysiwyg",
+   "article.recipe-body--left"
+  ],
+  "rows": "li, p:not(:has(strong, b, u))",
+  "headings": "p:has(strong, b, u), h3, h4"
+ },
+ "method": {
+  "css": [
+   "article.recipe-body--right"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-header h1",
+    "meta[property='og:title']"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.recipe-header span.recipe-portion"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "section.recipe-header span.recipe-time"
+   ],
+   "strip": "\\s*\\+.*$"
+  },
+  "cook_time": {
+   "css": [
+    "section.recipe-header span.recipe-time"
+   ],
+   "strip": "^.*?\\+\\s*"
+  },
+  "image_url": {
+   "css": [
+    "img[data-src*='/styles/fullscreen/']",
+    "img[src*='/styles/fullscreen/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img[data-src*='/styles/fullscreen/']",
+    "img[src*='/styles/fullscreen/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  }
+ }
+}

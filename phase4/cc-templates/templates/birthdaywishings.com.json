@@ -1,0 +1,85 @@
+{
+ "domain": "birthdaywishings.com",
+ "version": 1,
+ "notes": "WordPress Bimber theme, no JSON-LD on 163 of 163 pages. Recipe body in div.entry-content: h2 title, intro p, one wp-image photo, an 'Ingredients For X' heading (h4 or p strong), a ul of ingredients, then a 'How To Prepare X' heading and an ol of steps. Times and servings are prose ('It takes 15 minutes to prepare, 35 minutes to cook & gets ready in 50 minutes. It offers 8 servings.'). 11 of 163 pages are birthday-message pages with no 'Ingredients For' heading.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2, h3, h4, h5, p):-soup-contains('Ingredients For', 'Ingredients for', 'INGREDIENTS') ~ :is(ul, ol):not(:is(h2, h3, h4, h5, p):-soup-contains('How To Prepare', 'How to Prepare', 'How to prepare', 'Directions', 'Steps:') ~ *) > li",
+  "headings": "li:has(> strong:only-child)"
+ },
+ "method": {
+  "css": [
+   "div.entry-content ol",
+   "div.entry-content span.recipe-directions__list--item"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s+Recipe\\s*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content p:-soup-contains('servings')"
+   ],
+   "strip": "^.*?(?:offers|make|makes|yields)\\s+|\\s*servings.*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('to prepare')"
+   ],
+   "strip": "^.*?takes\\s+|\\s+to prepare.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('to cook')"
+   ],
+   "strip": "^.*?to prepare,?\\s*|\\s+to cook.*$"
+  },
+  "total_time": {
+   "css": [
+    "div.entry-content p:-soup-contains('ready in')"
+   ],
+   "strip": "^.*?ready in\\s+|\\.\\s.*$|\\.$"
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img[class*='wp-image-']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "header.entry-header span.entry-categories-inner a"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

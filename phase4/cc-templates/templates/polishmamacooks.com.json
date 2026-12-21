@@ -1,0 +1,57 @@
+{
+ "domain": "polishmamacooks.com",
+ "version": 1,
+ "notes": "Wix site, no JSON-LD. Recipe name in the first h1.font_0; ingredients in a rich-content block div.comp-lmaqnj2b as h6, li or p lines; method in the other div.Hquzw block. Group headings are bold lines (strong inside h6 marked only headings on 6 probed pages) or lines ending with a colon. Servings and time are value boxes after 'Serves:' and 'Time:' labels (70/70). No author byline or photo credit found; the 'POLISH MAMA COOKS' h1 is the site logo. 70 pages, all recipes.",
+ "ingredients": {
+  "scope": [
+   "div.comp-lmaqnj2b"
+  ],
+  "rows": "h6, li, p:not(li p)",
+  "headings": "h6:has(strong), p:not(li p):has(strong)",
+  "heading_regex": "^\\s*((?:For )?[A-Z][^0-9]{0,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.Hquzw:not(.comp-lmaqnj2b div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.font_0"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "wow-image[id^='img_comp-lmaqnj221'] img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "servings": {
+   "css": [
+    "div[data-testid=richTextElement]:has(:-soup-contains-own('Serves')) + div[data-testid=richTextElement]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div[data-testid=richTextElement]:has(:-soup-contains-own('Time:')) + div[data-testid=richTextElement]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "wow-image[id^='img_comp-lmaqnj221'] img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  }
+ }
+}

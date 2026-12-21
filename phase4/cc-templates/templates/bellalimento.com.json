@@ -1,0 +1,100 @@
+{
+ "domain": "bellalimento.com",
+ "version": 1,
+ "notes": "77 saved pages. 68 carry a Mediavine Create card (section.mv-create-card); 8 older posts have no card and list ingredients in one entry-content paragraph headed 'What you'll need:' split by <br>; 1 page is a 'Request Error' page with no recipe. Author shown as 'Paula' (span.entry-author-name). Yield on 4 card pages only; times on few card pages.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.entry-content:has(p:-soup-contains('you’ll need'))"
+  ],
+  "rows": "div.mv-create-ingredient-group li, p:-soup-contains('you’ll need')",
+  "headings": "div.mv-create-ingredient-group > h3, div.mv-create-ingredient-group > h4",
+  "split_br": true,
+  "skip": "^\\s*What you.ll need\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions",
+   "div.entry-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "header.entry-header span.entry-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card .mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-time-part, section.mv-create-card div.mv-create-time-prep"
+   ],
+   "strip": "^Prep Time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active"
+   ],
+   "strip": "^Cook Time\\s*"
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional"
+   ],
+   "strip": "^Additional Time\\s*"
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total"
+   ],
+   "strip": "^Total Time\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "div.entry-content img[class*='wp-image']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry-content :is(p, em, strong, li):-soup-contains('dapted from'):not(:has(:-soup-contains('dapted from')))"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s*(?:(?:an?|the)\\s+)?(?:recipe\\s+(?:from|by)\\s+)?|[.!:]\\s.*$|[.!:]\\s*$",
+   "many": true
+  }
+ }
+}

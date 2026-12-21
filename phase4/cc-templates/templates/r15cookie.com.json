@@ -1,0 +1,61 @@
+{
+ "domain": "r15cookie.com",
+ "version": 1,
+ "notes": "Plain markdown-rendered pages (Miller Recipes): main > h1, h2#ingredients + ul, h2#instructions + ol, optional h2#source/#sourcestory + p. 86 pages, 79 with an ingredients list, 7 without. No JSON-LD, no img in main, no byline, servings or times on 86 of 86 pages. Group labels on air_fried_apple_wedges are bare text in an li holding a nested ul; only the nested rows are taken. Sub-recipe lists sit under h3 'Dry ingredients'/'Wet ingredients' (one_pan_black_bean_quesadillas). chili has an h2 'Old Recipe' with its own h3 'Ingredients' list, excluded (capital I).",
+ "ingredients": {
+  "scope": [
+   "main"
+  ],
+  "rows": "h2#ingredients + ul li:not(:has(ul)), h3:-soup-contains(' ingredients') + ul li:not(:has(ul)), h2 + p:-soup-contains('Serving:') + ul li, h3:-soup-contains('Ingredients') + p",
+  "headings": "h3:-soup-contains(' ingredients'), h2:has(+ p:-soup-contains('Serving:') + ul), h2:has(~ h3:-soup-contains('Ingredients') + p):not(:has(~ h2:has(~ h3:-soup-contains('Ingredients') + p)))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "main > h2#instructions + ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main > h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "main img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "main img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "main > h2[id^='source'] + p"
+   ],
+   "strip": "^From:?\\s+",
+   "drop": "^Either the source for the recipe",
+   "many": true,
+   "absent_if_unmatched": true
+  }
+ }
+}

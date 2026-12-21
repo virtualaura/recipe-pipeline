@@ -1,0 +1,97 @@
+{
+ "domain": "thefoodcafe.com",
+ "version": 1,
+ "notes": "Three recipe-card layouts in the saved HTML: WPRM card on 43 of 155 pages, older div#recipe card (li.ingredient, p sub-headings) on 45, EasyRecipe div.easyrecipe on about 11. 57 of 155 pages carry no card in the saved HTML (jump-buttons link to #recipe but the card is missing); their article-body ingredient lists are intro/overview lists and are not taken.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container div.wprm-recipe-ingredients-container",
+   "div#recipe div.ingredients",
+   "div.easyrecipe"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li.ingredient",
+  "headings": ".wprm-recipe-group-name, div.ingredients > p, .ERSeparator"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container div.wprm-recipe-instructions-container",
+   "div#recipe div.instructions",
+   "div.easyrecipe .instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe-container h2.wprm-recipe-name",
+    "div#recipe [itemprop=name]",
+    "div.easyrecipe .ERName",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-author",
+    "div#recipe .author",
+    "div.easyrecipe .author",
+    "article.single-post-content > div.post-meta:-soup-contains('posted by')"
+   ],
+   "strip": "^posted by\\s+|\\s+on\\s+\\w+ \\d{1,2}, \\d{4}.*$"
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-servings",
+    "div#recipe [itemprop=recipeYield]",
+    "div.easyrecipe .yield"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-details.wprm-recipe-prep_time",
+    "div#recipe div.time p:-soup-contains('Prep Time')"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-details.wprm-recipe-cook_time",
+    "div#recipe div.time p:-soup-contains('Cook Time')"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-details.wprm-recipe-total_time",
+    "div#recipe div.time p:-soup-contains('Total Time')"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-container div.wprm-recipe-image img",
+    "div#recipe img[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-container div.wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-course",
+    "div.easyrecipe .type"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

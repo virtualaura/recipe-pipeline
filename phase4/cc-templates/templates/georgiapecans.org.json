@@ -1,0 +1,72 @@
+{
+ "domain": "georgiapecans.org",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD on 238 of 238 pages. Ingredients in div.white-bg ul.ingredients-list > li > ul > li; group headings are h3 in div.white-bg (52 of 238 pages lack li.no-title). Meta in ul.recipe-meta: 'From X', 'Yields N', time line. Photo img.wp-post-image.",
+ "ingredients": {
+  "scope": [
+   "div.white-bg:has(ul.ingredients-list)"
+  ],
+  "rows": "ul.ingredients-list li li"
+ },
+ "method": {
+  "css": [
+   "h2:-soup-contains('Directions') ~ :not(ul.tag-button-list)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.no-margin",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "ul.recipe-meta li:-soup-contains('From ')"
+   ],
+   "strip": "^\\s*From\\s+",
+   "drop": "(?i)(Cook ?book|Cooking|Kitchen)\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "ul.recipe-meta li:-soup-contains('From ')"
+   ],
+   "strip": "^\\s*From\\s+",
+   "drop": "^(?!.*(?i:Cook ?book|Cooking|Kitchen)\\s*$)",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.recipe-meta li:-soup-contains('Yield')"
+   ],
+   "strip": "^\\s*Yields?:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.wp-post-image[alt]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.tag-button-list li"
+   ],
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

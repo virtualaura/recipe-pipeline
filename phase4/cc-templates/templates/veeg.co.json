@@ -1,0 +1,65 @@
+{
+ "domain": "veeg.co",
+ "version": 1,
+ "notes": "Custom recipe card div#recipe-card on 145 of 145 pages (div.recipe-block.ingredients); no JSON-LD on 145 of 145. Card author div.recipe-title-author prints VEEG; post footer div.post-author prints 'Recipe By' a person.",
+ "ingredients": {
+  "scope": [
+   "div#recipe-card div.recipe-block.ingredients"
+  ],
+  "rows": "li.recipe-ingredient"
+ },
+ "method": {
+  "css": [
+   "div#recipe-card div.recipe-block.instructions",
+   "div#recipe-card li.recipe-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#recipe-card h1.recipe-title-name",
+    "div.post-title h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div#recipe-card div.recipe-title-author, div.post-author div.author-title > a"
+   ],
+   "strip": "\\s*(?:Co-Founder|Founder|Executive|Editor|Contributor|Writer)[^\\n]*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div#recipe-card span[itemprop=recipeYield]"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div#recipe-card li.stat.prep-time span.prep-time-total"
+   ],
+   "drop": "^0*$"
+  },
+  "cook_time": {
+   "css": [
+    "div#recipe-card li.stat.cook-time span.cook-time-total"
+   ],
+   "drop": "^0*$"
+  },
+  "image_url": {
+   "css": [
+    "div#recipe-card div.recipe-title-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div#recipe-card div.recipe-title-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "domain": "specialolympics.ca",
+ "version": 1,
+ "notes": "Drupal site nutritionguide.specialolympics.ca, no JSON-LD. Recipe body in div.col-md-8.left-print with divs headed by h5 Ingredients / Utensils / Directions; ingredients are li rows 'Food: amount'. Info line div.content-small-info holds strong labels 'Prep time:', 'Serves:', 'Recipe From:' followed by values. Photo is the masthead img under /sites/default/files/. No author shown; sponsor footer 'Recipe generously provided by Sobeys' on some pages.",
+ "ingredients": {
+  "scope": [
+   "div.col-md-8.left-print > div:has(> h5:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li"
+ },
+ "method": {
+  "css": [
+   "div.col-md-8.left-print > div:has(> h5:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.masthead img[src*='/sites/default/files/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.masthead img[src*='/sites/default/files/']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.content-small-info strong:-soup-contains('Serves') + *"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.content-small-info strong:-soup-contains('Prep') + *"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.content-small-info:-soup-contains('Recipe From')"
+   ],
+   "strip": "^[\\s\\S]*Recipe From:\\s*",
+   "drop": "^\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

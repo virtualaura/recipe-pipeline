@@ -1,0 +1,70 @@
+{
+ "domain": "senecafoods.com",
+ "version": 1,
+ "notes": "Drupal recipe pages on vps7.senecafoods.com, no JSON-LD on 64 of 64 pages. Ingredients are dd rows in dl.field--name-field-ingredients-paragraph; method and times sit in article.node--view-mode-full div.info. The related-recipe slider (section.slider) repeats other recipes' methods and photos and is excluded. Images inside the main article are product packshots (dl.products-in-recipe); no recipe photo element in the saved HTML. No author, credit, cuisine or category shown.",
+ "ingredients": {
+  "scope": [
+   "article.node--view-mode-full dl.field--name-field-ingredients-paragraph"
+  ],
+  "rows": "dd",
+  "heading_regex": "^(?:For (?:the )?)?([A-Za-z][A-Za-z &'-]{1,40}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "article.node--view-mode-full div.info"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "servings": {
+   "css": [
+    "article.node--view-mode-full div.info div.yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "article.node--view-mode-full div.info div:-soup-contains('Prep time')"
+   ],
+   "strip": "^Prep time:\\s*",
+   "drop": "^(?:NA|N/A|0+ min\\.?)$"
+  },
+  "cook_time": {
+   "css": [
+    "article.node--view-mode-full div.info div:-soup-contains('Cook time')"
+   ],
+   "strip": "^Cook time:\\s*",
+   "drop": "^(?:NA|N/A|0+ min\\.?)$"
+  },
+  "total_time": {
+   "css": [
+    "article.node--view-mode-full div.info div:-soup-contains('Total time')"
+   ],
+   "strip": "^Total time:\\s*",
+   "drop": "^(?:NA|N/A|0+ min\\.?)$"
+  },
+  "image_url": {
+   "css": []
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

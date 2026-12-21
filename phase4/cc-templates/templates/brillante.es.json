@@ -1,0 +1,83 @@
+{
+ "domain": "brillante.es",
+ "version": 1,
+ "notes": "Spanish WordPress/GenerateBlocks site with herbagp recipe blocks. Ingredients are label.form-check-label rows in div.recipe-ingredients (one list, group headings are rows ending in ':'). Author is the 'Por X' line in div.recipe-layout (related cards repeat the class outside it). Some pages have a YouTube player instead of a photo in the featured-image block.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-ingredients"
+  ],
+  "rows": "label.form-check-label",
+  "row_strip": "^'?\\s*(?:&#8211;|&#8212;|[-–—•·*])?\\s*",
+  "heading_regex": "^(?:[-–—]\\s*)?(.{2,60}?)\\s*:$"
+ },
+ "method": {
+  "css": [
+   "div[class*=recipe-step]",
+   "h2.recipe-instructions-headline-text ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-layout h1",
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-layout div.wp-block-herbagp-blocks-recipe-writer-small"
+   ],
+   "strip": "^Por\\s+"
+  },
+  "servings": {
+   "css": [
+    "li.hb-bgbtn.wp-block-herbagp-blocks-recipe-servings"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wp-block-herbagp-blocks-recipe-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wp-block-herbagp-blocks-recipe-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "li.hb-bgbtn.wp-block-herbagp-blocks-recipe-prep-cook-time"
+   ],
+   "strip": "\\s*-.*$"
+  },
+  "cook_time": {
+   "css": [
+    "li.hb-bgbtn.wp-block-herbagp-blocks-recipe-prep-cook-time"
+   ],
+   "strip": "^\\s*\\d+\\s*-\\s*"
+  },
+  "total_time": {
+   "css": [
+    "li.hb-bgbtn.wp-block-herbagp-blocks-recipe-ready-in"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "li.hb-bgbtn.wp-block-herbagp-blocks-recipe-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "div.yoast-breadcrumbs > span > span:nth-last-of-type(2) > a, div.yoast-breadcrumbs span:not(.breadcrumb_last) a:not(:first-child)"
+   ]
+  }
+ }
+}

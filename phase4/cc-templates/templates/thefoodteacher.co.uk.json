@@ -1,0 +1,75 @@
+{
+ "domain": "thefoodteacher.co.uk",
+ "version": 1,
+ "notes": "WordPress theme with nr_content-box panels: Description (Prep time / Cook time / Serves or Makes as bare text after strong labels), Ingredients (ul of li; group headings as u elements, li > h4 or li > b), Method. No JSON-LD on 66 of 66 pages. Guest recipes put the guest author before ' - ' in h1.title (18 of 66); CADA in 'CADA - Coconut, Almond, Dates and Apple' is the recipe acronym, not an author. Lazy img.wp-post-image in div.photo is the recipe photo (66 of 66); div.photo_wrapper can hold a book cover. No image credit or alt text shown.",
+ "ingredients": {
+  "scope": [
+   "div.nr_content-box:has(> div.nr_content-box-heading:-soup-contains('Ingredient')) > div.nr_content-box-content"
+  ],
+  "rows": "li, u",
+  "headings": "u, li:has(> h4), li:has(> strong:only-child), li:has(> b:only-child)"
+ },
+ "method": {
+  "css": [
+   "div.nr_content-box:has(> div.nr_content-box-heading:-soup-contains('Method')) > div.nr_content-box-content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.title"
+   ],
+   "strip": "^.*\\s[-–]\\s+"
+  },
+  "author_name": {
+   "css": [
+    "h1.title:-soup-contains(' - ')",
+    "h1.title:-soup-contains(' – ')"
+   ],
+   "strip": "\\s+[-–]\\s+[^-–]*$",
+   "drop": "^CADA$"
+  },
+  "servings": {
+   "css": [
+    "div.nr_content-box-content:has(> strong:-soup-contains('Serves'))",
+    "div.nr_content-box-content:has(> strong:-soup-contains('Makes'))"
+   ],
+   "strip": "^[\\s\\S]*(?:Serves|Makes):?\\s*",
+   "drop": "^\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.nr_content-box-content:has(> strong:-soup-contains('Prep time'))"
+   ],
+   "strip": "^[\\s\\S]*Prep time:?\\s*|\\s*(?:Cook time|Serves|Makes)[\\s\\S]*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.nr_content-box-content:has(> strong:-soup-contains('Cook time'))"
+   ],
+   "strip": "^[\\s\\S]*Cook time:?\\s*|\\s*(?:Serves|Makes)[\\s\\S]*$"
+  },
+  "image_url": {
+   "css": [
+    "div.photo img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "p.tags a"
+   ],
+   "drop": "^Recipes$",
+   "many": true
+  }
+ }
+}

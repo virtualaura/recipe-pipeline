@@ -1,0 +1,81 @@
+{
+ "domain": "ziaralu.it",
+ "version": 1,
+ "notes": "Osetin theme, Italian. Recipe pages under /recipe/ carry table.ingredients-table inside div.single-ingredients; group headings are div.ingredient-heading or a row with only span.ingredient-amount; span.ingredient-info-popup holds a note to the row. Older blog posts and one /recipe/ page carry the list as p with br after an Ingredienti heading (h3 or p strong). image_credit: 'Foto di' 0, 'foto di' 1, 'Photo by' 0 of 103 pages.",
+ "ingredients": {
+  "scope": [
+   "div.single-ingredients",
+   "div.single-content-self",
+   "article"
+  ],
+  "rows": "table.ingredients-table span.ingredient-name, table.ingredients-table span.ingredient-amount:not(:has(+ span.ingredient-name)), table.ingredients-table div.ingredient-heading, table.ingredients-table span.ingredient-info-popup, p:has(strong:-soup-contains('Ingredienti')):has(br), :is(:is(h2,h3,h4):-soup-contains('Ingredienti'), p:has(strong:-soup-contains('Ingredienti'))) ~ p:not(:-soup-contains('Preparazione', 'Per preparare', 'Preparate', 'Procedimento')):not(:is(h2,h3,h4,p):-soup-contains('Preparazione', 'Per preparare', 'Preparate', 'Procedimento') ~ p)",
+  "prefix": "table.ingredients-table span.ingredient-amount:has(+ span.ingredient-name)",
+  "split_br": true,
+  "skip": "^Ingredienti\\b",
+  "continuation": "^(?:\\d[\\d,.]*\\s*(?:g|gr|kg|ml|cl|r)\\s+(?:pulit\\w*|circa)\\b.*|ho usato\\b.*|circa\\b.*)$",
+  "heading_regex": "(?i)^(per\\s[^\\d]{2,60}?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.single-steps",
+   ":is(h2,h3,h4,p):-soup-contains('Preparazione', 'Per preparare') ~ p"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.single-title h1",
+    "h1.page-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li.social-bottom-author a",
+    "strong.author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.single-meta-serves",
+    ":is(h2,h3,h4):-soup-contains('Ingredienti per')",
+    "strong:-soup-contains('Ingredienti per')"
+   ],
+   "strip": "^(?:Persone / Porzioni|Ingredienti per)\\s*|\\s*:\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.single-main-media img",
+    "div.single-featured-image-w img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.single-main-media img",
+    "div.single-featured-image-w img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "li.single-meta-cooking-time"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "a.single-recipe-cuisine-label-w img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "ul.bar-breadcrumbs li:nth-of-type(2)",
+    "ul.post-categories li:first-child a"
+   ]
+  }
+ }
+}

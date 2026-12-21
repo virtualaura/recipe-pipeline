@@ -1,0 +1,56 @@
+{
+ "domain": "kellerfamilyfavorites.com",
+ "version": 1,
+ "notes": "Custom site, no JSON-LD. Ingredients are <p> blocks split by <br> under an h3 'Ingredients' in div.no_print_links; method follows an h3 'Instructions'. Photo img.imageborder in div.col-md-6.hidden-print.",
+ "ingredients": {
+  "scope": [
+   "div.no_print_links:has(h3:-soup-contains('Ingredients'))"
+  ],
+  "rows": "p, li",
+  "split_br": true,
+  "heading_regex": "^\\*?\\s*((?:For\\s+)?[A-Za-z][^:]{0,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.no_print_links:has(h3:-soup-contains('Instructions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.hidden-print img.imageborder"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.hidden-print p:is(:-soup-contains('Recipe from'), :-soup-contains('dapted from'))"
+   ],
+   "strip": "^.*?(?:Recipe|Adapted|adapted) from\\s+(?:my\\s+(?:good\\s+)?friends?,?\\s+)?|(?:'s)?\\s+(?:from\\s+)?\"[^\"]+\".*$|\\n.*$|\\s+(?:She|He|They|I|We|This|It|My|Our|These)\\b.*$|(?<![A-Z])(?<!Mr)(?<!Mrs)(?<!Ms)(?<!Dr)(?<!St)\\.\\s.*$|\\.$"
+  },
+  "recipe_book": {
+   "css": [
+    "div.hidden-print p:is(:-soup-contains('Recipe from'), :-soup-contains('dapted from')):-soup-contains('\"')"
+   ],
+   "strip": "^[^\"]*\"|\".*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

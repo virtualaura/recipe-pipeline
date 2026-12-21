@@ -1,0 +1,86 @@
+{
+ "domain": "beetgold.com",
+ "version": 1,
+ "notes": "Static mirror of a German recipe blog, no JSON-LD. Ingredient container varies: div.ingredients-section, div.recipe-ingredients, div.ingredients-block. Rows are li; groups headed by h3 or p>strong; 'für N Personen' lines are servings, not groups. 51 pages (each recipe on www. and ohneanmeldung. hosts). Some pages print a group heading with no list (site omission). Author on 51 of 51; servings on 33 of 51; no image credit on 51 of 51.",
+ "ingredients": {
+  "scope": [
+   ".ingredients-section",
+   ".recipe-ingredients",
+   ".ingredients-block",
+   ".ingredients-column",
+   "div.ingredients",
+   "section:has(> h2:-soup-contains('Zutaten'))"
+  ],
+  "rows": "li",
+  "headings": "h3:not(:-soup-contains('Person')):not(:-soup-contains('Portion')):not(:-soup-contains('benötigst')), p:has(> strong):not(:-soup-contains('Person')):not(:-soup-contains('Portion')):not(:-soup-contains('benötigst'))"
+ },
+ "method": {
+  "css": [
+   ".instructions-section",
+   ".recipe-instructions",
+   ".instructions-block",
+   ".instructions-column",
+   "div:has(> h2:-soup-contains('Zubereitung'))",
+   "section:has(> h2:-soup-contains('Zubereitung'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.rv-page-title",
+    "h1"
+   ],
+   "strip": "\\s+[-–—]\\s+Beetgold.*$"
+  },
+  "author_name": {
+   "css": [
+    "div.rv-author-credit"
+   ],
+   "strip": "^\\s*Geschrieben von:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span[itemprop='recipeYield']",
+    "div.recipe-time:-soup-contains('Portion')",
+    "div.recipe-meta:-soup-contains('Portion')",
+    "h2#zutaten:-soup-contains('Person')",
+    "h2#zutaten:-soup-contains('Portion')",
+    ".recipe-ingredients > h2:-soup-contains('Person')",
+    ".recipe-ingredients > h2:-soup-contains('Portion')",
+    ".recipe-ingredients h3:-soup-contains('Person')",
+    ".recipe-ingredients p > strong:-soup-contains('Person')",
+    ".recipe-ingredients p > strong:-soup-contains('Portion')",
+    ".ingredients-section h3:-soup-contains('Person')",
+    ".ingredients-block p > strong:-soup-contains('Portion')",
+    ".ingredients-block p > strong:-soup-contains('Person')"
+   ],
+   "strip": "^.*Portionen:\\s*|^.*?\\b[Ff]ür\\s+(?=\\d)|:\\s*$"
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop='prepTime']",
+    "div.preparation-time",
+    "div.recipe-time"
+   ],
+   "strip": "^.*?Zubereitungszeit:\\s*|\\s*Portionen:.*$"
+  },
+  "image_url": {
+   "css": [
+    "figure.rv-hero-img img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.rv-hero-img img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "domain": "csrsugar.com.au",
+ "version": 1,
+ "notes": "Drupal site, no JSON-LD on 474 of 474 pages. Ingredients are li in div.recipe-copy under h2 'Ingredients'; group headings are direct p, p>strong or h4 children of that div ('Cake:', 'Dressing', 'Pudding'). Method in div.recipe-copy under h2 'Method'. Prep/Cook/Servings in div.font-body cells with a strong label; some pages use one 'Prep + Cook' cell (total_time). Photo in div.field-recipe-image, missing on 2 of 474 pages. No author byline and no photo credit on any page (no element matched; 'Donna Hay' only in title/h1).",
+ "ingredients": {
+  "scope": [
+   "div:has(> h2:-soup-contains('Ingredients')) div.recipe-copy",
+   "div:has(h2:-soup-contains('Ingredients')):not(:has(h2:-soup-contains('Method'))) div.recipe-copy"
+  ],
+  "rows": "li, div.recipe-copy > p, div.recipe-copy > h3, div.recipe-copy > h4, div.recipe-copy > h5",
+  "headings": "div.recipe-copy > p, div.recipe-copy > h3, div.recipe-copy > h4, div.recipe-copy > h5"
+ },
+ "method": {
+  "css": [
+   "div:has(> h2:-soup-contains('Method')) div.recipe-copy"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.field-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.font-body:has(> strong:-soup-contains('Prep'):not(:-soup-contains('+')))"
+   ],
+   "strip": "^\\s*Prep:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.font-body:has(> strong:-soup-contains('Cook'):not(:-soup-contains('+')))"
+   ],
+   "strip": "^\\s*Cook:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "div.font-body:has(> strong:-soup-contains('+'))"
+   ],
+   "strip": "^\\s*Prep \\+ Cook:\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.font-body:has(> strong:-soup-contains('Serving'))",
+    "div.font-body:has(> strong:-soup-contains('Makes'))"
+   ],
+   "strip": "^\\s*(Servings|Serves|Makes):\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

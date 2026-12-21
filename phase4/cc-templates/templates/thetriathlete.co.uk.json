@@ -1,0 +1,81 @@
+{
+ "domain": "thetriathlete.co.uk",
+ "version": 1,
+ "notes": "WordPress posts under /recipes/; no JSON-LD on 106 of 106 pages. In div.entry-content an h2 or h3 containing 'Ingredients' is directly followed by one ul on 106 of 106 pages; no page has a second ingredient list. Method is ol, or ul under a Method heading on the golden milk page. Prep, cook and servings share one paragraph on 100 of 106 pages; 'Ingredients (serves N)' or 'Ingredients (makes N)' headings on 4 pages carry the yield; 2 pages print no yield. Cook time on 38 of 106 pages. img.post-top-featured on 106 of 106 pages; on 3 pages its file name is a sports article image (swimming-pool-lap-time, swimming-pool-lanes, triathlon-wetsuits-guide), dropped from image_url. 'Written by', 'By ', 'Author', 'Credit', 'Cuisine', 'Category', 'Adapted from', 'Recipe from', 'courtesy', 'Reprinted', 'Cookbook' match 0 of 106 pages.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content"
+  ],
+  "rows": ":is(h2,h3):-soup-contains('Ingredients') + ul > li"
+ },
+ "method": {
+  "css": [
+   "div.entry-content > ol",
+   "div.entry-content > :is(h2,h3):-soup-contains('Method') + ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.post-top-featured"
+   ],
+   "take": "img",
+   "drop": "/uploads/\\d{4}/\\d{2}/(?:swimming|triathlon|wetsuit|bike|cycling|running)-"
+  },
+  "image_alt": {
+   "css": [
+    "img.post-top-featured"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Servings:')",
+    "div.entry-content > :is(h2,h3):-soup-contains('Ingredients (')"
+   ],
+   "strip": "^.*Servings:\\s*|^Ingredients\\s*\\((?:serves\\s*)?|(?<=\\d)\\)\\s*$|(?<=popsicles)\\)\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Prep time:')"
+   ],
+   "strip": "^.*?Prep time:\\s*|\\s*\\|.*$"
+  },
+  "cook_time": {
+   "css": [
+    "div.entry-content > p:-soup-contains('Cook time:')"
+   ],
+   "strip": "^.*?Cook time:\\s*|\\s*\\|.*$"
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

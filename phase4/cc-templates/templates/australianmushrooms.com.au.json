@@ -1,0 +1,77 @@
+{
+ "domain": "australianmushrooms.com.au",
+ "version": 2,
+ "notes": "Cooked plugin on Divi. Ingredient block div.cooked-recipe-ingredients appears twice per page; the copy inside div.cooked-fsm (full-screen mode) is excluded. Group headings are div.cooked-heading (6 on the agnolotti page). Recipe photo in div.cooked-post-featured-image.",
+ "ingredients": {
+  "scope": [
+   "div.cooked-recipe-ingredients:not(div.cooked-fsm *)"
+  ],
+  "rows": "div.cooked-ingredient",
+  "headings": "div.cooked-heading"
+ },
+ "method": {
+  "css": [
+   "div.cooked-recipe-directions:not(div.cooked-fsm *)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe-header h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.cooked-post-featured-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.cooked-recipe-directions:not(div.cooked-fsm *) > *:-soup-contains('Recipe by')"
+   ],
+   "strip": "^.*?Recipe by\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "ul.details-list li:-soup-contains('Serves')"
+   ],
+   "strip": "^Serves:\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "ul.details-list li:-soup-contains('Preparation')"
+   ],
+   "strip": "^Preparation:\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "ul.details-list li:-soup-contains('Cooks In')"
+   ],
+   "strip": "^Cooks In:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.recipe_tags span"
+   ],
+   "many": true
+  }
+ }
+}

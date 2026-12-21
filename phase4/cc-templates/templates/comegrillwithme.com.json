@@ -1,0 +1,60 @@
+{
+ "domain": "comegrillwithme.com",
+ "version": 1,
+ "notes": "Joomla blog articles, no JSON-LD on 159 pages, no recipe plugin. The recipe is free text in div[itemprop=articleBody]: an 'Ingredients' h5 or p, then p elements with <br>-separated lines, then a 'Method' h5 or p. Group headings are a strong line at the start of a p. No byline: author only in meta author. Main photo is img[itemprop=image] in figure.article-full-image.",
+ "ingredients": {
+  "scope": [
+   "div[itemprop=articleBody]"
+  ],
+  "rows": ":scope > :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients'):not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions') ~ *), :scope > :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ :is(p,ul):not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')), :is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ *:not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ *), :is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ *:not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ *), :is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ *:not(:is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Method','Instructions','Directions'):not(:-soup-contains('Ingredients')) ~ :is(h2,h3,h4,h5,h6,p):-soup-contains('Ingredients') ~ *))",
+  "split_br": true,
+  "headings": "p > strong:not(:-soup-contains('Ingredients'))",
+  "skip": "^\\s*Ingredients\\s*[~:\\-–]*\\s*$"
+ },
+ "method": {
+  "css": [
+   "div[itemprop=articleBody] > :not(div)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=headline]"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div[itemprop=articleBody] > p:is(:-soup-contains('Serves'), :-soup-contains('Yields'), :-soup-contains('Makes'))"
+   ],
+   "drop": "^.{50,}$"
+  },
+  "image_url": {
+   "css": [
+    "figure.article-full-image img[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "figure.article-full-image img[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.tags li.list-inline-item"
+   ],
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "domain": "bigfamilyblessings.com",
+ "version": 1,
+ "notes": "Mediavine Create recipe card (section.mv-create-card) on 74 of 82 pages; the other 8 list ingredients as ul li in the post body (fallback scope), 1 of them (green-eggs-and-ham) has no list. Group headings are h4 in the card or li rows ending in a colon (whipped-strawberry-lemonade). No author byline in card or post on sampled pages (pepper-steak, whipped-strawberry-lemonade); no image credit. Yield on 45 of 81 pages with rows.",
+ "ingredients": {
+  "scope": [
+   "section.mv-create-card div.mv-create-ingredients",
+   "div.entry-content.single-content:not(:has(section.mv-create-card))"
+  ],
+  "rows": "li:not([class*='dpsp']):not(:has(a[class*='dpsp']))",
+  "headings": "h4",
+  "heading_regex": "^(.{2,80}?):\\s*$"
+ },
+ "method": {
+  "css": [
+   "section.mv-create-card div.mv-create-instructions",
+   "div.entry-content.single-content:not(:has(section.mv-create-card))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.mv-create-card h2.mv-create-title-primary",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "section.mv-create-card span.mv-create-yield"
+   ],
+   "strip": "^Yield:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "section.mv-create-card img.mv-create-image",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-prep span.mv-create-time-format"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-active span.mv-create-time-format"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-additional span.mv-create-time-format"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "section.mv-create-card div.mv-create-time-total span.mv-create-time-format"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "section.mv-create-card span.mv-create-cuisine"
+   ],
+   "strip": "^Cuisine:\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "section.mv-create-card span.mv-create-category"
+   ],
+   "strip": "^Category:\\s*"
+  },
+  "image_alt": {
+   "css": [
+    "section.mv-create-card img.mv-create-image"
+   ],
+   "take": "attr:alt"
+  }
+ }
+}

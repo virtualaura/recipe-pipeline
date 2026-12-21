@@ -1,0 +1,64 @@
+{
+ "domain": "mccormickasia.com",
+ "version": 1,
+ "notes": "Custom McCormick Sitecore layout, no JSON-LD. Ingredients in ul.ingredients__list > li.recipe-about-item; group headings are li containing only a strong element. Method in li.step. Hero photo img.bg-image[itemprop=image]. Servings in span.main-rdp__serving-count; times in ul.recipe-information li. No author or image credit printed.",
+ "ingredients": {
+  "scope": [
+   "ul.ingredients__list"
+  ],
+  "rows": "li.recipe-about-item",
+  "headings": "li.recipe-about-item:has(> strong):not(:has(> :not(strong)))"
+ },
+ "method": {
+  "css": [
+   "li.step"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.main-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.bg-image[itemprop=image]",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.bg-image[itemprop=image]"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.main-rdp__serving"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "ul.recipe-information li:-soup-contains('prep time')"
+   ],
+   "strip": "\\s*prep time\\s*$"
+  },
+  "cook_time": {
+   "css": [
+    "ul.recipe-information li:-soup-contains('cook time')"
+   ],
+   "strip": "\\s*cook time\\s*$"
+  }
+ }
+}

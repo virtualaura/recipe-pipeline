@@ -1,0 +1,108 @@
+{
+ "domain": "wellnesssleuth.com",
+ "version": 1,
+ "notes": "WordPress + Tasty Recipes card (no ingredients-body class). The card ingredient block is a classless div[data-tasty-recipes-customization] holding nested wp-block-list ul/li, or p elements with <br> line breaks, or one p blob. Group headings are h3/h4 wp-block-heading or p lines ending in ':'. data-tr-ingredient-checkbox marks card rows; some cards put the food name in a parent li > strong (prefix). 17 of 178 pages lack the card ingredient class marker; no-card pages put ingredients in an entry-content ul after an 'Ingredients' heading, and they show no author. try 150: 143 with rows, 7 none, servings 90/143, no image credit on any page.",
+ "ingredients": {
+  "scope": [
+   "div.tasty-recipes-ingredients > div[data-tasty-recipes-customization]",
+   "div.tasty-recipes-ingredients",
+   "div.entry-content:not(:has(.tasty-recipes)) > :is(h2, h3, h4, p):-soup-contains('Ingredients') + ul"
+  ],
+  "rows": "[data-tr-ingredient-checkbox], li:not([data-tr-ingredient-checkbox]):not(:has(li)), p:not([data-tr-ingredient-checkbox]):not([data-tr-ingredient-checkbox] p):not(:has([data-tr-ingredient-checkbox]))",
+  "headings": "h3, h4",
+  "prefix": "li:not([data-tr-ingredient-checkbox]):has(li) > strong",
+  "heading_regex": "^([A-Z][^:]{0,40}):$",
+  "split_br": true,
+  "skip": "^Ingredients:?$",
+  "row_strip": "^[-–•]\\s*",
+  "take": "tight"
+ },
+ "method": {
+  "css": [
+   "div.tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img",
+   "strip": "-\\d+x\\d+(?=\\.\\w+$)"
+  },
+  "image_alt": {
+   "css": [
+    ".tasty-recipes-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    ".tasty-recipes-details .tasty-recipes-yield"
+   ],
+   "take": "tight",
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    ".tasty-recipes-prep-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".tasty-recipes-cook-time"
+   ],
+   "drop": "^(?:N/?A|none|0+(?: hours?| minutes?)?|-+)$"
+  },
+  "additional_time": {
+   "css": [
+    ".tasty-recipes-additional-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".tasty-recipes-total-time"
+   ],
+   "drop": "^(?:N/?A|none|0+(?: hours?| minutes?)?|-+)$"
+  },
+  "recipe_category": {
+   "css": [
+    ".tasty-recipes-category"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    ".tasty-recipes-cuisine"
+   ]
+  },
+  "meal_type": {
+   "css": [
+    ".tasty-recipes-method"
+   ]
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "domain": "woodlandfoods.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD on 480 of 480 pages. Card article#singleRecipe: div.recipe-ingredients holds ul > li > p.recipe-ingredient; directions in the second column of div.row.recipe-details. Serves line on 63 of 480 pages, Yield line on 1. Photo img.recipe-image in div.recipe-image-container; caption 'Copyright Recipe (c) 2015 Woodland Foods'. No author shown.",
+ "ingredients": {
+  "scope": [
+   "article#singleRecipe div.recipe-ingredients"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "article#singleRecipe div.recipe-details > div:nth-of-type(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.page-headline"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "article#singleRecipe img.recipe-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "article#singleRecipe img.recipe-image"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.recipe-ingredients *:-soup-contains('Serves'):not(:has(*))",
+    "div.recipe-ingredients *:-soup-contains('Yield'):not(:has(*))"
+   ],
+   "strip": "^(Serves|Yield):?\\s*",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

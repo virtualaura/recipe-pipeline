@@ -1,0 +1,94 @@
+{
+ "domain": "simmerandsauce.com",
+ "version": 5,
+ "notes": "Zip Recipes card (div.zrdn-ingredients, ul.zrdn-ingredients-list li) on 738 of 749 pages; group headings are h4.zrdn-subtitle on 259 pages. 11 older pages use div.recipe-ingredients with li[itemprop=recipeIngredient]; their group headings are li > strong rows ('For the Corn Flakes:'). Title in h1.entry-title, author in span.post-author span.author-name, photo in img.featured-image, servings and times in div.zrdn-details (older pages: div.recipe-info span.servings and prep/cook/total elements). Category from JSON-LD recipeCategory (the breadcrumb has no category on most pages).",
+ "ingredients": {
+  "scope": [
+   "div.zrdn-ingredients",
+   "div.recipe-ingredients"
+  ],
+  "rows": "ul li",
+  "headings": "h4.zrdn-subtitle",
+  "heading_regex": "^((?:For|To) (?:the )?[^:]{1,50}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.zrdn-instructions",
+   "div.recipe-directions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title",
+    "h2.zrdn-element_recipe_title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.post-author span.author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.zrdn-element_yield",
+    "div.recipe-info span.servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.zrdn-element_prep_time",
+    "div.recipe-info [class*=prep]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.zrdn-element_cook_time",
+    "div.recipe-info [class*=cook]",
+    "ld:cookTime"
+   ],
+   "drop": "^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$"
+  },
+  "additional_time": {
+   "css": [
+    "div.zrdn-element_wait_time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.zrdn-element_total_time",
+    "div.recipe-info [class*=total]"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "img.featured-image",
+    "div.entry-content img[class*=wp-image-]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.featured-image",
+    "div.entry-content img[class*=wp-image-]"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "ol#hovercraft-breadcrumb li:nth-child(3):not(:last-child)",
+    "ld:recipeCategory"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "domain": "pamelatoman.net",
+ "version": 1,
+ "notes": "Hand-written site, no JSON-LD (0 of 134 pages), no recipe plugin. 89 of 134 pages are single recipe pages (div.post.type-page); 45 are tag or category archives (div.post.type-post, h1 'Tag: x' or category name) that repeat full recipe posts and give no rows. The recipe is table.recipe: header row 'Ingredients | Step', then one tr per step; the first td holds that step's ingredients separated by <br>, the second td the step text. Pumpkin-muffins has a second table.recipe after a paragraph 'An alternative recipe...'; that paragraph is the group heading of the second table. No <img> on any of 134 pages. Title in div.post-title h2. 'Source: X' paragraph after the table on 78 of 89 recipe pages ('Source: unknown' dropped; on buttermilk-biscuits it is a bare text node, not selectable). No author byline, servings, times or image credit in the page.",
+ "ingredients": {
+  "scope": [
+   "div.post.type-page"
+  ],
+  "rows": "table.recipe tr > td:first-child",
+  "headings": "table.recipe ~ p:not(:-soup-contains('Source:')):has(~ table.recipe)",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.post.type-page table.recipe tr > td:nth-child(2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.post.type-page div.post-title h2"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div.post.type-page p:-soup-contains('Source:')"
+   ],
+   "strip": "^.*?Source:\\s*|,?\\s*(?:adjusted|modified|adapted) by me\\.?$",
+   "drop": "^(?:unknown|me|myself|)$",
+   "many": true
+  },
+  "image_url": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

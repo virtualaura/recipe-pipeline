@@ -1,0 +1,63 @@
+{
+ "domain": "sunnyvalegarden.com",
+ "version": 1,
+ "notes": "WordPress blog posts, no recipe plugin, no JSON-LD (0 of 65 pages). Ingredients are hand-written in div.entry in several layouts: a toggle box 'h3.toggle-head Ingredients' with <br> lines (28 of 65 pages); a ul after an h2/h3 'Ingredients' label; a <p> with <br> lines after the label or starting with it ('<p>Ingredients<br/>', '<p><strong>Ingredients</strong><br/>'); sub-lists labelled 'Pie shell Ingredients'. Rows run from the Ingredients label to the next Directions/Instructions/Method label. No author on any page (0 of 65 with rel=author or post-meta-author); featured photo in div.single-post-thumb on 65 of 65 pages; no photo credits.",
+ "ingredients": {
+  "scope": [
+   "div.entry div.toggle:has(> h3.toggle-head:is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT')))",
+   "div.entry"
+  ],
+  "rows": "div.toggle:has(> h3.toggle-head:is(:-soup-contains('ngredient'), :-soup-contains('NGREDIENT'))) > div.toggle-content,p:has(> br):-soup-contains-own('ingredients'),:is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(:is(strong, b, em, span):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))), :is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(:is(strong, b, em, span):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) ~ p:not(:is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains-own('Directions'), :-soup-contains-own('DIRECTIONS'), :-soup-contains-own('Instructions'), :-soup-contains-own('INSTRUCTIONS'), :-soup-contains-own('Method'), :-soup-contains-own('METHOD'), :-soup-contains-own('Preparation'), :-soup-contains-own('PREPARATION'), :-soup-contains-own('Preparing'), :-soup-contains-own('You will need'), :-soup-contains-own('Before you begin'),:has(:is(strong, b, em, span):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD'))))):not(:is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(:is(strong, b, em, span):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) ~ :is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains-own('Directions'), :-soup-contains-own('DIRECTIONS'), :-soup-contains-own('Instructions'), :-soup-contains-own('INSTRUCTIONS'), :-soup-contains-own('Method'), :-soup-contains-own('METHOD'), :-soup-contains-own('Preparation'), :-soup-contains-own('PREPARATION'), :-soup-contains-own('Preparing'), :-soup-contains-own('You will need'), :-soup-contains-own('Before you begin'),:has(:is(strong, b, em, span):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD')))) ~ *), :is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(:is(strong, b, em, span):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) ~ :is(ul, ol):not(:is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'), :has(:is(strong, b, em, span):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS')))) ~ :is(h1, h2, h3, h4, h5, h6, p):is(:-soup-contains-own('Directions'), :-soup-contains-own('DIRECTIONS'), :-soup-contains-own('Instructions'), :-soup-contains-own('INSTRUCTIONS'), :-soup-contains-own('Method'), :-soup-contains-own('METHOD'), :-soup-contains-own('Preparation'), :-soup-contains-own('PREPARATION'), :-soup-contains-own('Preparing'), :-soup-contains-own('You will need'), :-soup-contains-own('Before you begin'),:has(:is(strong, b, em, span):is(:-soup-contains('Directions'), :-soup-contains('DIRECTIONS'), :-soup-contains('Instructions'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method'), :-soup-contains('METHOD')))) ~ *) > li",
+  "headings": "div.toggle:has(> div.toggle-content :is(p, h4, h5, strong):is(:-soup-contains-own('Ingredients'), :-soup-contains-own('INGREDIENTS'))) > h3.toggle-head",
+  "split_br": true,
+  "skip": "^\\s*(?:ingredients?|preparation|directions|instructions)\\s*:?\\s*$|^(?:serves\\s*:?\\s*)?\\d+\\s*(?:[–-]\\s*\\d+\\s*)?servings\\.?$",
+  "skip_groups": "^(?:equipment|tools)$",
+  "heading_regex": "^(?!(?:[Ii]ngredients?|INGREDIENTS|[Pp]reparation|PREPARATION|[Dd]irections|DIRECTIONS|[Ii]nstructions|INSTRUCTIONS)\\s*:?$)((?:For (?:the )?)?[A-Z][A-Za-z ]{1,30}?)(?:\\s+(?:[Ii]ngredients|INGREDIENTS)\\s*:?|\\s*:)$",
+  "row_strip": "^[•·\\-\\*]\\s*"
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.entry :is(p, h3, h4, li):is(:-soup-contains('Serves'), :-soup-contains('Yield'), :-soup-contains('Makes '), :-soup-contains('SERVES'), :-soup-contains('YIELD'))"
+   ],
+   "strip": "^.*?\\b(?:serves|yields?|makes)\\b\\s*:?\\s*",
+   "drop": "^.{50,}$"
+  },
+  "image_url": {
+   "css": [
+    "div.single-post-thumb img",
+    "meta[property='og:image']",
+    "div.entry img:is([src*='/wp-content/uploads/'], [src*='/wp-content/gallery/'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.single-post-thumb img[alt]"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.entry p:is(:-soup-contains('ecipe courtesy of'), :-soup-contains('dapted from'), :-soup-contains('ecipe from'))"
+   ],
+   "strip": "^.*?(?:recipe courtesy of|adapted from|recipe from)\\s+|\\.\\s*$",
+   "drop": "^.{60,}$",
+   "many": true
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "domain": "theheartdietitian.com",
+ "version": 1,
+ "notes": "theheartdietitian.com: WP Recipe Maker (WPRM) card on Astra theme, adapted from the mydailymoment.com WPRM starter. 134 pages; .wprm-recipe-image on 124, group names on 31, no WPRM card on about 10 (round-ups such as 13-heart-healthy-smoothies, product pages). Author: post byline span.author-name on all 7 probed pages (Veronica Rouse, with credentials on most), plus a WPRM card author on 12 of 134 (student authors). Credentials after the first comma are stripped. Image credit: a figcaption 'Photo by X' or 'Photo credit: X' on 19 of 134 pages, under post photos of the same shoot as the card image; absent elsewhere.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author-name, .wprm-recipe-author, figcaption:is(:-soup-contains('Recipe by'), :-soup-contains('Recipe and photo by'))"
+   ],
+   "strip": "^.*?Recipe (?:and photo )?by\\s+|\\s*,.*$|\\.\\s*$",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time, .wprm-recipe-prep_time-container .wprm-recipe-time"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time, .wprm-recipe-cook_time-container .wprm-recipe-time"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time, .wprm-recipe-custom_time-container .wprm-recipe-time"
+   ]
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time, .wprm-recipe-total_time-container .wprm-recipe-time"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "figcaption:is(:-soup-contains('Photo by'), :-soup-contains('photo by'), :-soup-contains('Photo credit'), :-soup-contains('Photo Credit'))"
+   ],
+   "strip": "^.*?[Pp]hoto\\s+(?:by|[Cc]redit)\\s*:?\\s*(?:Recipe by\\s+)?|\\s*,.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "domain": "pricechopperready.com",
+ "version": 1,
+ "notes": "WordPress (no plugin, no JSON-LD). Recipe card is div.entry-content: title span.recTitle (h1 on some pages), timing p with span.recPrep ('Prep: X Cook: Y • Serves: N'), one div.recIngre holding all ingredients split at <br> (amount in a span, brand names in strong), numbered method p. No group headings in div.recIngre on 12 of 12 checked pages. 53 of 354 pages are '-video' listing pages with no div.recIngre and no recipe; cheese-board is a product guide. One page (rustic-smashed-potatoes-with-stir-ins) lists stir-in sub-recipe ingredients in plain p outside div.recIngre; not captured. No author or image credit shown.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content:has(div.recIngre)"
+  ],
+  "rows": "div.recIngre",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.entry-content > p:-soup-contains('1.')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "span.recTitle",
+    "div.entry-content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-content img.ngg-singlepic"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-content img.ngg-singlepic"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.recPrep:-soup-contains('Serves')"
+   ],
+   "strip": "^.*Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "span.recPrep:-soup-contains('Prep:')"
+   ],
+   "strip": "^.*?Prep:\\s*|\\s+[A-Z][A-Za-z/ ]*:.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

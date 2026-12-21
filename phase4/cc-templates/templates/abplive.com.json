@@ -1,0 +1,73 @@
+{
+ "domain": "abplive.com",
+ "version": 1,
+ "notes": "news.abplive.com/recipes/ articles with a recipe card: div.recipe-ingredients (present twice, first used), ul > li rows; group names are printed inside the row after the amount ('1 Tablespoon For the Sauce: Extra Virgin Olive Oil'), no heading elements. h1 starts with span.cuisine-name, so og:title is used for the name. Times and serves in div.recipe-labels-category-name (duplicated for mobile). Hero image in div.recipe-summary-banner, caption 'Source: X' gives the credit. Listing pages /recipes/page-N have no recipe card.",
+ "ingredients": {
+  "scope": [
+   "div.abp-story-detail > div.recipe-ingredients"
+  ],
+  "rows": "ul > li"
+ },
+ "method": {
+  "css": [
+   "div.abp-story-detail > div.recipe-ingredients ~ div"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']",
+    "h1.abp-article-title"
+   ],
+   "take": "content"
+  },
+  "author_name": {
+   "css": [
+    "div.abp-article-byline-author a"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.recipe-labels-category-name:-soup-contains('Serve') > span"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.recipe-labels-category-name:-soup-contains('Total time') > span"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.recipe-labels-category-name:-soup-contains('Cook Time') > span"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.recipe-labels-category-name:-soup-contains('Prep Time') > span"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "h1.abp-article-title span.cuisine-name"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-summary-banner img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-summary-banner img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-summary-banner div.fig-caption:-soup-contains('Source')"
+   ],
+   "strip": "^.*Source\\s*:\\s*"
+  }
+ }
+}

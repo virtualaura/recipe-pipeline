@@ -1,0 +1,91 @@
+{
+ "domain": "umami.site",
+ "version": 1,
+ "notes": "umami.site: WPRM card (adapted from the mydailymoment.com WPRM starter) on 283 of 291 pages; the other 8 are /ingredients/ pages with no card and give no rows. Rows li.wprm-recipe-ingredient with a '▢' checkbox glyph stripped; ingredient group headings .wprm-recipe-group-name on 64 pages; 4 pages carry group names only in the instructions container. Name from h2.wprm-recipe-name (h1 also exists on /ingredients/ pages, so it is not used). Author from the 'By Mark Hinds | Updated ...' byline link to /author/ (143 of 143 on try). Image: Kadence featured image div.featured-image-post img on 143 of 143, WPRM card image as fallback. Times: .wprm-recipe-time text repeats the unit ('15 minutes minutes'), removed by strip; Resting Time (custom_time) mapped to additional_time. No course or cuisine marker on 291 of 291 pages. No image credit.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "row_strip": "^\\s*▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "a[href*='/author/']:-soup-contains('By ')"
+   ],
+   "strip": "^\\s*By\\s+|\\s*\\|.*$"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-prep_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour"
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-cook_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour"
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-custom_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour"
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-block-container:has(.wprm-recipe-total_time) .wprm-recipe-time"
+   ],
+   "strip": "(?<=minutes) minutes|(?<=minute) minute|(?<=hours) hours|(?<=hour) hour"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.featured-image-post img",
+    ".wprm-recipe-image img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.featured-image-post img",
+    ".wprm-recipe-image img"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

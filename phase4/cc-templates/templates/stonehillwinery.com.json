@@ -1,0 +1,59 @@
+{
+ "domain": "stonehillwinery.com",
+ "version": 1,
+ "notes": "54 pages, two layouts in div.wysiwyg under h1.hdg-2: WP Ultimate Recipe (wpurp) box on 41 pages (group spans on 41, servings span on 9), plain HTML on 13 pages with p/h5 headings ('CAKE INGREDIENTS:', 'directions:') each followed by a ul; a ul directly after a directions/instructions heading is method and is not taken. Hero image in div.my-8; on 1 page (oyster-dressing) it is the site logo and is excluded. No author, no image credit, no JSON-LD on 54 of 54 pages. 'Serves' appears only inside method text (2 pages).",
+ "ingredients": {
+  "scope": [
+   "div.wpurp-recipe-ingredients",
+   "div.wysiwyg:has(h1.hdg-2)"
+  ],
+  "rows": "li.wpurp-recipe-ingredient, div.wysiwyg > ul:not(:is(p,h2,h3,h4,h5,h6):is(:-soup-contains('irections'),:-soup-contains('IRECTIONS'),:-soup-contains('nstructions'),:-soup-contains('NSTRUCTIONS'),:-soup-contains('ethod'),:-soup-contains('ETHOD')) + ul) > li",
+  "headings": "span.wpurp-recipe-ingredient-group, div.wysiwyg > p, div.wysiwyg > h5, div.wysiwyg > h4, div.wysiwyg > h3"
+ },
+ "method": {
+  "css": [
+   "div.wpurp-recipe-instructions",
+   "div.wysiwyg:has(h1.hdg-2)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.hdg-2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wysiwyg > div.my-8 img:not([src*='Logo'])"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wysiwyg > div.my-8 img:not([src*='Logo'])"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.wpurp-recipe-servings"
+   ]
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.wpurp-rows-row:has(span.wpurp-recipe-prep-time)"
+   ],
+   "strip": "^PREP TIME\\s*"
+  }
+ }
+}

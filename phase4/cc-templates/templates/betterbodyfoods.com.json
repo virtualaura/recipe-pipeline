@@ -1,0 +1,51 @@
+{
+ "domain": "betterbodyfoods.com",
+ "version": 1,
+ "notes": "Custom UIkit theme, no JSON-LD on 72 of 72 pages. Ingredients are p[itemprop=ingredients] inside div.ingredients-wrap div.line; a product 'Read more' link sits beside some rows. Recipe photo is the [itemprop=image] element in the hero (72 of 72 pages carry itemprop=\"image\"). Directions sit in the div after div.ingredients-wrap. No author or image credit shown on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.ingredients-wrap"
+  ],
+  "rows": "div.line p[itemprop=ingredients]"
+ },
+ "method": {
+  "css": [
+   "div.ingredients-wrap ~ div:-soup-contains('Directions')"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "[itemprop=image]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span[itemprop=recipeYield]"
+   ],
+   "strip": "^Serves:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span[itemprop=totalTime]"
+   ],
+   "strip": "^Total time:\\s*"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

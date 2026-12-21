@@ -1,0 +1,50 @@
+{
+ "domain": "blueberryexpert.com",
+ "version": 1,
+ "notes": "WordPress article pages, no recipe plugin, no JSON-LD (70 of 70). Ingredients sit in div.article__content in four shapes: ul/ol li under an Ingredients h2 (delicious-* pages); one p 'Ingredients:' with <br> lines, with or without a leading en dash (brownies, sangria, overnight-oats); a p 'following ingredients:' with <br> lines (jam-recipe); numbered p rows under an Ingredients h2 (popsicle-recipe). No group headings seen. Author: div.article__author prints only 'Author:'; the name is the bio box caption 'Dr. Sarah Smith' inside the article body on 70 of 70 pages. Servings and image credit not captured (0 of 68 in try); times not checked. 2 of 70 pages give no rows (blueberry-pie-recipe: ingredients only in prose).",
+ "ingredients": {
+  "scope": [
+   "div.article__content"
+  ],
+  "rows": "li, p:-soup-contains('– '), p:-soup-contains('Ingredients:'),p:-soup-contains('following ingredients:'), h2:-soup-contains('Ingredient') ~ p:not(h2:-soup-contains('Ingredient') ~ h2 ~ p)",
+  "split_br": true,
+  "row_strip": "^\\s*(?:[–-]|\\d+\\.)\\s*",
+  "skip": "(?i)^\\s*Ingredients\\s*:?\\s*$|following ingredients\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.article__content"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop='headline']"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.article__image img[itemprop='image']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.article__image img[itemprop='image']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.article__content div.wp-caption p.wp-caption-text"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.article__tag"
+   ]
+  }
+ }
+}

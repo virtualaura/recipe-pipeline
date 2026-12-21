@@ -1,0 +1,49 @@
+{
+ "domain": "martinellis.com",
+ "version": 1,
+ "notes": "Custom WordPress theme. Ingredients are p elements in div.post-sidebar under an 'Ingredients' heading; some pages put all rows in one p split by br. Method is an ol in div.post-content. Author printed in div.caption as 'Recipe By X'. Yield in div.post-content h2.h4.",
+ "ingredients": {
+  "scope": [
+   "div.post-sidebar"
+  ],
+  "rows": "p, li",
+  "headings": "h3:not(:-soup-contains('Ingredients')), h4:not(:-soup-contains('Ingredients')), strong:not(:-soup-contains('Ingredients'))",
+  "split_br": true
+ },
+ "method": {
+  "css": [
+   "div.post-content ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "header.post-header h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.caption p.h3"
+   ],
+   "strip": "^\\s*Recipe\\s+By\\s*"
+  },
+  "servings": {
+   "css": [
+    "div.post-content h2.h4:-soup-contains('Serves')",
+    "div.post-content h2.h4:-soup-contains('Makes')"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "section.image-slider img[src*='/uploads/']",
+    "div.post-content img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

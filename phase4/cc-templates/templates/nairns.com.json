@@ -1,0 +1,78 @@
+{
+ "domain": "nairns.com",
+ "version": 1,
+ "notes": "Drupal recipe pages; 106 of 106 have div.field--name-field-recipe-ingredients with one ul and li rows. Group headings are plain li rows such as 'For the blueberry compote'. Author block on 102 of 106 pages, servings on 101 of 106. h1 span.title-content also contains the category block, so the name comes from og:title. No image credit on any sampled page.",
+ "ingredients": {
+  "scope": [
+   "div.field--name-field-recipe-ingredients"
+  ],
+  "rows": "li",
+  "heading_regex": "^((?:For|To) (?:the |The )?[^\\d,]{2,50}?|Toppings?)\\s*:?$"
+ },
+ "method": {
+  "css": [
+   "div.field--name-field-recipe-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "meta[property='og:title']"
+   ],
+   "take": "content"
+  },
+  "image_url": {
+   "css": [
+    "div.field-gallery-full-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.field-gallery-full-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe--author-name"
+   ],
+   "strip": "^Recipe by\\s+",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.field--name-field-recipe-servings div.field__item",
+    "div.field--name-field-recipe-servings"
+   ],
+   "strip": "^Servings\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.field--name-field-recipe-prep-time div.field__item",
+    "div.field--name-field-recipe-prep-time"
+   ],
+   "strip": "^Prep time\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.field--name-field-recipe-cooking-time div.field__item",
+    "div.field--name-field-recipe-cooking-time"
+   ],
+   "strip": "^Cooking time\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "div.field--name-field-recipe-category div.field__item"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

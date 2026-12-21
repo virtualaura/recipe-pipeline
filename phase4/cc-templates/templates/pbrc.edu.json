@@ -1,0 +1,48 @@
+{
+ "domain": "pbrc.edu",
+ "version": 1,
+ "notes": "Static HTML, no JSON-LD on 73 of 73 pages. div#content holds h1, a 'Makes N servings' p, img.img-wrap, ingredient ul lists, then 'Directions' with an ol or a ul. Method ul excluded on 2 of 73 pages. Group heading is the element before each ul. No image on 6 of 73 pages, no servings line on 21 of 73. No author or image credit printed on sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div#content"
+  ],
+  "rows": "ul:not(:is(:-soup-contains('Directions'), :-soup-contains('Instructions')) ~ ul) > li",
+  "headings": ":has(+ ul):not(:-soup-contains('Ingredients')):not(:-soup-contains('Directions')):not(:-soup-contains('Instructions'))"
+ },
+ "method": {
+  "css": [
+   "div#content ol",
+   "div#content :is(:-soup-contains('Directions'), :-soup-contains('Instructions')) ~ ul"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div#content h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div#content img.img-wrap"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div#content p:-soup-contains('Makes')",
+    "div#content p:-soup-contains('Serves')",
+    "div#content p:-soup-contains('Yield')"
+   ],
+   "strip": "^.*?(?:Makes|Serves|Yields?)\\s*:?\\s*(?:about\\s+)?|(?<=servings)[^a-z].*$|(?<=serving)[^a-z].*$|\\s+Each\\b.*$|\\s+1 serving.*$"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

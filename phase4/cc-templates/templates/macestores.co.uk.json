@@ -1,0 +1,67 @@
+{
+ "domain": "macestores.co.uk",
+ "version": 1,
+ "notes": "91 pages, no JSON-LD, one article.rich-text body. Ingredient heading is h2, h3 or p; rows are ul or ol li (nachos has swapped ol and ul), p (pulled-chicken, chili-con-carne), h3 (stuffed-peppers) or bare bullet lines after br (chow-mein, pesto, putanesca, special-fried-rice, sausage-ragu). Bare lines go through the second scope with split_br; skip removes the intro and method lines of that layout. spaghetti-meatballs holds rows as bare text in ul elements without li. No recipe photo inside div.span9.content on any page: 0 of 90 image_url fills on the full try; the images seen are the logo and a page-wrapper CSS background. No author on any of the pages read. Serves or Makes printed on 72 of 91 pages by raw count. beer-can-chicken has no ingredient list.",
+ "ingredients": {
+  "scope": [
+   "article.rich-text",
+   "div.span9.content"
+  ],
+  "rows": ":is(h2,h3,h4,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ :is(ul,ol):not(:is(h2,h3,h4,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS')) ~ *):not(:is(h2,h3,h4):-soup-contains('method') ~ *) > li, :is(h2,h3,h4,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ :is(p,h2,h3,h4,div):not(:is(h2,h3,h4,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'))):not(:is(h2,h3,h4):-soup-contains('method')):not(:is(h2,h3,h4,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS')) ~ *):not(:is(h2,h3,h4):-soup-contains('method') ~ *), :is(h2,h3,h4,p):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) ~ :is(ul,ol):not(:has(li)):not(:is(h2,h3,h4,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS')) ~ *):not(:is(h2,h3,h4):-soup-contains('method') ~ *), article.rich-text:has(> :is(h2,h3,h4):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS')) + br)",
+  "split_br": true,
+  "heading_regex": "^(?:[•·]\\s*)?((?!(?i:ingredients|method|directions|instructions))(?:For the [^,\\d]{2,40}?|[A-Z][^,\\d]{2,40}?(?=\\s*:)))\\s*:?\\s*$",
+  "row_strip": "^\\s*[•·]\\s*",
+  "skip": "^(?:Ingredients|Method|Preparation method|Serves\\b|Makes\\b)|^\\d+\\.\\s+[A-Z]|^(?:Add|Bake|Beat|Boil|Bring|Combine|Cook|Cover|Cut|Drain|Fry|Heat|Leave|Lightly|Mix|Place|Pour|Put|Reduce|Remove|Season|Serve|Simmer|Sprinkle|Stir|Toss|Whisk)\\b.*\\.\\s*$|^(?![•·\\d])(?:(?:\\S+\\s+){5,}\\S*[.!]\\s*$|.{80,})"
+ },
+ "method": {
+  "css": [
+   ":is(h2,h3,h4,p):is(:-soup-contains('Method'),:-soup-contains('METHOD'),:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS')) ~ *",
+   ":is(h2,h3,h4):-soup-contains('method') ~ *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.span9.content img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "article.rich-text > h2:is(:-soup-contains('Serves'),:-soup-contains('SERVES'),:-soup-contains('Makes'),:-soup-contains('MAKES'))"
+   ],
+   "strip": ",.*$"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "article.rich-text > h2:is(:-soup-contains('Serves'),:-soup-contains('SERVES'),:-soup-contains('Makes'),:-soup-contains('MAKES'))"
+   ],
+   "strip": "(?:^|,\\s*)(?![^,]*prep)[^,]*|,\\s*|\\s*(?:preparation|prep)(?:\\s+time)?\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "article.rich-text > h2:is(:-soup-contains('Serves'),:-soup-contains('SERVES'),:-soup-contains('Makes'),:-soup-contains('MAKES'))"
+   ],
+   "strip": "(?:^|,\\s*)(?![^,]*(?:cook|bak))[^,]*|,\\s*|\\s*(?:cooking|baking|cook|bake)(?:\\s+time)?\\s*"
+  },
+  "recipe_category": {
+   "css": [
+    "nav.breadcrumbs li:nth-last-child(2)"
+   ]
+  }
+ }
+}

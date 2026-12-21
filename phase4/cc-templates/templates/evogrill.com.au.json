@@ -1,0 +1,81 @@
+{
+ "domain": "evogrill.com.au",
+ "version": 1,
+ "notes": "Custom WordPress theme, no JSON-LD, og:title is the site name. h1 in div.recipe-intro-content. Ingredients in div.block-ingredients: an 'Ingredients' title, ul > li rows, and p sub-headings ('Alioli (optional)') before further ul lists. Method in the sibling column of div.block--recipe-instructions. Author, Servings and Temperature in div.block-recipe-info rows (recipe-info-title / recipe-info-content). Category in span.category. Recipe photo is a lazyload img in div.recipe-image.",
+ "ingredients": {
+  "scope": [
+   "div.block-ingredients"
+  ],
+  "rows": "li",
+  "headings": "p"
+ },
+ "method": {
+  "css": [
+   "div.block--recipe-instructions > div:not(.recipe-ingredients)"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-intro-content h1",
+    "h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.recipe-image img"
+   ],
+   "take": "attr:alt",
+   "drop": "^Recipe Image$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.block-recipe-info > *:has(div.recipe-info-title:-soup-contains('Author')) div.recipe-info-content"
+   ],
+   "strip": ",\\s*Evo\\s+(?:Owner|Founder|Chef)\\b.*$"
+  },
+  "servings": {
+   "css": [
+    "div.block-recipe-info > *:has(div.recipe-info-title:-soup-contains('Servings')) div.recipe-info-content"
+   ],
+   "drop": "^\\s*$"
+  },
+  "recipe_category": {
+   "css": [
+    "div.block--recipe-header span.category"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

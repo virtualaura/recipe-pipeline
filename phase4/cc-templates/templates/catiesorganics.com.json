@@ -1,0 +1,58 @@
+{
+ "domain": "catiesorganics.com",
+ "version": 1,
+ "notes": "WordPress Flatsome blog, no recipe plugin, no JSON-LD. Recipes are free blocks in div.entry-content: an Ingredients heading (p, div or h3), ingredient paragraphs, divs with <br> lines or list items, then a Directions/Instructions heading.",
+ "ingredients": {
+  "scope": [
+   "div.entry-content.single-page"
+  ],
+  "rows": "div.entry-content :is(p, div, h2, h3, h4, h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'), :-soup-contains('you will need'), :-soup-contains('You will need')) ~ :is(p, div:not(.blog-share):not(:has(ul, ol, h2, h3, h4, h5))):not(:is(p, div, h2, h3, h4, h5):is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('DIRECTIONS'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method:'), :-soup-contains('Preparation')) ~ *, :-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('DIRECTIONS'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method:'), :-soup-contains('Preparation'), div.ingredients *), div.entry-content :is(p, div, h2, h3, h4, h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'), :-soup-contains('you will need'), :-soup-contains('You will need')) ~ :is(ul, ol):not(:is(p, div, h2, h3, h4, h5):is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('DIRECTIONS'), :-soup-contains('INSTRUCTIONS'), :-soup-contains('Method:'), :-soup-contains('Preparation')) ~ *, div.ingredients *) > li, div.entry-content ul:not(:is(p, div, h2, h3, h4, h5):is(:-soup-contains('Ingredients'), :-soup-contains('INGREDIENTS'), :-soup-contains('you will need'), :-soup-contains('You will need')) ~ *):is(:has(+ :is(p, div, h2, h3, h4, h5):is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('DIRECTIONS'), :-soup-contains('INSTRUCTIONS'))), :has(+ ul + :is(p, div, h2, h3, h4, h5):is(:-soup-contains('Directions'), :-soup-contains('Instructions'), :-soup-contains('DIRECTIONS'), :-soup-contains('INSTRUCTIONS')))) > li, div.ingredients p",
+  "split_br": true,
+  "skip": "^\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.entry-content.single-page"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ],
+   "strip": "\\s+-\\s+Caties Organics$"
+  },
+  "author_name": {
+   "css": [
+    "span.meta-author.vcard"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.entry-image img.wp-post-image"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.entry-image img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "h6.entry-category a"
+   ],
+   "many": true
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

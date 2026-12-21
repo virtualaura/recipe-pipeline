@@ -1,0 +1,83 @@
+{
+ "domain": "social-spork.com",
+ "version": 3,
+ "notes": "990 recipe pages, two layouts. Layout A (782 pages): li.ingredient-item rows under div.ingredient-category h4 shopping-category headings, duplicated in desktop div.col-span-8 and mobile div.lg:hidden copies; desktop copy read. Layout B (206 pages): div.space-y-6 boxes with h3 Shopping List / Pantry Items, sometimes two copies. Photo: socialspork-media thumbnail 938/990, YouTube thumbnail 21/990, none 31/990. No image credit on any sampled page. Rows are in the original language while the method is an English translation on many pages.",
+ "ingredients": {
+  "scope": [
+   "div.col-span-8 div.mb-6:has(li.ingredient-item)",
+   "div.col-span-8 div.space-y-6:has(> div.rounded-lg h3)",
+   "div.mb-6:has(li.ingredient-item)",
+   "div.space-y-6:has(> div.rounded-lg h3)"
+  ],
+  "rows": "li.ingredient-item, div.rounded-lg li",
+  "headings": "div.ingredient-category h4, div.rounded-lg h3"
+ },
+ "method": {
+  "css": [
+   "div.col-span-8 ol",
+   "ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.text-gray-600.flex.items-center a.font-semibold"
+   ],
+   "strip": "\\s*\\|.*$|\\s+[-–•]\\s.*$"
+  },
+  "servings": {
+   "css": [
+    "div.grid.grid-cols-2.gap-3 > div:-soup-contains('Serves')"
+   ],
+   "strip": "^\\s*Serves\\s*"
+  },
+  "prep_time": {
+   "css": [
+    "div.grid.grid-cols-2.gap-3 > div:-soup-contains('Prep')"
+   ],
+   "strip": "^\\s*Prep\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.grid.grid-cols-2.gap-3 > div:-soup-contains('Cook')"
+   ],
+   "strip": "^\\s*Cook\\s*"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.font-semibold:-soup-contains('Cuisine') + span.capitalize"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "div.p-4:has(a[href='/creators/User']) div.flex.flex-wrap.gap-2 > span.bg-orange-100"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "img.w-full[src*='socialspork-media']",
+    "img.w-full[src*='img.youtube.com']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "img.w-full[src*='socialspork-media']",
+    "img.w-full[src*='img.youtube.com']"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

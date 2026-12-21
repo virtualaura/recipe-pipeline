@@ -1,0 +1,104 @@
+{
+ "domain": "thecuriousplate.com",
+ "version": 1,
+ "notes": "Two recipe layouts on 160 saved pages. WPRM card (div.wprm-recipe-ingredients-container, li.wprm-recipe-ingredient) on 44 pages. Older microdata card (div#recipe.recipe with div.ingredients holding p/div lines, often <br>-joined, and italic 'for the X:' lines as group headings) on 79 pages. 37 pages have neither card (no ingredients, no method: posts without a recipe card and round-up listings). No wprm-recipe-group-name on any page. Author: span.wprm-recipe-author or span.author[itemprop=author] 'Lauren Grier for The Curious Plate'. 'adapted from X' line inside div#recipe on 11 pages. No image credit on 3 inspected pages.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container",
+   "div#recipe div.ingredients"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.ingredients p, div.ingredients li, div.ingredients div:not(:has(p, div, li)), div.ingredients h4",
+  "headings": ".wprm-recipe-group-name",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Za-z][^:\\d]{0,50}):\\s*$",
+  "skip": "^\\s*(?:recipe\\s+)?adapted from\\b"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions-container",
+   "div#recipe div.instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "div#recipe h2[itemprop='name']",
+    "h1.post-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "div#recipe span.author[itemprop='author']"
+   ],
+   "strip": "\\s+for\\s+The Curious Plate\\s*$"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings",
+    "span[itemprop='recipeYield']"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-prep_time",
+    "div#recipe div.time p:has(meta[itemprop='prepTime'])"
+   ],
+   "strip": "^Prep Time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-cook_time",
+    "div#recipe div.time p:has(meta[itemprop='cookTime'])"
+   ],
+   "strip": "^Cook Time:\\s*"
+  },
+  "total_time": {
+   "css": [
+    "span.wprm-recipe-details.wprm-recipe-total_time",
+    "div#recipe div.time p:has(meta[itemprop='totalTime'])"
+   ],
+   "strip": "^Total Time:\\s*"
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div#recipe img[itemprop='image']",
+    "div.post-content figure img",
+    "div.post-content p img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.post-content figure img",
+    "div.post-content p img"
+   ],
+   "take": "attr:alt"
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ]
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ]
+  },
+  "recipe_source": {
+   "css": [
+    "div#recipe p:-soup-contains('dapted from')",
+    "div.wprm-recipe-container p:-soup-contains('dapted from')"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+(?:the\\s+)?|\\s*\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "domain": "desiappetite.com",
+ "version": 1,
+ "notes": "Custom CMS, no JSON-LD. Recipe pages at /recipes/recipe_details/<id>-<slug>. Name in h2.page_heading; ingredients in div.other_description_left ul.ingredients_list li; method in div.direction_container; times and servings in li.prep_time, li.total_time (labelled COOK TIME), li.servings; author in span.author_name; photo under recipeAdmin/assets/images.",
+ "ingredients": {
+  "scope": [
+   "div.other_description_left"
+  ],
+  "rows": "ul.ingredients_list li",
+  "heading_regex": "^(?:Ingredients\\s+for\\s+)?(.{2,60}?)\\s*:\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.direction_container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "section.recipe_detail h2.page_heading",
+    "h2.page_heading"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.author_name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "li.servings"
+   ],
+   "strip": "^\\s*SERVINGS\\s*:\\s*",
+   "drop": "^(?:0+|0\\s*persons?)?$"
+  },
+  "prep_time": {
+   "css": [
+    "li.prep_time"
+   ],
+   "strip": "^\\s*PREP TIME\\s*:\\s*",
+   "drop": "^(?:0+(?:\\s*minutes?)?)?$"
+  },
+  "cook_time": {
+   "css": [
+    "li.total_time"
+   ],
+   "strip": "^\\s*COOK TIME\\s*:\\s*",
+   "drop": "^(?:0+(?:\\s*minutes?)?)?$"
+  },
+  "image_url": {
+   "css": [
+    "section.recipe_detail img[src*='recipeAdmin/assets/images']",
+    "meta[property='og:image'][content*='recipeAdmin/assets/images']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "section.recipe_detail img[src*='recipeAdmin/assets/images']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

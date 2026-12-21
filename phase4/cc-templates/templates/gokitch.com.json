@@ -1,0 +1,98 @@
+{
+ "domain": "gokitch.com",
+ "version": 4,
+ "notes": "gokitch.com: WP Delicious Recipes plugin (dr- classes) inside an Elementor theme; JSON-LD on 1888 of 1888 pages. Card list is .dr-ingredients-list li; group headings are h4.dr-title inside the list. An Elementor related-posts grid (div.ue_p_title) sits outside the card and is not used. Author: span.dr-byline (150 of 150 tried). Servings: span.dr-yields (102 of 150 tried; marker on 1317 of 1888 pages). Image: first img.wp-post-image in .dr-entry-content (149 of 150 tried); 14 of 1888 pages have no wp-post-image and no card img (bandoura, blondies checked). Category/cuisine: only span.upk-category-name in a related-posts widget, so declared absent. Times: span.dr-prep-time / dr-cook-time / dr-total-time (span.dr-sim-metaa also carries dr-cook-time and holds all times, so excluded).",
+ "ingredients": {
+  "scope": [
+   ".dr-ingredients-list"
+  ],
+  "rows": "li",
+  "headings": "h4.dr-title, h3"
+ },
+ "method": {
+  "css": [
+   ".dr-instructions li, .dr-instruction"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.dr-entry-title",
+    "div.dr-recipe-summary-inner"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.dr-byline"
+   ],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "span.dr-yields"
+   ],
+   "strip": "^Servings:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "span.dr-prep-time"
+   ],
+   "strip": "^Prep Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "span.dr-cook-time:not(.dr-sim-metaa):not(.wpdelicious-meta)",
+    "ld:cookTime"
+   ],
+   "strip": "^Cook Time:?\\s*",
+   "drop": "Total Time|^(?:PT-.*|P|PT|N/?A|none|null|0+|-+|~|\\d{1,2}:\\d{2})$",
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "span.dr-Rest-time"
+   ],
+   "strip": "^Rest Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "span.dr-total-time"
+   ],
+   "strip": "^Total Time:?\\s*",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ld:recipeCategory"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "ld:recipeCuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".dr-entry-content img.wp-post-image",
+    "meta[property=\"og:image\"]"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".dr-entry-content img.wp-post-image"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "domain": "olgasflavorfactory.com",
+ "version": 2,
+ "notes": "Two card plugins: tasty-recipes card (div.tasty-recipes-ingredients-body) on 321 of 471 pages, WPRM card (div.wprm-recipe-ingredients-container) on 150 of 471; 2 WPRM pages (weekly menu plan) have no ingredient rows. Tasty cards put group headings in h4 or in a p ending with a colon (cherry-apple-galette 'Filling:'), and also put ingredient lines in p after the ul (potato-pancake-appetizers: smoked salmon, capers); some older tasty cards hold all ingredients in one p split by br (perfect-pumpkin-pie). WPRM groups use .wprm-recipe-group-name (dill-pickle-spears 'Marinade:'). No image credit on sampled pages. Tasty author is the site name, WPRM author is 'Olga Klyuchits'.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container div.wprm-recipe-ingredients-container",
+   "div.tasty-recipes-ingredients-body"
+  ],
+  "rows": "li.wprm-recipe-ingredient, li, p",
+  "headings": ".wprm-recipe-group-name, h3:not(.wprm-recipe-header), h4",
+  "split_br": true,
+  "heading_regex": "^([^\\d½¼¾⅓⅔][^:]{1,40}):$"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-container div.wprm-recipe-instructions-container",
+   "div.tasty-recipes-instructions"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h2.wprm-recipe-name",
+    "h2.tasty-recipes-title",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.wprm-recipe-author",
+    "span.tasty-recipes-author-name"
+   ]
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings",
+    "span.tasty-recipes-yield"
+   ],
+   "strip": "\\s*\\d+\\s*x$"
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-prep-time-container span.wprm-recipe-time",
+    "span.tasty-recipes-prep-time"
+   ],
+   "strip": "(?<=[a-z])\\s+(mins?|hrs?)$"
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-cook-time-container span.wprm-recipe-time",
+    "span.tasty-recipes-cook-time"
+   ],
+   "strip": "(?<=[a-z])\\s+(mins?|hrs?)$"
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-total-time-container span.wprm-recipe-time",
+    "span.tasty-recipes-total-time"
+   ],
+   "strip": "(?<=[a-z])\\s+(mins?|hrs?)$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine",
+    "span.tasty-recipes-cuisine"
+   ]
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course",
+    "span.tasty-recipes-category"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-image img",
+    "div.tasty-recipes-image img",
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-image img[alt]:not([alt=''])",
+    "div.tasty-recipes-image img[alt]:not([alt=''])",
+    "div.entry-content figure img[alt]:not([alt=''])",
+    "div.entry-content img[alt]:not([alt=''])"
+   ],
+   "take": "attr:alt"
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

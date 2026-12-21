@@ -1,0 +1,70 @@
+{
+ "domain": "buildyourbase.org",
+ "version": 1,
+ "notes": "Craft CMS site, 51 recipe pages, no recipe plugin markup except a nutrition label. Ingredients are li in ul.list-unstyled inside the div.col-md-9 card that holds unclassed li; on ground-beef-pasta-skillet-primavera the first card is empty, so the card is chosen by content, not position. Group headings are li with strong (Marinade, Pico de Gallo, Cajun-Style Beef Sausage:). Directions are li with a class in the second card. Recipe photo is a CSS background-image in div.recipe-single on 51 of 51 pages; og:image is the site banner SDBEEF003-Web-Header on every page and is not used. Attribution sits in a notes card: 'Recipe and photo courtesy of the Beef Checkoff and BeefItsWhatsForDinner.com' on 38 pages (source and image credit), 'Recipe developed by Build Your Base Director of Nutrition, Holly Swee, RD' on 9 pages (author), 'Recipe courtesy of' on 2, 'Adapted from' on 1, none on 1. Servings from the nutrition label 'Serves: N' on 49 of 51. No prep, cook or total time on 51 of 51 pages.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-single div.col-md-9 > div.card:has(ul.list-unstyled > li:not([class]))"
+  ],
+  "rows": "ul.list-unstyled > li",
+  "headings": "ul.list-unstyled > li:has(strong)"
+ },
+ "method": {
+  "css": [
+   "div.recipe-single div.col-md-9 > div.card:has(li[class])"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-single h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-single [style*=background-image]"
+   ],
+   "take": "attr:style",
+   "strip": "^.*?url\\(\\s*['\"]?|['\"]?\\s*\\).*$",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "div.recipe-single div.col-md-9 > div.card :-soup-contains('Recipe developed by'):not(:has(:-soup-contains('Recipe developed by')))"
+   ],
+   "strip": "^.*?Recipe developed by\\s+(?:Build Your Base Director of Nutrition,\\s*)?|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-single div.col-md-9 > div.card :is(:-soup-contains('courtesy of'), :-soup-contains('Adapted from')):not(:has(:-soup-contains('courtesy of'), :-soup-contains('Adapted from')))"
+   ],
+   "strip": "^.*?(?:courtesy of|Adapted from)\\s+(?:the\\s+)?|\\.\\s*$",
+   "many": true
+  },
+  "image_credit": {
+   "css": [
+    "div.recipe-single div.col-md-9 > div.card :-soup-contains('photo courtesy of'):not(:has(:-soup-contains('photo courtesy of')))"
+   ],
+   "strip": "^.*?photo courtesy of\\s+(?:the\\s+)?|\\.\\s*$"
+  },
+  "servings": {
+   "css": [
+    "div.recipe-plugin-detail:-soup-contains('Serves')"
+   ],
+   "strip": "^.*?Serves:\\s*"
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

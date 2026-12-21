@@ -1,0 +1,72 @@
+{
+ "domain": "fox13now.com",
+ "version": 1,
+ "notes": "Brightspot news articles (Scripps). No JSON-LD recipe and no recipe plugin on 188 of 189 pages. The recipe sits in div.RichTextArticleBody-body as plain p, p with <br> lines, or ul/li elements after a p/h2/h3 'Ingredients' marker (bold 'Dry ingredients' on some pages) and before a p/h3 'Directions' or 'Instructions' marker; the marker p sometimes holds the first rows after a <br>. Group headings are h3, bold p ('For the Tzatziki:', 'Wet Ingredients') or a 'For the ...:' line. Lead media in div.ArticlePage-lead is a still photo (brightspotcdn) or a video (uplynk thumbnail). Byline div.ArticlePage-authorName prints 'By: FOX 13 News', 'By: The PLACE', 'By: Chef Jeff Jackson' or 'By: Sponsored Content'. No servings or times markup on 20 of 20 sampled pages.",
+ "ingredients": {
+  "scope": [
+   "div.RichTextArticleBody-body"
+  ],
+  "rows": "p:is(:-soup-contains-own('Ingredients'),:-soup-contains-own('INGREDIENTS'),:has(:is(b,strong,u):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('ingredients'),:-soup-contains('For the')))):has(br), :is(p,h2,h3,h4):is(:-soup-contains-own('Ingredients'),:-soup-contains-own('INGREDIENTS'),:has(:is(b,strong,u):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('ingredients'),:-soup-contains('For the')))) ~ :is(p,h3,h4):not(:is(p,h2,h3,h4):is(:-soup-contains-own('Directions'),:-soup-contains-own('DIRECTIONS'),:-soup-contains-own('Instructions'),:-soup-contains-own('INSTRUCTIONS'),:has(:is(b,strong,u):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'))))):not(:is(p,h2,h3,h4):is(:-soup-contains-own('Ingredients'),:-soup-contains-own('INGREDIENTS'),:has(:is(b,strong,u):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('ingredients'),:-soup-contains('For the')))) ~ :is(p,h2,h3,h4):is(:-soup-contains-own('Directions'),:-soup-contains-own('DIRECTIONS'),:-soup-contains-own('Instructions'),:-soup-contains-own('INSTRUCTIONS'),:has(:is(b,strong,u):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS')))) ~ *), :is(p,h2,h3,h4):is(:-soup-contains-own('Ingredients'),:-soup-contains-own('INGREDIENTS'),:has(:is(b,strong,u):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('ingredients'),:-soup-contains('For the')))) ~ :is(ul,ol):not(:is(p,h2,h3,h4):is(:-soup-contains-own('Ingredients'),:-soup-contains-own('INGREDIENTS'),:has(:is(b,strong,u):is(:-soup-contains('Ingredients'),:-soup-contains('INGREDIENTS'),:-soup-contains('ingredients'),:-soup-contains('For the')))) ~ :is(p,h2,h3,h4):is(:-soup-contains-own('Directions'),:-soup-contains-own('DIRECTIONS'),:-soup-contains-own('Instructions'),:-soup-contains-own('INSTRUCTIONS'),:has(:is(b,strong,u):is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS')))) ~ *) > li",
+  "headings": ":is(h3,h4), p:has(> :is(b,strong)):not(:has(br)):not(:is(:-soup-contains('Directions'),:-soup-contains('DIRECTIONS'),:-soup-contains('Instructions'),:-soup-contains('INSTRUCTIONS'))):not(:is(:-soup-contains('0'),:-soup-contains('1'),:-soup-contains('2'),:-soup-contains('3'),:-soup-contains('4'),:-soup-contains('5'),:-soup-contains('6'),:-soup-contains('7'),:-soup-contains('8'),:-soup-contains('9'),:-soup-contains('½'),:-soup-contains('¼'),:-soup-contains('¾')))",
+  "split_br": true,
+  "heading_regex": "^\\s*([A-Za-z][^0-9:]{0,60}?(?=\\s*:\\s*$)|(?:For|To make) [^0-9:,.]{1,50}?(?=\\s*$))\\s*:?\\s*$",
+  "row_strip": "^[●•]\\s*",
+  "skip": "^\\s*(?:Ingredients|INGREDIENTS)?\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.RichTextArticleBody-body"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.ArticlePage-headline"
+   ],
+   "strip": "(?i)^(?:sunday brunch|recipe):\\s*"
+  },
+  "author_name": {
+   "css": [
+    "div.ArticlePage-authorName"
+   ],
+   "strip": "^By:\\s*",
+   "drop": "^Sponsored Content$"
+  },
+  "servings": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.ArticlePage-lead div.carousel--content-wrapper img.Image[src*='brightspotcdn']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.ArticlePage-lead div.carousel--content-wrapper img.Image[src*='brightspotcdn']"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [
+    "div.ArticlePage-lead:has(div.carousel--content-wrapper img.Image[src*='brightspotcdn']) div.carousel-caption-container div.credit"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

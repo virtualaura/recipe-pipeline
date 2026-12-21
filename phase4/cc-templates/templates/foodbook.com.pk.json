@@ -1,0 +1,102 @@
+{
+ "domain": "foodbook.com.pk",
+ "version": 1,
+ "notes": "Elementor recipe posts, 100 of 100 sampled pages are recipes. Recipe body is free-form in widget elementor-element-8a9e4f2: rows are p or li after an Ingredients label (h1 to h6 or p) and before an Instructions, Directions, Method, How to Make, Steps or Step 1 label. Section labels containing Preparation are not a stop, because 'For Pasta Preparation:' is a group heading on one-pot-creamy-white-sauce-pasta. Hero photo in widget elementor-element-f3cff99, absent on vegetable-stir-fry-with-tofu (1 of 100). Author from the post-info line, 100 of 100. Terms widget elementor-element-78dfc46 mixes meal types, cuisine and ingredient tags in one alphabetical list, so recipe_category is not set. Markers 'Recipe from', 'Adapted from', 'Source:' on 0 of 100 pages; 'Photo' on 1 of 100 pages, in a testimonial widget label on grilled-chicken-caesar-salad, not a credit; 'Reprinted', 'From the book', 'cookbook', 'Cookbook' on 0 of 100 pages.",
+ "ingredients": {
+  "scope": [
+   "div.elementor-element-8a9e4f2 div.elementor-widget-container"
+  ],
+  "rows": ":is(p,li,h1,h2,h3,h4,h5,h6):is(:is(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Ingredient'),p:-soup-contains-own('Ingredients'),p:has(> :is(b,strong,span,em):-soup-contains-own('Ingredients'))) ~ *,:is(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Ingredient'),p:-soup-contains-own('Ingredients'),p:has(> :is(b,strong,span,em):-soup-contains-own('Ingredients'))) ~ * *):not(:is(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Ingredient'),p:-soup-contains-own('Ingredients'),p:has(> :is(b,strong,span,em):-soup-contains-own('Ingredients'))) ~ :is(h1,h2,h3,h4,h5,h6,p):-soup-contains('Instruction','Directions','Method','How to Make','Steps','Step 1'),:is(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Ingredient'),p:-soup-contains-own('Ingredients'),p:has(> :is(b,strong,span,em):-soup-contains-own('Ingredients'))) ~ :is(h1,h2,h3,h4,h5,h6,p):-soup-contains('Instruction','Directions','Method','How to Make','Steps','Step 1') ~ *,:is(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Ingredient'),p:-soup-contains-own('Ingredients'),p:has(> :is(b,strong,span,em):-soup-contains-own('Ingredients'))) ~ :is(h1,h2,h3,h4,h5,h6,p):-soup-contains('Instruction','Directions','Method','How to Make','Steps','Step 1') ~ * *)",
+  "headings": ":is(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Ingredient'),p:-soup-contains-own('Ingredients'),p:has(> :is(b,strong,span,em):-soup-contains-own('Ingredients'))) ~ p:has(> :is(b,strong):only-child):not(:-soup-contains('Ingredients','0','1','2','3','4','5','6','7','8','9','½','¼','¾','⅓','⅔','⅛')), :is(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Ingredient'),p:-soup-contains-own('Ingredients'),p:has(> :is(b,strong,span,em):-soup-contains-own('Ingredients'))) ~ :is(h3,h4,h5,h6):not(:-soup-contains('Ingredient'))",
+  "split_br": true,
+  "heading_regex": "^(.+\\s+Ingredients)\\s*:?\\s*$",
+  "skip": "^\\s*Ingredients?\\s*:?\\s*$|you.ll need\\s*:?\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.elementor-element-8a9e4f2 div.elementor-widget-container"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".elementor-widget-theme-post-title .elementor-heading-title",
+    "meta[property='og:title']"
+   ],
+   "strip": "\\s+-\\s+Foodbook\\s*$"
+  },
+  "image_url": {
+   "css": [
+    "div.elementor-element-f3cff99 img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.elementor-element-f3cff99 img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [
+    "span.elementor-post-info__item--type-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.elementor-element-8a9e4f2 p:-soup-contains('Serving','Serves','Yields')"
+   ],
+   "strip": "^.*?(?:Servings?(?: Size)?|Serves|Yields)\\s*:?\\s*|\\s*(?:Prep|Cook|Total|Time)\\b.*$",
+   "drop": "^.{40,}$"
+  },
+  "prep_time": {
+   "css": [
+    "div.elementor-element-8a9e4f2 p:-soup-contains('Prep Time','Prep time')"
+   ],
+   "strip": "^.*?Prep [Tt]ime\\s*:?\\s*|\\s*(?:Cook|Total|Serv|Yield).*$|\\s+mins$",
+   "drop": "^.{40,}$"
+  },
+  "cook_time": {
+   "css": [
+    "div.elementor-element-8a9e4f2 p:-soup-contains('Cook Time','Cook time')"
+   ],
+   "strip": "^.*?Cook [Tt]ime\\s*:?\\s*|\\s*(?:Prep|Total|Serv|Yield).*$|\\s+mins$",
+   "drop": "^.{40,}$"
+  },
+  "total_time": {
+   "css": [
+    "div.elementor-element-8a9e4f2 p:-soup-contains('Total Time','Total time')",
+    "div.elementor-element-8a9e4f2 p:-soup-contains('Time:'):not(:-soup-contains('Prep Time','Prep time','Cook Time','Cook time'))"
+   ],
+   "strip": "^.*?(?:Total )?[Tt]ime\\s*:?\\s*|\\s*(?:Prep|Cook|Serv|Yield).*$",
+   "drop": "^.{40,}$"
+  },
+  "recipe_cuisine": {
+   "css": [
+    "div.elementor-element-78dfc46 a:-soup-contains-own('Cuisine')"
+   ],
+   "strip": "\\s+Cuisine\\s*$"
+  },
+  "meal_type": {
+   "css": [
+    "div.elementor-element-78dfc46 a:-soup-contains-own('Breakfast','Lunch','Dinner','Snack','Dessert','Drinks')"
+   ],
+   "many": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true,
+   "many": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

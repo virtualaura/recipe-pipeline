@@ -1,0 +1,48 @@
+{
+ "domain": "swayampaaka.com",
+ "version": 1,
+ "notes": "WordPress posts; 316 of 319 pages have no recipe card: ingredients are div.entry-content > ul > li lists under h2/h3 group headings, method in ol and in ul after an h1/h4 'Method:' heading (excluded by the :not(... ~ ul) rule); 3 pages carry a WPRM card (scope tried first, group headings h4.wprm-recipe-group-name, servings on 2 of 3). Kesari bath has a 'Few Benefits of Saffron' ul dropped by skip_groups. Author is the post-meta byline 'SwayamPaaka' (300/300). No photo credit, times, cuisine or source markers found ('Photo', 'Prep time', 'Recipe from' count 0 of 319). Image from og:image; the featured thumbnail is a video play icon.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-container",
+   "div.entry-content"
+  ],
+  "rows": "li.wprm-recipe-ingredient, div.entry-content > ul:not(:is(h1,h2,h3,h4,h5,h6):-soup-contains('Method', 'METHOD', 'Procedure', 'Directions', 'Instructions') ~ ul) > li",
+  "headings": ".wprm-recipe-group-name,div.entry-content > :is(h1,h2,h3,h4,h5,h6)",
+  "skip_groups": "(?i)benefit"
+ },
+ "method": {
+  "css": [
+   "div.wprm-recipe-instructions",
+   "div.entry-content > ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "div.post-meta-inner-wrapper"
+   ],
+   "strip": ",.*$"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "meta[property='og:image']"
+   ],
+   "take": "img"
+  }
+ }
+}

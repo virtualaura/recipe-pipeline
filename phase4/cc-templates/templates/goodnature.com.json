@@ -1,0 +1,75 @@
+{
+ "domain": "goodnature.com",
+ "version": 1,
+ "notes": "Svelte site with a custom layout, no recipe plugin. 73 of 95 pages have section#ingredients with one table per group and h4 group headings where the page has groups. Each table row holds ingredient, imperial weight, metric weight, notes. Directions are a section after the ingredients. 22 of 95 pages have no ingredient table (blog articles, and 3 roundup articles). The hero photo is the img directly under the page header. No photo credit, recipe source or book notice marker on 95 of 95 pages.",
+ "ingredients": {
+  "scope": [
+   "section#ingredients"
+  ],
+  "rows": "tbody tr",
+  "headings": "h4"
+ },
+ "method": {
+  "css": [
+   "aside.section-recipe-details section:has(h2:-soup-contains('Directions'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "main h1"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "header.relative > img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "header.relative > img"
+   ],
+   "take": "attr:alt"
+  },
+  "author_name": {
+   "css": [
+    "header a.link, aside.section-recipe-intro p.italic:-soup-contains('Article Written by')"
+   ],
+   "strip": "^Recipe by .*?Article Written by\\s+",
+   "many": true
+  },
+  "servings": {
+   "css": [
+    "div.bg-gray-100:has(> h2.label:-soup-contains('Yield')) span.title"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.section-recipe-time div:has(> span.label:-soup-contains('Prep Time')) > span.title"
+   ]
+  },
+  "additional_time": {
+   "css": [
+    "div.section-recipe-time div:has(> span.label:-soup-contains('Juice Time'), > span.label:-soup-contains('Blend Time'), > span.label:-soup-contains('Press Time')) > span.title"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "div.section-recipe-time div:has(> span.label:-soup-contains('Total Time')) > span.title"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

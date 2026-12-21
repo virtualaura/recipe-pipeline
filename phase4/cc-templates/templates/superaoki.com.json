@@ -1,0 +1,56 @@
+{
+ "domain": "superaoki.com",
+ "version": 1,
+ "notes": "Japanese supermarket recipes, no JSON-LD. Ingredients are one p with br lines in section.article-recipe-material, first line is the yield, group headings in brackets: 【たれ】, [Ａ], ［Ａ］ (the ［ mark occurs on 23 of 155 pages). Photo in section.article-recipe-title on 154 of 154. No byline and no photo credit in the article text on sampled pages. 1 of 155 pages is the listing https://superaoki.com/recipe/ (no rows).",
+ "ingredients": {
+  "scope": [
+   "section.article-recipe-material"
+  ],
+  "rows": "p",
+  "split_br": true,
+  "skip": "^[（(][^）)]*(分|量|人前)[^）)]*[）)]$",
+  "heading_regex": "^[【\\[［〈＜<《〔]\\s*(.+?)\\s*[】\\]］〉＞>》〕]$"
+ },
+ "method": {
+  "css": [
+   "section.article-recipe-material + *"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1.article-recipe-title__main"
+   ]
+  },
+  "servings": {
+   "css": [
+    "section.article-recipe-material p"
+   ],
+   "take": "text",
+   "strip": "^\\s*[（(]|[）)].*$",
+   "drop": "…|・・・|\\.\\.\\."
+  },
+  "image_url": {
+   "css": [
+    "section.article-recipe-title img[src*='/uploads/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "ul.article-recipe-title__tag li"
+   ],
+   "strip": "^#",
+   "many": true
+  }
+ }
+}

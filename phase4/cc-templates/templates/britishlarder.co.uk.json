@@ -1,0 +1,75 @@
+{
+ "domain": "britishlarder.co.uk",
+ "version": 1,
+ "notes": "Two layouts. New (91 of 156 pages): itemprop microdata, li[itemprop=ingredients] in ul under h3 group headings, h1[itemprop=name], img#hero, li#author. Old (62 of 156): div#recipe with h4 group headings and ul lists, photo in div.topPost, servings in a 'Serves'/'Makes' paragraph, no byline ('Written by' on 0 of 63 old pages; only a site-wide sidebar portrait). No photo credit on any page ('Photo by' 0 of 156; 'Photography' is a sidebar nav link).",
+ "ingredients": {
+  "scope": [
+   "div:has(> ul > li[itemprop=ingredients])",
+   "#recipe"
+  ],
+  "rows": "ul > li",
+  "headings": "h3, h4"
+ },
+ "method": {
+  "css": [
+   "[itemprop=recipeInstructions]",
+   "#recipe"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "h1[itemprop=name]",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "li#author"
+   ],
+   "strip": "^Written by:\\s*",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "[itemprop=recipeYield]",
+    "#recipe p:-soup-contains('Serves')",
+    "#recipe p:-soup-contains('Makes')"
+   ],
+   "drop": "^(?!(?:Serves|Makes)\\b).*$|^.{80,}$"
+  },
+  "image_url": {
+   "css": [
+    "img#hero",
+    "div.topPost img"
+   ],
+   "take": "img"
+  },
+  "image_alt": {
+   "css": [
+    "img#hero",
+    "div.topPost img"
+   ],
+   "take": "attr:alt"
+  },
+  "prep_time": {
+   "css": [
+    "time[itemprop=prepTime]"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "time[itemprop=cookTime]"
+   ]
+  },
+  "total_time": {
+   "css": [
+    "time[itemprop=totalTime]"
+   ]
+  }
+ }
+}

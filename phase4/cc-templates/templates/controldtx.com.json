@@ -1,0 +1,61 @@
+{
+ "domain": "controldtx.com",
+ "version": 1,
+ "notes": "Hand-coded LearnDash topic pages, no JSON-LD on 61 of 61 pages. Recipe sits in div.container.desktop: h2 name, h4 'Serves N:', nutrition and prep/cooking time lists, h4 'Ingredients:' followed by a ul (directly or inside div.row > div.col-sm-6), h4 'Instructions:' followed by an ol. Group headings are li > strong inside the ingredient ul (2 of 61 pages: homemade-pizza, coconut-chocolate-bounty-bites). Photo is img under /user-registration/assets/images/ on 60 of 60 recipe pages, no alt and no credit. No author shown on the page (meta author 'Admin admin' only). 1 of 61 pages is the course listing latest-videos with no rows.",
+ "ingredients": {
+  "scope": [
+   "div.container.desktop"
+  ],
+  "rows": "h4:-soup-contains('Ingredients') ~ ul > li:not(:has(> strong)), h4:-soup-contains('Ingredients') ~ div ul > li:not(:has(> strong))",
+  "headings": "h4:-soup-contains('Ingredients') ~ ul > li:has(> strong), h4:-soup-contains('Ingredients') ~ div ul > li:has(> strong)"
+ },
+ "method": {
+  "css": [
+   "div.container.desktop ol"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.container.desktop h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.container.desktop img[src*='/assets/images/']"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.container.desktop h4:-soup-contains('Serves')"
+   ],
+   "strip": ":\\s*$"
+  },
+  "prep_time": {
+   "css": [
+    "div.container.desktop li:has(> b:-soup-contains('Prep time'))"
+   ],
+   "strip": "^\\s*Prep time:\\s*"
+  },
+  "cook_time": {
+   "css": [
+    "div.container.desktop li:has(> b:-soup-contains('Cooking time'))"
+   ],
+   "strip": "^\\s*Cooking time:\\s*"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}

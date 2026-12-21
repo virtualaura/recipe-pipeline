@@ -1,0 +1,64 @@
+{
+ "domain": "reiterdairy.com",
+ "version": 1,
+ "notes": "96 pages, all recipe pages, 96 of 96 have div.recipe-info-block with h4 Ingredients. Ingredient lines appear in four shapes: ul li; one p per line; one p with br; mixed li and p on one page (chocolate-peppermint-brownie-trifle). Group headings appear as p with u, b or strong, as plain p before a ul, as h4 without color-brown, or as a line ending in a colon. No author byline on 96 of 96 pages (markers Author, Written by, Recipe by: 0). No image credit (Photo, Credit: 0 of 96). 'Courtesy of' on 5 of 96 pages. The main photo is div.recipe-image.print-only img; smoky-whiskey-whipped-cream has an empty src.",
+ "ingredients": {
+  "scope": [
+   "div.recipe-info-block:has(> h4:-soup-contains('Ingredients'))"
+  ],
+  "rows": "li, div.recipe-info-block > p",
+  "headings": "div.recipe-info-block > p:is(:has(> u), :has(> strong), :has(> b), :has(+ ul)):not(:has(br)):not(:-soup-contains('0','1','2','3','4','5','6','7','8','9','¼','½','¾','⅓','⅔','⅛','.',',')), div.recipe-info-block > h4:not(.color-brown), div.recipe-info-block > h3, div.recipe-info-block > h5, div.recipe-info-block > h6",
+  "skip": "^\\s*$|^Recipe for adult consumption",
+  "split_br": true,
+  "heading_regex": "^([^\\d¼½¾⅓⅔⅛].{0,60}):\\s*$"
+ },
+ "method": {
+  "css": [
+   "div.recipe-info-block:has(> h4:-soup-contains('How to'))"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.recipe-title-block h2"
+   ]
+  },
+  "image_url": {
+   "css": [
+    "div.recipe-image.print-only img"
+   ],
+   "take": "img"
+  },
+  "author_name": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "servings": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Serves')) span.prep-value"
+   ]
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Prep Time')) span.prep-value"
+   ]
+  },
+  "cook_time": {
+   "css": [
+    "div.prep-info:has(> span.prep-name:-soup-contains('Cook Time')) span.prep-value"
+   ],
+   "drop": "^(?:N/?A|-+)$"
+  },
+  "recipe_source": {
+   "css": [
+    "div.recipe-info-block p:-soup-contains('Courtesy of')"
+   ],
+   "strip": "^\\s*Courtesy of:?\\s*",
+   "many": true
+  }
+ }
+}
