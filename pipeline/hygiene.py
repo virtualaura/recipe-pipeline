@@ -52,7 +52,7 @@ def join_path() -> pathlib.Path:
 
 
 def verify_path() -> pathlib.Path:
-    return join_path().with_name("verify.db")   # same folder as join.db (phase4/cc-templates/domain_run.py:41-42)
+    return join_path().with_name("legacy-verify.db")   # same folder as join.db (phase4/cc-templates/domain_run.py:41-42)
 
 
 def ro(path) -> sqlite3.Connection:

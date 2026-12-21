@@ -22,6 +22,7 @@ EDITS = [
     (CAP + "CC__capture_body_v3_15.py", f"'{OLD}supabase-recipe-labelling/masters/'", "str(__import__('pathlib').Path(__file__).resolve().parents[2]) + '/input/masters/'"),
     ("is-raw-cleanup-16DEC2026/is_raw_v2_measure.py", 'ROOT.parent / "supabase-recipe-labelling/masters/helper-files/RAW.csv"', 'ROOT / "input/masters/helper-files/RAW.csv"'),
     ("is-raw-cleanup-16DEC2026/is_raw_v4_words.py", f'"{OLD}supabase-recipe-labelling/masters/helper-files/"', 'str(__import__("pathlib").Path(__file__).resolve().parents[1]) + "/input/masters/helper-files/"'),
+    ("pipeline/hygiene.py", 'join_path().with_name("verify.db")', 'join_path().with_name("legacy-verify.db")'),
     ("config.yaml", f"{OLD}recipe-global-database/mirror", "mirror"),
     ("config.yaml", f"{OLD}supabase-recipe-processing/state/join.db", "state/legacy-join.db"),
 ]

@@ -16,7 +16,7 @@ if OUT:
         if isinstance(p, bytes) or "/venv/" in p or "__pycache__" in p:
             return
         p = os.path.abspath(p.replace("file:", "").split("?")[0])
-        if not p.startswith(HOME) or p in missing:
+        if not p.startswith(HOME) or p in missing or p.startswith(OUT):
             return
         outside = not p.startswith(ROOT + "/") and p != ROOT and p != HOME
         try:
@@ -30,11 +30,12 @@ if OUT:
             out_fd = (os.getpid(), os.open(f"{OUT}/{os.getpid()}.txt", os.O_CREAT | os.O_APPEND | os.O_WRONLY))
         os.write(out_fd[1], (p + "\n").encode())
 
-    def stat(p, *a, **k):
-        note(p)
-        return real_stat(p, *a, **k)
+    class Stat:                                  # an object, not a function: pathlib of Python 3.9 stores os.stat on a class
+        def __call__(self, p, *a, **k):
+            note(p)
+            return real_stat(p, *a, **k)
 
-    os.stat = stat
+    os.stat = Stat()
     busy = []
 
     def hook(ev, args):
