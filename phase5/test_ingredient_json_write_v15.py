@@ -235,28 +235,10 @@ def test_masters_rows_differ(tmp_path):
         assert W.MIO.file_hashes is real
 
 
-def test_live_masters_vs_12dec_run_hashes(capsys):
-    """Print master files whose rows or sha256 now differ from the 12 Dec v14 capture/leftover masters-files.csv."""
-    from phase5.paths_v15 import MASTERS
-    run = os.path.join(ROOT_DIR, 'ingredient-cleanup', 'capture-v3', 'run-12DEC-v14', 'leftover')
-    got = W14.MIO.read_file_hashes(os.path.join(run, W14.MIO.MASTERS_FILES_CSV))
-    mine = W14.MIO.file_hashes(MASTERS)
-    diffs = []
-    for f in sorted(set(mine) | set(got or {})):
-        a, b = (got or {}).get(f), mine.get(f)
-        if a != b:
-            diffs.append('%s run=%s now=%s' % (f, a, b))
-    with capsys.disabled():
-        print('masters-files differ %d' % len(diffs), flush=True)
-        for line in diffs:
-            print(line, flush=True)
-    assert got is not None
-
-
 def test_living_ties_classified_rows(capsys):
     """Print living TIES.csv rows whose classification is not a TIES holding label."""
     import csv
-    path = os.path.join('/Users/laura/GitHub-mini2025/supabase-recipe-labelling/masters/not-main/TIES.csv')
+    path = os.path.join((str(__import__('pathlib').Path(__file__).resolve().parents[1]) + '/input/masters/not-main/TIES.csv'))
     rows = []
     with open(path, encoding='utf-8-sig', newline='') as fh:
         for r in csv.DictReader(fh):

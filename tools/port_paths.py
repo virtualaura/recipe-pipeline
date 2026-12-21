@@ -26,6 +26,15 @@ EDITS = [
     ("config.yaml", f"{OLD}supabase-recipe-processing/state/join.db", "state/legacy-join.db"),
 ]
 
+# Second pass, 21 Dec 2026: the same change in tests and in the older versions they compare with (docs/port/test-only-files.txt).
+# Already applied; listed as a record.
+TEST_EDITS = [('ingredient-cleanup/capture-v3/CC__capture_body_v3_12.py', "'/Users/laura/GitHub-mini2025/supabase-recipe-labelling/masters/'"),
+    ('ingredient-cleanup/capture-v3/CC__capture_body_v3_14a.py', "'/Users/laura/GitHub-mini2025/supabase-recipe-labelling/masters/'"),
+    ('ingredient-cleanup/capture-v3/CC__capture_body_v3_8.py', "'/Users/laura/GitHub-mini2025/supabase-recipe-labelling/masters/'"),
+    ('ingredient-cleanup/capture-v3/helpers_ship.py', "'/Users/laura/GitHub-mini2025/supabase-recipe-labelling/masters/helper-files/'"),
+    ('phase5/paths_v14.py', "'/Users/laura/GitHub-mini2025/supabase-recipe-labelling/masters/'"),
+    ('phase5/test_ingredient_json_write_v15.py', "'/Users/laura/GitHub-mini2025/supabase-recipe-labelling/masters/not-main/TIES.csv'")]
+
 if __name__ == "__main__":
     for rel, a, b in EDITS:
         p = ROOT / rel

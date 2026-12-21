@@ -28,7 +28,7 @@ Run from this folder. `status` and `--help` change nothing.
 
 ## Checks
 
-- `venv/bin/python -m pytest -q` for the tests.
+- `tools/run_tests.sh` runs all tests, with the old repositories blocked.
 - `tools/full_check.py OUT --merge`: rebuilds every recipe and compares it with the stored one, line by line.
 - `tools/isolated.sb`: runs a command with the old repositories blocked: `sandbox-exec -f tools/isolated.sb …`.
 - `tools/manifest.py OLD_REPO`: which files equal the old repository. `docs/port/manifest.csv` holds the result.
