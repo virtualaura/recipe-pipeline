@@ -13,7 +13,7 @@ Run from this folder. `status` and `--help` change nothing.
 5. **Push list.** `/usr/bin/python3 phase4/cc-headless/category_report.py`: which pages are good enough to become a recipe.
 6. **Make recipes.** `venv/bin/python -m pipeline records --new`: load, read foods and amounts, write the line JSON, set the raw flag, and merge into `state/phase5.db`. Also `--domains`, `--urls FILE`, `--all`; `--dry` merges nothing; `--review-files` rewrites the review lists in `input/masters/not-main/`, for a run on all recipes.
    Reject a site: `venv/bin/python -m tools.reject_domains.server`, then open `http://127.0.0.1:8765`. It also deletes the site's files in the bucket.
-7. **Push.** `venv/bin/python -m phase5.push_loop`: sends ready recipes. Needs a Supabase address, which is not in this copy.
+7. **Push.** First `venv/bin/python tools/pre_push_check.py` (read-only: tables, columns, counts), then `venv/bin/python -m phase5.push_loop`: sends ready recipes. Needs a Supabase address, which is not in this copy.
 
 ## Databases in `state/`
 
