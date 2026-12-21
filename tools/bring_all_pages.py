@@ -1,10 +1,10 @@
-"""One-time: clone the saved page of every pushable address into mirror/ (APFS clones). bring_all_pages.py OLD_MIRROR"""
+"""One-time: clone the saved page of every address in the push list, pushable or not into mirror/ (APFS clones). bring_all_pages.py OLD_MIRROR"""
 import csv, os, sqlite3, subprocess, sys, time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT, old, t = Path(__file__).resolve().parents[1], Path(sys.argv[1]), time.time()
-want = {r["url"] for r in csv.DictReader(open(ROOT / "reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv")) if r["pushable"] == "1"}
+want = {r["url"] for r in csv.DictReader(open(ROOT / "reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv"))}
 con = sqlite3.connect(f"file:{ROOT / 'state/phase4.db'}?mode=ro", uri=True)
 by = defaultdict(list)
 for u, p in con.execute("SELECT url, object_path FROM page WHERE missing = 0"):

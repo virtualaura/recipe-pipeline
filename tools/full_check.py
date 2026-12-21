@@ -34,6 +34,9 @@ if __name__ == "__main__":
         mark = a.out / f"round-{k}.json"
         if mark.exists():
             continue
+        free = shutil.disk_usage(ROOT).free // 10**9
+        if free < 12:
+            sys.exit(f"stopped before round {k + 1}: {free} GB free, 12 needed; start again to continue")
         run = ROOT / f"work/full-{k}"
         shutil.rmtree(run, ignore_errors=True)
         parts = [run / f"p{i}" for i in range(a.parts)]
