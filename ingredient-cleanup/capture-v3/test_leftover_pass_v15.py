@@ -135,8 +135,13 @@ def reread(raw, **ln):
     return (got[0], got[2]) if got else (None, 'unknown')
 
 
+# PO 19 Dec: WHEAT.csv now holds `gluten free gnocchi`. Capture matches that master.
+# Leftover GF stays dropped: the line is not rewritten to `gnocchi`.
+_gf_j, _gf_st = cap.build('500g San Remo Gluten Free Gnocchi', dict(quantity='500', unit='g'), lctx)
+check('v14 4.5 GF dropped: 500g San Remo Gluten Free Gnocchi matches master gluten free gnocchi',
+      (_gf_st, _gf_j.get('master_food'), _gf_j.get('classification'), hasattr(L, 'GFREE')),
+      ('approved', 'gluten free gnocchi', 'WHEAT:PASTA:GF', False))
 for raw, ln, rule in [
-        ('500g San Remo Gluten Free Gnocchi', dict(quantity='500', unit='g'), 'GF'),
         ('Spices Salt, pepper, lemon juice, vinegar', dict(quantity='1'), 'C1'),
         ('Sprinkle with Powdered Sugar. Serve with Maple Syrup for dipping.', dict(quantity='1'), 'D1'),
         ('4 cups (1L) GAY LEA - Cottage Cheese 4%', dict(quantity='4', unit='cups', alt_quantity='1', alt_unit='L'), 'BD'),

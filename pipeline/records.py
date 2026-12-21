@@ -150,6 +150,25 @@ def merge(parts, db=DB):
     return n
 
 
+def review_files(parts, masters=MASTERS, db=DB):
+    """As run_step6_v15.sh after the leftover pass: rewrite masters/not-main/{TIES,TO-CLASSIFY,LEFTOVERS,UNCLEAR,HEADINGS}.csv
+    from the leftover output of every part. The files hold this run's lines only, so this belongs to a run on all recipes."""
+    out = parts[0].parent / "leftover-all"
+    out.mkdir(exist_ok=True)
+    with open(out / "lines.jsonl", "wb") as fh:
+        for p in parts:
+            with open(p / "leftover/lines.jsonl", "rb") as src:
+                shutil.copyfileobj(src, fh)
+    for name in ("MIXED.csv", "UNCLEAR-LINES.csv"):
+        with open(out / name, "wb") as fh:
+            for i, p in enumerate(parts):
+                rows = (p / "leftover" / name).read_bytes().splitlines(keepends=True)
+                fh.writelines(rows if i == 0 else rows[1:])
+    cap = ROOT / "ingredient-cleanup/capture-v3"
+    for script, more in (("build_to_classify_v15.py", []), ("write_headings_csv_v15.py", ["--db", db])):
+        step(script[:-3], ["-I", cap / script, out, "--masters", f"{masters}/", *more], out)
+
+
 def cmd(args):
     t = time.time()
     urls = sorted(set(select(args)))
@@ -171,6 +190,9 @@ def cmd(args):
         print(f"records: dry run, nothing merged ({time.time() - t:.0f}s)")
         return 0
     print(f"records: merged {json.dumps(merge(parts))} ({time.time() - t:.0f}s)", flush=True)
+    if args.review_files:
+        review_files(parts)
+        print(f"records: review files written in {MASTERS / 'not-main'} ({time.time() - t:.0f}s)", flush=True)
     if not args.keep:
         for p in parts:
             for big in ("load", "capture", "raw"):
@@ -191,4 +213,6 @@ def add_parser(sub):
     p.add_argument("--unclear", help="list of unclear foods the leftover pass leaves alone (default: masters/not-main/UNCLEAR.csv)")
     p.add_argument("--dry", action="store_true")
     p.add_argument("--keep", action="store_true")
+    p.add_argument("--review-files", action="store_true", help="also rewrite masters/not-main/{TIES,TO-CLASSIFY,LEFTOVERS,UNCLEAR,HEADINGS}.csv; "
+                   "for a run on all recipes")
     p.set_defaults(func=cmd)
