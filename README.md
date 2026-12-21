@@ -26,6 +26,7 @@ Run from this folder. `status` and `--help` change nothing.
 - `legacy-join.db`, `legacy-verify.db`: source name, publication date and address check of recipes from the first collections. Extracts of `join.db` and `verify.db`.
 - `legacy-hygiene.db`: old addresses that must not be downloaded again.
 - `discovery.db`: the judgement per site from the first web search. The search for new addresses reads its recipe paths.
+- `crawl.db`, `pages.db`: the first download round. Only the reject page uses them, to find and delete a site's files in the bucket.
 - `seed-bar.db`: progress of reading site maps for seed sites.
 
 ## Checks
