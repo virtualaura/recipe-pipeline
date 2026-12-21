@@ -40,4 +40,10 @@ Run from this folder. `status` and `--help` change nothing.
 
 ## Set up on this computer
 
-`python3.13 -m venv venv && venv/bin/pip install -r requirements.txt`. The template steps use `/usr/bin/python3` with `beautifulsoup4==4.12.3` and `lxml==6.0.2`, because seven templates hold a pattern that Python 3.11 and later refuse. `state/`, `mirror/`, `secrets/` and `venv/` are not in git.
+`python3.13 -m venv venv && venv/bin/pip install -r requirements.txt`. The template steps use `/usr/bin/python3` with `beautifulsoup4==4.12.3` and `lxml==6.0.2`, because seven templates hold a pattern that Python 3.11 and later refuse. 
+
+Not in git, so a new clone needs them from this computer:
+
+- `state/` (the databases), `mirror/` (the saved pages), `secrets/gcs-key.json`;
+- `input/lid.176.bin`, the public fastText language model (131 MB; GitHub accepts files up to 100 MB);
+- `reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv`, the push list (147 MB), written again by the push list step.

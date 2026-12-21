@@ -55,7 +55,9 @@ def select(args):
     if args.new:
         con = ro(DB)
         have = {u for (u,) in con.execute("SELECT url FROM recipes")} | {u for (u,) in con.execute("SELECT url FROM load_skip")}
-        rows = [(u, d) for u, d in rows if u not in have]
+        from phase5.loader_v2 import variants
+        keep = {u: k for u, (outcome, k) in variants().items() if outcome == "import"}     # stored under another spelling
+        rows = [(u, d) for u, d in rows if u not in have and keep.get(u, u) not in have]
     urls = [u for u, _ in rows]
     return urls[:args.limit] if args.limit else urls
 
