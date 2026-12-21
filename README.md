@@ -12,6 +12,7 @@ Run from this folder. `status` and `--help` change nothing.
 4. **Apply templates.** `venv/bin/python -m pipeline templates apply --hours H`: reads the pages of known sites with their template into `state/cc-templates.db`.
 5. **Push list.** `/usr/bin/python3 phase4/cc-headless/category_report.py`: which pages are good enough to become a recipe.
 6. **Make recipes.** `venv/bin/python -m pipeline records --new`: load, read foods and amounts, write the line JSON, set the raw flag, and merge into `state/phase5.db`. Also `--domains`, `--urls FILE`, `--all`; `--dry` merges nothing; `--review-files` rewrites the review lists in `input/masters/not-main/`, for a run on all recipes.
+   Reject a site: `venv/bin/python -m tools.reject_domains.server`, then open `http://127.0.0.1:8765`. It also deletes the site's files in the bucket.
 7. **Push.** `venv/bin/python -m phase5.push_loop`: sends ready recipes. Needs a Supabase address, which is not in this copy.
 
 ## Databases in `state/`
@@ -24,6 +25,7 @@ Run from this folder. `status` and `--help` change nothing.
 - `recipes.db`: approved food phrases for the loader's amount reader. A 6 MB extract of the old 5.5 GB file.
 - `legacy-join.db`, `legacy-verify.db`: source name, publication date and address check of recipes from the first collections. Extracts of `join.db` and `verify.db`.
 - `legacy-hygiene.db`: old addresses that must not be downloaded again.
+- `discovery.db`: the judgement per site from the first web search. The search for new addresses reads its recipe paths.
 - `seed-bar.db`: progress of reading site maps for seed sites.
 
 ## Checks
@@ -31,6 +33,8 @@ Run from this folder. `status` and `--help` change nothing.
 - `tools/run_tests.sh` runs all tests, with the old repositories blocked.
 - `tools/full_check.py OUT --merge`: rebuilds every recipe and compares it with the stored one, line by line.
 - `tools/isolated.sb`: runs a command with the old repositories blocked: `sandbox-exec -f tools/isolated.sb …`.
+- `tools/old_code_check.py`: runs the original code and this code on the recipes a rebuild changed.
+- `tools/trace/` and `tools/trace_report.py`: with `TRACE_FILES=DIR PYTHONPATH=tools/trace` a run notes every file it looks for and does not find. Many steps skip a missing file without a message, so this is run after each change of files.
 - `tools/manifest.py OLD_REPO`: which files equal the old repository. `docs/port/manifest.csv` holds the result.
 
 ## Set up on this computer

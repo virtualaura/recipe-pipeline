@@ -10,6 +10,8 @@ for r in csv.DictReader(open(R / "docs/port/used-files.csv")):
     for p in re.findall(r"(?:state|input|reports|output|secrets|recipe-language|ingredient-cleanup|is-raw[\w-]*|backlog-issues|phase\d|learnings|tasks|supabase|tools|docs|html)/[\w./ -]+", s):
         p = p.strip(" ./")
         if (O / p).exists() and not (R / p).exists(): hit[p].add(r["file"])
+    for p in re.findall(r"""ROOT\s*/\s*f?["']([\w.-]+\.\w+)["']""", (R / r["file"]).read_text(errors="replace")):   # top-level files
+        if (O / p).exists() and not (R / p).exists(): hit[p].add(r["file"])
 rows = sorted((p, "folder" if (O / p).is_dir() else (O / p).stat().st_size, "; ".join(sorted(f))) for p, f in hit.items())
 csv.writer(open(R / "docs/port/missing-files.csv", "w", newline="")).writerows([("path", "bytes", "named in"), *rows])
 [print(*r, sep=" | ") for r in rows]
