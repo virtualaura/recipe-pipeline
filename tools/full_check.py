@@ -26,10 +26,10 @@ if __name__ == "__main__":
     a.add_argument("--per-part", type=int, default=6000); a.add_argument("--merge", action="store_true")
     a = a.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    urls = sorted({r["url"] for r in csv.DictReader(open(rec.PUSHABLE, newline="")) if r["pushable"] == "1"})
+    urls = rec.groups({r["url"] for r in csv.DictReader(open(rec.PUSHABLE, newline="")) if r["pushable"] == "1"})   # groups of spellings
     size, t = a.parts * a.per_part, time.time()
     rounds = [urls[i:i + size] for i in range(0, len(urls), size)]
-    print(f"{len(urls)} addresses, {len(rounds)} rounds", flush=True)
+    print(f"{len(urls)} recipe addresses, {len(rounds)} rounds", flush=True)
     for k, chunk in enumerate(rounds):
         mark = a.out / f"round-{k}.json"
         if mark.exists():
@@ -42,7 +42,7 @@ if __name__ == "__main__":
         parts = [run / f"p{i}" for i in range(a.parts)]
         for i, p in enumerate(parts):
             p.mkdir(parents=True)
-            (p / "urls.txt").write_text("\n".join(chunk[i::a.parts]) + "\n")
+            (p / "urls.txt").write_text("\n".join(u for g in chunk[i::a.parts] for u in g) + "\n")
         with ThreadPoolExecutor(a.parts) as pool:
             list(pool.map(lambda p: rec.one_part(p, rec.MASTERS / "not-main/UNCLEAR.csv"), parts))
         n, rows = collections.Counter(), []

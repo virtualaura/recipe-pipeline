@@ -59,6 +59,21 @@ def select(args):
     return urls[:args.limit] if args.limit else urls
 
 
+def groups(urls, spellings=None):
+    """The addresses grouped by the recipe address they are stored under (phase5.loader_v2.variants), other spellings of the same
+    recipe added, each group in load-list order: the loader keeps the first spelling and skips the rest, so a group stays in one part."""
+    if spellings is None:
+        from phase5.loader_v2 import variants
+        spellings = {u: keep for u, (outcome, keep) in variants().items() if outcome == "import"}
+    want, out = {spellings.get(u, u) for u in urls}, {}
+    with open(PUSHABLE, newline="") as fh:
+        for r in csv.DictReader(fh):
+            keep = spellings.get(r["url"], r["url"])
+            if keep in want and (r["pushable"] == "1" or r["url"] in urls):
+                out.setdefault(keep, []).append(r["url"])
+    return [out[k] for k in sorted(out)]
+
+
 def step(name, cmd, part, cwd=ROOT):
     t = time.time()
     with open(part / f"{name}.log", "w") as log:
@@ -171,7 +186,8 @@ def review_files(parts, masters=MASTERS, db=DB):
 
 def cmd(args):
     t = time.time()
-    urls = sorted(set(select(args)))
+    together = groups(set(select(args)))
+    urls = [u for g in together for u in g]
     if not urls:
         print("records: nothing to load")
         return 0
@@ -181,7 +197,7 @@ def cmd(args):
     parts = [run / f"p{i}" for i in range(k)]
     for i, p in enumerate(parts):
         p.mkdir(parents=True)
-        (p / "urls.txt").write_text("\n".join(urls[i::k]) + "\n")
+        (p / "urls.txt").write_text("\n".join(u for g in together[i::k] for u in g) + "\n")
     print(f"records: {len(urls)} addresses in {k} parts, {run}", flush=True)
     with ThreadPoolExecutor(k) as pool:
         for name, english, sec in pool.map(lambda p: one_part(p, unclear), parts):
