@@ -4,7 +4,7 @@
 
 Method text: read again from the saved page (is_raw_v2_measure.method_for: template method, else JSON-LD, else page text).
 Values: true '1', false '0', null empty. A recipe with an ALCOHOL or JUNK food is false (SKIP_CLASS).
-A page that cannot be read stops the run.
+A saved page file that cannot be read stops the run. A recipe without a row in phase4.db `page` has no method text (as v15); it is printed.
 """
 import argparse
 import collections
@@ -69,7 +69,10 @@ def main():
         with ProcessPoolExecutor(a.workers) as pool:
             for got in pool.map(methods, [rest[i:i + 100] for i in range(0, len(rest), 100)]):
                 known.update({r["id"]: r for r in got})
-    unread = [r for r in known.values() if "FileNotFound" in r["src"] or "not found" in r["src"]]
+    no_row = [r["id"] for r in known.values() if r["src"] == "page row not found"]
+    if no_row:                               # as v15: read as no method text, but named
+        print(f"raw flag: {len(no_row)} recipes without a row in phase4.db page, no method text: {' '.join(no_row[:20])}")
+    unread = [r for r in known.values() if r["id"] not in no_row and ("FileNotFound" in r["src"] or "not found" in r["src"])]
     if unread:                               # an unread page would silently become "not raw"
         sys.exit(f"raw flag: {len(unread)} saved pages could not be read, first {unread[0]['id']} ({unread[0]['src']})")
     with open(a.work / "v4-methods.jsonl", "w") as fh:
