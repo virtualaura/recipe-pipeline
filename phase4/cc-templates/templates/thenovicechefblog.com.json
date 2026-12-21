@@ -1,0 +1,103 @@
+{
+ "domain": "thenovicechefblog.com",
+ "version": 1,
+ "notes": "WP Recipe Maker (WPRM) card on 814 pages by plugin marker. Rows li.wprm-recipe-ingredient; the checkbox glyph is stripped from each row. Groups .wprm-recipe-group-name; some cards (caprese-stuffed-avocado) type the headings as ingredient rows ending in a colon, tagged by heading_regex. Author: byline span.entry-author-name ('by: Jessica Segarra'); the card prints variants of the same person ('Jessica - The Novice Chef', 'Jessica'), used only as fallback. Roundup pages (30-best-valentines-day-desserts) hold 32 roundup cards, no ingredient container, so no rows; the name is taken from the main card or the h1, the photo from the main card only. Additional time from the WPRM custom time container. Recipe source from 'adapted from' lines in the card notes. No image credit seen.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name",
+  "heading_regex": "^(?:▢\\s*)?([^:]+?)\\s*:\\s*$",
+  "row_strip": "^▢\\s*"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-name",
+    "h1.infinite-single-article-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name",
+    ".wprm-recipe-container .wprm-recipe-author"
+   ],
+   "strip": "^by:\\s*"
+  },
+  "servings": {
+   "css": [
+    "span.wprm-recipe-servings-with-unit",
+    "span.wprm-recipe-servings"
+   ],
+   "absent_if_unmatched": true
+  },
+  "prep_time": {
+   "css": [
+    ".wprm-recipe-prep-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    ".wprm-recipe-cook-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    ".wprm-recipe-custom-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    ".wprm-recipe-total-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [
+    "span.wprm-recipe-course"
+   ],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [
+    "span.wprm-recipe-cuisine"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    ".wprm-recipe-container .wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_source": {
+   "css": [
+    ".wprm-recipe-notes-container span:-soup-contains('dapted from'):not(:has(span))"
+   ],
+   "strip": "^.*?[Aa]dapted from\\s+|\\s*\\.\\s*$",
+   "many": true,
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}
