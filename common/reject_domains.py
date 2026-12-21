@@ -13,7 +13,11 @@ preview what would go (rows per database and table, the URLs) -> apply. Apply, p
      `recipes`/`recipe_processing`/`url_check`, so a rejected recipe cannot be pushed (PO 5-NOV);
   4. optionally delete the saved HTML: the local mirror files and, separately, the cloud copies.
 
-A domain matches its exact host, `www.` and any subdomain. verify.db (serving store) is not touched (PO 29-SEP).
+A domain matches its exact host, `www.` and any subdomain. PO 21-DEC: a rejected site goes from ALL databases, so
+cc-templates.db (template versions, runs, read values), legacy-verify.db, legacy-hygiene.db `verify_seed_unharvested` and
+seed-bar.db are included, and the files of pages in crawl.db and crawl-new.db (`new/`). This replaces "verify.db is not
+touched" (PO 29-SEP). Kept on purpose: the marks that keep the site out (crawl `domains`, discovery `evidence`, this list) and
+legacy-hygiene.db `do_not_chase_url`, the addresses never to visit again. A template file in git is not removed.
 """
 from __future__ import annotations
 
@@ -36,14 +40,16 @@ def _paths() -> dict[str, Path]:
     return {"crawl": ROOT / "state" / "crawl.db", "discovery": ROOT / "state" / "discovery.db",
             "pages": ROOT / "state" / "pages.db", "recipes": ROOT / "state" / "recipes.db",
             "join": join_db, "phase4": ROOT / "state" / "phase4.db", "phase5": ROOT / "state" / "phase5.db",
-            "crawl_new": ROOT / "state" / "crawl-new.db", "pages_new": ROOT / "state" / "pages-new.db"}
+            "crawl_new": ROOT / "state" / "crawl-new.db", "pages_new": ROOT / "state" / "pages-new.db",
+            "cc": ROOT / "state" / "cc-templates.db", "verify": ROOT / "state" / "legacy-verify.db",
+            "hygiene": ROOT / "state" / "legacy-hygiene.db", "seed_bar": ROOT / "state" / "seed-bar.db"}
 
 
 @dataclass
 class Target:
     db: str
     table: str
-    by: str          # "domain": match the domain column; "url": match the domain's URLs; "recipe": rows of the domain's recipes
+    by: str          # "domain": match the domain column; "url": match the domain's URLs; "recipe": rows of the domain's recipes; "run": rows of the domain's template runs
     action: str      # "delete" or "mark"
 
 
@@ -61,6 +67,13 @@ TARGETS = [
     Target("pages_new", "pages", "domain", "delete"),
     Target("phase5", "recipe_processing", "recipe", "delete"), Target("phase5", "url_check", "url", "delete"),
     Target("phase5", "recipes", "domain", "delete"),
+    # cc-templates.db: the rows found through `run` go before `run` itself (PO 21-DEC)
+    Target("cc", "field", "run", "delete"), Target("cc", "spot_check", "run", "delete"), Target("cc", "page", "run", "delete"),
+    Target("cc", "run", "domain", "delete"), Target("cc", "template_version", "domain", "delete"),
+    Target("cc", "fixture", "domain", "delete"), Target("cc", "learning_note", "domain", "delete"),
+    Target("cc", "domain_platform", "domain", "delete"), Target("cc", "domain", "domain", "delete"),
+    Target("verify", "recipe", "domain", "delete"), Target("hygiene", "verify_seed_unharvested", "domain", "delete"),
+    Target("seed_bar", "loc", "domain", "delete"), Target("seed_bar", "seed", "domain", "delete"),
 ]
 
 
@@ -157,6 +170,9 @@ def _where(con, t: Target, d: str, urls: list[str]) -> tuple[str, dict]:
     if t.by == "recipe":
         where, params = _domain_where(con, "recipes", d)
         return f"recipe_id IN (SELECT id FROM recipes WHERE {where})", params
+    if t.by == "run":
+        where, params = _domain_where(con, "run", d)
+        return f"run_id IN (SELECT run_id FROM run WHERE {where})", params
     con.execute("CREATE TEMP TABLE IF NOT EXISTS rej_urls (url TEXT PRIMARY KEY)")
     con.execute("DELETE FROM rej_urls")
     con.executemany("INSERT OR IGNORE INTO rej_urls VALUES (?)", [(u,) for u in urls])
@@ -172,7 +188,7 @@ def preview(domain: str, paths: dict[str, Path] | None = None) -> dict:
         con = cons.get(t.db)
         if con is None or t.table not in _tables(con):
             continue
-        where, params = _where(con, t, d, urls) if t.by in ("domain", "recipe") else (None, None)
+        where, params = _where(con, t, d, urls) if t.by in ("domain", "recipe", "run") else (None, None)
         if where:
             n = con.execute(f"SELECT count(*) FROM {t.table} WHERE {where}", params).fetchone()[0]
         else:
@@ -197,12 +213,18 @@ def _files(cons, d: str) -> dict[str, list[str]]:
         where, params = _domain_where(cons["phase4"], "page", d)
         mirror = [r[0] for r in cons["phase4"].execute(
             f"SELECT object_path FROM page WHERE {where} AND object_path IS NOT NULL", params)]
-    if "pages" in cons and "pages" in _tables(cons["pages"]):
-        cols = {r[1] for r in cons["pages"].execute("PRAGMA table_info(pages)")}
-        if "gcs_html" in cols:
-            where, params = _domain_where(cons["pages"], "pages", d)
-            cloud = [r[0] for r in cons["pages"].execute(
-                f"SELECT gcs_html FROM pages WHERE {where} AND gcs_html IS NOT NULL AND gcs_html != ''", params)]
+    for db, table in (("pages", "pages"), ("crawl", "urls"), ("crawl_new", "urls")):     # crawl-new.db: bucket folder new/
+        if db not in cons or table not in _tables(cons[db]):
+            continue
+        if "gcs_html" not in {r[1] for r in cons[db].execute(f"PRAGMA table_info({table})")}:
+            continue
+        where, params = _domain_where(cons[db], table, d)
+        found = [r[0] for r in cons[db].execute(
+            f"SELECT gcs_html FROM {table} WHERE {where} AND gcs_html IS NOT NULL AND gcs_html != ''", params)]
+        cloud += found
+        if db == "crawl_new":
+            mirror += found                              # same path below mirror/, also before the page is registered
+    mirror, cloud = sorted(set(mirror)), sorted(set(cloud))
     return {"mirror": mirror, "cloud": cloud}
 
 

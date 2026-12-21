@@ -184,41 +184,32 @@ def main():
         w.writeheader()
         w.writerows({k: r.get(k, 0) for k in cols} for r in rows)
     T = {k: sum(r.get(k, 0) for r in rows) for k in cols[1:-1]}
-    val = defaultdict(lambda: defaultdict(dict))   # validation sample 18-OCT: domain -> category -> url -> right?
-    for x in csv.DictReader(open(ROOT / 'reports/phase4/cc-templates/validation-sample-18oct/items.csv')):
-        if x['verdict'] != 'cannot_judge':
-            v = val[x['domain']][x['category']]
-            v[x['url']] = v.get(x['url'], True) and x['verdict'] == 'right'
-    def vr(d, cat):
-        v = val[d][cat] if d else {u: ok for dd in val.values() for u, ok in dd[cat].items()}
-        return f'{sum(v.values())} / {len(v)}' if v else '—'
     md = ['# Pages that pass every check, per category, and pages that can be pushed — 19-OCT', '',
           'Source: each domain\'s last run in `state/cc-templates.db`; JSON-LD authors from `state/phase4.db`. Script: '
           '`phase4/cc-headless/category_report.py`. Redirected URLs are already out (G-14).', '',
           '**(100%)** = every check of that category passes on the page. A check pass is not a validation. '
-          '**Validated correct** = pages an Opus reviewer read on 18-OCT and found right in every field of the category, '
-          'out of the pages it judged.', '',
+          '',
           '- **Cat1:** name, ingredient rows, image.',
           '- **Cat2:** author, servings, photo credit. **Cat2+:** Cat2, with every JSON-LD author captured.',
           '- **Cat3:** times, category or cuisine, image alt, and no printed recipe source or book title missed (PO 20-OCT; '
           'measured only on domains rerun after 19-OCT 11:00).', '',
           f'**All {len(rows)} domains: {T["pages"]:,} recipe pages.**', '',
-          '| | Pages | Validated correct |', '|---|---:|---:|',
-          f'| Cat1 (100%) | {T["cat1"]:,} | {vr(None, "cat1")} |',
-          f'| Cat2 (100%) | {T["cat2"]:,} | {vr(None, "cat2")} |',
-          f'| Cat2+ (100%) | {T["cat2plus"]:,} | |',
-          f'| Cat3 (100%) | {T["cat3"]:,} | not reviewed |',
-          f'| **Pushable (Cat1 + Cat2+ both 100%)** | **{T["pushable"]:,}** | |',
-          f'| Cat1 + Cat2+ + Cat3 (all 100%) | {T["cat1_cat2_cat3"]:,} | |', '',
+          '| | Pages |', '|---|---:|',
+          f'| Cat1 (100%) | {T["cat1"]:,} |',
+          f'| Cat2 (100%) | {T["cat2"]:,} |',
+          f'| Cat2+ (100%) | {T["cat2plus"]:,} |',
+          f'| Cat3 (100%) | {T["cat3"]:,} |',
+          f'| **Pushable (Cat1 + Cat2+ both 100%)** | **{T["pushable"]:,}** |',
+          f'| Cat1 + Cat2+ + Cat3 (all 100%) | {T["cat1_cat2_cat3"]:,} |', '',
           f'Cat2 pages with JSON-LD authors not captured: {T["cat2_authors_incomplete"]:,}. Pages with a printed source or book '
           f'title missed: {T["cat3_source_or_book_missed"]:,}. Measured on '
           f'{sum(r["source_book_measured"] == "yes" for r in rows)} of {len(rows)} domains.', '',
           '## Per domain, by pushable pages', '',
-          '| # | Domain | Pages | Cat1 (100%) | Cat2+ (100%) | Cat3 (100%) | Pushable (Cat1 + Cat2+ both 100%) | Validated correct Cat1 | Validated correct Cat2 |',
-          '|---:|---|---:|---:|---:|---:|---:|---:|---:|']
+          '| # | Domain | Pages | Cat1 (100%) | Cat2+ (100%) | Cat3 (100%) | Pushable (Cat1 + Cat2+ both 100%) |',
+          '|---:|---|---:|---:|---:|---:|---:|']
     for i, r in enumerate(rows[:150], 1):
         md.append(f"| {i} | {r['domain']} | {r['pages']:,} | {r['cat1']:,} | {r['cat2plus']:,} | {r['cat3']:,} | "
-                  f"**{r['pushable']:,}** | {vr(r['domain'], 'cat1')} | {vr(r['domain'], 'cat2')} |")
+                  f"**{r['pushable']:,}** |")
     md += ['', f'Top 150 of {len(rows)} domains; all, with every column, in `category-report.csv`.']
     (OUT / 'category-report.md').write_text('\n'.join(md) + '\n')
     print('\n'.join(md[:28]))

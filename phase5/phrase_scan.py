@@ -106,8 +106,8 @@ def runs(toks):
 
 @lru_cache(maxsize=2)
 def index(compounds=True):
-    """(terms by word count {norm key: approved term}, longest, drop words). Read-only on `recipes.db`. Without
-    `compounds`: the approved lists only (B56 rule)."""
+    """(terms by word count {norm key: approved term}, longest, drop words). Read-only on `recipes.db`. `compounds` is
+    kept for callers and no longer read: the list of compound foods of October is not used (PO 6 and 21 Dec)."""
     con = sqlite3.connect(f"file:{recipes_db()}?mode=ro", uri=True)
     drop = set()
     for (ld,) in con.execute("SELECT line_drop FROM line_drops"):
@@ -117,9 +117,6 @@ def index(compounds=True):
     drop -= NOT_DROPPED
     terms = {p for (p,) in con.execute("SELECT ingredient FROM ingredients WHERE status = 'approved'")}
     terms |= {p for (p,) in con.execute("SELECT recipe_ingredient FROM recipe_ingredients WHERE status = 'approved'")}
-    added = ROOT / "phase5/foods/compounds-added.txt"        # B50 compounds (P5-R67), approved by rule
-    if compounds and added.exists():
-        terms |= {l.strip() for l in added.read_text().splitlines() if l.strip() and not l.startswith("#")}
     terms = {t for t in terms if any(l == "res" for l in labels(tokenise(str(t)), drop))
              or re.fullmatch(r"(?:\w+\.?\s)?half\s*(?:and|&|-and-)\s*half(?:\s\w+)?", str(t), re.I)}   # "half" is on
     #                                                                       line_drops (site); "half and half" is a food (PO 21-OCT)
