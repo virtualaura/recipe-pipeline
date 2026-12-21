@@ -1,0 +1,95 @@
+{
+ "domain": "laurafuentes.com",
+ "version": 1,
+ "notes": "WP Recipe Maker (WPRM) card. 816 of 820 pages have a card with an ingredient list; 4 are article or roundup pages with no ingredient list and give no rows. Rows li.wprm-recipe-ingredient, groups .wprm-recipe-group-name inside the ingredient container (instructions use the same class, so the scope matters). Roundup items repeat .wprm-recipe-name and .wprm-recipe-image (37 on chicken-dinner-ideas), so name and image are limited to the card that holds the ingredient list. Author is the printed byline (816 of 816). Image is the card photo (816 of 816). Servings on 814 of 816. Marinate, freeze and similar times are WPRM custom times, mapped to additional_time. No course or cuisine markup on 820 of 820. No image credit found on the pages probed. recipe_book only from explicit notices ('recipe from my cookbook, X', 'recipe can be found in X'); promotional cookbook mentions are not captured.",
+ "ingredients": {
+  "scope": [
+   "div.wprm-recipe-ingredients-container"
+  ],
+  "rows": "li.wprm-recipe-ingredient",
+  "headings": ".wprm-recipe-group-name"
+ },
+ "method": {
+  "css": [
+   ".wprm-recipe-instruction-text"
+  ]
+ },
+ "fields": {
+  "recipe_name": {
+   "css": [
+    "div.wprm-recipe-container:has(div.wprm-recipe-ingredients-container) .wprm-recipe-name",
+    "h1.entry-title"
+   ]
+  },
+  "author_name": {
+   "css": [
+    "span.entry-author-name",
+    "span.entry-author"
+   ]
+  },
+  "servings": {
+   "css": [
+    "div.wprm-recipe-container span.wprm-recipe-servings-with-unit",
+    "div.wprm-recipe-container span.wprm-recipe-servings"
+   ]
+  },
+  "prep_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-prep-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "cook_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-cook-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "additional_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-custom-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "total_time": {
+   "css": [
+    "div.wprm-recipe-container .wprm-recipe-total-time-container .wprm-recipe-time"
+   ],
+   "absent_if_unmatched": true
+  },
+  "image_url": {
+   "css": [
+    "div.wprm-recipe-container:has(div.wprm-recipe-ingredients-container) .wprm-recipe-image img"
+   ],
+   "take": "img",
+   "absent_if_unmatched": true
+  },
+  "image_alt": {
+   "css": [
+    "div.wprm-recipe-container:has(div.wprm-recipe-ingredients-container) .wprm-recipe-image img"
+   ],
+   "take": "attr:alt",
+   "absent_if_unmatched": true
+  },
+  "recipe_category": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_cuisine": {
+   "css": [],
+   "absent_if_unmatched": true
+  },
+  "recipe_book": {
+   "css": [
+    "div.entry-content p:-soup-contains('recipe from my cookbook') a:is([href*='amazon'], [href*='amzn'], [href*='book'])",
+    "div.entry-content p:-soup-contains('recipe can be found in'):-soup-contains('Cookbook')"
+   ],
+   "strip": "^.*recipe can be found in\\s+|\\s+on page\\s+\\d+.*$|\\.\\s*$",
+   "absent_if_unmatched": true
+  },
+  "image_credit": {
+   "css": [],
+   "absent_if_unmatched": true
+  }
+ }
+}
