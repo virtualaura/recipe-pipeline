@@ -6,7 +6,7 @@ whether a pipeline command reaches it, the lines, and the project modules it imp
 Patching = an assignment to an attribute of another module (`mod.name = ...`, or `setattr(mod, ...)`), found by
 parsing the file (ast).
 Reached: start from docs/port/used-files.csv (imports from the pipeline commands), then add, until nothing changes,
-every project module a reached file imports and every script a reached file names in a string (`x.py`, or the module
+every project module a reached file imports and every script a reached file names in a string other than a docstring (`x.py`, or the module
 after "-m"), because the steps run as separate scripts (pipeline/records.py: capture, leftover, line JSON writer).
 Writes docs/results/version-chains.csv (one row per file), version-families.csv (one row per family with more than one
 file), runtime-patches.csv (one row per patch).
@@ -68,8 +68,11 @@ for f in files:
                 isinstance(n.args[0], ast.Name) and n.args[0].id in alias:
             patches.append((f, n.lineno, alias[n.args[0].id], "setattr"))
     named = set()
+    docs = {id(b.body[0].value) for b in ast.walk(tree)
+            if isinstance(b, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and b.body
+            and isinstance(b.body[0], ast.Expr) and isinstance(b.body[0].value, ast.Constant)}
     for n in ast.walk(tree):
-        if isinstance(n, ast.Constant) and isinstance(n.value, str):
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs:   # docstrings name old files
             for m in re.findall(r"([\w./-]+)\.py\b", n.value):
                 if Path(m).name in by_stem:
                     named.add(Path(m).name)
