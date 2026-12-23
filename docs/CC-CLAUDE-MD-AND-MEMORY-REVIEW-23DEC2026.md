@@ -45,7 +45,7 @@ For PO review. Nothing here is in force until the PO has marked it.
 - `scripts-prompts-in-plan-docs`: keep.
 - `no-text-in-doc-tables`: keep.
 - `markdown-table-pipe-hazard`: keep.
-- `supabase-access-in-repo`: keep. The paths `secrets/` and `supabase/.temp` exist in v0 too; whether v0 holds the same secrets was not checked.
+- `supabase-access-in-repo`: change. v0 has `secrets/` but no `supabase/.temp` (checked 23 Dec). The Supabase access the rule describes is therefore not fully in v0; it matters at the hosted push.
 - `backlog-stops-scope-creep`, `backlog-data-in-numbered-folder`, `backlog-detail-in-docs`, `state-change-po-comment`, `github-backlog-no-wipe`: keep, as long as the backlog stays on `recipe-global-database`.
 - `never-end-turn-mid-task`: keep.
 - `no-pushing-decisions`: keep. It sits uneasily with "asks at the end of the message"; the reading proposed is that asks are allowed, unrequested decision lists are not.
@@ -82,6 +82,7 @@ These are PO rulings on what the pipeline produces. Proposal: move them into one
 - `out-of-scope-domains`: `cookbooks.com`, `tastelist.co.uk`, `tastelist.com.au`.
 - `no-redirected-urls`: redirected addresses are never imported.
 - `decide-cases-not-rules`, `po-examples-are-rules`, `ingredient-classification-cc-owns-method`, `no-classification-without-ask`: how CC works on ingredient cases.
+- `po-rulings-register`: the register in Part G.0 of the old SSOT. Its rulings belong in the same rulings file.
 - Not yet in any memory note, to be added: amounts come from the printed line only (PO 20 Dec 12:32, #653).
 
 ## Part C: context notes, proposed for the new memory folder
