@@ -61,7 +61,7 @@ Read-only checks, tests and scripts that only read run without a go.
 
 ## Chat and documents
 
-- Chat: 150 words by default, 300 at most. No tables, no document section references, no invented shorthand. Code behaviour is named by its identifier plus one plain sentence.
+- Chat: 150 words by default, 300 at most. No tables, no document section references, no invented shorthand. Code behaviour is named by its identifier plus one plain, product-facing sentence.
 - One plain line before each tool call says what runs and why.
 - Documents are named by full path. They are written in paragraphs with sub-points, never as text in tables. A `|` inside a markdown table cell is escaped.
 
