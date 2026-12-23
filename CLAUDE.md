@@ -2,7 +2,7 @@
 
 DRAFT of 23 December 2026, for PO review: `docs/CC-CLAUDE-MD-AND-MEMORY-REVIEW-23DEC2026.md`.
 
-The global rules in `~/.claude/CLAUDE.md` apply: no anthropomorphism, passive or third-person form, terseness, scope.
+The global rules in `~/.claude/CLAUDE.md` apply: no anthropomorphism, use passive or third-person form, terseness, scope.
 
 ## This repository
 
@@ -22,7 +22,10 @@ The global rules in `~/.claude/CLAUDE.md` apply: no anthropomorphism, passive or
 - Runs of pipeline commands or checks on corpus data, for example `pipeline records`, apply, register, the push list, `tools/full_check.py` and sample runs. They write `state/*.db` and `work/`.
 - Deleting files, database rows or sites, including the reject program.
 - Stopping or killing processes not started in the session.
-- Edits to `input/masters/`. The PO maintains the masters.
+- Hand edits to `input/masters/`. The PO maintains the master food lists. Programs write into the folder only as part of a run that has its go:
+  - the capture rewrites `helper-files/NON-LATIN.csv` on every run;
+  - `pipeline records --review-files` rewrites the review lists `not-main/TIES.csv`, `TO-CLASSIFY.csv`, `LEFTOVERS.csv`, `UNCLEAR.csv` and `HEADINGS.csv`;
+  - `input/masters/not-main/promote_classified_15DEC2026.py` writes classified rows from `TO-CLASSIFY.csv` into the main master files (PO, 15 December).
 
 Read-only checks, tests and scripts that only read run without a go.
 
@@ -50,7 +53,7 @@ Read-only checks, tests and scripts that only read run without a go.
 
 ## PO decisions and questions
 
-- Before any question: search the code under discussion (docstrings and comments citing "PO <date>"), the plan docs and the rulings. A decided point is never asked again.
+- Before any question: search the code under discussion (docstrings and comments citing "PO "), the plan docs and the rulings. A decided point is never asked again.
 - PO comments in docs are instructions and are done. Before applying a PO comment beyond the file or rows it was made on, ask its scope.
 - PO feedback blocks in docs are never removed. A file the PO says they edited is never rewritten.
 - Questions are short plain lines at the end of the message, never the AskUserQuestion dialog. Each says what it decides and what the action does. A pending go is stated once.
