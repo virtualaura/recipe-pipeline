@@ -10,6 +10,8 @@ every project module a reached file imports and every script a reached file name
 after "-m"), because the steps run as separate scripts (pipeline/records.py: capture, leftover, line JSON writer).
 Writes docs/results/version-chains.csv (one row per file), version-families.csv (one row per family with more than one
 file), runtime-patches.csv (one row per patch).
+`from PACKAGE import NAME` counts NAME as a module only when PACKAGE/NAME.py is a tracked file; a function or value with the
+name of some file (`from phase5.line_optional_v15 import line_optional`) is not a module.
 """
 import ast
 import collections
@@ -27,6 +29,17 @@ stem_of = {f: Path(f).stem for f in files}
 by_stem = collections.defaultdict(list)
 for f, s in stem_of.items():
     by_stem[s].append(f)
+
+
+def submodule(f, node, name):
+    """True when `from PACKAGE import name` in file f names a tracked file PACKAGE/name.py: PACKAGE seen from the repository, from
+    the folder of f, or, for steps that put their own folder on sys.path, from any folder."""
+    pack = (node.module or "").replace(".", "/")
+    if node.level:
+        base = Path(f).parents[node.level - 1] / pack
+        return str(base / f"{name}.py") in stem_of
+    tail = f"{pack}/{name}.py"
+    return any(g == tail or g.endswith("/" + tail) for g in by_stem[name])
 
 
 def family(f):
@@ -55,7 +68,7 @@ for f in files:
             if last in by_stem:
                 mods.add(last)
             for a in n.names:
-                if a.name in by_stem:
+                if a.name in by_stem and submodule(f, n, a.name):
                     mods.add(a.name)
                     alias[a.asname or a.name] = a.name
     for n in ast.walk(tree):

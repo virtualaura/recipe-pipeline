@@ -2,8 +2,10 @@
 
     venv/bin/python tools/full_check.py OUT_DIR [--parts 8] [--per-part 6000] [--merge]
 Per round: `pipeline records` steps (load, languages, capture, leftover, line JSON, raw flag) in parallel parts; every product
-column and line compared with state/phase5.db as it is before the round's merge; differences appended to OUT_DIR/differences.csv;
-counts to OUT_DIR/rounds.csv; then, with --merge, the round is merged; the work folder is removed. A finished round is not repeated.
+column and line compared with state/phase5.db as it is before the round's merge; differences appended to OUT_DIR/differences.csv
+(no header row); then, with --merge, the round is merged; the work folder is removed; the counts go to OUT_DIR/round-K.json, one
+file per round, and a round with that file is not repeated. After the last round the sums go to OUT_DIR/totals.csv: a run without
+it is not complete. Stops before a round when less than 12 GB is free; the same command continues from there.
 """
 import argparse
 import collections

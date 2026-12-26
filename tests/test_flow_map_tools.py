@@ -1,0 +1,116 @@
+"""tools/flow_map_lines.py and tools/line_trace.py on fixtures; state/phase5.db is not read."""
+import csv
+import json
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import flow_map_lines as fml
+import line_trace as lt
+
+LINES = {"non-Latin text": {"raw": "1 cup gram flour (बेसन)", "food": "gram flour"},
+         "heading": {"raw": "For the sauce", "no_food_reason": "heading"},
+         "brand": {"raw": "2 cups Almond Breeze", "food": "almond milk"},
+         "optional": {"raw": "1 tsp chili", "food": "chili", "optional": True},
+         "and / or after a comma": {"raw": "1 onion, peeled and chopped", "food": "onion"},
+         "amount range": {"raw": "2-3 cloves garlic", "food": "garlic"},
+         "brackets": {"raw": "1 can (400 g) tuna", "food": "tuna"},
+         "or": {"raw": "1 cup milk or cream", "food": "milk"},
+         "and": {"raw": "1 tsp salt and pepper", "food": "salt"},
+         "no amount or to taste": {"raw": "Salt", "food": "salt"},
+         "qualifier word": {"raw": "1 cup frozen corn", "food": "corn", "qualifiers": [{"word": "frozen"}]},
+         "food on more than one master list": {"raw": "1 cup coconut", "food": "coconut"},
+         "comma": {"raw": "1 egg, beaten", "food": "egg"},
+         "plural": {"raw": "2 carrots", "food": "carrots"}}
+
+
+@pytest.fixture
+def store(tmp_path):
+    m = tmp_path / "masters"
+    (m / "helper-files").mkdir(parents=True)
+    (m / "FRUIT.csv").write_text("food\nCoconut\nfig\n")
+    (m / "OILS.csv").write_text("food\ncoconut\n")
+    (m / "helper-files/PLURALS.csv").write_text("word,language,singular,kind\nmolasses,en,,not-plural\n")
+    (m / "helper-files/JUNK-BRANDS.csv").write_text("brand,source,note\nalmond breeze,,\n")
+    db = tmp_path / "phase5.db"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE recipes (url, language, ingredients)")
+    for i in range(1, 5):
+        lines = [*LINES.values(), {"raw": f"{i} cups fig, only once"}]
+        con.execute("INSERT INTO recipes VALUES (?, 'en', ?)", (f"https://a.com/{i}", json.dumps(lines, ensure_ascii=False)))
+    con.execute("INSERT INTO recipes VALUES ('https://a.com/it', 'it', ?)", (json.dumps([{"raw": "sale, q.b."}] * 2),))
+    con.commit()
+    con.close()
+    return tmp_path, db, m
+
+
+def test_one_line_for_each_case(store):
+    tmp, db, m = store
+    assert fml.main(["--per-case", "1", "--every", "1"], db, m, tmp / "out") == 0
+    rows = list(csv.DictReader(open(tmp / "out/trace-lines.csv", newline="")))
+    assert {r["case"]: r["line"] for r in rows} == {k: v["raw"] for k, v in LINES.items()}
+    assert all(r["recipes"] == "4" for r in rows)
+    assert (tmp / "out/trace-urls.txt").read_text() == "https://a.com/1\n"
+
+
+def test_extra_lines_and_empty_cases(store, capsys):
+    tmp, db, m = store
+    extra = tmp / "extra.txt"
+    extra.write_text("3 cups fig, only once\nnot in any recipe\n")
+    assert fml.main(["--per-case", "1", "--every", "1", "--extra", str(extra)], db, m, tmp / "out") == 1
+    rows = list(csv.reader(open(tmp / "out/trace-lines.csv", newline="")))
+    assert rows[-1][:4] == ["extra", "3 cups fig, only once", "1", "https://a.com/3"]
+    assert "extra line in no English recipe: not in any recipe" in capsys.readouterr().out
+    con = sqlite3.connect(db)
+    con.execute("DELETE FROM recipes WHERE url <> 'https://a.com/1'")          # every line now in one recipe only
+    con.commit()
+    con.close()
+    assert fml.main(["--every", "1"], db, m, tmp / "out") == 1
+
+
+STEP = """def read(line):
+    line["food"] = clean(line["raw"])
+    return check(line["food"])
+
+def clean(text):
+    return text.replace("2 cups chopped ", "")
+
+def check(food):
+    return None
+"""
+
+
+def test_merge_check_coverage(tmp_path):
+    (tmp_path / "lines.csv").write_text("line\n2 cups chopped onions\n")
+    (tmp_path / "step.py").write_text(STEP)
+    (tmp_path / "go.py").write_text(
+        f"import sys\nsys.path[:0] = [{str(ROOT / 'tools/trace')!r}, {str(tmp_path)!r}]\nimport run_traced\n"
+        f"run_traced.install('t/p0/capture', 'lines.csv', 'go.py', root={str(tmp_path.resolve())!r})\n"
+        "import step\nstep.read({'raw': '2 cups chopped onions'})\n")
+    subprocess.run([sys.executable, "go.py"], cwd=tmp_path.resolve(), check=True)
+    fm = tmp_path / "map"
+    rows = lt.merge(tmp_path / "t", fm / "trace-calls.csv")
+    assert [(r[0], r[2], r[4], r[6], r[11]) for r in rows] == [
+        ("p0/capture", 1, "in the arguments", "read", "arguments changed"), ("p0/capture", 2, "in the arguments", "clean", "value given back"),
+        ("p0/capture", 3, "inside such a call", "check", "no change")]
+    assert {r[3] for r in rows} == {"2 cups chopped onions"} and json.loads(json.loads(rows[0][10])["line"])["food"] == "onions"
+    (fm / "02-capture.md").write_text("Reads a line (`step.py:read`), then cleans it (`step.py:clean:5`). `step.py:gone` is old.\n")
+    (fm / "06-push.md").write_text("`step.py:clean`\n")
+    assert lt.check(fm, tmp_path) == [("traced, not in the map", "step.py", "check", ""), ("in the map, not in the code", "step.py", "gone", "02-capture.md")]
+    (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check`\n")
+    assert lt.check(fm, tmp_path) == [] and lt.coverage(fm) == []
+    (tmp_path / "step.py").write_text(STEP + "\ndef rare(x):\n    return x\n")
+    (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check` `step.py:rare`\n")
+    assert lt.check(fm, tmp_path) == [] and lt.coverage(fm) == [("step.py", "rare", "02-capture.md")]
+
+
+def test_no_trace_stops(tmp_path):
+    with pytest.raises(SystemExit):
+        lt.merge(tmp_path, tmp_path / "out.csv")
+    with pytest.raises(SystemExit):
+        lt.check(tmp_path)

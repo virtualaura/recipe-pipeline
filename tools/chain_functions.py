@@ -8,7 +8,14 @@ and for every reached file that patches another module (docs/results/runtime-pat
                                      or `M.n` on an imported module), and the file where that name is finally defined
                                      (followed through re-imports). `*` marks a star import.
   docs/results/chain-function-diffs.csv : per family with more than one reached file, every function or class defined in
-                                     two or more of them: same code in all (compared by syntax tree) or not.
+                                     two or more of them: same code in all (compared by syntax tree) or not; and, for the
+                                     same code, the module-level names it reads that are not the same in all those versions.
+  docs/results/chain-module-values.csv : per such family, every module-level constant, path or import that is not the same in
+                                     two versions that both hold a function reading it: its text per version, and the
+                                     functions that read it, split into same-code and differing functions.
+A name counts as different when its own statement differs (compared by syntax tree) or when it is built from a module-level
+name that differs (`LINE = re.compile(UNITS)`); the column "why" says which. Functions called by a function are not values:
+chain-function-diffs.csv lists the ones that differ.
 """
 import ast
 import csv
@@ -130,14 +137,89 @@ fam_reached = {}
 for r in rows:
     if r["file"] in reached and fam_n[r["family"]] > 1:
         fam_reached.setdefault(r["family"], []).append(r["file"])
-same_n = diff_n = 0
+FUNC = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+
+
+def module_values(f):
+    """name -> [statements that set it at module level] (constants, paths, imports), also inside if / try / for / with blocks."""
+    out = {}
+
+    def add(name, node):
+        out.setdefault(name, []).append(node)
+
+    def walk(body):
+        for n in body:
+            if isinstance(n, FUNC):
+                continue
+            if isinstance(n, (ast.Import, ast.ImportFrom)):
+                for a in n.names:
+                    one = ast.ImportFrom(n.module, [a], n.level) if isinstance(n, ast.ImportFrom) else ast.Import([a])
+                    add(a.asname or a.name.split(".")[0], one)      # one name of the statement, not its whole list
+                continue
+            targets = n.targets if isinstance(n, ast.Assign) else [n.target] if isinstance(n, (ast.AnnAssign, ast.AugAssign, ast.For)) else \
+                [i.optional_vars for i in n.items if i.optional_vars] if isinstance(n, ast.With) else []
+            for x in targets:
+                for y in ast.walk(x):
+                    if isinstance(y, ast.Name) and isinstance(y.ctx, ast.Store):
+                        add(y.id, n)
+                    elif isinstance(y, (ast.Subscript, ast.Attribute)) and isinstance(y.value, ast.Name):
+                        add(y.value.id, n)                           # TABLE["x"] = ... changes TABLE
+            if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Attribute) and \
+                    isinstance(n.value.func.value, ast.Name):
+                add(n.value.func.value.id, n)                        # TABLE.update(...) changes TABLE
+            for part in ("body", "orelse", "finalbody"):
+                walk(getattr(n, part, []) if isinstance(getattr(n, part, []), list) else [])
+            for h in getattr(n, "handlers", []):
+                walk(h.body)
+    walk(tree(f).body)
+    return out
+
+
+def reads(node):
+    """Names a function or class reads that are not its own: loaded, and neither an argument nor set inside (unless `global`)."""
+    args, stored, loaded, glob = set(), set(), set(), set()
+    for n in ast.walk(node):
+        if isinstance(n, ast.arg):
+            args.add(n.arg)
+        elif isinstance(n, ast.Global):
+            glob |= set(n.names)
+        elif isinstance(n, ast.Name):
+            (loaded if isinstance(n.ctx, ast.Load) else stored).add(n.id)
+        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+            stored |= {a.asname or a.name.split(".")[0] for a in n.names}
+    return (loaded | glob) - ((args | stored) - glob)
+
+
+def dump(nodes):
+    return "\n".join(ast.dump(n, annotate_fields=False, include_attributes=False) for n in nodes)
+
+
+def differing_values(fs):
+    """{name: why} for the module-level names of these versions: "own text" or "built from NAME"; a name one version lacks differs."""
+    vals = {f: module_values(f) for f in fs}
+    names = {n for v in vals.values() for n in v}
+    out = {n: "own text" for n in names if len({dump(vals[f].get(n, [])) for f in fs}) > 1}
+    change = True
+    while change:
+        change = False
+        for n in sorted(names - set(out)):
+            used = {x.id for f in fs for s in vals[f].get(n, []) for x in ast.walk(s) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Load)}
+            hit = sorted((used & set(out)) - {n})
+            if hit:
+                out[n], change = "built from " + " ".join(hit), True
+    return out, vals
+
+
+value_rows = []
+same_n = diff_n = with_value = 0
 with open(RES / "chain-function-diffs.csv", "w", newline="") as fh:
     w = csv.writer(fh)
-    w.writerow(("family", "name", "versions that define it", "same code in all", "distinct versions of the code"))
+    w.writerow(("family", "name", "versions that define it", "same code in all", "distinct versions of the code",
+                "module values it reads that differ"))
     for fa, fs in sorted(fam_reached.items()):
         if len(fs) < 2:
             continue
-        bodies = {}
+        bodies, cache, fam_values = {}, {}, {}
         for f in sorted(fs):
             for n in tree(f).body:
                 if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -148,5 +230,25 @@ with open(RES / "chain-function-diffs.csv", "w", newline="") as fh:
             k = len(set(per.values()))
             same_n += k == 1
             diff_n += k > 1
-            w.writerow((fa, name, " ".join(Path(f).name for f in sorted(per)), "yes" if k == 1 else "no", k))
+            vs = tuple(sorted(per))
+            if vs not in cache:
+                cache[vs] = differing_values(vs)
+            why, vals = cache[vs]
+            hit = sorted(set().union(*(reads(n) for f in vs for n in tree(f).body if isinstance(n, FUNC) and n.name == name)) & set(why))
+            with_value += k == 1 and bool(hit)
+            for x in hit:
+                fam_values.setdefault((x, vs), []).append((name, k == 1))
+            w.writerow((fa, name, " ".join(Path(f).name for f in vs), "yes" if k == 1 else "no", k, " ".join(hit)))
+        for (x, vs), funcs in sorted(fam_values.items()):
+            why, vals = cache[vs]
+            nodes = [n for f in vs for n in vals[f].get(x, [])]
+            kind = "import" if all(isinstance(n, (ast.Import, ast.ImportFrom)) for n in nodes) else \
+                "path" if any("__file__" in dump([n]) or "ROOT" in dump([n]) for n in nodes) else "constant"
+            value_rows.append((fa, x, kind, why[x], " ".join(sorted(f for f, s in funcs if s)), " ".join(sorted(f for f, s in funcs if not s)),
+                               " || ".join(f"{Path(f).name}: " + (" ; ".join(ast.unparse(n) for n in vals[f].get(x, [])) or "not defined")[:600] for f in vs)))
 print(f"chain-function-diffs.csv: {same_n} names with the same code in every reached version, {diff_n} that differ")
+with open(RES / "chain-module-values.csv", "w", newline="") as fh:
+    w = csv.writer(fh)
+    w.writerow(("family", "name", "kind", "why it differs", "same-code functions that read it", "differing functions that read it", "text per version"))
+    w.writerows(value_rows)
+print(f"chain-module-values.csv: {len(value_rows)} module-level values that differ; {with_value} of the {same_n} same-code functions read one")

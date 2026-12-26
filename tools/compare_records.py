@@ -1,7 +1,9 @@
-"""compare_records.py A B [--by-key] : every product column and every ingredient-line key of the recipes in A against B.
+"""compare_records.py A B [--out CSV] [--skip COLUMN ...] : every product column and every ingredient-line key of the recipes in A against B.
 
 A and B: a database with the table `recipes`, a work folder with p*/load/recipes.db, or several separated by a comma.
-Prints counts; writes the differing lines to --out CSV. Exit 1 when anything differs."""
+Prints counts; writes the differing columns and lines to --out CSV. Exit 1 when a compared recipe differs. A recipe of A that is
+missing in B is only counted ("not in B"), it does not set the exit code, and a recipe that is only in B is not seen: run both
+directions and read the counts."""
 import argparse
 import collections
 import csv

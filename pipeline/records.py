@@ -7,6 +7,8 @@
       --parts N      parallel parts (default: 1 per 3,500 pages, at most 8)
       --dry          stop before the merge: nothing is written to state/phase5.db
       --keep         keep the work folder of the run (otherwise its large files are removed after the merge)
+      --trace DIR    record the files each step opens, in DIR/<part>/<step> (tools/trace/run_traced.py)
+      --calls CSV    with --trace: also record the function calls that hold a line of this file (column "line")
 
 Steps per part, each an unchanged v15 program: phase5.loader_v2 -> reviewed languages -> CC__capture_v3_15 ->
 leftover_pass_v15 -> ingredient_json_write_v15 (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
@@ -35,6 +37,7 @@ PUSHABLE = ROOT / "reports/phase4/cc-templates/category-report-19oct/pushable-pa
 CAPTURE = ROOT / "ingredient-cleanup/capture-v3"
 CAPTURE_TESTS = "T3 T10 T11 T12 T13 T14 T14b T15 T16 T17 T18 T19 T19b T20 T21 T22 T23 T24 T25 T26 T5 T4n T28 T34".split()
 PER_PART, MAX_PARTS = 3500, 8
+TRACE = CALLS = None                                 # folder and line list of --trace and --calls; None: steps start as always
 # set at every load or write, so they are not a product difference
 RUN_COLS = {"id", "date_added", "updated_at", "validated_at", "valued_at"}
 
@@ -77,10 +80,20 @@ def groups(urls, spellings=None):
     return [out[k] for k in sorted(out)]
 
 
+def command(name, cmd, part):
+    """The command of a step; with --trace, the same program started through tools/trace/run_traced.py, with -I where the step has it."""
+    cmd = [*map(str, cmd)]
+    if TRACE is None:
+        return [sys.executable, *cmd]
+    alone = cmd[:1] == ["-I"]
+    return [sys.executable, *cmd[:alone], str(ROOT / "tools/trace/run_traced.py"), str(TRACE / part.name / name),
+            *(["--calls", str(CALLS)] if CALLS else []), *cmd[alone:]]
+
+
 def step(name, cmd, part, cwd=ROOT):
     t = time.time()
     with open(part / f"{name}.log", "w") as log:
-        p = subprocess.run([sys.executable, *map(str, cmd)], cwd=cwd, stdout=log, stderr=subprocess.STDOUT)
+        p = subprocess.run(command(name, cmd, part), cwd=cwd, stdout=log, stderr=subprocess.STDOUT)
     if p.returncode:
         tail = "\n".join((part / f"{name}.log").read_text().splitlines()[-6:])
         raise RuntimeError(f"{part.name} {name} exit {p.returncode}\n{tail}")
@@ -205,7 +218,14 @@ def review_files(parts, masters=MASTERS, db=DB):
 
 
 def cmd(args):
+    global TRACE, CALLS
     t = time.time()
+    if args.calls and not args.trace:
+        sys.exit("records: --calls needs --trace")
+    TRACE = Path(args.trace).resolve() if args.trace else None
+    CALLS = Path(args.calls).resolve() if args.calls else None
+    if CALLS and not CALLS.is_file():
+        sys.exit(f"records: no file {CALLS}")
     together = groups(set(select(args)))
     urls = [u for g in together for u in g]
     if not urls:
@@ -249,6 +269,8 @@ def add_parser(sub):
     p.add_argument("--unclear", help="list of unclear foods the leftover pass leaves alone (default: masters/not-main/UNCLEAR.csv)")
     p.add_argument("--dry", action="store_true")
     p.add_argument("--keep", action="store_true")
+    p.add_argument("--trace", metavar="DIR", help="record the files each step opens, in DIR (tools/trace/run_traced.py)")
+    p.add_argument("--calls", metavar="CSV", help="with --trace: also record the function calls that hold a line of this file")
     p.add_argument("--review-files", action="store_true", help="also rewrite masters/not-main/{TIES,TO-CLASSIFY,LEFTOVERS,UNCLEAR,HEADINGS}.csv; "
                    "for a run on all recipes")
     p.set_defaults(func=cmd)

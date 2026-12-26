@@ -1,5 +1,5 @@
 """gate_sample.py PAGES OUT : the download check (crawl.recipe_gate.gate_verdict: recipe page or not, language, keep or refuse) on
-saved pages, one JSON line per page. Run in two code folders and compare (tools/gate_compare.py). Read-only.
+saved pages, one JSON line per page. Run in two code folders and compare (tools/jsonl_compare.py). Read-only.
 PAGES: lines "url<TAB>path of the saved page (.html.gz)", relative to the folder the command runs in (mirror/new/...)."""
 import gzip, json, sys, time
 from concurrent.futures import ProcessPoolExecutor
