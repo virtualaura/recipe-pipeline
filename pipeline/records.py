@@ -9,6 +9,7 @@
       --keep         keep the work folder of the run (otherwise its large files are removed after the merge)
       --trace DIR    record the files each step opens, in DIR/<part>/<step> (tools/trace/run_traced.py)
       --calls CSV    with --trace: also record the function calls that hold a line of this file (column "line")
+      --coverage CSV with --trace: also record a compact row when a call holds a line of this file
 
 Steps per part, each an unchanged v15 program: phase5.loader_v2 -> reviewed languages -> CC__capture_v3_15 ->
 leftover_pass_v15 -> ingredient_json_write_v15 (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
@@ -37,7 +38,7 @@ PUSHABLE = ROOT / "reports/phase4/cc-templates/category-report-19oct/pushable-pa
 CAPTURE = ROOT / "ingredient-cleanup/capture-v3"
 CAPTURE_TESTS = "T3 T10 T11 T12 T13 T14 T14b T15 T16 T17 T18 T19 T19b T20 T21 T22 T23 T24 T25 T26 T5 T4n T28 T34".split()
 PER_PART, MAX_PARTS = 3500, 8
-TRACE = CALLS = None                                 # folder and line list of --trace and --calls; None: steps start as always
+TRACE = CALLS = COVERAGE = None                      # folder and line lists of --trace, --calls and --coverage; None: steps start as always
 # set at every load or write, so they are not a product difference
 RUN_COLS = {"id", "date_added", "updated_at", "validated_at", "valued_at"}
 
@@ -87,7 +88,7 @@ def command(name, cmd, part):
         return [sys.executable, *cmd]
     alone = cmd[:1] == ["-I"]
     return [sys.executable, *cmd[:alone], str(ROOT / "tools/trace/run_traced.py"), str(TRACE / part.name / name),
-            *(["--calls", str(CALLS)] if CALLS else []), *cmd[alone:]]
+            *(["--calls", str(CALLS)] if CALLS else []), *(["--coverage", str(COVERAGE)] if COVERAGE else []), *cmd[alone:]]
 
 
 def step(name, cmd, part, cwd=ROOT):
@@ -218,14 +219,19 @@ def review_files(parts, masters=MASTERS, db=DB):
 
 
 def cmd(args):
-    global TRACE, CALLS
+    global TRACE, CALLS, COVERAGE
     t = time.time()
     if args.calls and not args.trace:
         sys.exit("records: --calls needs --trace")
+    if args.coverage and not args.trace:
+        sys.exit("records: --coverage needs --trace")
     TRACE = Path(args.trace).resolve() if args.trace else None
     CALLS = Path(args.calls).resolve() if args.calls else None
+    COVERAGE = Path(args.coverage).resolve() if args.coverage else None
     if CALLS and not CALLS.is_file():
         sys.exit(f"records: no file {CALLS}")
+    if COVERAGE and not COVERAGE.is_file():
+        sys.exit(f"records: no file {COVERAGE}")
     together = groups(set(select(args)))
     urls = [u for g in together for u in g]
     if not urls:
@@ -271,6 +277,7 @@ def add_parser(sub):
     p.add_argument("--keep", action="store_true")
     p.add_argument("--trace", metavar="DIR", help="record the files each step opens, in DIR (tools/trace/run_traced.py)")
     p.add_argument("--calls", metavar="CSV", help="with --trace: also record the function calls that hold a line of this file")
+    p.add_argument("--coverage", metavar="CSV", help="with --trace: also record a compact row when a call holds a line of this file")
     p.add_argument("--review-files", action="store_true", help="also rewrite masters/not-main/{TIES,TO-CLASSIFY,LEFTOVERS,UNCLEAR,HEADINGS}.csv; "
                    "for a run on all recipes")
     p.set_defaults(func=cmd)

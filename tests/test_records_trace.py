@@ -17,6 +17,7 @@ PY, ROOT = sys.executable, rec.ROOT
 def no_trace(monkeypatch):
     monkeypatch.setattr(rec, "TRACE", None)
     monkeypatch.setattr(rec, "CALLS", None)
+    monkeypatch.setattr(rec, "COVERAGE", None)
 
 
 def started(tmp_path, monkeypatch):
@@ -73,6 +74,19 @@ def test_with_the_flag_each_step_starts_through_the_tracer(tmp_path, monkeypatch
     for (cmd, cwd), (old, old_cwd), name in zip(got, today(part), names, strict=True):
         alone = old[1:2] == ["-I"]
         head = [PY, *(["-I"] if alone else []), str(ROOT / "tools/trace/run_traced.py"), str(tmp_path / "trace/p0" / name), *extra]
+        extra_cov = ["--coverage", "/abs/cover.csv"] if rec.COVERAGE else []
+        assert cmd == head + extra_cov + old[1 + alone:] and cwd == old_cwd
+
+
+def test_with_coverage_the_file_is_passed_to_every_step(tmp_path, monkeypatch):
+    monkeypatch.setattr(rec, "TRACE", tmp_path / "trace")
+    monkeypatch.setattr(rec, "COVERAGE", Path("/abs/cover.csv"))
+    part, got = started(tmp_path, monkeypatch)
+    names = ["load", "capture", "leftover", "dry", "write", "raw"]
+    for (cmd, cwd), (old, old_cwd), name in zip(got, today(part), names, strict=True):
+        alone = old[1:2] == ["-I"]
+        head = [PY, *(["-I"] if alone else []), str(ROOT / "tools/trace/run_traced.py"), str(tmp_path / "trace/p0" / name),
+                "--coverage", "/abs/cover.csv"]
         assert cmd == head + old[1 + alone:] and cwd == old_cwd
 
 
@@ -84,11 +98,16 @@ def test_flags(tmp_path, monkeypatch):
     lines = tmp_path / "lines.csv"
     lines.write_text("line\n")
     monkeypatch.chdir(tmp_path)
+    cover = tmp_path / "cover.csv"
+    cover.write_text("line\n")
     a = p.parse_args(["records", "--all", "--dry", "--trace", "t", "--calls", "lines.csv"])
     assert a.func(a) == 0 and (rec.TRACE, rec.CALLS) == ((tmp_path / "t").resolve(), lines.resolve())   # steps run in other folders
+    a = p.parse_args(["records", "--all", "--dry", "--trace", "t", "--coverage", "cover.csv"])
+    assert a.func(a) == 0 and rec.COVERAGE == cover.resolve()
     a = p.parse_args(["records", "--all", "--dry"])
-    assert a.func(a) == 0 and rec.TRACE is None and rec.CALLS is None
-    for bad in (["--calls", "lines.csv"], ["--trace", "t", "--calls", "not-there.csv"]):
+    assert a.func(a) == 0 and rec.TRACE is None and rec.CALLS is None and rec.COVERAGE is None
+    for bad in (["--calls", "lines.csv"], ["--trace", "t", "--calls", "not-there.csv"],
+                ["--coverage", "cover.csv"], ["--trace", "t", "--coverage", "not-there.csv"]):
         a = p.parse_args(["records", "--all", *bad])
         with pytest.raises(SystemExit):
             a.func(a)

@@ -42,6 +42,8 @@ def store(tmp_path):
     con.execute("CREATE TABLE recipes (url, language, ingredients)")
     for i in range(1, 5):
         lines = [*LINES.values(), {"raw": f"{i} cups fig, only once"}]
+        if i == 1:
+            lines.append({"raw": "1 cup water", "food": "water"})
         con.execute("INSERT INTO recipes VALUES (?, 'en', ?)", (f"https://a.com/{i}", json.dumps(lines, ensure_ascii=False)))
     con.execute("INSERT INTO recipes VALUES ('https://a.com/it', 'it', ?)", (json.dumps([{"raw": "sale, q.b."}] * 2),))
     con.commit()
@@ -51,18 +53,28 @@ def store(tmp_path):
 
 def test_one_line_for_each_case(store):
     tmp, db, m = store
-    assert fml.main(["--per-case", "1", "--every", "1"], db, m, tmp / "out") == 0
+    assert fml.main(["--per-case", "1"], db, m, tmp / "out") == 0
     rows = list(csv.DictReader(open(tmp / "out/trace-lines.csv", newline="")))
-    assert {r["case"]: r["line"] for r in rows} == {k: v["raw"] for k, v in LINES.items()}
-    assert all(r["recipes"] == "4" for r in rows)
-    assert (tmp / "out/trace-urls.txt").read_text() == "https://a.com/1\n"
+    by_case = {r["case"]: r for r in rows}
+    assert set(by_case) == set(LINES)
+    assert by_case["comma"]["line"] == "1 cups fig, only once"
+    assert by_case["comma"]["recipes"] == "1"
+    assert all(r["recipes"] in {"1", "4"} for r in rows)
+
+
+def test_rare_and_common_lines_for_a_case(store):
+    tmp, db, m = store
+    assert fml.main(["--per-case", "2"], db, m, tmp / "out") == 0
+    rows = [r for r in csv.DictReader(open(tmp / "out/trace-lines.csv", newline="")) if r["case"] == "comma"]
+    assert {r["line"] for r in rows} == {"1 cups fig, only once", "1 egg, beaten"}
+    assert {r["recipes"] for r in rows} == {"1", "4"}
 
 
 def test_extra_lines_and_empty_cases(store, capsys):
     tmp, db, m = store
     extra = tmp / "extra.txt"
     extra.write_text("3 cups fig, only once\nnot in any recipe\n")
-    assert fml.main(["--per-case", "1", "--every", "1", "--extra", str(extra)], db, m, tmp / "out") == 1
+    assert fml.main(["--per-case", "1", "--extra", str(extra)], db, m, tmp / "out") == 1
     rows = list(csv.reader(open(tmp / "out/trace-lines.csv", newline="")))
     assert rows[-1][:4] == ["extra", "3 cups fig, only once", "1", "https://a.com/3"]
     assert "extra line in no English recipe: not in any recipe" in capsys.readouterr().out
@@ -70,7 +82,9 @@ def test_extra_lines_and_empty_cases(store, capsys):
     con.execute("DELETE FROM recipes WHERE url <> 'https://a.com/1'")          # every line now in one recipe only
     con.commit()
     con.close()
-    assert fml.main(["--every", "1"], db, m, tmp / "out") == 1
+    assert fml.main([], db, m, tmp / "out") == 0
+    rows = list(csv.DictReader(open(tmp / "out/trace-lines.csv", newline="")))
+    assert rows and all(r["recipes"] == "1" for r in rows)
 
 
 STEP = """def read(line):
@@ -107,6 +121,46 @@ def test_merge_check_coverage(tmp_path):
     (tmp_path / "step.py").write_text(STEP + "\ndef rare(x):\n    return x\n")
     (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check` `step.py:rare`\n")
     assert lt.check(fm, tmp_path) == [] and lt.coverage(fm) == [("step.py", "rare", "02-capture.md")]
+
+
+def test_coverage_writes_every_english_line(store):
+    tmp, db, m = store
+    assert fml.main(["--per-case", "2"], db, m, tmp / "out", tmp / "cover") == 0
+    assert not (tmp / "cover").exists()
+    examples = list(csv.DictReader(open(tmp / "out/trace-lines.csv", newline="")))
+    assert fml.main(["--per-case", "2", "--coverage"], db, m, tmp / "out", tmp / "cover") == 0
+    again = list(csv.DictReader(open(tmp / "out/trace-lines.csv", newline="")))
+    assert again == examples
+    rows = list(csv.DictReader(open(tmp / "cover/coverage-lines.csv", newline="")))
+    lines = {r["line"] for r in rows}
+    assert "1 cup water" in lines and "1 cups fig, only once" in lines
+    assert "sale, q.b." not in lines
+    water = next(r for r in rows if r["line"] == "1 cup water")
+    assert water["cases"] == "" and water["recipes"] == "1"
+    once = next(r for r in rows if r["line"] == "1 cups fig, only once")
+    assert once["recipes"] == "1" and "comma" in once["cases"]
+    counts = {r["measure"]: r["count"] for r in csv.DictReader(open(tmp / "cover/coverage-counts.csv", newline=""))}
+    assert counts["English recipes"] == "4" and counts["distinct lines"] == str(len(rows))
+    assert int(counts["lines found in one recipe"]) >= 2
+
+
+def test_coverage_reads_coverage_calls(tmp_path):
+    (tmp_path / "cover.csv").write_text("line\n2 cups chopped onions\nrare line here\n")
+    (tmp_path / "lines.csv").write_text("line\n2 cups chopped onions\n")
+    (tmp_path / "step.py").write_text(STEP + "\ndef rare(x):\n    return x\n")
+    (tmp_path / "go.py").write_text(
+        f"import sys\nsys.path[:0] = [{str(ROOT / 'tools/trace')!r}, {str(tmp_path)!r}]\nimport run_traced\n"
+        f"run_traced.install('t/p0/capture', 'lines.csv', 'go.py', root={str(tmp_path.resolve())!r}, coverage='cover.csv')\n"
+        "import step\nstep.read({'raw': '2 cups chopped onions'})\nstep.rare('rare line here')\n")
+    subprocess.run([sys.executable, "go.py"], cwd=tmp_path.resolve(), check=True)
+    fm = tmp_path / "map"
+    lt.merge(tmp_path / "t", fm / "trace-calls.csv")
+    lt.merge_coverage(tmp_path / "t", fm / "coverage-calls.csv")
+    (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check` `step.py:rare`\n")
+    missed = lt.coverage(fm)
+    assert ("step.py", "rare", "02-capture.md") not in missed
+    (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check` `step.py:rare` `step.py:gone`\n")
+    assert ("step.py", "gone", "02-capture.md") in lt.coverage(fm)
 
 
 def test_no_trace_stops(tmp_path):

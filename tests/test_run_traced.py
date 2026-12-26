@@ -176,3 +176,35 @@ def test_calls_through_the_command_reach_repository_files(tmp_path):
     run([sys.executable, TRACER, tmp_path / "t", "--calls", tmp_path / "lines.csv", "go.py"], tmp_path)
     calls = [e for e in events(tmp_path / "t") if e["ev"] == "call"]
     assert ("phase5/line_heading.py", "is_heading") in [(e["file"], e["function"]) for e in calls]
+
+
+COVER = """import sys
+sys.path.insert(0, {root!r})
+import importlib.util
+spec = importlib.util.spec_from_file_location("run_traced", {tracer!r})
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+m.install({out!r}, {lines!r}, "fixture", root={root!r}, coverage={cover!r})
+import steps
+steps.recipe({{"ingredients": [{{"raw": "2 cups chopped  onions"}}, {{"raw": "salt"}}]}})
+steps.one({{"raw": "rare coverage line"}})
+"""
+
+
+@pytest.mark.parametrize("python", PYTHONS)
+def test_coverage_records_a_compact_row_and_calls_keep_full_rows(tmp_path, python):
+    root = tmp_path.resolve()
+    (root / "lines.csv").write_text("line\n2 cups chopped onions\n")
+    (root / "cover.csv").write_text("line\n2 cups chopped onions\nrare coverage line\nsalt\n")
+    (root / "steps.py").write_text(STEPS)
+    (root / "main.py").write_text(COVER.format(root=str(root), tracer=str(TRACER), out=str(root / "t"),
+                                               lines=str(root / "lines.csv"), cover=str(root / "cover.csv")))
+    run([python, "main.py"], root)
+    got = events(root / "t")
+    calls = [e for e in got if e["ev"] == "call"]
+    cover = [e for e in got if e["ev"] == "coverage"]
+    assert calls and all("arguments" in e for e in calls)
+    assert {e["line"] for e in cover} >= {"2 cups chopped onions", "rare coverage line"}
+    assert any(e["function"] == "clean" and e["line"] == "2 cups chopped onions" for e in cover)
+    assert any(e["function"] == "one" and e["line"] == "rare coverage line" for e in cover)
+    assert not any("arguments" in e for e in cover)
+    assert not [e for e in got if e["ev"] == "trace error"]

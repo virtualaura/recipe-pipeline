@@ -1,7 +1,7 @@
 """Run a Python program and record the files it opens, imports, connects to, starts, renames and removes, pool workers included.
 
-    PYTHON tools/trace/run_traced.py DIR [--calls LINES.csv] [-I] SCRIPT.py ARGS
-    PYTHON tools/trace/run_traced.py DIR [--calls LINES.csv] -m MODULE ARGS
+    PYTHON tools/trace/run_traced.py DIR [--calls LINES.csv] [--coverage CSV] [-I] SCRIPT.py ARGS
+    PYTHON tools/trace/run_traced.py DIR [--calls LINES.csv] [--coverage CSV] -m MODULE ARGS
 Works with Python 3.9 and 3.13. Read with tools/trace/trace_files.py (files) and tools/line_trace.py (calls).
 
 - Output: one file per process in DIR (created), PID-TIME.jsonl. First row: program, role, interpreter, folder. Then one row per
@@ -14,6 +14,9 @@ Works with Python 3.9 and 3.13. Read with tools/trace/trace_files.py (files) and
 - --calls records function calls in files of this repository (sys.setprofile). A call is recorded when an argument holds the text of
   a line of LINES.csv (column "line"), also inside a dict or list, and so is every call made inside it, because those often get
   text that is already cleaned.
+- --coverage records a compact row (line, file, function) when a call holds a line of that CSV. It looks the text up in an index
+  of those lines; it does not scan every coverage line for every text. A short line still has to be the whole text. Nested calls
+  are recorded for the same line. --calls and --coverage may be given together.
 Not seen: another program started by the target (its name is recorded, it is not traced), a database opened with SQL ATTACH, and
 workers of a "fork server" (no pipeline code uses one). A file that was looked for with open and does not exist is recorded too.
 """
@@ -247,22 +250,144 @@ class Calls:
             self.rec.busy.discard(me)
 
 
+class Index:
+    """Lookup of coverage lines: exact text, and substring of a long line, without scanning the whole list."""
+    MIN_PART = 12
+
+    def __init__(self, lines):
+        self.orig = {" ".join(x.split()): x for x in lines}
+        self.short = {t for t in self.orig if len(t) < self.MIN_PART}
+        long = [t for t in self.orig if len(t) >= self.MIN_PART]
+        self.goto, self.fail, self.out = [{}], [0], [[]]
+        for p in long:
+            node = 0
+            for ch in p:
+                nxt = self.goto[node].get(ch)
+                if nxt is None:
+                    nxt = len(self.goto)
+                    self.goto[node][ch] = nxt
+                    self.goto.append({})
+                    self.fail.append(0)
+                    self.out.append([])
+                node = nxt
+            self.out[node].append(p)
+        queue = list(self.goto[0].values())
+        for node in queue:
+            for ch, nxt in self.goto[node].items():
+                queue.append(nxt)
+                f = self.fail[node]
+                while f and ch not in self.goto[f]:
+                    f = self.fail[f]
+                self.fail[nxt] = self.goto[f].get(ch, 0)
+                if self.fail[nxt] == nxt:
+                    self.fail[nxt] = 0
+                self.out[nxt] = self.out[nxt] + self.out[self.fail[nxt]]
+
+    def find(self, text):
+        t = " ".join(text.split())
+        if not t:
+            return []
+        found = []
+        if t in self.orig:
+            found.append(t)
+        if len(t) < self.MIN_PART:
+            return found
+        node = 0
+        for ch in t:
+            while node and ch not in self.goto[node]:
+                node = self.fail[node]
+            node = self.goto[node].get(ch, 0)
+            for p in self.out[node]:
+                if p not in found:
+                    found.append(p)
+        return found
+
+
+class Coverage:
+    """sys.setprofile function: compact rows for coverage lines, and every call inside them."""
+    MAX_NODES, MAX_TEXT = 5000, 5000
+
+    def __init__(self, recorder, lines, root):
+        self.rec, self.root = recorder, root.rstrip(os.sep) + os.sep
+        self.index = Index(lines)
+        self.stacks, self.ours = {}, {}
+
+    def holds(self, value):
+        out, todo, nodes = set(), [value], 0
+        while todo:
+            v = todo.pop()
+            nodes += 1
+            if nodes > self.MAX_NODES:
+                return out
+            if isinstance(v, str):
+                if v and len(v) <= self.MAX_TEXT:
+                    out.update(self.index.find(v))
+            elif type(v) is dict:
+                todo.extend(v.values())
+                todo.extend(x for x in v if type(x) in (str, tuple))
+            elif type(v) in (list, tuple, set, frozenset):
+                todo.extend(v)
+            elif isinstance(v, dict):
+                todo.extend(dict.values(v))
+                todo.extend(x for x in dict.keys(v) if type(x) in (str, tuple))
+        return out
+
+    def __call__(self, frame, event, arg):
+        if event not in ("call", "return"):
+            return
+        code = frame.f_code
+        mine = self.ours.get(code)
+        if mine is None:
+            f = os.path.abspath(code.co_filename)
+            mine = f[len(self.root):] if f.startswith(self.root) and code.co_filename != OWN and f"{os.sep}venv{os.sep}" not in f else ""
+            self.ours[code] = mine = "" if code.co_name.startswith("<") else mine
+        if not mine:
+            return
+        me = self.rec.ident()
+        if me in self.rec.busy:
+            return
+        self.rec.busy.add(me)
+        try:
+            stack = self.stacks.setdefault(me, [])
+            if event == "return":
+                if stack and stack[-1][0] is frame:
+                    stack.pop()
+                return
+            n = code.co_argcount + code.co_kwonlyargcount + bool(code.co_flags & 4) + bool(code.co_flags & 8)
+            names, values = code.co_varnames[:n], frame.f_locals
+            held = set()
+            for k in names:
+                if k in values:
+                    held |= self.holds(values[k])
+            if not held and not stack:
+                return
+            lines = held or stack[-1][1]
+            for line in lines:
+                self.rec.write({"ev": "coverage", "line": self.index.orig[line], "file": mine, "function": code.co_name})
+            stack.append((frame, lines))
+        except Exception as e:
+            self.rec.write({"ev": "trace error", "path": f"{mine} {code.co_name}", "how": repr(e)[:200]})
+        finally:
+            self.rec.busy.discard(me)
+
+
 def read_lines(path):
     import csv
     with open(path, newline="", encoding="utf-8") as fh:
         return [r["line"] for r in csv.DictReader(fh) if (r["line"] or "").strip()]
 
 
-def install(folder, calls=None, program="", role="main", root=ROOT):
+def install(folder, calls=None, program="", role="main", root=ROOT, coverage=None):
     """Start recording in this process and in every pool worker it starts."""
     folder = os.path.abspath(folder)
     os.makedirs(folder, exist_ok=True)
     import multiprocessing.spawn as spawn
     rec = Recorder(folder, calls, program, role)
-    rec.write({"ev": "trace started", "path": folder, "how": "calls" if calls else "files"})
+    how = "calls" if calls and not coverage else "coverage" if coverage and not calls else "calls and coverage" if calls else "files"
+    rec.write({"ev": "trace started", "path": folder, "how": how})
     plain = spawn.get_command_line
     head = ("import importlib.util as u; s = u.spec_from_file_location('run_traced', %r); m = u.module_from_spec(s); "
-            "s.loader.exec_module(m); m.install(%r, %r, %r, 'pool worker', %r); " % (HERE, folder, calls, program, root))
+            "s.loader.exec_module(m); m.install(%r, %r, %r, 'pool worker', %r, %r); " % (HERE, folder, calls, program, root, coverage))
 
     def get_command_line(**kw):
         cmd = plain(**kw)
@@ -271,10 +396,17 @@ def install(folder, calls=None, program="", role="main", root=ROOT):
             cmd = [*cmd[:i], head + cmd[i], *cmd[i + 1:]]
         return cmd
     spawn.get_command_line = get_command_line
-    profile = Calls(rec, read_lines(calls), root) if calls else None
+    call_prof = Calls(rec, read_lines(calls), root) if calls else None
+    cov_prof = Coverage(rec, read_lines(coverage), root) if coverage else None
     sys.addaudithook(rec.hook)
-    if profile:
+    if call_prof or cov_prof:
         import threading
+
+        def profile(frame, event, arg):
+            if call_prof:
+                call_prof(frame, event, arg)
+            if cov_prof:
+                cov_prof(frame, event, arg)
         threading.setprofile(profile)
         sys.setprofile(profile)
 
@@ -282,13 +414,17 @@ def install(folder, calls=None, program="", role="main", root=ROOT):
 def main(argv):
     if len(argv) < 2:
         sys.exit(__doc__)
-    folder, rest, calls = os.path.abspath(argv[0]), argv[1:], None
-    if rest[0] == "--calls":
-        calls, rest = os.path.abspath(rest[1]), rest[2:]
+    folder, rest, calls, coverage = os.path.abspath(argv[0]), argv[1:], None, None
+    while rest and rest[0] in ("--calls", "--coverage"):
+        if rest[0] == "--calls":
+            calls, rest = os.path.abspath(rest[1]), rest[2:]
+        else:
+            coverage, rest = os.path.abspath(rest[1]), rest[2:]
     if rest and rest[0] == "-I":
         rest = rest[1:]
         if not sys.flags.isolated:
-            os.execv(sys.executable, [sys.executable, "-I", HERE, folder, *(["--calls", calls] if calls else []), *rest])
+            extra = (["--calls", calls] if calls else []) + (["--coverage", coverage] if coverage else [])
+            os.execv(sys.executable, [sys.executable, "-I", HERE, folder, *extra, *rest])
     module = rest[:1] == ["-m"]
     rest = rest[1:] if module else rest
     if not rest:
@@ -298,7 +434,7 @@ def main(argv):
     import runpy
     target = rest[0]
     sys.argv = list(rest)
-    install(folder, calls, ("-m " if module else "") + target)
+    install(folder, calls, ("-m " if module else "") + target, coverage=coverage)
     if module:
         runpy.run_module(target, run_name="__main__", alter_sys=True)
     else:
