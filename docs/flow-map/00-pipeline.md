@@ -19,7 +19,7 @@ flowchart TD
     R --> T["03-templates.md (27DEC)<br/>Templates learn: where on the page of this site each field stands (pipeline/templates_cmd.py (13DEC))"]
     T --> TA["03-templates.md (27DEC)<br/>Templates apply: the fields of every page are read (pipeline/templates_cmd.py (13DEC))"]
     TA --> TX["Stops: page marked not pushable, with a reason"]:::stop
-    TA --> P(["pushable-pages.csv and the template results database"])
+    TA --> P(["/reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv and the template results database /state/cc-templates.db"])
     P --> L["04-load.md (27DEC)<br/>Load: recipe fields and printed lines, first amount reading, language (phase5/loader_v2.py (26NOV))"]
     L --> LX["Stops: address skipped, with a reason, in load_skip"]:::stop
     L --> LE{"04-load.md (27DEC)<br/>Is the recipe labelled English?"}
