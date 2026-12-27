@@ -1,4 +1,5 @@
 """tools/trace/run_traced.py on fixture scripts: same start as without the tracer, pool workers recorded, calls recorded."""
+import ast
 import json
 import os
 import subprocess
@@ -121,22 +122,21 @@ def test_exit_code_and_error_stay(tmp_path, python):
     assert subprocess.run([python, str(TRACER), str(tmp_path / "t"), "stop.py"], cwd=tmp_path).returncode == 3
 
 
-CALLS = """import sys
+GO = """import sys
 sys.path.insert(0, {root!r})
 import importlib.util
 spec = importlib.util.spec_from_file_location("run_traced", {tracer!r})
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-m.install({out!r}, {lines!r}, "fixture", root={root!r})
-import steps
-steps.recipe({{"ingredients": [{{"raw": "2 cups chopped  onions"}}, {{"raw": "salt"}}, {{"raw": "1 egg"}}]}})
-steps.apart("water")
-steps.apart("a pinch of salt")
+ENTRIES = {{("steps.py", "one"): ("line", "raw"), ("steps.py", "clean"): ("text", None)}}
+if __name__ == "__main__":
+    m.install({out!r}, {calls!r}, "fixture", root={root!r}, coverage={cover!r}, entries=ENTRIES)
+    import steps
 """
-STEPS = """def recipe(r):
+STEPS = """def recipe(r, table=None):
     for line in r["ingredients"]:
-        one(line)
+        one(line, table)
 
-def one(line):
+def one(line, table=None):
     line["food"] = clean(line["raw"].split(" ", 2)[-1])
 
 def clean(text):
@@ -145,29 +145,106 @@ def clean(text):
 def strip(text):
     return text.strip()
 
-def apart(text):
-    return text
+def fails(line):
+    raise ValueError(line)
+
+def pages(rows):
+    for r in rows:
+        one(r)
+        yield r
+
+def job(raw):
+    one({"raw": raw})
+    return raw
 """
 
 
-@pytest.mark.parametrize("python", PYTHONS)
-def test_call_on_derived_text_is_recorded(tmp_path, python):
+def follow(tmp_path, python, body, calls=None, cover=None):
+    """The trace rows of `body`, run on STEPS with named places one (field raw of line) and clean (text)."""
     root = tmp_path.resolve()
-    (root / "lines.csv").write_text("line\n2 cups chopped onions\nsalt\n")
     (root / "steps.py").write_text(STEPS)
-    (root / "main.py").write_text(CALLS.format(root=str(root), tracer=str(TRACER), out=str(root / "t"), lines=str(root / "lines.csv")))
+    for name, text in (("calls.csv", calls), ("cover.csv", cover)):
+        if text:
+            (root / name).write_text(text)
+    go = GO.format(root=str(root), tracer=str(TRACER), out=str(root / "t"), calls=str(root / "calls.csv") if calls else None,
+                   cover=str(root / "cover.csv") if cover else None)
+    (root / "main.py").write_text(go + "".join(f"    {x}\n" for x in body.splitlines()))
     run([python, "main.py"], root)
     got = events(root / "t")
-    calls = [e for e in got if e["ev"] == "call"]
-    names = [(e["function"], e["lines"]) for e in calls]
-    assert names[0] == ("recipe", {"2 cups chopped onions": "list", "salt": "list"})
-    assert names[1] == ("one", {"2 cups chopped onions": "line"})
-    assert ("clean", {}) in names and ("strip", {}) in names       # they get "chopped  onions" only, inside `one`
-    assert next(e for e in calls if e["function"] == "strip")["inside"] == next(e for e in calls if e["function"] == "clean")["call"]
-    assert "apart" not in [n for n, _ in names]                    # another text, and a short line that is only a part of a text
-    back = {e["call"]: e for e in got if e["ev"] == "return"}
-    assert '"food": "chopped  onions"' in back[calls[1]["call"]]["changed"]["line"]
     assert not [e for e in got if e["ev"] == "trace error"]
+    return got
+
+
+def reached(got):
+    return {(e["kind"], e["function"], e["line"]) for e in got if e["ev"] == "reached"}
+
+
+@pytest.mark.parametrize("python", PYTHONS)
+def test_a_line_is_followed_through_cleaned_text(tmp_path, python):
+    got = follow(tmp_path, python, 'steps.recipe({"ingredients": [{"raw": "2 cups chopped  onions"}, {"raw": "1 egg"}]})\nsteps.strip("water")',
+                 calls="line\n2 cups chopped onions\nsalt\n")
+    calls = [e for e in got if e["ev"] == "call"]
+    assert [(e["function"], e["inside"], e["lines"]) for e in calls] == [
+        ("one", None, {"2 cups chopped onions": "line"}), ("clean", 1, {}), ("strip", 2, {})]      # nothing for "1 egg", not an example
+    back = {e["call"]: e for e in got if e["ev"] == "return"}
+    assert '"food": "chopped  onions"' in back[1]["changed"]["line"] and back[3]["value"] == '"chopped  onions"'
+    assert {e["function"] for e in got if e["ev"] == "no line"} == {"recipe", "strip"}             # strip("water"): outside any line
+
+
+@pytest.mark.parametrize("python", PYTHONS)
+def test_cleaned_text_that_is_another_line_does_not_switch(tmp_path, python):
+    lists = "line,cases\n1 tsp salt,comma\nsalt,no amount or to taste\n"
+    got = follow(tmp_path, python, 'steps.one({"raw": "1 tsp salt"})', calls=lists, cover=lists)
+    assert [e["line"] for e in got if e["ev"] == "seen"] == ["1 tsp salt"]
+    assert reached(got) == {("comma", f, "1 tsp salt") for f in ("one", "clean", "strip")}
+    assert [e["lines"] for e in got if e["ev"] == "call"] == [{"1 tsp salt": "line"}, {}, {}]
+
+
+@pytest.mark.parametrize("python", PYTHONS)
+def test_a_table_in_the_arguments_gives_no_line(tmp_path, python):
+    lists = "line,cases\n1 tsp salt,\n" + "".join(f"{i} cups flour,\n" for i in range(300))
+    for n in (3, 300):
+        (tmp_path / str(n)).mkdir()
+        got = follow(tmp_path / str(n), python, f'table = {{(f"{{i}} cups flour", False): {{"raw": f"{{i}} cups flour"}} for i in range({n})}}\n'
+                     'steps.one({"raw": "1 tsp salt"}, table)', calls=lists, cover=lists)
+        assert [e["line"] for e in got if e["ev"] == "seen"] == ["1 tsp salt"]
+        assert {x[2] for x in reached(got)} == {"1 tsp salt"}
+    assert next(e for e in got if e["ev"] == "call")["arguments"]["table"] == "<dict of 300 entries>"
+
+
+@pytest.mark.parametrize("python", PYTHONS)
+def test_coverage_writes_each_fact_once(tmp_path, python):
+    got = follow(tmp_path, python, 'for raw in ["1 onion, chopped", "2 eggs", "3 eggs", "2 eggs", "not listed"] * 3:\n    steps.one({"raw": raw})',
+                 cover='line,cases\n"1 onion, chopped",comma; and\n2 eggs,\n3 eggs,\n')
+    assert [e["line"] for e in got if e["ev"] == "seen"] == ["1 onion, chopped", "2 eggs", "3 eggs", "not listed"]
+    rows = [(e["kind"], e["function"], e["line"]) for e in got if e["ev"] == "reached"]
+    assert len(rows) == len(set(rows)) == 12 and set(rows) == {(k, f, x) for f in ("one", "clean", "strip") for k, x in (
+        ("comma", "1 onion, chopped"), ("and", "1 onion, chopped"), ("no case", "2 eggs"), ("not in the list", "not listed"))}
+    assert not [e for e in got if e["ev"] == "call"]
+
+
+@pytest.mark.parametrize("python", PYTHONS)
+def test_the_line_ends_after_an_error_and_between_pages(tmp_path, python):
+    body = ('try:\n    steps.one({"raw": 5})\nexcept AttributeError:\n    pass\n'
+            'for p in steps.pages([{"raw": "2 eggs"}, {"raw": "3 pears"}]):\n    steps.strip("between")')
+    got = follow(tmp_path, python, body, cover="line,cases\n2 eggs,\n3 pears,\n")
+    assert [e["line"] for e in got if e["ev"] == "seen"] == ["2 eggs", "3 pears"]
+    assert {e["function"] for e in got if e["ev"] == "no line"} == {"one", "pages", "strip"}
+
+
+@pytest.mark.parametrize("python", PYTHONS)
+def test_a_pool_worker_follows_lines_too(tmp_path, python):
+    body = 'from concurrent.futures import ProcessPoolExecutor\nwith ProcessPoolExecutor(1) as ex:\n    list(ex.map(steps.job, ["2 eggs"]))'
+    got = follow(tmp_path, python, body, cover="line,cases\n2 eggs,\n")
+    assert reached(got) == {("no case", f, "2 eggs") for f in ("one", "clean", "strip")}
+
+
+def test_every_named_place_is_in_the_code():
+    sys.path.insert(0, str(TRACER.parent))
+    import run_traced
+    for (file, function), (argument, _) in run_traced.ENTRIES.items():
+        found = [n for n in ast.parse((ROOT / file).read_text(encoding="utf-8")).body if isinstance(n, ast.FunctionDef) and n.name == function]
+        assert len(found) == 1 and argument in [a.arg for a in found[0].args.args], (file, function, argument)
 
 
 def test_calls_through_the_command_reach_repository_files(tmp_path):
@@ -176,35 +253,3 @@ def test_calls_through_the_command_reach_repository_files(tmp_path):
     run([sys.executable, TRACER, tmp_path / "t", "--calls", tmp_path / "lines.csv", "go.py"], tmp_path)
     calls = [e for e in events(tmp_path / "t") if e["ev"] == "call"]
     assert ("phase5/line_heading.py", "is_heading") in [(e["file"], e["function"]) for e in calls]
-
-
-COVER = """import sys
-sys.path.insert(0, {root!r})
-import importlib.util
-spec = importlib.util.spec_from_file_location("run_traced", {tracer!r})
-m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-m.install({out!r}, {lines!r}, "fixture", root={root!r}, coverage={cover!r})
-import steps
-steps.recipe({{"ingredients": [{{"raw": "2 cups chopped  onions"}}, {{"raw": "salt"}}]}})
-steps.one({{"raw": "rare coverage line"}})
-"""
-
-
-@pytest.mark.parametrize("python", PYTHONS)
-def test_coverage_records_a_compact_row_and_calls_keep_full_rows(tmp_path, python):
-    root = tmp_path.resolve()
-    (root / "lines.csv").write_text("line\n2 cups chopped onions\n")
-    (root / "cover.csv").write_text("line\n2 cups chopped onions\nrare coverage line\nsalt\n")
-    (root / "steps.py").write_text(STEPS)
-    (root / "main.py").write_text(COVER.format(root=str(root), tracer=str(TRACER), out=str(root / "t"),
-                                               lines=str(root / "lines.csv"), cover=str(root / "cover.csv")))
-    run([python, "main.py"], root)
-    got = events(root / "t")
-    calls = [e for e in got if e["ev"] == "call"]
-    cover = [e for e in got if e["ev"] == "coverage"]
-    assert calls and all("arguments" in e for e in calls)
-    assert {e["line"] for e in cover} >= {"2 cups chopped onions", "rare coverage line"}
-    assert any(e["function"] == "clean" and e["line"] == "2 cups chopped onions" for e in cover)
-    assert any(e["function"] == "one" and e["line"] == "rare coverage line" for e in cover)
-    assert not any("arguments" in e for e in cover)
-    assert not [e for e in got if e["ev"] == "trace error"]

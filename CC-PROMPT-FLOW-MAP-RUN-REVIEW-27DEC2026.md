@@ -424,3 +424,26 @@ Existing tests that expect the text search, such as `test_call_on_derived_text_i
 - Is "each fact once" enough for the flow map files 01 to 05 and 08, or does the guide need more per kind of line?
 - Can the runner read the step logs as described without a change to `pipeline/records.py`?
 - Is anything here more than phase 0a needs?
+
+### 9.10 Built (27 December 2026, on the PO's go)
+
+The code of 9.2, 9.3 and 9.4 and the fixture tests of 9.6 are built. No corpus command was run. The five questions in 9.9 have no Cursor answer in this file yet.
+
+**Checks**
+
+- The 684 tests in `tests/` pass.
+- The capture end-to-end test (`test_optional_align_e2e_v15.py`, made-up recipes in a temporary folder) was run under the new tracer: 0 failures, as without it.
+- All 14 named places of 9.2 were reached, in that test and in a small script that calls the loader and raw flag functions on one made-up line. The functions listed as running without a line were start-up, file writing and work on a whole recipe. No missing place was seen.
+- A pool worker, a stopped run, a failed batch and low disk space are each covered by a fixture test.
+
+**Measured on the finished line list** (`measure_line_list.py` and its CSV, in the temporary folder named in section 6)
+
+- The line list with its kinds peaks at 0.57 GB in one process. The old index was about 19.4 GB.
+- The tracer added about 2.8 microseconds per call, with a table of all 3,537,746 lines among the arguments. The old search took 0.31 seconds. The time of a real run is still not known; the first batch measures it.
+
+**Small additions to 9.2 to 9.4**
+
+- The example run also writes its list of functions that ran without a line: `docs/flow-map/trace-no-line.csv`.
+- `coverage-not-seen.csv` is written only when all batches are finished. Before that, it would list the lines of batches that have not run.
+- A second start with another batch size, or another address list, stops with a message.
+- In the example rows, a list or table with more than 200 entries is shown as its size only.

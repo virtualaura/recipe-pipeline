@@ -87,6 +87,7 @@ def test_extra_lines_and_empty_cases(store, capsys):
     assert rows and all(r["recipes"] == "1" for r in rows)
 
 
+PLACES = {("step.py", "read"): ("line", "raw"), ("step.py", "clean"): ("text", None), ("step.py", "rare"): ("x", None)}
 STEP = """def read(line):
     line["food"] = clean(line["raw"])
     return check(line["food"])
@@ -104,13 +105,13 @@ def test_merge_check_coverage(tmp_path):
     (tmp_path / "step.py").write_text(STEP)
     (tmp_path / "go.py").write_text(
         f"import sys\nsys.path[:0] = [{str(ROOT / 'tools/trace')!r}, {str(tmp_path)!r}]\nimport run_traced\n"
-        f"run_traced.install('t/p0/capture', 'lines.csv', 'go.py', root={str(tmp_path.resolve())!r})\n"
+        f"run_traced.install('t/p0/capture', 'lines.csv', 'go.py', root={str(tmp_path.resolve())!r}, entries={PLACES!r})\n"
         "import step\nstep.read({'raw': '2 cups chopped onions'})\n")
     subprocess.run([sys.executable, "go.py"], cwd=tmp_path.resolve(), check=True)
     fm = tmp_path / "map"
     rows = lt.merge(tmp_path / "t", fm / "trace-calls.csv")
     assert [(r[0], r[2], r[4], r[6], r[11]) for r in rows] == [
-        ("p0/capture", 1, "in the arguments", "read", "arguments changed"), ("p0/capture", 2, "in the arguments", "clean", "value given back"),
+        ("p0/capture", 1, "in the arguments", "read", "arguments changed"), ("p0/capture", 2, "inside such a call", "clean", "value given back"),
         ("p0/capture", 3, "inside such a call", "check", "no change")]
     assert {r[3] for r in rows} == {"2 cups chopped onions"} and json.loads(json.loads(rows[0][10])["line"])["food"] == "onions"
     (fm / "02-capture.md").write_text("Reads a line (`step.py:read`), then cleans it (`step.py:clean:5`). `step.py:gone` is old.\n")
@@ -120,7 +121,7 @@ def test_merge_check_coverage(tmp_path):
     assert lt.check(fm, tmp_path) == [] and lt.coverage(fm) == []
     (tmp_path / "step.py").write_text(STEP + "\ndef rare(x):\n    return x\n")
     (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check` `step.py:rare`\n")
-    assert lt.check(fm, tmp_path) == [] and lt.coverage(fm) == [("step.py", "rare", "02-capture.md")]
+    assert lt.check(fm, tmp_path) == [] and lt.coverage(fm) == [("step.py", "rare", "did not run", "02-capture.md")]
 
 
 def test_coverage_writes_every_english_line(store):
@@ -144,23 +145,28 @@ def test_coverage_writes_every_english_line(store):
     assert int(counts["lines found in one recipe"]) >= 2
 
 
-def test_coverage_reads_coverage_calls(tmp_path):
-    (tmp_path / "cover.csv").write_text("line\n2 cups chopped onions\nrare line here\n")
-    (tmp_path / "lines.csv").write_text("line\n2 cups chopped onions\n")
-    (tmp_path / "step.py").write_text(STEP + "\ndef rare(x):\n    return x\n")
+def coverage_trace(tmp_path, folder, body):
+    (tmp_path / "cover.csv").write_text('line,cases\n2 cups chopped onions,plural\nrare line here,\n"left out, on purpose",comma\n')
+    (tmp_path / "step.py").write_text(STEP + "\ndef rare(x):\n    return x\n\ndef whole(r):\n    return r\n")
     (tmp_path / "go.py").write_text(
         f"import sys\nsys.path[:0] = [{str(ROOT / 'tools/trace')!r}, {str(tmp_path)!r}]\nimport run_traced\n"
-        f"run_traced.install('t/p0/capture', 'lines.csv', 'go.py', root={str(tmp_path.resolve())!r}, coverage='cover.csv')\n"
-        "import step\nstep.read({'raw': '2 cups chopped onions'})\nstep.rare('rare line here')\n")
+        f"run_traced.install({folder!r}, None, 'go.py', root={str(tmp_path.resolve())!r}, coverage='cover.csv', entries={PLACES!r})\n"
+        f"import step\nstep.whole([])\n{body}\n")
     subprocess.run([sys.executable, "go.py"], cwd=tmp_path.resolve(), check=True)
-    fm = tmp_path / "map"
-    lt.merge(tmp_path / "t", fm / "trace-calls.csv")
-    lt.merge_coverage(tmp_path / "t", fm / "coverage-calls.csv")
-    (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check` `step.py:rare`\n")
-    missed = lt.coverage(fm)
-    assert ("step.py", "rare", "02-capture.md") not in missed
-    (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check` `step.py:rare` `step.py:gone`\n")
-    assert ("step.py", "gone", "02-capture.md") in lt.coverage(fm)
+
+
+def test_coverage_of_two_batches(tmp_path):
+    coverage_trace(tmp_path, "b1/trace/p0/capture", "step.read({'raw': '2 cups chopped onions'})")
+    coverage_trace(tmp_path, "b2/trace/p0/capture", "step.rare('rare line here')\nstep.check('x')")
+    fm, folders = tmp_path / "map", [tmp_path / "b1/trace", tmp_path / "b2/trace"]
+    rows, none, missed = lt.merge_coverage(folders, fm, tmp_path / "cover.csv", steps=("capture", "raw"))
+    assert rows == [("no case", "capture", "step.py", "rare", "rare line here"), *(("plural", "capture", "step.py", f, "2 cups chopped onions")
+                                                                                 for f in ("check", "clean", "read"))]
+    assert none == [("capture", "step.py", "check", "yes"), ("capture", "step.py", "whole", "no")]
+    assert missed == [("2 cups chopped onions", "raw"), ("rare line here", "raw"), ("left out, on purpose", "capture; raw")]
+    (fm / "02-capture.md").write_text("`step.py:read` `step.py:check` `step.py:rare` `step.py:whole` `step.py:gone`\n")
+    assert lt.coverage(fm) == [("step.py", "gone", "did not run", "02-capture.md"), ("step.py", "whole", "ran, no line recognised", "02-capture.md")]
+    assert lt.merge_coverage(folders[:1], fm)[2] is None                                 # not all batches: lines not seen are not listed
 
 
 def test_no_trace_stops(tmp_path):
