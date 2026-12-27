@@ -290,8 +290,137 @@ As written in 7.4, the gate can pass and the full run can still fail.
 
 Steps 3, 4 and 5 are corpus runs, each with its own go. Each one also rewrites `input/masters/helper-files/NON-LATIN.csv` from its own recipes only, so after a small run that file holds only that run's rows.
 
-### 8.6 For the PO to decide
+### 8.6 The three questions, closed (updated 27 December 2026)
 
-- Example run before the sample (CC), or after it (Cursor)?
-- Coverage in batches, or in one run?
-- Is it acceptable that a function which sees a line only inside a longer text, outside any call that holds that line, is not recorded for it? Cursor names the same loss in 7.2.
+The PO ruled that the first two are not PO questions and asked for best practice. The proposed answers are below, for Cursor to check with section 9.
+
+- **Example run before or after the sample:** before. It is the smallest run and can be checked by eye.
+- **Coverage in batches or in one run:** in batches. A failure costs one batch, and the first batch shows what the rest will cost.
+- **A function that sees a line only inside a longer text:** no PO decision is needed. Ingredients are separate lines from the web page onwards. This is only about storage: the database keeps a recipe's lines together in one field, and `new_lines` in `phase5/ingredient_json_write_v15.py` (19DEC) opens that field and passes the lines on. That is the only case confirmed by reading the code. Functions that ran without a recognised line are listed separately (9.2, point 5), so none goes missing unseen.
+
+What the PO is asked for, after Cursor's review: one go for the code changes in section 9. Each corpus run needs its own go later.
+
+## 9. Proposed code changes, for Cursor review (27 December 2026)
+
+This is a proposal. No code has been changed. Statements about today's code come from reading it. Expected effects are not measured unless a measurement is named.
+
+### 9.1 What changes, in plain words
+
+- The tracer follows an ingredient line from the place where a step first receives it. It no longer looks for ingredient text everywhere.
+- The example run and the full check become two separate runs. The full check runs in batches.
+- The terminal shows progress.
+- Pipeline results do not change. No file of the pipeline itself is changed, including `pipeline/records.py` (26DEC).
+
+Files to change: `tools/trace/run_traced.py` (27DEC), `tools/line_trace.py` (26DEC), `tools/flow_map_run.py` (26DEC), and the tests of these three. The build plan's phase 0a commands are updated to match.
+
+### 9.2 Tracer: `tools/trace/run_traced.py` (27DEC)
+
+**1. A line starts only at a named place.** This replaces the first proposal in 8.2, which searched the text fields of every call. Matching on text alone is not safe, even with an exact match: at start-up, `load_step3` (`CC__capture_body_v3_15.py:398`) passes printed lines from a review file through `ws`. Those would be recorded as lines of a recipe.
+
+The proposed places are below. Each function and argument was found in the code.
+
+- Load:
+  - `phase5/line_heading.py:is_heading`, argument `text`
+  - `phase5/loader_v2.py:read_line`, argument `printed`
+- Capture:
+  - `phase5/line_optional_v15.py:line_optional`, argument `raw`
+  - `phase5/optional_line_key_v15.py:line_key`, argument `raw`
+  - `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:build`, argument `raw`
+- Leftover:
+  - `phase5/optional_line_key_v15.py:record_key`, field `raw` of `rec`
+  - `ingredient-cleanup/capture-v3/leftover_pass_v15.py:one_food` and `several_foods`, field `raw` of `j`
+- Line writer:
+  - `phase5/ingredient_json_write_v15.py:line_of`, field `raw` of `stored`
+  - `phase5/ingredient_json_write_v15.py:check_line` and `check_line_v14`, field `raw` of `line`
+- Raw flag:
+  - `is-raw-cleanup-16DEC2026/is_raw_v4_score.py:cups`, field `raw` of `line`
+  - `is-raw-cleanup-16DEC2026/is_raw_v4_food_units.py:form_of`, argument `raw`
+  - `is-raw-cleanup-16DEC2026/is_raw_v5_cascade.py:first_classes`, field `raw` of `l`
+
+A test fails when a named function or argument no longer exists, so a rename in a later phase is noticed.
+
+**2. The record stays with its line.** Every call made inside a named place belongs to that line until the named place returns. A named place reached inside another one does not start a new line. "1 tsp salt" cleaned to "salt" therefore stays "1 tsp salt".
+
+**3. No table is searched.** Only the one named argument is read. `Index`, `Coverage.holds` and `Calls.holds` are removed. This removes the 19.4 GB index, the 0.31 seconds per call and the wrong lines from tables.
+
+**4. The full check writes each fact once per process:**
+
+- the first time a line is seen in a step: the line;
+- the first time a kind of line reaches a function: the kind, the file, the function and one example line.
+
+The kinds are the `cases` column of `coverage-lines.csv`. A line without a case is recorded as "no case". A line that is not in the list is recorded as "not in the list". The example run keeps full call rows, as today.
+
+**5. Functions that ran without a line are listed once.** This covers start-up, functions that work on a whole recipe, and any named place that is missing from point 1.
+
+Memory: each traced process holds the line list with its kinds. The set of lines alone peaked at 0.95 GB. With kinds it is larger, and that was not measured.
+
+### 9.3 Merge and checks: `tools/line_trace.py` (26DEC)
+
+- Trace files are read row by row, not loaded whole.
+- `merge` keeps its output file. In the column "how the line was found", the value "in a list in the arguments" no longer occurs.
+- `merge-coverage` writes three files in `docs/flow-map/`:
+  - `coverage-calls.csv`: kind of line, step, file, function, one example line. This is the missing result of 6.9.
+  - `coverage-not-seen.csv`: every line of `coverage-lines.csv` that a step did not see, with the step. This is the proof that every English line was checked, or the list of those that were not. The raw step can have such lines for a known reason: it leaves out recipes with an ALCOHOL or JUNK food.
+  - `coverage-no-line.csv`: functions that ran without a recognised line.
+- `coverage` splits the functions named in the map that no line reached into "ran, no line recognised" and "did not run".
+- An output above 1 MB is added to `.gitignore`, as `CLAUDE.md` asks.
+
+### 9.4 Runner: `tools/flow_map_run.py` (26DEC)
+
+One script with three commands:
+
+- `pick`: writes the line lists. It stops if they exist, so finished lists are not overwritten.
+- `examples`: the 21 addresses with full call rows, one part, then ready counts and `merge`.
+- `coverage`: the full check in batches, then `merge-coverage`. `--batch-size` defaults to 3,500. `--batches 1` runs only the first batch, which is the sample.
+
+**Batches.** The 795,312 addresses are shuffled once with a fixed seed and split. Each batch is a normal `pipeline records --dry --parts 1` run in its own folder.
+
+- A finished batch is marked and skipped at the next start.
+- A folder left by a stopped batch is renamed, not deleted, and that batch runs again.
+- Before each batch, free disk space is checked. Below 20 GB (proposed figure), the script stops with a message.
+
+**Progress.** The script reads the step logs while they are written and prints new lines in the terminal, with the batch number, the total and the elapsed time. When a step writes nothing, it prints the step name and elapsed time every 30 seconds. No change to `pipeline/records.py` is needed.
+
+**Figures per batch**, in one CSV: seconds per step, highest memory of a single process, trace size, work folder size. The highest memory of all processes together is not in that figure; it needs a regular check while the batch runs.
+
+**`tools/flow_map_run_leftover_work.py` (27DEC)** is no longer needed after this change. It is not deleted; that needs its own go.
+
+### 9.5 Two effects on files, to be named in the run goes
+
+- **`input/masters/helper-files/NON-LATIN.csv`** is rewritten by every batch and is not in git. Proposed: the runner copies it before the first batch and puts the copy back at the end, also after a failure. Without this, it would hold only the rows of the last batch.
+- **Work folders.** Every batch leaves its databases and step files. Their total size is not known, and 98 GB is free. Proposed: after a batch is finished, the runner removes that batch's own step files and keeps the trace, the logs and the figures. This is a deletion, so the run go must include it. The first batch keeps everything, so its size can be measured.
+
+### 9.6 Tests, on small made-up fixtures
+
+- A line is followed from a named place through cleaned text, and stays the same line when the cleaned text is another line in the list.
+- A large table in the arguments gives no rows.
+- Text at start-up that equals a line gives no line, only a "ran without a line" entry.
+- Each fact is written once. A pool worker records too.
+- Every named place exists in the code.
+- `coverage-not-seen.csv` names a line that was left out on purpose.
+- The runner keeps finished lists, skips finished batches, renames a stopped batch, puts `NON-LATIN.csv` back after a failure, and stops when disk space is low.
+- `tests/test_records_trace.py` (26DEC) passes unchanged, because the records command does not change.
+
+Existing tests that expect the text search, such as `test_call_on_derived_text_is_recorded`, are rewritten for the named places.
+
+### 9.7 Known limits
+
+- **Reused results.** The loader and the line writer keep the reading of a cleaned text and reuse it. When two lines clean to the same text, only the first one goes through the reading functions. The list of functions reached stays right, but a kind of line can miss a function it would have reached alone.
+- **Speed.** Python still calls the tracer on every function call. The first batch measures this.
+- **The list of named places is made by hand.** A missing one shows up in `coverage-no-line.csv`, which has to be read after the example run.
+
+### 9.8 Order of work
+
+1. Cursor reviews this section.
+2. PO go for the code changes. Changes and tests are committed locally.
+3. PO go for the example run. The result is checked by eye, together with the list of functions that ran without a line.
+4. PO go for one coverage batch. The figures go to the PO.
+5. PO go for the remaining batches.
+
+### 9.9 What Cursor is asked to check
+
+- Is a named place missing or wrong in 9.2, point 1? Does a step receive an ingredient line anywhere else first?
+- Does point 2 ever attach a call to the wrong line, for example in the generator `read_pages`, or where one named place calls another?
+- Is "each fact once" enough for the flow map files 01 to 05 and 08, or does the guide need more per kind of line?
+- Can the runner read the step logs as described without a change to `pipeline/records.py`?
+- Is anything here more than phase 0a needs?
