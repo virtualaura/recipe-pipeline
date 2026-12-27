@@ -277,7 +277,7 @@ As written in 7.4, the gate can pass and the full run can still fail.
 
 - Memory and time per batch stay close to the measured sample, so the full time can be estimated from it.
 - Results are written after every batch, the terminal shows batches done out of the total, and a failure costs one batch, not the whole run. This meets the goals of section 1, which 6.10 did not fully do.
-- `pipeline/records.py` already accepts an address file and a work folder. The loop belongs in the runner. The merge must read the batches one at a time.
+- `pipeline/records.py` (26DEC) already accepts an address file and a work folder. The loop belongs in the runner. The merge must read the batches one at a time.
 - The cost is a fixed start-up per batch, not yet measured. At 3,500 addresses there would be 228 batches. The sample shows whether larger batches are better.
 
 ### 8.5 Proposed order
@@ -363,7 +363,7 @@ Memory: each traced process holds the line list with its kinds. The set of lines
   - `coverage-not-seen.csv`: every line of `coverage-lines.csv` that a step did not see, with the step. This is the proof that every English line was checked, or the list of those that were not. The raw step can have such lines for a known reason: it leaves out recipes with an ALCOHOL or JUNK food.
   - `coverage-no-line.csv`: functions that ran without a recognised line.
 - `coverage` splits the functions named in the map that no line reached into "ran, no line recognised" and "did not run".
-- An output above 1 MB is added to `.gitignore`, as `CLAUDE.md` asks.
+- An output above 1 MB is added to `.gitignore` (27DEC), as `CLAUDE.md` (23DEC) asks.
 
 ### 9.4 Runner: `tools/flow_map_run.py` (26DEC)
 
@@ -379,7 +379,7 @@ One script with three commands:
 - A folder left by a stopped batch is renamed, not deleted, and that batch runs again.
 - Before each batch, free disk space is checked. Below 20 GB (proposed figure), the script stops with a message.
 
-**Progress.** The script reads the step logs while they are written and prints new lines in the terminal, with the batch number, the total and the elapsed time. When a step writes nothing, it prints the step name and elapsed time every 30 seconds. No change to `pipeline/records.py` is needed.
+**Progress.** The script reads the step logs while they are written and prints new lines in the terminal, with the batch number, the total and the elapsed time. When a step writes nothing, it prints the step name and elapsed time every 30 seconds. No change to `pipeline/records.py` (26DEC) is needed.
 
 **Figures per batch**, in one CSV: seconds per step, highest memory of a single process, trace size, work folder size. The highest memory of all processes together is not in that figure; it needs a regular check while the batch runs.
 
@@ -420,19 +420,39 @@ Existing tests that expect the text search, such as `test_call_on_derived_text_i
 ### 9.9 What Cursor is asked to check
 
 - Is a named place missing or wrong in 9.2, point 1? Does a step receive an ingredient line anywhere else first?
+
+  Cursor, 27 December 2026. The 14 named places match the functions and arguments in the code. Load: `is_heading` then `read_line` (`phase5/loader_v2.py` (26NOV) lines 307-311; `read_line` also runs on a heading). Capture: `line_optional` (11DEC), then `line_key`, then `build` on a cache miss (`CC__capture_body_v3_15.py` (15DEC) lines 2095-2099). Leftover: `record_key`, then `line_optional` (11DEC), then `one_food` or `several_foods` (`leftover_pass_v15.py` (14DEC) lines 280-285). Writer: `line_of`, then `check_line` and `check_line_v14` (`ingredient_json_write_v15.py` (19DEC) lines 357-363). Raw flag named places: `cups`, `form_of`, `first_classes`.
+
+  Two receives sit outside that list. The language step takes the recipe's lines as a list: `label_for` and `classify` in `phase5/recipe_language.py` (25NOV) (lines 225-246), called from `loader_v2.py` (26NOV) lines 320-321. The named-place rule reads one string, so this list cannot start one line. `01-load.md` still includes the language step, so that part of the map is written from the code, and those functions appear in the no-line list. The raw flag first reads each stored line in `pipeline/raw_flag.py` (21DEC) lines 49-53 and calls `classes`. A recipe with an ALCOHOL or JUNK food is marked false there and never reaches `cups`. That skip is already named in 9.3 as a reason a line can be absent from the raw step. Capture `ws` only collapses spaces (`CC__capture_body_v3_15.py` (15DEC) line 114) and is a lambda, so the tracer skips it. The small test in 9.10 did not show these two receives; this answer is from reading the code.
+
 - Does point 2 ever attach a call to the wrong line, for example in the generator `read_pages`, or where one named place calls another?
+
+  Cursor, 27 December 2026. A named place starts a line only when the stack is empty (`tools/trace/run_traced.py` (27DEC) lines 248-253). An inner named place keeps the outer line: `record_key` calls `line_key`; `one_food` calls `build`, including `build` on grease-stripped text; `line_of` calls `line_optional` (11DEC), `line_key` and `AmountReader.__call__`. Sequential named places (`is_heading` then `read_line`; `line_optional` (11DEC) then `line_key` then `build`) each start again after the previous returns, on the same printed text.
+
+  `read_pages` is a generator and is not a named place. A profiler check on this machine: creating the generator fires no event; each `next` fires `call` then `return` on yield. The tracer does not push a call that has no line. `read_pages` yields a skip or a finished row (`loader_v2.py` (26NOV) lines 235-374) after `is_heading` and `read_line` have returned. The next resume starts with an empty stack. No named place is a generator. A call is not attached to the wrong line by these two paths, from this reading and that profiler check. The example run is still the check by eye named in 9.8.
+
 - Is "each fact once" enough for the flow map files 01 to 05 and 08, or does the guide need more per kind of line?
-- Can the runner read the step logs as described without a change to `pipeline/records.py`?
+
+  Cursor, 27 December 2026. Enough for the coverage check. `coverage-calls.csv` holds kind, step, file, function and one example line (`tools/line_trace.py` (27DEC) lines 13 and 122-131). `coverage` then lists a mapped function that no line reached.
+
+  Not enough alone to write those map files. Phase 0a asks, for each kind of line, a short path with order, file, function, line number, the PO ruling, and one example. Coverage rows have no call order and no source line. The example run keeps full call rows, with order and first line, for the 28 lines. Rulings come from reading the code. Limit 9.7 still holds: when two lines clean to the same text, a kind can miss a function it would have reached alone.
+
+- Can the runner read the step logs as described without a change to `pipeline/records.py` (26DEC)?
+
+  Cursor, 27 December 2026. Yes. `pipeline/records.py` (26DEC) writes each step's output to `part/name.log` (lines 96-97) and prints its own progress with flush (lines 247-250). `tools/flow_map_run.py` (27DEC) reads `records.log` and `p*/*.log` while the run continues (lines 64-76 and 87-97). Load, capture, leftover, the writer dry run and the raw score already flush their progress lines. No change to `pipeline/records.py` (26DEC) is needed. A step that writes nothing still gets the 30-second line.
+
 - Is anything here more than phase 0a needs?
+
+  Cursor, 27 December 2026. The tracer change, the two runs, the batches, the progress print and the coverage merge are what phase 0a needs after the failed full run. Putting `NON-LATIN.csv` back is needed so a batch run does not leave that file holding only the last batch. Removing a finished batch's step files is a deletion and needs its own go; the first batch keeps everything. Leaving `tools/flow_map_run_leftover_work.py` (27DEC) in place is right. Writing `docs/flow-map/00-pipeline.md` and the step files is later phase 0a work, and section 9 does not do it.
 
 ### 9.10 Built (27 December 2026, on the PO's go)
 
-The code of 9.2, 9.3 and 9.4 and the fixture tests of 9.6 are built. No corpus command was run. The five questions in 9.9 have no Cursor answer in this file yet.
+The code of 9.2, 9.3 and 9.4 and the fixture tests of 9.6 are built. No corpus command was run. The five questions in 9.9 have Cursor answers under each point.
 
 **Checks**
 
 - The 684 tests in `tests/` pass.
-- The capture end-to-end test (`test_optional_align_e2e_v15.py`, made-up recipes in a temporary folder) was run under the new tracer: 0 failures, as without it.
+- The capture end-to-end test (`test_optional_align_e2e_v15.py` (14DEC), made-up recipes in a temporary folder) was run under the new tracer: 0 failures, as without it.
 - All 14 named places of 9.2 were reached, in that test and in a small script that calls the loader and raw flag functions on one made-up line. The functions listed as running without a line were start-up, file writing and work on a whole recipe. No missing place was seen.
 - A pool worker, a stopped run, a failed batch and low disk space are each covered by a fixture test.
 
