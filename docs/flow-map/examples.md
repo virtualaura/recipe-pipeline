@@ -4,7 +4,7 @@ Each line below was printed by a recipe page and went through the traced example
 
 - `[U+0002]` stands for an invisible control character that is part of the printed line on that page.
 - A step that lists nothing left the line as it was.
-- Written by `tools/flow_map_examples.py` from `docs/flow-map/trace-calls.csv`. Every call is in that file.
+- Written by `tools/flow_map_examples.py` (27DEC) from `docs/flow-map/trace-calls.csv`. Every call is in that file.
 
 ## Non-Latin text
 

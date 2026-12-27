@@ -15,7 +15,7 @@ merge-coverage: reads the traces of one or more runs (batches) with --coverage. 
 - coverage-not-seen.csv, only with --lines (all batches done): every line of that list that a step did not see, with those steps.
 check: writes docs/flow-map/check.csv and exits 1 when it has rows: a function of trace-calls.csv that no map file names, or a
 function named in a map file that is not in the code.
-coverage: writes docs/flow-map/coverage.csv: every function named in the map files 01 to 05 and 08 that no traced line reached, as
+coverage: writes docs/flow-map/coverage.csv: every function named in the map files 04 to 08 and 12 that no traced line reached, as
 "ran, no line recognised" or "did not run". When coverage-calls.csv exists, it is the reached set; otherwise trace-calls.csv is.
 Also writes coverage-counts.csv: functions named, functions reached, and functions not reached by state.
 A map file names a function as `path/file.py:function`, in backticks; the line number may follow (`path/file.py:function:120`).
@@ -34,6 +34,7 @@ NAMED = re.compile(r"`([\w./-]+\.py):(\w+)(?::\d+)?`")
 HEAD = ("step", "process", "order", "line", "how the line was found", "file", "function", "first line", "arguments before", "value given back",
         "arguments changed", "result")
 STEPS = ("load", "capture", "leftover", "dry", "write", "raw")            # the step folders of pipeline records --trace
+LINE_FILES = "0[4-8]|12"                                                      # map files of the steps that work on one line, and the helpers
 NO_LINE_HEAD = ("step", "file", "function", "also ran for a line")
 csv.field_size_limit(sys.maxsize)
 
@@ -152,10 +153,12 @@ def reached(folder):
     return (pairs(folder / "coverage-calls.csv") if name == "coverage" else traced(folder)), pairs(folder / f"{name}-no-line.csv")
 
 
-def named(folder, pattern="[0-9][0-9]-*.md"):
-    """{(file, function): [map files]}"""
+def named(folder, numbers=r"\d\d"):
+    """{(file, function): [map files]} of the map files whose number matches."""
     out = {}
-    for p in sorted(Path(folder).glob(pattern)):
+    for p in sorted(Path(folder).glob("[0-9][0-9]-*.md")):
+        if not re.match(f"(?:{numbers})-", p.name):
+            continue
         for m in NAMED.finditer(p.read_text(encoding="utf-8")):
             out.setdefault(m.groups(), []).append(p.name)
     return out
@@ -182,7 +185,7 @@ def check(folder=MAP, root=ROOT):
 
 def coverage(folder=MAP):
     calls, idle = reached(folder)
-    named_fns = named(folder, "0[123458]-*.md")
+    named_fns = named(folder, LINE_FILES)
     rows = [(f, n, "ran, no line recognised" if (f, n) in idle else "did not run", " ".join(sorted(set(p))))
             for (f, n), p in sorted(named_fns.items()) if (f, n) not in calls]
     save(Path(folder) / "coverage.csv", ("file", "function not reached by a traced line", "state", "map files"), rows)

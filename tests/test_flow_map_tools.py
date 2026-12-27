@@ -114,14 +114,14 @@ def test_merge_check_coverage(tmp_path):
         ("p0/capture", 1, "in the arguments", "read", "arguments changed"), ("p0/capture", 2, "inside such a call", "clean", "value given back"),
         ("p0/capture", 3, "inside such a call", "check", "no change")]
     assert {r[3] for r in rows} == {"2 cups chopped onions"} and json.loads(json.loads(rows[0][10])["line"])["food"] == "onions"
-    (fm / "02-capture.md").write_text("Reads a line (`step.py:read`), then cleans it (`step.py:clean:5`). `step.py:gone` is old.\n")
-    (fm / "06-push.md").write_text("`step.py:clean`\n")
-    assert lt.check(fm, tmp_path) == [("traced, not in the map", "step.py", "check", ""), ("in the map, not in the code", "step.py", "gone", "02-capture.md")]
-    (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check`\n")
+    (fm / "05-capture.md").write_text("Reads a line (`step.py:read`), then cleans it (`step.py:clean:5`). `step.py:gone` is old.\n")
+    (fm / "10-push.md").write_text("`step.py:clean`\n")
+    assert lt.check(fm, tmp_path) == [("traced, not in the map", "step.py", "check", ""), ("in the map, not in the code", "step.py", "gone", "05-capture.md")]
+    (fm / "05-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check`\n")
     assert lt.check(fm, tmp_path) == [] and lt.coverage(fm) == []
     (tmp_path / "step.py").write_text(STEP + "\ndef rare(x):\n    return x\n")
-    (fm / "02-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check` `step.py:rare`\n")
-    assert lt.check(fm, tmp_path) == [] and lt.coverage(fm) == [("step.py", "rare", "did not run", "02-capture.md")]
+    (fm / "05-capture.md").write_text("`step.py:read` `step.py:clean` `step.py:check` `step.py:rare`\n")
+    assert lt.check(fm, tmp_path) == [] and lt.coverage(fm) == [("step.py", "rare", "did not run", "05-capture.md")]
 
 
 def test_coverage_writes_every_english_line(store):
@@ -164,8 +164,8 @@ def test_coverage_of_two_batches(tmp_path):
                                                                                  for f in ("check", "clean", "read"))]
     assert none == [("capture", "step.py", "check", "yes"), ("capture", "step.py", "whole", "no")]
     assert missed == [("2 cups chopped onions", "raw"), ("rare line here", "raw"), ("left out, on purpose", "capture; raw")]
-    (fm / "02-capture.md").write_text("`step.py:read` `step.py:check` `step.py:rare` `step.py:whole` `step.py:gone`\n")
-    assert lt.coverage(fm) == [("step.py", "gone", "did not run", "02-capture.md"), ("step.py", "whole", "ran, no line recognised", "02-capture.md")]
+    (fm / "05-capture.md").write_text("`step.py:read` `step.py:check` `step.py:rare` `step.py:whole` `step.py:gone`\n")
+    assert lt.coverage(fm) == [("step.py", "gone", "did not run", "05-capture.md"), ("step.py", "whole", "ran, no line recognised", "05-capture.md")]
     assert lt.merge_coverage(folders[:1], fm)[2] is None                                 # not all batches: lines not seen are not listed
 
 

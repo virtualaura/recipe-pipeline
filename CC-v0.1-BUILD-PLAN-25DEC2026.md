@@ -360,9 +360,9 @@ venv/bin/python tools/flow_map_run.py examples
 
 4. Write `docs/flow-map/00-pipeline.md`: one Mermaid chart from commands to steps, data and stopping points. This overview stays one chart.
 5. Write one file for every step named in 3.1:
-   - from the line trace: `01-load.md` (with the language step), `02-capture.md`, `03-leftover.md`, `04-line-writer.md`, `05-raw-flag.md`, `08-shared-helpers.md`;
-   - from code reading, with traced or saved examples: `06-push.md` (examples from `ready.csv`), `09-review-files.md`;
-   - from code reading only, labelled "read from the code, not traced": `07-templates.md` (learn and apply), `10-download.md`, `11-download-check.md`, `12-refresh.md`. These do not act on one ingredient line, and their commands are skipped or run only in phase 1. Examples for template apply and the download check are added from the phase 1 output.
+   - from the line trace: `04-load.md` (with the language step), `05-capture.md`, `06-leftover.md`, `07-line-writer.md`, `08-raw-flag.md`, `12-shared-helpers.md`;
+   - from code reading, with traced or saved examples: `10-push.md` (examples from `ready.csv`), `09-review-files.md`;
+   - from code reading only, labelled "read from the code, not traced": `03-templates.md` (learn and apply), `01-download.md`, `02-download-check.md`, `11-refresh.md`. These do not act on one ingredient line, and their commands are skipped or run only in phase 1. Examples for template apply and the download check are added from the phase 1 output.
 6. In each line-step file, write one short path for each kind of line the code treats differently, using the cases in step 1. A heading, an "or" line, a comma line, an optional line and a line with no amount are not drawn as one shared path. Each rule has: one plain sentence; its place in the order; file, function and line; the PO ruling named in the code, or one from part B of the memory review "matched by reading", or "no ruling found"; one example where there is one. Effects of order, such as the "or" split and the comma, are shown with a traced example line.
 7. Write `docs/flow-map/examples.md`: each example line, step by step, as nested lists. The coverage pass is not copied into this file.
    - `venv/bin/python tools/flow_map_examples.py` (27DEC) writes it from the example trace. Reads only.
@@ -372,10 +372,12 @@ venv/bin/python tools/flow_map_run.py examples
 ```
 venv/bin/python tools/line_trace.py check
 venv/bin/python tools/line_trace.py coverage
+venv/bin/python tools/date_stamp_doc.py --refs docs/flow-map/*.md
 ```
 
 - `check` writes `docs/flow-map/check.csv`: a traced function missing from the map, or a mapped function missing from the code. Bar: 0 rows.
-- `coverage` writes `docs/flow-map/coverage.csv`: every operation in files 01 to 05 and 08 that the full-line coverage pass did not reach. An operation that no line reached stays listed as "not shown on a line".
+- `date_stamp_doc.py --refs` (27DEC) writes or renews the date after every file named in the maps, also after `path/file.py:function:line` and in the charts. Run it after every change of a map or of `examples.md`.
+- `coverage` writes `docs/flow-map/coverage.csv`: every operation in files 04 to 08 and 12 that the full-line coverage pass did not reach. An operation that no line reached stays listed as "not shown on a line".
 
 Commit: "v0.1 phase 0a: pipeline flow map". PO validation: the maps and examples. A mark on an effect or an order becomes a v1 backlog item. v0.1 still ships today's behaviour.
 
