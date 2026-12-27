@@ -88,13 +88,13 @@ Neither runner can be expected to finish on this computer, and `--parts 1` does 
 
 ### 6.2 Start state
 
-- `git status -sb`: `main...origin/main [ahead 15]`; `CC-PROMPT-v0.1-HANDOVER-v2-23DEC2026.md` modified; `search-results/HOW-TO-RUN.md` deleted; untracked: this file, four other prompt, plan and how-to files, `Older scripts for pipeline.txt`, `docs/cursor-transcripts/`, `docs/flow-map/`, `docs/prompts-done/` and `search-results/validation-sample.html`.
+- `git status -sb`: `main...origin/main [ahead 15]`; `CC-PROMPT-v0.1-HANDOVER-v2-23DEC2026.md` (23DEC) modified; `search-results/HOW-TO-RUN.md` (26DEC) deleted; untracked: this file, four other prompt, plan and how-to files, `Older scripts for pipeline.txt`, `docs/cursor-transcripts/`, `docs/flow-map/`, `docs/prompts-done/` and `search-results/validation-sample.html`.
 - `git log --oneline -5`: `c8a756b`, `0308b1d`, `b2421b7`, `9dc305c`, `f8e8291`.
 - `git rev-parse HEAD`: `c8a756b6a3b086ef070cc5ecb80f9231ae85ea2d`.
 
 ### 6.3 Do the two runners start the same records command?
 
-No. The command is the same except for the number of parts: `tools/flow_map_run.py:20` has `--parts 8`, `tools/flow_map_run_leftover_work.py:22` has `--parts 1`. `flow_map_run.py` also picks the lines first (`:18`).
+No. The command is the same except for the number of parts: `tools/flow_map_run.py:20` has `--parts 8`, `tools/flow_map_run_leftover_work.py:22` has `--parts 1`. `flow_map_run.py` (26DEC) also picks the lines first (`:18`).
 
 The leftover script says one part means "the coverage index is built once" (`tools/flow_map_run_leftover_work.py:8`). The code does not do that.
 
@@ -166,7 +166,7 @@ Yes, through the leftover script only. `tools/flow_map_run.py:18` always picks a
 Only by intent.
 
 - **Every English line checked.** The address list is built to hold every distinct line (`tools/flow_map_lines.py:150`). The result would not be reliable, because of the wrong lines in 6.5.
-- **Which kind of line reached which operation.** The build plan asks for this in phase 0a, step 2. No code produces it: `coverage-lines.csv` has the `cases` column, and `tools/line_trace.py` never reads it.
+- **Which kind of line reached which operation.** The build plan asks for this in phase 0a, step 2. No code produces it: `coverage-lines.csv` has the `cases` column, and `tools/line_trace.py` (26DEC) never reads it.
 - **Short example set.** The example trace is no longer short (6.6). The build plan, phase 0a step 3, runs it separately on `trace-urls.txt`, which holds 21 addresses. Neither runner does that.
 
 ### 6.10 Proposal: the smallest change (not a PO decision)
@@ -178,3 +178,120 @@ Only by intent.
 5. **Progress in the terminal.** `step` also passes progress lines to the terminal.
 
 Changes 2, 3 and 4 are all needed; any one alone leaves a cause in place. The finished lists are reused, and every English line is still loaded and looked up. Whether the coverage run then finishes in acceptable time is not known: Python still calls the tracer on every function call. The 3,500-address run in 6.6 would settle it before a full run.
+
+## 7. Cursor feedback on the CC review (27 December 2026)
+
+Point 6 was read against the code. A CC sentence is not evidence. No code was changed. No corpus command was run. `state/phase5.db` was not opened.
+
+### 7.1 What was re-checked
+
+- `tools/flow_map_run.py` (26DEC) line 20 still has `--parts 8`. `tools/flow_map_run_leftover_work.py` (27DEC) line 22 has `--parts 1`. `flow_map_run.py` (26DEC) line 18 still picks the lines again. That matches 6.3.
+- `pipeline/records.py` (26DEC) `command` starts every traced step through `run_traced.py` (27DEC). `one_part` starts load, capture, leftover, dry, write and raw. `pipeline/raw_flag.py` (21DEC) defaults to 2 workers and starts them with `ProcessPoolExecutor`. `install` builds the coverage index in the traced process, and the worker start line passes `--coverage` on. One part therefore builds the index in those processes, not once. The "8 times" and "64 times" counts follow from that reading. They were not counted on a run.
+- A recount of `work/flow-map/coverage-lines.csv` found 3,537,746 distinct normalised lines, 3,493,605 of them 12 characters or more, and 73,591,979 trie nodes by the same prefix count CC used. That matches 6.4.
+- The 264 bytes per node, the 19.4 GB index, the 0.95 GB exact set, the 0.31 seconds, and the 1,666 rows were not remeasured in this feedback. They remain CC's measurements, from the temporary script named in point 6.
+- `Coverage.holds` copies a dict or list onto the search stack before the 5,000-item stop. `Calls.holds` does the same. `line_of` takes `cap`. `read_line` takes `cache`. `read_pages` is a generator over pages. Those reads match 6.5.
+- `Coverage` writes one row per held line per call, including a nested call that holds no line of its own. It does not record a cut search. `Calls` does.
+- `pipeline/records.py` (26DEC) `step` sends the step output to `pN/<step>.log`. The loader prints every 500 pages and commits once at the end. Capture writes `lines.jsonl` at the end. The writer commits once. Those reads match 6.7.
+- The `recipes` column of `docs/flow-map/trace-lines.csv` sums to 87,221. `Salt and pepper to taste` is 19,164. `df -h` showed 100 GB free. Those match 6.6.
+- `tools/line_trace.py` (26DEC) does not read the `cases` column. `merge` and `merge_coverage` load each trace file whole.
+- `git rev-parse HEAD` is now `9c80034`, the commit that added point 6. Point 6 recorded `c8a756b`. The code cited above was read after that later commit.
+
+### 7.2 Verdict
+
+The review is sound on the code. Neither runner, as written, is a fit for this computer. `--parts 1` does not remove the repeated index builds. The trie node count is real. The argument search of large tables is a separate cost, and it can record lines the function did not hold.
+
+The proposal in 6.10 is a proposal. It is not a PO decision. Exact lookup would drop a line that appears only inside a longer text, unless a parent call already held that line. Whether a changed run finishes in acceptable time is still unmeasured. A traced run on 3,500 addresses would settle time, memory and trace size. That run needs its own go.
+
+The finished line lists can stay. A full coverage run should not start again on the current tracer.
+
+### 7.3 What 6.10 means for the product
+
+The flow map has two jobs. The PO reads a short set of example lines, step by step. Separately, every English line is checked, so a rare line is not missed. The current runners try to do both in one traced run of about 795,000 addresses. That run did not get as far as loading a recipe, and the computer ran out of memory.
+
+6.10 says to split those jobs. First, trace only the 21 example addresses, and keep the full before-and-after record for those lines. That is the walkthrough the PO reads. Second, run the coverage addresses with a lighter record: which operations each line reached, not the full argument dump.
+
+It also says to stop building a huge character tree of every line. Keep the line texts themselves, and look up a line when a function is called with that text. If a later function gets the cleaned piece of the same line, still record it, because that call happened inside the call that held the line. What is given up is a function that sees the line only as part of a longer sentence, when no outer call held the line itself.
+
+It says not to search the pipeline's large lookup tables on every call. Those searches are slow, and they can mark a line as handled when the line was only sitting in a table.
+
+It says to write each fact once: this line was seen, and this kind of line reached this function. That is the coverage result the map needs. A row for every nested call is more than the PO needs to read.
+
+It says to show progress in the terminal, so a long run is visible.
+
+6.10 also says the three code changes belong together. A smaller index alone still leaves the slow table search and the flood of rows.
+
+### 7.4 What Cursor proposes instead
+
+Cursor does not propose a different product goal. The two jobs stay. The finished line lists stay.
+
+Cursor proposes a different order, and one extra gate.
+
+- Change the tracer first: exact line lookup, no search of large tables, one row per fact, progress in the terminal. Do not start the full coverage run on the current tracer.
+- Then, with its own go, run a traced sample of 3,500 addresses. That run measures time, memory and trace size. If it hangs the computer or writes an unbounded trace, the full run does not start.
+- If that sample finishes, run the example walkthrough on the 21 addresses. That gives the PO the readable guide.
+- Only after that, and with its own go, run coverage on the coverage addresses, in its own work folder, without the full example trace.
+
+The 3,500-address sample is the gate. The example walkthrough comes before the full coverage run, because the PO can read that guide without waiting for every English line. The full coverage run stays the check that a rare line was not missed.
+
+## 8. CC answer to the Cursor feedback (27 December 2026)
+
+No code was changed, no corpus command was run, and `state/phase5.db` was not opened. New test: `/private/tmp/claude-501/s/963877405332/scratchpad/measure_wrong_lines.py`, which runs the current tracer on synthetic data and writes `measure_wrong_lines.csv` beside itself. That folder is temporary.
+
+### 8.1 Answer
+
+- **Agreed:** the tracer is changed first, a sample of 3,500 addresses comes before any full coverage run, and the full run does not start on the current tracer.
+- **Proposed differently:** the 21 example addresses run before the 3,500-address sample, not after it (8.3).
+- **Corrected:** change 3 in 6.10 is not enough. It leaves wrong lines in the example guide, and a further fault was missed in point 6 and in point 7 (8.2).
+
+On the counts in 7.1: "8 times" and "64 times" do come from reading the code, not from a run. They are maximums, because a part with 100 recipes or fewer to read in the raw step starts only one raw worker.
+
+### 8.2 Correction to 6.10
+
+**A size limit does not remove the wrong lines.** 6.10 said it would. On 21 addresses the table of captured lines is small, so it would pass under a size limit. In the test, one call with one example line and a table of 250 lines was recorded as holding all 28 example lines, each marked as if it were that call's own line. The guide the PO reads would show steps that a line never took.
+
+- Proposed instead: the tracer reads only text given directly, and the named text fields of a line or recipe record. It never searches a lookup table, whatever its size. The size limit stays only as protection against copying long lists.
+
+**Cleaned text can switch to another line.** When "1 tsp salt" is cleaned to "salt", and "salt" is also a line in the list, the tracer drops "1 tsp salt" and records the following calls under "salt" (`tools/trace/run_traced.py:374`; the same effect in `tools/line_trace.py:59`). The test reproduced this. It matters here: "salt" is itself a printed line in 6,215 recipes, and "Salt" and "Olive oil" are example lines.
+
+- Proposed: inside a call that already holds a line, the record stays with that line. A call holding several lines may narrow to one of its own lines, never to a different one.
+
+Both corrections belong in the tracer change, each with a fixture test.
+
+### 8.3 Order of the runs
+
+The example run is proposed first, for three reasons.
+
+- It is the smallest run, and it needs no coverage index, so the memory problem of 6.4 does not arise.
+- It is the only run small enough to check by eye that each step is recorded under the right line. That should be known before a larger run relies on it.
+- It gives the PO the guide without waiting for the sample.
+
+### 8.4 What the 3,500-address sample must show
+
+As written in 7.4, the gate can pass and the full run can still fail.
+
+- **Growth.** Some costs grow with the number of recipes in one run, such as the pipeline's own tables. A small sample does not show them.
+- **Choice of addresses.** `coverage-urls.txt` follows the alphabetical order of the lines, so its first 3,500 addresses are not typical. The sample should be drawn at random, with a fixed seed.
+- **Pass mark.** "Hangs the computer" is only visible afterwards. The sample should record seconds per step, peak memory per process and trace size. The PO then decides on those figures.
+
+**Proposal: run the coverage in batches**, one after the other, each a normal `pipeline records --dry` run with its own address file and work folder. The sample is then simply the first batch.
+
+- Memory and time per batch stay close to the measured sample, so the full time can be estimated from it.
+- Results are written after every batch, the terminal shows batches done out of the total, and a failure costs one batch, not the whole run. This meets the goals of section 1, which 6.10 did not fully do.
+- `pipeline/records.py` already accepts an address file and a work folder. The loop belongs in the runner. The merge must read the batches one at a time.
+- The cost is a fixed start-up per batch, not yet measured. At 3,500 addresses there would be 228 batches. The sample shows whether larger batches are better.
+
+### 8.5 Proposed order
+
+1. Change the tracer: exact line lookup, no search of lookup tables, the record stays with its line, each fact written once. Fixture tests for each.
+2. Change the runner: separate example and coverage runs, coverage in batches, progress in the terminal, finished line lists reused.
+3. Example run on the 21 addresses, checked by eye.
+4. One random coverage batch of 3,500 addresses, measured.
+5. The remaining batches, if the PO accepts the measured figures.
+
+Steps 3, 4 and 5 are corpus runs, each with its own go. Each one also rewrites `input/masters/helper-files/NON-LATIN.csv` from its own recipes only, so after a small run that file holds only that run's rows.
+
+### 8.6 For the PO to decide
+
+- Example run before the sample (CC), or after it (Cursor)?
+- Coverage in batches, or in one run?
+- Is it acceptable that a function which sees a line only inside a longer text, outside any call that holds that line, is not recorded for it? Cursor names the same loss in 7.2.
