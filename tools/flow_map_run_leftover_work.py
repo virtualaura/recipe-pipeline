@@ -5,7 +5,8 @@ Needs the finished files docs/flow-map/trace-lines.csv, work/flow-map/coverage-u
 work/flow-map/coverage-lines.csv. Runs pipeline records --dry with the trace, then ready counts and the two merges.
 Needs the phase 0a run go: it runs pipeline records --dry and rewrites input/masters/helper-files/NON-LATIN.csv.
 Stops if a required list is missing, or if work/flow-map/p0 or work/flow-map/trace already exists.
-Prints each step, flushed. A failed step stops the script with that step's exit code.
+Uses one part, so the coverage index is built once. Prints each step, flushed. The tracer prints
+index progress. A failed step stops the script with that step's exit code.
 """
 import subprocess
 import sys
@@ -18,7 +19,7 @@ WORK = ROOT / "work/flow-map"
 NEED = (ROOT / "docs/flow-map/trace-lines.csv", WORK / "coverage-urls.txt", WORK / "coverage-lines.csv")
 STEPS = [
     [PY, "-m", "pipeline", "records", "--urls", str(WORK / "coverage-urls.txt"), "--dry", "--keep",
-     "--work", str(WORK), "--parts", "8", "--trace", str(WORK / "trace"),
+     "--work", str(WORK), "--parts", "1", "--trace", str(WORK / "trace"),
      "--calls", str(ROOT / "docs/flow-map/trace-lines.csv"),
      "--coverage", str(WORK / "coverage-lines.csv")],
     [PY, str(ROOT / "tools/ready_counts.py"), "write", str(WORK), str(WORK / "ready.csv")],

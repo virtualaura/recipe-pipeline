@@ -259,7 +259,8 @@ class Index:
         self.short = {t for t in self.orig if len(t) < self.MIN_PART}
         long = [t for t in self.orig if len(t) >= self.MIN_PART]
         self.goto, self.fail, self.out = [{}], [0], [[]]
-        for p in long:
+        print(f"coverage index: building {len(long)} long lines", flush=True)
+        for i, p in enumerate(long, 1):
             node = 0
             for ch in p:
                 nxt = self.goto[node].get(ch)
@@ -271,8 +272,10 @@ class Index:
                     self.out.append([])
                 node = nxt
             self.out[node].append(p)
+            if i % 100000 == 0 or i == len(long):
+                print(f"coverage index: {i}/{len(long)} lines, {len(self.goto)} nodes", flush=True)
         queue = list(self.goto[0].values())
-        for node in queue:
+        for n, node in enumerate(queue, 1):
             for ch, nxt in self.goto[node].items():
                 queue.append(nxt)
                 f = self.fail[node]
@@ -281,7 +284,9 @@ class Index:
                 self.fail[nxt] = self.goto[f].get(ch, 0)
                 if self.fail[nxt] == nxt:
                     self.fail[nxt] = 0
-                self.out[nxt] = self.out[nxt] + self.out[self.fail[nxt]]
+            if n % 100000 == 0 or n == len(queue):
+                print(f"coverage index: fail links {n}/{len(queue)}", flush=True)
+        print(f"coverage index: ready, {len(self.goto)} nodes", flush=True)
 
     def find(self, text):
         t = " ".join(text.split())
@@ -297,9 +302,14 @@ class Index:
             while node and ch not in self.goto[node]:
                 node = self.fail[node]
             node = self.goto[node].get(ch, 0)
-            for p in self.out[node]:
-                if p not in found:
-                    found.append(p)
+            walk = node
+            while True:
+                for p in self.out[walk]:
+                    if p not in found:
+                        found.append(p)
+                if not walk:
+                    break
+                walk = self.fail[walk]
         return found
 
 
@@ -373,8 +383,15 @@ class Coverage:
 
 def read_lines(path):
     import csv
+    rows = []
     with open(path, newline="", encoding="utf-8") as fh:
-        return [r["line"] for r in csv.DictReader(fh) if (r["line"] or "").strip()]
+        for i, r in enumerate(csv.DictReader(fh), 1):
+            if (r["line"] or "").strip():
+                rows.append(r["line"])
+            if i % 200000 == 0:
+                print(f"coverage lines read: {i}", flush=True)
+    print(f"coverage lines read: {len(rows)}", flush=True)
+    return rows
 
 
 def install(folder, calls=None, program="", role="main", root=ROOT, coverage=None):
