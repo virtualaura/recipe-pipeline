@@ -48,7 +48,7 @@ flowchart TD
   - Writes the saved pages in `mirror/` and the state of each address in `state/crawl-new.db`.  PO: why is anything ever being written to `mirror/`? What is the current purpose of that DB? How did it get to have this role? `mirror/` is not referenced at all in the [download.md](http://download.md) file...
     - **Answer, 27 December.** `mirror/` is a folder of saved pages, not a database.
     - Purpose today: four steps open the pages there: register (`phase4/markup_census.py` (05DEC)), templates learn (`phase4/cc-headless/tool.py` (19OCT)), templates apply (`phase4/cc-templates/domain_run.py` (03NOV)) and the raw flag (`is-raw-cleanup-16DEC2026/is_raw_v4_methods.py` (16DEC)).
-    - How it got this role: until 19 September the local copy was deleted after the upload to cloud storage. Since commit `a9b1e216c` of that day in `recipe-global-database` it is moved to `mirror/` instead (`crawl/a7_upload.py:_retire:314` (20OCT)). On 23 September the older pages were pulled back from cloud storage, PO: "we need to download the gsc for ALL of the not-downloaded recipes mapping to what we have in join" (`PRODUCTIZATION-phase3-19SEPT2026.md` in that repository).
+    - How it got this role: until 19 September the local copy was deleted after the upload to cloud storage. Since commit `a9b1e216c` of that day in `recipe-global-database` it is moved to `mirror/` instead (`crawl/a7_upload.py:_retire:315` (20OCT)). On 23 September the older pages were pulled back from cloud storage, PO: "we need to download the gsc for ALL of the not-downloaded recipes mapping to what we have in join" (`PRODUCTIZATION-phase3-19SEPT2026.md` in that repository).
     - `docs/flow-map/01-download.md` (27DEC) had it only as "the mirror folder" and in its last list. It is now named in the introduction and in the upload rule.
   - After the check, uploads each kept page and registers it in `state/phase4.db`.
 - **02 Download check**, called by the download for every fetched page, before the page is saved. Details: `docs/flow-map/02-download-check.md` (27DEC).
@@ -102,3 +102,4 @@ In the example run 19 of the 21 recipes were ready and 2 were held: one because 
 - Code: `pipeline/records.py:reviewed_languages:104` (26DEC)
 - Ruling: "The language rulings kept in state/phase5.db (9 and 26 Nov)" (docstring)
 - Example: none in the example run
+- PO: we did work on language identification at the recipe level in December. Where is that work? 
