@@ -1,0 +1,169 @@
+# Push of recipes
+
+Recipes stored in `state/phase5.db` go in. The recipes that pass every test below are sent to the online recipe database (Supabase), with letters of non-Latin scripts removed; the others are listed as held, with a reason. `venv/bin/python -m phase5.push_loop` sends batches until none is waiting; `venv/bin/python -m phase5.push_supabase` sends one batch. `phase5/catalogue_loop.py` also starts batches, on a schedule.
+
+Read from the code; examples from work/flow-map/examples/ready.csv.
+
+## Order
+
+1. The target (the online database) is read from the connection settings.
+2. The loop counts the recipes waiting for that target and stops when there are none.
+3. The recipes already sent to that target, or rejected by it, are left out.
+4. Every other recipe is tested in this order: empty ingredient list, text empty after the strip, language, not yet valued, heading share, lines not approved. The first test that applies gives the reason it is held.
+5. The recipes that pass are cut to the batch size, taken in turn from each site.
+6. The held recipes are written to a list with their reason.
+7. The chosen recipes are exported with the fields that are sent.
+8. Letters of non-Latin scripts are removed from every exported value.
+9. Each recipe is inserted online, unless its address is already there; a recipe the online database refuses is logged as rejected.
+10. The result of each recipe is recorded, so that it is not picked again for that target.
+11. The loop starts the next batch, or stops when the batch was empty, wholly rejected, or failed.
+
+## Rules
+
+### A recipe already sent or rejected is left out
+
+- An address recorded in `pushed` (inserted, or already online) or in `push_dead` (rejected) for this target is skipped. It is neither ready nor held. The record is per target: the same address is still tested for another target.
+- Code: `phase5/push_supabase.py:ready:171`
+- Ruling: no ruling found
+- Example: test `test_pushed_and_push_dead_excluded_for_their_target_only` in `phase5/test_push_ledger.py`: of three recipes, one sent and one rejected, only the third is ready.
+
+### An empty ingredient list is held
+
+- A recipe with no ingredient line is held as "empty ingredient list". The online table also refuses such a recipe.
+- Code: `phase5/push_supabase.py:ready:171`
+- Ruling: no ruling found
+- Example: test `test_empty_ingredient_list_held_two_clean_returned` in `phase5/test_push_ledger.py`.
+
+### A text that would be empty without non-Latin letters is held
+
+- The test runs only when some value of the recipe holds a letter of a non-Latin script. The recipe is held when, after the strip, its name, a printed ingredient line or a food is empty. For a line with several foods, each food must have a text; for a line with one food, a missing food is accepted.
+- Code: `phase5/push_supabase.py:empty_after_strip:134`, `phase5/push_supabase.py:non_latin:97`
+- Ruling: no ruling found
+- Example: in `work/flow-map/examples/ready.csv`, `https://reciup.com/recipe/view/100462` is held as "non-Latin letters: recipe_name empty after the strip".
+
+### Only English recipes pass
+
+- A recipe whose language is not `en`, or is empty, is held as "language is not en".
+- Code: `phase5/push_supabase.py:ready:171`
+- Ruling: no ruling found
+- Example: test `test_ready_does_not_hold_on_empty_is_raw_and_holds_other_languages` in `phase5/test_push_ledger.py`: a recipe marked `fr` is held.
+
+### A recipe whose lines are not yet counted is held
+
+- When the total of lines is empty, the step that writes the line results has not run on the recipe. It is held as "not yet valued (Stage 7 lines_total empty)".
+- Code: `phase5/push_supabase.py:ready:171`
+- Ruling: no ruling found
+- Example: test `test_ready_stage7_holds` in `phase5/test_push_ledger.py`.
+
+### Too many heading lines holds the recipe
+
+- The lines read as headings are divided by all lines. Above 0.30 the recipe is held as "heading share > 0.30"; exactly 0.30 passes. When the stored heading count is empty, it is counted again from the lines.
+- Code: `phase5/line_state_v15.py:heading_overload:25`, `phase5/line_state_v15.py:heading_lines:21`
+- Ruling: "15 Dec (PO, CURSOR-STEP7-PLAN-v3-15DEC2026.md 8c.3)": "push holds those recipes".
+- Example: in `work/flow-map/examples/ready.csv`, `https://www.simplydesigning.net/crispy-chicken-wrap/` is held for this reason. The tests in `phase5/test_push_ledger.py` have 3 headings in 10 lines passing and 4 in 10 held.
+
+### Every ingredient line must be approved
+
+- The number of approved lines must equal the number of all lines. One unknown, rejected or pending line, or a missing count, holds the recipe as "not every ingredient line approved".
+- Code: `phase5/push_supabase.py:ready:171`
+- Ruling: PO 20-OCT, "we dont load what is not clean"; PO 18 Dec, CURSOR-SUPABASE-PUSH-v2-18DEC2026.md P3, P5.
+- Example: test `test_ready_every_line_approved` in `phase5/test_push_ledger.py`: 3 approved lines of 4 is held.
+
+### A missing amount or an empty raw flag does not hold a recipe
+
+- Neither is tested. The count of lines whose amount or food was not read when the page was loaded (`unread`) is also not tested once the lines are counted; it is tested only in a database made before those counts existed.
+- Code: `phase5/push_supabase.py:ready:171`
+- Ruling: P5-R61 for the missing amount; C4 for the raw flag; P5 of CURSOR-SUPABASE-PUSH-v2-18DEC2026.md for `unread`.
+- Example: test `test_ready_every_line_approved` in `phase5/test_push_ledger.py`: 4 approved lines of 4 with 2 unread passes.
+
+### A limited batch takes recipes in turn from each site
+
+- With a limit, one recipe is taken from each site in alphabetical order, then a second from each, until the limit. Within a site the order is the address. `push_loop` uses 20,000 per batch; `push_supabase` has no limit unless one is given. Sites can be named to push only those.
+- Code: `phase5/push_supabase.py:pick:228`, `phase5/push_supabase.py:every_domain:349`
+- Ruling: no ruling found
+- Example: none yet
+
+### Non-Latin letters are removed from every value sent
+
+- Letters of Greek, Cyrillic, Hebrew, Arabic, Indic scripts, Thai, Korean, Japanese and Chinese are removed, with Chinese and Japanese punctuation and full-width characters. This applies to every text field, including addresses and picture links. `state/phase5.db` keeps the text as scraped.
+- Accented Latin letters, such as those in "zhīmajiàng", stay.
+- Code: `phase5/push_supabase.py:strip:112`, `phase5/push_supabase.py:strip_stage:146`
+- Ruling: PO 21-OCT, "we want to have the recipes but stripped of non latin characters"; PO 20-OCT, "no non latin characters ... pushed to supabase".
+- Example: the text of `strip` in `phase5/push_supabase.py`: "Mapo Tofu (麻婆豆腐)" becomes "Mapo Tofu".
+
+### Brackets and marks around removed letters are tidied
+
+- A bracket that held only removed letters disappears. A bracket with other text keeps that text, without the separators left at its edges. Spaces before a comma or closing bracket, and dashes or commas left at the start or end of the value, are removed.
+- Only a value that holds a removed character is tidied.
+- Code: `phase5/push_supabase.py:strip:112`
+- Ruling: no ruling found
+- Example: the text of `strip` in `phase5/push_supabase.py`: "(芝麻酱, zhīmajiàng)" becomes "(zhīmajiàng)".
+
+### A removed character between two numbers becomes a hyphen
+
+- When the removed character stands directly between digits or fractions, a hyphen replaces it, so a range stays a range.
+- Code: `phase5/push_supabase.py:strip:112`
+- Ruling: no ruling found
+- Example: the text of `strip` in `phase5/push_supabase.py`: "2½౼2¾" becomes "2½-2¾".
+
+### Some stored fields are not sent
+
+- `global_avoid` is left out, so the online default applies. The counts of all, approved, unknown and rejected lines are sent, with the time they were written; the heading and pending counts are not.
+- Code: `phase5/export.py:main:44`, `phase5/export.py:typed:30`
+- Ruling: PO 26 Nov, "the counts are kept; accepted_share and has_rejected are dropped". No ruling is cited for `global_avoid`.
+- Example: test `test_export_row_leaves_global_avoid_to_the_supabase_default` in `phase5/test_push_ledger.py`.
+
+### An address already online is not sent again
+
+- If the address is in the online table, the recipe is logged as "skipped: url already loaded". The online recipe is not updated. This is the only duplicate test in the push, and it compares the whole address after the strip.
+- Code: `phase5/push_supabase.py:main:314`
+- Ruling: no ruling found
+- Example: none yet
+
+### A recipe and its processing record are inserted together or not at all
+
+- When the online database refuses either one, neither is stored, the error is logged as "rejected", and the batch goes on with the next recipe.
+- Code: `phase5/push_supabase.py:main:314`
+- Ruling: no ruling found
+- Example: none yet
+
+### A rejected recipe stays out until a person clears it
+
+- Rejected addresses go to `push_dead`; inserted and skipped addresses go to `pushed`. No code in the push removes a row from either.
+- Code: `phase5/push_supabase.py:record:286`, `phase5/push_supabase.py:ledger:156`
+- Ruling: no ruling found
+- Example: test `test_record_puts_rejects_in_push_dead_not_pushed` in `phase5/test_push_ledger.py`.
+
+### The results of an interrupted batch are recorded later
+
+- A batch folder with a push log but no summary is a batch that stopped before its results were recorded. Its log is recorded then. Only `catalogue_loop` calls this; `push_loop` and `push_supabase` do not.
+- Code: `phase5/push_supabase.py:repair_ledger:297`, `phase5/catalogue_loop.py:cycle:118`
+- Ruling: no ruling found
+- Example: test `test_repair_ledger_records_every_folder_without_summary_once` in `phase5/test_push_ledger.py`.
+
+### The loop stops on an empty, wholly rejected or failed batch
+
+- Some rejected recipes do not stop the loop, and a batch of only skipped recipes counts as progress. It stops when nothing is waiting, when the batch was empty while recipes were waiting, when every recipe was rejected, or when the database program fails.
+- Code: `phase5/push_loop.py:after_batch:36`, `phase5/push_loop.py:ship:48`, `phase5/push_loop.py:main:61`, `phase5/push_loop.py:waiting_count:30`
+- Ruling: no ruling found
+- Example: tests `test_after_batch` and `test_all_rejected_batch_stops` in `phase5/test_push_loop.py`.
+
+## Points to check
+
+- `docs/results/non-latin-stripped-values.csv`, named below, is on disk only; it is too large for git.
+- The strip changes web addresses. In `docs/results/links-changed-by-push.csv`, one recipe address on miakouppa.com ends in Greek words; `docs/results/non-latin-stripped-values.csv` gives the address after the strip as `https://miakouppa.com/fasolatha-with-tomato`. The result is recorded under the changed address, so the original address is still counted as waiting.
+- The strip changes picture links the same way. The same file lists 107 recipes with a changed picture link.
+- A full-width opening bracket is removed while its ordinary closing bracket stays: "½ teaspoon ground turmeric （for color)" becomes "½ teaspoon ground turmeric for color)" (`docs/results/non-latin-stripped-values.csv`).
+- The hold "ingredient line empty after the strip" also applies when a food had no text before the strip. `docs/results/non-latin-held-v0.csv` shows a line with the foods "Chocolate cake" and none, the same before and after the strip.
+- A recipe that is read again and changes after it was sent is not sent again: its address is already recorded, and the online recipe is not updated.
+- The same recipe on two sites passes twice, because only the address is compared. `docs/results/non-latin-stripped-values.csv`, which lists recipes that pass, has `8478-paella-for-two` on americastestkitchen.com, cookscountry.com and cooksillustrated.com. Spellings of one address are merged earlier, when pages are loaded.
+- A recipe without a processing record is neither ready nor held, and appears in no list.
+- `urls_to_reread` in `phase5/catalogue_loop.py` says it takes held recipes with unread lines, an empty list or the non-Latin strip. Its code takes every held recipe except "not every ingredient line approved", so recipes held for language, heading share or missing counts are taken too.
+
+## Files read and written
+
+- Read: `state/phase5.db`, tables `recipes`, `recipe_processing`, `pushed`, `push_dead`.
+- Read: `supabase/.temp/pooler-url` and `secrets/catalogue-loop.env`, for the connection.
+- Written: `state/phase5.db`, tables `pushed` and `push_dead`.
+- Written: the online tables `public.recipes` and `public.recipe_processing`.
+- Written in `reports/phase5/push-<date>-<time>/`: `held-back-for-cleaning.csv`, `push-log.csv`, `recipes-per-domain-after.csv`, `orphans.csv`, `push.sql`, `summary.json`. The exported batch files are removed after the batch.
