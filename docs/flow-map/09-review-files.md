@@ -12,7 +12,7 @@ One printed line. The promote program is not in the chart. "Not listed" means th
 flowchart TD
     A(["One printed line of the run"]) --> H{"Read as a heading? (main, ingredient-cleanup/capture-v3/write_headings_csv_v15.py (14DEC))"}
     H -->|yes| HL(["HEADINGS.csv (20DEC), with a category"])
-    H -->|no| N{"Is the line marked as having no food? (classify, ingredient-cleanup/capture-v3/build_to_classify_v15.py (14DEC))"}
+    H -->|no| N{"Is the line marked as having no food? (classify, ingredient-cleanup/capture-v3/build_to_classify_v15.py (28DEC))"}
     N -->|yes| N1["Not listed: no food on the line, for example a pointer to another recipe"]
     N -->|no| F["Each food of the line, one by one"]
     F --> M{"Does it have a master food?"}
@@ -27,10 +27,10 @@ flowchart TD
     T -->|yes| TL(["TIES"])
     T -->|no| P{"Is the line approved through another food?"}
     P -->|yes| P1["Not listed, though without a master food: the line is approved through another food"]:::stop
-    P -->|no| Q{"Does the line have an amount? (printed_amount, ingredient-cleanup/capture-v3/build_to_classify_v15.py (14DEC))"}
+    P -->|no| Q{"Does the line have an amount? (printed_amount, ingredient-cleanup/capture-v3/build_to_classify_v15.py (28DEC))"}
     Q -->|yes| CL(["TO-CLASSIFY"])
     Q -->|no| LL(["LEFTOVERS"])
-    UL --> J{"Is the food already in JUNK.csv (15DEC)? (main, ingredient-cleanup/capture-v3/build_to_classify_v15.py (14DEC))"}
+    UL --> J{"Is the food already in JUNK.csv (15DEC)? (main, ingredient-cleanup/capture-v3/build_to_classify_v15.py (28DEC))"}
     TL --> J
     CL --> J
     LL --> J
@@ -69,35 +69,35 @@ flowchart TD
 ### A line without a food goes to none of the four food lists
 
 - A line marked as having no food (a heading, or a line that points to another recipe) is passed over. So is a food marked as non-Latin text, a product code or a scientific name.
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (28DEC)
 - Ruling: PO 9 Dec, "NON-LATIN / SKU / binomial (and other stamped skips) — not a holding row".
 - Example: none yet
 
 ### Only foods without a master food are listed
 
 - A food that already has a master food is passed over. On a line with several foods, each food is judged alone.
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (28DEC)
 - Ruling: no ruling found
-- Example: test record in `ingredient-cleanup/capture-v3/test_build_to_classify_v15.py` (14DEC): in "mint or zzqa and zzqb", mint has a master food, and only the two invented foods are counted.
+- Example: test record in `ingredient-cleanup/capture-v3/test_build_to_classify_v15.py` (28DEC): in "mint or zzqa and zzqb", mint has a master food, and only the two invented foods are counted.
 
 ### Foods on a line with an unreadable and/or structure go to no list
 
 - The food reading writes these lines to `MIXED.csv` in the run folder. Their foods are counted in `STEP6-COUNTS.csv` (20DEC) and appear in none of the five lists. The line is recognised by its printed words and its optional mark; a line starting with "Header," also by its site.
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (14DEC), `recipes/capture.py:write_mixed:1978` (15DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (28DEC), `recipes/capture.py:write_mixed:1978` (28DEC)
 - Ruling: no ruling found
-- Example: test "v5 required MIXED reading is c (2 foods)" in `ingredient-cleanup/capture-v3/test_build_to_classify_v15.py` (14DEC).
+- Example: test "v5 required MIXED reading is c (2 foods)" in `ingredient-cleanup/capture-v3/test_build_to_classify_v15.py` (28DEC).
 
 ### UNCLEAR: two amounts and two foods, with no "and" or "or"
 
 - The food reading looks, on a line that starts with an amount, for a second amount with a unit after the first food. When a different master food stands on each side, the line is unclear. The food column shows the food words with the second amount removed.
-- Code: `recipes/capture.py:two_amounts:678` (15DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (14DEC)
+- Code: `recipes/capture.py:two_amounts:678` (28DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (28DEC)
 - Ruling: PO 1 Dec (#580): "there are 2 quantities, 2 measurements ... and two foods with NO AND/ OR ... has to go to UNCLEAR".
 - Example: `input/masters/not-main/UNCLEAR.csv` (20DEC): "4 eggs 130 g caster sugar", listed as "eggs caster sugar".
 
 ### A food in UNCLEAR is not read a second time
 
 - The next run gives this list to the second reading of unknown lines, which leaves those foods as they are.
-- Code: `ingredient-cleanup/capture-v3/leftover_pass_v15.py:one_food:175` (14DEC), `ingredient-cleanup/capture-v3/leftover_pass_v15.py:several_foods:215` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/leftover_pass_v15.py:one_food:175` (28DEC), `ingredient-cleanup/capture-v3/leftover_pass_v15.py:several_foods:215` (28DEC)
 - Ruling: PO 21 Nov, "we are only looking at these leftover lines, not in UNCLEAR".
 - Example: none yet
 
@@ -105,35 +105,35 @@ flowchart TD
 
 - When two or more master foods with the same number of words match different parts of the food text, and no longer one does, no food is chosen and the food goes to `TIES`. An empty food without that mark is not a tie and is dropped.
 - Before a tie is declared, certain words are ignored, listed qualifier words are removed and the match is tried again, and a tie where every candidate is alcohol, junk or ignore is settled as that class.
-- Code: `recipes/capture.py:match_food:1037` (15DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (14DEC)
+- Code: `recipes/capture.py:match_food:1037` (28DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (28DEC)
 - Ruling: PO 9 Dec, "TIES only when leftover stamps `match_note=tie`. Empty `food` alone is not a tie."
 - Example: `input/masters/not-main/TIES.csv` (20DEC): "80 millilitres curry broth (for the third stage)", listed as "curry broth".
 
 ### TO-CLASSIFY: no master food, and the line has an amount
 
 - The food has no master row, and the line has any of: a stored quantity or unit; a first word with a digit, a fraction or a number word; an amount after the food; "about", "approx", "approximately" or "around" before a quantity; a unit as its first word.
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:printed_amount:40` (14DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:printed_amount:40` (28DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (28DEC)
 - Ruling: PO 13 Dec 11:11 (spec 8 and 13).
 - Example: `input/masters/not-main/TO-CLASSIFY.csv` (20DEC): "1 cup dairy-free milk", listed as "dairy-free milk". In the test file, "pinch black pepepr" lands here because "pinch" is a unit.
 
 ### LEFTOVERS: no master food, and no amount
 
 - The food has no master row and its line has none of the amounts above.
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (28DEC)
 - Ruling: PO 13 Dec 11:11 (spec 8 and 13).
 - Example: `input/masters/not-main/LEFTOVERS.csv` (20DEC): "Coriander 1 hand".
 
 ### An unmatched food on an approved line is dropped
 
 - When the line as a whole is approved, for example because another food of an "or" line has a master food, a food that would go to `TO-CLASSIFY` or `LEFTOVERS` is not listed. A tie on an approved line is listed, with the label `TIES:OR`.
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (28DEC)
 - Ruling: no ruling found
-- Example: test "v14 4.4.4 topping" in `ingredient-cleanup/capture-v3/test_build_to_classify_v15.py` (14DEC): "topping" in "whipped cream or topping, optional" is dropped on an approved line and goes to `LEFTOVERS` on an unknown line. `input/masters/not-main/TIES.csv` (20DEC) has "Oatly Matcha Oat Drink" as `TIES:OR`.
+- Example: test "v14 4.4.4 topping" in `ingredient-cleanup/capture-v3/test_build_to_classify_v15.py` (28DEC): "topping" in "whipped cream or topping, optional" is dropped on an approved line and goes to `LEFTOVERS` on an unknown line. `input/masters/not-main/TIES.csv` (20DEC) has "Oatly Matcha Oat Drink" as `TIES:OR`.
 
 ### A food on a rejected line is marked
 
 - When the line is rejected because of another food, the label gets `:OR-FOOD-REJECT` after the list name.
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:classify:90` (28DEC)
 - Ruling: no ruling found
 - Example: none yet
 
@@ -141,21 +141,21 @@ flowchart TD
 
 - Lines are joined when the food text is the same, ignoring capitals and the kind of apostrophe. The list with the most recipe lines wins. If `LEFTOVERS` wins but any line belongs in `TO-CLASSIFY`, the row goes to `TO-CLASSIFY`. An equal count goes to the first of `TIES`, `TO-CLASSIFY`, `LEFTOVERS`, `UNCLEAR`.
 - The `food` column shows the most frequent spelling. The `recipes` column adds the recipe lines of all cases.
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:choose:154` (14DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:key:62` (14DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:main:193` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:choose:154` (28DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:key:62` (28DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:main:193` (28DEC)
 - Ruling: PO 13 Dec 11:11 (spec 13), for `TO-CLASSIFY` over `LEFTOVERS`.
-- Example: test in `ingredient-cleanup/capture-v3/test_build_to_classify_v15.py` (14DEC): "½turmeric powder", with 5 lines without a stored amount and 1 with "1 tsp", goes to `TO-CLASSIFY`.
+- Example: test in `ingredient-cleanup/capture-v3/test_build_to_classify_v15.py` (28DEC): "½turmeric powder", with 5 lines without a stored amount and 1 with "1 tsp", goes to `TO-CLASSIFY`.
 
 ### A food already in JUNK.csv is not listed
 
 - The row is left out of all four lists when its text equals a food in `JUNK.csv` (15DEC).
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:junk_keys:72` (14DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:main:193` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:junk_keys:72` (28DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:main:193` (28DEC)
 - Ruling: no ruling found
 - Example: none yet
 
 ### Notes and review marks are carried over
 
 - When the food was in any of the four lists before, a filled `note`, `review` or `validated` is kept. Up to three example lines come from this run; free places are filled from the previous row. The other columns, including both classification columns and `rank`, are not carried.
-- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:apply_carry:181` (14DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:merge_examples:166` (14DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:prior_by_key:77` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/build_to_classify_v15.py:apply_carry:181` (28DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:merge_examples:166` (28DEC), `ingredient-cleanup/capture-v3/build_to_classify_v15.py:prior_by_key:77` (28DEC)
 - Ruling: no ruling found
 - Example: `input/masters/not-main/TO-CLASSIFY.csv` (20DEC): "stock" keeps the review text of a run of 9 December.
 

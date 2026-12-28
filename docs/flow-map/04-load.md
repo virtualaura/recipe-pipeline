@@ -272,7 +272,7 @@ Read from the code, not traced.
 
 - **Two control characters at the start of a line hide the amount.** The lines from kellerfamilyfavorites.com start with the invisible character U+0002, printed twice.
   - `[U+0002][U+0002] 2 to 3 pounds chicken pieces` is stored without quantity and unit. `[U+0002][U+0002] 1 small onion, minced` is stored without quantity.
-  - Checked with `tools/flow_map_control_characters.py` (27DEC), which reads each line with and without the two characters: without them the same lines give `2 to 3 pounds` and `1`. All eight lines tested are in `docs/flow-map/control-characters.csv` (27DEC).
+  - Checked with `tools/flow_map_control_characters.py` (28DEC), which reads each line with and without the two characters: without them the same lines give `2 to 3 pounds` and `1`. All eight lines tested are in `docs/flow-map/control-characters.csv` (27DEC).
 - **A Korean recipe with the label English.** The first example line, `(마리브리자드)민트시럽_700ml*6ea/box 20ml`, belongs to a recipe the pipeline labels English. The page title is Korean.
 
 ## Files read and written

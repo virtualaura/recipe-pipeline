@@ -24,9 +24,9 @@ flowchart TD
     L --> LX["Stops: address skipped, with a reason, in load_skip"]:::stop
     L --> LE{"04-load.md (28DEC)<br/>Is the recipe labelled English?"}
     LE -->|no| M
-    LE -->|yes| K["05-capture.md (28DEC)<br/>Capture: the food of each printed line is looked up in the master lists (recipes/capture.py (14DEC))"]
-    K --> LO["06-leftover.md (28DEC)<br/>Leftover pass: lines still unknown are read once more (leftover_pass_v15.py (14DEC))"]
-    LO --> W["07-line-writer.md (28DEC)<br/>Line writer: amount read again, one record per line (ingredient_json_write_v15.py (19DEC))"]
+    LE -->|yes| K["05-capture.md (28DEC)<br/>Capture: the food of each printed line is looked up in the master lists (recipes/capture.py (28DEC))"]
+    K --> LO["06-leftover.md (28DEC)<br/>Leftover pass: lines still unknown are read once more (leftover_pass_v15.py (28DEC))"]
+    LO --> W["07-line-writer.md (28DEC)<br/>Line writer: amount read again, one record per line (ingredient_json_write_v15.py (28DEC))"]
     W --> WX["Run stops: a check of the line records failed, nothing is stored"]:::stop
     W --> F["08-raw-flag.md (28DEC)<br/>Raw flag: is the dish raw (pipeline/raw_flag.py (21DEC))"]
     F --> M["00-pipeline.md (28DEC), merge rules<br/>Merge: new and changed recipes are stored in one go (pipeline/records.py (28DEC))"]
@@ -80,7 +80,7 @@ flowchart TD
 - **10 Push** (`python -m phase5.push_loop`). Details: `docs/flow-map/10-push.md` (28DEC). Reads `state/phase5.db`. Writes to the online database and records what was sent.
 - **11 Refresh** (`python -m pipeline refresh`). Details: `docs/flow-map/11-refresh.md` (28DEC).
 
-Helper functions used by several steps are in `docs/flow-map/12-shared-helpers.md` (27DEC). The 28 example lines, step by step, are in `docs/flow-map/examples.md` (27DEC).
+Helper functions used by several steps are in `docs/flow-map/12-shared-helpers.md` (28DEC). The 28 example lines, step by step, are in `docs/flow-map/examples.md` (27DEC).
 
 ## Where the data is stored
 
