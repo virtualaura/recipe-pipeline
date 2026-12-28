@@ -10,7 +10,7 @@ One printed line. The promote program is not in the chart. "Not listed" means th
 
 ```mermaid
 flowchart TD
-    A(["One printed line of the run"]) --> H{"Read as a heading? (main, ingredient-cleanup/capture-v3/write_headings_csv_v15.py (14DEC))"}
+    A(["One printed line of the run"]) --> H{"Read as a heading? (main, ingredient-cleanup/capture-v3/write_headings_csv_v15.py (28DEC))"}
     H -->|yes| HL(["HEADINGS.csv (20DEC), with a category"])
     H -->|no| N{"Is the line marked as having no food? (classify, ingredient-cleanup/capture-v3/build_to_classify_v15.py (28DEC))"}
     N -->|yes| N1["Not listed: no food on the line, for example a pointer to another recipe"]
@@ -162,7 +162,7 @@ flowchart TD
 ### HEADINGS: every line read as a heading
 
 - Each printed line marked as a heading is listed, one row per text, ignoring capitals and extra spaces. A line marked as pointing to another recipe is not included. The whole file is overwritten and nothing is carried over.
-- Code: `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:main:118` (14DEC), `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:food_key:60` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:main:118` (28DEC), `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:food_key:60` (28DEC)
 - Ruling: PO 13 Dec 12:35, "create masters/not-main/HEADINGS.csv from leftover headings"; PO 13 Dec 12:53, overwrite.
 - Example: `input/masters/not-main/HEADINGS.csv` (20DEC): "Oil for frying".
 
@@ -177,21 +177,21 @@ flowchart TD
   - `FOR`: the word "for";
   - `TO`: "to serve", "to finish", "to decorate".
 - Without any of these the category is empty. It is a label only; it does not change the line.
-- Code: `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:category:41` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:category:41` (28DEC)
 - Ruling: no ruling found
 - Example: `input/masters/not-main/HEADINGS.csv` (20DEC): "Fresh parsley for garnish (optional)" is `OPTIONAL`, and "Fresh parsley for garnish" is `GARNISH`.
 
 ### A heading that ends a recipe is marked LAST-ROW
 
 - `LAST-ROW` is set when the text is the last ingredient line of at least one English recipe in `state/phase5.db`. It applies to the whole row, also when the text stands elsewhere in other recipes. Up to three recipe addresses are added.
-- Code: `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:scan_recipes:88` (14DEC), `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:last_raw:77` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:scan_recipes:88` (28DEC), `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:last_raw:77` (28DEC)
 - Ruling: PO 13 Dec 12:47, "LAST-ROW when that heading key is the last ingredient line of a recipe".
 - Example: `input/masters/not-main/HEADINGS.csv` (20DEC): "Water as needed".
 
 ### A heading that is also a master food shows the master file
 
 - When the whole heading text equals a food in a main master file, `master_file` names the first such file in alphabetical order. The files in `mapped/` are not read. The line stays a heading.
-- Code: `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:master_files:64` (14DEC)
+- Code: `ingredient-cleanup/capture-v3/write_headings_csv_v15.py:master_files:64` (28DEC)
 - Ruling: no ruling found
 - Example: `input/masters/not-main/HEADINGS.csv` (20DEC): "Vegetable oil for frying" shows `OILS.csv` (09DEC).
 
