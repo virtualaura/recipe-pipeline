@@ -174,3 +174,14 @@ def test_no_trace_stops(tmp_path):
         lt.merge(tmp_path, tmp_path / "out.csv")
     with pytest.raises(SystemExit):
         lt.check(tmp_path)
+
+
+def test_a_saved_trace_is_read_with_the_new_name_of_a_migrated_file(tmp_path, monkeypatch):
+    import line_trace
+    (tmp_path / "docs/results").mkdir(parents=True)
+    (tmp_path / "docs/results/v0.1-removed-files.csv").write_text("file,replaced by\nold/a.py,new/a.py\nold/gone.py,\n")
+    names = line_trace.moved(tmp_path)
+    assert names == {"old/a.py": "new/a.py"}
+    monkeypatch.setattr(line_trace, "moved", lambda: names)
+    (tmp_path / "x.csv").write_text("file,function\nold/a.py,f\nb.py,g\n")
+    assert line_trace.pairs(tmp_path / "x.csv") == {("new/a.py", "f"), ("b.py", "g")}

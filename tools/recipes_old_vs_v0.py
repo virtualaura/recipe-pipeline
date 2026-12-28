@@ -54,7 +54,7 @@ def recipes(side):
 
 
 def write(work):
-    from phase5.loader_v2 import variants
+    from recipes.loader import variants
     from pipeline.records import PUSHABLE
     BIG.mkdir(parents=True, exist_ok=True)
     O, N = recipes("old"), recipes("v0")

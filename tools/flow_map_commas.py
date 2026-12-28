@@ -46,7 +46,7 @@ def reader():
     """One function: (printed line, empty the unit) -> the values of HEAD after the first two."""
     import CC__capture_body_v3_15 as cap
     from phase5 import ingredient_json_write_v15 as writer
-    from phase5.loader_v2 import read_line
+    from recipes.loader import read_line
     from pipeline.records import CAPTURE_TESTS
     tests = set(CAPTURE_TESTS)
     cap.TESTS.update(tests - cap.P0_TESTS | cap.PO_ON)

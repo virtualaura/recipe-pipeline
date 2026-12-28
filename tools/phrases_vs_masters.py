@@ -1,7 +1,7 @@
 """The loader's amount reader with its food phrases from recipes.db + phrase_memory (as today) and with the masters only.
 
 Lines: every ingredient line of the English recipes in state/phase5.db whose address is in
-docs/results/sample-24000-addresses.txt. Each line is read with phase5.loader_v2.read_line, as the loader reads it.
+docs/results/sample-24000-addresses.txt. Each line is read with recipes.loader.read_line, as the loader reads it.
 Masters only: the known phrases, app_foods and approved_foods are the master foods
 (phase5.ingredient_json_write_v4.master_foods); changed in memory only, no file is written but OUT.
 
@@ -33,7 +33,8 @@ def lines(part, parts):
 
 
 def read(mode, part, parts, work):
-    from phase5 import lines as L, ingredient_lines_v2 as IL, loader_v2 as LD
+    from phase5 import lines as L, ingredient_lines_v2 as IL
+    from recipes import loader as LD
     known = L.load_phrases()
     if mode == "masters":
         from phase5.ingredient_json_write_v4 import master_foods

@@ -2,7 +2,7 @@
 
     venv/bin/python tools/stored_not_rebuilt.py OUT.csv
 tools/full_check.py rebuilds the recipes of pipeline.records.groups on the pushable list, each stored under its kept address
-(phase5/loader_v2.py, url=keep). Two counts, never to be mixed:
+(recipes/loader.py, url=keep). Two counts, never to be mixed:
 - "kept address not rebuilt": the stored address is not the kept address of any group. This is the count of recipes outside the check.
 - "address in no group": the stored address is not any spelling in the groups. A kept address that is itself not on the pushable list
   is in this count although its recipe is rebuilt from another spelling.
@@ -25,7 +25,7 @@ def missing(db=None, spellings=None):
     with open(rec.PUSHABLE, newline="") as fh:
         listed = {r["url"]: r["pushable"] for r in csv.DictReader(fh)}
     if spellings is None:
-        from phase5.loader_v2 import variants
+        from recipes.loader import variants
         spellings = {u: keep for u, (outcome, keep) in variants().items() if outcome == "import"}
     groups = rec.groups({u for u, p in listed.items() if p == "1"}, spellings)
     kept = {spellings.get(g[0], g[0]) for g in groups}

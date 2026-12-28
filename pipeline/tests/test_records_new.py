@@ -2,7 +2,7 @@
 import sqlite3
 from types import SimpleNamespace
 
-from phase5 import loader_v2
+from recipes import loader
 from pipeline import records
 
 
@@ -14,5 +14,5 @@ def test_new_means_not_stored_under_any_spelling(tmp_path, monkeypatch):
                       "INSERT INTO load_skip VALUES ('https://b.com/2'); INSERT INTO recipes VALUES ('https://c.com/3');")
     monkeypatch.setattr(records, "PUSHABLE", f)
     monkeypatch.setattr(records, "DB", db)
-    monkeypatch.setattr(loader_v2, "variants", lambda: {"http://a.com/1": ("import", "https://www.a.com/1")})
+    monkeypatch.setattr(loader, "variants", lambda: {"http://a.com/1": ("import", "https://www.a.com/1")})
     assert records.select(SimpleNamespace(urls=None, domains=None, new=True, limit=None)) == ["https://d.com/4"]

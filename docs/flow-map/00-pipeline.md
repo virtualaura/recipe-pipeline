@@ -20,7 +20,7 @@ flowchart TD
     T --> TA["03-templates.md (28DEC)<br/>Templates apply: the fields of every page are read (pipeline/templates_cmd.py (13DEC))"]
     TA --> TX["Stops: page marked not pushable, with a reason"]:::stop
     TA --> P(["/reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv and the template results database /state/cc-templates.db"])
-    P --> L["04-load.md (28DEC)<br/>Load: recipe fields and printed lines, first amount reading, language (phase5/loader_v2.py (26NOV))"]
+    P --> L["04-load.md (28DEC)<br/>Load: recipe fields and printed lines, first amount reading, language (recipes/loader.py)"]
     L --> LX["Stops: address skipped, with a reason, in load_skip"]:::stop
     L --> LE{"04-load.md (28DEC)<br/>Is the recipe labelled English?"}
     LE -->|no| M
@@ -96,7 +96,7 @@ Helper functions used by several steps are in `docs/flow-map/12-shared-helpers.m
 ## Where a recipe can stop after the templates
 
 - **Not pushable**: the template step gave the page a fail reason.
-- **Skipped by the loader**, with the reason in the table `load_skip`: site or address on the rejected list; not pushable; the address was not fetched in the last address check; the address leads to another one; the address was left out when spellings were compared; another spelling of the address is already loaded; no template result for the page; address not read by the loader. `phase5/loader_v2.py:read_pages:225` (26NOV), `pipeline/records.py:record_dropped:116` (26DEC)
+- **Skipped by the loader**, with the reason in the table `load_skip`: site or address on the rejected list; not pushable; the address was not fetched in the last address check; the address leads to another one; the address was left out when spellings were compared; another spelling of the address is already loaded; no template result for the page; address not read by the loader. `recipes/loader.py:read_pages:221` (26NOV), `pipeline/records.py:record_dropped:116` (26DEC)
 - **Not English**: the recipe is stored with its language, but its lines are not read for foods, it gets no raw flag, and it is held at the push. `pipeline/records.py:one_part:132` (26DEC)
 - **The whole run stops** when a check of the line records fails, or when the merge finds an address twice or a recipe without its processing row. Nothing is stored then. `pipeline/records.py:one_part:132` (26DEC), `pipeline/records.py:merge:156` (26DEC)
 - **Held at the push** (`phase5/push_supabase.py:ready:171` (19DEC)), the first reason that applies:

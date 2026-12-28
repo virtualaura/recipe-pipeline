@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from phase5.loader_v2 import variants
+from recipes.loader import variants
 from pipeline.records import DB, PUSHABLE
 
 ro = lambda p: sqlite3.connect(f"file:{p}?mode=ro", uri=True)

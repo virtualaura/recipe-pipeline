@@ -11,7 +11,7 @@
       --calls CSV    with --trace: also record the function calls that hold a line of this file (column "line")
       --coverage CSV with --trace: also record a compact row when a call holds a line of this file
 
-Steps per part, each an unchanged v15 program: phase5.loader_v2 -> reviewed languages -> CC__capture_v3_15 ->
+Steps per part, each an unchanged v15 program: recipes.loader -> reviewed languages -> CC__capture_v3_15 ->
 leftover_pass_v15 -> ingredient_json_write_v15 (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
 A part works only in work/records-<stamp>/pN. The merge is one transaction: a new address is inserted; an existing
 address keeps its id and date_added, and is updated only when a product value differs. A failed check stops the run
@@ -59,7 +59,7 @@ def select(args):
     if args.new:
         con = ro(DB)
         have = {u for (u,) in con.execute("SELECT url FROM recipes")} | {u for (u,) in con.execute("SELECT url FROM load_skip")}
-        from phase5.loader_v2 import variants
+        from recipes.loader import variants
         keep = {u: k for u, (outcome, k) in variants().items() if outcome == "import"}     # stored under another spelling
         rows = [(u, d) for u, d in rows if u not in have and keep.get(u, u) not in have]
     urls = [u for u, _ in rows]
@@ -67,10 +67,10 @@ def select(args):
 
 
 def groups(urls, spellings=None):
-    """The addresses grouped by the recipe address they are stored under (phase5.loader_v2.variants), other spellings of the same
+    """The addresses grouped by the recipe address they are stored under (recipes.loader.variants), other spellings of the same
     recipe added, each group in load-list order: the loader keeps the first spelling and skips the rest, so a group stays in one part."""
     if spellings is None:
-        from phase5.loader_v2 import variants
+        from recipes.loader import variants
         spellings = {u: keep for u, (outcome, keep) in variants().items() if outcome == "import"}
     want, out = {spellings.get(u, u) for u in urls}, {}
     with open(PUSHABLE, newline="") as fh:
@@ -116,7 +116,7 @@ def reviewed_languages(db):
 def record_dropped(db, asked):
     """Every address asked for must come back as a recipe or a skip row. The loader leaves out an address it does not find in
     the load list without a word (one address ends with a space); such an address gets a skip row here and is printed."""
-    from phase5.loader_v2 import variants
+    from recipes.loader import variants
     keep, con = variants(), sqlite3.connect(db)
     back = {u for (u,) in con.execute("SELECT url FROM recipes UNION SELECT url FROM load_skip")}
     lost = [u for u in asked if u not in back and keep.get(u, ("", u))[1] not in back]
@@ -131,7 +131,7 @@ def record_dropped(db, asked):
 
 def one_part(part, unclear):
     db, sec = part / "load/recipes.db", {}
-    sec["load"] = step("load", ["-m", "phase5.loader_v2", "--out", part / "load", "--urls", part / "urls.txt"], part)
+    sec["load"] = step("load", ["-m", "recipes.loader", "--out", part / "load", "--urls", part / "urls.txt"], part)
     record_dropped(db, [u for u in (part / "urls.txt").read_text().split("\n") if u.strip()])
     reviewed_languages(db)
     tests = [x for t in CAPTURE_TESTS for x in ("--test", t)]

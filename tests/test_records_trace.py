@@ -51,7 +51,7 @@ def today(part):
     db, cap = str(part / "load/recipes.db"), rec.CAPTURE
     tests = [x for t in rec.CAPTURE_TESTS for x in ("--test", t)]
     writer = ["-I", "phase5/ingredient_json_write_v15.py", str(part / "leftover")]
-    return [([PY, "-m", "phase5.loader_v2", "--out", str(part / "load"), "--urls", str(part / "urls.txt")], ROOT),
+    return [([PY, "-m", "recipes.loader", "--out", str(part / "load"), "--urls", str(part / "urls.txt")], ROOT),
             ([PY, "-I", "CC__capture_v3_15.py", str(part / "capture"), "--db", db, "--masters", f"{rec.MASTERS}/", *tests], cap),
             ([PY, "-I", "leftover_pass_v15.py", str(part / "capture"), str(rec.MASTERS), "/lists/UNCLEAR.csv", str(part / "leftover"), "--db", db], cap),
             ([PY, *writer, str(part / "dry"), "--db", db], ROOT),

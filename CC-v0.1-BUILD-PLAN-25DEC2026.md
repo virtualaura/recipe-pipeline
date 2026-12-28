@@ -435,6 +435,8 @@ Commit: "v0.1 phase 1: baseline". PO validation: the v0 full-check differences, 
 
 ### Phase 2: one family at a time
 
+**PO, 28 December: file by file migration into the new folders. No path list.** Each step's running code goes straight into its lane folder (`recipes/`, `templates/`, `download/`), is tested, and is compared with the baseline. Nothing new is written in the old folders. This replaces the separate move of phase 3. Old files are deleted with their own go.
+
 - Goes: deletion go for the leftover files; a run go for each sample check, unless a standing go is given.
 - For every family, in this order:
   1. List the importers of each file to be deleted or renamed, by parsing imports. Rewrite the tests that load it, and list them in `docs/results/v0.1-tests-rewritten.csv`.
@@ -445,7 +447,13 @@ Commit: "v0.1 phase 1: baseline". PO validation: the v0 full-check differences, 
 - One commit per family or sub-step: "v0.1 phase 2.N: FAMILY".
 - Text that programs store in recipe data stays as it is, even where it names an old file. Changing it would change stored rows. #660 records it for v1.
 
-#### 2.1 Loader
+#### ✅ 2.1 Loader: `recipes/loader.py` (28 December)
+
+- **Done.** The running load step is in `recipes/loader.py`; `pipeline records` starts it. Tests: `tests/test_recipes_loader.py`.
+- **Result.** Sample compared with the baseline: 0 differences in recipes, ready list and review lists (`docs/results/v0.1-check-loader*.csv`). Tests: 1,443 passed, 9 skipped, 0 changed (`docs/results/v0.1-tests-loader.csv`).
+- `phase5/loader_v2.py` is opened by no step of the run (`docs/results/v0.1-removed-files.csv`). Its deletion, with `phase5/test_loader_v2.py`, waits for a go.
+- `phase5/loader.py` is the October flow. It is not migrated. It stays until the files that take names from it are migrated.
+- The points below are the plan of 25 December, replaced by the above.
 
 - Files: `phase5/loader.py` (14DEC) and `phase5/loader_v2.py` (26NOV). Result: `phase5/loader.py` (14DEC).
 - `phase5/loader_v2.py` (26NOV) is the load step. From the old file, 15 files take names: `OUT`, `PUSHABLE`, `RECIPES`, `PROCESSING`, `JSON_COLS`, `SAMPLE`, `is_heading`, `line_food_keys`, `naming`, `variants` and `load_urls`. The list is written to `docs/results/v0.1-loader-importers.csv`.

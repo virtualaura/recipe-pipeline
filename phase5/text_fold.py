@@ -1,7 +1,7 @@
 """`fold(text)`: lower case, no accents, hyphen as a space, straight apostrophe.
 
 Moved unchanged from phase5/food_search.py (25 Nov 2026, PO: "the files need to be clean") so phase5/recipe_language.py
-and phase5/loader_v2.py do not import the old food reader. No file reads. phase5/food_search.py imports it from here.
+and recipes/loader.py do not import the old food reader. No file reads. phase5/food_search.py imports it from here.
 """
 import re
 import unicodedata

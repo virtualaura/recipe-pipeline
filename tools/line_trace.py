@@ -96,12 +96,22 @@ def no_line_rows(idle, reached):
     return [(*x, "yes" if x in reached else "no") for x in sorted(idle)]
 
 
+def moved(root=ROOT):
+    """{old path: new path} of the files migrated since the trace was made (docs/results/v0.1-removed-files.csv)."""
+    path = Path(root) / "docs/results/v0.1-removed-files.csv"
+    if not path.is_file():
+        return {}
+    with open(path, encoding="utf-8", newline="") as fh:
+        return {r["file"]: r["replaced by"] for r in csv.DictReader(fh) if r["replaced by"]}
+
+
 def traced(folder):
     path = Path(folder) / "trace-calls.csv"
     if not path.exists():
         sys.exit(f"no {path}: run merge first")
+    new = moved()
     with open(path, newline="", encoding="utf-8") as fh:
-        got = {(r["file"], r["function"]) for r in csv.DictReader(fh)}
+        got = {(new.get(r["file"], r["file"]), r["function"]) for r in csv.DictReader(fh)}
     return got or sys.exit(f"{path} has no call")
 
 
@@ -142,8 +152,9 @@ def pairs(path):
     """{(file, function)} of a CSV; empty when it is not there."""
     if not path.exists():
         return set()
+    new = moved()
     with open(path, newline="", encoding="utf-8") as fh:
-        return {(r["file"], r["function"]) for r in csv.DictReader(fh)}
+        return {(new.get(r["file"], r["file"]), r["function"]) for r in csv.DictReader(fh)}
 
 
 def reached(folder):

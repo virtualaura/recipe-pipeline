@@ -17,7 +17,7 @@ SHIP4_BASE = "4b938040d"   # last commit before the Ship 4 build (spec review 2)
 PROTECTED = ["phase4/cc-templates/domain_run.py", "phase4/cc-templates/make_manifest.py",
              "phase4/cc-templates/apply.py", "phase4/cc-templates/checks.py", "phase4/cc-templates/score.py",
              "phase4/cc-headless/remeasure_loop.py", "phase4/cc-headless/cc_loop.py",
-             "fetch/queue_s2_batch.py", "phase5/loader_v2.py"]
+             "fetch/queue_s2_batch.py", "recipes/loader.py"]
 
 
 def mkdb(path, script, rows=()):

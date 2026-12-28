@@ -161,7 +161,7 @@ CAPTURE, KEYS, WRITER = "ingredient-cleanup/capture-v3/", "phase5/optional_line_
 RAW = "is-raw-cleanup-16DEC2026/"
 ENTRIES = {
     ("phase5/line_heading.py", "is_heading"): ("text", None),
-    ("phase5/loader_v2.py", "read_line"): ("printed", None),
+    ("recipes/loader.py", "read_line"): ("printed", None),
     ("phase5/line_optional_v15.py", "line_optional"): ("raw", None),
     (KEYS, "line_key"): ("raw", None),
     (KEYS, "record_key"): ("rec", "raw"),
