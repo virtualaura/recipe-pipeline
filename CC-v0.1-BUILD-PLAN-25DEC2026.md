@@ -389,6 +389,7 @@ Commit: "v0.1 phase 0a: pipeline flow map". PO validation: the maps and examples
 
 - Go: run go, phase 1. Before the start: `df -h`, and a clean code tree for `pipeline/`, `phase*/`, `crawl/`, `fetch/`, `common/` and the capture and raw-flag folders.
 - Interpreters: as in 5.2.
+- Every corpus command of this phase runs under the guard: `venv/bin/python tools/guarded_run.py LOG.csv -- COMMAND`. It stops the command when less than 12% of memory is available, swap has grown by more than 12 GB, or less than 25 GB of disk is free.
 
 1. Save the inputs: the two commands of the input check, into `work/v0.1-baseline-inputs.txt`; and `cp -cR input/masters work/v0.1-baseline/masters-start` after creating `work/v0.1-baseline`.
 2. Sample run, traced; the same run untraced; compare in both directions. Bar: 0 differences, which shows that the trace changes nothing.
