@@ -8,6 +8,8 @@ Traced on the 28 example lines.
 
 ## The whole step
 
+Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
+
 ```mermaid
 flowchart TD
     A(["Printed line from the load"]) --> B["Food record found by printed line and optional mark (stored_key, ingredient_json_write_v15.py (19DEC))"]
@@ -25,6 +27,35 @@ flowchart TD
     K --> L
     L --> M["Checked (check_line, ingredient_json_write_v15.py (19DEC), check_line_v14, ingredient_json_write_v15.py (19DEC))"]
     M --> N(["Stored line"])
+    A -. "read from" .-> Q1[("load/recipes.db, table recipes, column ingredients")]:::db
+    B -. "looked up in" .-> Q2[("leftover/lines.jsonl")]:::db
+    N -. "written back" .-> Q1
+    Q1 -. "after the merge" .-> Q3[("state/phase5.db, table recipes, column ingredients")]:::db
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
+```
+
+## The ingredient line as JSON: which step fills which key
+
+The column `ingredients` of table `recipes` holds one list per recipe, with one object per printed line, in page order.
+
+- **Template apply** (`state/cc-templates.db`, table `field`, field `ingredients`): `text`, the printed line, and `group`, its heading.
+- **Load** (`load/recipes.db`): `text` becomes `raw` and never changes after this. It adds `quantity`, `unit`, `unit_standard`, `amounts`, the second and third amount (`alt_` and `alt2_` with `quantity`, `unit`, `unit_standard`), `group` and `optional`.
+- **Capture and leftover pass** (`capture/lines.jsonl`, `leftover/lines.jsonl`): read `raw`, the amount keys and `group`. They add `phrase` (the words around the food), `food` (as printed), `master_food` (the entry of the master lists), `classification`, `classification_2`, `classification_3`, `qualifiers`, `no_food_reason` and `state`. A line with several foods has `foods`, `food_relation` and `structure` instead of one food.
+- **Line writer** (`load/recipes.db`, then `state/phase5.db`): reads `raw` again for the amount, takes the food keys from the leftover pass, and adds `raw_clean`, `quantity_min`, `quantity_max`, `food_state` and `line_state` (the `state` of the capture).
+
+`2 cloves garlic, minced` as stored; the keys left out here are empty:
+
+```json
+{
+  "raw": "2 cloves garlic, minced",
+  "quantity": "2", "quantity_min": 2, "quantity_max": 2,
+  "unit": "cloves", "unit_standard": "clove",
+  "optional": false,
+  "phrase": "garlic", "food": "garlic",
+  "qualifiers": [{"word": "minced"}],
+  "master_food": "garlic", "classification": "VEGGIES:ROOT:GARLIC",
+  "food_state": "approved", "line_state": "approved"
+}
 ```
 
 ## Paths per kind of line

@@ -8,6 +8,8 @@ Traced on the 28 example lines. Every step of each line is in `docs/flow-map/exa
 
 ## The whole step
 
+Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
+
 ```mermaid
 flowchart TD
     A(["Printed line, amount from the load"]) --> B["Optional or not, from the line and its heading (line_optional, line_optional_v15.py (14DEC))"]
@@ -28,6 +30,9 @@ flowchart TD
     L --> M
     M --> N["State of each food, then of the line (food_state, line_state_v15.py (15DEC), combine, line_state_v15.py (15DEC))"]
     N --> O(["Record of the line"])
+    A -. "read from" .-> Q1[("load/recipes.db, table recipes, column ingredients")]:::db
+    O -.-> Q2[("capture/lines.jsonl")]:::db
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
 ```
 
 ## Paths per kind of line
@@ -194,17 +199,62 @@ flowchart TD
 
 ### Comma
 
-Real lines: `2 cloves garlic, minced`, and `[U+0002][U+0002] 1 small garlic clove, minced`
+Every line below was read by the loader and the capture with `tools/flow_map_commas.py`; all results are in `docs/flow-map/comma-cases.csv`. The tests run in this order.
 
 ```mermaid
 flowchart TD
-    A(["Words after the amount"]) --> B["A unit word left behind the food is removed (drop_after_food_unit, CC__capture_body_v3_15.py (15DEC))"]
-    B --> C["Then the text is cut at the comma (comma_split, CC__capture_body_v3_15.py (15DEC))"]
-    C --> D["First part: the food"]
-    C --> E{"Each later part: on the qualifier list? (take_clause, CC__capture_body_v3_15.py (15DEC))"}
-    E -->|yes| F["Qualifier: minced"]
-    E -->|no| G["Dropped from the food; the printed line keeps it"]
+    A(["Printed line with a comma"]) --> S["An example list after such as is dropped (strip_such_as, CC__capture_body_v3_15.py (15DEC))"]
+    S --> H{"No amount, and none of the exceptions? (no_amount, CC__capture_body_v3_15.py (15DEC))"}
+    H -->|yes| HX(["Heading, no food"])
+    H -->|no| G{"and, or, &, + or / outside brackets? (build_core, CC__capture_body_v3_15.py (15DEC))"}
+    G -->|yes| GX(["The whole line is looked up in AND-OR-PHRASES.csv (04DEC), not cut at the comma; not in the file: pending"])
+    G -->|no| B["Text in brackets is taken out, the amount is taken off the front"]
+    B --> U{"A unit word still behind the food, not protected by a master food? (drop_after_food_unit, CC__capture_body_v3_15.py (15DEC))"}
+    U -->|yes| UX["The unit word and the comma behind it are removed; the words after it join the food"]
+    U -->|no| J{"Only qualifiers before the comma? (comma_split, CC__capture_body_v3_15.py (15DEC))"}
+    UX --> J
+    J -->|yes| JX["Both parts stay together"]
+    J -->|no| T{"No master food in the first part, but one in the first two together?"}
+    T -->|yes| JX
+    T -->|no| Q{"First part as a whole a qualifier phrase? (qualifier_phrase, CC__capture_body_v3_15.py (15DEC))"}
+    Q -->|yes| QX["The next part is the food"]
+    Q -->|no| F["The first part is the food"]
+    JX --> L["Each later part"]
+    QX --> L
+    F --> L
+    L --> Z{"The food is a salt, and the part is a food? (salt_comma_food, CC__capture_body_v3_15.py (15DEC))"}
+    Z -->|yes| ZX(["A food of its own"])
+    Z -->|no| Y{"Names juice, zest, peel or rind? (clause_role, CC__capture_body_v3_15.py (15DEC))"}
+    Y -->|yes| YX(["The master food becomes the juice or zest"])
+    Y -->|no| P{"On the qualifier list? (take_clause, CC__capture_body_v3_15.py (15DEC))"}
+    P -->|yes| PX(["Qualifier"])
+    P -->|no| NX(["Left out of the food; only the printed line keeps it"])
 ```
+
+The cases, each with a real line:
+
+- **The later part is on the qualifier list.** `1 brown onion, diced` → food `brown onion`, qualifier `diced`.
+- **The later part is not on the list.** `1/2 small onion, finely chopped` → master food `onion`; "finely chopped" is only in the printed line.
+- **Several later parts.** Each is tested alone. `1 sweet pepper, any variety, chopped` → `sweet pepper`, qualifier `chopped`; "any variety" is left out.
+- **The later part names juice or zest.** `1 lemon, juiced` → master food `lemon juice`.
+- **Only qualifiers before the comma.** `4 boneless, skinless chicken breasts` → stays together, `boneless skinless chicken breasts`.
+- **The food is found only with both parts.** `7-to-8-pound bone-in, skin-on pork shoulder` → `pork shoulder`, qualifiers `bone-in`, `skin-on`.
+- **A whole qualifier phrase first.** `One 10-lb bone-in, fully cooked, spiral-sliced ham` → the next part, "fully cooked", is taken as the food, and the line stays **unknown**. The ham is lost.
+- **Salt first.** `Salt, freshly ground pepper` → two foods, `salt` and `ground pepper`.
+- **A second food after the comma, not after salt.** `1 lime, juiced, plus 2 limes cut into wedges` → one food, `lime`. The later limes are only in the printed line, and here "juiced" is not read either.
+- **And/or on the line.** `2 cloves of garlic, peeled and chopped` is in `AND-OR-PHRASES.csv` (04DEC) → `garlic`. `1 block firm tofu, drained and pressed between paper towels` is not → **pending**, no food (#651).
+- **A unit word directly before the comma.** This is where work stopped around 20 December.
+  - `1 small garlic clove, minced` → master food `garlic`, unit `clove`.
+  - `2 celery stalks, finely chopped`, unit `stalks` read by the load → master food `celery stalks`, correct.
+  - The same line with the unit empty → "stalks" and the comma are removed together, food `finely chopped celery`, master food **`celery`**, wrong.
+  - The unit was empty because the run of 19 and 20 December read finished recipes, in which the line writer had already emptied it. `pipeline records` starts from the saved page results, so the unit is there. The rule itself is unchanged: any line whose unit the load does not read still meets it (#668).
+  - `1 lemongrass stalk, white part only, sliced` → `lemongrass`, no unit, qualifier `sliced`.
+- **An example list after such as.** `Tbsp. neutral cooking oil, such as canola or grapeseed oil` → `neutral cooking oil`.
+- **A comma inside brackets.** `3 tbsp Fresh cilantro (chopped, for garnish)` → `fresh cilantro`, qualifier `chopped`; "for garnish" is left out.
+- **The amount after the comma.** `Smoked paprika, 1 teaspoon` → `smoked paprika`, 1 teaspoon.
+- **A comma inside a number.** `1,5kg beef brisket` → `beef brisket`, quantity `1,5`.
+- **A comma right after the amount.** `75, ml, Coconut Milk` → `coconut milk`, 75 ml.
+- **No amount on the line.** `garlic cloves, crushed` → a heading, no food. The comma is never looked at.
 
 ### Plural
 
@@ -319,7 +369,7 @@ flowchart TD
 - A unit behind the food is removed. The check joins two neighbouring words, so that `tea spoon` is found. A comma counts as nothing, so `clove` followed by a comma is found too, and both are removed together. The text can then no longer be cut at that comma.
 - Code: `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:drop_after_food_unit:989` (15DEC)
 - Ruling: no ruling found for the comma; PO 19 Nov for units in two words
-- Example: `[U+0002][U+0002] 1 small garlic clove, minced` → `small garlic minced`, master food `garlic minced`. In `2 cloves garlic, minced` the comma stands behind garlic: food `garlic`, qualifier `minced`
+- Example: `2 celery stalks, finely chopped` with an empty unit → master food `celery` instead of `celery stalks`. With the unit read by the load it stays `celery stalks` (`docs/flow-map/comma-cases.csv`)
 
 ### 14. Two amounts with two foods and no and/or: unclear
 
@@ -341,7 +391,7 @@ flowchart TD
 - Each later part is kept as a qualifier when it is on the list, and is otherwise left out of the food. After salt, every later part that is a food becomes a food of its own.
 - Code: `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:comma_split:1043` (15DEC), `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:qualifier_phrase:817` (15DEC), `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:salt_comma_food:824` (15DEC), `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:take_clause:1328` (15DEC)
 - Ruling: no ruling found for the cut; v15 spec 14 for salt
-- Example: `[U+0002][U+0002] 1 small onion, minced` → food part `small onion`, qualifier `minced`
+- Example: `1 brown onion, diced` → food `brown onion`, qualifier `diced`. All cases with an example each: "Comma" above
 
 ### 17. Zest, juice, rind and peel have their own master food
 

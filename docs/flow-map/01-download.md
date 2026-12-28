@@ -6,7 +6,7 @@ Read from the code, not traced.
 
 ## Chart
 
-One address from top to bottom. The dotted lines are what happens to its whole site. Red boxes are places where it stops.
+One address from top to bottom. The dotted lines with a condition are what happens to its whole site. Red boxes are places where it stops. Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
 
 ```mermaid
 flowchart TD
@@ -39,8 +39,17 @@ flowchart TD
     L -->|yes| M["Its waiting pages are downloaded in that Chrome"]
     J --> F
     M --> F
+    A -. "address and state" .-> Q1[("state/crawl-new.db, tables urls and domains")]:::db
+    GL -.-> Q2[("staging/, one folder per site")]:::db
+    GS -.-> Q2
+    FX -.-> Q3[("state/crawl-new.db and reports/phase4/capture-rejects-v2.csv")]:::db
+    R -. "page" .-> Q4[("cloud storage and mirror/new/")]:::db
+    R -. "row" .-> Q5[("state/phase4.db, table page")]:::db
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
     classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
 ```
+
+Every outcome, also skipped, failed, paused and waiting, is a state in `state/crawl-new.db`.
 
 ## Order
 

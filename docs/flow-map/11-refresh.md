@@ -6,7 +6,7 @@ Read from the code, not traced.
 
 ## Chart
 
-One site, then each address its sitemaps list. The four other commands are not in the chart. Red boxes are places where it stops.
+One site, then each address its sitemaps list. The four other commands are not in the chart. Red boxes are places where it stops. Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
 
 ```mermaid
 flowchart TD
@@ -32,6 +32,13 @@ flowchart TD
     F -->|yes| T{"A confirmed new recipe since the previous check? (after_check, pipeline/refresh.py (14DEC))"}
     T -->|yes| TY["The check date is written; the waiting time stays"]
     T -->|no| TN["The check date is written; the next check comes later"]
+    A -. "read from" .-> Q1[("state/crawl-new.db, table domains")]:::db
+    J -. "looked up in" .-> Q2[("state/phase4.db, state/pages-new.db, state/crawl-new.db, state/legacy-hygiene.db")]:::db
+    N -.-> Q3[("state/crawl-new.db, table urls")]:::db
+    TY -.-> Q1
+    TN -.-> Q1
+    KX -.-> Q1
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
     classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
 ```
 

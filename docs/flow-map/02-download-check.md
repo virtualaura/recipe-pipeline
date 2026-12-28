@@ -6,7 +6,7 @@ Read from the code, not traced.
 
 ## Chart
 
-One page. The content floor, a check on whole sites, is not in the chart. Red boxes are places where it stops.
+One page. The content floor, a check on whole sites, is not in the chart. Red boxes are places where it stops. Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
 
 ```mermaid
 flowchart TD
@@ -25,6 +25,11 @@ flowchart TD
     L -->|yes| P{"English, French, Spanish, Italian or German? (gate_verdict, crawl/recipe_gate.py (04NOV))"}
     P -->|yes| K
     P -->|no| PX["Refused: language_not_production"]:::stop
+    K -.-> Q1[("page: staging/; state: state/crawl-new.db, table urls")]:::db
+    BX -.-> Q2[("state/crawl-new.db, table urls, and reports/phase4/capture-rejects-v2.csv")]:::db
+    TX -.-> Q2
+    PX -.-> Q2
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
     classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
 ```
 

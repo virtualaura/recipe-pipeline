@@ -6,27 +6,27 @@ Read from the code, not traced.
 
 ## Chart
 
-One printed line. The promote program is not in the chart. Red boxes are places where it stops.
+One printed line. The promote program is not in the chart. "Not listed" means that the food is written to none of the five lists, so the PO does not see it there. Red boxes are foods without a master food that no list shows. Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
 
 ```mermaid
 flowchart TD
     A(["One printed line of the run"]) --> H{"Read as a heading? (main, ingredient-cleanup/capture-v3/write_headings_csv_v15.py (14DEC))"}
     H -->|yes| HL(["HEADINGS.csv (20DEC), with a category"])
     H -->|no| N{"Is the line marked as having no food? (classify, ingredient-cleanup/capture-v3/build_to_classify_v15.py (14DEC))"}
-    N -->|yes| X["In no list"]:::stop
+    N -->|yes| N1["Not listed: no food on the line, for example a pointer to another recipe"]
     N -->|no| F["Each food of the line, one by one"]
     F --> M{"Does it have a master food?"}
-    M -->|yes| X
+    M -->|yes| M1["Not listed: the food is known, nothing to decide"]
     M -->|no| S{"Non-Latin text, a product code or a scientific name?"}
-    S -->|yes| X
+    S -->|yes| S1["Not listed, though without a master food"]:::stop
     S -->|no| O{"Could the and/or structure of the line be read?"}
-    O -->|no| OX["Counted in STEP6-COUNTS.csv (20DEC), in no list"]:::stop
+    O -->|no| OX["Not listed, though without a master food; only counted in STEP6-COUNTS.csv (20DEC)"]:::stop
     O -->|yes| U{"Two amounts and two foods, without and/or?"}
     U -->|yes| UL(["UNCLEAR"])
     U -->|no| T{"Two master foods of the same length?"}
     T -->|yes| TL(["TIES"])
     T -->|no| P{"Is the line approved through another food?"}
-    P -->|yes| X
+    P -->|yes| P1["Not listed, though without a master food: the line is approved through another food"]:::stop
     P -->|no| Q{"Does the line have an amount? (printed_amount, ingredient-cleanup/capture-v3/build_to_classify_v15.py (14DEC))"}
     Q -->|yes| CL(["TO-CLASSIFY"])
     Q -->|no| LL(["LEFTOVERS"])
@@ -34,8 +34,12 @@ flowchart TD
     TL --> J
     CL --> J
     LL --> J
-    J -->|yes| X
+    J -->|yes| J1["Not listed: already known as junk"]
     J -->|no| W(["One row per food, in one list, with earlier notes and review marks"])
+    A -. "read from" .-> Q0[("leftover-all/lines.jsonl in the work folder")]:::db
+    HL -.-> Q1[("input/masters/not-main/")]:::db
+    W -.-> Q1
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
     classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
 ```
 

@@ -1,6 +1,6 @@
 # The pipeline, from addresses to the online database
 
-One chart of the whole flow. Each box is one step: first the file of this folder that describes it, then a plain sentence, then the code file in brackets. Rounded boxes are data. Red boxes are places where a site, a page or a recipe stops.
+One chart of the whole flow. Each box is one step: first the file of this folder that describes it, then a plain sentence, then the code file in brackets. Rounded boxes are data. Red boxes are places where a site, a page or a recipe stops. Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
 
 Built from the code, and for the steps from "load" to "raw flag" also from the example run of 21 addresses on 27 December 2026. The files of this folder are numbered in the order of the flow. Refresh (11) leads back to the download (01). The shared helpers (12) are not a step.
 
@@ -29,7 +29,7 @@ flowchart TD
     LO --> W["07-line-writer.md (27DEC)<br/>Line writer: amount read again, one record per line (ingredient_json_write_v15.py (19DEC))"]
     W --> WX["Run stops: a check of the line records failed, nothing is stored"]:::stop
     W --> F["08-raw-flag.md (27DEC)<br/>Raw flag: is the dish raw (pipeline/raw_flag.py (21DEC))"]
-    F --> M["00-pipeline.md (27DEC), merge rules<br/>Merge: new and changed recipes are stored in one go (pipeline/records.py (26DEC))"]
+    F --> M["00-pipeline.md (28DEC), merge rules<br/>Merge: new and changed recipes are stored in one go (pipeline/records.py (26DEC))"]
     M --> DB(["state/phase5.db"])
     DB --> RV["09-review-files.md (28DEC)<br/>Review files: foods and lines for the PO to decide (pipeline/records.py (26DEC), with --review-files)"]
     RV --> MA(["input/masters/not-main/: TIES, TO-CLASSIFY, LEFTOVERS, UNCLEAR, HEADINGS"])
@@ -38,6 +38,17 @@ flowchart TD
     U --> ON(["Online database"])
     R -. "later" .-> RE["11-refresh.md (28DEC)<br/>Refresh: known sites are looked at again for new page addresses (pipeline/refresh.py (14DEC))"]
     RE -. "new addresses" .-> A
+    D -. "state of each address" .-> Q1[("state/crawl-new.db")]:::db
+    R -. "one row per page" .-> Q2[("state/phase4.db, table page")]:::db
+    T -. "templates" .-> Q3[("state/cc-templates.db, table template_version")]:::db
+    TA -. "values and checks" .-> Q4[("state/cc-templates.db, tables field and page")]:::db
+    L -. "work copy" .-> Q5[("load/recipes.db in the work folder")]:::db
+    K -.-> Q6[("capture/lines.jsonl in the work folder")]:::db
+    LO -.-> Q7[("leftover/lines.jsonl in the work folder")]:::db
+    W -. "column ingredients" .-> Q5
+    F -. "column is_raw" .-> Q5
+    U -. "what was sent" .-> Q8[("state/phase5.db, tables pushed and push_dead")]:::db
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
     classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
 ```
 
@@ -48,7 +59,7 @@ flowchart TD
   - Writes the saved pages in `mirror/` and the state of each address in `state/crawl-new.db`.  PO: why is anything ever being written to `mirror/`? What is the current purpose of that DB? How did it get to have this role? `mirror/` is not referenced at all in the [download.md](http://download.md) file...
     - **Answer, 27 December.** `mirror/` is a folder of saved pages, not a database.
     - Purpose today: four steps open the pages there: register (`phase4/markup_census.py` (05DEC)), templates learn (`phase4/cc-headless/tool.py` (19OCT)), templates apply (`phase4/cc-templates/domain_run.py` (03NOV)) and the raw flag (`is-raw-cleanup-16DEC2026/is_raw_v4_methods.py` (16DEC)).
-    - How it got this role: until 19 September the local copy was deleted after the upload to cloud storage. Since commit `a9b1e216c` of that day in `recipe-global-database` it is moved to `mirror/` instead (`crawl/a7_upload.py:_retire:315` (20OCT)). On 23 September the older pages were pulled back from cloud storage, PO: "we need to download the gsc for ALL of the not-downloaded recipes mapping to what we have in join" (`PRODUCTIZATION-phase3-19SEPT2026.md` in that repository).
+    - How it got this role: until 19 September the local copy was deleted after the upload to cloud storage. Since commit `a9b1e216c` of that day in `recipe-global-database` it is moved to `mirror/` instead (`crawl/a7_upload.py:_retire:314` (20OCT)). On 23 September the older pages were pulled back from cloud storage, PO: "we need to download the gsc for ALL of the not-downloaded recipes mapping to what we have in join" (`PRODUCTIZATION-phase3-19SEPT2026.md` in that repository).
     - `docs/flow-map/01-download.md` (28DEC) had it only as "the mirror folder" and in its last list. It is now named in the introduction and in the upload rule.
   - After the check, uploads each kept page and registers it in `state/phase4.db`.
 - **02 Download check**, called by the download for every fetched page, before the page is saved. Details: `docs/flow-map/02-download-check.md` (28DEC).
@@ -70,6 +81,17 @@ flowchart TD
 - **11 Refresh** (`python -m pipeline refresh`). Details: `docs/flow-map/11-refresh.md` (28DEC).
 
 Helper functions used by several steps are in `docs/flow-map/12-shared-helpers.md` (27DEC). The 28 example lines, step by step, are in `docs/flow-map/examples.md` (27DEC).
+
+## Where the data is stored
+
+- **Addresses and sites**: `state/crawl-new.db`, tables `urls` and `domains`.
+- **Saved pages**: cloud storage and `mirror/`.
+- **One row per page, with its JSON-LD values**: `state/phase4.db`, table `page`.
+- **Templates**: `phase4/cc-templates/templates/`, one file per site; every version in `state/cc-templates.db`, table `template_version`.
+- **Values read from each page**: `state/cc-templates.db`, table `field`, one row per page and field; the checks in table `page`.
+- **Work copies of a run**: `load/recipes.db`, `capture/lines.jsonl` and `leftover/lines.jsonl` in the work folder.
+- **Finished recipes**: `state/phase5.db`, table `recipes`. The ingredient lines are JSON in its column `ingredients` (keys: `docs/flow-map/07-line-writer.md` (27DEC)). Table `recipe_processing` holds how each value was found, `load_skip` the skipped addresses.
+- **What was sent**: `state/phase5.db`, tables `pushed` and `push_dead`; online, `public.recipes` and `public.recipe_processing`.
 
 ## Where a recipe can stop after the templates
 

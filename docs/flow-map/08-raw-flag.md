@@ -6,6 +6,8 @@ The amounts of the lines are traced on the example lines. The recipe decision, t
 
 ## The whole step
 
+Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
+
 ```mermaid
 flowchart TD
     A(["Recipe with its stored lines"]) --> B{"Alcohol or junk food on any line? (SKIP_CLASS in pipeline/raw_flag.py (21DEC))"}
@@ -21,6 +23,14 @@ flowchart TD
     G -->|no| H{"Raw produce at least 1.5 cups and 25%?"}
     H -->|yes| R2(["Raw"])
     H -->|no| N3(["Not raw"])
+    A -. "read from" .-> Q1[("load/recipes.db; method text from the saved page in mirror/")]:::db
+    N1 -.-> Q2[("load/recipes.db, table recipes, column is_raw")]:::db
+    R1 -.-> Q2
+    X -.-> Q2
+    N2 -.-> Q2
+    R2 -.-> Q2
+    N3 -.-> Q2
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
 ```
 
 ## Paths per kind of line

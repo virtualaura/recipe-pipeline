@@ -6,7 +6,7 @@ Read from the code; examples from work/flow-map/examples/ready.csv.
 
 ## Chart
 
-One recipe. Red boxes are places where it stops.
+One recipe. Red boxes are places where it stops. Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
 
 ```mermaid
 flowchart TD
@@ -32,6 +32,13 @@ flowchart TD
     O -->|no| I{"Does the online database accept the recipe?"}
     I -->|no| IX["Rejected; stays out until a person clears it"]:::stop
     I -->|yes| K(["Recipe is online"])
+    B -. "looked up in" .-> Q1[("state/phase5.db, tables pushed and push_dead")]:::db
+    X -.-> Q2[("held-back-for-cleaning.csv in reports/phase5/, one folder per batch")]:::db
+    IX -.-> Q3[("state/phase5.db, table push_dead")]:::db
+    OX -.-> Q4[("state/phase5.db, table pushed")]:::db
+    K -.-> Q4
+    K -.-> Q5[("online: public.recipes and public.recipe_processing")]:::db
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
     classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
 ```
 

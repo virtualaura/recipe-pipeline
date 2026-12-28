@@ -367,6 +367,8 @@ venv/bin/python tools/flow_map_run.py examples
 7. Write `docs/flow-map/examples.md`: each example line, step by step, as nested lists. The coverage pass is not copied into this file.
    - `venv/bin/python tools/flow_map_examples.py` (27DEC) writes it from the example trace. Reads only.
    - `venv/bin/python tools/flow_map_control_characters.py` (27DEC) reads the example lines that start with the control character U+0002 with and without it, and writes `docs/flow-map/control-characters.csv`.
+   - `venv/bin/python tools/flow_map_commas.py` reads one real line for each way the capture treats a comma, and writes `docs/flow-map/comma-cases.csv`. Reads only.
+   - `venv/bin/python tools/template_jsonld_use.py` counts the site templates that take a field from JSON-LD, and writes `docs/flow-map/template-jsonld-use.csv`. Reads only.
 8. Run the checks:
 
 ```

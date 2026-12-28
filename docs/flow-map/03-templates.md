@@ -13,7 +13,7 @@ Words used below:
 
 ## Chart: learn
 
-One site. Red boxes are places where it stops.
+One site. Red boxes are places where it stops. Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
 
 ```mermaid
 flowchart TD
@@ -28,8 +28,42 @@ flowchart TD
     V -->|yes| F{"Do the recorded test pages pass? (cmd_save, phase4/cc-templates/kit.py (20OCT))"}
     F -->|no| FX["Template not saved as a version"]:::stop
     F -->|yes| K(["Template saved as version 1"])
+    K -.-> Q1[("phase4/cc-templates/templates/, one file per site")]:::db
+    K -.-> Q2[("state/cc-templates.db, table template_version")]:::db
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
     classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
 ```
+
+## JSON-LD: what was found, and what it is used for today
+
+JSON-LD is a second copy of the recipe in the page's code. It is not trusted over the printed text.
+
+- **What was found** (September, `MIRROR-BACKFILL-phase4-SSOT.md` in `recipe-global-database`). The counts are pages; no count per site was found.
+  - 24 September: of 673,620 pages with a JSON-LD recipe, 510,922 had every JSON-LD ingredient line in the page text.
+  - 25 September: 112,157 pages that failed that exact test were read again.
+    - 65,440 differed only in form: 25,196 in format, 40,244 nearly the same.
+    - 14,708 agreed only in part, for example amounts per serving or the amount "null".
+    - 7,171 had lines that are not in the saved page.
+    - 2,162 had a different list.
+    - 22,676 had a page with almost no text, so nothing could be compared.
+  - theguardian.com had garbled JSON-LD: "markup is not trusted over page text".
+- **Ingredient lines today**: read from the printed page by the template. JSON-LD is used only when no line was found and the template allows it. One template does, nytimes.com.
+- **Other fields today**: 187 of 4,708 templates may take a value from JSON-LD, 115 of them as first place. Mostly cook time (118), cuisine and category (64 each), preparation time (43) and total time (39). Script: `tools/template_jsonld_use.py`; list: `docs/flow-map/template-jsonld-use.csv`.
+- **As a check today**: a list equal to the JSON-LD list passes the shape test; a JSON-LD author, servings, time or image that the template missed fails the field. Agreement is not needed to pass.
+- **In the load**: the publication date, a printed time range, and extra category terms come from JSON-LD (`docs/flow-map/04-load.md` (27DEC)).
+
+## Fields read by the template
+
+Templates apply reads these fields, next to the ingredient lines. Each is one row in `state/cc-templates.db`, table `field`, with its value in `value_json`.
+
+- Recipe name, image address, image description, photo credit.
+- Author, recipe source, recipe book.
+- Servings.
+- Preparation, cooking, additional and total time.
+- Category, cuisine, meal type.
+- Method text, only for the checks. The raw or cooked mark found there is recorded; the raw flag of the recipe is set later (`docs/flow-map/08-raw-flag.md` (27DEC)).
+- **Not read by any template: the publication date.**
+- The ingredient lines are one row, field `ingredients`: a list with, per line, `text` (the printed line), `group` (its heading) and, for lines from JSON-LD, `source`.
 
 ## Order: learn
 
@@ -45,7 +79,7 @@ flowchart TD
 
 ## Chart: apply
 
-One page. The tests that decide "pushable" are drawn one after another; the program runs them all and writes every reason it can name. Red boxes are places where it stops.
+One page. The tests that decide "pushable" are drawn one after another; the program runs them all and writes every reason it can name. Red boxes are places where it stops. Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
 
 ```mermaid
 flowchart TD
@@ -72,6 +106,13 @@ flowchart TD
     H -->|yes| J{"Is every author the page prints captured? (main, phase4/cc-headless/category_report.py (21DEC))"}
     J -->|no| X
     J -->|yes| K(["Pushable"])
+    A -. "read from" .-> Q0[("mirror/")]:::db
+    D -.-> Q1[("state/cc-templates.db, table field: one row per page and field")]:::db
+    CP -.-> Q1
+    H -. "checks and level" .-> Q2[("state/cc-templates.db, table page")]:::db
+    K -.-> Q3[("pushable-pages.csv")]:::db
+    X -.-> Q3
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
     classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
 ```
 

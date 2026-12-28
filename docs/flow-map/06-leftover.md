@@ -6,6 +6,8 @@ The capture result goes in. The same lines come out; some that were unknown now 
 
 ## The whole step
 
+Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
+
 ```mermaid
 flowchart TD
     A(["Line from the capture"]) --> B{"Is it unknown?"}
@@ -19,6 +21,10 @@ flowchart TD
     G --> H
     H -->|yes| I(["New result kept, listed in changes.csv"])
     H -->|no| C
+    A -. "read from" .-> Q1[("capture/lines.jsonl")]:::db
+    I -.-> Q2[("leftover/lines.jsonl")]:::db
+    C -.-> Q2
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
 ```
 
 ## Paths per kind of line

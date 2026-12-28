@@ -8,6 +8,8 @@ Traced on the 28 example lines, except the language step and the page skips, whi
 
 ## The whole step
 
+Green cylinders show where the data is stored; a dotted line leads from a step to its storage.
+
 ```mermaid
 flowchart TD
     A(["One page: fields and printed lines"]) --> B{"Is the page to be loaded? (read_pages, loader_v2.py (26NOV))"}
@@ -22,7 +24,14 @@ flowchart TD
     H --> I{"More lines?"}
     I -->|yes| C
     I -->|no| J["Language decided from name, lines and method (label_for, recipe_language.py (25NOV))"]
-    J --> K(["Recipe record with raw lines, amounts, language"])
+    J --> O["Name, author, servings, times, image, category and date copied (read_pages, loader_v2.py (26NOV))"]
+    O --> K(["Recipe record with raw lines, amounts, language and the other fields"])
+    A -. "read from" .-> Q1[("state/cc-templates.db, table field")]:::db
+    X -.-> Q2[("load/recipes.db, table load_skip")]:::db
+    O -. "date, time ranges, category terms" .-> Q3[("state/phase4.db, table page")]:::db
+    O -. "date, only when the page has none" .-> Q4[("state/legacy-join.db, table recipe")]:::db
+    K -.-> Q5[("load/recipes.db, tables recipes and recipe_processing")]:::db
+    classDef db fill:#e4f0e6,stroke:#3b7a4b,color:#16381f
 ```
 
 ## Paths per kind of line
@@ -233,7 +242,33 @@ Read from the code, not traced.
 - Ruling: PO 5 Nov ("this site publishes English only"); PO 26 Nov (the 63-site list is not used, "the text decides")
 - Example: none traced (#665)
 
+### 18. The other recipe fields are copied from the template results
+
+Read from the code, not traced.
+
+- Only a field with the state `captured` in `state/cc-templates.db`, table `field`, is copied. Each goes to the column of the same name in table `recipes`, unless named otherwise:
+  - `recipe_name`; `image_url`, `image_alt`, `image_credit`; `author_name`; `recipe_source`; `recipe_book`; `recipe_cuisine`;
+  - servings: the printed text in `servings_text`, its numbers in `servings_min` and `servings_max`;
+  - `prep_time`, `cook_time`, `additional_time`, `total_time`, in minutes. A printed range takes the JSON-LD time. The sum goes to `total_time_calculated` when both preparation and cooking time are there and the cooking time is not from JSON-LD;
+  - `recipe_category` and `meal_type`: terms of the template and of JSON-LD together, kept only when they are on the course or meal list.
+- `source_name` comes from the old database, else it is the site's address.
+- How each value was found is kept in table `recipe_processing`, column `template_fields`.
+- Code: `phase5/loader_v2.py:read_pages:225` (26NOV)
+- Ruling: P5-R46 (a time range takes JSON-LD); P5-R48 and P5-R49 (category and meal terms)
+- Example: none traced
+
+### 19. The publication date comes from JSON-LD, else from the old database
+
+Read from the code, not traced.
+
+- `date_published` is the day the site says it published the recipe. The first source is JSON-LD, saved when the page was registered (`state/phase4.db`, table `page`, column `ld_published`). When it is empty, the date stored for the same address in `state/legacy-join.db` is used. With neither, it stays empty. A date that is only printed on the page is not read.
+- Code: `phase5/loader_v2.py:read_pages:225` (26NOV), `phase5/loader_v2.py:date_only:180` (26NOV)
+- Ruling: PO, 28 December: the call to the old database is not likely what is wanted, and will not be needed in any pipeline that captures new recipes.
+- Example: none traced
+
 ## Points to check
+
+- **The date from the old database** (PO, 28 December) is to be removed from the flow for new recipes. v0.1 changes no results, so it is a v1 item (#670). The same lookup in `state/legacy-join.db` also gives `source_name`, the starting language and the origin of the address; the PO's remark was about the date.
 
 - **Two control characters at the start of a line hide the amount.** The lines from kellerfamilyfavorites.com start with the invisible character U+0002, printed twice.
   - `[U+0002][U+0002] 2 to 3 pounds chicken pieces` is stored without quantity and unit. `[U+0002][U+0002] 1 small onion, minced` is stored without quantity.
