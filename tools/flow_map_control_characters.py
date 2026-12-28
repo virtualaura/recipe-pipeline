@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "ingredient-cleanup/capture-v3")]
+sys.path.insert(0, str(ROOT))
 MAP = ROOT / "docs/flow-map"
 MARK = "\x02\x02"
 HEAD = ("line without the characters", "characters in front", "quantity", "unit", "food", "master food", "reason without food", "state")
@@ -23,8 +23,8 @@ def example_lines(path=MAP / "trace-calls.csv"):
 
 def reader():
     """One function: printed line -> the values of HEAD after the first two."""
-    import CC__capture_body_v3_15 as cap
     from phase5 import ingredient_json_write_v15 as writer
+    from recipes import capture as cap
     from pipeline.records import CAPTURE_TESTS
     tests = set(CAPTURE_TESTS)
     cap.TESTS.update(tests - cap.P0_TESTS | cap.PO_ON)

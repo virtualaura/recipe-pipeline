@@ -308,7 +308,7 @@ V14_LIVE = ['phase5/masters_io_v15.py', 'phase5/line_state_v15.py', 'phase5/path
             'phase5/lines_v15.py', 'phase5/ingredient_lines_v15.py', 'phase5/item_amounts_v15.py', 'phase5/rule_score_v15.py',
             'phase5/word_sets_v15.py', 'phase5/phrase_scan_v15.py', 'phase5/line_rules_v15.py', 'phase5/quantities_v15.py',
             'phase5/line_optional_v15.py',
-            'ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py', 'ingredient-cleanup/capture-v3/CC__capture_v3_15.py',
+            'recipes/capture.py',
             'ingredient-cleanup/capture-v3/leftover_pass_v15.py', 'ingredient-cleanup/capture-v3/build_to_classify_v15.py',
             'recipe-language/lexicon_v14.py']
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -500,14 +500,10 @@ def test_std_unit_has_no_fallback():
 def test_lists_read_from_connectors_equal_code():
     """Spec 4.4.1 (fix round 12 Dec): lists v14 reads from CONNECTORS.csv equal the code lists they replace (words read
     == words in code; the patterns by their text). Mapping: ingredient-cleanup/CC-shared-cleanup-v14/code-lists-map-v14.csv."""
-    import sys as _s
     from phase5 import ingredient_lines_v4 as IL4, ingredient_lines_v15 as IL14
     for n in ('PLUS_TAIL', 'LIST', 'LIST_SEP'):
         assert getattr(IL14, n).pattern == getattr(IL4, n).pattern and getattr(IL14, n).flags == getattr(IL4, n).flags, n
-    cap = os.path.join(ROOT_DIR, 'ingredient-cleanup', 'capture-v3')
-    if cap not in _s.path:
-        _s.path.insert(0, cap)
-    import CC__capture_body_v3_15 as C14
+    from recipes import capture as C14
     assert C14.LEAD_T26 == {'your', 'use', 'using', 'my', 'our'}             # CC__capture_body_v3_12.py:469
 
 

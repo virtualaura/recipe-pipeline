@@ -116,14 +116,14 @@ flowchart TD
 ### 1. The food record is found by the printed line
 
 - Printed line plus optional mark; on boarshead.com `Header,` lines also the site. A line without a record stops the run.
-- Code: `phase5/ingredient_json_write_v15.py:stored_key:191` (19DEC), `phase5/ingredient_json_write_v15.py:line_of:311` (19DEC), `phase5/optional_line_key_v15.py:line_key:23` (14DEC)
+- Code: `phase5/ingredient_json_write_v15.py:stored_key:189` (19DEC), `phase5/ingredient_json_write_v15.py:line_of:309` (19DEC), `phase5/optional_line_key_v15.py:line_key:23` (14DEC)
 - Ruling: no ruling found
 - Example: every line of the 28 found its record
 
 ### 2. The amount is read again on the cleaned line
 
 - The site rule comes first, then the cleaning, which keeps the degree sign, so that `111° C` is not 111 cups. The steps of the reading are those described in `docs/flow-map/04-load.md` (28DEC).
-- Code: `phase5/ingredient_json_write_v15.py:__call__:115` (19DEC), `phase5/line_rules_v15.py:apply:100` (14DEC), `phase5/line_rules_v15.py:domains:91` (14DEC), `phase5/raw_clean_v15.py:clean_raw:104` (19DEC), `phase5/ingredient_lines_v15.py:extract:817` (14DEC)
+- Code: `phase5/ingredient_json_write_v15.py:__call__:113` (19DEC), `phase5/line_rules_v15.py:apply:100` (14DEC), `phase5/line_rules_v15.py:domains:91` (14DEC), `phase5/raw_clean_v15.py:clean_raw:104` (19DEC), `phase5/ingredient_lines_v15.py:extract:817` (14DEC)
 - Ruling: PO 22 Nov for one amount reader; 19 Dec for the cleaned line
 - Example: `"1 1/2 tablespoons English Worcestershire sauce"`: the load read nothing because of the quotation mark; the writer reads `1 1/2`, `tablespoons`
 - The writer's own copies of the amount reader's functions:
@@ -142,21 +142,21 @@ flowchart TD
   - several lists of refused words are empty in the writer, so fewer lines are refused;
   - the line is cleaned first in the writer, not in the load;
   - "round" is a unit only when "of" follows.
-- Code: `phase5/ingredient_json_write_v15.py:setup:128` (19DEC), `phase5/ingredient_lines_v15.py:extract:817` (14DEC), `phase5/ingredient_lines_v2.py:extract:789` (25NOV)
+- Code: `phase5/ingredient_json_write_v15.py:setup:126` (19DEC), `phase5/ingredient_lines_v15.py:extract:817` (14DEC), `phase5/ingredient_lines_v2.py:extract:789` (25NOV)
 - Ruling: #619, PO 14 Dec (lists from files); PO 8 Dec ("round"); PO 12 Dec (words that are no food)
 - Example: `"1 can or carton of tomato sauce"`: load none, writer `1 can`
 
 ### 4. All amounts of a line come from one reading
 
 - When the second reading finds any amount, all amount fields come from it; otherwise all come from the load. The two are never mixed.
-- Code: `phase5/ingredient_json_write_v15.py:amounts_of:147` (19DEC)
+- Code: `phase5/ingredient_json_write_v15.py:amounts_of:145` (19DEC)
 - Ruling: no ruling found (#537, #546)
 - Example: the Worcestershire line above
 
 ### 5. The unit is a printed word outside the food
 
 - One-food lines only. When the unit word is also the last word of the food and is printed once, it is removed as unit. When there is a quantity but no unit, and a count word stands directly behind the food, it becomes the unit.
-- Code: `phase5/ingredient_json_write_v15.py:unit_from_capture_food:158` (19DEC), `phase5/ingredient_json_write_v15.py:is_count_word:154` (19DEC)
+- Code: `phase5/ingredient_json_write_v15.py:unit_from_capture_food:156` (19DEC), `phase5/ingredient_json_write_v15.py:is_count_word:152` (19DEC)
 - Ruling: PO 7 Dec
 - Example: none of the 28 lines changed here
 
@@ -177,27 +177,27 @@ flowchart TD
 ### 8. A line without a food keeps only its printed text
 
 - For a heading or a pointer the phrase, the food and the master food are emptied; the reason is stored. The line itself stays in the recipe.
-- Code: `phase5/ingredient_json_write_v15.py:build_line:197` (19DEC), `phase5/ingredient_json_write_v15.py:build_item:140` (19DEC), `phase5/ingredient_json_write_v15.py:nn:85` (19DEC)
+- Code: `phase5/ingredient_json_write_v15.py:build_line:195` (19DEC), `phase5/ingredient_json_write_v15.py:build_item:138` (19DEC), `phase5/ingredient_json_write_v15.py:nn:83` (19DEC)
 - Ruling: no ruling found
 - Example: `Olive oil` → reason `heading`
 
 ### 9. The standard of every unit is set from the unit list
 
-- Code: `phase5/ingredient_json_write_v15.py:fix_standards:178` (19DEC), `phase5/ingredient_json_write_v15.py:table:90` (19DEC)
+- Code: `phase5/ingredient_json_write_v15.py:fix_standards:176` (19DEC), `phase5/ingredient_json_write_v15.py:table:88` (19DEC)
 - Ruling: PO 7 Dec
 - Example: `tablespoons` → `tbsp`
 
 ### 10. Every line is checked before anything is written
 
 - The checks: right fields, no empty texts, a valid state, the unit standard equals the list, all labels of the master food are there, salt words are in the food, and the optional mark equals the rule. The capture and the writer must have read the same master files. One failure stops the run.
-- Code: `phase5/ingredient_json_write_v15.py:check_line:229` (19DEC), `phase5/ingredient_json_write_v15.py:check_line_v14:250` (19DEC), `phase5/ingredient_json_write_v15.py:_labels:246` (19DEC), `phase5/ingredient_json_write_v15.py:masters_rows_differ:276` (19DEC), `phase5/ingredient_json_write_v15.py:dry_run:319` (19DEC)
+- Code: `phase5/ingredient_json_write_v15.py:check_line:227` (19DEC), `phase5/ingredient_json_write_v15.py:check_line_v14:248` (19DEC), `phase5/ingredient_json_write_v15.py:_labels:244` (19DEC), `phase5/ingredient_json_write_v15.py:masters_rows_differ:274` (19DEC), `phase5/ingredient_json_write_v15.py:dry_run:317` (19DEC)
 - Ruling: JSON SSOT section 2 is cited; no PO ruling found
 - Example: 0 failures in the check run of the example addresses (`work/flow-map/examples/p0/dry/summary.csv`)
 
 ### 11. The write equals the check run
 
 - A recipe is written only when its lines are identical to those of the check run. The number of approved, unknown, rejected, pending and heading lines is stored with the recipe.
-- Code: `phase5/ingredient_json_write_v15.py:write:473` (19DEC), `phase5/line_state_v15.py:heading_lines:21` (15DEC)
+- Code: `phase5/ingredient_json_write_v15.py:write:471` (19DEC), `phase5/line_state_v15.py:heading_lines:21` (15DEC)
 - Ruling: 15 Dec (PO) for the count of headings
 - Example: `https://www.simplydesigning.net/crispy-chicken-wrap/` is held at the push for its share of headings
 

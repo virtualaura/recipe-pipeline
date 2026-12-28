@@ -162,9 +162,9 @@ check('v14 dropped rule functions gone', [hasattr(L, n) for n in ('mid_dot_cut',
       [False, False, False, False])
 
 # ---------- v14a (CC-CLEAN-v14a-BUILD-SPEC-13DEC2026.md sections 5 and 7) ----------
-check('v14a capture import name', L.cap.__name__, 'CC__capture_body_v3_15')
-check('v14a leftover source imports CC__capture_body_v3_15',
-      'import CC__capture_body_v3_15 as cap' in open(H + 'leftover_pass_v15.py', encoding='utf-8').read(), True)
+check('v14a capture import name', L.cap.__name__, 'recipes.capture')
+check('v14a leftover source imports recipes/capture.py',
+      'from recipes import capture as cap' in open(H + 'leftover_pass_v15.py', encoding='utf-8').read(), True)
 _mk = 'Makes about 6 servings.'
 # v14c 4.1: `6 servings` is an amount after the food, so capture v3_14c leaves this line unknown; leftover Y1 heads it.
 check('v14c Makes about 6 servings.: unknown in capture v3_14c, heading after leftover Y1',

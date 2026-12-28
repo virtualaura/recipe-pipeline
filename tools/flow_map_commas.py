@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "ingredient-cleanup/capture-v3")]
+sys.path.insert(0, str(ROOT))
 OUT = ROOT / "docs/flow-map/comma-cases.csv"
 HEAD = ("case", "printed line", "unit given to the capture", "quantity", "unit", "food", "master food", "qualifiers",
         "later parts left out of the food", "reason without food", "state")
@@ -44,8 +44,8 @@ CASES = (
 
 def reader():
     """One function: (printed line, empty the unit) -> the values of HEAD after the first two."""
-    import CC__capture_body_v3_15 as cap
     from phase5 import ingredient_json_write_v15 as writer
+    from recipes import capture as cap
     from recipes.loader import read_line
     from pipeline.records import CAPTURE_TESTS
     tests = set(CAPTURE_TESTS)

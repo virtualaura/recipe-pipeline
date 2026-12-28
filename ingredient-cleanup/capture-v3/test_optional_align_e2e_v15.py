@@ -66,12 +66,11 @@ with tempfile.TemporaryDirectory() as tmp:
                     [(r, 'https://%s/%s' % (d, r), d, json.dumps(l), 'en') for r, d, l in RECIPES])
     con.commit(); con.close()
 
-    C = load('CC__capture_body_v3_15', H + 'CC__capture_body_v3_15.py')   # v14a: leftover v14a imports this module name
-    sys.modules['CC__capture_body_v3_15'] = C
+    from recipes import capture as C                                     # the module the leftover pass imports
     helper = os.path.join(tmp, 'helper') + '/'; os.makedirs(helper)
     C._HELPER = helper                                                   # NON-LATIN.csv copy to the temp folder
     run = os.path.join(tmp, 'run')
-    run_argv(C.main, ['CC__capture_v3_15.py', os.path.join(run, 'capture'), '--db', db, '--masters', mdir + '/', '--step3', s3p])
+    run_argv(C.main, ['capture.py', os.path.join(run, 'capture'), '--db', db, '--masters', mdir + '/', '--step3', s3p])
     L = load('lp14', H + 'leftover_pass_v15.py')
     run_argv(L.main, ['leftover_pass_v15.py', os.path.join(run, 'capture'), mdir, os.path.join(tmp, 'none.csv'),
                       os.path.join(run, 'leftover'), '--db', db])

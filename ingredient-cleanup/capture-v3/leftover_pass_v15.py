@@ -91,10 +91,10 @@ Writes OUTDIR/lines.jsonl (same keys as the run), changes.csv, rules-result.csv,
 read-only from the DB, same filter as the run: language = 'en'; T29 removed 26 Nov)."""
 import argparse, collections, csv, json, os, re, shutil, sqlite3, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import CC__capture_body_v3_15 as cap  # noqa: E402  v14c: capture v3_14c by name. v14a: capture v3_14a by name. v14: capture v3_14 by name. Earlier:  v10: v3_12 (optional align). v2: v3_4 (#580). v1 note: read only. 26 Nov (PO: "fix the leftover pass to use v3_3"): was the frozen v3_2,
-                                 # whose matcher undid the v3_3 rules (T30, T36) on the lines it re-reads
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)                                   # -I leaves the repository out of the path
+from recipes import capture as cap  # noqa: E402
 from phase5.optional_line_key_v15 import line_key, record_key, csv_key  # noqa: E402  v10: one key definition
 from phase5.helper_lists import site_heading_match  # noqa: E402  HD only where SITE-RULES says heading
 from phase5.helper_lists import optional_word_texts, read_rows  # noqa: E402  v14: H1/H2 words

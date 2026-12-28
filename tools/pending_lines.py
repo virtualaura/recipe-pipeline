@@ -1,5 +1,5 @@
 """Every v0 ingredient line with line_state 'pending', and whether its printed line has an answer in
-input/masters/helper-files/AND-OR-PHRASES.csv. The capture (CC__capture_body_v3_15.py, the CONN branch) returns
+input/masters/helper-files/AND-OR-PHRASES.csv. The capture (recipes/capture.py, the CONN branch) returns
 'pending' with no food when a line has an and/or connector and no answer in that file. Read-only.
 
     venv/bin/python tools/pending_lines.py PARTS          (runs the parts in parallel)

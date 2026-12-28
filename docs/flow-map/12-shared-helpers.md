@@ -9,7 +9,7 @@ Traced on the 28 example lines, except where a rule says it is read from the cod
 ```mermaid
 flowchart LR
     U(["UNITS.csv (13DEC)"]) --> US["Standard form of a unit (unit_standard, helper_lists.py (12DEC))"]
-    Q(["QUALIFIERS.csv (14DEC)"]) --> QL["Qualifier words (clause_role, CC__capture_body_v3_15.py (15DEC))"]
+    Q(["QUALIFIERS.csv (14DEC)"]) --> QL["Qualifier words (clause_role, recipes/capture.py (15DEC))"]
     O(["OPTIONAL-WORDS.csv (11DEC)"]) --> OL["Optional headings and labels (line_optional, line_optional_v15.py (14DEC))"]
     N(["NUMBER-WORDS.csv (10DEC)"]) --> NL["Number words (number_word_map, helper_lists.py (12DEC))"]
     S(["SITE-RULES.csv (10DEC)"]) --> SL["Rules for one site (site_heading_match, helper_lists.py (12DEC))"]
@@ -37,7 +37,7 @@ flowchart LR
 ### 2. The loader has its own unit list
 
 - The loader takes the standard from the list in `phase5/units.py` (14DEC), the other steps from `UNITS.csv` (13DEC). The line writer sets every standard again from `UNITS.csv` (13DEC), so the stored standard always comes from that file.
-- Code: `phase5/units.py:std_unit:155` (14DEC), `phase5/ingredient_json_write_v15.py:fix_standards:178` (19DEC)
+- Code: `phase5/units.py:std_unit:155` (14DEC), `phase5/ingredient_json_write_v15.py:fix_standards:176` (19DEC)
 - Ruling: PO 26 Nov ("the one shared unit table")
 - Example: `2 cloves garlic, minced`: both give `clove`
 
@@ -50,14 +50,14 @@ Read from the code; the lists are loaded once, before the first line.
 - A food on the JUNK list is JUNK only.
 - The folder `mapped/` goes before the main folder.
 - A word that is both a heading word and a food keeps both; the line decides.
-- Code: `phase5/masters_io_v15.py:load_masters:111` (14DEC), `phase5/masters_io_v15.py:merge:80` (14DEC), `phase5/masters_io_v15.py:labels_of:70` (14DEC), `phase5/masters_io_v15.py:read_folder_rows:47` (14DEC), `phase5/masters_io_v15.py:writer_foods:221` (14DEC)
+- Code: `phase5/masters_io_v15.py:load_masters:111` (14DEC), `phase5/masters_io_v15.py:merge:80` (14DEC), `phase5/masters_io_v15.py:labels_of:70` (14DEC), `phase5/masters_io_v15.py:read_folder_rows:47` (14DEC), `phase5/masters_io_v15.py:writer_foods:217` (14DEC)
 - Ruling: PO 12 Dec ("label order does not matter"); 3 Dec for `mapped/` first
 - Example: `2 tablespoons soy sauce` → `TOFU:SOY-SAUCE` and `WHEAT`
 
 ### 4. Texts are compared in small letters, without the final full stop
 
 - The curly and the straight apostrophe are equal, and a comma counts as nothing. No spelling is corrected and no plural is turned into a singular when a food is looked up in the master lists.
-- Code: `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:key:229` (15DEC), `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:run_key:242` (15DEC), `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:clause_text:243` (15DEC), `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:printed:244` (15DEC)
+- Code: `recipes/capture.py:key:181` (15DEC), `recipes/capture.py:run_key:194` (15DEC), `recipes/capture.py:clause_text:195` (15DEC), `recipes/capture.py:printed:196` (15DEC)
 - Ruling: PO 19 Nov for the apostrophe; PO 9 Dec for the full stop. Part B `food-no-spelling-fixes`, matched by reading, not named in the code
 - Example: `Salt` is found as `salt`; the stored food stays `Salt`
 

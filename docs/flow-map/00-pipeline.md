@@ -24,7 +24,7 @@ flowchart TD
     L --> LX["Stops: address skipped, with a reason, in load_skip"]:::stop
     L --> LE{"04-load.md (28DEC)<br/>Is the recipe labelled English?"}
     LE -->|no| M
-    LE -->|yes| K["05-capture.md (28DEC)<br/>Capture: the food of each printed line is looked up in the master lists (CC__capture_v3_15.py (14DEC))"]
+    LE -->|yes| K["05-capture.md (28DEC)<br/>Capture: the food of each printed line is looked up in the master lists (recipes/capture.py (14DEC))"]
     K --> LO["06-leftover.md (28DEC)<br/>Leftover pass: lines still unknown are read once more (leftover_pass_v15.py (14DEC))"]
     LO --> W["07-line-writer.md (28DEC)<br/>Line writer: amount read again, one record per line (ingredient_json_write_v15.py (19DEC))"]
     W --> WX["Run stops: a check of the line records failed, nothing is stored"]:::stop

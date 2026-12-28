@@ -123,7 +123,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check('v14c 8.2 leftover quantity is not filled', all(json.loads(l)['quantity'] is None
           for l in open(os.path.join(tmp, 'lines.jsonl'), encoding='utf-8')), True)
 check('v14c 8.2 printed tests come from capture v3_14c',
-      (B.printed_quantity_start.__module__, B.amount_after_food.__module__), ('CC__capture_body_v3_15',) * 2)
+      (B.printed_quantity_start.__module__, B.amount_after_food.__module__), ('recipes.capture',) * 2)
 
 # ---------- v14c spec 13 (PO 13 Dec 11:11): last LEFTOVERS printed-amount bin ----------
 with tempfile.TemporaryDirectory() as tmp:
@@ -154,7 +154,7 @@ check('v14c 13.2 choose: all LEFTOVERS stays LEFTOVERS', B.choose({'by_cl': {'LE
 check('v14c 13.2 choose: TIES / UNCLEAR winner unchanged',
       (B.choose({'by_cl': {'TIES': 5, 'TO-CLASSIFY': 1}}), B.choose({'by_cl': {'UNCLEAR': 5, 'TO-CLASSIFY': 1}})), ('TIES', 'UNCLEAR'))
 check('v14c 13.2 printed checks come from capture v3_14c',
-      {f.__module__ for f in (B.approx_quantity_start, B.second_measure_unit, B.glued_unit)}, {'CC__capture_body_v3_15'})
+      {f.__module__ for f in (B.approx_quantity_start, B.second_measure_unit, B.glued_unit)}, {'recipes.capture'})
 
 print('fails', fails)
 

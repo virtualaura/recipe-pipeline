@@ -32,9 +32,8 @@ import argparse, collections, csv, datetime, json, os, shutil, sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))
 from phase5.optional_line_key_v15 import record_key, csv_key   # noqa: E402  v5: printed line + optional (+ site)
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))                     # v14c: -I omits the script dir
-from CC__capture_body_v3_15 import printed_quantity_start, amount_after_food   # noqa: E402  v14c (spec 8.2)
-from CC__capture_body_v3_15 import (approx_quantity_start, second_measure_unit, glued_unit,   # noqa: E402  v14c
+from recipes.capture import printed_quantity_start, amount_after_food   # noqa: E402  v14c (spec 8.2)
+from recipes.capture import (approx_quantity_start, second_measure_unit, glued_unit,   # noqa: E402  v14c
                                      clean_raw)                                                     # (spec 13.2)
 
 

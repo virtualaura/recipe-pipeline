@@ -11,7 +11,7 @@
       --calls CSV    with --trace: also record the function calls that hold a line of this file (column "line")
       --coverage CSV with --trace: also record a compact row when a call holds a line of this file
 
-Steps per part, each an unchanged v15 program: recipes.loader -> reviewed languages -> CC__capture_v3_15 ->
+Steps per part, each an unchanged v15 program: recipes.loader -> reviewed languages -> recipes/capture.py ->
 leftover_pass_v15 -> ingredient_json_write_v15 (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
 A part works only in work/records-<stamp>/pN. The merge is one transaction: a new address is inserted; an existing
 address keeps its id and date_added, and is updated only when a product value differs. A failed check stops the run
@@ -137,7 +137,7 @@ def one_part(part, unclear):
     tests = [x for t in CAPTURE_TESTS for x in ("--test", t)]
     english = ro(db).execute("SELECT count(*) FROM recipes WHERE language = 'en'").fetchone()[0]
     if english:
-        sec["capture"] = step("capture", ["-I", "CC__capture_v3_15.py", part / "capture", "--db", db, "--masters", f"{MASTERS}/", *tests], part, CAPTURE)
+        sec["capture"] = step("capture", ["-I", "recipes/capture.py", part / "capture", "--db", db, "--masters", f"{MASTERS}/", *tests], part)
         sec["leftover"] = step("leftover", ["-I", "leftover_pass_v15.py", part / "capture", MASTERS, unclear, part / "leftover", "--db", db], part, CAPTURE)
         writer = ["-I", "phase5/ingredient_json_write_v15.py", part / "leftover"]
         sec["json check"] = step("dry", [*writer, part / "dry", "--db", db], part)

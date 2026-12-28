@@ -165,7 +165,7 @@ ENTRIES = {
     ("phase5/line_optional_v15.py", "line_optional"): ("raw", None),
     (KEYS, "line_key"): ("raw", None),
     (KEYS, "record_key"): ("rec", "raw"),
-    (CAPTURE + "CC__capture_body_v3_15.py", "build"): ("raw", None),
+    ("recipes/capture.py", "build"): ("raw", None),
     (CAPTURE + "leftover_pass_v15.py", "one_food"): ("j", "raw"),
     (CAPTURE + "leftover_pass_v15.py", "several_foods"): ("j", "raw"),
     (WRITER, "line_of"): ("stored", "raw"),

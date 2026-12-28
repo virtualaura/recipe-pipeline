@@ -77,7 +77,7 @@ flowchart TD
 ### 3. Read again as printed
 
 - The capture reading is repeated with the present master lists.
-- Code: `ingredient-cleanup/capture-v3/leftover_pass_v15.py:one_food:175` (14DEC), `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:build:1882` (15DEC)
+- Code: `ingredient-cleanup/capture-v3/leftover_pass_v15.py:one_food:175` (14DEC), `recipes/capture.py:build:1823` (15DEC)
 - Ruling: PO 21 Nov
 - Example: none traced
 
@@ -91,7 +91,7 @@ flowchart TD
 ### 5. Text clean-ups
 
 - "- To Grease" and all behind it is removed. Then an amount at the end is removed (`Lemon 1 uni`). Then quotation marks, `;` and `!` at the edge of a word are removed, not on a line with a question mark. The result counts only when a master food is found. The printed line does not change.
-- Code: `ingredient-cleanup/capture-v3/leftover_pass_v15.py:text_variants:127` (14DEC), `ingredient-cleanup/capture-v3/leftover_pass_v15.py:with_tests:168` (14DEC), `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:drop_trailing_amount:972` (15DEC)
+- Code: `ingredient-cleanup/capture-v3/leftover_pass_v15.py:text_variants:127` (14DEC), `ingredient-cleanup/capture-v3/leftover_pass_v15.py:with_tests:168` (14DEC), `recipes/capture.py:drop_trailing_amount:917` (15DEC)
 - Ruling: PO 21 Nov: "how can the script remove */* uni and * uni and all of the other measurements THAT ARE CLEAR IN THE STRINGS"
 - Example: lines quoted from the code
 

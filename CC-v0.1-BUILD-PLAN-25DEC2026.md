@@ -451,7 +451,7 @@ Commit: "v0.1 phase 1: baseline". PO validation: the v0 full-check differences, 
 
 - **Done.** The running load step is in `recipes/loader.py`; `pipeline records` starts it. Tests: `tests/test_recipes_loader.py`.
 - **Result.** Sample compared with the baseline: 0 differences in recipes, ready list and review lists (`docs/results/v0.1-check-loader*.csv`). Tests: 1,443 passed, 9 skipped, 0 changed (`docs/results/v0.1-tests-loader.csv`).
-- `phase5/loader_v2.py` is opened by no step of the run (`docs/results/v0.1-removed-files.csv`). Its deletion, with `phase5/test_loader_v2.py`, waits for a go.
+- `phase5/loader_v2.py` is opened by no step of the run (`docs/results/v0.1-removed-files.csv`). PO, 28 December: it is not deleted. Its test `phase5/test_loader_v2.py` was deleted that day.
 - `phase5/loader.py` is the October flow. It is not migrated. It stays until the files that take names from it are migrated.
 - The points below are the plan of 25 December, replaced by the above.
 
@@ -463,7 +463,14 @@ Commit: "v0.1 phase 1: baseline". PO validation: the v0 full-check differences, 
 - Change `pipeline/records.py` (21DEC) (three imports of `variants`, and the load command); tests `phase5/test_loader_v2.py` (25NOV), `pipeline/tests/test_records_dropped.py` (21DEC), `pipeline/tests/test_records_new.py` (21DEC) and the file list in `pipeline/tests/test_pipeline_ship4.py` (07DEC); tools `tools/check_rebuild.py` (21DEC), `tools/phrases_vs_masters.py` (22DEC) and `tools/recipes_old_vs_v0.py` (22DEC).
 - Delete `phase5/loader_v2.py` (26NOV).
 
-#### 2.2 Capture
+#### ✅ 2.2 Capture: `recipes/capture.py` (28 December)
+
+- **Done.** `recipes/capture.py` holds the capture, its 16-line start file and `helpers_ship_v15.py` in one file. `pipeline records`, the leftover pass, `build_to_classify_v15.py`, the line writer, the tools and the tests use it.
+- **Result.** Sample compared with the baseline: 0 differences in recipes, ready list and review lists (`docs/results/v0.1-check-capture*.csv`). Tests: 1,420 passed, 9 skipped (`docs/results/v0.1-tests-capture.csv`).
+- Tests: `tests/test_recipes_capture.py` holds every check of `test_CC__capture_v3_15.py`. Comparisons with older versions are now fixed values. Rewritten tests: `docs/results/v0.1-tests-rewritten.csv`.
+- Six names that nothing used were dropped: `docs/results/v0.1-dropped-functions.csv`.
+- The three old files are opened by no step of the run (`docs/results/v0.1-removed-files.csv`). They stay on disk until a deletion go, with the older versions below.
+- The points below are the plan of 25 December.
 
 - In `ingredient-cleanup/capture-v3/`, delete `CC__capture_body_v3_8.py` (06DEC), `CC__capture_body_v3_12.py` (11DEC), `CC__capture_body_v3_14a.py` (13DEC), `CC__capture_body_v3_14c.py` (13DEC) and `helpers_ship.py` (14DEC).
 - Tests to rewrite first: `test_CC__capture_v3_15.py` (19DEC) (loads 3_12 at line 592 and 3_14c at line 894) and `phase5/test_ingredient_json_write_v15.py` (21DEC) (takes `load_masters` from 3_8 at lines 270 and 289).

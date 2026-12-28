@@ -81,5 +81,5 @@ def test_one_cleaner():
     assert (raw_clean.clean_raw is raw_clean_v15.clean_raw is food_po_rulings.clean_raw
             is ingredient_json_write_v15.clean_raw)
     assert raw_clean.needs_clean_raw is raw_clean_v15.needs_clean_raw
-    import CC__capture_body_v3_15 as C                                  # on sys.path through the writer
+    from recipes import capture as C
     assert C.clean_raw is raw_clean_v15.clean_raw

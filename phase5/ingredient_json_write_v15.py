@@ -31,9 +31,7 @@ import argparse, collections, csv, hashlib, json, os, random, re, sqlite3, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-from phase5.paths_v15 import CAPTURE, DB, MASTERS                       # noqa: E402
-if CAPTURE not in sys.path:
-    sys.path.insert(0, CAPTURE)
+from phase5.paths_v15 import DB, MASTERS                                # noqa: E402
 from phase5 import helper_lists as HL                                   # noqa: E402
 from phase5 import masters_io_v15 as MIO                                # noqa: E402
 from phase5.line_state_v15 import writer_food_state as food_state       # noqa: E402
@@ -45,7 +43,7 @@ from phase5.ingredient_lines_v15 import COUNT_UNIT                      # noqa: 
                                                                          # pattern as ingredient_lines_v3 (test)
 from phase5.line_optional_v15 import line_optional                      # noqa: E402  v14 copy
 from phase5.optional_line_key_v15 import line_key, record_key               # noqa: E402
-from CC__capture_body_v3_15 import run_key, TOK, T30_KEYS, SALT_O23     # noqa: E402
+from recipes.capture import run_key, TOK, T30_KEYS, SALT_O23            # noqa: E402
 
 # ---------- v4 constants ----------
 LINE_KEYS = ('raw', 'raw_clean', 'quantity', 'quantity_min', 'quantity_max', 'unit', 'unit_standard', 'amounts',

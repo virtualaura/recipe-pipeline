@@ -200,12 +200,8 @@ _WRITER = {}
 
 
 def capture_keys():
-    """(run_key, TOK) of capture body v3_14: the key the capture map and the writer food map use."""
-    import sys
-    from phase5.paths_v15 import CAPTURE
-    if CAPTURE not in sys.path:
-        sys.path.insert(0, CAPTURE)
-    from CC__capture_body_v3_15 import TOK, run_key
+    """(run_key, TOK) of recipes/capture.py: the key the capture map and the writer food map use."""
+    from recipes.capture import TOK, run_key
     return run_key, TOK
 
 
