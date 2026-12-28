@@ -12,7 +12,7 @@
       --coverage CSV with --trace: also record a compact row when a call holds a line of this file
 
 Steps per part, each an unchanged v15 program: recipes.loader -> reviewed languages -> recipes/capture.py ->
-leftover_pass_v15 -> ingredient_json_write_v15 (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
+recipes/leftover.py -> ingredient_json_write_v15 (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
 A part works only in work/records-<stamp>/pN. The merge is one transaction: a new address is inserted; an existing
 address keeps its id and date_added, and is updated only when a product value differs. A failed check stops the run
 before the merge.
@@ -35,7 +35,6 @@ DB = ROOT / "state/phase5.db"
 WORK = ROOT / "work"
 MASTERS = ROOT / "input/masters"
 PUSHABLE = ROOT / "reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv"
-CAPTURE = ROOT / "ingredient-cleanup/capture-v3"
 CAPTURE_TESTS = "T3 T10 T11 T12 T13 T14 T14b T15 T16 T17 T18 T19 T19b T20 T21 T22 T23 T24 T25 T26 T5 T4n T28 T34".split()
 PER_PART, MAX_PARTS = 3500, 8
 TRACE = CALLS = COVERAGE = None                      # folder and line lists of --trace, --calls and --coverage; None: steps start as always
@@ -138,7 +137,7 @@ def one_part(part, unclear):
     english = ro(db).execute("SELECT count(*) FROM recipes WHERE language = 'en'").fetchone()[0]
     if english:
         sec["capture"] = step("capture", ["-I", "recipes/capture.py", part / "capture", "--db", db, "--masters", f"{MASTERS}/", *tests], part)
-        sec["leftover"] = step("leftover", ["-I", "leftover_pass_v15.py", part / "capture", MASTERS, unclear, part / "leftover", "--db", db], part, CAPTURE)
+        sec["leftover"] = step("leftover", ["-I", "recipes/leftover.py", part / "capture", MASTERS, unclear, part / "leftover", "--db", db], part)
         writer = ["-I", "phase5/ingredient_json_write_v15.py", part / "leftover"]
         sec["json check"] = step("dry", [*writer, part / "dry", "--db", db], part)
         with open(part / "dry/summary.csv", newline="") as fh:

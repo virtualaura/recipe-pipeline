@@ -3,16 +3,13 @@
 FROZEN: the readings before the change (commit dbf7b9924); they must not move.
 Run: venv/bin/python -m pytest -q phase5/test_632_dash_amount.py"""
 import re
-import sys
 
 import pytest
 
 from phase5 import ingredient_json_write_v15 as W
 from phase5.paths_v15 import CAPTURE
 from recipes import capture as C
-
-sys.path.insert(0, CAPTURE)
-import leftover_pass_v15 as L                                            # noqa: E402
+from recipes import leftover as L
 
 SH = open(CAPTURE + '/run_step6_v15.sh', encoding='utf-8').read()
 CORPUS = set(re.search(r'CAPTURE_TESTS:-([^}]+)}', SH)[1].split())

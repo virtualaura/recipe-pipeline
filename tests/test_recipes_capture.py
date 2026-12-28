@@ -611,7 +611,7 @@ def a14(raw, **ln):
 for raw in ('Seasonings', 'Condiments', 'Olive Oil'):
     check('v14a 4.1 %s: no quantity, no unit = heading' % raw, a14(raw)[0], 'heading')
 # v14c 4.1 (amount after the food): `6 servings` is is_number + a second_measure_unit word (`servings` is a UNITS.csv
-# capture_strips row), so capture v3_14c does not head this line; leftover Y1 heads it (test_leftover_pass_v15.py).
+# capture_strips row), so capture v3_14c does not head this line; leftover Y1 heads it (tests/test_recipes_leftover.py).
 check('v14c 4.1 Makes about 6 servings.: capture leaves it unknown (amount after the food; leftover Y1 heads it)',
       a14('Makes about 6 servings.')[::4], (None, 'unknown'))
 _tp = ('1 teaspoon toppings of your choice (pomegranate seeds, cocoa nibs, mini chocolate chips, coconut flakes, '

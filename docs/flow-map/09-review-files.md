@@ -97,7 +97,7 @@ flowchart TD
 ### A food in UNCLEAR is not read a second time
 
 - The next run gives this list to the second reading of unknown lines, which leaves those foods as they are.
-- Code: `ingredient-cleanup/capture-v3/leftover_pass_v15.py:one_food:175` (28DEC), `ingredient-cleanup/capture-v3/leftover_pass_v15.py:several_foods:215` (28DEC)
+- Code: `recipes/leftover.py:one_food:114` (28DEC), `recipes/leftover.py:several_foods:154` (28DEC)
 - Ruling: PO 21 Nov, "we are only looking at these leftover lines, not in UNCLEAR".
 - Example: none yet
 

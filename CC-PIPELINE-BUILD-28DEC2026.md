@@ -11,8 +11,8 @@ This is the build file of `recipe-pipeline`: v0.1, then v0.2, then v1. It holds 
 
 **State on 28 December**
 
-- **v0.1, done:** start state and tools; flow map; baseline; the loader in `recipes/loader.py`; the capture in `recipes/capture.py`. Each of the two gave the same sample recipes, ready list and review lists as the baseline.
-- **v0.1, open:** leftover pass and review files; line writer; raw flag; shared helpers; templates; download; unreached files; layout check; full check; clean up; code map; record. They are listed at 14.3.
+- **v0.1, done:** start state and tools; flow map; baseline; the loader in `recipes/loader.py`; the capture in `recipes/capture.py`; the leftover pass in `recipes/leftover.py`. Each of the three gave the same sample recipes, ready list and review lists as the baseline.
+- **v0.1, open:** review files; line writer; raw flag; shared helpers; templates; download; unreached files; layout check; full check; clean up; code map; record. They are listed at 14.3.
 - **v0.2:** not started.
 - **v1:** not started. Nothing is added to the databases until v0.1 is accepted (PO, 28 December: "adding anything now will mess up the v0 counts").
 
@@ -61,7 +61,7 @@ There is now one folder that takes a web address and makes a recipe out of it. I
 
 v0 is a copy of the committed code. In the copied program files folder paths were changed (`/Users/laura/GitHub-mini2025/recipe-pipeline/tools/port_paths.py`, and the masters folder in four capture files). The changes made after the copy are listed per file in section 12.3. Added are two new programs (`/Users/laura/GitHub-mini2025/recipe-pipeline/pipeline/records.py`, `/Users/laura/GitHub-mini2025/recipe-pipeline/pipeline/raw_flag.py`) and three small extracts of large old databases. The two new programs replace steps that were started by hand. The old repositories were blocked by the operating system during the tests.
 
-**Build, 28 Dec. Adapted:** the code is no longer a plain copy: v0.1 puts each step in one file. **Work done:** loader and capture run from `recipes/loader.py` and `recipes/capture.py`. **Backlog:** #652
+**Build, 28 Dec. Adapted:** the code is no longer a plain copy: v0.1 puts each step in one file. **Work done:** loader, capture and leftover pass run from `recipes/loader.py`, `recipes/capture.py` and `recipes/leftover.py`. **Backlog:** #652
 
 ## 2. The databases
 
@@ -246,7 +246,7 @@ The commands are in `/Users/laura/GitHub-mini2025/recipe-pipeline/README.md`.
 
 A page that stops has its reason in the database of that step.
 
-**Build, 28 Dec. Adapted:** "Make recipes" now starts `recipes/loader.py` and `recipes/capture.py`; the other parts still run from the old folders. **Work done:** each step is described with its charts in `docs/flow-map/`, starting at `docs/flow-map/00-pipeline.md`. **Backlog:** #652, #669
+**Build, 28 Dec. Adapted:** "Make recipes" now starts `recipes/loader.py`, `recipes/capture.py` and `recipes/leftover.py`; the other parts still run from the old folders. **Work done:** each step is described with its charts in `docs/flow-map/`, starting at `docs/flow-map/00-pipeline.md`. **Backlog:** #652, #669
 
 ## 4. What was tested
 
@@ -1139,7 +1139,7 @@ This evening, Cursor’s command again: 11 failed, 1,265 passed, 10 skipped, 265
 
 v0 `git status`: working tree clean. Latest commit `7718275` (trace of two cooking.nytimes.com recipes; `tools/pending_lines.py` and `tools/trace_lines.py`). `docs/results/trace-nytimes-pending.csv` is present.
 
-**Build, 28 Dec. Work done:** closed. The suite passes outside the Cursor sandbox: 1,277 passed, 9 skipped before v0.1 (`docs/results/v0.1-tests-before.txt`) and 1,420 passed, 9 skipped now (`docs/results/v0.1-tests-capture.csv`). **Backlog:** #655
+**Build, 28 Dec. Work done:** closed. The suite passes outside the Cursor sandbox: 1,277 passed, 9 skipped before v0.1 (`docs/results/v0.1-tests-before.txt`) and 1,421 passed, 9 skipped now (`docs/results/v0.1-tests-leftover.csv`). **Backlog:** #655
 
 **CC - Feedback (23 Dec) on 12.4, point by point.** Checks are read-only queries, greps and file reads on this computer, 23 December.
 
@@ -1419,7 +1419,7 @@ PO, 23 December: "this needs to be rather v0.1 or whatever version is next. we c
 
 v0.1 changes how the code is laid out. It does not change what the pipeline produces. Backlog item #652 holds the rest of the clean-up (unused data files, review scripts in `tools/`).
 
-**Build, 28 Dec. Work done:** loader and capture are done; the other steps are open. **Backlog:** #652
+**Build, 28 Dec. Work done:** loader, capture and leftover pass are done; the other steps are open. **Backlog:** #652
 
 ### 14.1 What is there today (measured 23 December, corrected the same day)
 
@@ -1473,9 +1473,9 @@ Findings:
 1. **One file per step, without a version in its name.** For example `phase5/ingredient_json_write.py`, `ingredient-cleanup/capture-v3/capture_body.py`, `phase5/lines.py`. The pipeline commands call these names. PO: can we also remove these inherited directories and make this a truly clean, well organized pipeline? 
    - **Build, 28 Dec. Adapted:** yes, the old folders go (PO). `recipes/` takes the recipe steps, `templates/` the template steps, `download/` search and download. `pipeline/`, `common/`, `tools/`, `tests/` and the data folders stay. The example names in this point are replaced: the capture is `capture.py`. The approval of a path list was dropped on 28 December: "no point in the list this is a file by file migration" (PO). **Work done:** `recipes/loader.py` and `recipes/capture.py`. **Backlog:** #652, #656
 2. **No chains.** No file imports an older version of its own step.
-   - **Build, 28 Dec. Adapted:** it means: no load of an older version of the same step (PO, 25 December). A step may still use shared files. **Work done:** holds for the loader and the capture.
+   - **Build, 28 Dec. Adapted:** it means: no load of an older version of the same step (PO, 25 December). A step may still use shared files. **Work done:** holds for the loader, the capture and the leftover pass.
 3. **No run-time patches.** No file replaces a function or value of another module. `runtime-patches.csv` has 0 rows for reached files.
-   - **Build, 28 Dec. Work done:** holds for `recipes/loader.py` and `recipes/capture.py`. The patches in `phase5/helper_lists.py`, the raw flag and the templates are open.
+   - **Build, 28 Dec. Work done:** holds for the three files in `recipes/`. The patches in `phase5/helper_lists.py`, the raw flag and the templates are open.
 4. **Readable top to bottom.** What a step does to a recipe line can be read in its one file and is annotated for human review.
    - **Build, 28 Dec. Work done:** the flow map in `docs/flow-map/` shows what happens to a line in each step. The map of every function comes at the end. **Backlog:** #669
 5. **No code of dropped approaches.** The pipeline loads no file of the local-model (qwen) approach. Checked on 23 December:
@@ -1489,7 +1489,7 @@ Findings:
 6. **No old files.** Old versions and unreached files are removed from v0.1. Git history keeps them. Each removal needs a PO deletion go.
    - **Build, 28 Dec. Adapted:** `phase5/loader_v2.py` is not deleted (PO, 28 December). `phase5/loader.py`, the October program, stays until the files that use it are moved. **Work done:** the test `phase5/test_loader_v2.py` was deleted (PO go, 28 December). Replaced files that are still on disk are listed in `docs/results/v0.1-removed-files.csv`. **Backlog:** #652
 7. **Same results.** Every stored recipe and every ingredient line is the same as in v0.
-   - **Build, 28 Dec. Adapted:** the full check must give the same 5 differences as v0, not 0 (PO, 25 December). **Work done:** loader and capture: 0 differences on the sample (`docs/results/v0.1-check-loader.csv`, `docs/results/v0.1-check-capture.csv`). **Backlog:** #661, #674
+   - **Build, 28 Dec. Adapted:** the full check must give the same 5 differences as v0, not 0 (PO, 25 December). **Work done:** loader, capture and leftover pass: 0 differences on the sample (`docs/results/v0.1-check-loader.csv`, `docs/results/v0.1-check-capture.csv`, `docs/results/v0.1-check-leftover.csv`). **Backlog:** #661, #674
 
 Open PO choice: may steps share helper files? The words "independent" and "single" allow two readings:
 
@@ -1515,7 +1515,8 @@ Open PO choice: may steps share helper files? The words "independent" and "singl
    - **Build, 28 Dec. Adapted:** each step goes straight into its new folder, is tested and compared, and only then comes the next (PO, 28 December). Code that programs write into the recipe data as text, such as `phase5/loader_v2.py`, stays as it is, because changing it would change stored rows. **Backlog:** #652, #660. **Work done, per step:**
      - ✅ **Loader**, `recipes/loader.py`. Sample: 0 differences in recipes, ready list and review lists. Tests: 1,443 passed, 9 skipped (`docs/results/v0.1-tests-loader.csv`). New test: `tests/test_recipes_loader.py`.
      - ✅ **Capture**, `recipes/capture.py`: the capture, its start file and `helpers_ship_v15.py` in one file. Sample: 0 differences in 28,311 recipes and 299,616 lines. Tests: 1,420 passed, 9 skipped (`docs/results/v0.1-tests-capture.csv`). `tests/test_recipes_capture.py` holds all earlier checks. Six names that nothing used were dropped (`docs/results/v0.1-dropped-functions.csv`). The older capture files wait for a deletion go.
-     - **Leftover pass and review files:** not started. New file `recipes/leftover.py`.
+     - ✅ **Leftover pass**, `recipes/leftover.py`: the existing code of `ingredient-cleanup/capture-v3/leftover_pass_v15.py`, with the same rules. Compared as parsed code, only the folder path, the imports, one argument nothing used and two error texts differ. Sample: 0 differences in 28,311 recipes and 299,616 lines, in the ready list and in the review lists (`docs/results/v0.1-check-leftover.csv`, `docs/results/v0.1-check-leftover-reverse.csv`, `docs/results/v0.1-check-leftover-ready.csv`, `docs/results/v0.1-check-leftover-review.csv`). Tests: 1,421 passed, 9 skipped (`docs/results/v0.1-tests-leftover.csv`). `tests/test_recipes_leftover.py` holds all 37 earlier checks. The old file and its test stay on disk.
+     - **Review files:** not started. From `ingredient-cleanup/capture-v3/build_to_classify_v15.py` and `ingredient-cleanup/capture-v3/write_headings_csv_v15.py`.
      - **Line writer:** not started. From `phase5/ingredient_json_write_v15.py`.
      - **Raw flag:** not started. From `pipeline/raw_flag.py` and the two raw flag folders. The missing answer file is #654.
      - **Shared helpers:** not started. One version of each; where versions differ, each behaviour is kept for the step that uses it today, and shown to the PO as a list for v1.
@@ -1525,9 +1526,9 @@ Open PO choice: may steps share helper files? The words "independent" and "singl
    - The step's own tests pass.
    - `tools/code_compare.py` runs the merged code and the v0 code on the sample.
    - `tools/compare_records.py --by-key` then shows 0 differences in every product column and every ingredient-line key.
-   - **Build, 28 Dec. Adapted:** the option `--by-key` does not exist; `tools/compare_records.py` compares by key anyway. The check is `pipeline records --dry` on the sample against the saved baseline, not `tools/code_compare.py`. The compare is run in both directions, because it passes when a recipe is missing on one side. **Work done:** done for loader and capture, in both directions, with the ready list and the review lists (`docs/results/v0.1-check-capture.csv`, `docs/results/v0.1-check-capture-reverse.csv`, `docs/results/v0.1-check-capture-ready.csv`, `docs/results/v0.1-check-capture-review.csv`). **Backlog:** #657, #659
+   - **Build, 28 Dec. Adapted:** the option `--by-key` does not exist; `tools/compare_records.py` compares by key anyway. The check is `pipeline records --dry` on the sample against the saved baseline, not `tools/code_compare.py`. The compare is run in both directions, because it passes when a recipe is missing on one side. **Work done:** done for loader, capture and leftover pass, in both directions, with the ready list and the review lists (`docs/results/v0.1-check-capture.csv`, `docs/results/v0.1-check-capture-reverse.csv`, `docs/results/v0.1-check-capture-ready.csv`, `docs/results/v0.1-check-capture-review.csv`). **Backlog:** #657, #659
 4. **Check the layout.** `tools/chain_inventory.py` shows no family with more than one reached file and 0 patches in reached files. The trace shows that no old version file is opened.
-   - **Build, 28 Dec. Work done:** not started. For loader and capture the trace shows that no replaced file is opened.
+   - **Build, 28 Dec. Work done:** not started. For loader, capture and leftover pass the trace shows that no replaced file is opened.
 5. **Full check.**
    - `tools/full_check.py` rebuilds all pushable recipes with v0.1 and compares them with the stored v0 recipes: 0 differences.
    - The same holds for the push list (`tools/compare_push.py`), the raw flag (`tools/raw_flag_compare.py`), the review lists (`tools/review_lists_compare.py`) and the template step on the 3,000 pages of `template-v15-vs-v0-3000.csv`.
@@ -1536,7 +1537,7 @@ Open PO choice: may steps share helper files? The words "independent" and "singl
    - Tests that import old versions import the single file instead.
    - `docs/port/used-files.csv` is written again. `README.md` names the file of each step.
    - The old files are removed, with the PO deletion go.
-   - **Build, 28 Dec. Adapted:** no test case is removed. Files that no step uses are listed for the PO before anything is deleted. **Work done:** part done: the tests of loader and capture use the new files (`docs/results/v0.1-tests-rewritten.csv`). **Backlog:** #652, #648
+   - **Build, 28 Dec. Adapted:** no test case is removed. Files that no step uses are listed for the PO before anything is deleted. **Work done:** part done: the tests of loader, capture and leftover pass use the new files (`docs/results/v0.1-tests-rewritten.csv`). **Backlog:** #652, #648
 7. **Map of every file and function, for human review (PO, 23 December).** "v0.1 is going to require COMPREHENSIVE product / human facing annotation … of EVERY SINGLE file use - and specific function / code use within each file - for human review."
    - **Scope:** every tracked file of `recipe-pipeline` after the merge: code, data files read by the pipeline, and config.
    - **Per file:**
@@ -1572,11 +1573,11 @@ Open PO choice: may steps share helper files? The words "independent" and "singl
 - The template compare on the 3,000 pages is the same as in v0.
 - The test suite gives the same result as before v0.1. The counts before and after are recorded.
 - Every tracked Python file is reached by a pipeline command, or is a test, or is a review script outside the pipeline folders (#652).
-- **Build, 28 Dec. Adapted:** the full compare must show the same 5 differences as v0, not 0. The 99 stored recipes are outside it. **Work done:** not reached. State: loader and capture have one file each; the tests pass; the sample shows 0 differences. **Backlog:** #661, #674, #652
+- **Build, 28 Dec. Adapted:** the full compare must show the same 5 differences as v0, not 0. The 99 stored recipes are outside it. **Work done:** not reached. State: loader, capture and leftover pass have one file each; the tests pass; the sample shows 0 differences. **Backlog:** #661, #674, #652
 
 Runs: steps 1, 3 and 5 write v0 work folders and v0's own databases. They need a PO ok to run.
 
-**Build, 28 Dec. Adapted:** v0.1 runs do not write to the databases of recipes; they write work folders, and the capture rewrites `NON-LATIN.csv`, which is put back. **Work done:** the go for the baseline and for the loader and capture checks was given and used on 28 December. Every later run needs its own go. **Backlog:** #644
+**Build, 28 Dec. Adapted:** v0.1 runs do not write to the databases of recipes; they write work folders, and the capture rewrites `NON-LATIN.csv`, which is put back. **Work done:** the go for the baseline and for the loader, capture and leftover checks was given and used on 28 December. Every later run needs its own go. **Backlog:** #644
 
 ## 15. v0.2: the backlog and its flow move to recipe-pipeline (PO, 23 December 2026)
 

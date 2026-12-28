@@ -22,7 +22,7 @@ HEADER = ['classification', 'classification_2', 'classification_3', 'food', 'ran
           'example_url_1', 'example_url_2', 'example_url_3',
           'note', 'review', 'validated', 'master_file']
 
-# leftover_pass_v15.POINT and capture POINTER, plus page references the PO named.
+# recipes/leftover.py POINT and capture POINTER, plus page references the PO named.
 REFERENCE = re.compile(
     r'\(\s*see\s+(?:the\s+)?(?:recipe\b[^)]*|below|above|notes?)\s*\)'
     r'|\brecipe (?:below|above|follows)\b'

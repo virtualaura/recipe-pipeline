@@ -71,8 +71,8 @@ with tempfile.TemporaryDirectory() as tmp:
     C._HELPER = helper                                                   # NON-LATIN.csv copy to the temp folder
     run = os.path.join(tmp, 'run')
     run_argv(C.main, ['capture.py', os.path.join(run, 'capture'), '--db', db, '--masters', mdir + '/', '--step3', s3p])
-    L = load('lp14', H + 'leftover_pass_v15.py')
-    run_argv(L.main, ['leftover_pass_v15.py', os.path.join(run, 'capture'), mdir, os.path.join(tmp, 'none.csv'),
+    from recipes import leftover as L
+    run_argv(L.main, ['leftover.py', os.path.join(run, 'capture'), mdir, os.path.join(tmp, 'none.csv'),
                       os.path.join(run, 'leftover'), '--db', db])
 
     from phase5 import ingredient_json_write_v15 as W14
