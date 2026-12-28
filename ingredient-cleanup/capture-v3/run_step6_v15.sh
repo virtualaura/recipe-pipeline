@@ -23,10 +23,10 @@ UNCLEAR="$WM/not-main/UNCLEAR.csv"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$(dirname "$0")"
 [[ -e "$OUT" ]] && { echo "OUTDIR exists: $OUT"; exit 1; }
-for t in test_build_to_classify_v15.py test_optional_align_e2e_v15.py; do
+for t in test_optional_align_e2e_v15.py; do
   python3 -I "$t" > /dev/null 2>&1 || { echo "$t failed; not starting corpus run"; exit 1; }
 done
-for t in tests/test_recipes_capture.py tests/test_recipes_leftover.py phase5/test_ingredient_json_write_v15.py phase5/test_raw_clean_v15.py phase5/test_632_dash_amount.py; do   # last two: #632, 19 Dec
+for t in tests/test_recipes_capture.py tests/test_recipes_leftover.py tests/test_recipes_build_to_classify.py phase5/test_ingredient_json_write_v15.py phase5/test_raw_clean_v15.py phase5/test_632_dash_amount.py; do   # last two: #632, 19 Dec
   ( cd "$ROOT" && venv/bin/python -m pytest -q "$t" > /dev/null ) || { echo "$t failed; not starting corpus run"; exit 1; }
 done
 # T34 (PO 9 Dec): [ ] → ( ) so EN+[Devanagari] glosses / [about N unit] drop as clauses
@@ -46,8 +46,8 @@ python3 -I "$ROOT/recipes/capture.py" "$OUT/capture" --masters "$WM/" "${B[@]}" 
 echo "leftover pass (recipes/leftover.py) -> $OUT/leftover ($(date))"
 python3 -I "$ROOT/recipes/leftover.py" "$OUT/capture" "$WM" "$UNCLEAR" "$OUT/leftover" > "$OUT/leftover.log" 2>&1
 echo "step 6 v15 (printed-amount bins; TIES/TO-CLASSIFY/LEFTOVERS/UNCLEAR all fresh; OPTIONAL_ROLE removed) -> $WM/not-main/ ($(date))"
-python3 -I build_to_classify_v15.py "$OUT/leftover" --masters "$WM/" | tee "$OUT/step6.log"
+python3 -I "$ROOT/recipes/build_to_classify.py" "$OUT/leftover" --masters "$WM/" | tee "$OUT/step6.log"
 echo "HEADINGS.csv from leftover headings (overwrites; spec 10) -> $WM/not-main/HEADINGS.csv ($(date))"
-python3 -I write_headings_csv_v15.py "$OUT/leftover" --masters "$WM/" | tee "$OUT/headings.log"
+python3 -I "$ROOT/recipes/write_headings_csv.py" "$OUT/leftover" --masters "$WM/" | tee "$OUT/headings.log"
 echo "DONE ($(date)); summary: $OUT/leftover/summary.csv ; edit holding files under $WM/not-main/"
 grep -E 'recipes with every line approved|english recipes' "$OUT/capture/summary.csv" "$OUT/leftover/summary.csv" 2>/dev/null || true

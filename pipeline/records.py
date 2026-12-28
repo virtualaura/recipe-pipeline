@@ -199,7 +199,7 @@ def merge(parts, db=DB):
 
 
 def review_files(parts, masters=MASTERS, db=DB):
-    """As run_step6_v15.sh after the leftover pass: rewrite masters/not-main/{TIES,TO-CLASSIFY,LEFTOVERS,UNCLEAR,HEADINGS}.csv
+    """After the leftover pass: rewrite masters/not-main/{TIES,TO-CLASSIFY,LEFTOVERS,UNCLEAR,HEADINGS}.csv
     from the leftover output of every part. The files hold this run's lines only, so this belongs to a run on all recipes."""
     out = parts[0].parent / "leftover-all"
     out.mkdir(exist_ok=True)
@@ -212,9 +212,8 @@ def review_files(parts, masters=MASTERS, db=DB):
             for i, p in enumerate(parts):
                 rows = (p / "leftover" / name).read_bytes().splitlines(keepends=True)
                 fh.writelines(rows if i == 0 else rows[1:])
-    cap = ROOT / "ingredient-cleanup/capture-v3"
-    for script, more in (("build_to_classify_v15.py", []), ("write_headings_csv_v15.py", ["--db", db])):
-        step(script[:-3], ["-I", cap / script, out, "--masters", f"{masters}/", *more], out)
+    for name, more in (("build_to_classify", []), ("write_headings_csv", ["--db", db])):
+        step(name, ["-I", f"recipes/{name}.py", out, "--masters", f"{masters}/", *more], out)
 
 
 def cmd(args):

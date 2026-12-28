@@ -6,7 +6,7 @@ Names v3_x, v14, v14a, v14c and v15 in a check are the capture build in which th
 import importlib.util, os, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
-H, CAPTURE = ROOT + 'ingredient-cleanup/capture-v3/', ROOT + 'recipes/capture.py'
+CAPTURE = ROOT + 'recipes/capture.py'
 spec = importlib.util.spec_from_file_location('capture_under_test', CAPTURE)   # own copy: its switches stay in this file
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 
@@ -876,7 +876,6 @@ check('v15 14 qualifier tails stay tails: butter, unsalted', _fq('12 tablespoons
       [('butter, unsalted', 'butter', ['unsalted'])])
 check('v15 14 qualifier tails stay tails: salt, divided', _fq('1 tsp salt, divided', quantity='1', unit='tsp')[1], [('salt', 'salt', ['divided'])])
 check('v15 14 SECOND_PEPPER removed', hasattr(C, 'SECOND_PEPPER'), False)
-import importlib.util as _ilu
 for _raw, _q, _about in (                                       # printed quantity first; about + quantity (as v14c)
         ('1 onion', True, False), ('½ cup milk', True, False), ('One sleeve crackers', True, False), ('two eggs', True, False),
         ('(12) eggs', True, False), ('▢ 1 cup rice', True, False), ('* 2 eggs', True, False), ('Olive Oil', False, False),
@@ -931,8 +930,7 @@ check('dairy-free: marker forms', [C.has_dairy_free(x) for x in
       ('Dairy-Free', 'dairy  free', 'NON-DAIRY', 'non dairy', 'Nondairy', 'dairyfree', 'non-dairy-ish', 'dairy')],
       [True, True, True, True, True, False, False, False])
 import json as _json
-_s6 = _ilu.spec_from_file_location('btc15_df', H + 'build_to_classify_v15.py')
-_B6 = _ilu.module_from_spec(_s6); _s6.loader.exec_module(_B6)
+from recipes import build_to_classify as _B6
 _run6 = tempfile.mkdtemp(prefix='c315-df-step6-')
 _kj, _ks = lv('2 oz. dairy-free, soy-free nut-based cream cheese (such as Kite Hill)', quantity='2', unit='oz.')
 with open(os.path.join(_run6, 'lines.jsonl'), 'w', encoding='utf-8') as _fh:

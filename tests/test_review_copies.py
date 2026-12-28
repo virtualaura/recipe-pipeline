@@ -71,7 +71,7 @@ def test_write(run):
     got = {r["food"]: r for r in rows(tmp / "a", "TO-CLASSIFY")}
     assert got["stock"]["note"] == "PO: ask the site" and got["stock"]["review"] == OLD             # carried over
     assert rc.RUN in got["tahoon"]["review"]
-    assert {p.name for p in (tmp / "trace").rglob("*") if p.is_dir()} >= {"build_to_classify_v15", "write_headings_csv_v15"}
+    assert {p.name for p in (tmp / "trace").rglob("*") if p.is_dir()} >= {"build_to_classify", "write_headings_csv"}
     with pytest.raises(SystemExit, match="exists"):
         rc.write(work, masters, tmp / "a")
 
@@ -88,10 +88,10 @@ def test_compare(run):
     rc.write(work, masters, tmp / "a")
     rc.write(work, masters, tmp / "b")
     assert rc.compare(tmp / "a", tmp / "b", tmp / "d.csv") == []
-    # another day, another work folder and scripts without a version in the name: no difference
-    edit(tmp / "b", "TO-CLASSIFY", "build_to_classify_v15.py", "build_to_classify.py")
+    # another day, another work folder and the earlier script names: no difference
+    edit(tmp / "b", "TO-CLASSIFY", "build_to_classify.py", "build_to_classify_v15.py")
     edit(tmp / "b", "TO-CLASSIFY", "work/leftover-all", "v0.1-check-capture/leftover-all")
-    edit(tmp / "b", "HEADINGS", "write_headings_csv_v15.py", "write_headings_csv.py")
+    edit(tmp / "b", "HEADINGS", "write_headings_csv.py", "write_headings_csv_v15.py")
     assert rc.compare(tmp / "a", tmp / "b", tmp / "d.csv") == []
     # a carried stamp or a PO note that changes is a difference
     edit(tmp / "b", "TO-CLASSIFY", "run-06DEC-v3_8", "run-07DEC-v3_9")

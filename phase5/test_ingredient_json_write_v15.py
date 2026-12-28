@@ -309,7 +309,7 @@ V14_LIVE = ['phase5/masters_io_v15.py', 'phase5/line_state_v15.py', 'phase5/path
             'phase5/word_sets_v15.py', 'phase5/phrase_scan_v15.py', 'phase5/line_rules_v15.py', 'phase5/quantities_v15.py',
             'phase5/line_optional_v15.py',
             'recipes/capture.py',
-            'recipes/leftover.py', 'ingredient-cleanup/capture-v3/build_to_classify_v15.py',
+            'recipes/leftover.py', 'recipes/build_to_classify.py',
             'recipe-language/lexicon_v14.py']
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
