@@ -67,7 +67,7 @@ The other commands run on their own:
 
 ### Blocked, small and dead sites are not checked
 
-- Left out are `nytimes.com` and `faxo.com`, then sites with fewer than 50 registered pages (`docs/flow-map/02-download-check.md` (27DEC)), then sites listed as dead in `state/legacy-hygiene.db`.
+- Left out are `nytimes.com` and `faxo.com`, then sites with fewer than 50 registered pages (`docs/flow-map/02-download-check.md` (28DEC)), then sites listed as dead in `state/legacy-hygiene.db`.
 - Code: `pipeline/refresh.py:due_rows:229` (14DEC), `pipeline/refresh.py:legacy_dead_hosts:221` (14DEC)
 - Ruling: blocked sites, PO 11-DEC-2026; 50 pages, "Ship 6b, PO 09-DEC". For dead sites: no ruling found
 - Example: `deadhost.com` is not due (`pipeline/tests/test_pipeline_ship6.py` (09DEC)).
@@ -112,7 +112,7 @@ The other commands run on their own:
 - Left out, in this order:
   - an address that is not complete;
   - another host, where only the site and its `www.` form count as the same;
-  - an address outside the blocked or limited hosts (`docs/flow-map/01-download.md` (27DEC));
+  - an address outside the blocked or limited hosts (`docs/flow-map/01-download.md` (28DEC));
   - a file ending in `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.svg`, `.pdf`, `.zip`, `.css`, `.js`, `.xml`, `.mp4` or `.mp3`;
   - the home page;
   - an address that meets a skip rule (next).

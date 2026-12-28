@@ -19,7 +19,7 @@ flowchart TD
     D -->|"another failure"| E{"Third failed try?"}
     E -->|no| EW["Stays waiting"]
     E -->|yes| EX["Failed"]:::stop
-    D -->|"a page"| F{"02-download-check.md (27DEC): is it a recipe page?"}
+    D -->|"a page"| F{"02-download-check.md (28DEC): is it a recipe page?"}
     F -->|no| FX["Rejected: only the address and the reason are kept"]:::stop
     F -->|yes| G{"Did another address answer? (saved_address, crawl/a6_fetch.py (14DEC))"}
     G -->|yes| GL["Saved under the address that answered; the asked address is skipped as redirected"]
@@ -52,7 +52,7 @@ flowchart TD
 6. A cycle starts. When few addresses wait, new ones are added from the listing pages (`state/pages-new.db`).
 7. Before that addition, sites with 50 or more refused pages and none kept are stopped.
 8. The plain download fetches waiting addresses for at most 5 minutes, without a browser.
-9. Each fetched page gets its landing address, then the download check (`docs/flow-map/02-download-check.md` (27DEC)), and is saved or refused.
+9. Each fetched page gets its landing address, then the download check (`docs/flow-map/02-download-check.md` (28DEC)), and is saved or refused.
 10. Sites that were paused for bot checks in step 8 are moved to `needs_headless`.
 11. Each `needs_headless` site is tested in Chrome without a window, on up to 5 pages.
 12. Sites that passed are downloaded in that same Chrome, through the same download check.
@@ -99,7 +99,7 @@ flowchart TD
   - addresses already in the download database;
   - addresses the old database marks `fetch_error`, `nxdomain`, `unreachable` or `redirect_gone`;
   - addresses that cannot be put in their standard form;
-  - addresses that meet a skip rule, such as tag, print, search and video pages (`docs/flow-map/11-refresh.md` (27DEC) lists them);
+  - addresses that meet a skip rule, such as tag, print, search and video pages (`docs/flow-map/11-refresh.md` (28DEC) lists them);
   - a second copy of an address in the same batch.
 - Code: `fetch/queue_s2_batch.py:accept:184` (14DEC)
 - Ruling: for the old-database marks: "PO: never fetch again". For the other parts: no ruling found

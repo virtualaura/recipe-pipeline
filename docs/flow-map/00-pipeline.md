@@ -9,15 +9,15 @@ The date after a file name is the day that file was last changed, before or afte
 ```mermaid
 flowchart TD
     A(["Addresses of recipe pages, from listing pages already read, from refresh and from earlier runs"]) --> D
-    D["01-download.md (27DEC)<br/>Download: each page is fetched (pipeline/run.py (08DEC), crawl/a6_fetch.py (14DEC), pipeline/fetch.py (05DEC))"]
+    D["01-download.md (28DEC)<br/>Download: each page is fetched (pipeline/run.py (08DEC), crawl/a6_fetch.py (14DEC), pipeline/fetch.py (05DEC))"]
     D --> DX["Stops: page not fetched, or site waiting for the PO"]:::stop
-    D --> C["02-download-check.md (27DEC)<br/>Download check: is the fetched page a recipe page (crawl/recipe_gate.py (04NOV))"]
+    D --> C["02-download-check.md (28DEC)<br/>Download check: is the fetched page a recipe page (crawl/recipe_gate.py (04NOV))"]
     C --> CX["Stops: page refused, only its address and the reason are kept"]:::stop
-    C --> UP["01-download.md (27DEC)<br/>Upload: the kept page goes to cloud storage, its local copy to mirror/ (crawl/a7_upload.py (20OCT))"]
+    C --> UP["01-download.md (28DEC)<br/>Upload: the kept page goes to cloud storage, its local copy to mirror/ (crawl/a7_upload.py (20OCT))"]
     UP --> S(["Saved pages: mirror/"])
-    S --> R["01-download.md (27DEC)<br/>Register: each saved page is entered in the page table of state/phase4.db (pipeline/register.py (09DEC))"]
-    R --> T["03-templates.md (27DEC)<br/>Templates learn: where on the page of this site each field stands (pipeline/templates_cmd.py (13DEC))"]
-    T --> TA["03-templates.md (27DEC)<br/>Templates apply: the fields of every page are read (pipeline/templates_cmd.py (13DEC))"]
+    S --> R["01-download.md (28DEC)<br/>Register: each saved page is entered in the page table of state/phase4.db (pipeline/register.py (09DEC))"]
+    R --> T["03-templates.md (28DEC)<br/>Templates learn: where on the page of this site each field stands (pipeline/templates_cmd.py (13DEC))"]
+    T --> TA["03-templates.md (28DEC)<br/>Templates apply: the fields of every page are read (pipeline/templates_cmd.py (13DEC))"]
     TA --> TX["Stops: page marked not pushable, with a reason"]:::stop
     TA --> P(["/reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv and the template results database /state/cc-templates.db"])
     P --> L["04-load.md (27DEC)<br/>Load: recipe fields and printed lines, first amount reading, language (phase5/loader_v2.py (26NOV))"]
@@ -31,30 +31,30 @@ flowchart TD
     W --> F["08-raw-flag.md (27DEC)<br/>Raw flag: is the dish raw (pipeline/raw_flag.py (21DEC))"]
     F --> M["00-pipeline.md (27DEC), merge rules<br/>Merge: new and changed recipes are stored in one go (pipeline/records.py (26DEC))"]
     M --> DB(["state/phase5.db"])
-    DB --> RV["09-review-files.md (27DEC)<br/>Review files: foods and lines for the PO to decide (pipeline/records.py (26DEC), with --review-files)"]
+    DB --> RV["09-review-files.md (28DEC)<br/>Review files: foods and lines for the PO to decide (pipeline/records.py (26DEC), with --review-files)"]
     RV --> MA(["input/masters/not-main/: TIES, TO-CLASSIFY, LEFTOVERS, UNCLEAR, HEADINGS"])
-    DB --> U["10-push.md (27DEC)<br/>Push: ready recipes are sent (phase5/push_supabase.py (19DEC))"]
+    DB --> U["10-push.md (28DEC)<br/>Push: ready recipes are sent (phase5/push_supabase.py (19DEC))"]
     U --> UX["Held: recipe stays local, with a reason"]:::stop
     U --> ON(["Online database"])
-    R -. "later" .-> RE["11-refresh.md (27DEC)<br/>Refresh: known sites are looked at again for new page addresses (pipeline/refresh.py (14DEC))"]
+    R -. "later" .-> RE["11-refresh.md (28DEC)<br/>Refresh: known sites are looked at again for new page addresses (pipeline/refresh.py (14DEC))"]
     RE -. "new addresses" .-> A
     classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
 ```
 
 ## The steps, what they read and what they write
 
-- **01 Download** (`python -m pipeline run`). Details: `docs/flow-map/01-download.md` (27DEC).
+- **01 Download** (`python -m pipeline run`). Details: `docs/flow-map/01-download.md` (28DEC).
   - Reads the address lists and `state/crawl-new.db`.
   - Writes the saved pages in `mirror/` and the state of each address in `state/crawl-new.db`.  PO: why is anything ever being written to `mirror/`? What is the current purpose of that DB? How did it get to have this role? `mirror/` is not referenced at all in the [download.md](http://download.md) file...
     - **Answer, 27 December.** `mirror/` is a folder of saved pages, not a database.
     - Purpose today: four steps open the pages there: register (`phase4/markup_census.py` (05DEC)), templates learn (`phase4/cc-headless/tool.py` (19OCT)), templates apply (`phase4/cc-templates/domain_run.py` (03NOV)) and the raw flag (`is-raw-cleanup-16DEC2026/is_raw_v4_methods.py` (16DEC)).
     - How it got this role: until 19 September the local copy was deleted after the upload to cloud storage. Since commit `a9b1e216c` of that day in `recipe-global-database` it is moved to `mirror/` instead (`crawl/a7_upload.py:_retire:315` (20OCT)). On 23 September the older pages were pulled back from cloud storage, PO: "we need to download the gsc for ALL of the not-downloaded recipes mapping to what we have in join" (`PRODUCTIZATION-phase3-19SEPT2026.md` in that repository).
-    - `docs/flow-map/01-download.md` (27DEC) had it only as "the mirror folder" and in its last list. It is now named in the introduction and in the upload rule.
+    - `docs/flow-map/01-download.md` (28DEC) had it only as "the mirror folder" and in its last list. It is now named in the introduction and in the upload rule.
   - After the check, uploads each kept page and registers it in `state/phase4.db`.
-- **02 Download check**, called by the download for every fetched page, before the page is saved. Details: `docs/flow-map/02-download-check.md` (27DEC).
+- **02 Download check**, called by the download for every fetched page, before the page is saved. Details: `docs/flow-map/02-download-check.md` (28DEC).
   - Reads the fetched page.
   - Gives the answer, kept or refused, that the download writes in `state/crawl-new.db`.
-- **03 Templates** (`python -m pipeline templates learn`, `python -m pipeline templates apply`). Details: `docs/flow-map/03-templates.md` (27DEC).
+- **03 Templates** (`python -m pipeline templates learn`, `python -m pipeline templates apply`). Details: `docs/flow-map/03-templates.md` (28DEC).
   - Reads the saved pages.
   - Writes one template per site, the field values of every page in the template results database, and the list `reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv`.
 - **04 to 08, Records** (`python -m pipeline records`). One command runs the next six steps on work copies and then merges.
@@ -65,9 +65,9 @@ flowchart TD
   - **07 Line writer.** Details: `docs/flow-map/07-line-writer.md` (27DEC). Reads the leftover result, `UNITS.csv` (13DEC) and the master lists. Writes the line records into the work database, after a check run without writing.
   - **08 Raw flag.** Details: `docs/flow-map/08-raw-flag.md` (27DEC). Reads the line records, the saved page for the method text, and the `IS-RAW-` lists in `input/masters/helper-files/`. Writes `is_raw` into the work database.
   - **Merge.** Reads the work databases. Writes `state/phase5.db`.
-- **09 Review files** (`python -m pipeline records` with `--review-files`). Details: `docs/flow-map/09-review-files.md` (27DEC). Reads the leftover results of every part. Writes the lists in `input/masters/not-main/`.
-- **10 Push** (`python -m phase5.push_loop`). Details: `docs/flow-map/10-push.md` (27DEC). Reads `state/phase5.db`. Writes to the online database and records what was sent.
-- **11 Refresh** (`python -m pipeline refresh`). Details: `docs/flow-map/11-refresh.md` (27DEC).
+- **09 Review files** (`python -m pipeline records` with `--review-files`). Details: `docs/flow-map/09-review-files.md` (28DEC). Reads the leftover results of every part. Writes the lists in `input/masters/not-main/`.
+- **10 Push** (`python -m phase5.push_loop`). Details: `docs/flow-map/10-push.md` (28DEC). Reads `state/phase5.db`. Writes to the online database and records what was sent.
+- **11 Refresh** (`python -m pipeline refresh`). Details: `docs/flow-map/11-refresh.md` (28DEC).
 
 Helper functions used by several steps are in `docs/flow-map/12-shared-helpers.md` (27DEC). The 28 example lines, step by step, are in `docs/flow-map/examples.md` (27DEC).
 
