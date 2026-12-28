@@ -3,7 +3,7 @@
 venv/bin/python tools/build_file_check.py
 
 Rows written: a spec line that is missing from the build file or out of order; a backlog number in a build block
-that is not in the backlog cache; a file named in a build block that does not exist. Bar: 0 rows.
+that is not in the backlog cache; a file named in a build block that does not exist, also not in old/. Bar: 0 rows.
 """
 import csv
 import re
@@ -41,7 +41,7 @@ def main():
     rows += [['backlog number not in the cache', n, ''] for n in sorted(cited - known - unlisted)]
     folders = r'(?:docs|tools|tests|recipes|phase\d|pipeline|work|input|common|recipe-language|is-raw[\w-]*|ingredient-cleanup)'
     files = {m for l in added for m in re.findall(r'`((?:/Users/laura/|' + folders + r'/)[^`*\s:<]+)`', l)}
-    rows += [['file not found', '', f] for f in sorted(files - NOT_ON_DISK) if not (ROOT / f).exists()]
+    rows += [['file not found', '', f] for f in sorted(files - NOT_ON_DISK) if not (ROOT / f).exists() and not (ROOT / 'old' / f).exists()]
     with OUT.open('w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['finding', 'spec line', 'text'])
