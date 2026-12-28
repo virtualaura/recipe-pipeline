@@ -1,5 +1,7 @@
 # v0.1 build plan: one current file per pipeline step
 
+**28 December: the build file is now `/Users/laura/GitHub-mini2025/recipe-pipeline/CC-PIPELINE-BUILD-28DEC2026.md`.** This plan keeps the commands and bars of v0.1 (section 6).
+
 Written 25 and 26 December 2026, from `/Users/laura/GitHub-mini2025/recipe-pipeline/CC-PROMPT-v0.1-HANDOVER-v2-23DEC2026.md` ("the handover") and its points 13 to 17. The handover stays the source of the decisions and reviews. Where this plan and the handover differ, this plan holds the current reading and names the check.
 
 The build has not started. No tool named here as new exists. No corpus command was run to write this plan.
