@@ -12,7 +12,7 @@
       --coverage CSV with --trace: also record a compact row when a call holds a line of this file
 
 Steps per part, each an unchanged v15 program: recipes.loader -> reviewed languages -> recipes/capture.py ->
-recipes/leftover.py -> recipes/ingredient_json_write.py (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
+recipes/leftover.py -> recipes/ingredient_json_write.py (dry run with its checks, then write) -> raw flag (recipes/raw_flag.py).
 A part works only in work/records-<stamp>/pN. The merge is one transaction: a new address is inserted; an existing
 address keeps its id and date_added, and is updated only when a product value differs. A failed check stops the run
 before the merge.
@@ -148,7 +148,7 @@ def one_part(part, unclear):
         sec["json write"] = step("write", [*writer, part / "write", "--db", db, "--write", "--backup", part / "before.db",
                                            "--hashes", part / "dry/recipe-hashes.csv"], part)
         (part / "before.db").unlink()
-        sec["raw flag"] = step("raw", ["-m", "pipeline.raw_flag", "--db", db, "--work", part / "raw"], part)
+        sec["raw flag"] = step("raw", ["-m", "recipes.raw_flag", "--db", db, "--work", part / "raw"], part)
     return part.name, english, sec
 
 

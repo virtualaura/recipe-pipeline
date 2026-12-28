@@ -1,12 +1,11 @@
-"""Recipes whose title has a raw-dish word (RAW_TITLE) and no decision in IS-RAW-TITLE-CODES.csv, as is_raw_v4_score.py looks it up.
+"""Recipes whose title has a raw-dish word (RAW_TITLE) and no decision in IS-RAW-TITLE-CODES.csv, as recipes/raw_flag.py looks it up.
 English recipes with an ALCOHOL or JUNK food are "not raw" by rule and need no decision; they are left out. Read-only.
     venv/bin/python tools/raw_titles_undecided.py"""
 import collections, csv, json, sqlite3, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "is-raw-cleanup-16DEC2026")]
-from is_raw_v4_title_units import RAW_TITLE
-from is_raw_v4_extract import SKIP_CLASS, classes
+sys.path.insert(0, str(ROOT))
+from recipes.raw_flag import RAW_TITLE, SKIP_CLASS, classes
 from phase5 import push_supabase as P
 db = sqlite3.connect(f"file:{ROOT}/state/phase5.db?mode=ro", uri=True)
 code = {r["recipe_name"].lower() for r in csv.DictReader(open(ROOT / "input/masters/helper-files/IS-RAW-TITLE-CODES.csv")) if r["code"]}

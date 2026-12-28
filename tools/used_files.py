@@ -10,14 +10,14 @@ code = [f for f in files if not re.search(r"(^|/)(tests?/|test_|conftest)", f) a
 code += [f for f in files if "count-ingredients-lines/count_ingredients_lines.py" in f]
 S = set(code); byname = {}
 for f in code: byname.setdefault(Path(f).name, []).append(f)
-START = ["pipeline/__main__.py", "pipeline/records.py", "pipeline/raw_flag.py", "phase4/markup_census.py", "phase5/push_supabase.py", "phase5/push_loop.py", "phase5/run_sql.py", "phase5/archive_push_ledger.py",
+START = ["pipeline/__main__.py", "pipeline/records.py", "recipes/raw_flag.py", "phase4/markup_census.py", "phase5/push_supabase.py", "phase5/push_loop.py", "phase5/run_sql.py", "phase5/archive_push_ledger.py",
          "phase4/cc-headless/category_report.py", "phase4/cc-headless/cc_loop_v2.py", "phase4/cc-headless/remeasure_loop.py", "phase4/cc-headless/fix_round.py", "phase4/cc-headless/po_pipeline_dashboard.py",
          "recipes/write_headings_csv.py", "recipes/build_to_classify.py", "crawl/a5_enumerate.py", "fetch/overnight_capture_v2.py", "fetch/queue_s2_batch.py", "fetch/seed_sitemap.py", "phase5/recipe_language.py"]
 if missing := [f for f in START if f not in S]:
     sys.exit("start list entries that do not exist: " + ", ".join(missing))
 def mod(m, here):
     out = []
-    for base in ("", str(Path(here).parent) + "/", "phase4/cc-templates/", "phase4/cc-headless/", "phase5/", "ingredient-cleanup/capture-v3/", "is-raw-cleanup-16DEC2026/", "is-raw-cleanup-24NOV2026/"):
+    for base in ("", str(Path(here).parent) + "/", "phase4/cc-templates/", "phase4/cc-headless/", "phase5/", "ingredient-cleanup/capture-v3/"):
         p = base + m.replace(".", "/")
         for q in (p + ".py", p + "/__init__.py"):
             q = str(Path(q)); q in S and out.append(q)

@@ -158,7 +158,7 @@ EVENTS = {"open": Recorder.on_open, "import": Recorder.on_import, "sqlite3.conne
 
 # Where a step first receives an ingredient line: (file, function) -> (argument, field of that argument or None).
 CAPTURE, KEYS, WRITER = "ingredient-cleanup/capture-v3/", "phase5/optional_line_key_v15.py", "recipes/ingredient_json_write.py"
-RAW = "is-raw-cleanup-16DEC2026/"
+RAW = "recipes/raw_flag.py"
 ENTRIES = {
     ("phase5/line_heading.py", "is_heading"): ("text", None),
     ("recipes/loader.py", "read_line"): ("printed", None),
@@ -171,9 +171,9 @@ ENTRIES = {
     (WRITER, "line_of"): ("stored", "raw"),
     (WRITER, "check_line"): ("line", "raw"),
     (WRITER, "check_line_v14"): ("line", "raw"),
-    (RAW + "is_raw_v4_score.py", "cups"): ("line", "raw"),
-    (RAW + "is_raw_v4_food_units.py", "form_of"): ("raw", None),
-    (RAW + "is_raw_v5_cascade.py", "first_classes"): ("l", "raw"),
+    (RAW, "cups"): ("line", "raw"),
+    (RAW, "form_of"): ("raw", None),
+    (RAW, "first_classes"): ("l", "raw"),
 }
 NO_CASE, NOT_LISTED = ("no case",), ("not in the list",)
 

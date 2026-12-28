@@ -28,7 +28,7 @@ flowchart TD
     K --> LO["06-leftover.md (28DEC)<br/>Leftover pass: lines still unknown are read once more (leftover.py (28DEC))"]
     LO --> W["07-line-writer.md (28DEC)<br/>Line writer: amount read again, one record per line (ingredient_json_write.py (28DEC))"]
     W --> WX["Run stops: a check of the line records failed, nothing is stored"]:::stop
-    W --> F["08-raw-flag.md (28DEC)<br/>Raw flag: is the dish raw (pipeline/raw_flag.py (21DEC))"]
+    W --> F["08-raw-flag.md (28DEC)<br/>Raw flag: is the dish raw (recipes/raw_flag.py (28DEC))"]
     F --> M["00-pipeline.md (28DEC), merge rules<br/>Merge: new and changed recipes are stored in one go (pipeline/records.py (28DEC))"]
     M --> DB(["state/phase5.db"])
     DB --> RV["09-review-files.md (28DEC)<br/>Review files: foods and lines for the PO to decide (pipeline/records.py (28DEC), with --review-files)"]
@@ -58,7 +58,7 @@ flowchart TD
   - Reads the address lists and `state/crawl-new.db`.
   - Writes the saved pages in `mirror/` and the state of each address in `state/crawl-new.db`.  PO: why is anything ever being written to `mirror/`? What is the current purpose of that DB? How did it get to have this role? `mirror/` is not referenced at all in the [download.md](http://download.md) file...
     - **Answer, 27 December.** `mirror/` is a folder of saved pages, not a database.
-    - Purpose today: four steps open the pages there: register (`phase4/markup_census.py` (05DEC)), templates learn (`phase4/cc-headless/tool.py` (19OCT)), templates apply (`phase4/cc-templates/domain_run.py` (03NOV)) and the raw flag (`is-raw-cleanup-16DEC2026/is_raw_v4_methods.py` (16DEC)).
+    - Purpose today: four steps open the pages there: register (`phase4/markup_census.py` (05DEC)), templates learn (`phase4/cc-headless/tool.py` (19OCT)), templates apply (`phase4/cc-templates/domain_run.py` (03NOV)) and the raw flag (`recipes/raw_flag.py` (28DEC)).
     - How it got this role: until 19 September the local copy was deleted after the upload to cloud storage. Since commit `a9b1e216c` of that day in `recipe-global-database` it is moved to `mirror/` instead (`crawl/a7_upload.py:_retire:314` (20OCT)). On 23 September the older pages were pulled back from cloud storage, PO: "we need to download the gsc for ALL of the not-downloaded recipes mapping to what we have in join" (`PRODUCTIZATION-phase3-19SEPT2026.md` in that repository).
     - `docs/flow-map/01-download.md` (28DEC) had it only as "the mirror folder" and in its last list. It is now named in the introduction and in the upload rule.
   - After the check, uploads each kept page and registers it in `state/phase4.db`.

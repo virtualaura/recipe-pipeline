@@ -7,9 +7,8 @@ A title the rule does not call raw is not decided by it: the amount of raw produ
 import collections, csv, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "is-raw-cleanup-16DEC2026")]
-from is_raw_v4_words import alt
-from is_raw_v5_cascade import title_head
+sys.path.insert(0, str(ROOT))
+from recipes.raw_flag import alt, title_head
 STRONG = re.compile(r"(?i)\b(ceviches?|cebiche|sashimi|nigiri|sushi|tartare|crudo|carpaccio|tataki|tiradito|aguachile|kinilaw|poisson cru|yukhoe|"
                     r"kibbeh nayy?eh|gravlax|gravad ?lax|gazpacho|poke bowls?)\b")
 END = re.compile(r"(?i)\b((?<!of )tartar|maki|pok[eé]|crudit[eé]s?|slaws?|coleslaws?|salads?)$")

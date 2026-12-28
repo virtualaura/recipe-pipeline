@@ -34,6 +34,7 @@ The programs were found by reading the code. Which program opens which file was 
 - **Load, first reading of the amount:** `phase5/phrase_scan.py` (`norm`, `fold`) and `phase5/foodname.py` (`base`, `singular`), used by `phase5/ingredient_lines_v2.py` and `phase5/lines.py`.
 - **Line writer:** `phase5/phrase_scan_v15.py` and `phase5/foodname_v15.py`, used by `phase5/ingredient_lines_v15.py`, `phase5/lines_v15.py`, `phase5/line_rules_v15.py` and `phase5/rule_score_v15.py`.
 - **Capture:** `yield_master` in `recipes/capture.py`, only for zest, juice, rind and peel. The capture's normal food lookup does not shorten words.
+- **Raw flag:** `word_re` and `title_word` in `recipes/raw_flag.py`. They cut the ending off a food word to find it in the method text and in the title. Found on 28 December during the move of the raw flag.
 - **Template step:** `phase4/foodname.py`, used by `phase4/lines.py` and `phase4/extract_all.py`. The method check `listed` in `phase4/cc-templates/checks.py` accepts singular or plural.
 - **Language check:** `fold` in `phase3/recipe_lang.py`, and `fold` in `phase3/ingredient_dict.py`. These compare words to recognise a language or a food page.
 

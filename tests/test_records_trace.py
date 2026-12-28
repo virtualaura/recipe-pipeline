@@ -57,7 +57,7 @@ def today(part):
             ([PY, *writer, str(part / "dry"), "--db", db], ROOT),
             ([PY, *writer, str(part / "write"), "--db", db, "--write", "--backup", str(part / "before.db"),
               "--hashes", str(part / "dry/recipe-hashes.csv")], ROOT),
-            ([PY, "-m", "pipeline.raw_flag", "--db", db, "--work", str(part / "raw")], ROOT)]
+            ([PY, "-m", "recipes.raw_flag", "--db", db, "--work", str(part / "raw")], ROOT)]
 
 
 def test_without_the_flag_the_commands_are_todays(tmp_path, monkeypatch):
