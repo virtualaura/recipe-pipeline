@@ -369,6 +369,7 @@ venv/bin/python tools/flow_map_run.py examples
    - `venv/bin/python tools/flow_map_control_characters.py` (27DEC) reads the example lines that start with the control character U+0002 with and without it, and writes `docs/flow-map/control-characters.csv`.
    - `venv/bin/python tools/flow_map_commas.py` reads one real line for each way the capture treats a comma, and writes `docs/flow-map/comma-cases.csv`. Reads only.
    - `venv/bin/python tools/template_jsonld_use.py` counts the site templates that take a field from JSON-LD, and writes `docs/flow-map/template-jsonld-use.csv`. Reads only.
+   - `venv/bin/python tools/comma_tails.py` lists the text after the first comma of every English ingredient line, one row per different text, with and/or lines included (PO 28 December). It reads `state/phase5.db` and writes `docs/results/comma-tails.csv`, `comma-tails-starts.csv` (both on disk only) and `comma-tails-totals.csv`.
 8. Run the checks:
 
 ```
