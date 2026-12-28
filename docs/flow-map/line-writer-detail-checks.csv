@@ -1,0 +1,187 @@
+rule,function,input,result
+R,parse_quantity,1,1 | 1
+R,parse_quantity,1 1/2,1.5 | 1.5
+R,parse_quantity,1-1/2,1.5 | 1.5
+R,parse_quantity,1½,1.5 | 1.5
+R,parse_quantity,1 ½,1.5 | 1.5
+R,parse_quantity,½,0.5 | 0.5
+R,parse_quantity,⅙,None | None
+R,parse_quantity,"1,000",1000 | 1000
+R,parse_quantity,"1,5",1.5 | 1.5
+R,parse_quantity,1.5,1.5 | 1.5
+R,parse_quantity,.5,0.5 | 0.5
+R,parse_quantity,2-3,2 | 3
+R,parse_quantity,2 to 3,2 | 3
+R,parse_quantity,2–3,2 | 3
+R,parse_quantity,1/2 to 3/4,0.5 | 0.75
+R,parse_quantity,1/3 to 1/2,0.333 | 0.5
+R,parse_quantity,a,1 | 1
+R,parse_quantity,half a,0.5 | 0.5
+R,parse_quantity,a few,None | None
+R,parse_quantity,one,1 | 1
+R,parse_quantity,11/2,1.5 | 1.5
+R,parse_quantity,3/2,1.5 | 1.5
+R,parse_quantity,2/12 to 3,2.5 | 3
+R,parse_quantity,8/12,None | None
+R,parse_quantity,225/8,None | None
+R,parse_quantity,50/50,None | None
+R,parse_quantity,3 to 2,None | None
+R,parse_quantity,0,None | None
+R,parse_quantity,2-inch,None | None
+R,parse_quantity,1 inch,None | None
+R,parse_quantity,5cm,None | None
+R,parse_quantity,0.3333,0.333 | 0.333
+R,parse_quantity,1 14/2,None | None
+V,UNITS.csv standard,cups,cup
+V,UNITS.csv standard,C,cup
+V,UNITS.csv standard,T,tbsp
+V,UNITS.csv standard,T.,tbsp
+V,UNITS.csv standard,t,tsp
+V,UNITS.csv standard,tbsp.,tbsp.
+V,UNITS.csv standard,cloves,clove
+V,UNITS.csv standard,leaves,leaf
+V,UNITS.csv standard,tins,can
+V,UNITS.csv standard,packet,package
+V,UNITS.csv standard,pkg,package
+V,UNITS.csv standard,inches,inch
+V,UNITS.csv standard,cobs,(none)
+V,UNITS.csv standard,side,(none)
+V,UNITS.csv standard,scoop,scoop
+V,UNITS.csv standard,dozen,dozen
+V,UNITS.csv standard,EL,tbsp
+V,UNITS.csv standard,el,tbsp
+V,UNITS.csv standard,P,P
+V,UNITS.csv standard,p,package
+V,UNITS.csv standard,heaping,(none)
+V,UNITS.csv standard,zzq,(none)
+D,"clean_raw, ° kept",Butter 2 tbsp,Butter – 2 tbsp
+D,"clean_raw, ° kept",Spaccatella n° 171,Spaccatella n° 171
+D,"clean_raw, ° kept",111° C water,111° C water
+D,"clean_raw, ° kept",✔️ 1 cup milk,1 cup milk
+D,"clean_raw, ° kept",1 cup Tyson® milk,1 cup Tyson® milk
+D,"clean_raw, ° kept",- 1 cup milk,1 cup milk
+D,"clean_raw, ° kept","""1 cup milk""",1 cup milk
+D,"clean_raw, ° kept",1 cup milk --,1 cup milk
+D,"clean_raw, ° kept",1 cup milk -- cold,1 cup milk cold
+D,"clean_raw, ° kept",''1 cup milk,1 cup milk
+D,"clean_raw, ° kept",1. milk,1. milk
+D,"clean_raw, ° kept",Water-3/4 cup,Water - 3/4 cup
+D,"clean_raw, ° kept",Water –3/4 cup,Water – 3/4 cup
+D,"clean_raw, ° kept",Water– 3/4 cup,Water – 3/4 cup
+D,"clean_raw, ° kept",semi-sweet,semi-sweet
+D,"clean_raw, ° kept",V-8 juice,V-8 juice
+D,"clean_raw, ° kept",omega-3 oil,omega-3 oil
+D,"clean_raw, ° kept",Level-1,Level-1
+D,"clean_raw, ° kept",1 lb-2 lb beef,1 lb-2 lb beef
+D,"clean_raw, ° kept",2 cups (480 ml)-3 cups milk,2 cups (480 ml)-3 cups milk
+D,"clean_raw, ° kept",https://a.example/spice-50g-m/,https://a.example/spice-50g-m/
+D,"clean_raw, ° kept",twelve-2 cups,twelve-2 cups
+D,"clean_raw, ° kept",Sugar – 1cup,Sugar – 1 cup
+D,"clean_raw, ° kept",1cup flour,1cup flour
+D,"clean_raw, ° kept",1 cup – 200g flour,1 cup – 200g flour
+D,"clean_raw, ° kept","Salt – 1tsp, sugar","Salt – 1tsp, sugar"
+D,"clean_raw, ° kept",Bake – 40C,Bake – 40C
+D,"clean_raw, ° kept",Potato - Chorizo – 1cup,Potato - Chorizo – 1cup
+D,"clean_raw, ° kept",[U+0002][U+0002] 1 cup milk,[U+0002][U+0002] 1 cup milk
+S1,"clean_raw, as raw_clean",Butter 2 tbsp,Butter – 2 tbsp
+S1,"clean_raw, as raw_clean",Spaccatella n° 171,(raw_clean empty)
+S1,"clean_raw, as raw_clean",111° C water,111 C water
+S1,"clean_raw, as raw_clean",✔️ 1 cup milk,1 cup milk
+S1,"clean_raw, as raw_clean",1 cup Tyson® milk,(raw_clean empty)
+S1,"clean_raw, as raw_clean",- 1 cup milk,1 cup milk
+S1,"clean_raw, as raw_clean","""1 cup milk""",1 cup milk
+S1,"clean_raw, as raw_clean",1 cup milk --,1 cup milk
+S1,"clean_raw, as raw_clean",1 cup milk -- cold,1 cup milk cold
+S1,"clean_raw, as raw_clean",''1 cup milk,1 cup milk
+S1,"clean_raw, as raw_clean",1. milk,(raw_clean empty)
+S1,"clean_raw, as raw_clean",Water-3/4 cup,Water - 3/4 cup
+S1,"clean_raw, as raw_clean",Water –3/4 cup,Water – 3/4 cup
+S1,"clean_raw, as raw_clean",Water– 3/4 cup,Water – 3/4 cup
+S1,"clean_raw, as raw_clean",semi-sweet,(raw_clean empty)
+S1,"clean_raw, as raw_clean",V-8 juice,(raw_clean empty)
+S1,"clean_raw, as raw_clean",omega-3 oil,(raw_clean empty)
+S1,"clean_raw, as raw_clean",Level-1,(raw_clean empty)
+S1,"clean_raw, as raw_clean",1 lb-2 lb beef,(raw_clean empty)
+S1,"clean_raw, as raw_clean",2 cups (480 ml)-3 cups milk,(raw_clean empty)
+S1,"clean_raw, as raw_clean",https://a.example/spice-50g-m/,(raw_clean empty)
+S1,"clean_raw, as raw_clean",twelve-2 cups,(raw_clean empty)
+S1,"clean_raw, as raw_clean",Sugar – 1cup,Sugar – 1 cup
+S1,"clean_raw, as raw_clean",1cup flour,(raw_clean empty)
+S1,"clean_raw, as raw_clean",1 cup – 200g flour,(raw_clean empty)
+S1,"clean_raw, as raw_clean","Salt – 1tsp, sugar",(raw_clean empty)
+S1,"clean_raw, as raw_clean",Bake – 40C,(raw_clean empty)
+S1,"clean_raw, as raw_clean",Potato - Chorizo – 1cup,(raw_clean empty)
+S1,"clean_raw, as raw_clean",[U+0002][U+0002] 1 cup milk,(raw_clean empty)
+B,"optional_reason, heading none",1 cup nuts (optional),word optional
+B,"optional_reason, heading none","1 tsp thyme, plus more for garnish (optional)",(required)
+B,"optional_reason, heading none",Suggested: lime wedges,line start optionally / suggested
+B,"optional_reason, heading none",Optionally basil,line start optionally / suggested
+B,"optional_reason, heading none","Basil, can optionally be omitted",optionally omitted
+B,"optional_reason, heading none",To serve: basil,label
+B,"optional_reason, heading none",Garnish: 2 lemons,label
+B,"optional_reason, heading none",For the sauce: basil,(required)
+B,"optional_reason, heading To serve",basil,heading
+B,"optional_reason, heading Garnish:",basil,heading
+B,"optional_reason, heading For the sauce",basil,(required)
+B,"optional_reason, heading Toppings",basil,(required)
+B,"optional_reason, heading none",basil,(required)
+B,stored_key,1 cup  milk | a.example,"('1 cup milk', False)"
+B,stored_key,"Header, 2 waffles | boarshead.com","('Header, 2 waffles', 'boarshead.com', False)"
+B,stored_key,"Header, 2 waffles | a.example","('Header, 2 waffles', 'a.example', False)"
+U,"item_amounts, foods fresh basil / dried basil",1 tablespoon minced fresh basil or 1 teaspoon dried basil,"[('1', 'tablespoon', 'tbsp'), ('1', 'teaspoon', 'tsp')]"
+U,"item_amounts, foods chicken stock / vegetable stock",2 cups chicken or vegetable stock,none: amount stays on the line
+U,"item_amounts, foods chicken / vegetable stock",2 cups chicken or vegetable stock,none: amount stays on the line
+U,"item_amounts, foods egg / banana",1 egg and a banana,none: amount stays on the line
+U,"item_amounts, foods egg / milk",1 egg and a cup milk,"[('1', None, None), ('a', 'cup', 'cup')]"
+U,"item_amounts, foods half and half / milk",1 cup half & half or 1 cup milk,"[('1', 'cup', 'cup'), ('1', 'cup', 'cup')]"
+U,"item_amounts, foods milk / cream",* 1 cup milk or 1 cup cream,none: amount stays on the line
+U,"item_amounts, foods milk / sugar",1 cup (240 ml) milk and 2 tbsp sugar,"[('1', 'cup', 'cup'), ('2', 'tbsp', 'tbsp')]"
+U,"item_amounts, foods butter / oil",1 stick 113 gr butter or 1 cup oil,none: amount stays on the line
+U,"item_amounts, foods milk / cream",1-1/2 cups milk or 2 cups cream,"[('1-1/2', 'cups', 'cup'), ('2', 'cups', 'cup')]"
+U,"item_amounts, foods lemon zest / lemon juice","1 lemon, zested and juiced",none: amount stays on the line
+U,"item_amounts, foods rice / oil",2 cups boiled rice and 1 tbsp oil,"[('2', 'cups', 'cup'), ('1', 'tbsp', 'tbsp')]"
+U,"item_amounts, foods sugar / oil","1 cup sugar or 2 cups boiled rice, 1 tbsp oil","[('1', 'cup', 'cup'), ('2', 'cups', 'cup')]"
+U,"item_amounts, foods zest / juice",Zest and 2 tbsp juice,none: amount stays on the line
+U,"item_amounts, foods milk",1 cup milk,none: amount stays on the line
+U,"item_amounts, foods milk / ",1 cup milk and 1 cup cream,none: amount stays on the line
+Y,heading_overload,3 of 10,not held
+Y,heading_overload,4 of 10,held
+Y,heading_overload,1 of 1,held
+Y,heading_overload,0 of 0,not held
+M5,two_foods,sugar or sugar syrup,sugar + sugar syrup
+M5,two_foods,milk or milk,(refused)
+M5,two_foods,half-and-half or heavy cream,half-and-half + heavy cream
+M5,two_foods,corn or peanut oil,corn oil + peanut oil
+M5,two_foods,chicken or vegetable stock,chicken stock + vegetable stock
+M5,two_foods,garlic and onion powder,(refused)
+M5,two_foods,butter or olive oil,butter oil + olive oil
+M5,two_foods,cranberry or raspberry gelatin,cranberry gelatin + raspberry gelatin
+M5,two_foods,vanilla bean paste or extract,vanilla bean paste + vanilla bean extract
+M5,two_foods,cream or milk,cream + milk
+M5,two_foods,milk or zzqfood,(refused)
+M5,two_foods,zzqfood or olive oil,(refused)
+M5,two_foods,salt and black pepper,salt + black pepper
+M11,foods_on_line,salt and pepper and sugar,salt + pepper [and]
+M11,foods_on_line,"2 cups pasta, chicken or beef stock",pasta stock + chicken stock + beef stock [or]
+M11,foods_on_line,1 cup sugar and 2 tbsp butter or oil,(nothing)
+M11,foods_on_line,"1 lemon, zest and juice",lemon zest + lemon juice [and]
+M11,foods_on_line,zest and juice,(nothing)
+M11,foods_on_line,1 cup butter and/or oil,butter + oil [or]
+M11,foods_on_line,"1 cup chickpeas, rinsed and drained",chickpea [one food]
+M11,foods_on_line,2 tbsp cornstarch mixed with water,cornstarch [one food]
+M11,foods_on_line,1 cup milk or other liquid,milk [one food]
+M11,foods_on_line,Garlic (minced) 4 Clove,garlic [one food]
+M1,brand_whole_food,Olive oil,Olive oil
+M1,brand_whole_food,olive oil,no
+M1,brand_whole_food,Red Wine,Red Wine
+M1,brand_whole_food,2 cups Stock,no
+M1,brand_whole_food,1 cup Heinz tomato soup,Heinz tomato soup
+M1,brand_whole_food,1 cup zzq Mix of the day and more,zzq Mix of the day and more
+M1,brand_whole_food,Tyson® chicken,Tyson® chicken
+M1,brand_whole_food,Rice,no
+W,"check_line and check_line_v14, one change",quantity '',empty string value
+W,"check_line and check_line_v14, one change",line_state 'done',line_state not one of approved/unknown/reject/pending
+W,"check_line and check_line_v14, one change",key prep added,line key set differs from JSON SSOT §2; removed key present
+W,"check_line and check_line_v14, one change",unit_standard 'x',JSON unit_standard differs from helper_lists.unit_standard of the printed unit
+W,"check_line and check_line_v14, one change",qualifier `unsalted` not in the food,"salt word in qualifiers that food does not contain, not part of the master"
+W,"dry_run, one master file with another hash","summary.csv, rows that are not 0",master files changed since capture or leftover = 1
