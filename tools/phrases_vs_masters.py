@@ -3,7 +3,7 @@
 Lines: every ingredient line of the English recipes in state/phase5.db whose address is in
 docs/results/sample-24000-addresses.txt. Each line is read with recipes.loader.read_line, as the loader reads it.
 Masters only: the known phrases, app_foods and approved_foods are the master foods
-(phase5.ingredient_json_write_v4.master_foods); changed in memory only, no file is written but OUT.
+(recipes.ingredient_json_write.master_foods); changed in memory only, no file is written but OUT.
 
     venv/bin/python tools/phrases_vs_masters.py read today|masters PART PARTS WORK     (one part; read-only)
     venv/bin/python tools/phrases_vs_masters.py compare PARTS WORK
@@ -37,7 +37,7 @@ def read(mode, part, parts, work):
     from recipes import loader as LD
     known = L.load_phrases()
     if mode == "masters":
-        from phase5.ingredient_json_write_v4 import master_foods
+        from recipes.ingredient_json_write import master_foods
         known = dict(master_foods())
         foods = frozenset(known)
         for m in (L, IL):

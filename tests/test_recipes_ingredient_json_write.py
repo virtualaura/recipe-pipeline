@@ -1,5 +1,6 @@
 """Tests for recipes/ingredient_json_write.py on temporary run folders and temporary databases: every check of the earlier
-test, phase5/test_ingredient_json_write_v15.py. W13v13, W7 and W4 are earlier writers, kept here to compare with.
+test, phase5/test_ingredient_json_write_v15.py. The values the
+earlier writers v4, v7 and v13 gave are in tests/fixtures/ingredient_json_write_values.json (read on 28 December 2026).
 
     venv/bin/python -m pytest -q tests/test_recipes_ingredient_json_write.py
 """
@@ -7,12 +8,12 @@ import csv, json, os, sqlite3
 
 import pytest
 
-from phase5 import ingredient_json_write_v4 as W4
-from phase5 import ingredient_json_write_v7 as W7
-from phase5 import ingredient_json_write_v13 as W13v13
 from recipes import ingredient_json_write as W13      # v14: the v13 tests below run on writer v14
 from recipes import ingredient_json_write as W14
 from phase5.line_optional import line_optional
+
+WAS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'ingredient_json_write_values.json'),
+                     encoding='utf-8'))        # what the earlier writers gave
 
 KNOWN = {f: f for f in ('mint', 'parsley', 'salt', 'sugar')}
 
@@ -32,8 +33,7 @@ def rec(raw, optional, state, occ, domain=None, foods=None, **one):
 
 @pytest.fixture(autouse=True)
 def masters(monkeypatch):
-    monkeypatch.setattr(W4, 'master_foods', lambda: KNOWN)       # no masters folder read
-    monkeypatch.setattr(W14, 'master_foods', lambda folder=None: KNOWN)
+    monkeypatch.setattr(W14, 'master_foods', lambda folder=None: KNOWN)      # no masters folder read
     monkeypatch.setattr(W14, 'capture_map', lambda folder=None: {})          # v14 label checks: no master rows
     monkeypatch.setattr(W14, 'masters_rows_differ', lambda run, folder=None: [])   # v14: tested apart below
 
@@ -76,27 +76,21 @@ def test_json_optional_is_line_optional(raw, group, flag):
     assert line['optional'] is line_optional(raw, group)
 
 
-def test_json_optional_not_called(monkeypatch):
-    monkeypatch.setattr(W4, 'json_optional', lambda *_: (_ for _ in ()).throw(AssertionError('json_optional called')))
-    W13.build_line({'raw': 'salt', 'group': None, 'optional': True}, rec('salt', False, 'approved', 1))
+def test_stored_optional_not_used():
+    """The stored flag is not read (writer v4 json_optional read it): the capture record decides."""
+    line = W13.build_line({'raw': 'salt', 'group': None, 'optional': True}, rec('salt', False, 'approved', 1))
+    assert line['optional'] is False and not hasattr(W13, 'json_optional')
 
 
-def test_v4_json_optional_still_imports():
-    from phase5.ingredient_json_write_v4 import json_optional
-    assert json_optional({'raw': 'salt', 'optional': True}) is True        # v4 behaviour unchanged
-
-
-def test_build_line_same_as_v4_apart_from_optional():
-    for raw, group, cap in (('2 cups sugar', None, rec('sugar', False, 'approved', 1)),
-                            ('mint and zzq', 'To serve', rec('mint and zzq', True, 'approved', 1,
-                                                             foods=[item('mint', 'mint', 'HERBS'), item('zzq')])),
-                            ('Header, Toppings', None, rec('Header, Toppings', False, 'approved', 1, no_food_reason='heading'))):
-        stored = {'raw': raw, 'group': group, 'optional': True}
-        a = W13.build_line(stored, cap)
-        b = W13v13.build_line(stored, cap)                     # v14: compared with writer v13 (v13 compared with v4 + v7)
-        assert tuple(a) == W4.LINE_KEYS and a.pop('optional') is line_optional(raw, group)
-        b.pop('optional')
-        assert a == b
+def test_build_line_same_as_v13_apart_from_optional():
+    for n, (raw, group, cap) in enumerate((
+            ('2 cups sugar', None, rec('sugar', False, 'approved', 1)),
+            ('mint and zzq', 'To serve', rec('mint and zzq', True, 'approved', 1,
+                                             foods=[item('mint', 'mint', 'HERBS'), item('zzq')])),
+            ('Header, Toppings', None, rec('Header, Toppings', False, 'approved', 1, no_food_reason='heading')))):
+        a = W13.build_line({'raw': raw, 'group': group, 'optional': True}, cap)
+        assert list(a) == WAS['line_keys'] and a.pop('optional') is line_optional(raw, group)
+        assert a == WAS['lines'][n]
 
 
 def test_line_state_from_record_with_same_mark(tmp_path):
@@ -255,8 +249,7 @@ def test_living_ties_classified_rows(capsys):
 
 
 def test_masters_foods_same_rows_as_v13_on_fixture(tmp_path):
-    """Spec 6.1: master foods equal on the test fixtures (v13 read them through CC__capture_body_v3_8.load_masters)."""
-    import sys
+    """Spec 6.1: master foods on the test fixtures; the values are those of writer v13."""
     from phase5 import masters_io_v15 as MIO
     m = tmp_path / 'm'; (m / 'mapped').mkdir(parents=True)
     rows = {'HERBS.csv': [('HERBS', 'Mint', 9), ('HERBS', 'mint', 3), ('HERBS', 'parsley', 5)],
@@ -266,43 +259,25 @@ def test_masters_foods_same_rows_as_v13_on_fixture(tmp_path):
         (m / f).write_text('classification,classification_2,food,recipes\n' + ''.join('%s,,%s,%d\n' % r for r in rs),
                            encoding='utf-8')
     (m / 'mapped' / 'SUGAR.csv').write_text('classification,classification_2,food,recipes\nSUGAR:WHITE,,sugar,2\n', encoding='utf-8')
-    if W4.CAPTURE not in sys.path:
-        sys.path.insert(0, W4.CAPTURE)
-    from CC__capture_body_v3_8 import load_masters as lm8
-    v13 = {}
-    for r in lm8(str(m) + '/').values():
-        cl = str(r.get('classification') or '').upper()
-        if r.get('file') in W4.NOT_FOOD_FILES or cl.startswith(('NOT FOOD', 'NON-FOOD', 'NON-INGREDIENT')):
-            continue
-        v13[W4.ws(r.get('food')).lower()] = W4.ws(r.get('food')).lower()
-    assert MIO.master_foods(str(m) + '/', W14.run_key, W14.TOK) == v13 == {'mint': 'mint', 'parsley': 'parsley',
-                                                                          'salt': 'salt', 'sugar': 'sugar'}
+    assert MIO.master_foods(str(m) + '/', W14.run_key, W14.TOK) == {'mint': 'mint', 'parsley': 'parsley', 'salt': 'salt', 'sugar': 'sugar'}
 
 
-def test_live_master_food_map_versus_writer_v4():
-    """F3: compare the v14 writer food map with writer v4 master_foods on the live masters. No name is removed here."""
-    import sys
+def test_live_master_food_map():
+    """F3: the writer food map on the live masters holds every food of the capture's rows. No name is removed."""
     from phase5 import masters_io_v15 as MIO
-    from phase5.paths_v15 import CAPTURE, MASTERS
-    v14 = set(MIO.writer_foods(MASTERS))
-    if CAPTURE not in sys.path:
-        sys.path.insert(0, CAPTURE)
-    from CC__capture_body_v3_8 import load_masters as lm8
-    v4 = set()
-    for r in lm8(MASTERS).values():
+    from phase5.paths_v15 import MASTERS
+    foods = set(MIO.writer_foods(MASTERS))
+    want = set()
+    for r in MIO.writer_capture_map(MASTERS).values():
         cl = str(r.get('classification') or '').upper()
-        if r.get('file') in W4.NOT_FOOD_FILES or cl.startswith(('NOT FOOD', 'NON-FOOD', 'NON-INGREDIENT')):
+        if r.get('file') in ('NON-INGREDIENT.csv', 'IGNORE.csv') or cl.startswith(('NOT FOOD', 'NON-FOOD', 'NON-INGREDIENT')):
             continue
-        f = W4.ws(r.get('food')).lower()
+        f = ' '.join(str(r.get('food') or '').split()).lower()
         if f:
-            v4.add(f)
-    only14 = sorted(v14 - v4)
-    only4 = sorted(v4 - v14)
-    print('master food map: v14', len(v14), 'v4', len(v4), 'only_v14', len(only14), 'only_v4', len(only4))
-    print('only_v14_sample', only14[:20])
-    print('only_v4_sample', only4[:20])
-    assert v14, 'v14 writer food map is empty'
-    assert v4, 'writer v4 food map is empty'
+            want.add(f)
+    assert foods, 'writer food map is empty'
+    print('foods', len(foods), 'not in the row map', sorted(foods - want)[:20])
+    assert want <= foods, sorted(want - foods)[:20]
 
 
 V14_LIVE = ['phase5/masters_io_v15.py', 'phase5/line_state_v15.py', 'phase5/paths_v15.py', 'recipes/ingredient_json_write.py',
@@ -373,62 +348,63 @@ def test_v14_amount_path_imports_no_old_amount_module():
 
 
 def test_count_unit_same_as_v13():
-    from phase5 import ingredient_lines_v3, ingredient_lines_v15
-    assert ingredient_lines_v15.COUNT_UNIT.pattern == ingredient_lines_v3.COUNT_UNIT.pattern
+    from phase5 import ingredient_lines_v15
+    assert ingredient_lines_v15.COUNT_UNIT.pattern == WAS['patterns']['COUNT_UNIT']
 
 
 def test_setup_state_same_as_v13(monkeypatch):
-    """Spec 6.1: every value writer v13 sets at run time equals the value the v14 copies read themselves (live helper
-    files and masters). Three values bound to the code UNITS list in v13 read the UNITS.csv pattern in v14 (fix round
-    12 Dec); the readings that change on a 5,000-line sample are in amount-v14-sample-diff.csv."""
+    """Spec 6.1: every value writer v13 set at run time equals the value the modules read themselves (live helper files and
+    masters). The unit pattern comes from UNITS.csv."""
     monkeypatch.undo()
-    W13v13.setup()
-    from phase5 import (lines_v3 as L3, ingredient_lines_v4 as IL4, quantities as Q, phrase_scan_v3 as P3,
-                        rule_score_v4 as R4, word_sets_v4 as WS4, lines_v4 as L4)
+    import hashlib, inspect
     from phase5 import (lines_v15 as L, ingredient_lines_v15 as IL, quantities_v15 as Q14, phrase_scan_v15 as P,
                         rule_score_v15 as R, word_sets_v15 as WS)
-    from phase5 import helper_lists as HL
+    from phase5 import helper_lists as HL, masters_io_v15 as MIO
     W14.setup()
-    assert (L.UNITS, IL.UNITS, L.LINE.pattern) == (L3.UNITS, IL4.UNITS, L3.LINE.pattern)
-    assert (IL.PLUS_MID.pattern, IL.UNIT_WORD.pattern) == (IL4.PLUS_MID.pattern, IL4.UNIT_WORD.pattern)
-    import inspect
-    assert inspect.getsource(L.split) == inspect.getsource(L4.split)                   # split of lines_v4
-    assert (IL.KEEP_IN_FOOD, IL.KEEP_IN_FOOD_PHRASES) == (IL4.KEEP_IN_FOOD, IL4.KEEP_IN_FOOD_PHRASES)
-    assert Q14.WORDS == Q.WORDS
-    assert set(L.app_foods()) == set(L3.app_foods()) and set(IL.approved_foods()) == set(IL4.approved_foods())
-    # Spec 6.1: v13 setup holds these; v14 must hold them too (same object on a second call).
-    assert L3.app_foods() is L3.app_foods() and IL4.approved_foods() is IL4.app_foods()
-    assert P3.index() is P3.index()
+    pat = HL.amount_reader_pattern()
+    was = {k: v.replace('{UNITS}', pat) for k, v in WAS['patterns'].items()}
+    assert (L.UNITS, IL.UNITS, L.LINE.pattern) == (pat, pat, was['LINE'])
+    assert (IL.PLUS_MID.pattern, IL.UNIT_WORD.pattern) == (was['PLUS_MID'], was['UNIT_WORD'])
+    assert hashlib.sha256(inspect.getsource(L.split).encode()).hexdigest() == WAS['split_source_sha256']   # split of lines_v4
+    q = HL.qualifiers()
+    assert (IL.KEEP_IN_FOOD, IL.KEEP_IN_FOOD_PHRASES) == (set(q.stays_tokens), {' '.join(p) for p in q.stays_phrases})
+    assert Q14.WORDS == WAS['number_words']
+    assert set(L.app_foods()) == set(IL.approved_foods()) == set(MIO.writer_foods())
+    # Spec 6.1: the same object on a second call.
     assert L.app_foods() is L.app_foods() and IL.approved_foods() is L.app_foods()
     assert P.index() is P.index()
-    from phase5 import masters_io_v15 as MIO
     assert MIO.writer_foods() is MIO.writer_foods()
     assert MIO.writer_capture_map() is MIO.writer_capture_map()
     assert HL.units() is HL.units()
-    assert P.index() == P3.index()
-    assert IL.NOT_FOOD == set() and IL4.NOT_FOOD != set()
-    assert IL.COUNT_UNIT.pattern == IL4.COUNT_UNIT.pattern
+    assert IL.NOT_FOOD == set()
+    assert IL.COUNT_UNIT.pattern == was['COUNT_UNIT']
     with pytest.raises(RuntimeError):
         L.load_phrases()
-    pat = HL.amount_reader_pattern()
     assert (R.UNITS, WS.UNIT.pattern) == (pat, r"^(?:%s)\.?$" % pat)                  # v13: the code list
-    assert (R4.UNITS, WS4.UNIT.pattern) != (R.UNITS, WS.UNIT.pattern)
+
+
+def test_phrase_index_same_as_v13_on_fixture(monkeypatch):
+    """The food index of the phrase scan, built from six foods and two non-food words; the values are those of writer v13."""
+    from phase5 import masters_io_v15 as MIO, phrase_scan_v15 as P
+    foods = ('mint', 'olive oil', 'red bell pepper', 'sea salt', 'salt', '2% milk')
+    monkeypatch.setattr(MIO, 'writer_foods', lambda folder=None: {f: f for f in foods})
+    monkeypatch.setattr(MIO, 'writer_capture_map', lambda folder=None: {
+        w: {'file': 'NON-INGREDIENT.csv', 'food': w} for w in ('water', 'fresh', 'to serve')})
+    by_len, longest, drop = P.index.__wrapped__()
+    assert [{str(k): v for k, v in by_len.items()}, longest, sorted(drop)] == WAS['index']
 
 
 @pytest.mark.parametrize('raw,q,u,food', [('2 kaffir lime leaves', '2', None, 'kaffir lime leaves'),
                                           ('2 garlic cloves', '2', 'cloves', 'garlic'),
                                           ('1 cinnamon stick', '1', None, 'cinnamon stick')])
 def test_amounts_unchanged_v13_v14(monkeypatch, raw, q, u, food):
-    """Spec 6.1 amounts: the writer v14 line equals the writer v13 line (both readings kept, spec 4.3)."""
+    """Spec 6.1 amounts: the line equals the writer v13 line (both readings kept, spec 4.3)."""
     monkeypatch.undo()
-    W13v13.setup()
     c = rec(raw, False, 'approved', 1); c.update(food=food, phrase=food, master_food=food)
     stored = {'raw': raw, 'group': None, 'quantity': q, 'unit': u}
-    a = W13v13.build_line(stored, c, W13v13.W4.AmountReader()(None, raw, None))
     W14.setup()
     b = W14.build_line(stored, c, W14.AmountReader()(None, raw, None))
-    assert a == b
-    print(raw, '->', b['quantity'], b['unit'], b['unit_standard'], b['food'])
+    assert b == next(a for a in WAS['amounts'] if a['raw'] == raw)
 
 
 def test_app_foods_returns_one_frozenset():
@@ -450,42 +426,22 @@ def test_app_foods_returns_one_frozenset():
     assert restored == frozenset(MIO.writer_foods()) and restored is L.app_foods()
 
 
-def test_amount_reader_time_v13_v14(monkeypatch, capsys):
-    """Time uncached AmountReader calls on writer v13 and writer v14. Prints seconds. Does not fail on a ratio.
+def test_amount_reader_time(monkeypatch, capsys):
+    """Time uncached AmountReader calls. Prints seconds. Does not fail on a time.
     First 160 lines can include one-time scan setup. The second 160 are the steady cost."""
     import time
     monkeypatch.undo()
     raws = ['%d cups flour %d' % (n, n) for n in range(80)] + ['salt %d' % n for n in range(80)]
-    ones = ['parsleyx%d' % n for n in range(80)]
-    W13v13.setup()
-    r13 = W13v13.W4.AmountReader()
-    t0 = time.perf_counter()
-    for raw in raws:
-        r13(None, raw, None)
-    t13 = time.perf_counter() - t0
     W14.setup()
-    r14 = W14.AmountReader()
-    t0 = time.perf_counter()
-    for raw in raws:
-        r14(None, raw, None)
-    t14 = time.perf_counter() - t0
-    t0 = time.perf_counter()
-    for raw in raws:
-        r14(None, raw + ' again', None)
-    t14b = time.perf_counter() - t0
-    t0 = time.perf_counter()
-    for raw in ones:
-        r13(None, raw, None)
-    t13one = time.perf_counter() - t0
-    t0 = time.perf_counter()
-    for raw in ones:
-        r14(None, raw, None)
-    t14one = time.perf_counter() - t0
+    reader, took = W14.AmountReader(), []
+    for lines in (raws, [r + ' again' for r in raws], ['parsleyx%d' % n for n in range(80)]):
+        t0 = time.perf_counter()
+        for raw in lines:
+            reader(None, raw, None)
+        took.append(time.perf_counter() - t0)
     with capsys.disabled():
-        print('amount reader 160 uncached: v13 first %.3fs v14 first %.3fs v14 second %.3fs' % (t13, t14, t14b),
-              flush=True)
-        print('amount reader 80 one-word: v13 %.3fs v14 %.3fs' % (t13one, t14one), flush=True)
-    assert t13 > 0 and t14 > 0 and t14b > 0
+        print('amount reader 160 uncached: first %.3fs second %.3fs; 80 one-word: %.3fs' % tuple(took), flush=True)
+    assert min(took) > 0
 
 
 def test_std_unit_has_no_fallback():
@@ -501,9 +457,9 @@ def test_std_unit_has_no_fallback():
 def test_lists_read_from_connectors_equal_code():
     """Spec 4.4.1 (fix round 12 Dec): lists v14 reads from CONNECTORS.csv equal the code lists they replace (words read
     == words in code; the patterns by their text). Mapping: ingredient-cleanup/CC-shared-cleanup-v14/code-lists-map-v14.csv."""
-    from phase5 import ingredient_lines_v4 as IL4, ingredient_lines_v15 as IL14
+    from phase5 import ingredient_lines_v15 as IL14
     for n in ('PLUS_TAIL', 'LIST', 'LIST_SEP'):
-        assert getattr(IL14, n).pattern == getattr(IL4, n).pattern and getattr(IL14, n).flags == getattr(IL4, n).flags, n
+        assert (getattr(IL14, n).pattern, getattr(IL14, n).flags) == (WAS['patterns'][n], WAS['flags'][n]), n
     from recipes import capture as C14
     assert C14.LEAD_T26 == {'your', 'use', 'using', 'my', 'our'}             # CC__capture_body_v3_12.py:469
 
