@@ -370,6 +370,7 @@ venv/bin/python tools/flow_map_run.py examples
    - `venv/bin/python tools/flow_map_commas.py` reads one real line for each way the capture treats a comma, and writes `docs/flow-map/comma-cases.csv`. Reads only.
    - `venv/bin/python tools/template_jsonld_use.py` counts the site templates that take a field from JSON-LD, and writes `docs/flow-map/template-jsonld-use.csv`. Reads only.
    - `venv/bin/python tools/comma_tails.py` lists the text after the first comma of every English ingredient line, one row per different text, with and/or lines included (PO 28 December). It reads `state/phase5.db` and writes `docs/results/comma-tails.csv`, `comma-tails-starts.csv` (both on disk only) and `comma-tails-totals.csv`.
+   - `venv/bin/python tools/since_move.py` counts what differs between the databases of `recipe-global-database` and this repository since the copy of 21 December, and writes `docs/results/since-move-counts.csv`. Reads only.
 8. Run the checks:
 
 ```
