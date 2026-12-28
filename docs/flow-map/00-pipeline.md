@@ -20,7 +20,7 @@ flowchart TD
     T --> TA["03-templates.md (28DEC)<br/>Templates apply: the fields of every page are read (pipeline/templates_cmd.py (13DEC))"]
     TA --> TX["Stops: page marked not pushable, with a reason"]:::stop
     TA --> P(["/reports/phase4/cc-templates/category-report-19oct/pushable-pages.csv and the template results database /state/cc-templates.db"])
-    P --> L["04-load.md (28DEC)<br/>Load: recipe fields and printed lines, first amount reading, language (recipes/loader.py)"]
+    P --> L["04-load.md (28DEC)<br/>Load: recipe fields and printed lines, first amount reading, language (recipes/loader.py (28DEC))"]
     L --> LX["Stops: address skipped, with a reason, in load_skip"]:::stop
     L --> LE{"04-load.md (28DEC)<br/>Is the recipe labelled English?"}
     LE -->|no| M
@@ -29,9 +29,9 @@ flowchart TD
     LO --> W["07-line-writer.md (28DEC)<br/>Line writer: amount read again, one record per line (ingredient_json_write_v15.py (19DEC))"]
     W --> WX["Run stops: a check of the line records failed, nothing is stored"]:::stop
     W --> F["08-raw-flag.md (28DEC)<br/>Raw flag: is the dish raw (pipeline/raw_flag.py (21DEC))"]
-    F --> M["00-pipeline.md (28DEC), merge rules<br/>Merge: new and changed recipes are stored in one go (pipeline/records.py (26DEC))"]
+    F --> M["00-pipeline.md (28DEC), merge rules<br/>Merge: new and changed recipes are stored in one go (pipeline/records.py (28DEC))"]
     M --> DB(["state/phase5.db"])
-    DB --> RV["09-review-files.md (28DEC)<br/>Review files: foods and lines for the PO to decide (pipeline/records.py (26DEC), with --review-files)"]
+    DB --> RV["09-review-files.md (28DEC)<br/>Review files: foods and lines for the PO to decide (pipeline/records.py (28DEC), with --review-files)"]
     RV --> MA(["input/masters/not-main/: TIES, TO-CLASSIFY, LEFTOVERS, UNCLEAR, HEADINGS"])
     DB --> U["10-push.md (28DEC)<br/>Push: ready recipes are sent (phase5/push_supabase.py (19DEC))"]
     U --> UX["Held: recipe stays local, with a reason"]:::stop
@@ -96,9 +96,9 @@ Helper functions used by several steps are in `docs/flow-map/12-shared-helpers.m
 ## Where a recipe can stop after the templates
 
 - **Not pushable**: the template step gave the page a fail reason.
-- **Skipped by the loader**, with the reason in the table `load_skip`: site or address on the rejected list; not pushable; the address was not fetched in the last address check; the address leads to another one; the address was left out when spellings were compared; another spelling of the address is already loaded; no template result for the page; address not read by the loader. `recipes/loader.py:read_pages:221` (26NOV), `pipeline/records.py:record_dropped:116` (26DEC)
-- **Not English**: the recipe is stored with its language, but its lines are not read for foods, it gets no raw flag, and it is held at the push. `pipeline/records.py:one_part:132` (26DEC)
-- **The whole run stops** when a check of the line records fails, or when the merge finds an address twice or a recipe without its processing row. Nothing is stored then. `pipeline/records.py:one_part:132` (26DEC), `pipeline/records.py:merge:156` (26DEC)
+- **Skipped by the loader**, with the reason in the table `load_skip`: site or address on the rejected list; not pushable; the address was not fetched in the last address check; the address leads to another one; the address was left out when spellings were compared; another spelling of the address is already loaded; no template result for the page; address not read by the loader. `recipes/loader.py:read_pages:221` (28DEC), `pipeline/records.py:record_dropped:116` (28DEC)
+- **Not English**: the recipe is stored with its language, but its lines are not read for foods, it gets no raw flag, and it is held at the push. `pipeline/records.py:one_part:132` (28DEC)
+- **The whole run stops** when a check of the line records fails, or when the merge finds an address twice or a recipe without its processing row. Nothing is stored then. `pipeline/records.py:one_part:132` (28DEC), `pipeline/records.py:merge:156` (28DEC)
 - **Held at the push** (`phase5/push_supabase.py:ready:171` (19DEC)), the first reason that applies:
   - empty ingredient list;
   - name, a printed line or a food empty once non-Latin letters are removed;
@@ -114,14 +114,14 @@ In the example run 19 of the 21 recipes were ready and 2 were held: one because 
 ### 1. A stored recipe is replaced only when a value differs
 
 - A new address is inserted. A known address is updated when at least one value other than the run's own dates differs; it keeps its id and the date it was added. Otherwise it is left as it is.
-- Code: `pipeline/records.py:merge:156` (26DEC)
+- Code: `pipeline/records.py:merge:156` (28DEC)
 - Ruling: no ruling found
 - Example: none; the example run was a dry run and merged nothing.
 
 ### 2. A language decided earlier by review is kept
 
 - When the stored recipe is labelled as another language than English, that label replaces the one the loader gave.
-- Code: `pipeline/records.py:reviewed_languages:104` (26DEC)
+- Code: `pipeline/records.py:reviewed_languages:104` (28DEC)
 - Ruling: "The language rulings kept in state/phase5.db (9 and 26 Nov)" (docstring)
 - Example: none in the example run
 - PO: we did work on language identification at the recipe level in December. Where is that work? 

@@ -1,6 +1,6 @@
 # 04 Load: from the page's fields to a first recipe record
 
-The template results of one page go in. A recipe record comes out, with its printed ingredient lines, a first reading of the amount on each line, and the language. `python -m pipeline records` starts it as `recipes/loader.py` (26NOV).
+The template results of one page go in. A recipe record comes out, with its printed ingredient lines, a first reading of the amount on each line, and the language. `python -m pipeline records` starts it as `recipes/loader.py` (28DEC).
 
 The printed line is stored as `raw` and is never changed. The loader also guesses the food while it looks for the amount; that guess is dropped, only the amount and unit are kept. The food is read later, in the capture.
 
@@ -12,7 +12,7 @@ Green cylinders show where the data is stored; a dotted line leads from a step t
 
 ```mermaid
 flowchart TD
-    A(["One page: fields and printed lines"]) --> B{"Is the page to be loaded? (read_pages, recipes/loader.py)"}
+    A(["One page: fields and printed lines"]) --> B{"Is the page to be loaded? (read_pages, recipes/loader.py (28DEC))"}
     B -->|no| X["Skipped, with a reason"]
     B -->|yes| C["Next printed line"]
     C --> D{"Does it look like a heading? (is_heading, line_heading.py (06DEC))"}
@@ -24,7 +24,7 @@ flowchart TD
     H --> I{"More lines?"}
     I -->|yes| C
     I -->|no| J["Language decided from name, lines and method (label_for, recipe_language.py (25NOV))"]
-    J --> O["Name, author, servings, times, image, category and date copied (read_pages, recipes/loader.py)"]
+    J --> O["Name, author, servings, times, image, category and date copied (read_pages, recipes/loader.py (28DEC))"]
     O --> K(["Recipe record with raw lines, amounts, language and the other fields"])
     A -. "read from" .-> Q1[("state/cc-templates.db, table field")]:::db
     X -.-> Q2[("load/recipes.db, table load_skip")]:::db
@@ -113,7 +113,7 @@ flowchart TD
 ### 1. A page that must not be loaded is skipped with a reason
 
 - In this order: the site or address is on the rejected list; the page is not pushable; the last address check did not fetch it; the address leads to a different address; the address was left out when spellings were compared; another spelling is already loaded; the page has no template result.
-- Code: `recipes/loader.py:read_pages:221` (26NOV)
+- Code: `recipes/loader.py:read_pages:221` (28DEC)
 - Ruling: PO 5-NOV for the rejected list; P5-R40, P5-R42 and P5-R36 for the address rules. Part B `no-redirected-urls` and `out-of-scope-domains`, matched by reading, not named in the code
 - Example: read from the code, not traced
 
@@ -224,7 +224,7 @@ flowchart TD
 ### 16. Only the amount goes on
 
 - Of everything read, the loader passes on the printed line, its heading, the quantities, the units and the optional mark. The same text under the same heading is read once and reused.
-- Code: `recipes/loader.py:read_line:204` (26NOV)
+- Code: `recipes/loader.py:read_line:204` (28DEC)
 - Ruling: P5-R61 for the amount; amounts come from the printed line only (PO 20 Dec, #653), matched by reading, not named in the code
 - Example: `2 large eggs` → quantity `2`
 
@@ -253,7 +253,7 @@ Read from the code, not traced.
   - `recipe_category` and `meal_type`: terms of the template and of JSON-LD together, kept only when they are on the course or meal list.
 - `source_name` comes from the old database, else it is the site's address.
 - How each value was found is kept in table `recipe_processing`, column `template_fields`.
-- Code: `recipes/loader.py:read_pages:221` (26NOV)
+- Code: `recipes/loader.py:read_pages:221` (28DEC)
 - Ruling: P5-R46 (a time range takes JSON-LD); P5-R48 and P5-R49 (category and meal terms)
 - Example: none traced
 
@@ -262,7 +262,7 @@ Read from the code, not traced.
 Read from the code, not traced.
 
 - `date_published` is the day the site says it published the recipe. The first source is JSON-LD, saved when the page was registered (`state/phase4.db`, table `page`, column `ld_published`). When it is empty, the date stored for the same address in `state/legacy-join.db` is used. With neither, it stays empty. A date that is only printed on the page is not read.
-- Code: `recipes/loader.py:read_pages:221` (26NOV), `recipes/loader.py:date_only:176` (26NOV)
+- Code: `recipes/loader.py:read_pages:221` (28DEC), `recipes/loader.py:date_only:176` (28DEC)
 - Ruling: PO, 28 December: the call to the old database is not likely what is wanted, and will not be needed in any pipeline that captures new recipes.
 - Example: none traced
 

@@ -224,49 +224,49 @@ The other commands run on their own:
 - Every address marked `fetch_error`, `nxdomain`, `unreachable` or `redirect_gone` in the old databases is put on the list. When both old databases have the address, the mark of the first (`legacy-join.db`) is used.
 - Code: `pipeline/hygiene.py:plan:82` (21DEC)
 - Ruling: "PO: never fetch again", cited in `pipeline/harvest.py` (14DEC)
-- Example: `https://dead.com/a`, marked `nxdomain`, is on the list (`pipeline/tests/test_pipeline_ship4.py` (07DEC)).
+- Example: `https://dead.com/a`, marked `nxdomain`, is on the list (`pipeline/tests/test_pipeline_ship4.py` (28DEC)).
 
 ### `legacy-hygiene`: the dead sites
 
 - A site is listed when either old database gives it a state other than `live` or `responding`. An empty state also lists it.
 - Code: `pipeline/hygiene.py:plan:82` (21DEC)
 - Ruling: no ruling found
-- Example: `dead.com`, `gone.com` and `nul.com` (empty state) are listed (`pipeline/tests/test_pipeline_ship4.py` (07DEC)).
+- Example: `dead.com`, `gone.com` and `nul.com` (empty state) are listed (`pipeline/tests/test_pipeline_ship4.py` (28DEC)).
 
 ### `legacy-hygiene`: old addresses not yet held
 
 - Addresses the old database found but that are held nowhere are written to a table for review. None is added to the download.
 - Code: `pipeline/hygiene.py:plan:82` (21DEC)
 - Ruling: no ruling found
-- Example: `https://s.com/1` is listed; `https://s.com/held` is not (`pipeline/tests/test_pipeline_ship4.py` (07DEC)).
+- Example: `https://s.com/1` is listed; `https://s.com/held` is not (`pipeline/tests/test_pipeline_ship4.py` (28DEC)).
 
 ### `harvest-redirects`: moved English recipes are taken
 
 - Taken are the landing addresses of redirects marked English, with the action `re-capture at the landed address` or `landed page: new recipe candidate`. Two spellings of the same address count once.
 - Code: `pipeline/harvest.py:plan:64` (14DEC)
 - Ruling: "O5, PO 07-DEC"
-- Example: `https://new.com/r1` is taken; the French `https://new.com/fr` and the `none: recipe gone` row are not (`pipeline/tests/test_pipeline_ship4.py` (07DEC)).
+- Example: `https://new.com/r1` is taken; the French `https://new.com/fr` and the `none: recipe gone` row are not (`pipeline/tests/test_pipeline_ship4.py` (28DEC)).
 
 ### `harvest-redirects`: which landing addresses are left out
 
 - Left out, in this order: blocked or limited hosts, `cookbooks.com`, rejected sites, addresses already in the recipes, the page table or the download database, the never-fetch list, addresses with no standard form, and repeats.
 - Code: `pipeline/harvest.py:plan:64` (14DEC)
 - Ruling: never-fetch list, "PO: never fetch again"; limited hosts, PO 11-DEC-2026. For the others: no ruling found
-- Example: `https://cookbooks.com/z` and `https://bad.com/z` (a rejected site) are left out (`pipeline/tests/test_pipeline_ship4.py` (07DEC)).
+- Example: `https://cookbooks.com/z` and `https://bad.com/z` (a rejected site) are left out (`pipeline/tests/test_pipeline_ship4.py` (28DEC)).
 
 ### `harvest-redirects`: a redirect with no action is only listed
 
 - A redirect that the old database knows but the redirect table does not is printed as `unclassified` and never added.
 - Code: `pipeline/harvest.py:unclassified:55` (14DEC)
 - Ruling: no ruling found
-- Example: `https://old.com/r9` to `https://new.com/r9` (`pipeline/tests/test_pipeline_ship4.py` (07DEC)).
+- Example: `https://old.com/r9` to `https://new.com/r9` (`pipeline/tests/test_pipeline_ship4.py` (28DEC)).
 
 ### `harvest-redirects`: a waiting site is activated
 
 - `--apply` adds the addresses as `pending`. An existing site in state `queued` becomes `crawling`; other states are kept. A new site is added as `queued`. Without the never-fetch list, `--apply` refuses.
 - Code: `pipeline/harvest.py:apply:130` (14DEC)
 - Ruling: PO 07-DEC, #598: "these are all active, live recipes that we need to capture"
-- Example: `new.com` goes from `queued` to `crawling`; `fresh.com` is added as `queued` (`pipeline/tests/test_pipeline_ship4.py` (07DEC)).
+- Example: `new.com` goes from `queued` to `crawling`; `fresh.com` is added as `queued` (`pipeline/tests/test_pipeline_ship4.py` (28DEC)).
 
 ### `drop-tld`: six name patterns leave a site out
 

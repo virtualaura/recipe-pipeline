@@ -62,7 +62,7 @@ flowchart TD
 ### The lists hold this run only
 
 - The lists are made from the lines of the current run. A food that is not in this run leaves the lists. They are written only with `--review-files`, and not in a dry run.
-- Code: `pipeline/records.py:review_files:202` (26DEC), `pipeline/records.py:cmd:221` (26DEC)
+- Code: `pipeline/records.py:review_files:202` (28DEC), `pipeline/records.py:cmd:221` (28DEC)
 - Ruling: no ruling found
 - Example: none yet
 
