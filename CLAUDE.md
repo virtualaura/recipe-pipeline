@@ -8,7 +8,7 @@ The global rules in `~/.claude/CLAUDE.md` apply: no anthropomorphism, use passiv
 
 - The recipe pipeline, copied on 21 December 2026 from `recipe-global-database` (v0). All pipeline code changes are made here.
 - `/Users/laura/GitHub-mini2025/recipe-global-database` is frozen. It is read for history and rulings; no code is changed there.
-- Current work: v0.1, as specified in `/Users/laura/GitHub-mini2025/recipe-global-database/Claude-PIPELINE-OPTIONS-REVIEW-v3-21DEC2026.md`, section 14. v1 follows, in the order of section 13.
+- Current work: v0.1, in the build file `/Users/laura/GitHub-mini2025/recipe-pipeline/CC-PIPELINE-BUILD-28DEC2026.md`, section 14. v1 follows, in the order of section 13.
 - Backlog: the GitHub project on `virtualaura/recipe-global-database`, label `backlog`.
   - Tool: `python3 -I tools/backlog_sync.py`, run from `recipe-global-database`. Guide: `backlog-issues/CC-backlog-AGENT-GUIDE-v2-05DEC2026.md` there.
   - Every point that is not done in the session gets an item before the turn ends: deferred work, defects found, unanswered questions. Chat cites `#number`.
