@@ -33,8 +33,7 @@ def read_jsonl(path):
 
 def masters_lookup(folder):
     """-> (key function, {key: row} of the masters, {key: not-main file name})."""
-    sys.path.insert(0, os.path.join(ROOT, 'ingredient-cleanup', 'capture-v3'))
-    import CC__capture_body_v3_14a as cap                                        # the v14a capture key and tokens
+    from recipes import capture as cap                                           # the key and tokens of the capture
     rows, _ = MIO.load_masters(folder, cap.run_key, cap.TOK, cap.T30_KEYS)
     k = lambda s: cap.run_key(cap.TOK.findall(s or ''))
     nm = {}
