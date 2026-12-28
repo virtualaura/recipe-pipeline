@@ -385,7 +385,7 @@ venv/bin/python tools/date_stamp_doc.py --refs docs/flow-map/*.md
 
 Commit: "v0.1 phase 0a: pipeline flow map". PO validation: the maps and examples. A mark on an effect or an order becomes a v1 backlog item. v0.1 still ships today's behaviour.
 
-### Phase 1: baseline
+### ✅ Phase 1: baseline
 
 - Go: run go, phase 1. Before the start: `df -h`, and a clean code tree for `pipeline/`, `phase*/`, `crawl/`, `fetch/`, `common/` and the capture and raw-flag folders.
 - Interpreters: as in 5.2.
@@ -420,6 +420,16 @@ venv/bin/python -c "import sqlite3; c=sqlite3.connect('file:work/v0.1-baseline/p
    - reached but never opened: marked, not deleted on that ground;
    - answered from the trace: whether the seven files of the v4 set, `phase5/line_optional.py` (11DEC), the two lexicon files and each local-model file are opened, and whether the three patch functions of `phase5/helper_lists.py` (12DEC) are called.
 10. Record commit, counts, interpreters, run times and `du -sh` of each work folder in `docs/results/v0.1-baseline-run.csv`. If the size of about 20 kept check folders does not fit on the disk, the PO is asked before phase 2, because `work/` is not cleared before acceptance.
+
+**Result, 28 December.** Counts: `docs/results/v0.1-baseline-run.csv`.
+
+- Sample, template sample and download-check sample: 0 differences with and without the trace (`docs/results/v0.1-baseline-trace-check*.csv`).
+- Full check with v0: 912,691 recipes compared, 5 differ from the stored ones (`docs/results/v0.1-full-check-v0-differences.csv`, `-totals.csv`). Every v0.1 full check must give the same 5.
+- Commands: `venv/bin/python tools/command_traces.py`. 10 of 11 ran; `legacy-hygiene` stops on a missing table (#673). Result: `docs/results/v0.1-command-traces.csv`.
+- Tests: 1,420 passed, 9 skipped. The template group is started without `--import-mode=importlib`, as in `tools/run_tests.sh`; with it, three test files cannot be loaded.
+- Files: `venv/bin/python tools/trace_vs_inventory.py` compares the opened files with the inventory (`docs/results/v0.1-trace-vs-inventory.csv`).
+  - No pipeline step opened the seven v4 files, `phase5/line_optional.py`, the two lexicon files, or the local-model files `gold_exam.py`, `gold_set.py`, `qwen_examples.py`, `qwen_tools.py` and `sites_run.py`.
+  - Commands that were not run (download, push, template learning, a live refresh) are not in the trace; their files are marked as not opened by a step.
 
 Commit: "v0.1 phase 1: baseline". PO validation: the v0 full-check differences, if any, and the sample review-list copies.
 
