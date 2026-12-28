@@ -136,4 +136,4 @@ Read from the code, not traced.
 ## Files read and written
 
 - Read: `load/recipes.db`; the saved pages in `mirror/`, through `state/phase4.db`; `IS-RAW-WORDS.csv` (18DEC), `IS-RAW-CUP-WEIGHTS.csv` (17DEC), `IS-RAW-FOOD-CODES.csv` (18DEC) and `IS-RAW-TITLE-CODES.csv` (18DEC) in `input/masters/helper-files/`.
-- Written: `is_raw` in `load/recipes.db`; `v4-scope.jsonl`, `v4-methods.jsonl` and `v4-score.csv` in the work folder `raw/`.
+- Written: `is_raw` in `load/recipes.db`; `scope.jsonl`, `methods.jsonl` and `score.csv` in the work folder `raw/`.
