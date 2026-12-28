@@ -48,9 +48,9 @@ JSON-LD is a second copy of the recipe in the page's code. It is not trusted ove
     - 22,676 had a page with almost no text, so nothing could be compared.
   - theguardian.com had garbled JSON-LD: "markup is not trusted over page text".
 - **Ingredient lines today**: read from the printed page by the template. JSON-LD is used only when no line was found and the template allows it. One template does, nytimes.com.
-- **Other fields today**: 187 of 4,708 templates may take a value from JSON-LD, 115 of them as first place. Mostly cook time (118), cuisine and category (64 each), preparation time (43) and total time (39). Script: `tools/template_jsonld_use.py`; list: `docs/flow-map/template-jsonld-use.csv`.
+- **Other fields today**: 187 of 4,708 templates may take a value from JSON-LD, 115 of them as first place. Mostly cook time (118), cuisine and category (64 each), preparation time (43) and total time (39). Script: `tools/template_jsonld_use.py` (28DEC); list: `docs/flow-map/template-jsonld-use.csv` (28DEC).
 - **As a check today**: a list equal to the JSON-LD list passes the shape test; a JSON-LD author, servings, time or image that the template missed fails the field. Agreement is not needed to pass.
-- **In the load**: the publication date, a printed time range, and extra category terms come from JSON-LD (`docs/flow-map/04-load.md` (27DEC)).
+- **In the load**: the publication date, a printed time range, and extra category terms come from JSON-LD (`docs/flow-map/04-load.md` (28DEC)).
 
 ## Fields read by the template
 
@@ -61,7 +61,7 @@ Templates apply reads these fields, next to the ingredient lines. Each is one ro
 - Servings.
 - Preparation, cooking, additional and total time.
 - Category, cuisine, meal type.
-- Method text, only for the checks. The raw or cooked mark found there is recorded; the raw flag of the recipe is set later (`docs/flow-map/08-raw-flag.md` (27DEC)).
+- Method text, only for the checks. The raw or cooked mark found there is recorded; the raw flag of the recipe is set later (`docs/flow-map/08-raw-flag.md` (28DEC)).
 - **Not read by any template: the publication date.**
 - The ingredient lines are one row, field `ingredients`: a list with, per line, `text` (the printed line), `group` (its heading) and, for lines from JSON-LD, `source`.
 

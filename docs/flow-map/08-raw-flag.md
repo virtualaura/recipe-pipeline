@@ -131,7 +131,7 @@ Read from the code, not traced.
 
 ## Points to check
 
-- **A missing amount weighs 0.** The lines from kellerfamilyfavorites.com that lost their amount (see `docs/flow-map/04-load.md` (27DEC)) count as 0 cups here: the chicken in `2 to 3 pounds chicken pieces` weighs nothing in this step.
+- **A missing amount weighs 0.** The lines from kellerfamilyfavorites.com that lost their amount (see `docs/flow-map/04-load.md` (28DEC)) count as 0 cups here: the chicken in `2 to 3 pounds chicken pieces` weighs nothing in this step.
 
 ## Files read and written
 

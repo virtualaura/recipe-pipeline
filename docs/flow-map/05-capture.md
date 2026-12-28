@@ -199,7 +199,7 @@ flowchart TD
 
 ### Comma
 
-Every line below was read by the loader and the capture with `tools/flow_map_commas.py`; all results are in `docs/flow-map/comma-cases.csv`. The tests run in this order.
+Every line below was read by the loader and the capture with `tools/flow_map_commas.py` (28DEC); all results are in `docs/flow-map/comma-cases.csv` (28DEC). The tests run in this order.
 
 ```mermaid
 flowchart TD
@@ -369,7 +369,7 @@ flowchart TD
 - A unit behind the food is removed. The check joins two neighbouring words, so that `tea spoon` is found. A comma counts as nothing, so `clove` followed by a comma is found too, and both are removed together. The text can then no longer be cut at that comma.
 - Code: `ingredient-cleanup/capture-v3/CC__capture_body_v3_15.py:drop_after_food_unit:989` (15DEC)
 - Ruling: no ruling found for the comma; PO 19 Nov for units in two words
-- Example: `2 celery stalks, finely chopped` with an empty unit → master food `celery` instead of `celery stalks`. With the unit read by the load it stays `celery stalks` (`docs/flow-map/comma-cases.csv`)
+- Example: `2 celery stalks, finely chopped` with an empty unit → master food `celery` instead of `celery stalks`. With the unit read by the load it stays `celery stalks` (`docs/flow-map/comma-cases.csv` (28DEC))
 
 ### 14. Two amounts with two foods and no and/or: unclear
 

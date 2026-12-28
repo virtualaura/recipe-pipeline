@@ -171,7 +171,7 @@ flowchart TD
 - On an "or" line the text left of "or" is one part and the text right of it another. When the parts are no foods, the first reading gives no amount.
 - Code: `phase5/lines.py:split:181` (25NOV)
 - Ruling: no ruling found
-- Example: `"1 can or carton of tomato sauce"` → parts `"1 can` and `carton of tomato sauce"`, no quantity. The line writer later reads `1` and `can` from the same line without its quotation marks (`docs/flow-map/07-line-writer.md` (27DEC))
+- Example: `"1 can or carton of tomato sauce"` → parts `"1 can` and `carton of tomato sauce"`, no quantity. The line writer later reads `1` and `can` from the same line without its quotation marks (`docs/flow-map/07-line-writer.md` (28DEC))
 
 ### 10. A named product is taken whole
 

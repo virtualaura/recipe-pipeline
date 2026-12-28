@@ -2,7 +2,7 @@
 
 The capture result goes in. The same lines come out; some that were unknown now have a food or are headings. Approved, pending and rejected lines are copied unchanged. It runs right after the capture (`leftover_pass_v15.py` (14DEC)).
 
-**None of the 28 example lines was unknown, so no rule of this step was traced.** The rules below are read from the code. The functions it shares with the capture are in `docs/flow-map/05-capture.md` (27DEC).
+**None of the 28 example lines was unknown, so no rule of this step was traced.** The rules below are read from the code. The functions it shares with the capture are in `docs/flow-map/05-capture.md` (28DEC).
 
 ## The whole step
 

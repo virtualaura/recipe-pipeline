@@ -122,7 +122,7 @@ flowchart TD
 
 ### 2. The amount is read again on the cleaned line
 
-- The site rule comes first, then the cleaning, which keeps the degree sign, so that `111° C` is not 111 cups. The steps of the reading are those described in `docs/flow-map/04-load.md` (27DEC).
+- The site rule comes first, then the cleaning, which keeps the degree sign, so that `111° C` is not 111 cups. The steps of the reading are those described in `docs/flow-map/04-load.md` (28DEC).
 - Code: `phase5/ingredient_json_write_v15.py:__call__:115` (19DEC), `phase5/line_rules_v15.py:apply:100` (14DEC), `phase5/line_rules_v15.py:domains:91` (14DEC), `phase5/raw_clean_v15.py:clean_raw:104` (19DEC), `phase5/ingredient_lines_v15.py:extract:817` (14DEC)
 - Ruling: PO 22 Nov for one amount reader; 19 Dec for the cleaned line
 - Example: `"1 1/2 tablespoons English Worcestershire sauce"`: the load read nothing because of the quotation mark; the writer reads `1 1/2`, `tablespoons`
