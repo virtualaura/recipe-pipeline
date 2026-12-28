@@ -1,5 +1,6 @@
 """Count what differs between the databases of recipe-global-database (old) and this repository (new) since the copy
-of 21 December 2026. Reads only. Writes docs/results/since-move-counts.csv.
+of 21 December 2026. Reads only. Writes docs/results/since-move-counts.csv, and for the pages registered only in the
+old phase4.db: since-move-pages-by-day.csv (day of download) and since-move-pages-by-site.csv.
 
 Usage: venv/bin/python tools/since_move.py
 """
@@ -41,6 +42,29 @@ def crawl():
     return out
 
 
+
+def when():
+    """Pages registered only in the old phase4.db: day of download, state in the new crawl-new.db, how found, site."""
+    c = both('phase4.db')
+    c.execute(f"attach 'file:{OLD}/state/crawl-new.db?mode=ro' as oc"); c.execute(f"attach 'file:{NEW}/state/crawl-new.db?mode=ro' as nc")
+    c.execute('pragma temp_store=memory')
+    c.execute('create temp table a as select o.url, o.domain, o.object_path from main.page o where not exists (select 1 from n.page p where p.url = o.url)')
+    c.execute('create index temp.ap on a(object_path)')
+    c.execute('''create temp table b as select a.url, a.domain, u.fetched_at, u.discovered_via via, p.status new_state from oc.urls u
+                 join a on a.url = u.url left join nc.urls p on p.url_hash = u.url_hash''')
+    def save(name, head, q):
+        rows = c.execute(q).fetchall()
+        with open(NEW / 'docs/results' / name, 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f); w.writerow(head); w.writerows(rows)
+        return rows
+    day = "case when typeof(fetched_at) in ('integer', 'real') then date(fetched_at, 'unixepoch', 'localtime') else substr(fetched_at, 1, 10) end"
+    d = save('since-move-pages-by-day.csv', ('day of download', 'state in the new crawl-new.db', 'pages'), f'select {day}, new_state, count(*) from b group by 1, 2 order by 1, 2')
+    s = save('since-move-pages-by-site.csv', ('site', 'pages', 'how the address was found'), "select domain, count(*), group_concat(distinct via) from b group by 1 order by 2 desc, 1")
+    for x in d: print('  day', *x)
+    for x in s[:12]: print('  site', *x)
+    return [('  of the pages only in the old phase4.db, found in the old crawl-new.db', c.execute('select count(*) from b').fetchone()[0])]
+
+
 def templates():
     c, out = both('cc-templates.db'), []
     for a, b, lab in (('main', 'n', 'old'), ('n', 'main', 'new')):
@@ -53,8 +77,8 @@ def templates():
 
 if __name__ == '__main__':
     t = time.time()
-    with ProcessPoolExecutor(3) as ex:
-        res = [f.result() for f in [ex.submit(x) for x in (pages, templates, crawl)]]
+    with ProcessPoolExecutor(4) as ex:
+        res = [f.result() for f in [ex.submit(x) for x in (pages, when, templates, crawl)]]
     with open(NEW / 'docs/results/since-move-counts.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f); w.writerow(('measure', 'value'))
         for r in res:
