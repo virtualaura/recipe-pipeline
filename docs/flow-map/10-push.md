@@ -4,6 +4,37 @@ Recipes stored in `state/phase5.db` go in. The recipes that pass every test belo
 
 Read from the code; examples from work/flow-map/examples/ready.csv.
 
+## Chart
+
+One recipe. Red boxes are places where it stops.
+
+```mermaid
+flowchart TD
+    A(["One recipe in state/phase5.db"]) --> B{"Already sent to this database, or rejected by it? (ready, phase5/push_supabase.py (19DEC))"}
+    B -->|yes| BX["Left out"]:::stop
+    B -->|no| C{"Is there an ingredient line?"}
+    C -->|no| X["Held, with the reason"]:::stop
+    C -->|yes| D{"Name, a line or a food empty without non-Latin letters? (empty_after_strip, phase5/push_supabase.py (19DEC))"}
+    D -->|yes| X
+    D -->|no| E{"Is the language English?"}
+    E -->|no| X
+    E -->|yes| F{"Have the lines been counted by the line writer?"}
+    F -->|no| X
+    F -->|yes| G{"More than 30 percent heading lines? (heading_overload, phase5/line_state_v15.py (15DEC))"}
+    G -->|yes| X
+    G -->|no| H{"Is every line approved?"}
+    H -->|no| X
+    H -->|yes| R(["Ready"])
+    R --> P["Taken into a batch, in turn from each site (pick, phase5/push_supabase.py (19DEC))"]
+    P --> S["Non-Latin letters are removed (strip_stage, phase5/push_supabase.py (19DEC))"]
+    S --> O{"Is the address already online? (main, phase5/push_supabase.py (19DEC))"}
+    O -->|yes| OX["Skipped; the online recipe is not updated"]:::stop
+    O -->|no| I{"Does the online database accept the recipe?"}
+    I -->|no| IX["Rejected; stays out until a person clears it"]:::stop
+    I -->|yes| K(["Recipe is online"])
+    classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
+```
+
 ## Order
 
 1. The target (the online database) is read from the connection settings.

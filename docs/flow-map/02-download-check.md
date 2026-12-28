@@ -4,6 +4,30 @@ A page that was just fetched goes in, with its landing address. One of two answe
 
 Read from the code, not traced.
 
+## Chart
+
+One page. The content floor, a check on whole sites, is not in the chart. Red boxes are places where it stops.
+
+```mermaid
+flowchart TD
+    A(["One fetched page"]) --> B{"Can the page be read? (is_recipe_html, crawl/recipe_gate.py (04NOV))"}
+    B -->|no| BX["Refused: unparseable_html"]:::stop
+    B -->|yes| T1{"Test 1: recipe data in JSON-LD? (jsonld_recipe, phase3/s4_extract.py (30SEP))"}
+    T1 -->|no| T2{"Test 2: recipe markup in the tags? (is_recipe_html, crawl/recipe_gate.py (04NOV))"}
+    T2 -->|no| T3{"Test 3: a sign of ingredients? (has_ingredient_marker, phase3/s2_food_match.py (04SEP))"}
+    T3 -->|no| T4{"Test 4: a link to a recipe on the same site? (recipe_links, phase3/s4_extract.py (30SEP))"}
+    T4 -->|no| TX["Refused: no_recipe_content"]:::stop
+    T1 -->|yes| L{"Is the language certain? (page_language, crawl/recipe_gate.py (04NOV))"}
+    T2 -->|yes| L
+    T3 -->|yes| L
+    T4 -->|yes| L
+    L -->|no| K(["Kept"])
+    L -->|yes| P{"English, French, Spanish, Italian or German? (gate_verdict, crawl/recipe_gate.py (04NOV))"}
+    P -->|yes| K
+    P -->|no| PX["Refused: language_not_production"]:::stop
+    classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
+```
+
 ## Order
 
 1. The page is refused when it is empty or cannot be read as a web page.

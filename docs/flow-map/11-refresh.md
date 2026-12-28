@@ -4,6 +4,37 @@ The sites already on the download list go in. New page addresses come out, waiti
 
 Read from the code, not traced.
 
+## Chart
+
+One site, then each address its sitemaps list. The four other commands are not in the chart. Red boxes are places where it stops.
+
+```mermaid
+flowchart TD
+    A(["One site of the download list"]) --> B{"Is its state one that is checked? (due_rows, pipeline/refresh.py (14DEC))"}
+    B -->|no| X["Not checked"]:::stop
+    B -->|yes| C{"Blocked site, fewer than 50 registered pages, or listed as dead? (due_rows, pipeline/refresh.py (14DEC))"}
+    C -->|yes| X
+    C -->|no| D{"Has its waiting time passed? (is_due, pipeline/refresh.py (14DEC))"}
+    D -->|no| X
+    D -->|yes| E["Its sitemaps are read (check_one, pipeline/refresh.py (14DEC))"]
+    E --> F{"Was the check finished?"}
+    F -->|no| FX["Nothing is written; the site stays due"]:::stop
+    F -->|yes| G["Each listed address, in its standard form"]
+    G --> H{"A page of this site, and no skip rule applies? (keep_reason, pipeline/refresh.py (14DEC))"}
+    H -->|no| L["Address left out"]:::stop
+    H -->|yes| I{"In the known recipe folders, when these are used? (scope, pipeline/refresh.py (14DEC))"}
+    I -->|no| L
+    I -->|yes| J{"Already held, or on the never-fetch list? (record, pipeline/refresh.py (14DEC))"}
+    J -->|yes| L
+    J -->|no| K{"Is there room under the site's ceiling? (site_ceiling, pipeline/crawl_scope.py (14DEC))"}
+    K -->|no| KX["Address not added; the site is paused for the PO"]:::stop
+    K -->|yes| N(["Added as waiting for the download"])
+    F -->|yes| T{"A confirmed new recipe since the previous check? (after_check, pipeline/refresh.py (14DEC))"}
+    T -->|yes| TY["The check date is written; the waiting time stays"]
+    T -->|no| TN["The check date is written; the next check comes later"]
+    classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
+```
+
 ## Order
 
 1. The run refuses to start without a number of hours, without the page counts, or next to another refresh on the same database.

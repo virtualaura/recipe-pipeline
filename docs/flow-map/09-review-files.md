@@ -4,6 +4,41 @@ The ingredient lines of a run go in, as the food reading left them. Five lists f
 
 Read from the code, not traced.
 
+## Chart
+
+One printed line. The promote program is not in the chart. Red boxes are places where it stops.
+
+```mermaid
+flowchart TD
+    A(["One printed line of the run"]) --> H{"Read as a heading? (main, ingredient-cleanup/capture-v3/write_headings_csv_v15.py (14DEC))"}
+    H -->|yes| HL(["HEADINGS.csv (20DEC), with a category"])
+    H -->|no| N{"Is the line marked as having no food? (classify, ingredient-cleanup/capture-v3/build_to_classify_v15.py (14DEC))"}
+    N -->|yes| X["In no list"]:::stop
+    N -->|no| F["Each food of the line, one by one"]
+    F --> M{"Does it have a master food?"}
+    M -->|yes| X
+    M -->|no| S{"Non-Latin text, a product code or a scientific name?"}
+    S -->|yes| X
+    S -->|no| O{"Could the and/or structure of the line be read?"}
+    O -->|no| OX["Counted in STEP6-COUNTS.csv (20DEC), in no list"]:::stop
+    O -->|yes| U{"Two amounts and two foods, without and/or?"}
+    U -->|yes| UL(["UNCLEAR"])
+    U -->|no| T{"Two master foods of the same length?"}
+    T -->|yes| TL(["TIES"])
+    T -->|no| P{"Is the line approved through another food?"}
+    P -->|yes| X
+    P -->|no| Q{"Does the line have an amount? (printed_amount, ingredient-cleanup/capture-v3/build_to_classify_v15.py (14DEC))"}
+    Q -->|yes| CL(["TO-CLASSIFY"])
+    Q -->|no| LL(["LEFTOVERS"])
+    UL --> J{"Is the food already in JUNK.csv (15DEC)? (main, ingredient-cleanup/capture-v3/build_to_classify_v15.py (14DEC))"}
+    TL --> J
+    CL --> J
+    LL --> J
+    J -->|yes| X
+    J -->|no| W(["One row per food, in one list, with earlier notes and review marks"])
+    classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
+```
+
 ## Order
 
 1. The lines of every part of the run are joined into one set.

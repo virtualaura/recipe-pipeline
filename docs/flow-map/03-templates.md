@@ -11,6 +11,26 @@ Words used below:
 - **Cat1, Cat2, Cat3**: three groups of checks. Cat1 is name, ingredient lines and image. Cat2 is author, servings and photo credit. Cat3 is times, category or cuisine, image description, recipe source and book title.
 - **Level**: how far a page gets. `1` passes Cat1, `1-2` also Cat2, `1-2-3` also Cat3, `unqualified` fails Cat1, `none_no_recipe` holds no recipe.
 
+## Chart: learn
+
+One site. Red boxes are places where it stops.
+
+```mermaid
+flowchart TD
+    A(["Sites with saved pages"]) --> U{"Is the week's model use at or above the target? (learn, pipeline/templates_cmd.py (13DEC))"}
+    U -->|yes| UX["Learning does not start"]:::stop
+    U -->|no| B["Next site: the PO's named sites first, then the largest site without a template (candidates, phase4/cc-headless/cc_loop.py (03NOV))"]
+    B --> S{"Enough English pages, and not mostly bot checks or near-empty pages? (screen, phase4/cc-headless/cc_loop.py (03NOV))"}
+    S -->|no| SX["Site skipped, with a reason"]:::stop
+    S -->|yes| M["One model session writes the template from saved pages (run_session, phase4/cc-headless/cc_loop.py (03NOV))"]
+    M --> V{"Up to 40 random pages: no errors, and at least one page with ingredient lines? (validate, phase4/cc-headless/cc_loop.py (03NOV))"}
+    V -->|no| VX["Template not accepted"]:::stop
+    V -->|yes| F{"Do the recorded test pages pass? (cmd_save, phase4/cc-templates/kit.py (20OCT))"}
+    F -->|no| FX["Template not saved as a version"]:::stop
+    F -->|yes| K(["Template saved as version 1"])
+    classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
+```
+
 ## Order: learn
 
 1. The command refuses a count below 1, and refuses to start when the week's model use is at or above the target.
@@ -22,6 +42,38 @@ Words used below:
 7. The template is tried on up to 40 random pages of the site.
 8. The template file is put in place, up to 8 test pages are recorded, and the template is saved as version 1 when they pass.
 9. The command stops once its sessions have ended. A run on all pages of the new site can start in the background, but the command does not wait for it; `templates apply` does that run.
+
+## Chart: apply
+
+One page. The tests that decide "pushable" are drawn one after another; the program runs them all and writes every reason it can name. Red boxes are places where it stops.
+
+```mermaid
+flowchart TD
+    A(["A saved page of a site with a template"]) --> B{"Does the address lead to another address? (redirected, phase4/cc-templates/domain_run.py (03NOV))"}
+    B -->|yes| BX["Not read"]:::stop
+    B -->|no| C{"Already measured with the same template and code? (reusable_run, phase4/cc-templates/domain_run.py (03NOV))"}
+    C -->|yes| CP["The earlier result is copied"]
+    C -->|no| D["Ingredient lines and the other fields are read with the template"]
+    D --> R{"An ingredient line, or recipe data in the page? (check, phase4/cc-templates/score.py (08NOV))"}
+    CP --> R
+    R -->|neither| RX["No recipe: left out of pushable-pages.csv"]:::stop
+    R -->|yes| N{"Name accepted? (check, phase4/cc-templates/score.py (08NOV))"}
+    N -->|no| X["Not pushable, with the reason (main, phase4/cc-headless/category_report.py (21DEC))"]:::stop
+    N -->|yes| I{"Ingredient list present and in a good shape? (check, phase4/cc-templates/score.py (08NOV))"}
+    I -->|no| X
+    I -->|yes| E{"End check: is the captured list complete? (end_check, phase4/cc-templates/checks.py (08NOV))"}
+    E -->|no| X
+    E -->|yes| M{"Method check: a method text, and no food missing from the lines? (run, phase4/cc-templates/checks.py (08NOV))"}
+    M -->|no| X
+    M -->|yes| G{"Image captured, or does the page show none? (check, phase4/cc-templates/score.py (08NOV))"}
+    G -->|no| X
+    G -->|yes| H{"Author, servings and photo credit: captured, or not shown by the page? (check, phase4/cc-templates/score.py (08NOV))"}
+    H -->|no| X
+    H -->|yes| J{"Is every author the page prints captured? (main, phase4/cc-headless/category_report.py (21DEC))"}
+    J -->|no| X
+    J -->|yes| K(["Pushable"])
+    classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
+```
 
 ## Order: apply
 

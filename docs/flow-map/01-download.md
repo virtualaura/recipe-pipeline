@@ -4,6 +4,44 @@ Addresses of recipe pages go in, from the listing pages already read, from refre
 
 Read from the code, not traced.
 
+## Chart
+
+One address from top to bottom. The dotted lines are what happens to its whole site. Red boxes are places where it stops.
+
+```mermaid
+flowchart TD
+    A(["A waiting address of an active site"]) --> B{"Is the address allowed for this site? (process, crawl/a6_fetch.py (14DEC))"}
+    B -->|no| BX["Skipped, reason crawl_scope"]:::stop
+    B -->|yes| C["The page is fetched without a browser"]
+    C --> D{"What does the site answer? (process, crawl/a6_fetch.py (14DEC))"}
+    D -->|"404 or 410: page gone"| DX["Failed, not tried again"]:::stop
+    D -->|"429 or 503: come back later"| DW["Stays waiting; the try is not counted"]
+    D -->|"another failure"| E{"Third failed try?"}
+    E -->|no| EW["Stays waiting"]
+    E -->|yes| EX["Failed"]:::stop
+    D -->|"a page"| F{"02-download-check.md (27DEC): is it a recipe page?"}
+    F -->|no| FX["Rejected: only the address and the reason are kept"]:::stop
+    F -->|yes| G{"Did another address answer? (saved_address, crawl/a6_fetch.py (14DEC))"}
+    G -->|yes| GL["Saved under the address that answered; the asked address is skipped as redirected"]
+    G -->|no| GS["Saved under its own address"]
+    GL --> U{"Uploaded, and is the copy verified? (_transfer, crawl/a7_upload.py (20OCT))"}
+    GS --> U
+    U -->|no| UW["Sent again later"]
+    U -->|yes| R(["Copy in mirror/new/, page registered in state/phase4.db"])
+    D -. "25 answers 429 or 503 in a row" .-> TX["Site paused; no step of this run resumes it"]:::stop
+    D -. "more than half of the last 200 answers are bot checks" .-> H["Site goes to the Chrome test (pipeline/migrate.py (05DEC))"]
+    H --> I{"Do 3 of 5 pages pass the recipe test? (classify_site, pipeline/headless.py (06DEC))"}
+    I -->|yes| J["The site is downloaded in Chrome without a window"]
+    I -->|no| K["The site waits for the PO"]
+    J -. "bot checks again" .-> K
+    K --> L{"Is the site opened in the PO's Chrome? (open_sites, fetch/challenge_sites.py (06DEC))"}
+    L -->|no| LX["The site keeps waiting for the PO"]:::stop
+    L -->|yes| M["Its waiting pages are downloaded in that Chrome"]
+    J --> F
+    M --> F
+    classDef stop fill:#fbe3e0,stroke:#b3392b,color:#5c1a12
+```
+
 ## Order
 
 1. The run refuses to start when another capture program or another `pipeline run` is writing the same database, or when the list of running programs cannot be read.
