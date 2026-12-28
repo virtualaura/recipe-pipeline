@@ -22,7 +22,7 @@ This is the build file of `recipe-pipeline`: v0.1, then v0.2, then v1. It holds 
 
 - v0.1 work: #654 (missing raw flag answer file), #655 to #658 (start blockers, decisions, docstrings, plan gaps), #659 (compare tool passes when a recipe is missing), #660 (old file names stored in recipe data), #661 (99 stored recipes that are not rebuilt), #663 (two commands of the plan), #673 (`legacy-hygiene` stops), #674 (two lines that differ only in the full check).
 - Flow map: #664, #666, #669.
-- Reading of ingredient lines, for v1: #667 (invisible character in front of an amount), #668 (comma behind a unit word), #686 (which of two equal food texts the line writer keeps changes from start to start; `tools/food_list_order.py`, `docs/results/food-list-order.csv`).
+- Reading of ingredient lines, for v1: #667 (invisible character in front of an amount), #668 (comma behind a unit word), #686 (which of two equal food texts the line writer keeps changes from start to start; `tools/food_list_order.py`, `docs/results/food-list-order.csv`), #687 (remove the code that takes plural endings off food words; the PO decides when; `docs/CC-PLURAL-ENDINGS-REVIEW-28DEC2026.md`).
 - Data and running programs, after v0.1: #670 (publication date from the old database), #671 (what the old programs added since 21 December), #672 (restart download and template reading here).
 - Added with this file, for points of the spec that had no item: #675 (deletions waiting for a go), #676 (the 223 pages), #677 (the 46 queued sites), #678 (language of new recipes), #679 (garnish and serving lines), #680 (food list of the method check), #681 (second reading), #682 (push list older than the templates), #683 (keep the method text), #684 (v0.2, the backlog move).
   - #676 and #682 exist as issues but are not on the board: the backlog tool stopped halfway (#591).
@@ -603,7 +603,7 @@ What remains is small. The masters have `thyme sprigs` and `parsley sprigs`, but
 
 **Answer.** A small change in the amount reader, written and tried for v2 on the sample of 21 December, but not built into v0: `ingredient-cleanup/pipeline-options-review-21DEC2026/prototype/amount-reader-repair.diff`. It has two parts. One reads `1 and 1/2 cups` and `.5 oz`. The other treats `thyme sprig` and `thyme sprigs` as the same food. No food changed in that trial.
 
-**Build, 28 Dec. Work done:** not started. No v1 step starts before v0.1 has passed. **Backlog:** #636
+**Build, 28 Dec. Adapted:** the second part of the tested repair, treating `thyme sprig` and `thyme sprigs` as the same food, is dropped. PO, 28 December: taking plural endings off words is not wanted, ever; the masters hold both forms. The singular forms that are missing are for the PO to add to the masters. The code that already does this is described in `docs/CC-PLURAL-ENDINGS-REVIEW-28DEC2026.md`. **Work done:** not started. **Backlog:** #636, #687
 
 **Reading by eye.** 200 random push-ready lines were read against the printed text. Five had a problem: three amounts, one wrong food, one missing food. One reader and 200 lines give a rough rate only. A second reading of 500 lines by a reader who did not write the code is part of the plan. PO: is 500 on a corpus of 800k relevant feedback? 
 

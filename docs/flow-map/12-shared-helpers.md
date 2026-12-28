@@ -65,7 +65,7 @@ Read from the code; the lists are loaded once, before the first line.
 
 - When the amount reader looks for a known food, `eggs` and `egg` count as the same. This does not touch the stored food.
 - Code: `phase5/foodname.py:base:40` (20OCT), `phase5/foodname.py:singular:25` (20OCT), `phase5/foodname_v15.py:base:41` (14DEC), `phase5/foodname_v15.py:singular:26` (14DEC)
-- Ruling: PO 25-SEP ("the stored food stays as written")
+- Ruling: against the PO's rulings. PO 28 Dec: "not what we want, ever"; the masters hold both forms. To be removed: #687, `docs/CC-PLURAL-ENDINGS-REVIEW-28DEC2026.md`. The ruling of 25 September named in the code is about the stored food only.
 - Example: `2 eggs`
 
 ### 6. The line is cleaned for reading; the printed line stays
