@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from phase5 import ingredient_json_write_v15 as W
+from recipes import ingredient_json_write as W
 from phase5.paths_v15 import CAPTURE
 from recipes import capture as C
 from recipes import leftover as L

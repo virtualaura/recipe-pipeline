@@ -157,7 +157,7 @@ EVENTS = {"open": Recorder.on_open, "import": Recorder.on_import, "sqlite3.conne
 
 
 # Where a step first receives an ingredient line: (file, function) -> (argument, field of that argument or None).
-CAPTURE, KEYS, WRITER = "ingredient-cleanup/capture-v3/", "phase5/optional_line_key_v15.py", "phase5/ingredient_json_write_v15.py"
+CAPTURE, KEYS, WRITER = "ingredient-cleanup/capture-v3/", "phase5/optional_line_key_v15.py", "recipes/ingredient_json_write.py"
 RAW = "is-raw-cleanup-16DEC2026/"
 ENTRIES = {
     ("phase5/line_heading.py", "is_heading"): ("text", None),

@@ -23,7 +23,7 @@ def example_lines(path=MAP / "trace-calls.csv"):
 
 def reader():
     """One function: printed line -> the values of HEAD after the first two."""
-    from phase5 import ingredient_json_write_v15 as writer
+    from recipes import ingredient_json_write as writer
     from recipes import capture as cap
     from pipeline.records import CAPTURE_TESTS
     tests = set(CAPTURE_TESTS)

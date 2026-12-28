@@ -12,7 +12,7 @@
       --coverage CSV with --trace: also record a compact row when a call holds a line of this file
 
 Steps per part, each an unchanged v15 program: recipes.loader -> reviewed languages -> recipes/capture.py ->
-recipes/leftover.py -> ingredient_json_write_v15 (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
+recipes/leftover.py -> recipes/ingredient_json_write.py (dry run with its checks, then write) -> raw flag (pipeline/raw_flag.py).
 A part works only in work/records-<stamp>/pN. The merge is one transaction: a new address is inserted; an existing
 address keeps its id and date_added, and is updated only when a product value differs. A failed check stops the run
 before the merge.
@@ -138,7 +138,7 @@ def one_part(part, unclear):
     if english:
         sec["capture"] = step("capture", ["-I", "recipes/capture.py", part / "capture", "--db", db, "--masters", f"{MASTERS}/", *tests], part)
         sec["leftover"] = step("leftover", ["-I", "recipes/leftover.py", part / "capture", MASTERS, unclear, part / "leftover", "--db", db], part)
-        writer = ["-I", "phase5/ingredient_json_write_v15.py", part / "leftover"]
+        writer = ["-I", "recipes/ingredient_json_write.py", part / "leftover"]
         sec["json check"] = step("dry", [*writer, part / "dry", "--db", db], part)
         with open(part / "dry/summary.csv", newline="") as fh:
             bad = [r for r in csv.reader(fh) if len(r) == 2 and r[0].startswith("FAILED") and r[1] not in ("", "0")]

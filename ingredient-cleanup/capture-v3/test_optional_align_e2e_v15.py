@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as tmp:
     run_argv(L.main, ['leftover.py', os.path.join(run, 'capture'), mdir, os.path.join(tmp, 'none.csv'),
                       os.path.join(run, 'leftover'), '--db', db])
 
-    from phase5 import ingredient_json_write_v15 as W14
+    from recipes import ingredient_json_write as W14
     from phase5 import masters_io_v15 as MIO
     W14._KNOWN = None
     W14.master_foods = lambda folder=None: MIO.master_foods(mdir + '/', W14.run_key, W14.TOK)

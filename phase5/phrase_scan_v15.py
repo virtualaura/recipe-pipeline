@@ -41,7 +41,7 @@ NOT_DROPPED = {"chicken", "milk", "soy", "citrus", "breast", "breasts", "thigh",
 TYPO = {"cheeses": "cheese", "pierogies": "pierogi"}   # plural forms only; a misspelling rejects the recipe (PO ruling)
 
 
-def fold(w):
+def fold(w):  # ‼️ REMOVE IN v1 (#687): cuts plural endings; the masters hold both forms (PO 28 Dec)
     """Singular form, for matching only."""
     if len(w) > 3 and w.endswith("ies"):
         return w[:-3] + "y"
@@ -52,7 +52,7 @@ def fold(w):
     return w
 
 
-def norm(term):
+def norm(term):  # ‼️ REMOVE IN v1 (#687): cuts plural endings; the masters hold both forms (PO 28 Dec)
     """Hyphen and space are the same at match time (PO 24-AUG); comparison only."""
     term = term.replace("–", "-").replace("—", "-").replace("-", " ").replace("’", "'").replace("‘", "'")
     parts = []

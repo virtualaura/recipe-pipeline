@@ -77,9 +77,10 @@ def test_degree_dropped_unless_kept():
 
 
 def test_one_cleaner():
-    from phase5 import food_po_rulings, ingredient_json_write_v15
+    from phase5 import food_po_rulings
+    from recipes import ingredient_json_write
     assert (raw_clean.clean_raw is raw_clean_v15.clean_raw is food_po_rulings.clean_raw
-            is ingredient_json_write_v15.clean_raw)
+            is ingredient_json_write.clean_raw)
     assert raw_clean.needs_clean_raw is raw_clean_v15.needs_clean_raw
     from recipes import capture as C
     assert C.clean_raw is raw_clean_v15.clean_raw

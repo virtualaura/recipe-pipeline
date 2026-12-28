@@ -26,7 +26,7 @@ cd "$(dirname "$0")"
 for t in test_optional_align_e2e_v15.py; do
   python3 -I "$t" > /dev/null 2>&1 || { echo "$t failed; not starting corpus run"; exit 1; }
 done
-for t in tests/test_recipes_capture.py tests/test_recipes_leftover.py tests/test_recipes_build_to_classify.py phase5/test_ingredient_json_write_v15.py phase5/test_raw_clean_v15.py phase5/test_632_dash_amount.py; do   # last two: #632, 19 Dec
+for t in tests/test_recipes_capture.py tests/test_recipes_leftover.py tests/test_recipes_build_to_classify.py tests/test_recipes_ingredient_json_write.py phase5/test_raw_clean_v15.py phase5/test_632_dash_amount.py; do   # last two: #632, 19 Dec
   ( cd "$ROOT" && venv/bin/python -m pytest -q "$t" > /dev/null ) || { echo "$t failed; not starting corpus run"; exit 1; }
 done
 # T34 (PO 9 Dec): [ ] → ( ) so EN+[Devanagari] glosses / [about N unit] drop as clauses

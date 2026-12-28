@@ -15,7 +15,7 @@ import argparse, collections, csv, json, os, random, re, sqlite3, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-from phase5 import ingredient_json_write_v15 as W                        # noqa: E402
+from recipes import ingredient_json_write as W                        # noqa: E402
 from phase5.paths_v15 import DB                                          # noqa: E402
 from phase5 import raw_clean_v15 as RC                                   # noqa: E402
 from phase5.raw_clean_v15 import C1, C1_PUNCTUATION, clean_raw, split_glued_dash   # noqa: E402

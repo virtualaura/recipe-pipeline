@@ -1,6 +1,6 @@
-# Plural endings taken off food words: why the code is there
+# ‼️ REMOVE IN v1: plural endings taken off food words: why the code is there
 
-28 December 2026, for the PO. No code was changed. Backlog: #687.
+28 December 2026, for the PO. Backlog: #687. **‼️ PO, 28 December: get rid of it in v1.**
 
 **PO, 28 December:** "this is absolutely not what we want, ever", "there are plurals IN THE MASTERS FOR THIS", "this has been rejected every time claude has proposed it".
 
@@ -48,4 +48,4 @@ Units are a separate matter: `UNITS.csv` holds both forms. For a unit that is no
 
 Words are compared as printed with the rows of the masters. A form that is not in the masters is not found, and goes on a list for the PO. One is known: `thyme sprigs` is in `HERBS.csv`, `thyme sprig` is not (#636).
 
-v0.1 is built to give the same results as before. Removing this code can change results, so the PO decides when it is done.
+v0.1 keeps it, so that its results stay equal to the baseline. ‼️ It is removed in v1 (PO, 28 December). The main functions in `phase5/` and `recipes/capture.py` carry the mark `‼️ REMOVE IN v1 (#687)`. The files in `phase4/` and `phase3/` do not: a change in those of the template step, even a comment, makes every template page be processed again.

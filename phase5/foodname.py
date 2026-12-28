@@ -22,7 +22,7 @@ IRREGULAR = {"leaves": "leaf", "loaves": "loaf", "halves": "half", "knives": "kn
              "birdies": "birdie", "genies": "genie", "rotinies": "rotini"}
 
 
-def singular(word: str) -> str:
+def singular(word: str) -> str:  # ‼️ REMOVE IN v1 (#687): cuts plural endings; the masters hold both forms (PO 28 Dec)
     w = word.lower()
     if w in IRREGULAR:
         return IRREGULAR[w]
@@ -37,6 +37,6 @@ def singular(word: str) -> str:
     return w
 
 
-def base(food: str) -> str:
+def base(food: str) -> str:  # ‼️ REMOVE IN v1 (#687): cuts plural endings; the masters hold both forms (PO 28 Dec)
     words = re.sub(r"\s+", " ", food.strip().lower()).split(" ")
     return " ".join(words[:-1] + [singular(words[-1])]) if words and words[0] else ""

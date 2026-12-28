@@ -50,7 +50,7 @@ def today(part):
     """The seven commands as pipeline/records.py started them before --trace existed (commit 6011b13)."""
     db = str(part / "load/recipes.db")
     tests = [x for t in rec.CAPTURE_TESTS for x in ("--test", t)]
-    writer = ["-I", "phase5/ingredient_json_write_v15.py", str(part / "leftover")]
+    writer = ["-I", "recipes/ingredient_json_write.py", str(part / "leftover")]
     return [([PY, "-m", "recipes.loader", "--out", str(part / "load"), "--urls", str(part / "urls.txt")], ROOT),
             ([PY, "-I", "recipes/capture.py", str(part / "capture"), "--db", db, "--masters", f"{rec.MASTERS}/", *tests], ROOT),
             ([PY, "-I", "recipes/leftover.py", str(part / "capture"), str(rec.MASTERS), "/lists/UNCLEAR.csv", str(part / "leftover"), "--db", db], ROOT),

@@ -11,8 +11,8 @@ This is the build file of `recipe-pipeline`: v0.1, then v0.2, then v1. It holds 
 
 **State on 28 December**
 
-- **v0.1, done:** start state and tools; flow map; baseline; the loader in `recipes/loader.py`; the capture in `recipes/capture.py`; the leftover pass in `recipes/leftover.py`; the review lists in `recipes/build_to_classify.py` and `recipes/write_headings_csv.py`. Each of the four steps gave the same sample recipes, ready list and review lists as the baseline.
-- **v0.1, open:** line writer; raw flag; shared helpers; templates; download; unreached files; layout check; full check; clean up; code map; record. They are listed at 14.3.
+- **v0.1, done:** start state and tools; flow map; baseline; the loader in `recipes/loader.py`; the capture in `recipes/capture.py`; the leftover pass in `recipes/leftover.py`; the review lists in `recipes/build_to_classify.py` and `recipes/write_headings_csv.py`; the line writer in `recipes/ingredient_json_write.py`. Each of the five steps gave the same sample recipes, ready list and review lists as the baseline.
+- **v0.1, open:** raw flag; shared helpers; templates; download; unreached files; layout check; full check; clean up; code map; record. They are listed at 14.3.
 - **v0.2:** not started.
 - **v1:** not started. Nothing is added to the databases until v0.1 is accepted (PO, 28 December: "adding anything now will mess up the v0 counts").
 
@@ -22,7 +22,7 @@ This is the build file of `recipe-pipeline`: v0.1, then v0.2, then v1. It holds 
 
 - v0.1 work: #654 (missing raw flag answer file), #655 to #658 (start blockers, decisions, docstrings, plan gaps), #659 (compare tool passes when a recipe is missing), #660 (old file names stored in recipe data), #661 (99 stored recipes that are not rebuilt), #663 (two commands of the plan), #673 (`legacy-hygiene` stops), #674 (two lines that differ only in the full check).
 - Flow map: #664, #666, #669.
-- Reading of ingredient lines, for v1: #667 (invisible character in front of an amount), #668 (comma behind a unit word), #686 (which of two equal food texts the line writer keeps changes from start to start; `tools/food_list_order.py`, `docs/results/food-list-order.csv`), #687 (remove the code that takes plural endings off food words; the PO decides when; `docs/CC-PLURAL-ENDINGS-REVIEW-28DEC2026.md`).
+- Reading of ingredient lines, for v1: #667 (invisible character in front of an amount), #668 (comma behind a unit word), #686 (which of two equal food texts the line writer keeps changes from start to start; `tools/food_list_order.py`, `docs/results/food-list-order.csv`), ‼️ #687 (REMOVE IN v1, PO 28 December: the code that takes plural endings off food words; `docs/CC-PLURAL-ENDINGS-REVIEW-28DEC2026.md`).
 - Data and running programs, after v0.1: #670 (publication date from the old database), #671 (what the old programs added since 21 December), #672 (restart download and template reading here).
 - Added with this file, for points of the spec that had no item: #675 (deletions waiting for a go), #676 (the 223 pages), #677 (the 46 queued sites), #678 (language of new recipes), #679 (garnish and serving lines), #680 (food list of the method check), #681 (second reading), #682 (push list older than the templates), #683 (keep the method text), #684 (v0.2, the backlog move).
   - #676 and #682 exist as issues but are not on the board: the backlog tool stopped halfway (#591).
@@ -61,7 +61,7 @@ There is now one folder that takes a web address and makes a recipe out of it. I
 
 v0 is a copy of the committed code. In the copied program files folder paths were changed (`/Users/laura/GitHub-mini2025/recipe-pipeline/tools/port_paths.py`, and the masters folder in four capture files). The changes made after the copy are listed per file in section 12.3. Added are two new programs (`/Users/laura/GitHub-mini2025/recipe-pipeline/pipeline/records.py`, `/Users/laura/GitHub-mini2025/recipe-pipeline/pipeline/raw_flag.py`) and three small extracts of large old databases. The two new programs replace steps that were started by hand. The old repositories were blocked by the operating system during the tests.
 
-**Build, 28 Dec. Adapted:** the code is no longer a plain copy: v0.1 puts each step in one file. **Work done:** loader, capture, leftover pass and review lists run from `recipes/`. **Backlog:** #652
+**Build, 28 Dec. Adapted:** the code is no longer a plain copy: v0.1 puts each step in one file. **Work done:** loader, capture, leftover pass, review lists and line writer run from `recipes/`. **Backlog:** #652
 
 ## 2. The databases
 
@@ -603,7 +603,7 @@ What remains is small. The masters have `thyme sprigs` and `parsley sprigs`, but
 
 **Answer.** A small change in the amount reader, written and tried for v2 on the sample of 21 December, but not built into v0: `ingredient-cleanup/pipeline-options-review-21DEC2026/prototype/amount-reader-repair.diff`. It has two parts. One reads `1 and 1/2 cups` and `.5 oz`. The other treats `thyme sprig` and `thyme sprigs` as the same food. No food changed in that trial.
 
-**Build, 28 Dec. Adapted:** the second part of the tested repair, treating `thyme sprig` and `thyme sprigs` as the same food, is dropped. PO, 28 December: taking plural endings off words is not wanted, ever; the masters hold both forms. The singular forms that are missing are for the PO to add to the masters. The code that already does this is described in `docs/CC-PLURAL-ENDINGS-REVIEW-28DEC2026.md`. **Work done:** not started. **Backlog:** #636, #687
+**Build, 28 Dec. Adapted:** the second part of the tested repair, treating `thyme sprig` and `thyme sprigs` as the same food, is dropped. PO, 28 December: taking plural endings off words is not wanted, ever; the masters hold both forms. The singular forms that are missing are for the PO to add to the masters. The code that already does this is described in `docs/CC-PLURAL-ENDINGS-REVIEW-28DEC2026.md`. **Work done:** not started. ‼️ **Removed in v1:** #687. **Backlog:** #636
 
 **Reading by eye.** 200 random push-ready lines were read against the printed text. Five had a problem: three amounts, one wrong food, one missing food. One reader and 200 lines give a rough rate only. A second reading of 500 lines by a reader who did not write the code is part of the plan. PO: is 500 on a corpus of 800k relevant feedback? 
 
@@ -1419,7 +1419,7 @@ PO, 23 December: "this needs to be rather v0.1 or whatever version is next. we c
 
 v0.1 changes how the code is laid out. It does not change what the pipeline produces. Backlog item #652 holds the rest of the clean-up (unused data files, review scripts in `tools/`).
 
-**Build, 28 Dec. Work done:** loader, capture, leftover pass and review lists are done; the other steps are open. **Backlog:** #652
+**Build, 28 Dec. Work done:** loader, capture, leftover pass, review lists and line writer are done; the other steps are open. **Backlog:** #652
 
 ### 14.1 What is there today (measured 23 December, corrected the same day)
 
@@ -1517,7 +1517,7 @@ Open PO choice: may steps share helper files? The words "independent" and "singl
      - ✅ **Capture**, `recipes/capture.py`: the capture, its start file and `helpers_ship_v15.py` in one file. Sample: 0 differences in 28,311 recipes and 299,616 lines. Tests: 1,420 passed, 9 skipped (`docs/results/v0.1-tests-capture.csv`). `tests/test_recipes_capture.py` holds all earlier checks. Six names that nothing used were dropped (`docs/results/v0.1-dropped-functions.csv`). The older capture files wait for a deletion go.
      - ✅ **Leftover pass**, `recipes/leftover.py`: the existing code of `ingredient-cleanup/capture-v3/leftover_pass_v15.py`, with the same rules. Compared as parsed code, only the folder path, the imports, one argument nothing used and two error texts differ. Sample: 0 differences in 28,311 recipes and 299,616 lines, in the ready list and in the review lists (`docs/results/v0.1-check-leftover.csv`, `docs/results/v0.1-check-leftover-reverse.csv`, `docs/results/v0.1-check-leftover-ready.csv`, `docs/results/v0.1-check-leftover-review.csv`). Tests: 1,421 passed, 9 skipped (`docs/results/v0.1-tests-leftover.csv`). `tests/test_recipes_leftover.py` holds all 37 earlier checks. The old file and its test stay on disk.
      - ✅ **Review lists**, `recipes/build_to_classify.py` (TIES, TO-CLASSIFY, LEFTOVERS, UNCLEAR) and `recipes/write_headings_csv.py` (HEADINGS): new files with the existing code. Compared as parsed code, only the paths, the imports and the program's own name in the `review` column differ. The old programs are unchanged and stay on disk (PO, 28 December). Sample: 0 differences in 28,311 recipes and 299,616 lines, in the ready list and in the five review lists (`docs/results/v0.1-check-review-files.csv`, `docs/results/v0.1-check-review-files-reverse.csv`, `docs/results/v0.1-check-review-files-ready.csv`, `docs/results/v0.1-check-review-files-review.csv`). Tests: 1,432 passed, 9 skipped (`docs/results/v0.1-tests-review-files.csv`). `tests/test_recipes_build_to_classify.py` holds all 33 earlier checks; `tests/test_recipes_write_headings_csv.py` is new, because the headings program had no test.
-     - **Line writer:** not started. From `phase5/ingredient_json_write_v15.py`.
+     - ✅ **Line writer**, `recipes/ingredient_json_write.py`: a new file with the existing code. Compared as parsed code, only message texts and the program's own name differ. The earlier program is unchanged and stays on disk. Sample: 0 differences in 28,311 recipes and 299,616 lines, in the ready list and in the review lists (`docs/results/v0.1-check-line-writer.csv`, `docs/results/v0.1-check-line-writer-reverse.csv`, `docs/results/v0.1-check-line-writer-ready.csv`, `docs/results/v0.1-check-line-writer-review.csv`). Tests: 1,535 passed, 9 skipped (`docs/results/v0.1-tests-line-writer.csv`). `tests/test_recipes_ingredient_json_write.py` holds every earlier check; some of them still compare with the earlier writers v4, v7 and v13, so those files are needed until these checks are rewritten. ‼️ The amount reader it uses still takes plural endings off food words: REMOVE IN v1 (#687).
      - **Raw flag:** not started. From `pipeline/raw_flag.py` and the two raw flag folders. The missing answer file is #654.
      - **Shared helpers:** not started. One version of each; where versions differ, each behaviour is kept for the step that uses it today, and shown to the PO as a list for v1.
      - **Templates:** not started. Includes taking the local-model code out.

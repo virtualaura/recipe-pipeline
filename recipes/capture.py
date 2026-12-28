@@ -1260,7 +1260,7 @@ def leftover_qualifiers(toks, used, tally, food):
     return []
 
 
-def yield_master(food_toks, part, M, tally):
+def yield_master(food_toks, part, M, tally):  # ‼️ REMOVE IN v1 (#687): cuts plural endings; the masters hold both forms (PO 28 Dec)
     """P8: master row `<fruit> <part>`, singular form tried first (§18.1 plural note)."""
     f = run_key(food_toks)
     cands = ([f[:-1]] if f.endswith('s') else []) + ([f[:-2]] if f.endswith('es') else []) + [f]

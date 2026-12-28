@@ -44,7 +44,7 @@ CASES = (
 
 def reader():
     """One function: (printed line, empty the unit) -> the values of HEAD after the first two."""
-    from phase5 import ingredient_json_write_v15 as writer
+    from recipes import ingredient_json_write as writer
     from recipes import capture as cap
     from recipes.loader import read_line
     from pipeline.records import CAPTURE_TESTS
